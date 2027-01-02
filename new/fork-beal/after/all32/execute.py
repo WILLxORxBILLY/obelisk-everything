@@ -68,6 +68,7 @@ def loop():
 route()
 loop()
 def joint():
+    par=lambda k:k.bit_count()%2
     # Canonical independent samples for 1, raw bits, every ordered a_i d_j,
     # then sign generators and varying actual cells across groups.
     Z=[[0]*48]
@@ -78,8 +79,15 @@ def joint():
         r=[0]*48;r[i]|=1;r[j]|=8;Z.append(r)
     for k in range(64):
         Z.append([((i+3)*(k+1)^(i>>2)^(k>>1))%16 for i in range(48)])
+    for k in range(64):
+        r=[0]*48
+        for i in bits(k&31):r[3*i]=1
+        r[45]=(k>>5)^par(k&31)
+        Z.append(r)
+    for a,b in product(range(16),repeat=2):
+        r=[0]*48;r[0]=a;r[3]=b;r[6]=1;Z.append(r)
     attained(Z)
-    R=Native('Joint',len(Z))
+    R=Native('Joint' ,len(Z))
     X=R.taps(Z);co=R.contrasts(X)
     C=[(R.mult('c%dd%d'%(i,j),[X[i][0]],[X[j][3]]),v)for i,j,v in w['cross']]
     P=[R.mult('p'+str(j),[X[i][0]for i in g['left']],[X[i][3]for i in g['right']])for j,g in enumerate(w['gates'])]
@@ -101,7 +109,36 @@ def joint():
     for j,u in enumerate(U):
         k=u&-u
         R.S.append('refute force(unit,1,other(goal%d,other(y%d,p%d)),0)'%(k,k,j))
-    v=R.check(432+len(C)+10+57)
+    # One genuine joint future on three retained rows. Expand in the paid basis.
+    def local(i,j):return X[i][j] if j<4 else 's%dv%d'%(i,j)
+    def delta(actor):
+        u=lib.pack(Q[i]for i in lib.cell['actions'][actor])
+        return bits(lib.B.get(u^lib.F[0]))
+    A,B=delta(0),delta(3)
+    assert A==[1,3,12] and B==[0,8]
+    future=[Y[7]]
+    def times(k,l,r):return R.mult(k,[l],[r])
+    for i,S,bit in [(0,A,2),(3,B,1)]:
+        for j in S:
+            h='ext%dx%d'%(i,j)
+            future.append(times(h+'q',times(h,local(i,j),Y[4]),Y[bit]))
+    names={(i,j):p for (p,_),(i,j,_)in zip(C,w['cross'])}
+    more=0
+    for a,b in product(A,B):
+        h='extpair%dx%d'%(a,b)
+        prev=names.get((3,0)) if (a,b)==(3,0) else None
+        if not prev:prev=times(h,local(0,a),local(3,b));more+=1
+        future.append(times(h+'q',prev,Y[4]))
+    def later(row,x):
+        return x^((Q[row[0]]^Q[lib.cell['actions'][0][row[0]]])*H[0])^((Q[row[3]]^Q[lib.cell['actions'][3][row[3]]])*H[3])
+    E=[int(later(row,x)&7==7) for row,x in zip(Z,direct)]
+    R.read('expected',E)
+    R.read('later',plus(future))
+    R.S+=['prove force(unit,1,other(expected,later),0)','refute derive('+array(Y[1<<j]for j in range(6))+',later)']
+    assert len(set(direct))==64
+    v=R.check(432+len(C)+10+57+10+6+more)
+    assert v['later']==E and all(any(v[n])for n in future)
+    print('two real turns, joint product of rows 1,2,3, terms',len(future),'new pure pairs',more,'ones',sum(E))
     for k,y in Y.items():assert v[y]==[int((r&k)==k) for r in direct]
     for i,j,c in w['cross']:assert v['c%dd%d'%(i,j)][193+48*i+j]==1
     print('full six baseline rows and 57 products, cases',len(Z),'vectors seen',len(set(direct)),

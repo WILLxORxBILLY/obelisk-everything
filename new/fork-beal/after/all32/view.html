@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beyond the diagonal · Report 32</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142f42;background:#f3f5f7;font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1150px;margin:auto;padding:24px}h1{font: bold 34px/1.12 Georgia,serif;margin:6px 0 10px}p{margin:7px 0 13px}h2{font-size:20px;margin:4px 0 10px;line-height:1.25}h3{font-size:16px;margin:15px 0 7px}header p{font-size:16px}
+.tag{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12px;color:#06665c}
+button,select,input{font:inherit;font-size:14px;background:#fff;padding:7px 10px;color:inherit;border:1px solid #afbdc6;border-radius:4px;max-width:100%}button{cursor:pointer}button:hover,button:focus-visible,select:focus-visible{outline:2px solid #bf560b;outline-offset:1px}
+nav,.tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+nav{margin:16px 0}nav button{font-size:15px;font-weight:650;flex:1;min-width:130px}
+.on{color:white;background:#143953;border-color:#143953}.pair{display:grid;grid-template-columns:1.08fr 1fr;gap:15px}
+section{min-width:0;padding:17px 20px;background:white;border-radius:6px;border:1px solid #d1dbe0}
+.small,small,footer{color:#455e6a;font-size:13px}footer{margin-top:14px}strong{color:#00675e}code,pre{font:13px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;white-space:pre-wrap}
+table{width:100%;border-spacing:0;font-size:14px}td,th{text-align:right;padding:5px 4px;border-bottom:1px solid #e7edf0}th{font-size:12px;color:#405967;font-weight:600}td:first-child,th:first-child{text-align:left}
+tr.hit{background:#e1f2ef}.site td{padding:3px}.site button{padding:3px 9px}.mark{color:#a74307;font-weight:bold}.chip{background:#e9f5f3;border-left:4px solid #067668;padding:10px;margin:10px 0}.warn{background:#fff1dd;border-color:#aa4508}
+.grid{display:grid;gap:3px;text-align:center;align-items:center}.cube{max-width:334px;grid-template-columns:repeat(9,1fr);margin:auto}.grid button{font:600 13px ui-monospace,monospace;border-radius:2px;min-width:0;padding:0;border:0;aspect-ratio:1}.zero{background:#e9eef2}.one{background:#0b746f;color:#fff}.wrong{background:#a43b03;color:#fff}button.sel{box-shadow:inset 0 0 0 2px #ea8c10} .grid label{font:12px ui-monospace,monospace}.a{color:#006660}.b{color:#9f4300}.matrix{width:130px;grid-template-columns:repeat(3,1fr);gap:2px;margin:0 auto}.matrix span{font:15px monospace;padding:8px 0}.flow{display:flex;flex-wrap:wrap;justify-content:space-evenly;gap:8px;text-align:center}
+.count{display:flex;gap:20px;flex-wrap:wrap}.count b{display:block;font-size:26px}.count span{font-size:13px}
+.heat{grid-template-columns:repeat(23,1fr);min-width:570px;gap:2px}.scroll{overflow:auto}.wide{grid-template-columns:2.2fr 1fr}.edges{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:14px 0}.edges button{padding:9px 0}.tick{font:12px system-ui;fill:#39515c}svg{display:block;width:100%;height:auto}
+@media(max-width:900px){.pair{grid-template-columns:1fr}main{padding:12px}h1{font-size:28px}section{padding:14px}nav button{font-size:14px}td{font-size:13px}.heat{min-width:560px} .site th,.site td{font-size:12px}.site button{padding:4px}.flow{gap:4px}}
+@media(max-width:390px){.matrix{width:105px}.site th,.site td{font-size:11px}table td{padding:4px 2px}nav button{padding:6px}}
+</style></head>
+<body><main>
+<header><div class="tag">Obelisk &nbsp; / &nbsp; Fork &amp; Beal &nbsp; / &nbsp; Report 32</div>
+<h1>Ten shared products beat eleven diagonals</h1>
+<p>One type mixes sites. Its unwanted terms cancel in the joint answer. Every diagonal scheme needs an extra product.</p></header>
+<nav></nav><div id="panes"></div>
+<footer>Binary arithmetic throughout. All counts are exact for the stated models. The display assigns no likelihood to histories. It cannot certify physical capture or exclude every deeper circuit.<details><summary>Sources, checksums and raw values</summary>
+<p>Each view links to the corresponding tables in the offline payload. Data files are relative to the Report 32 directory. The full graph classification is recomputed when you edit the mask.</p>
+<div class="tools"><select id="file"></select><button onclick="raw()">Show data</button><button onclick="downloadData()">Save JSON</button></div>
+<pre id="source"></pre></details></footer>
+</main><script>
+const D=DATAHERE;
+const $=s=>document.getElementById(s), A=n=>Array.from({length:n},(_,i)=>i),sum=a=>a.reduce((x,y)=>x+y,0),xor=a=>a.reduce((x,y)=>x^y,0),digit=(x,i)=>x>>i&1,idx=(n,x)=>A(n).filter(i=>digit(x,i)), parity=x=>idx(16,x).length%2, f=x=>x.toLocaleString('en-US'), tag=i=>i==15?'loop':W.rows[i].edge.join('–'), mask=(x,n=3)=>x.toString(2).padStart(n,'0'), opt=(i,v,s)=>`<option value="${i}" ${i==v?'selected':''}>${s}</option>`, W=D.witness,
+table=(names,rows,cls='')=>`<table class="${cls}"><thead><tr>${names.map(n=>`<th>${n}</th>`).join('')}</tr></thead><tbody>${rows.map(([h,...v])=>`<tr class="${h?'hit':''}">${v.map(t=>`<td>${t}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+let tab=0,t=15,slot=1,omit=false,point=10,graph=65535,grow=0,pick=2*22+11;
+function show(i=tab){tab=i;document.querySelector('nav').innerHTML=['1 · Cancellation','2 · Missing edges','3 · Price & scale','4 · Multiplicities'].map((v,j)=>`<button class="${i==j?'on':''}" aria-pressed="${i==j}" onclick="show(${j})">${v}</button>`).join('');[cancel,edges,bill,sizes][i]()}
+const matrix=(V)=>`<div class="grid matrix">${V.map(v=>`<span class="${v?'one':'zero'}">${v}</span>`).join('')}</div>`;
+function factors(t,j){return W.rows[t].pairs[j]}
+function word(t,x,skip=-1){
+ let a=x>>3,d=x&7,h=W.rows[t].c;
+ let gates=W.gates.map(({u},j)=>{let [l,r]=factors(t,j);return j!=skip&&parity(a&l)&&parity(d&r)?u:0});
+ return {y:xor(gates),goal:parity(a&d)*h,active:A(10).filter(j=>gates[j])}}
+function cancel(){
+ let row=W.rows[t],g=W.gates[slot],fail=omit?slot:-1,observed=A(64).map(x=>word(t,x,fail)),{goal,y,active}=observed[point];
+ let err=observed.filter(r=>r.y!=r.goal).length;
+ let coef=(j,k)=>{let [a,b]=factors(t,j);return digit(a,Math.floor(k/3))&digit(b,k%3)};
+ let mat=A(9).map(k=>xor(W.gates.map(({u},j)=>j!=fail&&coef(j,k)?u:0)));
+ $('panes').innerHTML=`<div class="pair"><section>
+ <h2>One class across ten slots</h2><div class="tools"><label>Type <select id="kind" onchange="t=+this.value;show()">${A(16).map(i=>opt(i,t,tag(i))).join('')}</select></label>
+ <button id="toggle" class="${omit?'wrong':''}" onclick="omit=!omit;show()">${omit?'Restore':'Omit'} slot ${slot}</button></div>
+ <p class="small">Each product takes the XOR of the selected a taps times the XOR of the selected d taps. Masks run from site 2 to site 0. Select a slot.</p>
+ ${table(['Slot','Point','a mask','d mask','Label','Fires'],W.gates.map(({slot:x,u},j)=>[j==slot,`<button onclick="slot=${j};show()">${j}</button>`,mask(x,4),...factors(t,j).map(v=>mask(v)),u,j==fail?'<span class="mark">out</span>':active.includes(j)?'yes':'·']),'site')}
+ <h3>Coefficients of aᵢ dⱼ</h3><div class="flow"><div>Slot ${slot} alone${matrix(A(9).map(k=>coef(slot,k)*g.u))}</div><div>After XOR${matrix(mat)}</div></div>
+ <p class="small">Rows i and columns j are sites 0–2. Values are six-bit labels in decimal. The target is ${row.c} on the diagonal and 0 elsewhere.</p>
+ </section><section><h2>All 64 tap patterns</h2>
+ <p>Rows encode a. Columns encode d. Select an input to see which slots fire. Both axes are three-bit masks in decimal.</p>
+ <div class="grid cube"><label>a∖d</label>${A(8).map(x=>`<label>${x}</label>`).join('')}${observed.map(({goal,y},x)=>`${x%8==0?'<label>'+Math.floor(x/8)+'</label>':''}<button title="a ${x>>3}, d ${x&7}, observed ${y}, required ${goal}" onclick="point=${x};show()" class="${goal!=y?'wrong':y?'one':'zero'} ${x==point?'sel':''}">${y}</button>`).join('')}</div>
+ <div class="chip ${err?'warn':''}"><b>${err} of 64 wrong</b> · a = ${mask(point>>3)}, d = ${mask(point&7)}<br>Firing slots &nbsp; ${active.join(', ')||'none'}<br>Observed ${y} &nbsp; / &nbsp; required ${goal}</div>
+ <p class="small">Light cells are zero. Teal cells carry the correct nonzero label. Rust marks any discrepancy. This is the local bilinear part before the sign correction and removal of other types.</p>
+ <h3>Connection to the route</h3>
+ <p>Sites ${3*t}–${3*t+2} · raw row mask ${row.raw} · retained mask ${row.h} · transformed target ${row.c}.</p>
+ <p class="small">Diagonal recovery masks over 11 slots &nbsp; ${row.diag.join(', ')}. On the loop, removing the extra slot leaves only two disjoint recoveries with these labels.</p>
+ <small>Data &nbsp; witness.json · fraction/witness.json</small>
+ </section></div>`}
+
+function classify(graph){
+ const V=idx(16,graph),missing=idx(15,~graph),B={};let pair;
+ for(let i of V){let h=W.rows[i].h;while(h){let k=31-Math.clz32(h);if(!B[k]){B[k]=h;break}h^=B[k]}}
+ for(let i of missing)for(let j of missing)if(j>i&&!pair&&new Set(W.rows[i].edge.concat(W.rows[j].edge)).size===4)pair=[i,j];
+ let g=Object.keys(B).length,k=V.length,s=[0,2,3,3,4,4,4][g],bad=!!(g==6&&digit(graph,15)&&!pair);
+ return {g,k,s,bad,pair,diag:s+Number(bad)}}
+function jump(k,strict){for(let i=0;i<65536;i++){let r=classify(i);if(k==r.k&&strict==r.bad){graph=i;show();return}}}
+function edges(){
+ let {g,k,s,bad,pair,diag}=classify(graph)
+ $('panes').innerHTML=`<div class="pair"><section>
+ <h2>Which types survive?</h2><p>Toggle a whole triple. Every active ordinary edge uses three independent sites. The loop adds three terminal-only sites.</p>
+ <div class="tools"><button onclick="graph=65535;show()">All 16 types</button><button onclick="graph=D.threshold.mask;show()">Smallest strict case</button><button onclick="graph=65535^1^512;show()">Remove 0–1 and 2–3</button></div>
+ <div class="edges">${A(16).map(i=>`<button aria-pressed="${!!digit(graph,i)}" class="${digit(graph,i)?'on':''}" onclick="graph^=1<<${i};show()">${tag(i)}</button>`).join('')}</div>
+ <div class="count"><span><b>${k*3}</b>sites</span><span><b>${g}</b>rank</span><span><b>+${s}</b>mixed</span><span><b>+${diag}</b>diagonal</span></div>
+ <div class="chip">${bad?'<b>Strict saving.</b> Triple rank six, a loop and no disjoint missing edges.':k?'<b>Stage prices agree.</b> '+(g<6?'Triple rank below six.':!digit(graph,15)?'Loop absent.':'A disjoint missing pair exists.'):'Empty subset for counting only.'}<br>First missing pair &nbsp; ${pair?pair.map(tag).join(' and '):'none'}</div>
+ <p>Edge mask ${graph} &nbsp; <code>${mask(graph,16)}</code></p>
+ <p class="small">Low bit is edge 0–1. High bit is the loop. Prices count products above the dimension floor for the sign stage with pure operands. Fully unrestricted depth is a separate question.</p>
+ <small>Match.md · threshold.json · subgraphs.csv</small></section>
+ <section><h2>All labeled subgraphs</h2><p>Select a nonzero count to open its first mask. Counts include one empty subset.</p>
+ ${table(['Types','Same price','Strict saving'],D.threshold.counts.map(([n,a,b])=>[k==n,n,...[a,b].map((z,i)=>z?`<button class="${i?'one':''}" style="padding:1px 9px" onclick="jump(${n},${!!i})">${f(z)}</button>`:'0')]))}
+ <h3>${f(D.threshold.strict)} strict cases in 65,536 masks</h3>
+ <p class="small">Exact counts, no sampling. A mask specifies a labeled edge set. Different masks may encode isomorphic graphs.</p></section></div>`}
+function plot(){
+ let x=r=>48+460*r/70,y=n=>258-228*n/14;
+ let axes=`<svg viewBox="0 0 540 308" role="img" aria-label="Excess products from zero to fourteen by rank from zero to seventy">${A(8).map(j=>`<path stroke="#dde6ea" d="M48 ${y(2*j)} H508"/><text class="tick" x="40" y="${y(2*j)+4}" text-anchor="end">${j*2}</text><text x="${x(j*10)}" y="277" class="tick" text-anchor="middle">${j*10}</text>`).join('')}
+ <path stroke="#526a77" fill="none" d="M48 30V258H508"/><text class="tick" x="48" y="16">Excess products</text><text class="tick" x="278" y="300" text-anchor="middle">Rank of triple types</text>`;
+ return axes+D.grow.map(([t,r],i)=>`<g><title>Rank ${r}, mixed ${t}, diagonal ${t+1}</title><circle cx="${x(r)}" cy="${y(t)}" r="5" fill="#006660"/><rect x="${x(r)-4}" y="${y(t+1)-4}" width="8" height="8" fill="#a34402"/>${grow==i?`<rect x="${x(r)-9}" y="${y(t+1)-9}" width="18" height="${y(t)-y(t+1)+18}" stroke="#18364a" fill="none"/>`:''}</g>`).join('')+'</svg>'}
+function bill(){
+ let [t,r,m,b,o,n,c,a,d,l,z]=D.grow[grow],B=W.bill
+ $('panes').innerHTML=`<div class="pair"><section><h2>One product on a large bill</h2><p>Full 48-site fixture. The table uses exact integers because the gap is too small to resolve on a proportional chart.</p>
+ ${table(['Contribution','Products'],[[0,'Pure tensors beyond taps and unit',f(B.prefix)],[0,'Mixed sign stage','10'],[0,'Remaining quotient products',f(B.tail)],[1,'Mixed construction',f(B.L+4)],[0,'Best diagonal construction',f(B.L+5)]])}
+ <div class="chip"><b>Unrestricted optimum</b><br>${f(B.L+3)} or ${f(B.L+4)} products. A lower bill would require higher-degree terms on at least two triple axes through each six-cell anchor.</div>
+ <h3>Exact basis count by support size</h3>
+ <div class="scroll">${table(['Sites','Supports','Pure','Full'],A(7).map(j=>[0,j,f(B.sites[j]),f(B.pure[j]),f(B.W[j])]))}</div>
+ <p>Span ${f(B.B)} · 192 taps · one unit<br>Dimension floor L = ${f(B.L)} products</p>
+ <p class="small">The native Joint test executes 1,781 products on 2,881 rows, including a two-turn future. The full bill follows from the formula, without executing every output.</p>
+ <small>witness.json · native.json · polar/POLAR.md</small></section>
+ <section><h2>Growing rank, same one-slot advantage</h2>
+ <span class="a">● Mixed stage optimum</span> &nbsp; <span class="b">■ Diagonal optimum</span>
+ ${plot()}<label>Inspect <select onchange="grow=+this.value;show()">${D.grow.map(([t,r],i)=>opt(i,grow,'t = '+t+', rank '+r)).join('')}</select></label>
+ <p>${n} triple types · ${m} sites · ${f(o)} swaps · ${f(b)} encoded bits</p>
+ ${table(['Quantity','Value'],[[1,'Mixed slots',l],[0,'Diagonal slots',z],[0,'Directions required in forced span',a],[0,'Available dimension',d]])}
+ <p class="small">${a>d?'More independent directions would be required than fit in the forced subspace.':'At t = 4 the dimension test ties. A common line would require at least seven coordinates.'} The plotted points are the nine exact route replays. The construction is proved for every integer t ≥ 4. No unrestricted minimum is extrapolated.</p>
+ <small>layers/grow.log · layers/README.md</small></section></div>`}
+function sizes(){
+ let [k,g,r,m,b,o,t,z]=D.sizes[pick],v=i=>i*(i-1)/2,colors=['#440154','#481f70','#443983','#3b528b','#31688e','#287d8e','#21918c','#20a486','#35b779','#5ec962','#90d743','#c8e020','#fde725']
+ $('panes').innerHTML=`<div class="pair wide"><section>
+ <h2>How many triples fit beside one large class?</h2>
+ <p>Rows give the largest multiplicity k. Columns give the number g of independent types with at least three sites, including the large one. Each star also has a pair and a singleton.</p>
+ <div class="scroll"><div class="heat grid"><label>k∖g</label>${A(22).map(i=>`<label>${i+1}</label>`).join('')}${D.sizes.map(([a,h,r,m,b,o,u],i)=>`${h==1?'<label>'+a+'</label>':''}<button title="k ${a}, g ${h}, excess ${u}" style="background:${colors[u-2]};color:${u>7?'#051525':'white'}" class="${i==pick?'sel':''}" onclick="pick=${i};show()">${u}</button>`).join('')}</div></div>
+ <p class="small">Each square is one literal route. Numbers and color show the exact excess in products for both the bilinear and diagonal stages. Dark to light spans 2 to 14. Scroll horizontally on small screens.</p>
+ <h3>Where the bound applies</h3>
+ <p>On these stars the minimum t is the first integer at least k − 1 with C(t,2) − C(k−1,2) ≥ g − 1. A product may select any XOR of a taps and any XOR of d taps. All previously charged pure tensors can correct its output.</p>
+ <small>Minors.md · sizes.json · minors.log</small></section>
+ <section><h2>Selected star</h2><div class="count"><span><b>${k}</b>largest class</span><span><b>${g}</b>heavy types</span></div>
+ <div class="chip"><b>${t} extra products</b> · ${r+t} slots<br>Capacity ${z} heavy types. ${t==k-1?'One fewer violates t ≥ k − 1.':'One fewer fits only '+(1+v(t-1)-v(k-1))+'.'}</div>
+ ${table(['Source','Count'],[[0,'Sites',m],[0,'Rank',r],[0,'Swaps',f(o)],[0,'Route bits',f(b)],[0,'Taps',4*m]])}
+ <p>${g<=k?'The one-class or slice bound also pins the unrestricted price here.':'The stage lower bound alone does not determine the fully unrestricted optimum.'}</p>
+ <p class="small">This independent family has a diagonal optimum in the displayed stage. Dependence between the targets matters in the six-vertex example.</p></section></div>`}
+$('file').innerHTML=Object.keys(D).map(k=>`<option>${k}</option>`).join('')
+function raw(){$('source').textContent=JSON.stringify(D[$('file').value],null,2)}
+function downloadData(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D[$('file').value])],{type:'application/json'}));a.download=$('file').value+'.json';a.click();URL.revokeObjectURL(a.href)}
+show()
+</script></body></html>
