@@ -1,0 +1,22 @@
+model Occurrence { case 5 }
+read row0 = [224,224,224,224,224]
+read row1 = [208,208,208,208,208]
+read row2 = [176,176,176,176,176]
+read row3 = [112,112,112,112,112]
+read row4 = [14,14,14,14,14]
+read row5 = [13,13,13,13,13]
+read row6 = [11,11,11,11,11]
+read row7 = [7,7,7,7,7]
+read acted = [0,1,1,1,1]
+read depart = [0,0,1,1,1]
+read prior = [0,1,0,1,1]
+read first = [0,0,1,0,0]
+read forbidden = [0,0,0,1,1]
+prove covers([row0,row1,row2,row3,row4,row5,row6,row7],acted)
+prove covers([row0,row1,row2,row3,row4,row5,row6,row7],first)
+prove covers([depart],first)
+prove force(depart,1,first,1)
+prove force(depart,1,first,0)
+refute derive([depart,forbidden],first)
+prove covers([forbidden],first)
+refute derive([depart,prior],first)

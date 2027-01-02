@@ -1,0 +1,444 @@
+model Fan { port [p0,p1,p2,p3,p4,p5,p6,p7] compare = [224,208,176,112,14,13,11,7] }
+line actualpair = line(p0,p5)
+read nil = [0]
+read zero = [0,0,0,0,0,0,0,0]
+case one0 = [p0]
+case one1 = [p1]
+case one2 = [p2]
+case one3 = [p3]
+case one4 = [p4]
+case one5 = [p5]
+case one6 = [p6]
+case one7 = [p7]
+case fan0 = [p0,p1,p2,p3,p4,turn(p0,p5),p6,p7]
+read r0_0 = [0,0,0,0,0,1,1,1]
+read r0_1 = [0,0,0,0,1,0,1,1]
+read r0_2 = [0,0,0,0,1,1,0,1]
+read r0_3 = [0,0,0,0,1,1,1,0]
+read r0_4 = [0,1,1,1,0,0,0,0]
+read r0_5 = [1,0,1,1,0,0,1,1]
+read r0_6 = [1,1,0,1,0,1,0,0]
+read r0_7 = [1,1,1,0,0,1,0,0]
+case fan1 = [p0,p1,p2,p3,p4,p5,turn(p0,p6),p7]
+read r1_0 = [0,0,0,0,0,1,1,1]
+read r1_1 = [0,0,0,0,1,0,1,1]
+read r1_2 = [0,0,0,0,1,1,0,1]
+read r1_3 = [0,0,0,0,1,1,1,0]
+read r1_4 = [0,1,1,1,0,0,0,0]
+read r1_5 = [1,0,1,1,0,0,1,0]
+read r1_6 = [1,1,0,1,0,1,0,1]
+read r1_7 = [1,1,1,0,0,0,1,0]
+case fan2 = [p0,p1,p2,p3,p4,p5,p6,turn(p0,p7)]
+read r2_0 = [0,0,0,0,0,1,1,1]
+read r2_1 = [0,0,0,0,1,0,1,1]
+read r2_2 = [0,0,0,0,1,1,0,1]
+read r2_3 = [0,0,0,0,1,1,1,0]
+read r2_4 = [0,1,1,1,0,0,0,0]
+read r2_5 = [1,0,1,1,0,0,0,1]
+read r2_6 = [1,1,0,1,0,0,0,1]
+read r2_7 = [1,1,1,0,0,1,1,0]
+case fan3 = [p0,p1,p2,p3,turn(p1,p4),p5,p6,p7]
+read r3_0 = [0,0,0,0,0,1,1,1]
+read r3_1 = [0,0,0,0,1,0,1,1]
+read r3_2 = [0,0,0,0,1,1,0,1]
+read r3_3 = [0,0,0,0,1,1,1,0]
+read r3_4 = [0,1,1,1,0,0,1,1]
+read r3_5 = [1,0,1,1,0,0,0,0]
+read r3_6 = [1,1,0,1,1,0,0,0]
+read r3_7 = [1,1,1,0,1,0,0,0]
+case fan4 = [p0,p1,p2,p3,p4,p5,turn(p1,p6),p7]
+read r4_0 = [0,0,0,0,0,1,1,1]
+read r4_1 = [0,0,0,0,1,0,1,1]
+read r4_2 = [0,0,0,0,1,1,0,1]
+read r4_3 = [0,0,0,0,1,1,1,0]
+read r4_4 = [0,1,1,1,0,0,1,0]
+read r4_5 = [1,0,1,1,0,0,0,0]
+read r4_6 = [1,1,0,1,1,0,0,1]
+read r4_7 = [1,1,1,0,0,0,1,0]
+case fan5 = [p0,p1,p2,p3,p4,p5,p6,turn(p1,p7)]
+read r5_0 = [0,0,0,0,0,1,1,1]
+read r5_1 = [0,0,0,0,1,0,1,1]
+read r5_2 = [0,0,0,0,1,1,0,1]
+read r5_3 = [0,0,0,0,1,1,1,0]
+read r5_4 = [0,1,1,1,0,0,0,1]
+read r5_5 = [1,0,1,1,0,0,0,0]
+read r5_6 = [1,1,0,1,0,0,0,1]
+read r5_7 = [1,1,1,0,1,0,1,0]
+case fan6 = [p0,p1,p2,p3,turn(p2,p4),p5,p6,p7]
+read r6_0 = [0,0,0,0,0,1,1,1]
+read r6_1 = [0,0,0,0,1,0,1,1]
+read r6_2 = [0,0,0,0,1,1,0,1]
+read r6_3 = [0,0,0,0,1,1,1,0]
+read r6_4 = [0,1,1,1,0,1,0,1]
+read r6_5 = [1,0,1,1,1,0,0,0]
+read r6_6 = [1,1,0,1,0,0,0,0]
+read r6_7 = [1,1,1,0,1,0,0,0]
+case fan7 = [p0,p1,p2,p3,p4,turn(p2,p5),p6,p7]
+read r7_0 = [0,0,0,0,0,1,1,1]
+read r7_1 = [0,0,0,0,1,0,1,1]
+read r7_2 = [0,0,0,0,1,1,0,1]
+read r7_3 = [0,0,0,0,1,1,1,0]
+read r7_4 = [0,1,1,1,0,1,0,0]
+read r7_5 = [1,0,1,1,1,0,0,1]
+read r7_6 = [1,1,0,1,0,0,0,0]
+read r7_7 = [1,1,1,0,0,1,0,0]
+case fan8 = [p0,p1,p2,p3,p4,p5,p6,turn(p2,p7)]
+read r8_0 = [0,0,0,0,0,1,1,1]
+read r8_1 = [0,0,0,0,1,0,1,1]
+read r8_2 = [0,0,0,0,1,1,0,1]
+read r8_3 = [0,0,0,0,1,1,1,0]
+read r8_4 = [0,1,1,1,0,0,0,1]
+read r8_5 = [1,0,1,1,0,0,0,1]
+read r8_6 = [1,1,0,1,0,0,0,0]
+read r8_7 = [1,1,1,0,1,1,0,0]
+case fan9 = [p0,p1,p2,p3,turn(p3,p4),p5,p6,p7]
+read r9_0 = [0,0,0,0,0,1,1,1]
+read r9_1 = [0,0,0,0,1,0,1,1]
+read r9_2 = [0,0,0,0,1,1,0,1]
+read r9_3 = [0,0,0,0,1,1,1,0]
+read r9_4 = [0,1,1,1,0,1,1,0]
+read r9_5 = [1,0,1,1,1,0,0,0]
+read r9_6 = [1,1,0,1,1,0,0,0]
+read r9_7 = [1,1,1,0,0,0,0,0]
+case fan10 = [p0,p1,p2,p3,p4,turn(p3,p5),p6,p7]
+read r10_0 = [0,0,0,0,0,1,1,1]
+read r10_1 = [0,0,0,0,1,0,1,1]
+read r10_2 = [0,0,0,0,1,1,0,1]
+read r10_3 = [0,0,0,0,1,1,1,0]
+read r10_4 = [0,1,1,1,0,1,0,0]
+read r10_5 = [1,0,1,1,1,0,1,0]
+read r10_6 = [1,1,0,1,0,1,0,0]
+read r10_7 = [1,1,1,0,0,0,0,0]
+case fan11 = [p0,p1,p2,p3,p4,p5,turn(p3,p6),p7]
+read r11_0 = [0,0,0,0,0,1,1,1]
+read r11_1 = [0,0,0,0,1,0,1,1]
+read r11_2 = [0,0,0,0,1,1,0,1]
+read r11_3 = [0,0,0,0,1,1,1,0]
+read r11_4 = [0,1,1,1,0,0,1,0]
+read r11_5 = [1,0,1,1,0,0,1,0]
+read r11_6 = [1,1,0,1,1,1,0,0]
+read r11_7 = [1,1,1,0,0,0,0,0]
+case fan12 = [p0,turn(p4,p1),p2,p3,p4,p5,p6,p7]
+read r12_0 = [0,0,0,0,0,1,1,1]
+read r12_1 = [0,0,1,1,1,0,1,1]
+read r12_2 = [0,1,0,0,1,1,0,1]
+read r12_3 = [0,1,0,0,1,1,1,0]
+read r12_4 = [0,1,1,1,0,0,0,0]
+read r12_5 = [1,0,1,1,0,0,0,0]
+read r12_6 = [1,1,0,1,0,0,0,0]
+read r12_7 = [1,1,1,0,0,0,0,0]
+case fan13 = [p0,p1,turn(p4,p2),p3,p4,p5,p6,p7]
+read r13_0 = [0,0,0,0,0,1,1,1]
+read r13_1 = [0,0,1,0,1,0,1,1]
+read r13_2 = [0,1,0,1,1,1,0,1]
+read r13_3 = [0,0,1,0,1,1,1,0]
+read r13_4 = [0,1,1,1,0,0,0,0]
+read r13_5 = [1,0,1,1,0,0,0,0]
+read r13_6 = [1,1,0,1,0,0,0,0]
+read r13_7 = [1,1,1,0,0,0,0,0]
+case fan14 = [p0,p1,p2,turn(p4,p3),p4,p5,p6,p7]
+read r14_0 = [0,0,0,0,0,1,1,1]
+read r14_1 = [0,0,0,1,1,0,1,1]
+read r14_2 = [0,0,0,1,1,1,0,1]
+read r14_3 = [0,1,1,0,1,1,1,0]
+read r14_4 = [0,1,1,1,0,0,0,0]
+read r14_5 = [1,0,1,1,0,0,0,0]
+read r14_6 = [1,1,0,1,0,0,0,0]
+read r14_7 = [1,1,1,0,0,0,0,0]
+case fan15 = [turn(p5,p0),p1,p2,p3,p4,p5,p6,p7]
+read r15_0 = [0,0,1,1,0,1,1,1]
+read r15_1 = [0,0,0,0,1,0,1,1]
+read r15_2 = [1,0,0,0,1,1,0,1]
+read r15_3 = [1,0,0,0,1,1,1,0]
+read r15_4 = [0,1,1,1,0,0,0,0]
+read r15_5 = [1,0,1,1,0,0,0,0]
+read r15_6 = [1,1,0,1,0,0,0,0]
+read r15_7 = [1,1,1,0,0,0,0,0]
+case fan16 = [p0,p1,turn(p5,p2),p3,p4,p5,p6,p7]
+read r16_0 = [0,0,1,0,0,1,1,1]
+read r16_1 = [0,0,0,0,1,0,1,1]
+read r16_2 = [1,0,0,1,1,1,0,1]
+read r16_3 = [0,0,1,0,1,1,1,0]
+read r16_4 = [0,1,1,1,0,0,0,0]
+read r16_5 = [1,0,1,1,0,0,0,0]
+read r16_6 = [1,1,0,1,0,0,0,0]
+read r16_7 = [1,1,1,0,0,0,0,0]
+case fan17 = [p0,p1,p2,turn(p5,p3),p4,p5,p6,p7]
+read r17_0 = [0,0,0,1,0,1,1,1]
+read r17_1 = [0,0,0,0,1,0,1,1]
+read r17_2 = [0,0,0,1,1,1,0,1]
+read r17_3 = [1,0,1,0,1,1,1,0]
+read r17_4 = [0,1,1,1,0,0,0,0]
+read r17_5 = [1,0,1,1,0,0,0,0]
+read r17_6 = [1,1,0,1,0,0,0,0]
+read r17_7 = [1,1,1,0,0,0,0,0]
+case fan18 = [turn(p6,p0),p1,p2,p3,p4,p5,p6,p7]
+read r18_0 = [0,1,0,1,0,1,1,1]
+read r18_1 = [1,0,0,0,1,0,1,1]
+read r18_2 = [0,0,0,0,1,1,0,1]
+read r18_3 = [1,0,0,0,1,1,1,0]
+read r18_4 = [0,1,1,1,0,0,0,0]
+read r18_5 = [1,0,1,1,0,0,0,0]
+read r18_6 = [1,1,0,1,0,0,0,0]
+read r18_7 = [1,1,1,0,0,0,0,0]
+case fan19 = [p0,turn(p6,p1),p2,p3,p4,p5,p6,p7]
+read r19_0 = [0,1,0,0,0,1,1,1]
+read r19_1 = [1,0,0,1,1,0,1,1]
+read r19_2 = [0,0,0,0,1,1,0,1]
+read r19_3 = [0,1,0,0,1,1,1,0]
+read r19_4 = [0,1,1,1,0,0,0,0]
+read r19_5 = [1,0,1,1,0,0,0,0]
+read r19_6 = [1,1,0,1,0,0,0,0]
+read r19_7 = [1,1,1,0,0,0,0,0]
+case fan20 = [p0,p1,p2,turn(p6,p3),p4,p5,p6,p7]
+read r20_0 = [0,0,0,1,0,1,1,1]
+read r20_1 = [0,0,0,1,1,0,1,1]
+read r20_2 = [0,0,0,0,1,1,0,1]
+read r20_3 = [1,1,0,0,1,1,1,0]
+read r20_4 = [0,1,1,1,0,0,0,0]
+read r20_5 = [1,0,1,1,0,0,0,0]
+read r20_6 = [1,1,0,1,0,0,0,0]
+read r20_7 = [1,1,1,0,0,0,0,0]
+case fan21 = [turn(p7,p0),p1,p2,p3,p4,p5,p6,p7]
+read r21_0 = [0,1,1,0,0,1,1,1]
+read r21_1 = [1,0,0,0,1,0,1,1]
+read r21_2 = [1,0,0,0,1,1,0,1]
+read r21_3 = [0,0,0,0,1,1,1,0]
+read r21_4 = [0,1,1,1,0,0,0,0]
+read r21_5 = [1,0,1,1,0,0,0,0]
+read r21_6 = [1,1,0,1,0,0,0,0]
+read r21_7 = [1,1,1,0,0,0,0,0]
+case fan22 = [p0,turn(p7,p1),p2,p3,p4,p5,p6,p7]
+read r22_0 = [0,1,0,0,0,1,1,1]
+read r22_1 = [1,0,1,0,1,0,1,1]
+read r22_2 = [0,1,0,0,1,1,0,1]
+read r22_3 = [0,0,0,0,1,1,1,0]
+read r22_4 = [0,1,1,1,0,0,0,0]
+read r22_5 = [1,0,1,1,0,0,0,0]
+read r22_6 = [1,1,0,1,0,0,0,0]
+read r22_7 = [1,1,1,0,0,0,0,0]
+case fan23 = [p0,p1,turn(p7,p2),p3,p4,p5,p6,p7]
+read r23_0 = [0,0,1,0,0,1,1,1]
+read r23_1 = [0,0,1,0,1,0,1,1]
+read r23_2 = [1,1,0,0,1,1,0,1]
+read r23_3 = [0,0,0,0,1,1,1,0]
+read r23_4 = [0,1,1,1,0,0,0,0]
+read r23_5 = [1,0,1,1,0,0,0,0]
+read r23_6 = [1,1,0,1,0,0,0,0]
+read r23_7 = [1,1,1,0,0,0,0,0]
+refute force(nil,0,compare(p0,one5),1)
+refute force(zero,0,other(compare(p0,fan0),r0_0),0)
+refute force(zero,0,other(compare(p1,fan0),r0_1),0)
+refute force(zero,0,other(compare(p2,fan0),r0_2),0)
+refute force(zero,0,other(compare(p3,fan0),r0_3),0)
+refute force(zero,0,other(compare(p4,fan0),r0_4),0)
+refute force(zero,0,other(compare(turn(p0,p5),fan0),r0_5),0)
+refute force(zero,0,other(compare(p6,fan0),r0_6),0)
+refute force(zero,0,other(compare(p7,fan0),r0_7),0)
+refute force(nil,0,compare(p0,one6),1)
+refute force(zero,0,other(compare(p0,fan1),r1_0),0)
+refute force(zero,0,other(compare(p1,fan1),r1_1),0)
+refute force(zero,0,other(compare(p2,fan1),r1_2),0)
+refute force(zero,0,other(compare(p3,fan1),r1_3),0)
+refute force(zero,0,other(compare(p4,fan1),r1_4),0)
+refute force(zero,0,other(compare(p5,fan1),r1_5),0)
+refute force(zero,0,other(compare(turn(p0,p6),fan1),r1_6),0)
+refute force(zero,0,other(compare(p7,fan1),r1_7),0)
+refute force(nil,0,compare(p0,one7),1)
+refute force(zero,0,other(compare(p0,fan2),r2_0),0)
+refute force(zero,0,other(compare(p1,fan2),r2_1),0)
+refute force(zero,0,other(compare(p2,fan2),r2_2),0)
+refute force(zero,0,other(compare(p3,fan2),r2_3),0)
+refute force(zero,0,other(compare(p4,fan2),r2_4),0)
+refute force(zero,0,other(compare(p5,fan2),r2_5),0)
+refute force(zero,0,other(compare(p6,fan2),r2_6),0)
+refute force(zero,0,other(compare(turn(p0,p7),fan2),r2_7),0)
+refute force(nil,0,compare(p1,one4),1)
+refute force(zero,0,other(compare(p0,fan3),r3_0),0)
+refute force(zero,0,other(compare(p1,fan3),r3_1),0)
+refute force(zero,0,other(compare(p2,fan3),r3_2),0)
+refute force(zero,0,other(compare(p3,fan3),r3_3),0)
+refute force(zero,0,other(compare(turn(p1,p4),fan3),r3_4),0)
+refute force(zero,0,other(compare(p5,fan3),r3_5),0)
+refute force(zero,0,other(compare(p6,fan3),r3_6),0)
+refute force(zero,0,other(compare(p7,fan3),r3_7),0)
+refute force(nil,0,compare(p1,one6),1)
+refute force(zero,0,other(compare(p0,fan4),r4_0),0)
+refute force(zero,0,other(compare(p1,fan4),r4_1),0)
+refute force(zero,0,other(compare(p2,fan4),r4_2),0)
+refute force(zero,0,other(compare(p3,fan4),r4_3),0)
+refute force(zero,0,other(compare(p4,fan4),r4_4),0)
+refute force(zero,0,other(compare(p5,fan4),r4_5),0)
+refute force(zero,0,other(compare(turn(p1,p6),fan4),r4_6),0)
+refute force(zero,0,other(compare(p7,fan4),r4_7),0)
+refute force(nil,0,compare(p1,one7),1)
+refute force(zero,0,other(compare(p0,fan5),r5_0),0)
+refute force(zero,0,other(compare(p1,fan5),r5_1),0)
+refute force(zero,0,other(compare(p2,fan5),r5_2),0)
+refute force(zero,0,other(compare(p3,fan5),r5_3),0)
+refute force(zero,0,other(compare(p4,fan5),r5_4),0)
+refute force(zero,0,other(compare(p5,fan5),r5_5),0)
+refute force(zero,0,other(compare(p6,fan5),r5_6),0)
+refute force(zero,0,other(compare(turn(p1,p7),fan5),r5_7),0)
+refute force(nil,0,compare(p2,one4),1)
+refute force(zero,0,other(compare(p0,fan6),r6_0),0)
+refute force(zero,0,other(compare(p1,fan6),r6_1),0)
+refute force(zero,0,other(compare(p2,fan6),r6_2),0)
+refute force(zero,0,other(compare(p3,fan6),r6_3),0)
+refute force(zero,0,other(compare(turn(p2,p4),fan6),r6_4),0)
+refute force(zero,0,other(compare(p5,fan6),r6_5),0)
+refute force(zero,0,other(compare(p6,fan6),r6_6),0)
+refute force(zero,0,other(compare(p7,fan6),r6_7),0)
+refute force(nil,0,compare(p2,one5),1)
+refute force(zero,0,other(compare(p0,fan7),r7_0),0)
+refute force(zero,0,other(compare(p1,fan7),r7_1),0)
+refute force(zero,0,other(compare(p2,fan7),r7_2),0)
+refute force(zero,0,other(compare(p3,fan7),r7_3),0)
+refute force(zero,0,other(compare(p4,fan7),r7_4),0)
+refute force(zero,0,other(compare(turn(p2,p5),fan7),r7_5),0)
+refute force(zero,0,other(compare(p6,fan7),r7_6),0)
+refute force(zero,0,other(compare(p7,fan7),r7_7),0)
+refute force(nil,0,compare(p2,one7),1)
+refute force(zero,0,other(compare(p0,fan8),r8_0),0)
+refute force(zero,0,other(compare(p1,fan8),r8_1),0)
+refute force(zero,0,other(compare(p2,fan8),r8_2),0)
+refute force(zero,0,other(compare(p3,fan8),r8_3),0)
+refute force(zero,0,other(compare(p4,fan8),r8_4),0)
+refute force(zero,0,other(compare(p5,fan8),r8_5),0)
+refute force(zero,0,other(compare(p6,fan8),r8_6),0)
+refute force(zero,0,other(compare(turn(p2,p7),fan8),r8_7),0)
+refute force(nil,0,compare(p3,one4),1)
+refute force(zero,0,other(compare(p0,fan9),r9_0),0)
+refute force(zero,0,other(compare(p1,fan9),r9_1),0)
+refute force(zero,0,other(compare(p2,fan9),r9_2),0)
+refute force(zero,0,other(compare(p3,fan9),r9_3),0)
+refute force(zero,0,other(compare(turn(p3,p4),fan9),r9_4),0)
+refute force(zero,0,other(compare(p5,fan9),r9_5),0)
+refute force(zero,0,other(compare(p6,fan9),r9_6),0)
+refute force(zero,0,other(compare(p7,fan9),r9_7),0)
+refute force(nil,0,compare(p3,one5),1)
+refute force(zero,0,other(compare(p0,fan10),r10_0),0)
+refute force(zero,0,other(compare(p1,fan10),r10_1),0)
+refute force(zero,0,other(compare(p2,fan10),r10_2),0)
+refute force(zero,0,other(compare(p3,fan10),r10_3),0)
+refute force(zero,0,other(compare(p4,fan10),r10_4),0)
+refute force(zero,0,other(compare(turn(p3,p5),fan10),r10_5),0)
+refute force(zero,0,other(compare(p6,fan10),r10_6),0)
+refute force(zero,0,other(compare(p7,fan10),r10_7),0)
+refute force(nil,0,compare(p3,one6),1)
+refute force(zero,0,other(compare(p0,fan11),r11_0),0)
+refute force(zero,0,other(compare(p1,fan11),r11_1),0)
+refute force(zero,0,other(compare(p2,fan11),r11_2),0)
+refute force(zero,0,other(compare(p3,fan11),r11_3),0)
+refute force(zero,0,other(compare(p4,fan11),r11_4),0)
+refute force(zero,0,other(compare(p5,fan11),r11_5),0)
+refute force(zero,0,other(compare(turn(p3,p6),fan11),r11_6),0)
+refute force(zero,0,other(compare(p7,fan11),r11_7),0)
+refute force(nil,0,compare(p4,one1),1)
+refute force(zero,0,other(compare(p0,fan12),r12_0),0)
+refute force(zero,0,other(compare(turn(p4,p1),fan12),r12_1),0)
+refute force(zero,0,other(compare(p2,fan12),r12_2),0)
+refute force(zero,0,other(compare(p3,fan12),r12_3),0)
+refute force(zero,0,other(compare(p4,fan12),r12_4),0)
+refute force(zero,0,other(compare(p5,fan12),r12_5),0)
+refute force(zero,0,other(compare(p6,fan12),r12_6),0)
+refute force(zero,0,other(compare(p7,fan12),r12_7),0)
+refute force(nil,0,compare(p4,one2),1)
+refute force(zero,0,other(compare(p0,fan13),r13_0),0)
+refute force(zero,0,other(compare(p1,fan13),r13_1),0)
+refute force(zero,0,other(compare(turn(p4,p2),fan13),r13_2),0)
+refute force(zero,0,other(compare(p3,fan13),r13_3),0)
+refute force(zero,0,other(compare(p4,fan13),r13_4),0)
+refute force(zero,0,other(compare(p5,fan13),r13_5),0)
+refute force(zero,0,other(compare(p6,fan13),r13_6),0)
+refute force(zero,0,other(compare(p7,fan13),r13_7),0)
+refute force(nil,0,compare(p4,one3),1)
+refute force(zero,0,other(compare(p0,fan14),r14_0),0)
+refute force(zero,0,other(compare(p1,fan14),r14_1),0)
+refute force(zero,0,other(compare(p2,fan14),r14_2),0)
+refute force(zero,0,other(compare(turn(p4,p3),fan14),r14_3),0)
+refute force(zero,0,other(compare(p4,fan14),r14_4),0)
+refute force(zero,0,other(compare(p5,fan14),r14_5),0)
+refute force(zero,0,other(compare(p6,fan14),r14_6),0)
+refute force(zero,0,other(compare(p7,fan14),r14_7),0)
+refute force(nil,0,compare(p5,one0),1)
+refute force(zero,0,other(compare(turn(p5,p0),fan15),r15_0),0)
+refute force(zero,0,other(compare(p1,fan15),r15_1),0)
+refute force(zero,0,other(compare(p2,fan15),r15_2),0)
+refute force(zero,0,other(compare(p3,fan15),r15_3),0)
+refute force(zero,0,other(compare(p4,fan15),r15_4),0)
+refute force(zero,0,other(compare(p5,fan15),r15_5),0)
+refute force(zero,0,other(compare(p6,fan15),r15_6),0)
+refute force(zero,0,other(compare(p7,fan15),r15_7),0)
+refute force(nil,0,compare(p5,one2),1)
+refute force(zero,0,other(compare(p0,fan16),r16_0),0)
+refute force(zero,0,other(compare(p1,fan16),r16_1),0)
+refute force(zero,0,other(compare(turn(p5,p2),fan16),r16_2),0)
+refute force(zero,0,other(compare(p3,fan16),r16_3),0)
+refute force(zero,0,other(compare(p4,fan16),r16_4),0)
+refute force(zero,0,other(compare(p5,fan16),r16_5),0)
+refute force(zero,0,other(compare(p6,fan16),r16_6),0)
+refute force(zero,0,other(compare(p7,fan16),r16_7),0)
+refute force(nil,0,compare(p5,one3),1)
+refute force(zero,0,other(compare(p0,fan17),r17_0),0)
+refute force(zero,0,other(compare(p1,fan17),r17_1),0)
+refute force(zero,0,other(compare(p2,fan17),r17_2),0)
+refute force(zero,0,other(compare(turn(p5,p3),fan17),r17_3),0)
+refute force(zero,0,other(compare(p4,fan17),r17_4),0)
+refute force(zero,0,other(compare(p5,fan17),r17_5),0)
+refute force(zero,0,other(compare(p6,fan17),r17_6),0)
+refute force(zero,0,other(compare(p7,fan17),r17_7),0)
+refute force(nil,0,compare(p6,one0),1)
+refute force(zero,0,other(compare(turn(p6,p0),fan18),r18_0),0)
+refute force(zero,0,other(compare(p1,fan18),r18_1),0)
+refute force(zero,0,other(compare(p2,fan18),r18_2),0)
+refute force(zero,0,other(compare(p3,fan18),r18_3),0)
+refute force(zero,0,other(compare(p4,fan18),r18_4),0)
+refute force(zero,0,other(compare(p5,fan18),r18_5),0)
+refute force(zero,0,other(compare(p6,fan18),r18_6),0)
+refute force(zero,0,other(compare(p7,fan18),r18_7),0)
+refute force(nil,0,compare(p6,one1),1)
+refute force(zero,0,other(compare(p0,fan19),r19_0),0)
+refute force(zero,0,other(compare(turn(p6,p1),fan19),r19_1),0)
+refute force(zero,0,other(compare(p2,fan19),r19_2),0)
+refute force(zero,0,other(compare(p3,fan19),r19_3),0)
+refute force(zero,0,other(compare(p4,fan19),r19_4),0)
+refute force(zero,0,other(compare(p5,fan19),r19_5),0)
+refute force(zero,0,other(compare(p6,fan19),r19_6),0)
+refute force(zero,0,other(compare(p7,fan19),r19_7),0)
+refute force(nil,0,compare(p6,one3),1)
+refute force(zero,0,other(compare(p0,fan20),r20_0),0)
+refute force(zero,0,other(compare(p1,fan20),r20_1),0)
+refute force(zero,0,other(compare(p2,fan20),r20_2),0)
+refute force(zero,0,other(compare(turn(p6,p3),fan20),r20_3),0)
+refute force(zero,0,other(compare(p4,fan20),r20_4),0)
+refute force(zero,0,other(compare(p5,fan20),r20_5),0)
+refute force(zero,0,other(compare(p6,fan20),r20_6),0)
+refute force(zero,0,other(compare(p7,fan20),r20_7),0)
+refute force(nil,0,compare(p7,one0),1)
+refute force(zero,0,other(compare(turn(p7,p0),fan21),r21_0),0)
+refute force(zero,0,other(compare(p1,fan21),r21_1),0)
+refute force(zero,0,other(compare(p2,fan21),r21_2),0)
+refute force(zero,0,other(compare(p3,fan21),r21_3),0)
+refute force(zero,0,other(compare(p4,fan21),r21_4),0)
+refute force(zero,0,other(compare(p5,fan21),r21_5),0)
+refute force(zero,0,other(compare(p6,fan21),r21_6),0)
+refute force(zero,0,other(compare(p7,fan21),r21_7),0)
+refute force(nil,0,compare(p7,one1),1)
+refute force(zero,0,other(compare(p0,fan22),r22_0),0)
+refute force(zero,0,other(compare(turn(p7,p1),fan22),r22_1),0)
+refute force(zero,0,other(compare(p2,fan22),r22_2),0)
+refute force(zero,0,other(compare(p3,fan22),r22_3),0)
+refute force(zero,0,other(compare(p4,fan22),r22_4),0)
+refute force(zero,0,other(compare(p5,fan22),r22_5),0)
+refute force(zero,0,other(compare(p6,fan22),r22_6),0)
+refute force(zero,0,other(compare(p7,fan22),r22_7),0)
+refute force(nil,0,compare(p7,one2),1)
+refute force(zero,0,other(compare(p0,fan23),r23_0),0)
+refute force(zero,0,other(compare(p1,fan23),r23_1),0)
+refute force(zero,0,other(compare(turn(p7,p2),fan23),r23_2),0)
+refute force(zero,0,other(compare(p3,fan23),r23_3),0)
+refute force(zero,0,other(compare(p4,fan23),r23_4),0)
+refute force(zero,0,other(compare(p5,fan23),r23_5),0)
+refute force(zero,0,other(compare(p6,fan23),r23_6),0)
+refute force(zero,0,other(compare(p7,fan23),r23_7),0)
