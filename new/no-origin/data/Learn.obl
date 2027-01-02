@@ -1,0 +1,30 @@
+model Learn { port [p0,p1,p2,p3,p4,p5] compare = [2,1,8,4,32,16] }
+line openpair = line(p0,p1)
+case target0 = [p2]
+case target1 = [other(p1,p2)]
+case target2 = [p2]
+case target3 = [other(p1,p2)]
+case target4 = [p2]
+case target5 = [other(p1,p2)]
+case target6 = [p2]
+case target7 = [other(p1,p2)]
+case before = [p2,other(p1,p2),p2,other(p1,p2),p2,other(p1,p2),p2,other(p1,p2)]
+case actors = [p4,p4,other(p1,p4),other(p1,p4),other(p3,p4),other(p3,p4),other(other(p1,p3),p4),other(other(p1,p3),p4)]
+case after = [turn(p4,p2),turn(p4,other(p1,p2)),turn(other(p1,p4),p2),turn(other(p1,p4),other(p1,p2)),turn(other(p3,p4),p2),turn(other(p3,p4),other(p1,p2)),turn(other(other(p1,p3),p4),p2),turn(other(other(p1,p3),p4),other(p1,p2))]
+read old = compare(p0,before)
+read cross = compare(p0,actors)
+read contact = [0,0,0,0,1,1,1,1]
+read fresh = compare(p0,after)
+read nil = [0]
+prove derive([old,cross,contact],fresh)
+refute covers([old,cross],fresh)
+refute covers([old,contact],fresh)
+refute covers([cross,contact],fresh)
+prove force(nil,0,compare(p4,target0),0)
+prove force(nil,0,compare(p4,target1),0)
+prove force(nil,0,compare(other(p1,p4),target2),0)
+prove force(nil,0,compare(other(p1,p4),target3),0)
+prove force(nil,0,compare(other(p3,p4),target4),1)
+prove force(nil,0,compare(other(p3,p4),target5),1)
+prove force(nil,0,compare(other(other(p1,p3),p4),target6),1)
+prove force(nil,0,compare(other(other(p1,p3),p4),target7),1)
