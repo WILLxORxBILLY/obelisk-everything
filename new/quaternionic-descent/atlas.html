@@ -59,6 +59,19 @@ footer{font-size:13px;margin-top:26px;color:#465f67}label{display:block;margin:1
 <button id="resetGauge">Restore calibration</button>
 <p class="line">Reversing the bypass flips all nine readings. Without a trusted bypass the two opposite answers can describe the same active-path channel.</p>
 </div></section>
+<section class="sheet" id="pure" hidden>
+<div><small>PURE REFERENCE &nbsp; / &nbsp; SIGNED EXPECTATIONS</small><h2>Two views of one state</h2>
+<div class="chips" id="views"></div>
+<div class="map" id="signs"></div>
+<div class="legend"><span class="pos">+⅓</span><span class="neg">−⅓</span><span class="empty">Identity = 1</span></div>
+<p>Rows and columns are masks of each cell. The entries give the expectation of the ordered basis unit at their XOR.</p>
+</div>
+<div><small>240 ORBITS × 256 TRANSLATIONS</small><h2>61,440 reference states</h2>
+<p>Apply a rotation to the reference. Each operation permutes all 135 signs. The 35 local signs already identify the whole state in this family.</p>
+<div id="ops" class="chips"></div><button id="back">Undo</button> <button id="home">Reset</button>
+<output id="score" aria-live="polite"></output>
+<p>Two turns by one actor restore the grades and change the frame. Four restore this state. The scalar spin sign is invisible to the density matrix.</p>
+<div class="line">Squared overlap with the seed<output id="overlap"></output>Nonzero overlap prevents certain discrimination from a single copy.</div></div></section>
 <footer>Offline calculation · ordered triangular section · all values recomputed locally. The lab models stipulated phase access. It does not observe a physical source.</footer>
 </main>
 <script>
@@ -70,8 +83,8 @@ function eta(a,b){let s=0;rows.forEach((r,i)=>{if(a>>i&1)s^=parity(b&((r&((1<<i)
 const B=(a,b)=>eta(a,b)^eta(b,a),q=a=>eta(a,a);
 function span(xs){let v=[0];for(let a of xs)v=v.concat(v.map(b=>a^b));return v.sort((a,b)=>a-b)}
 function button(el,title,fn,on){let b=document.createElement('button');b.textContent=title;b.onclick=fn;if(on!==undefined)b.setAttribute('aria-pressed',on);$(el).append(b);return b}
-const sections=['acq','ref','barsPanel'];
-['01  Acquisition','02  Reference','03  Cycle'].forEach((s,i)=>button('tabs',s,()=>sections.forEach((id,j)=>{$(id).hidden=i!==j;$('tabs').children[j].setAttribute('aria-pressed',i===j)}),i===0));
+const sections=['acq','ref','barsPanel','pure'];
+['01  Acquisition','02  Reference','03  Cycle','04  Pure frames'].forEach((s,i)=>button('tabs',s,()=>sections.forEach((id,j)=>{$(id).hidden=i!==j;$('tabs').children[j].setAttribute('aria-pressed',i===j)}),i===0));
 const A=span([1,2,6,33]),C=span([9,18,97,134]),r=A.filter(q),c=C.filter(q),local=new Set(A.filter(x=>!q(x)).flatMap(x=>C.filter(y=>!q(y)).map(y=>x^y)));
 let enabled=new Set(S),picked=25;
 const witnesses={};
@@ -134,4 +147,30 @@ function cycle(){
  $('answer').textContent='Oriented product '+(sign?'−1':'+1')+' · '+flips.size+' pair flips';
 }
 cycle();
+const bitmap=0x6910b08288e01000a4484420868b8234c908865927c48c421ad8a04004140000n;
+const symmetric=V.filter(x=>x&&!q(x)),seed=V.map(x=>Number((bitmap>>BigInt(x))&1n));
+let historyFrames=[seed],hiddenView=false;
+function statePanel(){
+ const f=historyFrames.at(-1),u=hiddenView?r:A.filter(x=>!q(x)),v=hiddenView?c:C.filter(x=>!q(x));
+ const grid=$('signs');grid.replaceChildren();grid.style.gridTemplateColumns='repeat('+(1+v.length)+',1fr)';
+ const label=x=>{let t=document.createElement('div');t.textContent=x;grid.append(t)};
+ label('A/C');v.forEach(label);
+ for(let a of u){label(a);for(let b of v){
+   let x=a^b,t=document.createElement('div');t.textContent=x?(f[x]?'−':'+'):'1';
+   t.className=x?(f[x]?'neg':'pos'):'empty';t.style='aspect-ratio:1;display:grid;place-items:center;border-radius:4px;font-size:16px';grid.append(t)
+ }}
+ let d=symmetric.filter(x=>seed[x]!==f[x]).length,l=symmetric.filter(x=>local.has(x)&&seed[x]!==f[x]).length;
+ $('score').textContent=(historyFrames.length-1)+' turns · '+l+' local and '+(d-l)+' hidden signs changed';
+ $('overlap').textContent=(72-d)+' / 72';
+ Array.from($('views').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===Number(hiddenView)));
+}
+button('views','Local products',()=>{hiddenView=false;statePanel()});
+button('views','Hidden sector',()=>{hiddenView=true;statePanel()});
+for(let a of S)button('ops',a,()=>{
+ let f=historyFrames.at(-1),g=f.slice();
+ for(let x of symmetric)g[x^(B(a,x)?a:0)]=f[x]^(B(a,x)*eta(a,x));
+ historyFrames.push(g);statePanel()
+});
+$('back').onclick=()=>{if(historyFrames.length>1)historyFrames.pop();statePanel()};
+$('home').onclick=()=>{historyFrames=[seed];statePanel()};statePanel();
 </script></html>

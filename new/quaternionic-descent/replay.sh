@@ -23,7 +23,7 @@ assert receipt == json.loads(json.dumps(expected))
 assert __debug__
 PY
 for file in SignedDescent.lean CycleGauge.lean; do lean "$file"; done
-for file in anomaly.py memory.py descent.py calibration.py archive.py archive_relative.py; do
+for file in subgroup.py anomaly.py memory.py descent.py calibration.py archive.py archive_relative.py; do
     python3 "$file"
 done
 g++ -O3 -std=c++17 verify_frames.cpp -o "$work/verify_frames"

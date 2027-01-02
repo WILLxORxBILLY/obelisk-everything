@@ -9,7 +9,7 @@ with sync_playwright() as p:
  assert t.evaluate('pairs.length')==6720
  for w in (1260,375):
   t.set_viewport_size({'width':w,'height':930})
-  for j in range(3):
+  for j in range(4):
    t.locator('nav button').nth(j).click()
    assert t.evaluate('document.documentElement.scrollWidth<=innerWidth')
    if j==0:
@@ -29,6 +29,14 @@ with sync_playwright() as p:
     assert '−1' in t.inner_text('#answer')
     t.click('#bypass')
     assert '+1' in t.inner_text('#answer')
+   if j==3:
+    t.click('#home')
+    t.locator('#ops button').first.dblclick()
+    assert t.inner_text('#overlap')=='0 / 72'
+    t.locator('#views button').last.click()
+    assert t.locator('#signs .pos,#signs .neg').count()==100
+    t.locator('#ops button').first.dblclick()
+    assert t.inner_text('#overlap')=='72 / 72'
    if len(sys.argv)>2 and w==1260 and j==0:t.screenshot(path=sys.argv[2],full_page=True)
  b.close()
 print('Desktop and mobile controls passed, all native witnesses match')
