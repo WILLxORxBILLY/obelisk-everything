@@ -1,0 +1,19 @@
+# Two worlds: a and b alone, a and b in a company of four. The readings of the pair are the ones checked in law_reads.obl and law_company.obl.
+model Worlds {
+  case [alone, company]
+}
+read aa = [0, 0]
+read ab = [1, 1]
+read ba = [1, 1]
+read bb = [0, 0]
+read fewer_than_four = [1, 0]
+refute covers([aa, ab, ba, bb], fewer_than_four)
+prove force(ab, 1, fewer_than_four, "free")
+# any law the grammar builds from the pair gives one answer in both worlds
+read law1 = change(ab, ba)
+read law2 = other(ab, aa)
+read same = [0, 0]
+read d1 = other(law1, ab)
+read d2 = other(law2, ab)
+prove force(same, 0, d1, 0)
+prove force(same, 0, d2, 0)

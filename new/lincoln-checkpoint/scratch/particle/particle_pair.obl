@@ -1,0 +1,44 @@
+# Two other pairs: (a, b) and (c, d). What does one pair do, and does it leave the other alone?
+model Frame {
+  port [a, b, c, d]
+  compare = [[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]]
+}
+q0 = other(a, a)
+ab = other(a, b)
+cd = other(c, d)
+# one kind: is, isn't and both are turned into one another, never into nothing
+case made = [turn(b, a), turn(a, b), turn(ab, a), turn(ab, b), turn(a, ab), turn(b, ab)]
+case want = [ab, ab, b, a, b, a]
+read m1 = compare(a, made)
+read m2 = compare(b, made)
+read w1 = compare(a, want)
+read w2 = compare(b, want)
+read z2 = compare(q0, made)
+read d1 = other(m1, w1)
+read d2 = other(m2, w2)
+prove force(z2, 0, d1, 0)
+prove force(z2, 0, d2, 0)
+read real = other(other(m1, m2), change(m1, m2))
+prove force(z2, 0, real, 1)
+# one pair does not split: its three meanings are all other to each other
+case three = [a, b, ab]
+read z3 = compare(q0, three)
+read ta = compare(a, three)
+read tb = compare(b, three)
+read tab = compare(ab, three)
+read quiet_pairs = other(other(ta, tb), tab)
+read want_quiet = [0, 0, 0]
+read qd = other(quiet_pairs, want_quiet)
+prove force(z3, 0, qd, 0)
+# actors of one pair leave the other pair exactly as it was
+case after = [turn(a, c), turn(b, c), turn(ab, c), turn(a, d), turn(b, d), turn(ab, d), turn(c, a), turn(d, a), turn(cd, b)]
+case before = [c, c, c, d, d, d, a, a, b]
+read z4 = compare(q0, after)
+read e1 = other(compare(a, after), compare(a, before))
+read e2 = other(compare(b, after), compare(b, before))
+read e3 = other(compare(c, after), compare(c, before))
+read e4 = other(compare(d, after), compare(d, before))
+prove force(z4, 0, e1, 0)
+prove force(z4, 0, e2, 0)
+prove force(z4, 0, e3, 0)
+prove force(z4, 0, e4, 0)

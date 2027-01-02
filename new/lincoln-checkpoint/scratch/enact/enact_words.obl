@@ -1,0 +1,16 @@
+# The language's own words. Two silent pairs. A query can be built from a and c by `other`, but `produce` gives nothing, and no third thing helps.
+model Frame {
+  port [a, b, c, d]
+  compare = [[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]]
+}
+q0 = other(a, a)
+ac = other(a, c)
+case probes = [a, b, c, d]
+read z = compare(q0, probes)
+read built = compare(ac, probes)
+read made = compare(produce(a, c), probes)
+read want = [0, 1, 0, 1]
+read gap = other(built, want)
+prove force(z, 0, gap, 0)
+prove force(z, 0, made, 0)
+refute covers(z, built)

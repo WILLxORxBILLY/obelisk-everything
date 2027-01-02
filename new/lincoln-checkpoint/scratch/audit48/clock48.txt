@@ -1,0 +1,27 @@
+1. by size, share of the meanings made of an even number of start items. bare pair: limits by hand 3/4 and 1/10
+   bare pair, sizes {49: 0.1032, 50: 0.7449, 99: 0.1015, 100: 0.7475, 199: 0.1008, 200: 0.7487}
+   four in a row, sizes {59: 0.0764, 60: 0.8673, 119: 0.0754, 120: 0.8686} even would be 0.4
+   last size / all: {20: 0.85, 21: 0.907, 60: 0.856, 61: 0.912, 119: 0.913, 120: 0.858}
+2. starts that do not add up independently
+    one pair, x, y, x+y | start [1, 2, 3] | up to size 59 | shares times even, lowest and highest 1.0 1.0 | kinds of size just 59 : 3 of 3
+    one pair, x, y, x+y | start [1, 2, 3] | up to size 60 | shares times even, lowest and highest 1.0 1.0 | kinds of size just 60 : 3 of 3
+    one pair, x, x, y | start [1, 1, 2] | up to size 59 | shares times even, lowest and highest 0.218 1.516 | kinds of size just 59 : 2 of 3
+    one pair, x, x, y | start [1, 1, 2] | up to size 60 | shares times even, lowest and highest 0.253 2.445 | kinds of size just 60 : 1 of 3
+    row and x1+x2 (three things add up to nothing) | start [1, 2, 4, 8, 3] | up to size 99 | shares times even, lowest and highest 0.652 1.174 | kinds of size just 99 : 10 of 10
+    row and x1+x2 (three things add up to nothing) | start [1, 2, 4, 8, 3] | up to size 100 | shares times even, lowest and highest 0.652 1.174 | kinds of size just 100 : 10 of 10
+    row and x1+x3 | start [1, 2, 4, 8, 5] | up to size 99 | shares times even, lowest and highest 0.151 2.207 | kinds of size just 99 : 9 of 15
+    row and x1+x3 | start [1, 2, 4, 8, 5] | up to size 100 | shares times even, lowest and highest 0.131 2.656 | kinds of size just 100 : 6 of 15
+    row and x1+x4 (x1,x4 silent) | start [1, 2, 4, 8, 9] | up to size 99 | shares times even, lowest and highest 0.124 1.992 | kinds of size just 99 : 9 of 15
+    row and x1+x4 (x1,x4 silent) | start [1, 2, 4, 8, 9] | up to size 100 | shares times even, lowest and highest 0.145 2.749 | kinds of size just 100 : 6 of 15
+    row and x1+x2+x3 | start [1, 2, 4, 8, 7] | up to size 99 | shares times even, lowest and highest 0.127 1.747 | kinds of size just 99 : 6 of 10
+    row and x1+x2+x3 | start [1, 2, 4, 8, 7] | up to size 100 | shares times even, lowest and highest 0.149 2.637 | kinds of size just 100 : 4 of 10
+    row and x1+x2+x3+x4 | start [1, 2, 4, 8, 15] | up to size 99 | shares times even, lowest and highest 0.899 1.101 | kinds of size just 99 : 10 of 10
+    row and x1+x2+x3+x4 | start [1, 2, 4, 8, 15] | up to size 100 | shares times even, lowest and highest 0.899 1.101 | kinds of size just 100 : 10 of 10
+3. can one thing, by how it was made, tell how those who read are counted? "one of my two makers is a start item"
+   bare pair | counted by size, up to {20: 0.655, 21: 0.508, 60: 0.625, 61: 0.48} | counted by depth, up to {3: 0.289, 4: 0.0555, 5: 0.000735, 6: 3.17e-07, 7: 2.36e-14, 8: 3.26e-28}
+   four in a row | counted by size, up to {20: 0.666, 21: 0.552, 60: 0.632, 61: 0.522} | counted by depth, up to {3: 0.136, 4: 0.00483, 5: 3.99e-06, 6: 3.54e-12, 7: 2.49e-24, 8: 1.33e-48}
+   depth of a thing of size just n, mean (bare pair), counted by size:
+    size: mean depth {8: 5.7, 16: 9.7, 32: 15.4, 48: 19.8} | by depth, things of depth d have mean size {1: 2.0, 2: 3.0, 3: 5.2, 4: 9.6, 5: 18.9, 6: 37.6, 7: 75.1, 8: 150.0, 9: 300.0}
+4. one run in step, four in a row: in each round first all acts that make one meaning (x1). share of x1
+   end of round 3 : 0.1056 | after the first lot of round 4 : 0.9908   end of round 4 : 0.0912 | after the first lot of round 5 : 1.0   end of round 5 : 0.1073 | after the first lot of round 6 : 1.0   end of round 6 : 0.0952 | after the first lot of round 7 : 1.0   end of round 7 : 0.1035 | after the first lot of round 8 : 1.0   end of round 8 : 0.0978 | after the first lot of round 9 : 1.0
+   even is 0.1

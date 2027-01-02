@@ -1,0 +1,32 @@
+# One x and one y, other. Four records of the first round: nothing done; [x, y]; [y, x]; both.
+model Pair {
+  port [x, y]
+  compare = [[0, 1], [1, 0]]
+}
+word X = word("X")
+word Y = word("Z")
+s1 = enact(enact(X, Y), "sign")
+s2 = enact(enact(Y, X), "sign")
+m = other(s1, s2)
+n = other(s1, s1)
+read there_xy = [0, 1, 0, 1]
+read there_yx = [0, 0, 1, 1]
+read all_done = [0, 0, 0, 1]
+read each_met = [0, 1, 1, 1]
+# a minus is there: two things that mean the same and have opposite words. x and y mean something else, so it takes both
+read minus = [n, n, n, m]
+# all of the first round done: a minus is forced. Not all done: none is there yet
+prove force([all_done], 1, minus, 1)
+prove force([all_done], 0, minus, 0)
+prove covers([all_done], minus)
+# that the two have met, in whichever order, does not say it
+prove force([each_met], 1, minus, "free")
+refute covers([each_met], minus)
+# with the two orders known, it is said
+prove covers([there_xy, there_yx], minus)
+# a law that goes by the two meanings and treats x and y alike does both or none: the first record and the last
+read alike = [1, 0, 0, 1]
+read something = [0, 1, 1, 1]
+prove force([alike, something], 2, minus, 1)
+# a law that names one of them: the second record. Something is done, and no minus
+prove force([there_xy, there_yx], 1, minus, 0)

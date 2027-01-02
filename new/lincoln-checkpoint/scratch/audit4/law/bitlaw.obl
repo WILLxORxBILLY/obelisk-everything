@@ -1,0 +1,11 @@
+# Audit 4. The constant is a word of the language. This law performs the silent pair and not the positive one.
+model M {
+  port [a, b, c]
+  compare = [[0, 1, 0], [1, 0, 0], [0, 0, 0]]
+}
+case pair = [b, c]
+read d = compare(a, pair)
+read one = [bit(1), bit(1)]
+read law = other(one, d)
+prove force(d, 1, law, 0)
+prove force(d, 0, law, 1)

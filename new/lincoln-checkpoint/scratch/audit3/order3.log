@@ -1,0 +1,20 @@
+V. Patterns that can occur with 3 or 4 items: (1,1,1), (1,1,2), (1,2,1), (2,1,1). Allow all from 5 items on:
+   {(1, 1, 1): 0, (1, 1, 2): 0, (1, 2, 1): 0, (2, 1, 1): 0} endings 2 
+   {(1, 1, 1): 0, (1, 1, 2): 0, (1, 2, 1): 0, (2, 1, 1): 1} endings 2 
+   {(1, 1, 1): 0, (1, 1, 2): 0, (1, 2, 1): 1, (2, 1, 1): 0} endings 2 
+   {(1, 1, 1): 0, (1, 1, 2): 0, (1, 2, 1): 1, (2, 1, 1): 1} endings 2 
+   {(1, 1, 1): 0, (1, 1, 2): 1, (1, 2, 1): 0, (2, 1, 1): 0} endings 2 
+   {(1, 1, 1): 0, (1, 1, 2): 1, (1, 2, 1): 0, (2, 1, 1): 1} endings 2 
+   {(1, 1, 1): 0, (1, 1, 2): 1, (1, 2, 1): 1, (2, 1, 1): 0} endings 2 
+   {(1, 1, 1): 0, (1, 1, 2): 1, (1, 2, 1): 1, (2, 1, 1): 1} endings 2 
+   {(1, 1, 1): 1, (1, 1, 2): 0, (1, 2, 1): 0, (2, 1, 1): 0} endings 9 
+   {(1, 1, 1): 1, (1, 1, 2): 0, (1, 2, 1): 0, (2, 1, 1): 1} endings 1 | one result
+   {(1, 1, 1): 1, (1, 1, 2): 0, (1, 2, 1): 1, (2, 1, 1): 0} endings 1 | one result
+   {(1, 1, 1): 1, (1, 1, 2): 0, (1, 2, 1): 1, (2, 1, 1): 1} endings 1 | one result
+   {(1, 1, 1): 1, (1, 1, 2): 1, (1, 2, 1): 0, (2, 1, 1): 0} endings 2 
+   {(1, 1, 1): 1, (1, 1, 2): 1, (1, 2, 1): 0, (2, 1, 1): 1} endings 1 | one result
+   {(1, 1, 1): 1, (1, 1, 2): 1, (1, 2, 1): 1, (2, 1, 1): 0} endings 1 | one result
+   {(1, 1, 1): 1, (1, 1, 2): 1, (1, 2, 1): 1, (2, 1, 1): 1} endings 1 | one result
+W. Patterns with 5 items: [(1, 1, 3), (1, 2, 2), (1, 3, 1), (2, 1, 2), (2, 2, 1), (3, 1, 1)]
+   beyond 5 items forbid everything: 512 laws; one ending in every order 0; and that ending is a stop 0
+   beyond 5 items allow everything: 512 laws; one ending in every order 294; and that ending is a stop 0

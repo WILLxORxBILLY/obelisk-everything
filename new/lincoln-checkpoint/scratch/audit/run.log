@@ -1,0 +1,93 @@
+##### attack1.py
+--- C4 with my own matrices: items with signs and histories, w unknown on every ordered pair
+one pair, 3 meanings x 2 signs x 2 histories: unknowns 144, forced zero 0, free weights 49, positive pairs all one weight: True, silent pairs left free: 48
+one pair, plus items that mean nothing: unknowns 196, forced zero 100, free weights 1, positive pairs all one weight: True, silent pairs left free: 0
+the project's minimal start {is, isn't} only: unknowns 4, forced zero 0, free weights 4, positive pairs all one weight: False, silent pairs left free: 2
+minimal start with histories: unknowns 9, forced zero 0, free weights 9, positive pairs all one weight: False, silent pairs left free: 5
+--- random wholes cross-check of the polarised system (one pair): law all-ones on positive pairs
+  violations of the lift by "every positive": 0 of 400
+--- sign conventions: every crossing sign with the same comparison, every diagonal size form (one pair)
+  of 64 (crossing sign, size form) choices: number where all six positive pairs survive: 16 | where the lift kills some or all positive pairs: {0: 48}
+  surviving size forms: Counter({(1, 1, 1): 2, (-1, -1, -1): 2, (1, -1, 1): 2, (-1, 1, -1): 2, (1, -1, -1): 2, (-1, 1, 1): 2, (1, 1, -1): 2, (-1, -1, 1): 2})
+  dihedral sign of the files (is*isnt=+both, both*is=-isnt.. ) survives with forms: [(1, -1, 1), (-1, 1, -1), (1, 1, -1), (-1, -1, 1)]
+exit 0
+##### attack2.py
+=== C2: total kept for every collection. Unknown w on every ordered pair of items, exact linear solve
+  1 pair(s): silent = exactly the forced zeros: True; free weights 12 = unordered positive pairs 12
+   if a weight could be negative, free weights would be 28 (so "never negative" is needed)
+  2 pair(s): silent = exactly the forced zeros: True; free weights 64 = unordered positive pairs 64
+   if a weight could be negative, free weights would be 153 (so "never negative" is needed)
+  without a sign (counting items, or XOR of meanings):
+   law "every positive": XOR total moved in 0 of 300; item count grew whenever it performed anything
+   law "every silent": XOR total moved in 0 of 300; item count grew whenever it performed anything
+   law "everything": XOR total moved in 0 of 300; item count grew whenever it performed anything
+  a law that also reads what else is present:
+   collection {+is,+is,-is}, first acts on the other two (all silent): traces left 2 | total changed: False
+=== C3
+  1 pair(s): same totals, different insides. Signed trace total differed: random meaning-only law 0/150, history-reading law 128/150. NUMBER of traces differed ("every positive"): 150/150
+  2 pair(s): same totals, different insides. Signed trace total differed: random meaning-only law 0/150, history-reading law 140/150. NUMBER of traces differed ("every positive"): 150/150
+  3 pair(s): same totals, different insides. Signed trace total differed: random meaning-only law 0/150, history-reading law 125/150. NUMBER of traces differed ("every positive"): 148/150
+=== C5: 512 yes/no laws, my matrices
+  lift 16 | whole silent to itself 8 | both 2 [(0, 0, 0, 0, 0, 0, 0, 0, 0), (0, 1, 1, 1, 0, 1, 1, 1, 0)]
+  lift alone + a positive step: all six positive pairs performed in every one: True
+  if the total of "nothing" is not counted: whole silent 64 | both 16
+exit 0
+##### attack3.py
+=== C6: two and three pairs, right angle = trace(P T)=0
+  2 pairs: zero = all silent pairs of DIFFERENT meaning: True; a thing on its own meaning left free: 15; free weights in all 35, of them positive 20
+  other pairs (planes): 20
+  random weight per plane, 300 random pairs of wholes: right-angle violations 0
+=== the literal lift of C1: the trace must be OTHER to both makers. Between signed words other = anticommute: P T + T P = 0
+  1 pair(s): positive pairs that may still leave a trace: 6 of 6; free weights 1
+  2 pair(s): positive pairs that may still leave a trace: 0 of 120; free weights 0
+  smallest case: P={a,c}, Q={b}; a other b; c silent to a and b. Trace a*b. Anticommutes with total of P? False | right angle? True | c vs trace compare 0
+=== C7: a whole as F4/F8 define it: a query of queries, meaning = XOR of its parts
+  yes/no laws whose XOR-trace of two other wholes is other to both makers: 0 []
+  "every positive" fails first at (P,Q,P meaning,Q meaning,trace): (((1, 0),), ((1, 0), (0, 1)), (1, 0), (1, 1), (1, 1))
+  treating the whole as ONE item (F4) the trace p+q is other to both, for any w: True
+=== unsigned counts with each size form: which positive pairs may still act?
+  form (1, 1, -1) pairs left able to act: 0
+  form (1, 1, 1) pairs left able to act: 0
+  form (-1, -1, -1) pairs left able to act: 0
+exit 0
+##### attack4.py
+=== the project's process from its minimal start {is, isn't}, law: every positive comparison, each pair once
+  (items, new comparisons) per round: [(2, 2), (4, 8), (12, 80)]
+  round 1: items present 2; what this round performs obeys the lift: True, first break None; everything performed so far, on items present at its start, obeys: True
+  round 2: items present 4; what this round performs obeys the lift: False, first break (['+is@0', '+both@1'], ["+isn't@0"]); everything performed so far, on items present at its start, obeys: True
+  round 3: items present 12; what this round performs obeys the lift: False, first break (['+is@0', "+isn't@2"], ['+both@1']); everything performed so far, on items present at its start, obeys: True
+=== the project's own two stop laws (NEW-RESULTS 14p), seen by the lift
+  priority_stops (anchor is): rounds [(3, 2), (5, 0)]; lift broken at (['+is@0', "+isn't@0"], ['+both@0'])
+  history_stops (start items only): rounds [(3, 6), (9, 0)]; lift broken at (['+is@0', '+both@1'], ["+isn't@0"])
+  history_stops from the minimal start: rounds [(2, 2), (4, 0)] ; lift broken at (['+is@0', '+both@1'], ["+isn't@0"])
+  'is acts on isn't, never the reverse', on the two start items alone: lift broken at None ; once its trace is an item: (['+is@0', '+both@1'], ["+isn't@0"])
+=== a law that reads how many items are present (present state only, treats all names and orders alike)
+  "every positive comparison while fewer than 4 items are present": rounds [(2, 2), (4, 0)]
+  obeys the lift and keeps the total at every stage: True | a step happened: True | it stops: True | positive pairs never performed: 8
+=== a law that reads which wholes meet: w depends on (P,Q)
+  "act only when the acting whole is a single item": lift for every P,Q holds: True (within any one meeting the weight is constant)
+=== which wholes does the lift need?  one pair, 3 meanings x 2 signs x 2 histories, unknown w; positive pairs tied to one weight?
+  free weights on the 96 positive pairs if the lift is asked of:
+   two items meeting one item: 1
+   one item meeting one item only: 96
+   everything present meeting itself only: 96
+   every split of what is present into two parts (all 4094): 41
+=== C7 soft form: IF the XOR-trace of two other wholes is something, it is other to both makers
+  laws that pass: 8 ; any of them performs a positive comparison: False
+exit 0
+##### attack5.py
+1 pair(s), one item per meaning: free positive weights, live silent, live silent of different meaning = (1, 3, 0)
+2 pair(s), one item per meaning: free positive weights, live silent, live silent of different meaning = (20, 15, 0)
+3 pair(s), one item per meaning: free positive weights, live silent, live silent of different meaning = (336, 63, 0)
+2 pairs, two histories and signs mixed: (20, 60, 0)
+2 pairs from the project's start a,b,c,d (only 6 meanings are ever reached): (2, 24, 18)
+exit 0
+##### Audit.lean
+Audit.lean:73:15: warning: unused variable `k`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'Audit.lift_iff_same' depends on axioms: [propext, Quot.sound]
+'Audit.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.minimal_start_allows_priority' depends on axioms: [propext, Quot.sound]
+'Audit.counting_law_stops' depends on axioms: [propext, Quot.sound]
+'Audit.register_whole_breaks_C1' depends on axioms: [propext]
+exit 0

@@ -1,0 +1,14 @@
+# Which Obelisk object passes the physicist's test for a particle?
+# Test: (1) it can hold a distinction, (2) every turn leaves its kind the same, (3) it does not split into parts that leave each other alone.
+model Candidates {
+  case [one_item, one_meaning, one_pair, two_pairs]
+}
+read holds = [0, 0, 1, 1]
+read same_kind = [0, 0, 1, 1]
+read whole = [1, 1, 1, 0]
+read particle = change(change(holds, same_kind), whole)
+read is_pair = [0, 0, 1, 0]
+prove force(particle, 1, is_pair, 1)
+prove force(particle, 0, is_pair, 0)
+refute covers([holds, same_kind], is_pair)
+refute covers(whole, is_pair)

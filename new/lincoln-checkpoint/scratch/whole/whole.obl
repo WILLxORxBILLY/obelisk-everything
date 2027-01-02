@@ -1,0 +1,14 @@
+# Written by sim.py from 21 real cases (a world, and the act that asks about one of its things).
+model Pair {
+  port [x, y]
+  compare = [[0, 1], [1, 0]]
+}
+read whole_before = [bit(1), bit(1), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(1), bit(1), bit(1), bit(1), bit(0), bit(0), bit(0), bit(0), bit(1), bit(1), bit(1), bit(1), bit(1)]
+read whole_after  = [bit(0), bit(0), bit(1), bit(0), bit(1), bit(0), bit(1), bit(1), bit(1), bit(1), bit(0), bit(0), bit(1), bit(0), bit(1), bit(1), bit(0), bit(1), bit(1), bit(0), bit(0)]
+read was_there    = [bit(0), bit(0), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1)]
+read new          = [bit(1), bit(1), bit(1), bit(0), bit(1), bit(0), bit(1), bit(1), bit(0), bit(0), bit(1), bit(1), bit(1), bit(0), bit(1), bit(1), bit(1), bit(0), bit(0), bit(1), bit(1)]
+# "x with the whole", before and after the act, says whether something new was made. Which meanings are present does not.
+prove covers([whole_before, whole_after], new)
+prove covers(other(whole_before, whole_after), new)
+refute covers(whole_after, new)
+refute covers(was_there, new)

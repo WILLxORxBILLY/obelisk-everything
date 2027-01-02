@@ -1,0 +1,20 @@
+# The verdict. Cases: Obelisk's own start; the same with a second starting pair put in; the receiver's wiring put in.
+model Realizations {
+  case [own_start, second_start_pair, receiver_wiring]
+}
+read pairs = [1, 2, 4]
+read mutually_other = [3, 5, 9]
+read put_in = [0, 1, 1]
+read one_pair = [1, 0, 0]
+read two_pairs = [0, 1, 0]
+read three_others = [1, 0, 0]
+read five_others = [0, 1, 0]
+prove covers(pairs, mutually_other)
+# nothing put in beyond the ledger
+prove force(put_in, 0, one_pair, 1)
+prove force(put_in, 0, two_pairs, 0)
+prove force(put_in, 0, three_others, 1)
+prove force(put_in, 0, five_others, 0)
+# something put in: how much is then a choice, not a consequence
+prove force(put_in, 1, one_pair, 0)
+prove force(put_in, 1, two_pairs, "free")

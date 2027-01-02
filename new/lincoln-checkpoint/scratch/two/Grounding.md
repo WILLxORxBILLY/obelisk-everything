@@ -1,0 +1,627 @@
+# Grounding: what the comparison can say, what it can make, and where the area results stand
+
+Agent-written, Dec 26 to 28, 2026, for Billy, by the Maldacena session. He asked to "rigorously ground everything in .obl and obelisk algorithm and theory". Eleven runs of the algorithm come first. Then each earlier result from this thread is traced to the register, or marked as outside it.
+
+**[.obl]** = decided by `obelisk-lang`, with the stand-in core. **[Lean]** = every size, unless I say otherwise. **[scan]** = all cases of the size named. **[mine]** = my reading.
+
+## In short
+
+1. **Forced.** The comparison table is everything the comparison can say, and sums are everything it can make (steps 75 and 77). A bare start is F2's table D and nothing more.
+2. **Corrected.** I had read decision 2 as forced by decision 3. It is not forced by that. From one x and one y, a step could rewrite instead of add, and no comparison would show it. Step 83 (Dec 28) has since given what does settle it for the bare register: adding is a construction the register already has, and taking a thing away is an extra assumption.
+3. **Found by stripping a premise.** If only charged items act, the table is not enough. The least repair is the charge.
+4. **Dissolved for questions, not for counts.** Which comparisons get made (steps 79 and 81) is open in the register. But in the bare frame the answer changes nothing that any question can read. Every rule leaves the same things present, comparing the same way. It does change how many copies there are, so it matters where copies are counted (Run D). With more pairs, a question sees one thing only: whether a sum is left out (Run E).
+5. **A repeat is an event, not a thing.** Making the same comparison again adds to the history and to nothing else. This follows from the primitives alone (Runs F and G).
+6. **What counts as a step depends on what may be read of a thing.** By comparisons alone, one x and one y have exactly one step. "Every new comparison is a step" is the same statement as decision 2 (Run H).
+7. **From one x and one y, a rule that counts cannot stop and cannot withhold.** If who went first does not decide what there is, it makes everything that can be built, as "make every comparison" does (Run I). The start matters. It is the same from a start with as many of each meaning. From every other start with two meanings or more, some rule that counts withholds a comparison for ever (Run J). With more than one pair it is the same question: is the start already closed and equal? If it is, nothing can be withheld. If it is not, something can, except from one x and one y. That is now proved for every number of pairs (Run K). To ask that something happens in every world where two are other does not change this (Run L). Billy settled it on Dec 29: whether two things are compared depends on those two only. Then nothing can be withheld, from any start (Run M). So the start fixes all that can be made, and counting it gives a shape: for one pair three angles, which add up to a half turn exactly where the count runs away, as in a flat triangle (Run N).
+8. **The area results are partly grounded.** Recovery, even crossings and "the least area is an AND" are `.obl`. The amounts (entropy, log₂ 3, the triangle law) are not. They need pooled counts, which `.obl` has no judgment for.
+
+The new `.obl` files hold 1,054 judgments in 30 files. All hold. A second evaluator (`algorithm-20261223/checks/obl_eval2.py`, on branch `claude/obelisk-algorithm-walkthrough`) agrees on all 1,054. Turned round, none of the 1,054 is accepted. Seven files use words outside the eight (`build`; `word`, `enact`; `perp`). The rest use the eight words, plus `model`, which the reader still needs.
+
+---
+
+## Run A. What can the comparison say, and what can it make?
+
+**Formulation (F12).**
+
+| Field | Content |
+|---|---|
+| X | lists of n items in the frame V of F7 |
+| S | the comparisons B(xᵢ, xⱼ) of F8, and which sums are neither (F6) |
+| T | any question that shared turns (F18) leave alone |
+| 𝒜 | every item may act |
+| C | number of turns |
+| Constant 1 | declared as a reading in the files; not used by the theorems |
+
+**Test and force.** Determined. Same table, same answer. [Lean: `question_reads_table`; `.obl`: 75a, 75b]
+
+**Certificate.** If two lists have the same table, at most 2n turns carry one to the other. [Lean: `carry`] The bound is reached for 1, 2 and 3 items on three pairs. [scan]
+
+**Premises stripped.**
+
+| Premise | Does it survive without it? |
+|---|---|
+| Vanishing sums as a separate reading | **Yes.** If the list makes up the frame, the comparisons give them. [Lean: `comparisons_alone`] |
+| Nothing nonzero is silent to everything | Not needed. F8 proves it for V: "every nonzero profile pairs to 1 with some profile". |
+| Every item may act | **No.** With charged actors only, two items with the same table can differ in charge. [`.obl`: 75c; scan] |
+| More than one pair | Not needed. On one pair the result holds with no change. |
+
+`obelisk-lang` found the first row. I had claimed that the sums were needed on one pair, and it refused the claim.
+
+**Minimum repair** for the third row: the charge of each item, one bit each. It is enough when the actors form one connected piece, for two pairs and up to three items. With two separate pieces one also needs which piece an item is in. [scan: `ActorScan.py`] In general this should be the known theorem for groups that keep a quadratic form; I did not check a source.
+
+**After composition.** Make new items without choosing, and test again. The new list has the same table whenever the old lists did. [Lean: `made_has_same_table`] So nothing made at any depth can show more than the start's table. [Lean: `start_is_its_comparisons`]
+
+**Report.**
+1. *Forced:* steps 75 and 77.
+2. *Supplied:* the start's table D, and who may act.
+3. *Minimum repair:* one bit for each item, only if actors are restricted.
+4. *Next:* a proof of the charged case for every size.
+
+**Outcome.** Prove; and unify, since steps 22, 46–48, 51, 53 and 56 are cases.
+
+---
+
+## Run B. Is decision 2 forced by the others?
+
+Decision 2 says that a performed trace is a new item. I had written that decision 3 (no priority) and "no two things merge" (the premise of step 53) leave no other option.
+
+**Formulation.** X: what a step may do, given one x and one y that are other. S: the start's table, decisions 1, 3 and 4, and no merging. T: does a step leave an item?
+
+**Test.** Three candidates:
+
+| A step… | Merges? | Is the order read? | Allowed by S? |
+|---|---|---|---|
+| rewrites both at the same moment | yes, x and y become one | – | no |
+| rewrites one, then the other | no | no: both orders leave the same table | **yes** |
+| adds an item | no | no | **yes** |
+
+[Lean: `always_merges`; `.obl`: 77d, 77e; scan: `RewriteScan.py`]
+
+**Collision.** The last two rows have the same record and give different answers. So T is **free**, and my reading is refuted.
+
+**Minimum repair.** One bit, and it is the question itself: does a step leave an item? That is decision 2.
+
+**Report.**
+1. *Forced:* if a step leaves an item without choosing, that item is x + y (step 77).
+2. *Supplied:* that it leaves one. This is also the choice that step 69 leaves open.
+3. *Where the bit could come from:* the count does not say. If steps only rewrote, this start would stay one pair of two items for ever. "A step has happened" would then be a record, as step 60 says, and no comparison would show it.
+4. *Next:* from three mutually other items the order of rewriting does change the table. So for larger starts rewriting would also need an order. [scan]
+
+**Outcome.** Refute, with a witness.
+
+**Later (Dec 28), step 83.** The framework session ran the next two steps of the algorithm. This run stopped at the collision.
+- *Least added distinction:* a new item is a construction (`[a,b]`, D7). Removing an item is not, so it would be an added assumption (F13, F18). So the bare register adds.
+- *Collision from a larger start:* once three mutually other items are present, rewriting needs an order or merges. Adding needs neither.
+
+So point 2 above is out of date for the bare register: decision 2 is what the algorithm gives there. A formulation may still supply taking away. What this run refuted still stands: decision 3 and "no two things merge" do not force it by themselves.
+
+---
+
+## Run C. Which comparisons get made? (steps 79 and 81)
+
+The chain says that a pair "fires". That is not an `.obl` word. It means that the comparison between two things that are other is actually made.
+
+Step 79 found a law, `noCopy`, that singles nobody out and still stops. It refuses a pair when an item meaning u + v is already present. The question was left open.
+
+**Formulation.** X: every world of items, every pair in it. S: what has been read so far. T: does the law compare this pair next? 𝒜: comparisons only (D1, F3); no names (decision 3, weaker reading); nothing kept from before (decision 4).
+
+**Test.** Before the first comparison, S is the same in every world: nothing. So F15 applies to the law itself. Equal records, equal answers. The law says one thing about every pair in every world. [Lean: `blind_start`]
+
+**Force.** Decision 1 says that something was compared. So the one answer is yes, everywhere. Every pair is compared, and every positive comparison is performed. [Lean: `every_positive_is_performed`]
+
+**What becomes of `noCopy`.** It is a lawful law here. But it can refuse (u, v) only after performing (u, v). [Lean: `refusing_comes_after`; `.obl`: 23] So it fires what it refuses.
+
+**Premises stripped.**
+
+| Remove | What then stops the run |
+|---|---|
+| no names | a law that compares one named pair [`name_picks_one`] |
+| no look except comparing | `noCopy` as step 79 states it [`view_refuses_unread`], or a law that counts the items [`count_starts_and_stops`] |
+| nothing kept from before | a law that compares only once [`memory_stops`] |
+| a step has happened | the law that never compares |
+
+**Report.**
+1. *Forced, if reading a comparison is making it:* every positive comparison is made. The premise "no anchor beyond the pair" (P2) is then not needed.
+2. *Supplied:* decisions 1, 3 and 4, that comparing is the only way to look, and that reading a comparison is making it.
+3. *Where a different law could come from:* a `view`. F21 says that it "belongs to the formulation (F12)". O7.2 calls such a record "a second supplied input".
+4. *Next:* O6.1, which the register leaves open: "Is an interaction = applying a query to an argument and recording the outcome?" If yes, the firing law is settled for the bare register. The answer to F22 found the same day (`checks/TraceReading.lean`, `BothLaws.lean`) is a different point. It writes every query as a trace through a supplied view, and it holds for both laws.
+
+**Attack, and what is left** (the framework session's two limits, recorded in step 81).
+
+1. *The theorem covers the first round only.* Right, as proved. A law that remembers earlier readings can stop (`memory_stops`). Decision 4 as recorded excludes that: "A policy that reads history belongs to a formulation" (`NEW-RESULTS.md`, 14o). So each round starts with nothing read, and the theorem applies again.
+2. *Decision 4 gives the law the meanings of what is present, and that is a look beyond comparing.* This depends on what a meaning is. F3 says that the profile is "the outcomes over all probes". So to have the meanings is to have read every comparison among the things present. If reading is making, they have all been made, and refusing afterwards changes nothing. If reading is free, the limit holds, and step 81's four counts can be read.
+
+So both limits lead to one question, O6.1, and I did not settle it. My first version said "forced in the bare register" without that condition. That was too strong.
+
+**Outcome.** Reduce. The reading of decision 3 (step 79) and "adding an item never changes the answer" (step 81) are not needed if O6.1 is yes.
+
+---
+
+## Run D. Does it matter which comparisons get made?
+
+Run C ended on one question, O6.1: is reading a comparison the same as making it? The register says that this "cannot be derived from the core" (D6). So I asked the next question the method allows: could anything ever show the difference?
+
+**Formulation.** X: two runs from one x and one y, each under any rule at all. The rule may use names, memory, the round number or a count. One premise: only a comparison that comes out "other" leaves a new thing (decisions 1 and 2). S: every judgment of F15 and F16, over every question that D7's grammar can build, with or without the constant. T: which rule was followed?
+
+**Test.**
+1. A judgment depends only on which meanings are present, not on how many copies there are. [Lean: `same_recovery`, `same_force`]
+2. Once the comparison of x and y has been made, the meanings present are x, y and x + y. That holds after every round and under every rule. [Lean: `same_three`]
+
+So every judgment has the same verdict under any two rules, at any two rounds. [Lean: `no_judgment_tells`] In `.obl`, a run that stopped at four things and a run with twelve give the same 80 verdicts. [24a, 24b]
+
+**Force.** T is free, and no question can narrow it.
+
+**What that means.** By F21 and F22, two histories are the same state when no view of them ever differs. F21 leaves the view to the formulation. So: for every view built from questions (D1, D7), the rules lead to one state. For a view that counts copies, they do not.
+
+**What does differ:** the number of copies. The chain does count copies, as weights (steps 58, 78 and 80), so there the rule matters and must be stated. A count is not a question in D7's grammar, and copies answer every such question alike (`Copies.lean`). So counting is something a formulation adds. The framework session raised this point; my first wording, "one state", left the condition out.
+
+**Checked against a question that does matter.** The first step can be told. Before it, "x and y disagree here" is true of everything present; after it, it is not. [Lean: `first_step_shows`; `.obl`: 24c] So whether a step leaves a new thing (decision 2) is a question that comparisons can see, and step 83 answers it for the bare register. Which later comparisons get made is not such a question.
+
+**Limit.** This is for one pair, which is what the bare frame has (step 60). If more pairs are supplied, a rule that leaves a pair out can leave a meaning out, and then a question can tell (Run E).
+
+**Outcome.** Unify, with a condition: for every view built from questions, the open branches of steps 79 and 81 are one state.
+
+---
+
+## Run E. The same question with any number of pairs
+
+Run D covers one pair. It ended with a limit: with more pairs, a rule might leave a meaning out, and then a question could tell. This run settles when.
+
+**Formulation.** X: two runs from the same start, any start. One makes every comparison. The other follows any rule at all. S: every judgment of F15 and F16. T: which rule was followed?
+
+**Test.** Two steps. The second needs no premise on the comparison itself.
+1. Premise: some anchors tell the meanings apart (F7: things that no comparison separates have one meaning). Then judgments see exactly which meanings are present. [Lean: `answers_are_meanings`]
+2. The two runs have the same meanings at every round exactly when the rule *leaves nothing out*: the sum of any two present things that are other is there by the next round. [Lean: `same_iff_nothing_left_out`]
+
+**Force.** There are two answers, because there are two times to ask.
+- *At every round:* no question ever tells the rule from "make them all" exactly when no sum is ever late. [Lean: `no_question_tells_iff`]
+- *In the end:* the same things are present exactly when no sum is left out for good. [Lean: `same_in_the_end_iff`] A late sum shows until it comes.
+
+**The two sides, on four things in a row** (a other to b, b to c, c to d):
+
+| Rule | After two rounds | The 231 questions |
+|---|---|---|
+| make every comparison, once for each pair | 58 things | – |
+| refuse copies (`noCopy`, step 79) | 34 things | all the same [`.obl`: 25b, 25c] |
+| compare only while fewer than five things are present | 10 things, three sums left out | 6 come out different [`.obl`: 25a] |
+
+(58 is with each ordered pair compared once, as in step 58. If a repeat counts as a new thing, it is 64: six comparisons are made twice. Run F says which is which. The 231 answers are the same either way.)
+
+The third rule names nothing and favors nothing. So "nobody is singled out" does not exclude it.
+
+**What counting can show.**
+- *A count with signs: nothing.* If a comparison is made in both orders or not at all, the two new things cancel. So the signed total is that of the start, under every such rule. [Lean, any size: `signed_count_shows_no_rule`]
+- *A plain count: the rule.* One rule keeps making copies and the other stops.
+- *Shares, on one pair:* only from an uneven start. From equal counts, every rule that singles out nobody keeps them equal. [Lean: `even_stays_even`]
+
+**Where the rule belongs.** F12 says: 𝒜 is the "home of A1 (execution law) and A2 (selection)", and "the execution law and selection are _components of a formulation_". So the bare register does not owe this answer. [mine; the framework session checked the quotes and accepts the reading as mine]
+
+**Report.**
+1. *Forced:* refusing copies makes no difference to any question, from any start.
+2. *Supplied, by a formulation with several pairs:* one bit. If it asks at every round: may a sum be missing at some round? If it asks only in the end: may a sum be left out for good?
+3. *Supplied, by a formulation that counts copies:* the rule itself.
+4. *Next:* what the shares do in the long run. Notes in `checks/pending/README.md` (Lincoln session) say that with more than one pair they even out when every comparison is made. I did not check that.
+
+**Outcome.** Reduce. For questions, the fork of steps 79 and 81 is one bit, and on one pair it is no bit.
+
+---
+
+## Run F. Does making the same comparison twice make a second new thing?
+
+Step 85 left this as one open choice. Billy, Dec 28: "Idk, follow the math and logic and theory".
+
+**Formulation.** X: runs of the law "a comparison that comes out other may be made", with any order and any repeats. S: which comparisons were made. T: how many things are present, and how many events have happened.
+
+**What a thing is.** The wording of decision 2 implies an answer. The option that Billy adopted on Dec 24 reads "an item is a derivation", and its limits say "two items with one profile differ only by derivation." The second time, the profile and the derivation are the same. So by that wording it is the same thing. Repeats were not the question that day, and a session wrote the wording. So this is a reading of it, not a separate choice that Billy made. (My first version said that decision 2 "already says it". The framework session corrected that.)
+
+**What an event is.** The language's blueprint keeps the two apart: "The semantic identity binds the declared profile, typed input and required equality. The event identity binds a distinct occurrence and causal parents." And: "An independent repetition receives a new occurrence even if the source bytes match." So the second time is a new event. (These two are meaning and occurrence. "Same construction" is neither, so the blueprint supports the event and does not settle the thing.)
+
+**Test.** Does S settle T?
+
+| | Settled by which comparisons were made? | Why |
+|---|---|---|
+| number of things | yes | order and repeats do not change it [Lean: `order_and_repeats_do_not_matter`] |
+| number of events | no | the law never forbids a repeat and never says how many [Lean: `law_leaves_how_often_open`] |
+
+[`.obl`: 27, all 16 runs with each of two comparisons made 0 to 3 times]
+
+**Premise stripped: "rounds".** With one x and one y, the ten comparisons two deep give (5, 5, 2) things in any order and with any repeats. [Lean: `two_deep`] So step 58's numbers need no rounds. The (5, 5, 4) needs rounds, and that each round makes every comparison again. Without that, the number of events that mean x + y can be anything. [Lean: `any_number`]
+
+**Report.**
+1. *Implied by the wording of decision 2:* a repeat makes no new thing. The place to push against it is invariant 14, "A correction creates a new accountable occurrence." (step 85)
+2. *Not lost:* the trace keeps it (F20). Things and events are both read from the one trace. So no collision can decide between them (step 85).
+3. *Supplied, by a formulation that uses counts as weights:* which of the two it weighs. If it weighs events, it must also say how often each comparison is made.
+4. *Limits.* In step 58's sense the count of things is read by depth. Along a run in some other order, shares still depend on the order (Lincoln session, `checks/pending/README.md`). The match of the quotes to this question is mine. The framework session checked decision 2 at its source, tried to break the argument ("derivation" could mean the whole history up to an act) and accepted it: F13 says that "the same DAG admits several orders", so order is no part of what a thing is. Step 85 now says the same.
+
+**Outcome.** Reduce: the open choice of step 85 is not about what exists. It is about what gets weighed.
+
+---
+
+## Run G. The same question from the primitives alone
+
+Run F leaned on the wording of decision 2. Billy: "figure it out mathematically and forcibly using obelisk algorithm and grounded in .obl and primitives". So this run assumes no decision. The framework session worked on the same question at the same time and reached the same answer by another road (step 89, `checks/CopyUnseen.lean`): the two judgments are defined over sets of cases, so a copy is not seen. This run adds the exact test, the levels, and corrections. The framework session then attacked this run, accepted it, and rewrote step 89 with the exact test.
+
+**Formulation.** X: entries in a list, each made from what came before. S: any readings of an entry that are kept. T: is the entry new, that is, does it change any judgment?
+
+**The test.** An entry changes no judgment exactly when something already there gives the same answer to every kept reading. [Lean: `adds_nothing_iff_twin`] `.obl` has a word for it. `perp` proves that no two entries are "hidden twins".
+
+**Every level the register offers:**
+
+| What is kept about a thing | first [x, y] | [y, x] after it | x changed by y and back | [x, y] again |
+|---|---|---|---|---|
+| comparisons (F3) | new | twin | twin | **twin** |
+| the order sign too (step 26) | new | new | twin (with this file's signs) | **twin** |
+| how it was built too (F13) | new | new | new | **twin** |
+| when it was made too | new | new | new | new |
+
+[`.obl`: 28a to 28d]
+
+**Force.** Whatever is kept about what a thing *is*, the repeat is not new. [Lean: `again_is_not_new`] If it counts as new, then something reads *when*. [Lean: `new_needs_when`]
+
+**Is "when" kept?** F21 gives the rule: the state is the coarsest record that still answers every future question. No future tells a history with a repeat from the same history without it. [Lean: `repeat_never_changes_the_state`; `.obl`: 29] So the least record drops it. No collision is needed for that.
+
+**The best argument against, answered.** (Run H adds a condition: this needs construction to be read.) Invariant 14: "A correction creates a new accountable occurrence." A correction is not a repeat. It is built in another way, so it is new by the same test, with no reading of when. [Lean: `correction_is_another_construction`; `.obl`: 28d] And the blueprint says where a repeat goes: "The **history** records which events occurred, including re-observation, dissent and corrections." It keeps that record separate from the working state.
+
+**Report.**
+1. *Forced:* a repeat makes no new thing, at every level above "when". Decision 2 is not used.
+2. *What decision 2 does decide:* whether [y, x], and a thing changed and changed back, count as new.
+3. *Minimum repair, if someone wants repeats to count:* one reading of when, or one judgment that counts. The register has neither. D7 asks whoever adds one to say so.
+4. *How many things there are* depends on the level. After two rounds from one x and one y: 3 by comparisons, 6 by sign, 12 by construction. No level counts repeats.
+5. *Limits.* `perp` does see an entry that is listed twice, and it reports it as a hidden twin. `covers` and `force` do not see it. I listed five cases twice in each of the 22 files that use only those two: all 988 verdicts stayed the same. That was a one-off and is not saved as a check. In 29, "3" stands for "3 or more".
+6. *One more limit (Lincoln session, step 89).* "No future tells them apart" compares the same acts after both histories. A law that counts entries, or that chooses an act by symmetry, could act differently when a repeat is listed as a second entry. Such a law is supplied (step 79). What is there must be fixed before it runs, and that is what this run fixes.
+
+**Outcome.** Force. In the bare register the answer is no.
+
+---
+
+## Run H. What counts as a step?
+
+The chain said two opposite things. Step 26e: a turn done twice "is the same as nothing", and that is forced. Step 89, with Run G: x changed and changed back is a new thing. Both use F21, and both cite decision 2.
+
+**Formulation.** X: histories of comparisons, from any start. S: a *view*, that is, any set of yes-or-no readings of a thing. T: is this comparison a step? It is a step when it changes the state: some question comes out different, now or later (F21, F22).
+
+**Test.** A comparison is no step exactly when what it makes has a twin among what is there. This holds for any view, finite or not. [Lean: `no_step_iff_twin`]
+
+**Collision.** So the two steps of the chain answer for two different views.
+
+| What may be read of a thing | Steps, from one x and one y | Is "there and back" the same as nothing? |
+|---|---|---|
+| comparisons only | exactly one, ever [Lean: `one_step_only`] | yes (26e) [`.obl`: 32] |
+| any k readings | at most 2^k [Lean: `few_steps`; `.obl`: 33] | depends on the readings |
+| how it was built | every new comparison [Lean: `every_first_time_is_a_step_iff`] | no (89) |
+| when it was made too | every comparison, repeats included (Run G) | no |
+
+**What the foundations read.** F13, O13.1: "In the pure fragment no observable distinguishes `a` from `[[a,b],b]` except cost and trace." So in the bare setting the first row holds. Run G said that a correction is a new thing without this condition. That was too strong. It is new in the trace, and in the state only if construction can be read.
+
+**The exact line.** Every comparison made for the first time is a step *exactly when* the view tells every two constructions apart. [Lean: `every_first_time_is_a_step_iff`, any frame, any start] So these two sentences say the same:
+- "An item is a derivation" (decision 2).
+- "Each new comparison is a step."
+
+No finite list of yes-or-no readings gives that. [Lean: `finite_views_miss_steps`] So the endless run of step 54 is real as constructions, and no finite set of questions can see it.
+
+**Report.**
+1. *Forced:* the number of steps, once the view is given.
+2. *Supplied:* the view. The bare setting has comparisons. Decision 2 adds construction to the record, and O13.1 says what makes it readable: interactions that "consume, disclose or alter permissions (A1)".
+3. *The supplied list gets shorter.* Several items on it are one choice: how far down a thing may be read. Tested on all 127 runs of up to three comparisons. [`.obl`: 34]
+
+| Item | comparisons | the sign too | how it was built too | when and how often too |
+|---|---|---|---|---|
+| the order sign (26) | no | **yes** | yes | yes |
+| is it a trace: what a second pair needs (59) | no | no | **yes** | yes |
+| which of its makers is named first (26f, 47) | no | no | **yes** | yes |
+| how many comparisons are behind it | only odd or even | only odd or even | **yes** | yes |
+| when, and how often (89, 90) | no | no | no | **yes** |
+
+"Yes" means that `covers` holds: what is read settles the item. Each "no" is a collision, so it holds for longer runs too. Each "yes" under "how it was built" holds for every run, because the item is a function of the construction.
+4. *Not of this kind:* the start, decision 1, the law, and the real completion.
+5. *The framework session's review, taken in.* 26e is right as "the same as nothing to every comparison". And the list gains no item: decision 2 already makes the choice for construction. What it adds is that the state of decision 2 is finer than anything the pure fragment can observe.
+
+**Outcome.** Unify: 26e and 89 are one theorem with two views.
+
+---
+
+## Run I. From one x and one y, can a rule that counts hold a comparison back?
+
+Steps 79, 81, 93 and 97 ask which comparisons get made. A rule of the present state reads meanings only (decision 4), and with the least view not even how many there are (step 97). Step 97 adds that a view which shows counts brings the question back. This run settles that case.
+
+**Formulation.** X: rules that count. The answer for u with v reads how many things mean u, how many mean v, and how many mean u + v. The rule may refuse for a while and allow again. It may treat "u with v" and "v with u" differently. S: two premises.
+1. The first comparison is allowed (decision 1).
+2. Who went first does not decide what there is: nothing that some run makes is ever shut out. This one is adopted. It is step 90's demand that what there is should not depend on a choice nobody supplied.
+
+T: which comparisons get made?
+
+**Force.** From one x and one y:
+- No run ever stops. [Lean: `ceiling_never_stops`]
+- Things of all three meanings are made without end. [Lean: `no_meaning_left_behind`]
+- Nothing is withheld: if u and v are made in some run and are other, so is [u, v]. [Lean: `nothing_is_withheld`]
+- So everything that can be built is made. That is what the chain's rule makes, and it was not assumed. [Lean: `everything_is_made`, `chains_law_qualifies`]
+
+**Why.** A rule that counts cannot tell y from x + y. So every run has a mirror in which y and x + y trade places, and the rule answers the same in both. Both runs begin with the same start and the same first comparison, x with y. After it there is one thing of each meaning. But the two records are not the same: x with y was compared, and x with x + y was not. To stop, or to withhold, the rule would have to know which is which.
+
+**Premises stripped.** Each one is needed. [scan: `StoppingLawScan.py`]
+
+| Remove | A rule that then stops |
+|---|---|
+| who went first does not decide | `noCopy`: after [x, y] it never makes [y, x] |
+| only counts are read, so no meaning is named | "only x with y" stops at x, y, [x, y] |
+| only counts are read, not how a thing was built | "only start things" stops at x, y, [x, y], [y, x] |
+| the first comparison is allowed | "never" |
+
+The scan also ran every rule that counts, up to 7 things (15,438 cases at that size). None stops at one set.
+
+**Report.**
+1. *Forced:* a rule that counts, under the two premises, makes the same things as "make every comparison". The premise "no anchor beyond the pair" (P2) is not used.
+2. *What a rule can read, and what is settled:* which meanings are present (step 97); how many (this run); how a thing was built (step 95: such a rule reads one thing more, so it is supplied).
+3. *Limits.* One pair, from one x and one y. The second premise is adopted, not derived: without it, step 93 ranks rules and does not forbid any. `.obl` has no word that counts, so this run has no `.obl` file.
+4. *Next:* other starts on one pair (Run J), then more than one pair.
+
+**Outcome.** Force, for rules that count.
+
+---
+
+## Run J. From which starts can a rule that counts stop, or withhold?
+
+Run I begins with one x and one y. Is its result special to that start?
+
+**Formulation.** X: rules that count, as in Run I. S: one pair, and a start with any number of things of each of its three meanings. "Stops" means: the rule acts, and every run ends with the same things. T: which starts let some rule stop?
+
+**Force.** Some rule stops exactly when two things are true of the start. [Lean: `stops_iff`]
+1. All three meanings are there.
+2. One of them is strictly the most common.
+
+**Why.**
+- *If both are true,* this rule stops: "compare u with v only when what they make is strictly the most common". It only ever makes more of the most common meaning, and it ends when the two rarer kinds are used up. [Lean: `rarer_stops`]
+- *If not,* two meanings are tied somewhere, or one is missing. A rule that counts cannot tell tied meanings apart. So a run can be steered so that the one that began behind never gets ahead. [Lean: `keeps_order`] But the last comparison used up its kind of pair, so what it made is about as common as the product of the two others. It had to be ahead from the start.
+
+| Start: x, y, x + y | Can a rule stop? |
+|---|---|
+| 1, 1, 0 (one x and one y) | no |
+| 1, 1, 1 | no |
+| 2, 2, 2 | no |
+| 0, 2, 3 | no |
+| 1, 1, 2 | yes, at 6 things |
+| 1, 2, 3 | yes, at 10 things |
+
+**Withholding without stopping.** Take rules that act and meet Run I's second premise (who went first does not decide). Some such rule withholds a comparison for ever exactly when the three counts at the start are not all equal. [Lean: `withholds_iff`] One start is left out of that statement: one thing each of two meanings and none of the third. That is the start of Run I, which settles it: nothing is withheld.
+- *A rule that does it, if one meaning is strictly the most common:* never begin a pair with that meaning, and refuse any comparison that would let another meaning catch up. [Lean: `top_withholds`]
+- *A rule that does it, if one meaning is strictly the rarest and there are two or more of each other:* the same, with the rarest. [Lean: `rare_withholds`]
+- *Why not from a balanced start.* Every renaming of the meanings keeps the start. So if one pair is withheld, so is its twin of each of the six kinds, and then nothing is left to do. But from a balanced start no rule stops. [Lean: `balanced_withholds_nothing`]
+
+| Start: x, y, x + y | Can a rule withhold for ever? |
+|---|---|
+| 1, 1, 0 (one x and one y) | no |
+| 1, 1, 1 or 2, 2, 2 | no |
+| 2, 1, 0 | yes |
+| 2, 2, 0 | yes |
+| 0, 2, 3 | yes |
+
+**Second road.** Every rule that counts was run from twelve starts, up to 6 to 9 things: which starts let a rule stop agrees each time. So do nine starts with the stopping rule, in every order. The two withholding rules were run at random from ten starts, 45 comparisons each time: they go on, and never begin a pair with that meaning. [scan: `WhichStartsScan.py`]
+
+**Report.**
+1. *Forced:* a rule that counts can stop only if the start already points out one meaning. It can withhold only if the start holds unequal numbers. The rule adds nothing of its own. The difference was in the start.
+2. *This narrows Run I.* Its result does not hold from every start. It holds from one x and one y, and from balanced starts.
+3. *Beside step 97.* From x and y only, with more than one of either, a rule that counts can withhold. On one pair, a rule that reads only which meanings are present cannot, under Run I's two premises: once all three are present it allows all or none (step 97), and with none it would stop, which no rule does from such a start (`acts_then_never_stops`). So this is one more thing that a view which shows counts would bring in.
+4. *Limits.* One pair. As in Run I, rules that count are outside the bare register, and there is no `.obl` file.
+5. *Next:* more than one pair (Run K).
+
+**Outcome.** Force, for rules that count.
+
+---
+
+## Run K. With more than one pair, from which starts can a rule that counts withhold?
+
+**Formulation.** X: rules that name no meaning. Such a rule may read how many things there are of every meaning. It must give the same answer when the whole record and the pair are turned together (step 81). S: any number of pairs. T: from which starts can such a rule stop, or withhold?
+
+Call a start *balanced* when the meanings that can act there are:
+- closed: if u and v are there and are other, u + v is there too;
+- equal: as many things of each;
+- joined: each can be reached from each other one through pairs of others.
+
+Examples: as many of each meaning but the blank one; as many of each of the ten meanings that a path of four makes.
+
+**Force, from a balanced start.**
+- No such rule acts and always stops at the same things. [Lean: `no_law_stops`]
+- If who went first does not decide what there is (Run I's second premise), a rule that acts never stops. [Lean: `never_stops`]
+- Then nothing is withheld, and everything that can be built is made, as under "make every comparison". [Lean: `nothing_is_withheld`, `everything_is_made`, `chains_law_qualifies`]
+
+**Force, from every other start.** Let the part of the start that can act be joined: the things that are other to some start thing. The rest are silent to all. They may be there in any number, and a rule may read how many there are; nothing changes. [Lean: `idle_same`] Then some such rule withholds a comparison for ever exactly when the acting part is not both closed and equal, and is not one x and one y. [Lean: `whole_answer_idle`] From one x and one y nothing is withheld, on any number of pairs. [Lean: `pair_nothing`, built on Run I] "Withheld" is about the runs of the rule itself: no run that the rule allows ever makes it.
+
+*The rules that do it.* In the first three, some meanings are the top ones. The rule never begins a pair with a top meaning and ends it with another one, and it refuses any comparison that would let another meaning catch up. It knows the top ones by their counts alone. What it puts off can always be done later.
+
+| Start | What the rule does |
+|---|---|
+| some meaning is there twice or more | the most common meanings are the top ones [Lean: `withholds_iff`] |
+| one of each, with a triangle: three that are other, one the sum of the two others | first raise every meaning that is on a triangle to two; those are the top ones [Lean: `line_withholds`] |
+| one of each, no triangle, but two pairs with one sum | first raise those sums to two; those are the top ones [Lean: `hub_withholds`] |
+| one of each, none of these | do both orders of the clear pairs, one pair at a time, and nothing else [Lean: `pair_withholds`] |
+| a star: one x other to all the rest, the rest silent to each other, two or more | never begin with an x-like meaning and end with a y-like one [Lean: `star_withholds`] |
+
+*The difficulty* is the first comparison. After a with b, the new thing a + b is there once, like a start thing. From one x and one y no rule can tell which is new. With more things there is a way each time:
+- With a triangle, the rule first adds to meanings that are already there. The meanings present do not change, so nothing gets lost.
+- When two pairs have one sum, that sum is the one meaning on two lines.
+- Else, call a pair clear when its sum cannot be mistaken for a or for b, as far as the numbers of others tell. There is a clear pair unless the start is a star. [Lean: `leaf_end`, `star_of_same`] The proof counts odd and even: if no pair is clear, every pair has an end with one other only.
+
+**Several acting pieces, silent to each other.** Then a rule can leave a whole piece alone.
+- *If two pieces differ in size,* some rule never compares two others of the smaller one. It goes on in the larger one. The rule: "compare two others when their piece has N meanings or more". It names nothing, and it reads only which meanings are present. [Lean: `piece_ignored`]
+- *If the pieces are all alike,* each closed and equal, and shared turns can swap them, nothing is withheld. [Lean: `alike_nothing`]
+- *If every piece is one x and one y,* and shared turns can swap them, nothing is withheld either. [Lean: `Pairs.nothing`] A rule may read one copy while it acts in another; that does not help it.
+- *Not settled:* pieces of one size that are not alike, and copies of a piece that allows withholding by itself. I expect that some rule withholds in both.
+
+So there are two ways to leave something out: refuse a kind inside a piece, or ignore a piece. The second needs no counting, and it works in a closed world. Along its runs something can always act [Lean: `piece_goes_on`], so "there is an allowed pair at every reached record" does not exclude it. The premise "something acts in every world where two are other" does: in a world that is the smaller piece alone, this rule does nothing.
+
+**Why a balanced start leaves no room.** Suppose every run ends at the same things. The start is balanced and the rule names nothing, so the end is balanced too. But the last comparison used up its kind of pair. So the meaning it made is as common as the product of two others, and more, because it was there at the start. In a balanced end all three are as common. Both cannot be true. For withholding: turns carry any ordered pair of others to any other such pair. [Lean: `Round.spread`] So if one pair is withheld, so is its twin of every kind, and then nothing is left to do.
+
+**Second road.**
+- 18,600 rules were drawn at random and run from balanced starts and from copies of one x and one y, on one, two and three pairs. Every rule that stopped ended differently in another order. The withholding rules were run at random from eleven other starts, and went on each time. [scan: `BalancedScan.py`]
+- On two pairs the 15 meanings are the lines between six points, and 137 joined starts with one thing of each are not closed. A search found a rule that stops for 135 of them, and a separate program replayed each in every order. The two others are one x and one y, and a star. That is what the theorem says. [scan: `TwoPairsStarts.py`, `TwoPairsLaws.txt`]
+- Clear pairs were counted on every connected graph up to six points and on 6,000 larger ones: none exactly for stars. [scan: `LooseEndScan.py`]
+
+**Report.**
+1. *Forced:* a rule that counts can withhold unless the start is already complete and even, or is the smallest one.
+2. *So with counts in view, "make every comparison" does not come out by itself,* from almost every start. It does from one x and one y.
+3. *It can happen with the least view too.* From one thing each of a path of four, a – b – c – d, take the rule "compare u with v when each is other to all but two of the meanings present". It names nothing, and it reads only which meanings are present. It does b with c and c with b, and stops at the same six things in every order. So it withholds a with b. [Lean, core: `PathLaw.lean`] No selection can always give an allowed pair there. [Lean: `no_total_selection`] So the premise "something acts in every world where two are other" excludes this rule. D7 does not supply that premise by itself (step 97).
+4. *Limits.* The rule reads counts of meanings, not how a thing was built. Rules that count are outside the bare register (decision 4, step 97). The second premise is adopted. For several acting pieces only the three cases above are settled. `.obl` has no word that counts, so there is no `.obl` file.
+
+**Outcome.** Force. Complete on any number of pairs when the acting part is joined. In part for several pieces.
+
+### Run L. Does it help to ask that something happens in every world where two are other?
+
+Billy, Dec 29: "Yes, require it". I had told Billy that this stops a rule from ignoring part of the start. I had tested that on two rules only. It is wrong.
+
+**Collision.** Take a rule that ignores the smaller piece. Change it only in worlds where it does nothing: there, let it do everything. Now it meets the demand. But its own runs never reach those worlds, so nothing in them changes. [Lean: `every_world_adds_nothing`, `piece_ignored_every_world`, `BalancedStart.lean`] The same works in one joined piece, a – b – c – d, for a rule that reads only which meanings are present: it always goes on, and never compares a with b. [Lean, core: `EveryWorld.lean`; scan: `EveryWorldScan.py`]
+
+**Report.**
+1. *Forced:* the demand alone does not give "make every comparison". It speaks of worlds that a run may never be in.
+2. *It does give it* in a closed world that hangs together, if the rule names nothing and reads only which meanings are present (step 97).
+3. *Enough, first way:* whether two things are compared depends on those two only (P2). Then the demand adds nothing. [Lean: `only_the_pair`]
+4. *Enough, second way:* the demand, and "more things never take a comparison away". [Lean, 16 meanings: `kept_in_company`]
+5. *Supplied:* which of these to adopt. The chain records "no priority" as P2, but P2 says more than "nobody is singled out" (step 79).
+
+**Outcome.** Force. The demand is too weak by itself.
+
+### Run M. Whether two things are compared depends on those two only
+
+Billy, Dec 29: "Yes, only those two". This is the first way of Run L, item 3.
+
+**Report.**
+1. *Forced,* with decisions 1 (something happens), 3 (no names) and 4 (the rule reads meanings): every two others may be compared, whatever else is there. Nothing is withheld, and there is always a next comparison. [Lean, every frame and start: `OnlyThoseTwo.lean`; `.obl`: `35_only_those_two.obl`]
+2. *No longer supplied:* that who went first shuts nothing out. Runs I to L adopted it. It follows from "only those two" alone. [Lean: `order_shuts_nothing`]
+3. *Each premise is needed.* Take one away, and some rule leaves a comparison out. [Lean: `without_names`, `without_meaning`, `without_acts`; Run L for "only those two"]
+4. *Still open:* which comparison comes next. A run can put an allowed comparison off for ever. [Lean: `can_be_put_off`]
+5. *What Runs I to K are now.* They say what a rule could do if a formulation lets it look around.
+
+**Outcome.** Force. Complete.
+
+### Run N. How many things can be made, and what does the count look like?
+
+Billy, Dec 29: "yes keep going. aggressively and rigorously. do a breakthrough". Step 130.
+
+**Collision.** Two starts can allow the same comparisons and hold different numbers of things. So the count says more than the rule does.
+
+**Least repair.** Count each thing once, by how it was made (decision 2), with a weight for each start item. Nothing else is needed. [Lean: `mem_upTo`, `W_succ`]
+
+**Report.**
+1. *Forced:* the count obeys one equation. For one pair, read twice each count as a cosine, and take the three angles as the sides of a triangle on a sphere. Then the equation is the law of cosines, and the start is the corners. What is not in the start has a right corner. [Lean: `triangle_of_total`, `corners`]
+2. *Forced, every frame and start:* the count is finite exactly when it has a shape, one unit vector for each meaning, silent ones at right angles. [Lean: `finite_iff_shape`, `walls`]
+3. *Forced, every frame and start:* it runs away exactly where the shape goes flat. For one pair: where the three angles add up to a half turn. This is a second triangle, with the three angles as its corners. (Corrected Dec 29: I had taken the two for one.) [Lean: `edge_iff_flat`, `edge_iff_half_turn`]
+4. *Numbers:* from one x and one y, 3√3 times as many things for each further start item, and a flat triangle of 54.74°, 54.74°, 70.53°. [Lean: `one_x_one_y`; scan: `ShapeScan.py`]
+5. *Supplied:* the weight. It is a tool for adding up; it says how near the edge one is.
+6. *Limits:* this is a count, not a space. Points 2 and 3 are the known condition for tree counts, read as a shape. That reading is open because the table is symmetric: 2P(m + n) is the same from m and from n. (The framework session's review.) `.obl` has no word for amounts, so there is no `.obl` file.
+7. *Seen, not used:* for one pair, with 4P written as x, y, z, the three equations say where the polynomial x² + y² + z² − xyz has a slope of 8w. That is Fricke's polynomial for the traces of two matrices and their product. I did not follow this up.
+
+**Outcome.** Force. Complete for the statements above.
+
+### Run O. Which comparison goes next, if none is favoured?
+
+Billy, Dec 29: "keep going". Step 132.
+
+**Collision.** Two runs from one start can both be allowed, and one does x with y a thousand times more often than the other. So the rule does not say how common the kinds are.
+
+**Least repair.** Say how the next one is picked. The least that favours none is equal chance for each ready comparison. That it is equal follows from Billy's answer in Run R. That chance picks is *supplied*.
+
+**Report.**
+1. *Forced, one pair:* from any start with an x and a y, all three kinds end up equally common. [Lean, the process itself: `balance`]
+2. *Forced, every frame, for the growth law of large starts:* differences between two kinds that are other die out, only even proportions last, and all kinds that hang together end up even. [Lean: `differences_die`, `only_balance`, `Together.even`] That large starts follow the law is Kurtz's theorem, cited.
+3. *Solved, one pair, large starts:* the squares grow together. From equally many x and y it is over after a quarter turn. [Lean: `squares`, `quarter_turn`]
+4. *Seen:* read as the half axes of an ellipsoid, the start fixes the time left, as 1/(2 × its electric capacity). The mathematics of that is known.
+5. *The order matters for this, and only for this.* It changes how common the kinds are, not what can be made (step 90). In rounds, all at once, the shares swing for ever on one pair and its copies. In every other frame they even out in rounds too (steps 148 and 162). [scan: `NoneFavouredScan.py`]
+6. *Limits:* that chance picks is supplied; that it is equal is now Billy's (Run R). For more pairs this run proves only the growth law; the process is Run P. The process is an urn of a well-studied kind. `.obl` has no word for chance or amounts, so there is no `.obl` file.
+
+**Outcome.** Force, given equal chance. Complete on one pair, in part for more.
+
+### Run P. The same for every frame, for the process itself
+
+Billy, Dec 30: "keep going". Step 140. The proof is in `related/Balance.md`.
+
+**Collision.** On two pairs a run can look the same as a run on one pair for a very long time: nearly all things are x, y and x + y, and a few are of other kinds. Does the rest stay left out?
+
+**Report.**
+1. *No.* A kind outside a shut part, if it is linked to it, is other to more than half as many kinds of that part as an insider is. [Lean: `outsiders_see_more`] So it grows faster for its size [Lean: `outsiders_grow`], and no part can keep the rest out.
+2. *So all kinds that hang together end up equally common,* with probability 1, in every frame. [paper, on algebra that is in Lean]
+3. *It can take very long.* The left-out share grows only like a power of the number of acts, and the power gets smaller as the part gets larger. In one start it took from 10¹⁷ to 10²⁵ acts. [scan: `EveryFrameScan.py`]
+4. *Limits:* that chance picks is supplied; that it is equal is now Billy's (Run R). The start must hang together. The argument with chance is not in Lean.
+
+**Outcome.** Force, given equal chance. Complete on paper.
+
+### Run Q. Does the mix remember its start?
+
+Billy, Dec 30: "keep going". Step 144.
+
+**Collision.** Two starts lead to the same even shares. Can one still tell them apart from the shares, after any number of acts?
+
+**Report.**
+1. *One number decides:* 2r/d, where each kind is other to d kinds, and r is how strongly a leaning is pulled by the others of each kind. Below ½ chance drowns the start. Above ½ the start stays readable for ever. [Lean: `near_even`; the three cases are known mathematics, cited]
+2. *Forced, complete frames:* the largest is 2^(1−p) for p pairs. It is ½ for two pairs, and for no other number. [Lean: `complete`, `border`]
+3. *Forced, rows of k start items:* up to four forget, five is on the border, six or more remember. What is remembered is how many things touch each point of the row. [Lean: `row`, `row_rest`, `row_border`]
+4. *The complete answer.* By a known list of all such frames (Shult 1974), with the numbers of all its sorts in Lean [`row`, `complete`, `charged`]: only rows of six or more remember, only the 15 kinds of two pairs stand on the border, and all others forget. Copies of kinds change nothing.
+5. *Seen:* after 10⁹ acts two starts are 0.17 and 0.34 spreads apart for rows of 3 and 4, and 1.69, 2.34 and 2.69 for rows of 5, 6 and 8. [scan: `MemoryScan.py`]
+6. *Limits:* that chance picks is supplied; that it is equal is now Billy's (Run R). The law holds near even. It rests on step 140, whose chance part is on paper, and on two theorems that are cited.
+
+**Outcome.** Force, given equal chance. Complete, on the cited theorems.
+
+### Run R. Is equal chance one more thing to supply?
+
+Runs O, P and Q supply that every ready comparison is as likely as any other. The Pusey session asked whether that follows from "only those two" (its step 146).
+
+**Collision.** Two rules can allow the same comparisons and prefer different ones: one does the rarest kind first, one does all alike. Billy's answer of Dec 29 was about *whether* two things are compared, so it does not tell them apart.
+
+**Billy, Dec 30.** Asked "If chance picks what's compared next, should only the two things themselves affect the odds?", the answer was "Yes, only those two".
+
+**Report.**
+1. *Forced:* with decisions 3 (no names) and 4 (meanings), no ready comparison is more likely than another. [Lean: `even_odds` in `HowReadily.lean`, with turns by any meaning; `no_favourite` in `EqualOdds.lean`, with turns by kinds that are there, where all hangs together]
+2. *Said with care:* the chance itself does depend on how many are ready, for each of k has 1/k. What depends on the two only is the odds of one against another.
+3. *So Runs O, P and Q now stand on Billy's decisions,* and on this: that chance picks at all, and one at a time. That stays supplied. In rounds, all at once, there is no balance on one pair and its copies; every other frame evens out in rounds too (step 148, the Pusey session's).
+4. *What it excludes in the bare frame:* favouring the rare, the new, or what has waited long. A formulation may still add such a rule.
+
+**Outcome.** Force, given that chance picks.
+
+### Run S. Do rounds even out from far away as well?
+
+Step 148 (the Pusey session's) proved for rounds, near even, that every frame settles except one pair and its copies. The way there it had only from computed runs.
+
+**Collision.** Two mixes in one frame: one near even, one a million to one. Near even, one number decides. Far away, that number says nothing: a mix could swing for ever without coming near.
+
+**Least distinction.** The ratio of a kind to one that is other to it. Take the greatest.
+
+**Report.**
+1. *Forced:* it never grows in a round, in any frame. [Lean: `Within.round`]
+2. *Forced:* it can stand still for 12 rounds only where silence carries over. That is one pair and its copies. [Lean: `no_standstill`, `five_steps`]
+3. *So:* every other frame evens out from every finite start. [Lean: `rounds_even_out`, step 162]
+4. *Stripped:* on one pair the ratio of x + y to x stays beyond 2, now one way, now the other. [Lean: `one_pair_swings`]
+5. *What it takes away:* beyond one pair and its copies, the even mix needs no word on which comes first. By chance, one at a time (Run P, on paper), or all together: the end is the same. Something must still say that the next ones go at all.
+
+**Outcome.** Force, given the beat. Complete.
+
+---
+
+## Where each earlier result stands
+
+| Result | Register | In `.obl` | Supplied or outside |
+|---|---|---|---|
+| Part of a code recovers a question | F15, F17: equal records force equal answers | yes: `checks/obl/20a` to `20c` | the code, that is, which words are held |
+| Lines cross every cut evenly | F4, step 38 | yes: `21a` | the graph |
+| The least area is an AND | F9, D5: `change` costs 1 | yes: `21b` | the graph and the hub |
+| …and one parity bit repairs it | F15, least repair | yes: `21b` | the parity check |
+| Entropy of a cut, and areas that add | steps 9, 14, 58: weights are counts | no judgment over amounts | equal weights |
+| Pools (2, 1), and lines with equal counts | step 9, pooled counts | outside | the counts |
+| Turns take one loop state to another | F18, F19 | not written; Lean only | the graph |
+| Superposing loops | F9's R1 | outside | R1 |
+| Crossing readings are other | F8 | yes: `22` | – |
+| Their areas, 0 or log₂ 3 | F18 as a shared rule, and pooled words | outside | pooled counts |
+| The triangle law | same | outside | pooled counts |
+
+**Three points came out of this.** [mine]
+
+- **The "controlled turn" was not a new power.** Superposing loops needed a turn that fires only when a question says yes. F9 already names it: scaling an axis by a bit that depends on the input "is a controlled operation, not a consequence of F1–F8. Listed as assumption **R1 (controlled placement)**." It is what every `change` already uses.
+- **"Choosing the least area costs an AND" is one paid `change`.** Neither side can read the least area. One parity bit repairs it for both. The language decides all of this.
+- **What holds the areas outside `.obl` is one thing: amounts.** The chain already lists it, as counts and pools (steps 9, 58 and 78). None of the area results needs a further kind of premise, apart from the graph and the code.
+
+## Limits
+
+- Run C treats "the law reads a comparison" and "the comparison is performed" as one act. That is decision 1's wording and O6.1's question. A formulation may separate them; then the law is not forced.
+- Run C says that every positive pair fires. It does not say that a firing leaves an item. That is decision 2 (Run B, and step 83).
+
+- `.obl` decides finite cases. The files cover one pair, two pairs with one item, or two pairs with four things in a row. Every size is Lean.
+- The charged case is a scan, not a proof.
+- `obelisk-lang` ran with the stand-in `obelisk-core`. These files do not use `compare` or `turn`, so they do not depend on its comparison code.
+- That F9's R1 is the same thing as my controlled turn is a match of descriptions. I did not prove an equivalence.

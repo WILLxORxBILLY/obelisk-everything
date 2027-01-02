@@ -1,0 +1,20 @@
+# Is the world at a level? Two worlds that hold [x, y]: world 0 holds x, y, [x, y]; world 1 holds x, y, [x, y], [y, x], which is the level "depth at most 1".
+# A judgment force(reads, k, target, answer) looks at the k-th class of worlds that the reads cannot tell apart, classes taken in the order of their first world.
+model Count {
+  port [x, y]
+  compare = [[0, 1], [1, 0]]
+}
+read always = [1, 1]
+# what [x, y] holds: its own past, the same in both worlds
+read xy_holds_x = [1, 1]
+read xy_holds_y = [1, 1]
+read xy_depth_is_one = [1, 1]
+# the world
+read world_is_a_level = [0, 1]
+# the count is settled from inside
+prove force([xy_holds_x, xy_holds_y], 0, xy_depth_is_one, 1)
+# whether the world stands at a level is not
+prove force([xy_holds_x, xy_holds_y, xy_depth_is_one], 0, world_is_a_level, "free")
+# once the world is known, it is
+prove force([world_is_a_level], 0, world_is_a_level, 0)
+prove force([world_is_a_level], 1, world_is_a_level, 1)

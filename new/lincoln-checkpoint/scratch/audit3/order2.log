@@ -1,0 +1,21 @@
+comparison-keeping maps: one pair 6 , two pairs 720
+R. One pair, every start with up to 6 items (copies allowed), every first step:
+   2 items: failures 0 []
+   3 items: failures 0 []
+   4 items: failures 6 [((2, 1, 1), 'b', 'a+b', [('a', 'b'), ('a', 'a+b'), ('b', 'a'), ('a+b', 'a')]), ((2, 1, 1), 'a+b', 'b', [('a', 'b'), ('a', 'a+b'), ('b', 'a'), ('a+b', 'a')])]
+   5 items: failures 18 [((3, 1, 1), 'b', 'a+b', [('a', 'b'), ('a', 'a+b'), ('b', 'a'), ('a+b', 'a')]), ((3, 1, 1), 'a+b', 'b', [('a', 'b'), ('a', 'a+b'), ('b', 'a'), ('a+b', 'a')])]
+   6 items: failures 30 [((4, 1, 1), 'b', 'a+b', [('a', 'b'), ('a', 'a+b'), ('b', 'a'), ('a+b', 'a')]), ((4, 1, 1), 'a+b', 'b', [('a', 'b'), ('a', 'a+b'), ('b', 'a'), ('a+b', 'a')])]
+S. Two pairs, starts of different meanings, every first step:
+   2 items: 120 start-and-step cases, failures 0 []
+   3 items: 1560 start-and-step cases, failures 0 []
+   4 items: 9360 start-and-step cases, failures 4680 [('{a, b, a+b, a+c}', 'a', 'b', [('b', 'a'), ('b', 'a+b')]), ('{a, b, a+b, a+c}', 'a', 'a+b', [('b', 'a'), ('b', 'a+b')])]
+T. Two pairs, three items, copies allowed:
+   failures 0 []
+U. Starts the project itself runs (MEASURE-FROM-THE-PROCESS.md, start_memory_check.py):
+   {a,b}: steps tried 2, failures 0
+   triangle {a,b,a+b}: steps tried 6, failures 0
+   {a,b,c}: steps tried 2, failures 0
+   basis {a,b,c,d}: steps tried 4, failures 0
+   {a,b,a+c}: steps tried 4, failures 0
+   every meaning: steps tried 40, failures 0
+   all 840 bases on two pairs: a first step exists that does not force the rest in 720

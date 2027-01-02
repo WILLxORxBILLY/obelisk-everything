@@ -1,0 +1,32 @@
+== sources
+all files match SHA256SUMS
+== Lean: Lean (version 4.15.0
+Own: 20 theorems listed, axioms: Classical.choice Quot.sound propext 
+Audit48: 20 theorems listed, axioms: Classical.choice Quot.sound propext 
+Once: 3 theorems listed, axioms: Quot.sound propext 
+AuditOnce: 11 theorems listed, axioms: Classical.choice Quot.sound propext 
+Lead: 6 theorems listed, axioms: Classical.choice Quot.sound propext 
+== .obl: each file, then each judgment turned over alone
+Own.obl: exit 0, 14 judgments, 14 of 14 refused when turned over
+== exact replay
+1. lawful records of up to 5 acts: 20637 | acts tried: 20636 | each changed what its first maker has done, and no other thing | records that keep each rule: {'none': 20637, 'step': 805, 'own': 1081, 'less': 1121, 'deeper': 6525, 'first': 2487}
+2. own | acts that can be done with one left out: {'[y, x]': 3, '[x, [x, y]]': 49, '[[x, y], x]': 77} | deepest thing made: [2, 4, 4] | then nothing more can be done
+2. less | acts that can be done with one left out: {'[y, x]': 3, '[x, [x, y]]': 121, '[[x, y], x]': 77} | deepest thing made: [2, 4, 4] | then nothing more can be done
+2. step | acts that can be done with one left out: {'[y, x]': 1, '[x, [x, y]]': 9, '[[x, y], x]': 9} | deepest thing made: [1, 2, 2] | then nothing more can be done
+2. deeper | [y, x] left out: x, [x, y], [[x, y], y], ... each meets y next, 200 acts and no end
+2. first | [y, x] left out: x, [x, y], [[x, y], y], ... each meets y next, 200 acts and no end
+3. from every act of two things at most 3 deep: 5082 acts | both ways lawful, both mean what u means, opposite words
+4. the fewest acts after which both ways are there: {'none': 6, 'less': 16, 'own': 17, 'step': 91}
+5. what it has done counted as a part, the old one staying, [y, x] left out | acts, things, different makings: (11, 8, 5) | one case, it stops
+6. every net on 2 to 4 start items, every two others: 6894 | the ring of three is there, both ways can be done and end alike
+7. each two once: sets of up to 7 acts 1699 | never both ways round; never the same when x and y change names
+7. each two in both orders: all that is at most 0, 1, 2, 3 deep is the same when x and y change names
+8. records of up to 4 acts: 1117 | x is other to more than one thing there just when x and y have met
+9. lawful sets of up to 5 acts: 5390 | without a minus: 251 | just those where all acts go by one lead, or all against it
+10. each two once: acts, sets, sets without a minus: [(1, 2, 2), (2, 8, 4), (3, 8, 2), (4, 80, 10), (5, 320, 20), (6, 640, 20), (7, 640, 10), (8, 256, 2), (9, 12800, 50)]
+10. on x act y, b, c, or c, b, y (c = [x, y], b = [c, y]): 7 acts, each two once, same meaning, opposite words
+== plates
+4 plates are what plates.py writes
+== page
+page: every control worked at two widths, light and dark; no error
+ALL PASS

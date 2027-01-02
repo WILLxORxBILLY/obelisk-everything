@@ -1,0 +1,24 @@
+H2. N = 16, one anchor w, silent pairs may be performed. Trace of (u,v) defined as T_u(v) (FORMULATIONS.md:8) or as T_v(u):
+  actor other to w: same items after one round: False
+     T_u(v): [9, 8, 8, 9, 9, 8, 8, 9, 9, 8, 8, 9, 9, 8, 8]
+     T_v(u): [9, 11, 11, 5, 5, 11, 11, 5, 5, 11, 11, 5, 5, 11, 11]
+  target other to w: same items after one round: False
+     T_u(v): [9, 11, 11, 5, 5, 11, 11, 5, 5, 11, 11, 5, 5, 11, 11]
+     T_v(u): [9, 8, 8, 9, 9, 8, 8, 9, 9, 8, 8, 9, 9, 8, 8]
+  both other to w: same items after one round: True
+  everything (constant 1): same items after one round: True
+  positive pairs only: same items after one round: True
+J2. A law that reads history: "a trace is not compared with its own part". Start {is, isnt}. Four keepers, four runs?
+   target [2, 4, 8, 24]
+   actor [2, 4, 8, 24]
+   both [2, 4, 4, 4]
+   nobody [2, 4, 12, 92]
+N. Three factorizations (conversation/main.md:3445): pairs (u,v) with T_u T_v = T_a T_x, for a positive pair (a,x)
+  N = 4: exactly (a,x), (a+x,a), (x,a+x): 6/6
+  N = 16: exactly (a,x), (a+x,a), (x,a+x): 120/120
+  N = 64: exactly (a,x), (a+x,a), (x,a+x): 12/12
+O. Word order and keeper together: news of part "is" in round 1 of {is, isnt}
+  trace written a.x | keeper target | news of part is: ['-both']
+  trace written a.x | keeper actor | news of part is: ['both']
+  trace written x.a | keeper target | news of part is: ['both']
+  trace written x.a | keeper actor | news of part is: ['-both']

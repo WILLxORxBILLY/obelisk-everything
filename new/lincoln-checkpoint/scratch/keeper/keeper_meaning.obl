@@ -1,0 +1,26 @@
+# The language's own turn. Two pairs. For other a and x, "x turned by a" and "a turned by x" mean the same. For silent ones they do not.
+model Frame {
+  port [a, b, c, d]
+  compare = [[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]]
+}
+q0 = other(a, a)
+ab = other(a, b)
+ac = other(a, c)
+bd = other(b, d)
+case forth = [turn(a, b), turn(ab, a), turn(b, ab), turn(ac, b), turn(c, d), turn(ab, ac)]
+case back = [turn(b, a), turn(a, ab), turn(ab, b), turn(b, ac), turn(d, c), turn(ac, ab)]
+read z = compare(q0, forth)
+read d1 = other(compare(a, forth), compare(a, back))
+read d2 = other(compare(b, forth), compare(b, back))
+read d3 = other(compare(c, forth), compare(c, back))
+read d4 = other(compare(d, forth), compare(d, back))
+prove force(z, 0, d1, 0)
+prove force(z, 0, d2, 0)
+prove force(z, 0, d3, 0)
+prove force(z, 0, d4, 0)
+# a silent pair: turning a by c leaves a, turning c by a leaves c
+case s1 = [turn(a, c)]
+case s2 = [turn(c, a)]
+read zs = compare(q0, s1)
+read ds = other(compare(b, s1), compare(b, s2))
+prove force(zs, 0, ds, 1)

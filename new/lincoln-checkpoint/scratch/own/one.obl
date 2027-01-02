@@ -1,0 +1,41 @@
+# One x and one y, other. Four records: nothing yet; [x, y] made; [y, x] made; both made.
+model Pair {
+  port [x, y]
+  compare = [[0, 1], [1, 0]]
+}
+# x itself in each of the four: what it reads against x, against y, against what was made. It is the same in all
+b_xx = other(x, x)
+b_xy = other(x, y)
+made = produce(x, y)
+b_xm = other(x, made)
+read x_on_x = [b_xx, b_xx, b_xx, b_xx]
+read x_on_y = [b_xy, b_xy, b_xy, b_xy]
+read x_on_made = [b_xm, b_xm, b_xm, b_xm]
+read x_met_y = [0, 1, 0, 1]
+# nothing read of x says if x has met y
+# what is there says it, if one sees how it was made. What it means does not say it
+read there_xy = [0, 1, 0, 1]
+read there_meaning = [0, 1, 1, 1]
+# may x meet [y, x]? Both have to be there, and x has to have met y first. The same two, another answer
+read both_there = [0, 0, 1, 1]
+read may = [0, 0, 0, 1]
+# the same three acts on x in two orders: y, x, [x, y] and [x, y], x, y. Both can be done, both mean x
+w = produce(x, y)
+one_way = produce(produce(produce(x, y), x), w)
+other_way = produce(produce(produce(x, w), x), y)
+d1 = other(one_way, other_way)
+d2 = other(one_way, x)
+read nothing = [bit(0), bit(0)]
+read same = d1
+read means_x = d2
+read first_way = one_way
+read second_way = other_way
+# and the words are opposite. x comes first in both, so it is left out
+word X = word("X")
+word Y = word("Z")
+word W = enact(X, Y)
+s1 = enact(enact(Y, X, W), "sign")
+s2 = enact(enact(W, X, Y), "sign")
+m = other(s1, s2)
+read minus = [m, m]
+prove force([nothing], 0, minus, 1)

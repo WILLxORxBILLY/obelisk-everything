@@ -1,0 +1,26 @@
+# Audit 3. The language's own words for the act: turn, produce, braid. One pair of others a, b and one silent bystander c.
+model Own {
+  port [a, b, c, d]
+  compare = [[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]]
+}
+q0 = other(a, a)
+case t1 = [turn(a, b)]
+case p1 = [produce(a, b)]
+case p2 = [produce(b, a)]
+case s1 = [turn(a, c)]
+case s2 = [produce(a, c)]
+read z = compare(q0, t1)
+read same_a = other(compare(a, t1), compare(a, p1))
+read same_b = other(compare(b, t1), compare(b, p1))
+read sym_a = other(compare(a, p1), compare(a, p2))
+read sym_b = other(compare(b, p1), compare(b, p2))
+prove force(z, 0, same_a, 0)
+prove force(z, 0, same_b, 0)
+prove force(z, 0, sym_a, 0)
+prove force(z, 0, sym_b, 0)
+# silent pair: turn leaves the target c (seen by d), produce leaves nothing
+read zs = compare(q0, s1)
+read td = compare(d, s1)
+read pd = compare(d, s2)
+prove force(zs, 0, td, 1)
+prove force(zs, 0, pd, 0)

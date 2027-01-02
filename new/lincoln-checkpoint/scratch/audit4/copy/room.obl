@@ -1,0 +1,21 @@
+# The language's own comparison. One pair: any two different meanings are other, so nothing is two links away. Two pairs: silent different meanings appear.
+model Frame {
+  port [a, b, c, d]
+  compare = [[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]]
+}
+q0 = other(a, a)
+ab = other(a, b)
+case first = [b, ab, ab]
+read z = compare(q0, first)
+case fa = [b, ab]
+read za = compare(q0, fa)
+read ra = compare(a, fa)
+prove force(za, 0, ra, 1)
+case fb = [a, ab]
+read zb = compare(q0, fb)
+read rb = compare(b, fb)
+prove force(zb, 0, rb, 1)
+case two = [c, d, other(c, d)]
+read zt = compare(q0, two)
+read rt = compare(a, two)
+prove force(zt, 0, rt, 0)

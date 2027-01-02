@@ -1,0 +1,29 @@
+# The turns carry any other pair to any other. A chain of four: a-b, b-c, c-d other, the rest silent. u = b; its partners a and c are silent to each other.
+model Chain {
+  port [a, b, c, d]
+  compare = [[0,1,0,0],[1,0,1,0],[0,1,0,1],[0,0,1,0]]
+}
+nothing = other(a, a)
+read zero = nothing
+# step 1: the turn by b carries a to a + b and leaves b
+m = turn(b, a)
+stay1 = turn(b, b)
+read s1 = other(stay1, b)
+prove force(zero, 0, s1, 0)
+# step 2: the turn by m + c carries m to c and leaves b. So the pair (b, a) has become the pair (b, c).
+s = produce(m, c)
+got = turn(s, m)
+stay2 = turn(s, b)
+read g = other(got, c)
+read s2 = other(stay2, b)
+prove force(zero, 0, g, 0)
+prove force(zero, 0, s2, 0)
+# the two places of a pair change over: the turn by a + b carries a to b and b to a
+w = produce(a, b)
+read f1 = other(turn(w, a), b)
+read f2 = other(turn(w, b), a)
+prove force(zero, 0, f1, 0)
+prove force(zero, 0, f2, 0)
+# a and c are not the same meaning, so this is a real move
+read ac = other(a, c)
+refute force(zero, 0, ac, 0)

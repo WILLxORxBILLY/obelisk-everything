@@ -1,0 +1,19 @@
+# A ring of four links. On each link one of the two twins is taken: 0 the one, 1 the other. Sixteen picks. The ring is minus if an odd number of them is turned.
+model Ring {
+  port [x, y]
+  compare = [[0, 1], [1, 0]]
+}
+read link_1 = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+read link_2 = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read link_3 = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read link_4 = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read minus = [0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0]
+# who holds one twin of each link knows the sign of the ring
+prove covers([link_1, link_2, link_3, link_4], minus)
+prove force([link_1, link_2, link_3, link_4], 0, minus, 0)
+prove force([link_1, link_2, link_3, link_4], 1, minus, 1)
+# who has both twins on one link, so that it says nothing, does not
+refute covers([link_1, link_2, link_3], minus)
+prove force([link_1, link_2, link_3], 0, minus, "free")
+# nor does the ring tell which twin was taken
+refute covers([minus], link_1)

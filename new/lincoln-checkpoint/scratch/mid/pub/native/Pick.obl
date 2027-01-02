@@ -1,0 +1,18 @@
+# A forces q0 and q1. What does B force of them? Four partners, one world for each. B has made one send, and it was q1, or it has made none.
+model Link {
+  port [x, y]
+  compare = [[0, 1], [1, 0]]
+}
+read always = [1, 1, 1, 1]
+read q0_productive = [1, 1, 0, 0]
+# with no rule on who sends what, q1 from B says that B forces q1, and no more
+read b_forces_q1 = [0, 1, 0, 1]
+# if whoever sends, sends the least question that it forces, the first send of B is q1 just if B forces q1 and not q0
+read b_sent_q1_first = [0, 1, 0, 0]
+# A is never sure that q0 is productive, before B sends or after
+prove force([always], 0, q0_productive, "free")
+prove force([b_forces_q1], 1, q0_productive, "free")
+# with the rule it is
+prove force([b_sent_q1_first], 1, q0_productive, 1)
+# and as long as B has not done that, it is not
+prove force([b_sent_q1_first], 0, q0_productive, "free")

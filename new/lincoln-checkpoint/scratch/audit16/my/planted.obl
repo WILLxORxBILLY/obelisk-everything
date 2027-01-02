@@ -1,0 +1,14 @@
+# The four nameless laws on one pair, as in missing.obl: never; only at x, y, x+y; only at x, y; always.
+# What does the missing yes-or-no do, if everything made is kept, and if only two things are held?
+model Pair {
+  port [x, y]
+  compare = [[0, 1], [1, 0]]
+}
+read at_two     = [bit(0), bit(0), bit(1), bit(1)]
+read keep_all   = [bit(0), bit(0), bit(0), bit(1)]
+# In a hand of two the present is always two others and never their sum (Lean: means_other). So "acts at every moment" is read at x, y.
+read hold_two   = [bit(0), bit(0), bit(1), bit(1)]
+prove force(at_two, 1, keep_all, "free")
+prove force(at_two, 1, hold_two, 1)
+prove covers(at_two, keep_all)
+refute covers(at_two, keep_all)

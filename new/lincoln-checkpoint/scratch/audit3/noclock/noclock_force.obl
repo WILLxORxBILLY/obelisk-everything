@@ -1,0 +1,16 @@
+# Laws of performing that may read how many items are present, from {is, isnt}. "order_free" was measured by orders.py over every order of acts. Force decides.
+model Laws {
+  case [l1000, l1001, l1010, l1011, l1100, l1101, l1110, l1111]
+}
+read at2 = [1, 1, 1, 1, 1, 1, 1, 1]
+read at3 = [0, 0, 0, 0, 1, 1, 1, 1]
+read at4 = [0, 0, 1, 1, 0, 0, 1, 1]
+read at5 = [0, 1, 0, 1, 0, 1, 0, 1]
+read order_free = [0, 0, 0, 0, 0, 0, 0, 1]
+read some = [1, 1, 1, 1, 1, 1, 1, 1]
+# every law here takes a first step (at2 = 1)
+prove force(order_free, 1, at3, 1)
+prove force(order_free, 1, at4, 1)
+prove force(order_free, 1, at5, 1)
+prove force(some, 1, at3, "free")
+prove force(some, 1, at5, "free")

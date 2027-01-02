@@ -1,0 +1,29 @@
+# Written by countobl.py. The things of one x and one y, level by level (0 to 7: at most so many makings deep). For each level the last binary digits of how many there are. Digit 0 is the last.
+model Pair {
+  port [x, y]
+  compare = [[0, 1], [1, 0]]
+}
+read from_0 = [bit(1), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1)]
+read x_digit_0 = [bit(1), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1)]
+read both_digit_0 = [bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0)]
+read from_1 = [bit(0), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1)]
+read x_digit_1 = [bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0)]
+read both_digit_1 = [bit(0), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1)]
+read from_2 = [bit(0), bit(0), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1)]
+read x_digit_2 = [bit(0), bit(0), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1)]
+read both_digit_2 = [bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0)]
+read from_3 = [bit(0), bit(0), bit(0), bit(1), bit(1), bit(1), bit(1), bit(1)]
+read x_digit_3 = [bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0)]
+read both_digit_3 = [bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0)]
+# from level k on, digit k never changes
+prove force([from_0], 0, x_digit_0, 1)
+prove force([from_0], 0, both_digit_0, 0)
+prove force([from_1], 1, x_digit_1, 0)
+prove force([from_1], 1, both_digit_1, 1)
+prove force([from_2], 1, x_digit_2, 1)
+prove force([from_2], 1, both_digit_2, 0)
+prove force([from_3], 1, x_digit_3, 0)
+prove force([from_3], 1, both_digit_3, 0)
+# if [u, v] and [v, u] were one thing, the last digit does change, also from level 3 on
+read one_each = [bit(1), bit(1), bit(0), bit(1), bit(1), bit(0), bit(1), bit(1)]
+prove force([from_3], 1, one_each, "free")

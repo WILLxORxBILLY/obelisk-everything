@@ -1,0 +1,35 @@
+# 1 other pair(s): 3 mutually other profiles, and no further one. compare is evaluated by the language.
+model Frame {
+  port [p1, p2]
+  compare = [[0, 1], [1, 0]]
+}
+v0 = other(p1, p1)
+v1 = other(p1, v0)
+v2 = other(p2, v0)
+v3 = other(p2, other(p1, v0))
+case all = [v0, v1, v2, v3]
+read zero = compare(v0, all)
+read r0 = compare(v1, all)
+read r1 = compare(v2, all)
+read r2 = compare(v3, all)
+read at0 = [0, 1, 0, 0]
+prove force(at0, 1, r1, 1)
+prove force(at0, 1, r2, 1)
+prove force(at0, 1, r0, 0)
+read at1 = [0, 0, 1, 0]
+prove force(at1, 1, r0, 1)
+prove force(at1, 1, r2, 1)
+prove force(at1, 1, r1, 0)
+read at2 = [0, 0, 0, 1]
+prove force(at2, 1, r0, 1)
+prove force(at2, 1, r1, 1)
+prove force(at2, 1, r2, 0)
+read other_to_all = change(change(r0, r1), r2)
+prove force(zero, 0, other_to_all, 0)
+read other_to_rest = change(r0, r1)
+prove force(at2, 1, other_to_rest, 1)
+prove force(at2, 0, other_to_rest, 0)
+read parity = other(other(r0, r1), r2)
+prove force(zero, 0, parity, 0)
+read name = [0, 1, 2, 3]
+prove covers([r0, r1, r2], name)

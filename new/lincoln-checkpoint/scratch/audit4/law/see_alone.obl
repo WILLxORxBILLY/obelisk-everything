@@ -1,0 +1,9 @@
+# Audit 4. The judgment line is the same in both files. Only the list of what is present differs.
+model Alone {
+  port [a, b]
+  compare = [[0, 1], [1, 0]]
+}
+case present = [a, b]
+read ra = compare(a, present)
+read rb = compare(b, present)
+prove covers(ra, rb)

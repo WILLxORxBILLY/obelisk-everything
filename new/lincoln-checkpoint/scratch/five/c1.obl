@@ -1,0 +1,30 @@
+# The question itself, decided by Force.
+# Cases: frames that the chain's record allows. The chain supplies the first other pair and does not say how many there are.
+model Frames {
+  case [one_pair, two_pairs, three_pairs]
+}
+# largest set of mutually other items: 3, 5, 7 (from five_1, five_2, five_3 and Five.lean)
+read size = [3, 5, 7]
+read five = [0, 1, 0]
+prove covers(size, five)
+# record = the chain as it stands: the three frames look the same
+read chain = [0, 0, 0]
+prove force(chain, 0, five, 1)
+refute covers(chain, five)
+# record = how many other pairs
+read pairs = [1, 2, 3]
+prove force(pairs, 1, five, 0)
+prove force(pairs, 2, five, 1)
+prove force(pairs, 3, five, 0)
+prove covers(pairs, five)
+# record = 'no fixed answer table exists' (the Mermin-Peres square): needs two pairs or more
+read square = [0, 1, 1]
+prove force(square, 0, five, 0)
+prove force(square, 1, five, "free")
+refute covers(square, five)
+# record = 'the least frame that has the square'
+read least_square = [0, 1, 0]
+prove force(least_square, 1, five, 1)
+# record = odd: true in every frame, so it cannot decide
+read odd = [1, 1, 1]
+prove force(odd, 1, five, "free")

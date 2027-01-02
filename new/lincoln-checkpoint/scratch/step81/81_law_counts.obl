@@ -1,0 +1,20 @@
+# Step 81 in .obl. Bare frame, one pair, the marked other pair (u, v). Cases: records by their counts of the meanings
+# 0, u, v, u + v (0-2, 1-2, 1-2, 0-2): 36 records. Every law that singles out nothing reads only these counts (LawCounts.lean).
+model Records {
+  case [r0]
+}
+read pair = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read every = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read nocopy = [1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0]
+read sumcount = [1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0]
+read many = [0, 0, 1, 0, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read fewer4 = [1, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+# P2: the pair alone recovers the chain's law
+prove covers([pair], every)
+# the pair alone does not recover noCopy, nor a law that counts the company
+refute covers([pair], nocopy)
+refute covers([pair], fewer4)
+prove force(pair, 1, nocopy, "free")
+# the least added distinction for noCopy is one count: is anything already meaning u + v
+prove covers([pair, sumcount], nocopy)
+refute covers([pair, many], nocopy)

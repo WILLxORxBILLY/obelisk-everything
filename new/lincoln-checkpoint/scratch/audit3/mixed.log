@@ -1,0 +1,31 @@
+E. Every trace kept by exactly ONE of its two makers, 24 two-item starts, 3 rounds. In how many starts does a part move?
+  target keeps: 24/24 (squares -1), 24/24 (real signs)
+  actor keeps: 24/24 (squares -1), 24/24 (real signs)
+  the same one of the two keeps both orders (first by name): 0/24 (squares -1), 0/24 (real signs)
+  the older keeps; same age: first by name: 0/24 (squares -1), 0/24 (real signs)
+  target in odd acts, actor in even (by depth): 24/24 (squares -1), 24/24 (real signs)
+  part "is" of {is, isnt}, news per round (is, isnt, both):
+    target keeps [(0, 0, -1), (-1, 1, 0), (0, 0, 2), (2, -2, 0)]
+    actor keeps [(0, 0, 1), (-1, 1, 0), (0, 0, -2), (2, -2, 0)]
+    the same one of the two keeps both orders (first by name) [(0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0)]
+    the older keeps; same age: first by name [(0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0)]
+    target in odd acts, actor in even (by depth) [(0, 0, -1), (1, -1, 0), (0, 0, -2), (2, -2, 0)]
+F. Role rule "target keeps", other pairs exist, and still nothing moves (the total commutes with every part):
+  2 items: 0 such starts []
+  3 items: 0 such starts []
+  4 items: 3 such starts [('is', '-is', 'isnt', '-isnt'), ('is', '-is', 'both', '-both'), ('isnt', '-isnt', 'both', '-both')]
+G. The rewriting reading (F18 literally: "it changes by a", F19: (a,x) -> (T_a x, a)). The old item is gone, so the choice changes what exists:
+  is acts on isnt. target changes -> ['both', 'is'] | actor changes -> ['both', 'isnt']
+  four ports, all comparison tables: which one changes alters the next table in 180 of 192 positive contacts (source says 180 of 192)
+H. Silent pairs, the definition "leaves a trace with profile T_u(v)" (FORMULATIONS.md:8). Law with one anchor w = is: perform (u,v) iff u is other to w.
+  counts of (is, isnt, both) if the trace is T_u(v), the target turned : [(1, 1, 1), (3, 2, 2), (9, 9, 9), (163, 154, 154)]
+  counts of (is, isnt, both) if the trace is T_v(u), the actor turned  : [(1, 1, 1), (3, 2, 2), (9, 9, 9), (163, 154, 154)]
+I. Law performs only one order (actor other to the anchor "is"), positive pairs only: is the mirror still a symmetry?
+  mirrored derivation is in the run for 5 of 227 items; items per part by target [99, 64, 64] by actor [1, 113, 113]
+J. A law that reads history: "nothing acts on its own part". Which part? depends on the keeper, so the runs differ:
+  keeper target items per round [2, 4, 8, 24] meanings {'is': 7, 'isnt': 7, 'both': 10}
+  keeper actor items per round [2, 4, 8, 24] meanings {'is': 7, 'isnt': 7, 'both': 10}
+K. Reading E: a trace is the existing item with its meaning. From {is, isnt, both}: is.isnt is the item "both", which is neither maker: True
+L. Reading I: an item is its derivation, so the present items hold the record. Rebuild every earlier round from the last one:
+  round k = items of depth at most k: True
+M. K1, second sentence: two different items with one meaning. T_is(is') = is' and T_is'(is) = is have the same meaning: True

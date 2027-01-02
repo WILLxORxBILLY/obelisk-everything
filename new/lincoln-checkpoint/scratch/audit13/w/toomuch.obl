@@ -1,0 +1,33 @@
+# Attack: does "no comparison tells the repeat apart" prove too much? Put the repeat r next to t = [[a, b], b], which decision 2 keeps as a new item with an old meaning.
+model Pair {
+  port [a, b]
+  compare = [[0, 1], [1, 0]]
+}
+p = produce(a, b)
+r = produce(a, b)
+t = produce(p, b)
+case world = [a, b, p, r, t]
+read ra = compare(a, world)
+read rb = compare(b, world)
+read kept = [ra, rb]
+read is_repeat = [bit(0), bit(0), bit(0), bit(1), bit(0)]
+read is_t      = [bit(0), bit(0), bit(0), bit(0), bit(1)]
+# By comparisons alone the repeat is lost, and so is t. Later turns do not bring either back: three classes for five entries.
+refute covers(kept, is_repeat)
+refute covers(kept, is_t)
+prove compile(world, kept, [turn(a), turn(b), turn(p), turn(r), turn(t)], 3)
+# Keep also what each entry was made from (F13): 0 for a start item, 1 for [a, b], 2 for [[a, b], b]. Supplied as readings of the derivation.
+read from_ab = [bit(0), bit(0), bit(1), bit(1), bit(0)]
+read from_pb = [bit(0), bit(0), bit(0), bit(0), bit(1)]
+read with_makers = [ra, rb, from_ab, from_pb]
+prove covers(with_makers, is_t)
+refute covers(with_makers, is_repeat)
+# A question about the entry itself is answered without the copy and not answered with it. So a copy does change a verdict, if such questions are allowed.
+case small = [a, b, p]
+read sa = compare(a, small)
+read sb = compare(b, small)
+read small_kept = [sa, sb]
+read small_which = [bit(0), bit(0), bit(1)]
+prove covers(small_kept, small_which)
+read which = [bit(0), bit(0), bit(1), bit(0), bit(0)]
+refute covers(kept, which)

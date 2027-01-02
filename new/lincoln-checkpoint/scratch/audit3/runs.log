@@ -1,0 +1,22 @@
+A. Mirror: swap actor and target at every step of every derivation. Is that a symmetry of the whole run?
+  real signs, 1 pair(s): mirror maps the run onto itself and flips the sign once per act: 40/40 | same unsigned item counts per part: 40/40 | actor news in round k = (-1)^k target news: 40/40
+  real signs, 2 pair(s): mirror maps the run onto itself and flips the sign once per act: 40/40 | same unsigned item counts per part: 40/40 | actor news in round k = (-1)^k target news: 40/40
+  real signs, 3 pair(s): mirror maps the run onto itself and flips the sign once per act: 40/40 | same unsigned item counts per part: 40/40 | actor news in round k = (-1)^k target news: 40/40
+  all squares -1, 1 pair(s): mirror maps the run onto itself and flips the sign once per act: 40/40 | same unsigned item counts per part: 40/40 | actor news in round k = (-1)^k target news: 40/40
+  all squares -1, 2 pair(s): mirror maps the run onto itself and flips the sign once per act: 40/40 | same unsigned item counts per part: 40/40 | actor news in round k = (-1)^k target news: 40/40
+  all squares -1, 3 pair(s): mirror maps the run onto itself and flips the sign once per act: 40/40 | same unsigned item counts per part: 40/40 | actor news in round k = (-1)^k target news: 40/40
+B. Is the set of items the same in all four cases? keeper.py makes two entries for a trace that belongs to both.
+  items after rounds 0..3, from the trees   : [2, 4, 12, 92]
+  items after rounds 0..3, keeper.py "target": [2, 4, 12, 92]
+  items after rounds 0..3, keeper.py "actor": [2, 4, 12, 92]
+  items after rounds 0..3, keeper.py "nobody": [2, 4, 12, 92]
+  items after rounds 0..3, keeper.py "both": [2, 6, 38, 1702]
+C. Both makers, done correctly (one item, two owners): does any part move? every start, every sign rule
+  real signs: total still, "any maker owns it" 120/120; "half to each" 120/120
+  all squares -1: total still, "any maker owns it" 120/120; "half to each" 120/120
+D. Unequal shares: target gets share g, actor gets 1-g. First news of the part "is" of {is, isnt}:
+  g = 1: {(1, 1): -1.0}
+  g = 0.75: {(1, 1): -0.5}
+  g = 0.5: {}
+  g = 0.25: {(1, 1): 0.5}
+  g = 0: {(1, 1): 1.0}

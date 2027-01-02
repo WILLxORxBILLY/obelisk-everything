@@ -1,0 +1,18 @@
+algebra associative for every sa, sx: True
+1. (p+qa) x (p-qa)      = [0, 0, p**2 + q**2*sa, 2*p*q]   [coefficients of 1, a, x, ax]
+   (p+qa)(p-qa)         = [p**2 - q**2*sa, 0, 0, 0]
+2. two different mixes: (p+qa) x (r+s a) = [0, 0, p*r - q*s_*sa, -p*s_ + q*r]
+   sa = +1, p=1,q=2,r=2,s=1: [0, 0, 0, 3] = 3 ax, the trace alone, with an actor of square +1
+3. squares: x^2 = sx | (ax)^2 = -sa*sx | so a map that keeps products and sends x to ax needs sx = -sa*sx, i.e. sa = -1. No mix is assumed.
+   sending a to ax needs sa = -sa*sx, i.e. sx = -1.
+4. all squares -1. u = (1+a)(1+x), a turn by 120 degrees using both makers: u = [1, 1, 1, 1]
+     a -> [0, 0, 1, 0]
+     x -> [0, 0, 0, 1]
+     ax -> [0, 1, 0, 0]
+5. for EVERY angle th, u = (1+a)(cos th + x sin th) sends x to [0, 0, 0, 1] ; its scalar part (cos of half the angle) is cos(th)/sqrt2, so the angle runs from 90 to 180 degrees
+   likewise a ->  [0, 0, 0, 1] for u = (1-x)(cos th + a sin th)
+6. half turn about x+ax: u=(x+ax)/sqrt2: x -> [0, 0, 0, 1] ; it is its own reverse, so this turn has no direction
+7. p = -q gives [0, 0, 0, -2] = -2ax = 2 x.a : the trace of the OTHER order, not a.x
+8. complex mix with sa=+1, q -> i q (step 25): [0, 0, 0, 2*I] = 2i ax. The words keep square +1; the trace is i a.x, and (i ax)^2 = 1
+9. F18's own law T_a(T_a x) = x on signed words. If T_a(x) = a.x on other pairs: a(ax) = [0, 0, sa, 0] -> back to x exactly iff sa = +1. The quarter turn done twice: x -> [0, 0, -1, 0]
+10. step 25 on two pairs, 120 other pairs of words that square to +1: result is i a.x in 120, squares to +1 in 120, is +-a.x in 0

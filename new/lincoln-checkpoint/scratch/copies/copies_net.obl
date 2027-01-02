@@ -1,0 +1,10 @@
+# The signed count of copies (Net.lean): it never changes. Cases: worlds that start with a net of 0, 1, 1, 2 or 3 copies.
+model Starts {
+  case [net0, net1, net1_again, net2, net3]
+}
+read start = [0, 1, 1, 2, 3]
+read later = [0, 1, 1, 2, 3]
+read later_three = [0, 0, 0, 0, 1]
+prove covers(start, later)
+prove force(start, 1, later_three, 0)
+prove force(start, 3, later_three, 1)

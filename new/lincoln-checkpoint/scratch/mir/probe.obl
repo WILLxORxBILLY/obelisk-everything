@@ -1,0 +1,13 @@
+model P {
+  port [x, y]
+  compare = [[0, 1], [1, 0]]
+}
+read a = [1, 0]
+read b = [1, 1]
+read t = [1, 0]
+prove force([a], 0, t, 0)
+prove force([a], 1, t, 1)
+prove force([b], 0, t, "free")
+prove force([b], 1, t, "free")
+prove force([a, b], 1, t, 0)
+prove force([a, b], 3, t, 1)

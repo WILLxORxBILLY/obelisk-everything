@@ -1,0 +1,14 @@
+# Written by order.py. A case: one of 3 orders in which six made things are done one at a time, each after its makers, and two of the things, a and b. 90 cases.
+# The things: [x,y], [y,x], [x,[x,y]], [[x,y],x], [x,[y,x]], [y,[x,y]].
+model Pair {
+  port [x, y]
+  compare = [[0, 1], [1, 0]]
+}
+read a_into_b = [bit(1), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0)]
+read b_into_a = [bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(1), bit(0), bit(0), bit(0), bit(0), bit(1), bit(0), bit(0), bit(0), bit(0), bit(0), bit(1), bit(0), bit(0), bit(0), bit(1), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(1), bit(0), bit(0), bit(0), bit(0), bit(1), bit(0), bit(0), bit(0), bit(0), bit(0), bit(1), bit(0), bit(0), bit(0), bit(1), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(1), bit(0), bit(0), bit(0), bit(0), bit(1), bit(0), bit(0), bit(0), bit(0), bit(0), bit(1), bit(0), bit(0), bit(0), bit(1), bit(0), bit(0), bit(0), bit(0)]
+read a_first = [bit(1), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1), bit(0), bit(1), bit(1), bit(1), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(1), bit(0), bit(0), bit(0), bit(0), bit(1), bit(1), bit(1), bit(0), bit(0), bit(1), bit(1), bit(0), bit(1), bit(1), bit(0), bit(0), bit(0), bit(0), bit(0), bit(1), bit(1), bit(1), bit(1), bit(0), bit(1), bit(0), bit(1), bit(1), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(1), bit(0), bit(0), bit(1), bit(0), bit(0), bit(1), bit(1), bit(1), bit(1), bit(0), bit(0), bit(1), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(0), bit(1), bit(0), bit(1), bit(1), bit(1), bit(0), bit(0), bit(1), bit(1), bit(0)]
+# a went into b: a is first. b went into a: a is not first. Neither: it is free
+prove force([a_into_b, b_into_a], 0, a_first, 1)
+prove force([a_into_b, b_into_a], 2, a_first, 0)
+prove force([a_into_b, b_into_a], 1, a_first, "free")
+refute covers([a_into_b, b_into_a], a_first)

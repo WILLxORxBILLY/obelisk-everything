@@ -1,0 +1,22 @@
+# What could make copies of one meaning differ, and does it give exactly three?
+# Cases: nothing extra, sign, phase, history round 1, history round 2, one hidden pair, one hidden pair with the blank left out, two hidden pairs with the blank left out.
+model Extras {
+  case [none, sign, phase, history1, history2, hidden, hidden_no_blank, hidden2_no_blank]
+}
+read kinds = [1, 2, 4, 3, 19, 4, 3, 15]
+read differ = [0, 1, 1, 1, 1, 1, 1, 1]
+read three = [0, 0, 0, 1, 0, 0, 1, 0]
+read stays = [1, 1, 1, 0, 0, 1, 1, 1]
+read extra = [0, 1, 1, 1, 1, 1, 1, 1]
+read left_out = [0, 0, 0, 0, 0, 0, 1, 1]
+read lasting_three = change(three, stays)
+prove covers(kinds, three)
+prove force(extra, 0, differ, 0)
+prove force(extra, 1, differ, 1)
+prove force(extra, 0, lasting_three, 0)
+prove force(extra, 1, lasting_three, "free")
+prove force(left_out, 0, lasting_three, 0)
+prove force(left_out, 1, lasting_three, "free")
+read want = [0, 0, 0, 0, 0, 0, 1, 0]
+prove force(lasting_three, 1, want, 1)
+prove force(lasting_three, 0, want, 0)

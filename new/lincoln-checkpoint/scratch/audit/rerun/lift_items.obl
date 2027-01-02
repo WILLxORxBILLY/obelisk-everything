@@ -1,0 +1,16 @@
+# Items on two pairs: an item is silent to itself, and a trace is other to both its makers.
+model Frame {
+  port [a, b, c, d]
+  compare = [[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]]
+}
+q0 = other(a, a)
+t1 = produce(a, b)
+t2 = produce(other(a, c), b)
+case m1 = [a, b]
+case m2 = [other(a, c), b]
+read z1 = compare(q0, m1)
+read r1 = compare(t1, m1)
+read z2 = compare(q0, m2)
+read r2 = compare(t2, m2)
+prove force(z1, 0, r1, 1)
+prove force(z2, 0, r2, 1)

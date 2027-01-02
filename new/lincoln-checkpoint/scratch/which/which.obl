@@ -1,0 +1,16 @@
+# Written by which.py from the four worlds {x,y}, {x,y,[x,y]}, {x,y,[y,x]}, {x,y,[x,y],[y,x]}. The act is x with y. F15: a reading is a state only if it covers itself after the act.
+model Pair {
+  port [x, y]
+  compare = [[0, 1], [1, 0]]
+}
+read which_now   = [bit(0), bit(1), bit(1), bit(1)]
+read which_after = [bit(1), bit(1), bit(1), bit(1)]
+read odd_now     = [bit(0), bit(1), bit(1), bit(0)]
+read odd_after   = [bit(1), bit(1), bit(0), bit(0)]
+read made_xy     = [bit(0), bit(1), bit(0), bit(1)]
+prove covers(which_now, which_after)
+refute covers(odd_now, odd_after)
+prove force(odd_now, 1, odd_after, "free")
+# the least that repairs it is a derivation: was [x, y] itself made?
+prove covers([odd_now, made_xy], odd_after)
+refute covers(which_now, made_xy)

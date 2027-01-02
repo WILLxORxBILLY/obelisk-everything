@@ -1,0 +1,93 @@
+# Every one of the six five-sets on two pairs has exactly 2 members inside one pair and 3 joint members
+model Frame {
+  port [p1, p2, p3, p4]
+  compare = [[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]]
+}
+v0 = other(p1, p1)
+v1 = other(p1, v0)
+v2 = other(p2, v0)
+v3 = other(p2, other(p1, v0))
+v4 = other(p3, v0)
+v5 = other(p3, other(p1, v0))
+v6 = other(p3, other(p2, v0))
+v7 = other(p3, other(p2, other(p1, v0)))
+v8 = other(p4, v0)
+v9 = other(p4, other(p1, v0))
+v10 = other(p4, other(p2, v0))
+v11 = other(p4, other(p2, other(p1, v0)))
+v12 = other(p4, other(p3, v0))
+v13 = other(p4, other(p3, other(p1, v0)))
+v14 = other(p4, other(p3, other(p2, v0)))
+v15 = other(p4, other(p3, other(p2, other(p1, v0))))
+case s0 = [v1, v2, v7, v11, v15]
+read z0 = compare(v0, s0)
+read t0_0 = compare(p1, s0)
+read t0_1 = compare(p2, s0)
+read t0_2 = compare(p3, s0)
+read t0_3 = compare(p4, s0)
+read a0 = other(other(t0_0, t0_1), change(t0_0, t0_1))
+read b0 = other(other(t0_2, t0_3), change(t0_2, t0_3))
+read joint0 = change(a0, b0)
+read want0 = [0, 0, 1, 1, 1]
+read diff0 = other(joint0, want0)
+prove force(z0, 0, diff0, 0)
+case s1 = [v1, v3, v6, v10, v14]
+read z1 = compare(v0, s1)
+read t1_0 = compare(p1, s1)
+read t1_1 = compare(p2, s1)
+read t1_2 = compare(p3, s1)
+read t1_3 = compare(p4, s1)
+read a1 = other(other(t1_0, t1_1), change(t1_0, t1_1))
+read b1 = other(other(t1_2, t1_3), change(t1_2, t1_3))
+read joint1 = change(a1, b1)
+read want1 = [0, 0, 1, 1, 1]
+read diff1 = other(joint1, want1)
+prove force(z1, 0, diff1, 0)
+case s2 = [v2, v3, v5, v9, v13]
+read z2 = compare(v0, s2)
+read t2_0 = compare(p1, s2)
+read t2_1 = compare(p2, s2)
+read t2_2 = compare(p3, s2)
+read t2_3 = compare(p4, s2)
+read a2 = other(other(t2_0, t2_1), change(t2_0, t2_1))
+read b2 = other(other(t2_2, t2_3), change(t2_2, t2_3))
+read joint2 = change(a2, b2)
+read want2 = [0, 0, 1, 1, 1]
+read diff2 = other(joint2, want2)
+prove force(z2, 0, diff2, 0)
+case s3 = [v4, v8, v13, v14, v15]
+read z3 = compare(v0, s3)
+read t3_0 = compare(p1, s3)
+read t3_1 = compare(p2, s3)
+read t3_2 = compare(p3, s3)
+read t3_3 = compare(p4, s3)
+read a3 = other(other(t3_0, t3_1), change(t3_0, t3_1))
+read b3 = other(other(t3_2, t3_3), change(t3_2, t3_3))
+read joint3 = change(a3, b3)
+read want3 = [0, 0, 1, 1, 1]
+read diff3 = other(joint3, want3)
+prove force(z3, 0, diff3, 0)
+case s4 = [v4, v12, v9, v10, v11]
+read z4 = compare(v0, s4)
+read t4_0 = compare(p1, s4)
+read t4_1 = compare(p2, s4)
+read t4_2 = compare(p3, s4)
+read t4_3 = compare(p4, s4)
+read a4 = other(other(t4_0, t4_1), change(t4_0, t4_1))
+read b4 = other(other(t4_2, t4_3), change(t4_2, t4_3))
+read joint4 = change(a4, b4)
+read want4 = [0, 0, 1, 1, 1]
+read diff4 = other(joint4, want4)
+prove force(z4, 0, diff4, 0)
+case s5 = [v8, v12, v5, v6, v7]
+read z5 = compare(v0, s5)
+read t5_0 = compare(p1, s5)
+read t5_1 = compare(p2, s5)
+read t5_2 = compare(p3, s5)
+read t5_3 = compare(p4, s5)
+read a5 = other(other(t5_0, t5_1), change(t5_0, t5_1))
+read b5 = other(other(t5_2, t5_3), change(t5_2, t5_3))
+read joint5 = change(a5, b5)
+read want5 = [0, 0, 1, 1, 1]
+read diff5 = other(joint5, want5)
+prove force(z5, 0, diff5, 0)

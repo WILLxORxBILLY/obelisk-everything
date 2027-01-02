@@ -1,0 +1,10 @@
+found neighbour False
+AttributeError: 'NoneType' object has no attribute 'exp'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/717049487620/scratchpad/audit11/hp2.py", line 13, in <module>
+    A0=[mp.mpf(float(a)) for a in np.exp(ok)[lab]]; A1=[mp.mpf(float(a)) for a in np.exp(l)[lab]]
+                                  ~~~~~~^^^^
+TypeError: loop of ufunc does not support argument 0 of type NoneType which has no callable exp method

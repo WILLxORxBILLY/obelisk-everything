@@ -1,0 +1,54 @@
+# One x and one y, other. Four records: nothing yet; [x, y] made; [y, x] made; both made.
+model Pair {
+  port [x, y]
+  compare = [[0, 1], [1, 0]]
+}
+# x itself in each of the four: what it reads against x, against y, against what was made. It is the same in all
+word X = word("X")
+word Y = word("Z")
+word W = enact(X, Y)
+b_xx = other(enact(enact(X, X), "sign"), enact(enact(X, X), "sign"))
+b_xy = other(enact(enact(X, Y), "sign"), enact(enact(Y, X), "sign"))
+b_xm = other(enact(enact(X, W), "sign"), enact(enact(W, X), "sign"))
+read x_on_x = [b_xx, b_xx, b_xx, b_xx]
+read x_on_y = [b_xy, b_xy, b_xy, b_xy]
+read x_on_made = [b_xm, b_xm, b_xm, b_xm]
+read as_it_should = [other(b_xx, 1), b_xy, b_xm, other(b_xx, 1)]
+read x_met_y = [0, 1, 0, 1]
+prove force([x_on_y], 0, as_it_should, 1)
+# nothing read of x says if x has met y
+prove force([x_on_x], 0, x_met_y, "free")
+prove force([x_on_y], 0, x_met_y, "free")
+prove force([x_on_made], 0, x_met_y, "free")
+refute covers([x_on_x, x_on_y, x_on_made], x_met_y)
+# what is there says it, if one sees how it was made. What it means does not say it
+read there_xy = [0, 1, 0, 1]
+read there_meaning = [0, 1, 1, 1]
+prove covers([there_xy], x_met_y)
+refute covers([there_meaning], x_met_y)
+# may x meet [y, x]? Both have to be there, and x has to have met y first. The same two, another answer
+read both_there = [0, 0, 1, 1]
+read may = [0, 0, 0, 1]
+refute covers([both_there], may)
+prove covers([both_there, x_met_y], may)
+# the same three acts on x in two orders: y, x, [x, y] and [x, y], x, y. Both can be done, both mean x
+w = produce(x, y)
+one_way = produce(produce(produce(x, y), x), w)
+other_way = produce(produce(produce(x, w), x), y)
+d1 = other(one_way, other_way)
+d2 = other(one_way, x)
+read nothing = [bit(0), bit(0)]
+read same = d1
+read means_x = d2
+read first_way = one_way
+read second_way = other_way
+prove force([nothing], 0, same, 0)
+prove force([nothing], 0, means_x, 0)
+prove force([nothing], 0, first_way, "free")
+prove force([nothing], 0, second_way, "free")
+# and the words are opposite. x comes first in both, so it is left out
+s1 = enact(enact(Y, X, W), "sign")
+s2 = enact(enact(W, X, Y), "sign")
+m = other(s1, s2)
+read minus = [m, m]
+prove force([nothing], 0, minus, 1)

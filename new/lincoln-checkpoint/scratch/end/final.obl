@@ -1,0 +1,31 @@
+# Can one act be picked in the world x, y, z = x + y, if names do not matter? And what is "wait"?
+model Pair {
+  port [x, y]
+  compare = [[0, 1], [1, 0]]
+}
+z = produce(x, y)
+case world = [x, y, z]
+read zero = compare(other(x, x), world)
+# 1. The turn by x keeps the world: x stays, y becomes z, z becomes y.
+read keep_x = compare(other(turn(x, x), x), world)
+read y_to_z = compare(other(turn(x, y), z), world)
+read z_to_y = compare(other(turn(x, z), y), world)
+prove force(zero, 0, keep_x, 0)
+prove force(zero, 0, y_to_z, 0)
+prove force(zero, 0, z_to_y, 0)
+# 2. So the picked pair (x, y) becomes (x, z) in the same world. y and z are not the same, so a pick cannot survive the turn.
+read y_or_z = compare(other(y, z), world)
+refute force(zero, 0, y_or_z, 0)
+# 3. No comparison singles out one member: whatever x answers, there are two members left that differ.
+read ax = compare(x, world)
+read ay = compare(y, world)
+read is_y = [bit(0), bit(1), bit(0)]
+prove force(ax, 1, is_y, "free")
+# 4. A silent act is a wait: nothing changes.
+s = other(x, x)
+read wait_x = compare(other(turn(s, x), x), world)
+read wait_y = compare(other(turn(s, y), y), world)
+prove force(zero, 0, wait_x, 0)
+prove force(zero, 0, wait_y, 0)
+# 5. Three classes are the whole state, and no later turn adds one.
+prove compile(world, [ax, ay], [turn(x), turn(y), turn(z)], 3)

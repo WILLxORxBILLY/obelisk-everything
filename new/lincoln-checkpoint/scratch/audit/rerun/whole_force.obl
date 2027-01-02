@@ -1,0 +1,23 @@
+# Which law of performing survives? Laws tested in laws.py and Whole.lean.
+model Laws {
+  case [nothing, every_positive, one_order_only, every_silent, everything, one_chosen_pair]
+}
+# keeps the total; performs some positive comparison (Billy's decision 1); treats all names alike
+read keeps = [1, 1, 0, 0, 0, 1]
+read step = [0, 1, 1, 0, 1, 1]
+read names = [1, 1, 0, 1, 1, 0]
+read positive = [0, 1, 0, 0, 0, 0]
+read ks = change(keeps, step)
+read ns = change(names, step)
+read all3 = change(ks, names)
+prove force(all3, 1, positive, 1)
+prove force(all3, 0, positive, 0)
+# no two of the three are enough
+prove force(ks, 1, positive, "free")
+prove force(ns, 1, positive, "free")
+read kn = change(keeps, names)
+prove force(kn, 1, positive, "free")
+# the orientation bit: under a kept total, an order-choosing law is out
+read chooses_order = [0, 0, 1, 0, 0, 0]
+prove force(keeps, 1, chooses_order, 0)
+prove force(step, 1, chooses_order, "free")

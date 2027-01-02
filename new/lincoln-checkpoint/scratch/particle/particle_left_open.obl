@@ -1,0 +1,17 @@
+# Pairs of worlds that every Obelisk reading sees as the same. What differs between them is not settled by Obelisk.
+model Twins {
+  case [light_here_plus, heavy_here_plus, light_there_plus, light_here_minus]
+}
+read obelisk = [0, 0, 0, 0]
+read heavy = [0, 1, 0, 0]
+read there = [0, 0, 1, 0]
+read swap_minus = [0, 0, 0, 1]
+read two_states = [1, 1, 1, 1]
+read back_after_two_full_turns = [1, 1, 1, 1]
+read kinds_one = [1, 1, 1, 1]
+prove force(obelisk, 0, heavy, "free")
+prove force(obelisk, 0, there, "free")
+prove force(obelisk, 0, swap_minus, "free")
+prove force(obelisk, 0, two_states, 1)
+prove force(obelisk, 0, back_after_two_full_turns, 1)
+prove force(obelisk, 0, kinds_one, 1)

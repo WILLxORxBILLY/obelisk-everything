@@ -1,0 +1,38 @@
+1. three links, all 4096 tables: does the count hang on the squares only? against (A) and (B), plain and weighted by the number of pieces of the other link
+  pieces (1, 1, 1) : count fixed in 20 | (A),(B) weighted: 20 (just those) | (A),(B) plain: 20 , wrong in 0 
+  pieces (2, 2, 2) : count fixed in 20 | (A),(B) weighted: 20 (just those) | (A),(B) plain: 20 , wrong in 0 
+  pieces (1, 1, 2) : count fixed in 12 | (A),(B) weighted: 12 (just those) | (A),(B) plain: 20 , wrong in 8 ({(0, 1): (0, 0, 1, 1), (0, 2): (1, 1, 0, 0), (1, 2): (0, 0, 0, 0)}, False)
+  pieces (1, 2, 3) : count fixed in 8 | (A),(B) weighted: 8 (just those) | (A),(B) plain: 20 , wrong in 12 ({(0, 1): (0, 0, 0, 0), (0, 2): (0, 1, 0, 1), (1, 2): (1, 0, 1, 0)}, False)
+  pieces (2, 2, 1) : count fixed in 12 | (A),(B) weighted: 12 (just those) | (A),(B) plain: 20 , wrong in 8 ({(0, 1): (0, 0, 1, 1), (0, 2): (1, 1, 0, 0), (1, 2): (0, 0, 0, 0)}, False)
+  pieces (3, 3, 1) : count fixed in 12 | (A),(B) weighted: 12 (just those) | (A),(B) plain: 20 , wrong in 8 ({(0, 1): (0, 0, 1, 1), (0, 2): (1, 1, 0, 0), (1, 2): (0, 0, 0, 0)}, False)
+  pieces (1, 2, 2) : count fixed in 12 | (A),(B) weighted: 12 (just those) | (A),(B) plain: 20 , wrong in 8 ({(0, 1): (0, 0, 0, 0), (0, 2): (0, 1, 0, 1), (1, 2): (1, 0, 1, 0)}, False)
+2. four links, 2 random-free sample: one table for all pairs, and mixed from the linear ones
+  pieces (1, 1, 1, 1) : 46656 tables with (A): 992 fix the count, as (B) weighted says; 64 of them as a whole
+  pieces (2, 1, 1, 2) : 46656 tables with (A): 272 fix the count, as (B) weighted says; 64 of them as a whole
+3. one total told, all links alike to each other (same table, same both ways), same number of pieces. Are the most comparings just where the squares are least?
+  (++,+-,-+,--) = (0, 0, 0, 0) k3 = 0 total told: [True, True, True, True, True] | g1+2g2 told: [True, True, True] | total told, different numbers: [True, True, True]
+  (++,+-,-+,--) = (0, 0, 0, 1) k3 = 1 total told: [True, True, True, True, True] | g1+2g2 told: [False, False, False] | total told, different numbers: [False, False, False]
+  (++,+-,-+,--) = (0, 1, 1, 0) k3 = -2 total told: [False, False, False, False, False] | g1+2g2 told: [False, False, False] | total told, different numbers: [False, False, False]
+  (++,+-,-+,--) = (0, 1, 1, 1) k3 = -1 total told: [True, True, True, True, True] | g1+2g2 told: [False, False, False] | total told, different numbers: [False, False, False]
+  (++,+-,-+,--) = (1, 0, 0, 0) k3 = 1 total told: [True, True, True, True, True] | g1+2g2 told: [False, False, False] | total told, different numbers: [False, False, False]
+  (++,+-,-+,--) = (1, 0, 0, 1) k3 = 2 total told: [True, True, True, True, True] | g1+2g2 told: [False, False, False] | total told, different numbers: [True, True, True]
+  (++,+-,-+,--) = (1, 1, 1, 0) k3 = -1 total told: [True, True, True, True, True] | g1+2g2 told: [False, False, False] | total told, different numbers: [False, False, False]
+  (++,+-,-+,--) = (1, 1, 1, 1) k3 = 0 total told: [True, True, True, True, True] | g1+2g2 told: [True, True, True] | total told, different numbers: [True, True, True]
+4. the most comparings against the most ways; the numbers of pieces differ. One total told. Links as a whole, so the most comparings = the least squares
+  pieces (20, 40) total 12 : most comparings at (6, 6) ; most ways at (4, 8)
+  pieces (200, 400) total 120 : most comparings at (60, 60) ; most ways at (40, 80)
+  pieces (2000, 4000) total 1200 : most comparings at (600, 600) ; most ways at (400, 800)
+   same numbers, g1+2g2 told:
+  pieces 8 told -18 : most comparings at (-2, -8) ; most ways at (-6, -6)
+  pieces 80 told -180 : most comparings at (-36, -72) ; most ways at (-44, -68)
+  pieces 800 told -1800 : most comparings at (-360, -720) ; most ways at (-444, -678)
+5. weak and strong news. same numbers of pieces, links as a whole, g1 + 2 g2 told: the way with the most other pairs (= least squares), the way with the most ways, the mean of all ways
+  pieces 20 told -4 : most other pairs (0, -2) | most ways (0, -2) | mean (-0.78, -1.61) | least squares, any numbers (-0.8, -1.6)
+  pieces 200 told -40 : most other pairs (-8, -16) | most ways (-8, -16) | mean (-7.99, -16.0) | least squares, any numbers (-8.0, -16.0)
+  pieces 800 told -160 : most other pairs (-32, -64) | most ways (-32, -64) | mean (-32.02, -63.99) | least squares, any numbers (-32.0, -64.0)
+  pieces 800 told -40 : most other pairs (-8, -16) | most ways (-8, -16) | mean (-8.0, -16.0) | least squares, any numbers (-8.0, -16.0)
+  pieces 800 told -1800 : most other pairs (-360, -720) | most ways (-444, -678) | mean (-443.05, -678.47) | least squares, any numbers (-360.0, -720.0)
+  pieces 3200 told -7200 : most other pairs (-1440, -2880) | most ways (-1772, -2714) | mean (-1773.02, -2713.49) | least squares, any numbers (-1440.0, -2880.0)
+   numbers 200 and 400, one total told 120: mean of all ways (40.0, 80.0) ; most other pairs (60, 60)
+6. turning one link around: links as a whole, 3 and 3 pieces, gaps (3,3) and (3,-3): count 18 18 totals 6 and 0
+   other just if they go the SAME way across links: count at total 0, 4 pieces each: {(-4, 4): 0, (-2, 2): 24, (0, 0): 32, (2, -2): 24, (4, -4): 0} ; of one pair: {(-4, 4): 32, (-2, 2): 32, (0, 0): 32, (2, -2): 32, (4, -4): 32} ; as a whole: {(-4, 4): 32, (-2, 2): 44, (0, 0): 48, (2, -2): 44, (4, -4): 32}

@@ -1,0 +1,19 @@
+# the language's own word `enact` on two silent words: it multiplies them, silent or not. "a then c" = XI, IX. want = XX = a + c.
+model Words {
+  case [one]
+}
+word wa   = word("XI")
+word wc   = word("IX")
+word wb   = word("ZI")
+word ac   = enact(wa, wc)
+word want = word("XX")
+word ide  = enact(ac, enact(want, "inv"))
+word unit = word("II")
+s  = enact(ide, "sign")
+word zz   = enact(enact(ac, wb), enact(enact(wb, ac), "inv"))
+t  = enact(zz, "sign")
+read any = [0]
+read sg = [s]
+read ord = [t]
+prove force(any, 0, sg, 0)
+prove force(any, 0, ord, 1)

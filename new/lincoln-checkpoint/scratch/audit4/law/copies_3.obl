@@ -1,0 +1,9 @@
+# Audit 4. "No two things present mean the same." Same judgment line in both files, only the company differs (3 things present).
+model Present {
+  port [a, b, c]
+  compare = [[0, 1, 1], [1, 0, 1], [1, 1, 0]]
+}
+case present = [a, b, c]
+read ra = compare(a, present)
+read rb = compare(b, present)
+prove perp([ra, rb])

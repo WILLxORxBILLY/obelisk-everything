@@ -1,0 +1,13 @@
+# which argument of turn acts? a and p are other; b is silent to both. turn(a, p) = p + a if a acts; turn(p, a) = a + p if p acts.
+model T {
+  port [a, b, p]
+  compare = [[0,0,1],[0,0,0],[1,0,0]]
+}
+q0 = other(b, b)
+case xs = [turn(a, p), turn(a, b)]
+case ys = [p, b]
+read got = compare(a, xs)
+read zero = compare(q0, ys)
+read want = compare(a, ys)
+read gap = other(got, want)
+prove force(zero, 0, gap, 0)

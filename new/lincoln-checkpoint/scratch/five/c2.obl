@@ -1,0 +1,67 @@
+# 2 other pair(s): 5 mutually other profiles, and no further one. compare is evaluated by the language.
+model Frame {
+  port [p1, p2, p3, p4]
+  compare = [[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]]
+}
+v0 = other(p1, p1)
+v1 = other(p1, v0)
+v2 = other(p2, v0)
+v3 = other(p2, other(p1, v0))
+v4 = other(p3, v0)
+v5 = other(p3, other(p1, v0))
+v6 = other(p3, other(p2, v0))
+v7 = other(p3, other(p2, other(p1, v0)))
+v8 = other(p4, v0)
+v9 = other(p4, other(p1, v0))
+v10 = other(p4, other(p2, v0))
+v11 = other(p4, other(p2, other(p1, v0)))
+v12 = other(p4, other(p3, v0))
+v13 = other(p4, other(p3, other(p1, v0)))
+v14 = other(p4, other(p3, other(p2, v0)))
+v15 = other(p4, other(p3, other(p2, other(p1, v0))))
+case all = [v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15]
+read zero = compare(v0, all)
+read r0 = compare(v1, all)
+read r1 = compare(v2, all)
+read r2 = compare(v7, all)
+read r3 = compare(v11, all)
+read r4 = compare(v15, all)
+read at0 = [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+prove force(at0, 1, r1, 1)
+prove force(at0, 1, r2, 1)
+prove force(at0, 1, r3, 1)
+prove force(at0, 1, r4, 1)
+prove force(at0, 1, r0, 0)
+read at1 = [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+prove force(at1, 1, r0, 1)
+prove force(at1, 1, r2, 1)
+prove force(at1, 1, r3, 1)
+prove force(at1, 1, r4, 1)
+prove force(at1, 1, r1, 0)
+read at2 = [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+prove force(at2, 1, r0, 1)
+prove force(at2, 1, r1, 1)
+prove force(at2, 1, r3, 1)
+prove force(at2, 1, r4, 1)
+prove force(at2, 1, r2, 0)
+read at3 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0]
+prove force(at3, 1, r0, 1)
+prove force(at3, 1, r1, 1)
+prove force(at3, 1, r2, 1)
+prove force(at3, 1, r4, 1)
+prove force(at3, 1, r3, 0)
+read at4 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
+prove force(at4, 1, r0, 1)
+prove force(at4, 1, r1, 1)
+prove force(at4, 1, r2, 1)
+prove force(at4, 1, r3, 1)
+prove force(at4, 1, r4, 0)
+read other_to_all = change(change(change(change(r0, r1), r2), r3), r4)
+prove force(zero, 0, other_to_all, 1)
+read other_to_rest = change(change(change(r0, r1), r2), r3)
+prove force(at4, 1, other_to_rest, 1)
+prove force(at4, 0, other_to_rest, 0)
+read parity = other(other(other(other(r0, r1), r2), r3), r4)
+prove force(zero, 0, parity, 0)
+read name = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+prove covers([r0, r1, r2, r3, r4], name)

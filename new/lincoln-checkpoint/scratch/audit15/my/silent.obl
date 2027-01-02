@@ -1,0 +1,20 @@
+# Is a silent act a wait? "Act" as produce, on the silent pair x, x.
+model Pair {
+  port [x, y]
+  compare = [[0, 1], [1, 0]]
+}
+z = produce(x, y)
+n = produce(x, x)
+case world = [x, y, z]
+case after = [x, y, z, n]
+read ax = compare(x, world)
+read ay = compare(y, world)
+read hx = compare(x, after)
+read hy = compare(y, after)
+# before: three kinds of meaning present. after the silent produce: four. So the present state (which meanings) has changed.
+prove compile(world, [ax, ay], [turn(x), turn(y), turn(z)], 3)
+prove compile(after, [hx, hy], [turn(x), turn(y), turn(z)], 4)
+# and the new one is silent to all
+read zero = compare(other(x, x), after)
+read an = compare(n, after)
+prove force(zero, 0, an, 0)

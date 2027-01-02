@@ -1,0 +1,48 @@
+# 1 other pairs: everything one round makes from the mutually other start
+model Frame {
+  port [p1, p2]
+  compare = [[0, 1], [1, 0]]
+}
+v0 = other(p1, p1)
+x0 = other(p1, v0)
+x1 = other(p2, v0)
+x2 = other(p2, other(p1, v0))
+t0_1 = produce(x0, x1)
+t0_2 = produce(x0, x2)
+t1_2 = produce(x1, x2)
+case made = [x0, x1, x2, t0_1, t0_2, t1_2]
+read c0 = compare(p1, made)
+read c1 = compare(p2, made)
+read zero = compare(v0, made)
+read o0 = c0
+read o1 = other(other(o0, c1), change(o0, c1))
+read nothing = other(o1, [1, 1, 1, 1, 1, 1])
+prove force(zero, 0, nothing, 0)
+read name = [0, 1, 2, 3, 4, 5]
+refute covers([c0, c1], name)
+y0 = other(x1, v0)
+y1 = other(x0, v0)
+read m_k0 = compare(y0, made)
+read m_k1 = compare(y1, made)
+read m_s0 = m_k0
+read m_q0 = m_k0
+read m_q1 = other(other(m_q0, m_k1), change(m_s0, m_k1))
+read m_s1 = other(m_s0, m_k1)
+read charge = m_q1
+read uncharged = other(charge, [1, 1, 1, 1, 1, 1])
+prove force(zero, 0, uncharged, 0)
+a1 = other(p1, v0)
+a2 = other(p2, v0)
+a3 = other(p2, other(p1, v0))
+case all = [v0, a1, a2, a3]
+read allzero = compare(v0, all)
+read g_k0 = compare(y0, all)
+read g_k1 = compare(y1, all)
+read g_s0 = g_k0
+read g_q0 = g_k0
+read g_q1 = other(other(g_q0, g_k1), change(g_s0, g_k1))
+read g_s1 = other(g_s0, g_k1)
+read whole = g_q1
+read reached = [0, 1, 1, 1]
+read gap = other(whole, reached)
+prove force(allzero, 0, gap, 0)

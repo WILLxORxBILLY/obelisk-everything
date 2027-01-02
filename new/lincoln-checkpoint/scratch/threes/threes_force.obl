@@ -1,0 +1,27 @@
+# Can the law of threes count copies? Rounds 0 to 3 of the process, one pair, one of each meaning at the start.
+model Rounds {
+  case [r0, r1, r2, r3]
+}
+# the frame is the same in every round: one pair, three meanings
+read frame = [0, 0, 0, 0]
+# copies of each meaning (Threes.lean): actor and target kept apart, then each pair once
+read copies_apart = [1, 3, 19, 723]
+read copies_once = [1, 2, 5, 26]
+read three_apart = [0, 1, 0, 0]
+read three_once = [0, 0, 0, 0]
+read threes_apart = [0, 1, 0, 1]
+read threes_once = [0, 0, 0, 0]
+prove covers(copies_apart, three_apart)
+prove covers(copies_once, three_once)
+prove force(frame, 0, three_apart, "free")
+prove force(frame, 0, threes_apart, "free")
+prove force(frame, 0, three_once, 0)
+prove force(frame, 0, threes_once, 0)
+# does a count of three last? lasts = this round has three AND the next one has
+read next_three_apart = [1, 0, 0, 0]
+read lasts = change(three_apart, next_three_apart)
+prove force(frame, 0, lasts, 0)
+# meanings: always three
+read meanings = [3, 3, 3, 3]
+read three_meanings = [1, 1, 1, 1]
+prove force(frame, 0, three_meanings, 1)

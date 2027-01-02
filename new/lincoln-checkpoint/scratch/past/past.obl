@@ -1,0 +1,30 @@
+# A row of four: a - b - c - d, each other to the next only. `produce` is the language's own making: nothing if the two are silent. What could have made b? What could a have made?
+model Row {
+  port [a, b, c, d]
+  compare = [[0, 1, 0, 0], [1, 0, 1, 0], [0, 1, 0, 1], [0, 0, 1, 0]]
+}
+read nothing = [bit(0), bit(0), bit(0), bit(0)]
+# a could have made b: with what a and b make, a makes a thing that all answer as they answer b
+q = produce(a, b)
+b_again = produce(a, q)
+read left_b = other(b_again, b)
+prove force([nothing], 0, left_b, 0)
+# and the other way: b could have made a
+r = produce(b, a)
+a_again = produce(b, r)
+read left_a = other(a_again, a)
+prove force([nothing], 0, left_a, 0)
+# a and c are silent. In that way a makes nothing, and that is not c
+s = produce(a, c)
+no_c = produce(a, s)
+read left_c = other(no_c, c)
+prove force([nothing], 0, left_c, "free")
+# but a could have made b, and b could have made c: two steps back
+t = produce(b, c)
+c_again = produce(b, t)
+read left_c2 = other(c_again, c)
+prove force([nothing], 0, left_c2, 0)
+# who has what a and b made, and knows one of the two, has the other
+b_back = produce(q, a)
+read left_back = other(b_back, b)
+prove force([nothing], 0, left_back, 0)

@@ -1,0 +1,25 @@
+# What supplies the strong force's algebra, SU(3)? Cases: frames, with nothing kept or with one full silent set kept.
+model Frames {
+  case [one_nothing, one_kept, two_nothing, two_kept, three_kept]
+}
+read pairs = [1, 1, 2, 2, 3]
+read kept = [0, 1, 0, 1, 1]
+# size of what is silent to the kept pool (sweep.py): 3, 1, 15, 9 = 8 + 1, 49 = 48 + 1
+read size = [3, 1, 15, 9, 49]
+read su3 = [0, 0, 0, 1, 0]
+# steps 9, 41 and 46: whole-number sums, with equal weights, are in the chain in every frame
+read chain = [0, 0, 0, 0, 0]
+read sums = [1, 1, 1, 1, 1]
+prove force(chain, 0, sums, 1)
+prove force(chain, 0, su3, "free")
+# Obelisk's own start has one pair
+prove force(pairs, 1, su3, 0)
+# a second pair alone leaves it free; a kept set alone leaves it free; both force it
+prove force(pairs, 2, su3, "free")
+prove force(kept, 1, su3, "free")
+prove force(kept, 0, su3, 0)
+read two = [0, 0, 1, 1, 0]
+read both = change(two, kept)
+prove force(both, 1, su3, 1)
+prove covers([pairs, kept], su3)
+prove force(pairs, 3, su3, 0)

@@ -1,0 +1,19 @@
+# A row of four: a - b - c - d, each other to the next only. A probe is one of the four: who notices?
+model Row {
+  port [a, b, c, d]
+  compare = [[0, 1, 0, 0], [1, 0, 1, 0], [0, 1, 0, 1], [0, 0, 1, 0]]
+}
+# what a and b make (they are other), and what a and c would make (they are silent)
+ab = other(a, b)
+ac = other(a, c)
+read sees_ab = ab
+read sees_ac = ac
+read makes_ab = [bit(1), bit(1), bit(0), bit(0)]
+read makes_ac = [bit(1), bit(0), bit(1), bit(0)]
+# others: both makers notice
+prove force([makes_ab], 0, sees_ab, 1)
+# silent ones: neither maker does
+prove force([makes_ac], 0, sees_ac, 0)
+# but among the rest some do and some do not
+prove force([makes_ac], 1, sees_ac, "free")
+refute covers([makes_ac], sees_ac)

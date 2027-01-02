@@ -1,0 +1,146 @@
+# The weights the bare process gives itself (Dec 25; corrected after audit)
+
+Agent-written, 2026-12-25 (UTC). It builds on the adopted decisions: F2 read as witnessed, reading I, and no priority in the bare frame (`SYMMETRY-PREMISE.md`). Check: `../tools/measure_check.py` (log beside it). No new quotes; the sources are those already cited (Q313 `produce`, Q316 the symmetry rule, Q325 F6). Where a sentence is my reading, it says so.
+
+## The question
+
+Earlier sections had to supply a measure: equal weight per case, or fair switches. The audit flagged that (`../audit-20261224/A.jsonl`, A-04, A-20). The bare process performs every positive comparison, and each performed comparison leaves a new item with profile `produce(u, v)` = u + v. Does it fix its own weights?
+
+## What the counts show
+
+- **Every meaning gets the same number of items, after every round, if every nonzero meaning starts with one item.** That start is a modelling choice: F1 and F7 do not say every nonzero profile is held by an item. From the minimal start of F2 (two items x and y at N = 4), the counts stay unequal: 1, 1, 0, then 1, 1, 2, then 5, 5, 2, then 21, 21, 50, then 2,101, 2,101, 882 (checked). At N = 16: 1, 9, 649, 3,369,609, 90,834,118,503,049 items per nonzero meaning. Checked by recurrence at N = 4 and 16, and by listing every item for three rounds at N = 4.
+- **The number follows one rule:** c(r+1) = c(r) + (N/2)·(c(r)² − c(r−1)²). Each nonzero meaning w is the sum u + v for exactly N/2 positive ordered pairs, so every meaning gains alike. Checked.
+- Rounds are ordered by need: each round's comparisons need the traces of the round before. There is no clock here, and none is missing.
+
+## The only weights the bare frame allows
+
+- Items with the same meaning can be swapped freely (same comparison row), and the turns carry any nonzero meaning to any other (one orbit). Checked.
+- Every meaning has the same number of items. So the symmetries carry any item to any other: checked by brute force at N = 4 after round 1 (9 of 9).
+- Applied to a choice of weights, the register's rule (Q316) then leaves one answer: **equal weight on every item.** Seen through meanings, that is equal weight on the N − 1 nonzero meanings.
+
+So, from that start, the measure is not supplied: it is what the no-priority rule leaves (my reading: Q316 applied to weights, as to any deterministic choice). From the minimal start the symmetries do not carry every item to every other, and equal weight per item is not forced.
+
+## What a single reading then gives
+
+A probe reads 1 on a share (N/2)/(N − 1) of the items: 2/3 at N = 4 and 8/15 at N = 16, entropy 0.9968 bit. Checked. It is not exactly 1/2. Over all N meanings a probe is evenly split, but the zero meaning is never produced: a positive comparison of u and v always gives u + v ≠ 0. So the reading leans toward "other" by 1/(2(N − 1)) more than an even split. The cause is that the zero meaning, which every probe reads as 0, is never produced. (Corrected: version 43 called this lean "the share nothing would have taken"; that share would be 1/N.) (Corrected Dec 25: version 43 read this as "otherness is slightly more common than sameness". That holds for the full family only. In other families of the next section sameness leads.) As the rank grows, the full family's share tends to 1/2.
+
+## The constant-1 case: withdrawn (corrected Dec 25 after audit)
+
+Version 43 said that with the constant 1 the process fills with nothing. That needed a silent comparison to leave a new item with profile 0. It conflicts with three things:
+- "a silent one produces nothing" (`ROOTS.md`);
+- reading I's "old meaning", since no item has meaning 0;
+- the other branch's definition of a trace's profile as the turned target, which for a silent pair is y.
+
+With the turned target, the share stays 2/3 every round at N = 4 and no zero-meaning items appear (checked). So the flood was an artifact of one reading, and it is withdrawn.
+
+## How this meets earlier results (my reading)
+
+- The finite-law theorem's fair law 2^(−length) needed full support, a supplied pair reader and finite rank. The bare process gives near-fair single readings with none of those, off by the missing zero meaning.
+- The equal weights here are on items and their meanings. They are not the "equal weight per case" used in the evenly-split check of "Following the math", which is about cases in a record class. Whether the two coincide is not shown.
+
+## Limits
+
+- Single readings only. Joint readings by two probes are not independent under this measure; not worked out here.
+- Exhaustive at N = 4 for three rounds; recurrence at N = 4 and 16.
+
+## The process never forgets its start (Dec 25)
+
+Check: `../tools/start_memory_check.py` (log beside it), exact integers. Still under P1, P2 and reading I.
+
+- **From F2's minimal start (x and y only, N = 4), the shares never settle.** The newest traces dominate the count. The new x-items come from (y, x + y), the new y-items from (x, x + y), and the new (x + y)-items from (x, y). To leading order, the new x-items number 2ac and the new (x + y)-items 2a², where a and c are the current x and x + y counts. So the ratio c/a tends to flip to its reciprocal each round (2, 0.4, 2.381, 0.420, 2.382, …), and it does so for ever. Checked for 12 rounds from this start. The even split is a fixed point, but a departure from it never decays. Checked: the product of successive ratios tends to 1 while each ratio stays far from 1.
+- **The meanings ever reached are exactly the positive closure of the start.** Close the start under "add u + v for every positive pair". From the basis e1, f1, e2, f2 (two planes that compare silently) only 6 of the 15 meanings are reached, because the planes never mix. From any basis at N = 16 the reach is 6 or 10 (90 and 750 of the 840 bases), never all 15 (corrected after the third audit). Checked for four starts and all bases.
+- **An item silent to every other item never takes part.** Its share falls to 0 (6.7 × 10⁻⁵⁷ after 8 rounds). Checked.
+- **A start with one item for every member of a closed family stays uniform on that family**, and the full start is one case of this. The basis start of two silent planes does not stay uniform. Checked. (Corrected after the third audit: version 49 said only a start fixed by every symmetry stays uniform.)
+
+So the process's own weights carry its start for ever: which meanings exist at all, and in what ratio. Equal weight per meaning comes out only if the start already has it. My reading: in this frame, a measure is not produced by running. It is a fact about where the running began.
+
+## Which family the process lives in (Dec 25)
+
+Check: `../tools/families_check.py` (log beside it), exact. Quotes Q345 to Q348.
+
+**What the process reaches is a classified object.** The bare process adds u + v for every positive pair, so what it reaches is closed under positive thirds. The population study works with the same closure: "A positive pair has its whole-profile sum as its third." (Q348). The Zoom classification takes exactly that hypothesis: "A positive pair includes its sum in S. Each transvection with axis in S permutes S." (Q345). And: "This classifies finite separated populations closed on positive disagreement, with the zero row adjoined for the total count." (Q346). Its status: "The argument below is not a Lean formalization or a priority claim." (Q347).
+
+The connected families are: the full nonzero space, the edges on d + 1 or d + 2 marks, and the two quadratic value-one sets. The classification's hypotheses are that the population is separated, connected, closed under positive thirds, and spans a nondegenerate space. So, from a connected start whose span is nondegenerate, the bare process reaches one of these families in that span, and which one is fixed by the given comparison table. (Corrected after the third audit. A start such as e1, f1, e1 + e2 spans a degenerate space, with e2 in the radical, and falls outside the classification. The six-point set at rank 4 is reached only from a disconnected start.)
+
+**From one item per member, every family stays uniform, and the single reading is a property of the family.** Checked at ranks 4 and 6:
+
+| Rank | Family | Members | A member reads 1 on |
+|---|---|---:|---:|
+| 4 | full nonzero (= edges on 6 marks) | 15 | 8/15 |
+| 4 | edges on 5 marks (= the larger quadratic set) | 10 | 3/5 |
+| 4 | the smaller quadratic set (two triangles, not connected) | 6 | 1/3 |
+| 6 | full nonzero | 63 | 32/63 |
+| 6 | the larger quadratic set | 36 | 5/9 |
+| 6 | the smaller quadratic set (= edges on 8 marks) | 28 | 3/7 |
+| 6 | edges on 7 marks | 21 | 10/21 |
+
+The coincidences at rank 4 and 6 are the ones the classification states.
+
+**So (my reading).** From one item per member, the process's own weights stay uniform on the family; from other starts they keep the start's imbalance. So the weights depend on the family and on the start. A single reading by a member of the family is then fixed by the family. Otherness leads in some families (8/15, 3/5, 32/63, 5/9) and sameness in others (3/7, 10/21; and 1/3 for the six-point set, which is not connected). For edges on N marks the share is 4(N − 2)/(N(N − 1)), which falls toward 0 as N grows.
+
+So "which weights" comes down to "which family", and that is a fact about the given otherness table (F2), which the register leaves supplied.
+
+## Two readings at once (Dec 26)
+
+Check: `../tools/joint_check.py` (log beside it), exact. Each family carries its own uniform weight. So take two distinct probes p and q in a family, and read a member w with that weight. Does the correlation of their ±1 readings depend on how p and q compare with each other?
+
+**In the full family, no.** The covariance of the two ±1 readings is the same for probes that compare positively and for probes that compare silently: −16/225 at rank 4 and −64/3,969 at rank 6, which is −N/(N − 1)²; the correlation is −1/(N − 2) (checked). (Corrected after the fourth audit: these numbers are covariances; version 51 called them correlations.) Over the whole space, zero included, every two distinct probes read exactly uncorrelated. That is the standard fact that the ±1 readings are characters of the space, and distinct characters are orthogonal (checked). The small negative correlation is the missing zero meaning again. At rank 4, the edges on 6 marks are the full family and behave the same (checked), as the classification says.
+
+**In every other family tested (ranks 4 and 6, one item per member), yes.** The covariance is one number for positive pairs and another for silent pairs. Checked:
+
+| Rank | Family | Positive pairs | Silent pairs |
+|---|---|---:|---:|
+| 4 | edges on 5 marks (= the larger quadratic set) | −6/25 | 4/25 |
+| 4 | the smaller quadratic set (two triangles) | 2/9 | −4/9 |
+| 6 | the larger quadratic set | −10/81 | 8/81 |
+| 6 | the smaller quadratic set (= edges on 8 marks) | 6/49 | −8/49 |
+| 6 | edges on 7 marks | 20/441 | −64/441 |
+
+**So (my reading).** The full space hides from its readings how its probes compare. Whether two probes are other to each other, and so whether their order matters, cannot be seen in the joint statistics of what they read. Every smaller family shows it. In plain words: the full space is the one where readings are as independent as they can be (orthogonal, up to the missing nothing), and that independence is exactly what hides the otherness between the probes themselves.
+
+**Limits.** Pairs of readings only; single-member draws with the family's own weight; ranks 4 and 6.
+
+## Many readings at once, in the full family (Dec 26)
+
+Check: `../tools/many_readings_check.py` (log beside it): every independent set of probes at N = 16, and 40 random independent sets for each k at N = 64.
+
+**The result.** Take k probes, none of which is a sum of the others. Read a member w of the full family with its own weight (uniform on the nonzero meanings). Then each of the 2^k reading patterns occurs N/2^k times, except the all-silent pattern, which occurs once fewer (checked). With a full set of d probes (k = d), each pattern occurs once and the all-silent pattern never: the readings name w, and w is never nothing.
+- For probes that are sums of others, the readings add the same way (checked).
+- The single-reading share (N/2)/(N − 1) and the pair correlation −N/(N − 1)² of the earlier sections are the cases k = 1 and k = 2.
+
+**So (my reading).** Under its own weight, the full family's readings are as uniform as possible, with one exception: the pattern "silent to every probe", which would mean "nothing", is one short. Every pattern of readings is equally likely except "nothing". The full family's weight knows only that what is read is not nothing. This joins the three earlier findings into one fact:
+- a single reading leans toward "other";
+- two readings carry a small negative correlation;
+- the readings hide how the probes compare.
+
+**Limits.** The full family only. For the other families, joint readings already show how the probes compare (previous section); more than two readings are not worked out there.
+
+## What fixes the joint law of several readings (Dec 26)
+
+Check: `../tools/probe_relations_check.py` (log beside it). Exhaustive at rank 4; at rank 6, all pairs and 6,000 random triples per family (fixed seed).
+
+**The result.** In every family, with its own weight (one item per member), the joint law of two or three readings is fixed by two things:
+- how the probes compare with each other;
+- whether one probe is the sum of the others.
+
+In the full family only the sums matter: probes that compare differently but have the same sums read alike. In every other connected family the comparisons matter too (checked). The six-point set at rank 4, which is not connected, is fixed by comparisons and sums as well, but is not counted among the connected families.
+
+**So (my reading).** What the probes are to each other fixes what they read together. A smaller family turns the comparisons among the probes into reading statistics, so it can measure them. The full family cannot: its readings depend only on which probes are sums of which, and that is the "nothing is one short" fact of the previous section.
+
+**Limits.** Two and three probes; ranks 4 and 6; sampled triples at rank 6.
+
+## One input of a Born-rule route, supplied by the process (Dec 26)
+
+Check: `../tools/born_weights_check.py` (log beside it), exact. Quotes Q350 to Q353.
+
+**The route.** The minimum-recovery study derives the qubit Born rule from a tie requirement. Two preparations are compared "with the same randomly chosen charge i, then forget i." (Q350). Its counting holds "for any fixed sampling weights a,b,c ≥ 0 summing to one." (Q351). The tie requirement then forces "a = c and b = c. All three weights are 1/3." (Q352), and gives p = (1 + s·n)/2. The study states the catch itself: "The tie principle is equivalent to the probability rule in these protocols, so it is an empirical assumption, not a logical consequence of difference." (Q353).
+
+**What the process gives.**
+- At rank 2 the full family is exactly the three charges X, Y, Z. The bare process (decisions 1 to 4, reading I), started with one item per charge, keeps their weights at 1/3 each after every round (checked).
+- So the sampling weights 1/3 come out of the process's own weight, without the tie requirement. Using the process's weight to choose which charge does the comparing is my reading.
+- From F2's minimal start (two charges only) the weights are never 1/3; they flip between about 0.41, 0.41, 0.17 and the reverse (checked).
+- With weights 1/3, the study's counting gives d = (s·n)/3, and the Born rule p = (1 + s·n)/2 is the same statement as the study's p = 2 − 3q (checked on 200 random cases).
+
+**So (my reading).** Of the route's two inputs, the equal sampling weights now come from the frame, given a start with every charge present. The link between pooled comparison and direct yes rate does not: that is still the tie requirement, and the study shows it is equivalent to the probability rule. So the Born rule is not derived here. What is derived is that the weights it needs are the process's own.
+
+**Limits.** Rank 2 (one qubit) only. The weights need the full start. The study's Lean proofs were not rerun.

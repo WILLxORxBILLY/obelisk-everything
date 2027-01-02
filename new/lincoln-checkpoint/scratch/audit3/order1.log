@@ -1,0 +1,11 @@
+P. A law that forbids for a while and still gives one result. "Perform every positive pair, except that while exactly four items
+   are present, skip a pair whose two meanings have one item each."
+   allowed for (is, isnt) at counts (1,1,0): True ; at (1,1,2), more company: False
+   states reached with at most 5 items: 64; stuck: 0; four-item states: 9, in 8 of them some act really is forbidden
+   from five items on every pair is allowed for ever, so every fair order makes every derivation. More company DID forbid.
+   200 random orders: all 12 derivations of depth at most 2 made in 200
+Q. Do any laws of this kind stop, and still give one result in every order? ALL laws that read counts up to 5 items (and forbid beyond, or allow beyond).
+   count patterns (actor, target, third) with 2, 3, 4 items: [(1, 1, 0), (1, 1, 1), (1, 2, 0), (2, 1, 0), (1, 1, 2), (1, 2, 1), (1, 3, 0), (2, 1, 1), (2, 2, 0), (3, 1, 0)]
+   beyond 4 items forbid everything: 512 laws take the first step; one ending in every order: 0; of these the ending is a stop in 0
+   beyond 4 items allow everything: 512 laws take the first step; one ending in every order: 192; of these the ending is a stop in 0
+     the count patterns that may be forbidden: [(1, 1, 2), (1, 2, 0), (1, 2, 1), (1, 3, 0), (2, 1, 0), (2, 1, 1), (2, 2, 0), (3, 1, 0)] | always allowed: [(1, 1, 0), (1, 1, 1)]

@@ -1,0 +1,34 @@
+# The question, decided by Force.
+# Cases: frames with one, two, three, four other pairs. Columns come from gen 1/2/3, Pairs.lean and sweep.py.
+model Frames {
+  case [one, two, three, four]
+}
+read exactly_two = [0, 1, 0, 0]
+read second = [0, 1, 1, 1]
+read third = [0, 0, 1, 1]
+# 1. the chain: its all-size steps hold in every one of these frames
+read chain = [0, 0, 0, 0]
+prove force(chain, 0, second, "free")
+prove force(chain, 0, third, "free")
+prove force(chain, 0, exactly_two, "free")
+# 2. the chain run from its supplied start, the first pair, stays in the first pair
+read from_first_pair = [1, 0, 0, 0]
+prove force(from_first_pair, 1, second, 0)
+# 3. the chain's own receiver sits in the four-pair frame
+read receiver = [0, 0, 0, 1]
+prove force(receiver, 1, third, 1)
+prove force(receiver, 1, exactly_two, 0)
+# 4. premise A: two different things, neither of them nothing, can be silent to each other
+read A = [0, 1, 1, 1]
+prove force(A, 1, second, 1)
+prove force(A, 1, exactly_two, "free")
+# 5. premise B: from a mutually other start, performing reaches everything the frame can mean
+read B = [1, 1, 0, 0]
+prove force(B, 1, third, 0)
+prove force(B, 1, exactly_two, "free")
+# 6. A and B together
+read AB = change(A, B)
+prove force(AB, 1, exactly_two, 1)
+prove covers([A, B], exactly_two)
+refute covers(A, exactly_two)
+refute covers(B, exactly_two)

@@ -1,0 +1,11 @@
+# How many, and what else is settled? Cases: rounds of the process from Obelisk's own start, then a frame with a second pair put in.
+model Worlds {
+  case [round0, round1, round2, round3, second_pair_put_in]
+}
+read put_in = [0, 0, 0, 0, 1]
+read items = [2, 3, 5, 10, 4]
+read particles = [1, 1, 1, 1, 2]
+read one_particle = [1, 1, 1, 1, 0]
+prove force(put_in, 0, one_particle, 1)
+prove force(put_in, 1, one_particle, 0)
+refute covers(particles, items)

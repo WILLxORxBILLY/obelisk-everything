@@ -1,0 +1,45 @@
+# Two pairs. (a, b) is the pair that is read. (c, d) is the hidden pair.
+model Frame {
+  port [a, b, c, d]
+  compare = [[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]]
+}
+q0 = other(a, a)
+first = other(a, b)
+t1 = produce(a, b)
+t2 = produce(b, a)
+# three copies of "both": the first one, the trace of (a, b), the trace of (b, a)
+case copies = [first, t1, t2]
+read z = compare(q0, copies)
+read ra = compare(a, copies)
+read rb = compare(b, copies)
+read rc = compare(c, copies)
+read rd = compare(d, copies)
+read which = [0, 1, 1]
+read order = [0, 0, 1]
+prove force(z, 0, ra, 1)
+prove force(z, 0, rb, 1)
+prove force(z, 0, rc, 0)
+prove force(z, 0, rd, 0)
+refute covers([ra, rb, rc, rd], which)
+refute covers([ra, rb, rc, rd], order)
+prove force(z, 0, order, "free")
+# they also act alike
+case acted = [turn(first, a), turn(t1, a), turn(t2, a)]
+read aa = compare(a, acted)
+read ab = compare(b, acted)
+prove force(z, 0, aa, 1)
+prove force(z, 0, ab, 0)
+# four copies of "a" for the pair that is read; they differ on the hidden pair
+case four = [a, other(a, c), other(a, d), other(a, other(c, d))]
+read z4 = compare(q0, four)
+read fa = compare(a, four)
+read fb = compare(b, four)
+read fc = compare(c, four)
+read fd = compare(d, four)
+read blank = [1, 0, 0, 0]
+prove force(z4, 0, fa, 0)
+prove force(z4, 0, fb, 1)
+refute covers([fa, fb], blank)
+prove covers([fc, fd], blank)
+prove force(blank, 1, fc, 0)
+prove force(blank, 0, fc, "free")

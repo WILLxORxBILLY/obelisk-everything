@@ -1,0 +1,16 @@
+# Four ways to follow a trace. "moves" was measured by keeper.py on 24 starts. Force decides.
+model Keepers {
+  case [target, actor, both, nobody]
+}
+read moves = [1, 0, 1, 0]
+read any = [1, 1, 1, 1]
+# the trace is one thing that was turned (F18), so exactly one of the two keeps it
+read one_thing_turned = [1, 1, 0, 0]
+read forward = [1, 0, 0, 0]
+read is_target = [1, 0, 0, 0]
+prove force(any, 1, moves, "free")
+prove force(one_thing_turned, 1, moves, 1)
+prove force(one_thing_turned, 0, moves, 0)
+prove force(one_thing_turned, 1, is_target, "free")
+read turned_forward = change(one_thing_turned, forward)
+prove force(turned_forward, 1, is_target, 1)

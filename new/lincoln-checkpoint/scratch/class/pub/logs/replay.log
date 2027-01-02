@@ -1,0 +1,46 @@
+one x and one y | size odd or even tells if the meaning is a sum of an odd or an even number of start items: in all 16240732 things up to depth 5
+   depth 0 | things 2 | meanings that occur: [1, 2]
+   depth 1 | things 2 | meanings that occur: [3]
+   depth 2 | things 8 | meanings that occur: [1, 2]
+   depth 3 | things 80 | meanings that occur: [1, 2, 3]
+   depth 4 | things 4992 | meanings that occur: [1, 2, 3]
+   depth 5 | things 16235648 | meanings that occur: [1, 2, 3]
+   size 1 | meanings that occur: [1, 2]
+   size 2 | meanings that occur: [3]
+   size 3 | meanings that occur: [1, 2]
+   size 4 | meanings that occur: [3]
+   size 5 | meanings that occur: [1, 2]
+   size 6 | meanings that occur: [3]
+four in a row | size odd or even tells if the meaning is a sum of an odd or an even number of start items: in all 1866 things up to depth 3
+   depth 0 | things 4 | meanings that occur: [1, 2, 4, 8]
+   depth 1 | things 6 | meanings that occur: [3, 6, 12]
+   depth 2 | things 48 | meanings that occur: [1, 2, 4, 7, 8, 14, 15]
+   depth 3 | things 1808 | meanings that occur: [1, 2, 3, 4, 6, 7, 8, 12, 14, 15]
+   size 1 | meanings that occur: [1, 2, 4, 8]
+   size 2 | meanings that occur: [3, 6, 12]
+   size 3 | meanings that occur: [1, 2, 4, 7, 8, 14]
+   size 4 | meanings that occur: [3, 6, 12, 15]
+   size 5 | meanings that occur: not complete here
+   size 6 | meanings that occur: not complete here
+one x and one y | depth at most 0: 2 things, share of x+y 0 | size at most 1: 2 things, share 0 | the same things: True
+one x and one y | depth at most 1: 4 things, share of x+y 1/2 | size at most 2: 4 things, share 1/2 | the same things: True
+one x and one y | depth at most 2: 12 things, share of x+y 1/6 | size at most 3: 12 things, share 1/6 | the same things: True
+one x and one y | depth at most 3: 92 things, share of x+y 25/46 | size at most 4: 28 things, share 9/14 | the same things: False
+one x and one y | depth at most 4: 5084 things, share of x+y 441/2542 | size at most 5: 124 things, share 9/62 | the same things: False
+one x and one y | share of the meanings that are a sum of an even number of start items; all alike would be 0.3333
+   going by size, sizes 35 to 40: [0.1045, 0.7428, 0.1042, 0.7432, 0.104, 0.7436]
+   going by depth, depths 5 to 10: [0.5436, 0.1735, 0.5436, 0.1735, 0.5436, 0.1735]
+four in a row | share of the meanings that are a sum of an even number of start items; all alike would be 0.4
+   going by size, sizes 35 to 40: [0.0778, 0.8655, 0.0776, 0.8658, 0.0774, 0.866]
+   going by depth, depths 5 to 10: [0.4511, 0.3721, 0.4207, 0.3873, 0.4089, 0.3943]
+counted by depth, up to 3 | one in 4 has a start item as a maker
+counted by depth, up to 4 | one in 18 has a start item as a maker
+counted by depth, up to 5 | one in 1361 has a start item as a maker
+counted by depth, up to 6 | one in 3158254 has a start item as a maker
+counted by depth, up to 7 | one in 42393874964927 has a start item as a maker
+counted by size, up to 10 | 70.9 in 100 have
+counted by size, up to 11 | 55.4 in 100 have
+counted by size, up to 30 | 63.9 in 100 have
+counted by size, up to 31 | 49.4 in 100 have
+counted by size, up to 60 | 62.5 in 100 have
+counted by size, up to 61 | 48.0 in 100 have

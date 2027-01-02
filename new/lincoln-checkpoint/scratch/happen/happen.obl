@@ -1,0 +1,23 @@
+# Written by happenobl.py. 10 cases: m acts have happened so far, s in all, m <= s <= 3: 0/0 0/1 1/1 0/2 1/2 2/2 0/3 1/3 2/3 3/3
+model Pair {
+  port [x, y]
+  compare = [[0, 1], [1, 0]]
+}
+# what has happened so far, whole: how many acts, in two binary digits
+read now_1 = [bit(0), bit(0), bit(1), bit(0), bit(1), bit(0), bit(0), bit(1), bit(0), bit(1)]
+read now_2 = [bit(0), bit(0), bit(0), bit(0), bit(0), bit(1), bit(0), bit(0), bit(1), bit(1)]
+read some_act = [bit(0), bit(0), bit(1), bit(0), bit(1), bit(1), bit(0), bit(1), bit(1), bit(1)]
+read another = [bit(0), bit(1), bit(0), bit(1), bit(1), bit(0), bit(1), bit(1), bit(1), bit(0)]
+# with an act on record, that an act has happened is forced; with none, that none has
+prove force([now_1, now_2], 0, some_act, 0)
+prove force([now_1, now_2], 1, some_act, 1)
+prove force([now_1, now_2], 2, some_act, 1)
+prove force([now_1, now_2], 3, some_act, 1)
+# whatever is on record, it does not say if another act happens (3 is left out: here the table ends)
+prove force([now_1, now_2], 0, another, "free")
+prove force([now_1, now_2], 1, another, "free")
+prove force([now_1, now_2], 2, another, "free")
+# the comparison says the same in every case: x other to y. It does not say it either
+read x_other_y = [bit(1), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1), bit(1)]
+prove force([x_other_y], 0, another, "free")
+prove force([x_other_y], 0, some_act, "free")

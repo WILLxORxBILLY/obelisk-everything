@@ -1,0 +1,17 @@
+1. chain, item 0: farthest item the signed total depends on, by round (nested commutators, exact)
+   {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8}
+2. a trace of depth n that uses item 2^n - 1, built by hand; its word and its two makers are checked
+   depth 1 uses item 1 and descends from item 0;   depth 2 uses item 3 and descends from item 0;   depth 3 uses item 7 and descends from item 0;   depth 4 uses item 15 and descends from item 0;   depth 5 uses item 31 and descends from item 0;   depth 6 uses item 63 and descends from item 0;   depth 7 uses item 127 and descends from item 0;
+3. {A, B, -B, D}: D is two links from A, but B and -B cancel. Does D ever matter to A?
+   distances {0: 0, 1: 1, 2: 1, 3: 2} | total of A with and without D, rounds 1 to 4 equal: [True, True, True, True]
+4. no opposites, no repeats: an item three links away that does nothing in round 3
+   ([(7, 6, 0), (3, 6, 0), (3, 2, 0), (7, 1, 0), (7, 3, 2), (3, 4, 0)], 2, {0: 0, 1: 1, 3: 1, 5: 2, 4: 2, 2: 3})
+5. one pair with a repeated meaning: {is, isn't, is}
+   distances from the first item {0: 0, 1: 1, 2: 2} | last item matters at round 2
+6. one item for every nonzero meaning, r pairs: largest distance {1: 1, 2: 2, 3: 2, 4: 2, 5: 2}
+7. distance measured among the items PRESENT, chain of 9, ends 0 and 8
+   round 0 meanings present 9 links from 0 to 8: 8;   round 1 meanings present 17 links from 0 to 8: 5;   round 2 meanings present 30 links from 0 to 8: 3;   round 3 meanings present 44 links from 0 to 8: 2;   round 4 meanings present 45 links from 0 to 8: 2;
+8. unfinished rounds. Chain of 8, all of round 1 done, then round-2 pairs one at a time (both orders), item 0's part
+   only the pair (01, 23) done: changes when item 3 is removed: False (item 3 is three links away, round 2 unfinished)
+   all of round 2 done:  changes when item 3 is removed: False
+9. plain counts: chain of 9, farthest item the counts depend on by round {0: 0, 1: 1, 2: 3, 3: 7}

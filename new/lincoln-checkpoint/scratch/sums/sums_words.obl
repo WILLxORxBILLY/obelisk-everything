@@ -1,0 +1,28 @@
+# Two pairs. Which single words are silent to the whole silent set {b, d, b+d}? Only the set itself, and nothing.
+model Frame {
+  port [a, b, c, d]
+  compare = [[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]]
+}
+q0 = other(a, a)
+ab = other(a, b)
+cd = other(c, d)
+bd = other(b, d)
+case all = [q0, a, b, ab, c, d, cd, other(a, c), other(a, d), other(a, cd), other(b, c), bd, other(b, cd), other(ab, c), other(ab, d), other(ab, cd)]
+read zero = compare(q0, all)
+read rb = compare(b, all)
+read rd = compare(d, all)
+read rbd = compare(bd, all)
+# silent to all three = NOT (rb OR rd OR rbd); rbd follows from the other two
+read sum = other(other(rb, rd), rbd)
+prove force(zero, 0, sum, 0)
+read touched = other(other(rb, rd), change(rb, rd))
+read outside_set = [0, 1, 0, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1]
+read gap = other(touched, outside_set)
+prove force(zero, 0, gap, 0)
+# the three are mutually silent
+case three = [b, d, bd]
+read z3 = compare(q0, three)
+read s1 = compare(b, three)
+read s2 = compare(d, three)
+prove force(z3, 0, s1, 0)
+prove force(z3, 0, s2, 0)

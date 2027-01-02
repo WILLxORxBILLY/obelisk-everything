@@ -1,0 +1,16 @@
+# The same a and b, now with two more things present.
+model Company {
+  port [a, b, c, d]
+  compare = [[0, 1, 1, 1], [1, 0, 1, 1], [1, 1, 0, 0], [1, 1, 0, 0]]
+}
+q0 = other(a, a)
+case pair = [a, b]
+read z = compare(q0, pair)
+read ra = compare(a, pair)
+read rb = compare(b, pair)
+read want_a = [0, 1]
+read want_b = [1, 0]
+read da = other(ra, want_a)
+read db = other(rb, want_b)
+prove force(z, 0, da, 0)
+prove force(z, 0, db, 0)

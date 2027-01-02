@@ -1,0 +1,12 @@
+# control: the wrong word must fail
+model Frame {
+  port [a, b, c, d]
+  compare = [[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]]
+}
+read any = [0, 0, 0, 0]
+g0 = other(compare(a, turn(a, a)), compare(other(a, c), a))
+g1 = other(compare(b, turn(a, b)), compare(other(a, c), b))
+g2 = other(compare(c, turn(a, c)), compare(other(a, c), c))
+g3 = other(compare(d, turn(a, d)), compare(other(a, c), d))
+read gap = [g0, g1, g2, g3]
+prove force(any, 0, gap, 0)

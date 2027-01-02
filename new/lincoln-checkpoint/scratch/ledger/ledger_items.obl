@@ -1,0 +1,44 @@
+# Obelisk's own start (F2: one witnessed positive pair) and reading I (a trace is a new item with an old meaning).
+# Ports c, d are a spare second pair. Nothing made from a and b ever touches them.
+model Start {
+  port [a, b, c, d]
+  compare = [[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]]
+}
+q0 = other(a, a)
+ab = produce(a, b)
+a2 = produce(b, ab)
+b2 = produce(a, ab)
+ab2 = produce(a2, b2)
+ab3 = produce(ab, produce(a2, ab))
+case items = [a, b, ab, a2, b2, ab2]
+read zero = compare(q0, items)
+read ra = compare(a, items)
+read rb = compare(b, items)
+read rc = compare(c, items)
+read rd = compare(d, items)
+read rboth = compare(ab, items)
+read meaning = [1, 2, 3, 1, 2, 3]
+read acted = [0, 0, 1, 1, 1, 1]
+# the first pair recovers every meaning
+prove covers([ra, rb], meaning)
+# the spare pair is never seen
+prove force(zero, 0, rc, 0)
+prove force(zero, 0, rd, 0)
+# no comparison, first pair or spare, tells a trace from the item with its meaning
+refute covers([ra, rb], acted)
+refute covers([ra, rb, rc, rd], acted)
+# premise A for items: a and a2 are different items, silent, and neither is nothing
+case twin = [a, a2]
+read zt = compare(q0, twin)
+read at = compare(a, twin)
+read bt = compare(b, twin)
+prove force(zt, 0, at, 0)
+prove force(zt, 0, bt, 1)
+# premise B: is, isn't and both are all reached, and nothing is other to all three
+case all = [q0, a, b, ab]
+read za = compare(q0, all)
+read ea = compare(a, all)
+read eb = compare(b, all)
+read eab = compare(ab, all)
+read all_three = change(change(ea, eb), eab)
+prove force(za, 0, all_three, 0)

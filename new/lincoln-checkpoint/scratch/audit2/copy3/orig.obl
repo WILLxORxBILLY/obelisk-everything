@@ -1,0 +1,14 @@
+# Rules for how likely an answer is. Columns measured by chance.py on 400 random records and questions each. Force decides.
+model Rules {
+  case [share, cubic, squared, sine, largest, half]
+}
+read sure = [1, 1, 1, 1, 1, 1]
+read adds_one_pair = [1, 1, 0, 1, 1, 1]
+read adds_in_turn = [1, 0, 0, 0, 0, 0]
+read is_share = [1, 0, 0, 0, 0, 0]
+read alone = change(sure, adds_one_pair)
+prove force(alone, 1, is_share, "free")
+read two = change(sure, adds_in_turn)
+prove force(two, 1, is_share, 1)
+prove force(two, 0, is_share, 0)
+prove force(sure, 1, is_share, "free")

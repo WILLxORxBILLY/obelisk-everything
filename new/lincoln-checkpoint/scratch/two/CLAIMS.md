@@ -1,0 +1,11 @@
+# Claims to break: audit of section 13, "the three problems on two lines" (Jan 1, 2027 UTC). Not published.
+Text under audit: origin/claude/obelisk-framework-walkthrough, framework-20261223/closure/PRIMITIVE-CLOSURE-AUDIT.md, section 13, and checks/GoesOnOrder.lean. S1: it goes on. S2: first come, first served, by shapes (step 302).
+My Lean: own/w/Queue.lean (imports Both). My program: two/pub/replay.py.
+
+1. S2 can be tested and names nothing (`queue_testable`, `names_nothing`). It is not "only those two". And it reads how things were made, not what they mean. So it gives up "meanings only" (decision 4, P1) too, which section 13 does not say.
+2. S1 and S2 give all of it, both orders of each two, on any net with a finite start; and S2 never gets stuck (`queue_is_all`, `queue_world`). Core Lean. So the bridge that section 13 asks for holds.
+3. S2 is no fifth rule. It gives both "in step" and "own step" (`queue_is_in_step`, `queue_is_own_step`), and asks for more than both together (program: a record of the third round).
+4. **So items 1 and 2 of section 13 do not need S2.** S1 with any one of "in step", "own step" or "the past of one" gives all of it, and then the minus (rounds 46 and 48). S2 is needed for the measure only. "H-all drops out" means: it is traded for a stronger premise. Some worlds keep H-all and break S2 (`Audit46.no_weakest`).
+5. Item 3, "a native fact, not a supplied one", is too much. That [x, y] and [y, x] are both there follows. That they have opposite words takes signed words, which the chain lists as supplied, and that a thing says who was first. So the row "signed reference: supplied" becomes "signed words: supplied".
+6. Item 4, "the experienced measure is even at every moment", holds for the five linked starts tried, from round 9 or 10 on. Not for one x and one y: there the share of x + y stays free, in round 3 between 0.167 and 0.643, and does not settle (step 294). "The measure of experienced events is fixed" is too much.
+7. So the two lines do not carry the three problems. Problem 1: S1 is the answer put in. Problem 2: signed words, and a reading. Problem 3: linked starts only, and the lengths. What they do carry: one rule that can be tested, which with "it goes on" gives all of it, and on linked starts an even share at late moments.

@@ -1,0 +1,13 @@
+== sources
+all files match SHA256SUMS
+== Lean, core: Lean (version 4.15.0
+Fork: 7 theorems listed, axioms: Classical.choice Quot.sound propext 
+== .obl: the file, then each judgment turned over alone
+Fork.obl: exit 0, 4 judgments, 4 of 4 refused when turned over
+== program
+1. claw x; y, z, w          | as links, no two with the same ends: None | as links, repeats allowed: [(0, 1), (0, 2), (0, 2), (0, 2)]
+1. E6: x-y-y', x-z-z', x-w  | as links, no two with the same ends: None | as links, repeats allowed: None
+1. row of six               | as links, no two with the same ends: [(0, 1), (0, 2), (2, 3), (3, 4), (4, 5), (5, 6)] | as links, repeats allowed: [(0, 1), (0, 2), (2, 3), (3, 4), (4, 5), (5, 6)]
+2. meanings made: row of six links 21 (the 21 ways between 7 points) | E6 36 | claw 12 | row of four 10
+3. square net of places: the six places x, x+(1,0), x-(1,0), x+(0,1), x+(2,0), x-(2,0) have the pattern E6 at all 121 places tried: True
+ALL PASS

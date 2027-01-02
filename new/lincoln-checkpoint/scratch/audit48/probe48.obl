@@ -1,0 +1,15 @@
+model Probe {
+  port [x, y]
+  compare = [[0, 1], [1, 0]]
+}
+read r = [1, 0, 0, 1, 0]
+read s = [0, 1, 0, 1, 1]
+read t = [1, 0, 0, 1, 0]
+read u = [0, 1, 0, 0, 1]
+# by order of the first world: class 0 = world 0 (1,0), class 1 = worlds 1, 4 (0,1), class 2 = world 2 (0,0), class 3 = world 3 (1,1)
+prove force([r, s], 0, t, 1)
+prove force([r, s], 1, u, 1)
+prove force([r, s], 2, u, 0)
+prove force([r, s], 3, t, 1)
+# by the number the reads spell it would be: 0 = (0,0), 1 = (0,1), 2 = (1,0), 3 = (1,1)
+prove force([r, s], 0, t, 0)

@@ -1,0 +1,47 @@
+# Written by everythingobl.py. One x and one y. What do all things that are there mean, taken together, at the end of a beat?
+model Pair {
+  port [x, y]
+  compare = [[0, 1], [1, 0]]
+}
+read nothing = [bit(0), bit(0)]
+# beat 1: every two others that have not made yet, in both orders
+x_y = produce(x, y)
+y_x = produce(y, x)
+p1_0 = other(x, y)
+p1_1 = other(p1_0, x_y)
+all1 = other(p1_1, y_x)
+# all 4 things that are there now, taken together: is anything left over against [x, y]?
+over1 = other(all1, x_y)
+read left1 = over1
+prove force([nothing], 0, left1, 0)
+# beat 2: every two others that have not made yet, in both orders
+n1 = produce(x, x_y)
+n2 = produce(x, y_x)
+n3 = produce(y, x_y)
+n4 = produce(y, y_x)
+n5 = produce(x_y, x)
+n6 = produce(x_y, y)
+n7 = produce(y_x, x)
+n8 = produce(y_x, y)
+p2_0 = other(x, y)
+p2_1 = other(p2_0, x_y)
+p2_2 = other(p2_1, y_x)
+p2_3 = other(p2_2, n1)
+p2_4 = other(p2_3, n2)
+p2_5 = other(p2_4, n3)
+p2_6 = other(p2_5, n4)
+p2_7 = other(p2_6, n5)
+p2_8 = other(p2_7, n6)
+p2_9 = other(p2_8, n7)
+all2 = other(p2_9, n8)
+# all 12 things that are there now, taken together: is anything left over against [x, y]?
+over2 = other(all2, x_y)
+read left2 = over2
+prove force([nothing], 0, left2, 0)
+# x and y are other to the whole, and it is not nothing
+read see = all2
+prove force([nothing], 0, see, 1)
+# with only x, y and [x, y] there, the whole is nothing
+three = other(other(x, y), x_y)
+read see3 = three
+prove force([nothing], 0, see3, 0)

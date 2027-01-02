@@ -1,0 +1,54 @@
+# 2 other pairs: everything one round makes from the mutually other start
+model Frame {
+  port [p1, p2, p3, p4]
+  compare = [[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]]
+}
+v0 = other(p1, p1)
+x0 = other(p1, v0)
+x1 = other(p2, v0)
+x2 = other(p3, other(p2, other(p1, v0)))
+x3 = other(p4, other(p2, other(p1, v0)))
+x4 = other(p4, other(p3, other(p2, other(p1, v0))))
+t0_1 = produce(x0, x1)
+t0_2 = produce(x0, x2)
+t0_3 = produce(x0, x3)
+t0_4 = produce(x0, x4)
+t1_2 = produce(x1, x2)
+t1_3 = produce(x1, x3)
+t1_4 = produce(x1, x4)
+t2_3 = produce(x2, x3)
+t2_4 = produce(x2, x4)
+t3_4 = produce(x3, x4)
+case made = [x0, x1, x2, x3, x4, t0_1, t0_2, t0_3, t0_4, t1_2, t1_3, t1_4, t2_3, t2_4, t3_4]
+read c0 = compare(p1, made)
+read c1 = compare(p2, made)
+read c2 = compare(p3, made)
+read c3 = compare(p4, made)
+read zero = compare(v0, made)
+read o0 = c0
+read o1 = other(other(o0, c1), change(o0, c1))
+read o2 = other(other(o1, c2), change(o1, c2))
+read o3 = other(other(o2, c3), change(o2, c3))
+read nothing = other(o3, [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1])
+prove force(zero, 0, nothing, 0)
+read name = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+prove covers([c0, c1, c2, c3], name)
+y0 = other(x3, other(x2, other(x1, v0)))
+y1 = other(x3, other(x2, other(x0, v0)))
+y2 = other(x3, other(x1, other(x0, v0)))
+y3 = other(x2, other(x1, other(x0, v0)))
+read m_k0 = compare(y0, made)
+read m_k1 = compare(y1, made)
+read m_k2 = compare(y2, made)
+read m_k3 = compare(y3, made)
+read m_s0 = m_k0
+read m_q0 = m_k0
+read m_q1 = other(other(m_q0, m_k1), change(m_s0, m_k1))
+read m_s1 = other(m_s0, m_k1)
+read m_q2 = other(other(m_q1, m_k2), change(m_s1, m_k2))
+read m_s2 = other(m_s1, m_k2)
+read m_q3 = other(other(m_q2, m_k3), change(m_s2, m_k3))
+read m_s3 = other(m_s2, m_k3)
+read charge = m_q3
+read uncharged = other(charge, [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1])
+prove force(zero, 0, uncharged, "free")

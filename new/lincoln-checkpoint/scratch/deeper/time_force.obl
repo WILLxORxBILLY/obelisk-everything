@@ -1,0 +1,16 @@
+# Ways to spread rounds over time. Columns measured by timerule.py. Force decides which rule is left.
+model Rules {
+  case [equal, standard, other_unit, squared, three_steps, two_only, one_and_two]
+}
+read no_special_moment = [0, 1, 1, 0, 1, 1, 1]
+read products_two_pairs = [0, 1, 1, 0, 0, 0, 0]
+read products_one_pair = [0, 1, 1, 0, 1, 0, 0]
+read standard_shape = [0, 1, 1, 0, 0, 0, 0]
+read unit_is_one = [0, 1, 0, 0, 0, 0, 0]
+read both = change(no_special_moment, products_two_pairs)
+prove force(both, 1, standard_shape, 1)
+prove force(both, 0, standard_shape, 0)
+prove force(no_special_moment, 1, standard_shape, "free")
+read one = change(no_special_moment, products_one_pair)
+prove force(one, 1, standard_shape, "free")
+prove force(both, 1, unit_is_one, "free")

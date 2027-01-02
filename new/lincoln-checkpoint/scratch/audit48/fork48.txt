@@ -1,0 +1,14 @@
+1. claw: x with y, z, w | one link at most between two points: None | more allowed: {0: (0, 1), 1: (0, 2), 2: (0, 2), 3: (0, 2)}
+1. claw, one arm longer | one link at most between two points: None | more allowed: {0: (0, 1), 1: (0, 2), 2: (1, 3), 3: (1, 3), 4: (2, 4)}
+1. claw, two arms longer | one link at most between two points: None | more allowed: None
+   all patterns of 3 start things that hang together: 4 | not by links, one at most between two points: 0 | not by links at all: 0
+   all patterns of 4 start things that hang together: 38 | not by links, one at most between two points: 4 | not by links at all: 0
+   all patterns of 5 start things that hang together: 728 | not by links, one at most between two points: 275 | not by links at all: 0
+2. claw start makes 12 meanings; with [y, x] put for y the same ones: True | its pattern [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3)] by links: {0: (0, 1), 1: (0, 2), 2: (0, 3), 3: (1, 2)}
+   claw with two arms longer makes 36 meanings; six links in a row make 21
+3. one thing holds all six: True | each of its acts is between others: True
+   the same thing, x a link ab and y, z, w three links ac: each act between two that share just one end: True
+4. x = ab, y = bc: [x, y] means its ends ['a', 'c'] : the third side of a triangle, not a third link at b
+5. square net of places: True
+6. cut net, even place: 18 neighbours, claws at it 232 | the claw with two arms longer there: ((-1, -1, 0), (-1, 1, 0), (0, 0, -1), (-2, -2, 0), (-2, 1, -1))
+6. cut net, odd place: 6 neighbours, claws at it 0 | the claw with two arms longer there: None

@@ -1,0 +1,22 @@
+# The whole is silent to itself, and the total survives when both orders are performed. Two pairs.
+model Frame {
+  port [a, b, c, d]
+  compare = [[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]]
+}
+q0 = other(a, a)
+before = other(other(a, b), c)
+both = other(other(before, produce(a, b)), produce(b, a))
+one = other(before, produce(a, b))
+case me = [before]
+read z1 = compare(q0, me)
+read self = compare(before, me)
+prove force(z1, 0, self, 0)
+case probes = [a, b, c, d]
+read z = compare(q0, probes)
+read t0 = compare(before, probes)
+read t1 = compare(both, probes)
+read t2 = compare(one, probes)
+read kept = other(t0, t1)
+read moved = other(t0, t2)
+prove force(z, 0, kept, 0)
+refute force(z, 0, moved, 0)
