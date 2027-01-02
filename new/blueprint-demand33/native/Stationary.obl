@@ -1,0 +1,16 @@
+model Generate {
+ port [p0,p1,p2,p3,p4,p5,p6,p7]
+ compare = [22,41,73,134,97,146,148,104]
+}
+ball = other(other(other(p2,p5),p6),p7)
+actor = other(other(p2,p5),p6)
+after = turn(actor,ball)
+read old = [228,228]
+read eligibility = [1,0]
+read successor = [35,36]
+refute covers(old,eligibility)
+prove covers(successor,eligibility)
+refute derive([[0,0]],eligibility)
+prove force(eligibility,1,eligibility,1)
+prove covers([0,0],[0,compare([actor],[ball])])
+prove covers([0,0],[0,compare([after],[ball])])

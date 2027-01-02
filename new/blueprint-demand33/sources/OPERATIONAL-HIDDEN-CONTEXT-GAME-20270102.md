@@ -1,0 +1,41 @@
+# Operational game frontier recovered: hidden quaternionic cells give an exact magic-square and native context price
+
+2027-01-02. This answers a concrete part of the December 11 **Operational Anomaly Theorem** program [actual original prompt](https://chatgpt.com/c/6b1c2bb0-d89c-83ea-a4f2-e67596b808ac?messageId=1d1354d6-7aa9-472d-adeb-499f6f1e48a9), which explicitly sought a derivation of magic-square advantage via topological and projective operational algebras. Traditional magic-square game and anticommuting Pauli construction are established mathematics; the new calculation here is their exact placement in the original native grade bank, exclusively hidden quaternionic axes, and the minimal elementary context-read price. No physical source emergence or theorem that scalar cocycle alone forces a quantum strategy.
+
+## 1. Hidden contextuality from two actual native quaternion planes
+
+Use the explicit mutually perpendicular quaternionic rank-four cells of [Quaternionic Foundations](https://github.com/WILLxORxBILLY/obelisk-everything/blob/8617441ddff49afae8bb94cacc7b855b59668194/new/joint-acquisition-frontier/QUATERNIONIC-FOUNDATIONS-20270102.md), where both have q1 count10 and 100 joint-hidden selfadjoint directions. In them choose anisotropic planes with charged masks A=(1,2,3), C=(27,97,122). Form a square of hidden grades by the two orthogonal order-three Latin squares a_{ij}=A_{i+j mod3}, c_{ij}=C_{i+2j mod3} and g_{ij}=a_{ij}+c_{ij}.
+```
+26  120  98
+99   24 123
+121  96  25
+```
+All nine distinct grades are joint-hidden, every row/column sums to zero and commutes in the global signed algebra: each local triangle has pairwise B=1 and these cancel in the composite. The nine Hermitian grade operators J_g square to +I. The signed cocycle with original ordering (previous report) gives row products (+I,+I,+I) and column products (+I,+I,−I). Verified exactly using integer sign arithmetic. This is the standard magic-square parity obstruction, but in **nine of the 100 previously unobservable quaternionic joint coordinates**. Locally each line consists of an anticommuting quaternionic triple, so joint commutation is not local commutation.
+
+No single global ±1 assignment satisfies all six product signs: multiplying them counts each entry twice and gives +1, while prescribed products give −1. For the two-player row/column consistency game with each of nine question pairs uniformly sampled, any deterministic classical strategy obeying its three-answer parity constraints has at least one mismatched cell, hence value≤8/9. An assignment satisfying all rows and two columns can be obtained by choosing four entries and solving the remaining independent parity equations; Bob adjusts a single entry in the last column to meet its parity, attaining 8/9. Randomization cannot increase optimal classical value. In the specified real composite signed operator model, distribute a maximally entangled state on the 16-dimensional representation (or the four-dimensional simple subalgebra factor plus local multiplicity). Each player joint-measures the commuting operators of the received context; the conjugate/transposed operators have identical intersection outcomes on the maximally entangled state, and context products force all local parities. Hence quantum value1. In this real representation the Hermitian J_g are real symmetric, so transpose equals itself. This is a proof conditional on the stated shared preparation, context access, and usual separated-player contract. A central sign alone supplies none of those physical permissions.
+
+## 2. Consequential native readout price: precisely two charged turns for each complete context
+
+Local product observation panel L consists of q0 in each of the two quaternionic cells. As proved for general hidden axes, a single useful charged turn's newly accessible hidden set is a 4×4 rectangle. One factor takes all charged edges equal/disjoint to a fixed edge, while the other takes edges incident to a fixed singular point. (For opposite orientation the roles reverse.) In any row or column above, both factors form a triangle of three charged edges. No point is incident to all three distinct edges of a triangle. Therefore **no single charged turn can make all three observables of any of the six contexts into local products.** A local-only actor cannot either. This is an analytic lower bound, not merely a search.
+
+Two charged turns suffice, with exact original mask programs, all verified from the original B,q bank:
+| context | grade masks | two actors in order | local-product grades after conjugation |
+|---|---|---|---|
+|R1|26,120,98|8,76|18,52,38|
+|R2|99,24,123|8,61|86,37,115|
+|R3|121,96,25|10,61|115,87,36|
+|C1|26,99,121|8,77|18,38,52|
+|C2|120,24,96|10,76|52,18,38|
+|C3|98,123,25|8,61|87,115,36|
+
+The six contexts each admit exactly72 ordered two-actor sequences out of 120²; no one-actor solution. Signed conjugation uses R_a=(1+J_a)/sqrt2, pulling back with inverse as needed; known sign corrections are classical bookkeeping and retain the context parity. Any commuting all-even product context here has each factor span at most one singular direction because distinct nonzero singular grades in a quaternionic rank4 block pair positively. Therefore each transformed context can really be read by a compatible product of the two local binary tests, not just separately queried expectation values. For a closed reversible experiment the inverse sequence is needed after reading, and readout/instrument/ancilla costs are separate. The actual source/physical occurrence and preparation of the shared entangled state remain unestablished.
+
+This is an explicit link between Obelisk's game-theoretic aim, quaternionic information defect, local composition and the native F18 actor mechanism. It also distinguishes single-observable tomography (ten settings) from **joint compatible contexts** (two turns each); independent expectation sufficiency does not assure coherent joint measurement.
+
+## 3. Relation to the historical type-III anomaly proposal
+
+The old program begins with G=(Z2)^3 and ω(a,b,c)=(-1)^{a1 b2 c3}. For flux g=e1 the ordinary scalar slant factor is α_g(h,k)=ω(g,h,k)ω(h,k,g)/ω(h,g,k)=(-1)^{h2 k3}. Its commutator yields anticommuting lifts of the two independent transverse actions; the normalized representatives form a projective Pauli system. If **two such** independent accessible projective sectors, with the ordinary tensor product and context permissions, are supplied, the same standard square algebra follows after phase adjustment. This proves a scoped sufficient implication from a specified projective operational realization, not from scalar ω alone. A trivially associated symmetry model can still be equipped with independent Pauli operations and win the game; a nontrivial cocycle can have its required defect sectors or joint context operations unavailable. Thus unconditional anomaly ⇔ game advantage remains false without matched permitted operations, exactly as the earlier source warned.
+
+The new [global quaternionic beta](https://github.com/WILLxORxBILLY/obelisk-everything/blob/a5647ae989323378bb669a388ffa630945ce1498/new/joint-acquisition-frontier/QUATERNIONIC-GLOBAL-ANOMALY-20270102.md) and this exact game both arise from the same declared quadratic charge structure. They are not proved equivalent: the cohomology detects nonabelian order of compositions, the game probes compatible signed operator contexts. The next actual theorem is an explicit marked occurrence/relative defect transgression that forces these accessible context operations from beta under a stated operational category, with a converse and neutral controls. The [antiunitary compensation](https://github.com/WILLxORxBILLY/obelisk-everything/blob/1ce06f07e0eab02a56fc67bec075a68172ca8762/new/joint-acquisition-frontier/QUATERNIONIC-ORIENTATION-COMPENSATION-20270102.md) shows why that construction cannot ignore orientation.
+
+Reproduce exact grid, sign products and all 86,400 two-turn checks with `hidden-context-game-check.js`. No new native interpreter or Lean run; counts and signed finite algebra exact. World novelty not a claim. Next route the old ANOM session program, the two new Quaternionic/Master IV lanes and the integrated game/papers work to the identical native fixture instead of comparing unrelated tasks.

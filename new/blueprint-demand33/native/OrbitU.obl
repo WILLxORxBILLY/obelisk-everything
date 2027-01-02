@@ -1,0 +1,33 @@
+model Generate {
+ port [p0,p1,p2,p3,p4,p5,p6,p7]
+ compare = [230,217,185,118,110,157,155,103]
+}
+born = other(p0,p1)
+silent = other(born,p6)
+b0 = compare([silent],[p5])
+y0 = other(silent,p5)
+b1 = compare([y0],[p3])
+y1 = other(y0,p3)
+b2 = compare([y1],[p6])
+y2 = other(y1,p6)
+b3 = compare([p0],[p1])
+y3 = other(p0,p1)
+b4 = compare([y0],[y3])
+y4 = other(y0,y3)
+case orbit = [p7,other(other(p0,p1),p7),other(other(other(p0,p1),p3),p7),other(p3,p7),other(p5,p7),other(other(other(p0,p1),p5),p7),other(other(other(other(p0,p1),p3),p5),p7),other(other(p3,p5),p7),other(p6,p7),other(other(other(p0,p1),p6),p7),other(other(other(other(p0,p1),p3),p6),p7),other(other(p3,p6),p7),other(other(p5,p6),p7),other(other(other(other(p0,p1),p5),p6),p7),other(other(other(other(other(p0,p1),p3),p5),p6),p7)]
+read h0 = compare(y2,orbit)
+read h1 = compare(y4,orbit)
+read h2 = compare(silent,orbit)
+read h3 = compare(y0,orbit)
+read h4 = compare(y1,orbit)
+read joint = change(h0,h1)
+future = compile(orbit,h0,[turn(y2),turn(y4),turn(silent),turn(y0),turn(y1)])
+hidden = perp([h0,h1,h2,h3])
+prove covers([0,0],[1,compare([p0],[p1])])
+refute covers([0,0],[1,compare([born],[p6])])
+prove covers([0,0,0,0,0,0],[1,b0,b1,b2,b3,b4])
+refute reuse(orbit,h0,[turn(y2),turn(y4),turn(silent),turn(y0),turn(y1)])
+prove reuse(orbit,future,[turn(y2),turn(y4),turn(silent),turn(y0),turn(y1)])
+prove compile(orbit,h0,[turn(y2),turn(y4),turn(silent),turn(y0),turn(y1)],15)
+prove perp([h0,h1,h2,h3])
+prove derive([h0,h1],joint)
