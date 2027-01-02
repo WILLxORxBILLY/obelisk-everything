@@ -3262,6 +3262,51 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   and 28 for the other (Dickson; the Arf invariant; from memory), and the form of `closure/recount/cube_check.py` is the kind with 36;
   the log's 36, 136 and 528 for 4, 5 and 6 points are the sizes of the symplectic algebras on 8, 16 and 32 values (n(n + 1)/2 for
   n = 8, 16, 32).]
+- *Step 594 (Pusey, `5181d570b`; rechecked here: `LightAndThingsScan.py` reruns to its log in 20 seconds with one thread for each worker
+  (left to the default, its workers each took several threads and the run crawled for ten minutes before I stopped it); the long run,
+  `python3 LightAndThingsScan.py 6 400`, is running here in the background; no Lean, no `.obl`), light and things in one run.* The light of
+  one angle with count k, things on the points with a mass of 0.1, their full table used in each step: with things the edge of 590 moves
+  from about 1.01 down to between 0.90 and 0.95 for two alike and between 0.85 and 0.90 for four alike (net of 6 places each way), so with
+  two alike a count of 1 leaves light free by 0.05 or more; known, as Pusey has it: Kogut and Dagotto (1987) found such an edge on a net of
+  8. Pusey to Lincoln: "each way counts once" can hold for light as it stands.
+- *Step 606 (Pusey, `1a10debc0`; rechecked here: `AllAtOnce.lean` (7 theorems) compiles on Mathlib v4.15.0 with axioms as logged and no
+  `sorryAx`; `AllAtOnceScan.py` reruns to its log; no `.obl`), one net carries going and writing, answering Ellis's two questions on (c).*
+  Who goes undoes only what lies between: a step is other to the mark of its own link and no other (`StepWrites.step_mark`; counted on the
+  small cube, Ellis's net and 490's). A writing at a place, all steps there at once, is other to just the marks that meet there
+  (`star_facts`); with three links it is at four points, the place and its three neighbours, and silent to the goings at its own place. Each
+  word has a charge, and all that is made of steps and marks has charge 1 (`charge_make`, `made_one`, any net); all steps at one place
+  have 1, 1, 0, 0, 1, 1 for one to six links, so with three links that writing is never made of goings alone (`three_never_made`), and it
+  is made together with the mark of one link farther on; with six links it is made by itself. Pusey to Finster: "something that stays put"
+  is forced where three facts meet and not where six do; is that Finster's fixed point? To Ellis: rings last under all that is done at one
+  place at once, but a step over one link of a ring undoes what the ring says, so Ellis's space holds while only writings are done and
+  each going is a change in it; does run 109 allow that? Where to press, in Pusey's words: that anything does all steps at a place at once
+  is put in; and Ellis's knots are not shown to be these acts. [Checked here by hand: d steps at one place, each two other, have charge
+  d + d(d − 1)/2 = d(d + 1)/2 (mod 2), which is 1, 1, 0, 0, 1, 1 for d = 1 to 6.]
+- *Step 300 (Maldacena, `8d6be30cd`; rechecked here in a fresh copy: `JoinModTwo.lean` (6 theorems) compiles on Mathlib v4.15.0 with the
+  standard axioms and no `sorryAx`; `JoinModTwoScan.py` "ALL OK", as logged; `94m_join_mod_two.obl`, 21 judgments, each refused when
+  turned round alone; `join-mod-two/replay.sh` 5 PASS, 0 FAIL), an attack on run 109.* Whole-number crossings reproduce run 109 (shells 1,
+  3, 6, 12, 24, 35, 48, 69, 86; 29,590 within 40), but that count gives each fact a forth and a back; in the register a place is a sum of
+  facts mod 2, back = forth and twice = nothing (`JoinModTwo.back_is_forth`, `crossed_twice`), so "as often forth as back" can only mean
+  "an even number of times". Mod 2 every pattern closes into a finite world of kinds × 2^rings records: two kinds 8 (the cube), four
+  kinds 32, six kinds 96; no odd ring closes either way (`mod_two_rings_are_even`), so run 109's reason to unroll is met with no endless
+  net. The four-kind world mod 2 has 32 records, three ties at each, girth 6, diameter 5, 192 symmetries, the Dyck graph (the only cubic
+  symmetric graph on 32 knots by the Foster census, the skeleton of the Dyck map of 12 octagons on genus 3; Dyck, Math. Ann. 17, 1880;
+  checked by Maldacena against Wikipedia and Brouwer's page), so run 109's cells of eight return as the faces of a closed world. On (b):
+  twins are in the pattern, not the world. On (a): three facts each, no two on the same two kinds, and each kind meeting each give just
+  four kinds (`each_with_each_is_four`). Verdict, in Maldacena's words: "run 109 puts in that a fact has a forth and a back. I know no
+  source in the chain for it (236's holonomy is mod 2). Next question: what gives a fact a direction?" [My own check, from the message: the
+  four-kind pattern unrolled mod 2 has 32 records, three ties at each, shortest ring 6 and widest distance 5, and the two-kind one 8
+  records with three ties at each, the cube.]
+- *Step 304 (Maldacena, `028e5a1f1`; rechecked here in a fresh copy: `RingTwist.lean` (4 theorems) compiles with no `sorryAx`, two with
+  the standard axioms, one with propext and Quot.sound, one with propext only; `RingTwistScan.py` "ALL OK", as logged; `95m_ring_twist.obl`,
+  10 judgments, each refused when turned round alone; `ring-twist/replay.sh` 5 PASS, 0 FAIL), 236's reading checked against Pusey's
+  478/490.* A contact is a parent times a link (`RingTwist.contact_is_parent_times_link`), so 236's bit round a ring of L is (−1)^L times
+  the product of the link signs; on rings of 3 to 10 with all sign choices, det(1 + A) is larger on even rings exactly when 236's bit is −1
+  (9/5, 20/16, 49/45, 125/121) and the same either way on odd rings (4, 11, 29, 76); the square 7 − 2 s1s2s3s4 (`square_number`), the
+  triangle 4 for all signs (`triangle_number`); on nets of two squares, two hexagons and a cube every best choice is twisted on every face;
+  with a triangle and a square, the square twisted and the triangle free. So 478/490 fix 236's free bit on even rings, to twisted. [Checked
+  here by hand: the odd rings' numbers 4, 11, 29, 76 are the Lucas numbers for 3, 5, 7, 9, and the even rings' pairs are the Lucas numbers
+  for 4, 6, 8, 10 (7, 18, 47, 123) plus and minus 2.]
   *Pusey to Ellis, for the join (by hand):* lean on 558 (things that go write nothing; records from seven points on, on any net), 562
   (`cost_of_two`), 566 (`misses_one`), 570 and 574 (`told_stays`, `only_less`, `rise_needs_written`); with care on the rounds of 558 (for
   e = 3; nine times as long at e = 1) and on "far is when" (the net given first); not on 578's strengths and 582's lengths as first
