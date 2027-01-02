@@ -1,0 +1,16 @@
+model Two { port [p,q] compare = [[0,1],[1,0]] }
+u = turn(p,q)
+v = turn(q,p)
+s = other(p,q)
+read hot = [compare(p,q),compare(q,p)]
+read beforeP = [compare(p,p),compare(p,p)]
+read beforeQ = [compare(p,q),compare(p,q)]
+read nextP = [compare(p,p),compare(p,v)]
+read sameTable = [compare(p,u),compare(v,q)]
+read undo = [compare(p,turn(p,u)),compare(p,turn(q,v))]
+read single = [compare(s,s),compare(s,turn(s,s))]
+prove force([0,0],0,hot,1)
+refute covers([beforeP,beforeQ,hot],nextP)
+prove force([0,0],0,sameTable,1)
+prove force([0,0],0,other(undo,[1,0]),0)
+prove force([0,0],0,single,0)

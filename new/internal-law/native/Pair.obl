@@ -1,0 +1,17 @@
+model Pair { port [p,q] compare = [[0,1],[1,0]] }
+line internal = line(p,q)
+s = other(p,q)
+pos = braid(p,q)
+neg = braid([p,q],[0,0])
+back = braid([p,q],[0,0,0])
+read live = [compare(p,q),compare(q,p)]
+read plus = [compare(p,other(s,p)),compare(p,other(q,s))]
+read agree = [compare(p,turn(p,q)),compare(p,turn(q,p))]
+read value = [compare(p,s),compare(p,s)]
+read left = [compare(p,turn(p,turn(q,p))),compare(p,turn(p,turn(q,q)))]
+read right = [compare(p,turn(s,turn(p,p))),compare(p,turn(s,turn(p,q)))]
+read reversed = [compare(p,turn(q,turn(s,p))),compare(p,turn(q,turn(s,q)))]
+prove force([0,0],0,live,1)
+refute covers([live,value,agree],plus)
+prove force([0,0],0,other(left,right),0)
+prove force([0,0],0,other(left,reversed),0)
