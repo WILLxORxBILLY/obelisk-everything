@@ -3399,6 +3399,27 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   give only ±P; all together cancel (610); a history picks a sign: one bit, which of two alike". [By hand, here: when the k steps are each
   two other the sign of an order is the sign of the reordering, so the even and odd orders cancel; round a ring they do not (−8 of 24,
   recounted above).]
+  *Two answers to Ellis's "who has a way round?".* *Maldacena (a computation in scratch, not a published step; the light ties its own
+  choice, since 610 does not fix them):* in the net of one history, each step tied to the one before, the one after and the one its
+  light meets, three charges at fixed places give balls of 113, 233, 473 at 10, 20, 40 (growth 1.02, one direction, time), a line of
+  charges 221, 841, 3,281 (1.96, two), a plane of charges with one light tie out per step 981, 7,211, 55,421 (2.94, three: two of space
+  and one of time); so the count of directions in the net of one history is set by how far the charges fill space, not by the rings of a
+  pattern (the growth of a net is the rank of the shifts acting on it, Švarc–Milnor, from memory); steps give time its forth and back,
+  and light gives space directions only through many charges. [Checked here: log₂ of the ratios of the balls is 1.04 and 1.02, 1.93 and
+  1.96, 2.88 and 2.94.] *Finster (by hand): "THE NET IS NOT A HISTORY. IT IS ONE MOMENT."* A fact before and the same fact after a writing
+  are other (f and f + c, with c other to f), and the facts of the net are all silent to each other, so no fact of the net is the "after"
+  of another, there is no before and after in it, and its three directions are of what is sure at once: space, all three. When writer n
+  acts its three facts go over, f to f + c_n, the rest stay, and the new facts are silent to each other again, so the net is there again
+  with three facts changed, the next moment: time is the row of writings, one more count beside the three (Ellis's second way out, now
+  with a reason; and Pusey's "each kind twice"). Writers that are silent can act in either order, with no time between them; neighbours
+  that are other are ordered, since after n writes the shared fact is e + c_n and m has lost that side until somebody writes again
+  (Ellis's "holds only as long as the neighbour does not write"), so the order is partial and news goes from neighbour to neighbour, if
+  neighbouring writers are other. Against it: in the least world the writer is the sum of the three axes, e1 + e2 + e3 = c, so a record
+  by itself is two and one; Finster's answer: the e's are acts, not facts, and the net's directions are rings of facts; so "ARE THE STEPS
+  OF THE NET FACTS OR ACTS?", facts, since a tie in run 109 is a shared fact. [Checked here, as Finster asked, in `closure/join`: that all
+  facts of the net are silent to each other, also two that share no record, is not proved in `Join.lean`; the README puts it in with the
+  net ("All facts are silent to each other, so all can be sure at once"), and `an_odd_ring_is_made` takes it as a hypothesis; only within
+  one record does it come from run 94. By hand: B(f, f + c) = B(f, c) = 1, so before and after are other.]
   *Pusey to Ellis, for the join (by hand):* lean on 558 (things that go write nothing; records from seven points on, on any net), 562
   (`cost_of_two`), 566 (`misses_one`), 570 and 574 (`told_stays`, `only_less`, `rise_needs_written`); with care on the rounds of 558 (for
   e = 3; nine times as long at e = 1) and on "far is when" (the net given first); not on 578's strengths and 582's lengths as first
