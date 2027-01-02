@@ -20,7 +20,7 @@ Consider the native Boolean circuit cost model with arbitrary XOR/affine operati
 
 There is a refined access statement: one odd-support answer suffices as the entire **odd-support** cost of any correct parity-query algorithm. First obtain a fixed odd-support question f₀. Whenever the original decision tree asks an odd-support f, instead read the even-support f+f₀ and XOR its answer with L(f₀); all even-support questions are unchanged. Conversely the complement obstruction proves that at least one odd-support answer is necessary on each accepting branch. This is not a claim of a jointly optimized total query count or gate count; this transformation may add one read, and the even questions still have computation costs.
 
-At rank eight, promised recovery uses 15 bits and at most quadratic questions; actual pair certification takes 254 adaptive bits and necessarily invokes an eighth-degree question costing at least 7 binary products to build as a fresh scalar expression. All 256 individual models or all 28 quadratic coordinates alone cannot provide that certification.
+At rank eight, promised recovery uses 15 bits and at most quadratic questions; actual pair certification takes 254 adaptive bits and necessarily invokes an eighth-degree question costing at least 7 binary products to build as a fresh scalar expression. Even the entire degree-two question space (constant, eight linear and 28 quadratic monomials) cannot provide that certification; the full point-indicator basis can.
 
 ## Relation to the broader native algorithm
 
