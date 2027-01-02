@@ -1,0 +1,12 @@
+model Plane { port [a,b] compare = [[0,1],[1,0]] }
+h = other(a,b)
+u = turn(h,a)
+v = turn(h,b)
+read pre = [compare(a,a),compare(a,b)]
+read post = [compare(a,u),compare(a,v)]
+read flip = other(pre,post)
+read dual = [compare(b,u),compare(b,v)]
+prove force([0,0],0,flip,1)
+prove force([0,0],0,other(pre,dual),0)
+refute covers([flip],pre)
+prove force(flip,1,pre,"free")

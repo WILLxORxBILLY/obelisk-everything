@@ -1,0 +1,55 @@
+model Aliases { port [x1,x2,x4,x8] compare = [[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]] }
+g2 = x2
+g3 = turn(x1,g2)
+g10 = other(x2,x8)
+g11 = turn(x1,g10)
+g6 = other(x2,x4)
+g7 = turn(x1,g6)
+g14 = other(other(x2,x4),x8)
+g15 = turn(x1,g14)
+b0 = x2
+b1 = x4
+b2 = x8
+read single = [1,1,1,0,1,0,0,0]
+read m0 = [1,0,0,1,0,1,1,0]
+read m1 = [0,1,0,1,0,1,0,1]
+read m2 = [0,0,1,1,0,0,1,1]
+read m3 = [0,0,0,0,1,1,1,1]
+read w0s0b0 = [compare(b0,g2),compare(b0,g2),compare(b0,g2),compare(b0,g2),compare(b0,g2),compare(b0,g2),compare(b0,g2),compare(b0,g2)]
+read w0s0b1 = [compare(b1,g2),compare(b1,g2),compare(b1,g2),compare(b1,g2),compare(b1,g2),compare(b1,g2),compare(b1,g2),compare(b1,g2)]
+read w0s0b2 = [compare(b2,g2),compare(b2,g2),compare(b2,g2),compare(b2,g2),compare(b2,g2),compare(b2,g2),compare(b2,g2),compare(b2,g2)]
+read w0s1b0 = [compare(b0,g3),compare(b0,g3),compare(b0,g3),compare(b0,g3),compare(b0,g3),compare(b0,g3),compare(b0,g3),compare(b0,g3)]
+read w0s1b1 = [compare(b1,g3),compare(b1,g3),compare(b1,g3),compare(b1,g3),compare(b1,g3),compare(b1,g3),compare(b1,g3),compare(b1,g3)]
+read w0s1b2 = [compare(b2,g3),compare(b2,g3),compare(b2,g3),compare(b2,g3),compare(b2,g3),compare(b2,g3),compare(b2,g3),compare(b2,g3)]
+read w1s0b0 = [compare(b0,g10),compare(b0,g10),compare(b0,g10),compare(b0,g10),compare(b0,g10),compare(b0,g10),compare(b0,g10),compare(b0,g10)]
+read w1s0b1 = [compare(b1,g10),compare(b1,g10),compare(b1,g10),compare(b1,g10),compare(b1,g10),compare(b1,g10),compare(b1,g10),compare(b1,g10)]
+read w1s0b2 = [compare(b2,g10),compare(b2,g10),compare(b2,g10),compare(b2,g10),compare(b2,g10),compare(b2,g10),compare(b2,g10),compare(b2,g10)]
+read w1s1b0 = [compare(b0,g11),compare(b0,g11),compare(b0,g11),compare(b0,g11),compare(b0,g11),compare(b0,g11),compare(b0,g11),compare(b0,g11)]
+read w1s1b1 = [compare(b1,g11),compare(b1,g11),compare(b1,g11),compare(b1,g11),compare(b1,g11),compare(b1,g11),compare(b1,g11),compare(b1,g11)]
+read w1s1b2 = [compare(b2,g11),compare(b2,g11),compare(b2,g11),compare(b2,g11),compare(b2,g11),compare(b2,g11),compare(b2,g11),compare(b2,g11)]
+read w2s0b0 = [compare(b0,g6),compare(b0,g6),compare(b0,g6),compare(b0,g6),compare(b0,g6),compare(b0,g6),compare(b0,g6),compare(b0,g6)]
+read w2s0b1 = [compare(b1,g6),compare(b1,g6),compare(b1,g6),compare(b1,g6),compare(b1,g6),compare(b1,g6),compare(b1,g6),compare(b1,g6)]
+read w2s0b2 = [compare(b2,g6),compare(b2,g6),compare(b2,g6),compare(b2,g6),compare(b2,g6),compare(b2,g6),compare(b2,g6),compare(b2,g6)]
+read w2s1b0 = [compare(b0,g7),compare(b0,g7),compare(b0,g7),compare(b0,g7),compare(b0,g7),compare(b0,g7),compare(b0,g7),compare(b0,g7)]
+read w2s1b1 = [compare(b1,g7),compare(b1,g7),compare(b1,g7),compare(b1,g7),compare(b1,g7),compare(b1,g7),compare(b1,g7),compare(b1,g7)]
+read w2s1b2 = [compare(b2,g7),compare(b2,g7),compare(b2,g7),compare(b2,g7),compare(b2,g7),compare(b2,g7),compare(b2,g7),compare(b2,g7)]
+read w3s0b0 = [compare(b0,g14),compare(b0,g14),compare(b0,g14),compare(b0,g14),compare(b0,g14),compare(b0,g14),compare(b0,g14),compare(b0,g14)]
+read w3s0b1 = [compare(b1,g14),compare(b1,g14),compare(b1,g14),compare(b1,g14),compare(b1,g14),compare(b1,g14),compare(b1,g14),compare(b1,g14)]
+read w3s0b2 = [compare(b2,g14),compare(b2,g14),compare(b2,g14),compare(b2,g14),compare(b2,g14),compare(b2,g14),compare(b2,g14),compare(b2,g14)]
+read w3s1b0 = [compare(b0,g15),compare(b0,g15),compare(b0,g15),compare(b0,g15),compare(b0,g15),compare(b0,g15),compare(b0,g15),compare(b0,g15)]
+read w3s1b1 = [compare(b1,g15),compare(b1,g15),compare(b1,g15),compare(b1,g15),compare(b1,g15),compare(b1,g15),compare(b1,g15),compare(b1,g15)]
+read w3s1b2 = [compare(b2,g15),compare(b2,g15),compare(b2,g15),compare(b2,g15),compare(b2,g15),compare(b2,g15),compare(b2,g15),compare(b2,g15)]
+read d0 = other(other(other(change(m0,other(w0s0b0,w0s1b0)),change(m1,other(w1s0b0,w1s1b0))),change(m2,other(w2s0b0,w2s1b0))),change(m3,other(w3s0b0,w3s1b0)))
+prove force([0,0,0,0,0,0,0,0],0,other(d0,[1,1,1,1,1,1,1,1]),0)
+read d1 = other(other(other(change(m0,other(change(w0s0b0,w0s0b1),change(w0s1b0,w0s1b1))),change(m1,other(change(w1s0b0,w1s0b1),change(w1s1b0,w1s1b1)))),change(m2,other(change(w2s0b0,w2s0b1),change(w2s1b0,w2s1b1)))),change(m3,other(change(w3s0b0,w3s0b1),change(w3s1b0,w3s1b1))))
+prove force([0,0,0,0,0,0,0,0],0,other(d1,[0,1,0,1,1,0,1,0]),0)
+read d2 = other(other(other(change(m0,other(change(w0s0b0,w0s0b2),change(w0s1b0,w0s1b2))),change(m1,other(change(w1s0b0,w1s0b2),change(w1s1b0,w1s1b2)))),change(m2,other(change(w2s0b0,w2s0b2),change(w2s1b0,w2s1b2)))),change(m3,other(change(w3s0b0,w3s0b2),change(w3s1b0,w3s1b2))))
+prove force([0,0,0,0,0,0,0,0],0,other(d2,[0,0,1,1,1,1,0,0]),0)
+read d3 = other(other(other(change(m0,other(change(change(w0s0b0,w0s0b1),w0s0b2),change(change(w0s1b0,w0s1b1),w0s1b2))),change(m1,other(change(change(w1s0b0,w1s0b1),w1s0b2),change(change(w1s1b0,w1s1b1),w1s1b2)))),change(m2,other(change(change(w2s0b0,w2s0b1),w2s0b2),change(change(w2s1b0,w2s1b1),w2s1b2)))),change(m3,other(change(change(w3s0b0,w3s0b1),w3s0b2),change(change(w3s1b0,w3s1b1),w3s1b2))))
+prove force([0,0,0,0,0,0,0,0],0,other(d3,[0,0,0,0,1,1,1,1]),0)
+refute covers([d0,d1,d2],single)
+prove covers([d1,d2,d3],single)
+prove force(d0,1,single,"free")
+read joint = change(d1,d2)
+refute covers([joint],d3)
+prove covers([other(joint,d3)],single)
