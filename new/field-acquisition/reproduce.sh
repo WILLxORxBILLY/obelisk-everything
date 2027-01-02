@@ -116,6 +116,12 @@ python3 check_flags.py > flags-check.json
 cmp flags-check.json "$here/flags-check.json"
 lean Flags.lean > flags-lean.txt
 cmp flags-lean.txt "$here/flags-lean.txt"
+python3 interleave_native.py
+diff -qr interleave-native "$here/interleave-native"
+python3 check_interleave.py > interleave-check.json
+cmp interleave-check.json "$here/interleave-check.json"
+lean Interleave.lean > interleave-lean.txt
+cmp interleave-lean.txt "$here/interleave-lean.txt"
 if [ "${VISUALS:-0}" = 1 ]; then
     python3 visuals.py
     cmp explorer.html "$here/explorer.html"
@@ -159,5 +165,9 @@ if [ "${VISUALS:-0}" = 1 ]; then
     cmp flags.html "$here/flags.html"
     cmp flags.svg "$here/flags.svg"
     python3 flags_ui.py
+    python3 interleave_view.py
+    cmp interleave.html "$here/interleave.html"
+    cmp interleave.svg "$here/interleave.svg"
+    python3 interleave_ui.py
 fi
 echo PASS

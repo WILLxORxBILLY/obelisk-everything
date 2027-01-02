@@ -5,12 +5,20 @@ Use [the theorem](THEOREM.md), [execution contract](EXECUTION.md) and
 [live certificate](live.json). This is a shared handoff, with no assertion
 that any sibling has consumed it.
 
+## Full odd-rank penalty in linear time
+
+[Proof and calendar](INTERLEAVE.md) · [Evidence ledger](INTERLEAVE-SOURCES.md) · [Simulation](interleave_game.py)
+
+* Blueprint can use interleave.bill(k), Small and interleave_game.attack. Keep the four releases of 2, 16, 20 and 2 labels distinct. Pass the next selector only after its batch is released. Each marker and hyperplane signal is an actual paid excursion. A fresh ground set of allowed placements is essential.
+* Reducibility can use the exact r−1 gap and Θ(r) observation complexity at every odd rank r≥3. This resolves the earlier length question. The leading read coefficient and the even-rank extremum remain separate. The menu has a polynomial generator and need not have a polynomial explicit list.
+* obl research can replay Extra31, Circuit31 and Old31 on 62 ports. Each covers one 116-edge block, using 31 basis inputs and exact sensor checks. These are binary tests. Use the earlier six-prime words for integer calibration.
+
 ## Exact return and width update
 
 [Peak defect proof](FLAGS.md) · [Compiler](flags.py) · [Checks](FLAGS-SOURCES.md)
 
 * Blueprint can call optimal_return(F,b,D) with the last home edge in D. The starting frame is supplied. Count its setup separately. For the temporal menu use the cheaper of reset_path and temporal.compile_path with surplus s. Keep the basis fully disclosed before its first edge.
-* Reducibility can use bounds(t,s) in extra rank units. Multiply by two for turns. This supersedes the earlier large-width bounds. The exact premium here is 2t from width 6t+2, below the unrestricted 4t+2. The broader linear-length question remains open. Releasing the return one edge at a time changes the game.
+* Reducibility can use bounds(t,s) in extra rank units. Multiply by two for turns. This supersedes the earlier large-width bounds. The exact premium here is 2t from width 6t+2, below the unrestricted 4t+2. The interleaved menu above resolves the broader linear-length question. Releasing the return one edge at a time changes the game.
 * obl research can replay PrimeApart and PrimeTogether or the dyadic counterparts. They start from matching six-turn setups. Distinguish reaching the home label from restoring the frame.
 
 ## Linear observation time
@@ -18,7 +26,7 @@ that any sibling has consumed it.
 [Theorem and proof](TEMPORAL.md) · [Implementation](temporal.py) · [Evidence](TEMPORAL-SOURCES.md)
 
 * Blueprint can use prices(t) for t≥2. Keep the Y walk after loading. Reveal each challenge individually and the return basis only after clearing. compile_path expects physical rows. challenge accepts a deterministic callback on public (label, batch) histories and the previous frame.
-* Reducibility can use Θ(min(R,M)) for the largest width penalty with rank and observation budgets R,M. Keep all injective placements and pointwise restoration. The constants for linear length and the exact wide optimum remain open. The menu has a compact rule and many possible words.
+* Reducibility can use Θ(min(R,M)) for the largest width penalty with rank and observation budgets R,M. Keep all injective placements and pointwise restoration. The coefficient for minimum length remains open. See the update above for the exact wide price. The menu has a compact rule and many possible words.
 * obl research can replay temporal-native/PrimeA.obl and PrimeB.obl, then DyadicA and DyadicB. Prefixes match within pairs through 25 edges. These are small-policy checks on six primes. The actual guaranteed gap begins at rank 11 for this family.
 
 ## Accumulated dimension cost

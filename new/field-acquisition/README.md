@@ -77,7 +77,13 @@ One hidden block and one late basis force at least 2g extra turns in 30g+13 obse
 
 [Proof](FLAGS.md) · [Interactive return lab](flags.html) · [Vector plate](flags.svg) · [Ledger](FLAGS-SOURCES.md)
 
-The temporal menu forces exactly 2t extra turns at large width in 15t+13 observations. Run `python3 flags.py 8` for a large-width transcript or `python3 flags.py 8 4` to see intermediate bounds. The unrestricted odd-rank maximum at linear length remains open. For a fixed frame and an announced basis return use flags.optimal_return.
+The temporal menu forces exactly 2t extra turns at large width in 15t+13 observations. Run `python3 flags.py 8` for a large-width transcript or `python3 flags.py 8 4` to see intermediate bounds. The following section addresses the unrestricted odd-rank question. For a fixed frame and an announced basis return use flags.optimal_return.
+
+## Full penalty with linear length
+
+[Theorem](INTERLEAVE.md) · [Interactive test](interleave.html) · [Plate](interleave.svg) · [Evidence and limits](INTERLEAVE-SOURCES.md)
+
+For every odd r=2k+1≥3 the interleaved menu forces exactly r−1 extra turns using 60k+O(log(k+1)) ordered observations. Run `python3 interleave_game.py 32` for a full adversarial path at rank 65. Use interleave.bill(k) for large symbolic counts without generating the word. The coefficient in observation count is an upper bound.
 
 ## Replay
 
@@ -105,4 +111,4 @@ The JSON format uses bit 0 for the first prime, integer row masks, and explicit 
 
 ## Checks and scope
 
-All main commands in the fresh replay exited zero on the recorded versions. Seventy .obl files carry 6,382 judgments including deliberate refutations. One flipped claim per file is required to fail. The provisional failed discoveries supply the required repair collisions. Lean checks seventy-six components independently, see lean.txt, synthesis-lean.txt, carry-lean.txt, zero-lean.txt, order-lean.txt, pattern-lean.txt, scale-lean.txt, dimension-lean.txt, penalty-lean.txt, temporal-lean.txt and flags-lean.txt. The verifier uses independent prime sieving and local tests, not an independent proof of the local-global theorem. The run includes no physical measurements, Diophantine search, or universal speed comparison.
+All main commands in the fresh replay exited zero on the recorded versions. Seventy-three .obl files carry 7,453 judgments including deliberate refutations. One flipped claim per file is required to fail. The provisional failed discoveries supply the required repair collisions. Lean checks eighty-seven components independently, see lean.txt, synthesis-lean.txt, carry-lean.txt, zero-lean.txt, order-lean.txt, pattern-lean.txt, scale-lean.txt, dimension-lean.txt, penalty-lean.txt, temporal-lean.txt, flags-lean.txt and interleave-lean.txt. The verifier uses independent prime sieving and local tests, not an independent proof of the local-global theorem. The run includes no physical measurements, Diophantine search, or universal speed comparison.

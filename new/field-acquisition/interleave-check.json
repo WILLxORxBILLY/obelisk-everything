@@ -1,0 +1,1060 @@
+{
+  "branches": {
+    "low": {
+      "special": 1,
+      "second": 2730,
+      "first": 5460
+    },
+    "pairs": 122865,
+    "high_projections": 16384,
+    "high_without_special": 1,
+    "high_all": 0
+  },
+  "signals": 131053,
+  "expensive": {
+    "billed_rank": 118,
+    "moves": 106,
+    "expensive": 12,
+    "retained": 1,
+    "debt": 12
+  },
+  "mixed": {
+    "extra": 7,
+    "ordinary": 10,
+    "pre": 2
+  },
+  "paths": [
+    {
+      "policy": "greedy",
+      "k": 1,
+      "r": 3,
+      "wide": 5,
+      "blocks": [],
+      "tail": 1,
+      "observations": 8,
+      "small": 18,
+      "large": 20,
+      "records": [
+        {
+          "m": 1,
+          "choice": "A",
+          "rank_after": 1
+        }
+      ],
+      "retained": 1,
+      "restore_rank": 2,
+      "sample": 20
+    },
+    {
+      "policy": "random",
+      "k": 7,
+      "r": 15,
+      "wide": 29,
+      "blocks": [],
+      "tail": 7,
+      "observations": 113,
+      "small": 228,
+      "large": 242,
+      "records": [
+        {
+          "m": 7,
+          "choice": "A",
+          "rank_after": 1
+        },
+        {
+          "m": 6,
+          "choice": "A",
+          "rank_after": 2
+        },
+        {
+          "m": 5,
+          "choice": "A",
+          "rank_after": 3
+        },
+        {
+          "m": 4,
+          "choice": "A",
+          "rank_after": 4
+        },
+        {
+          "m": 3,
+          "choice": "A",
+          "rank_after": 5
+        },
+        {
+          "m": 2,
+          "choice": "A",
+          "rank_after": 6
+        },
+        {
+          "m": 1,
+          "choice": "A",
+          "rank_after": 7
+        }
+      ],
+      "retained": 7,
+      "restore_rank": 15,
+      "sample": 256
+    },
+    {
+      "policy": "greedy",
+      "k": 13,
+      "r": 27,
+      "wide": 53,
+      "blocks": [
+        [
+          13,
+          1
+        ]
+      ],
+      "tail": 12,
+      "observations": 389,
+      "small": 780,
+      "large": 806,
+      "records": [
+        {
+          "m": 13,
+          "rounds": [
+            {
+              "j": 6,
+              "p": 1,
+              "pre": false,
+              "choice": 0,
+              "signal_mask": 1
+            }
+          ],
+          "rank_after": 1
+        },
+        {
+          "m": 12,
+          "choice": "A",
+          "rank_after": 2
+        },
+        {
+          "m": 11,
+          "choice": "A",
+          "rank_after": 3
+        },
+        {
+          "m": 10,
+          "choice": "A",
+          "rank_after": 4
+        },
+        {
+          "m": 9,
+          "choice": "A",
+          "rank_after": 5
+        },
+        {
+          "m": 8,
+          "choice": "A",
+          "rank_after": 6
+        },
+        {
+          "m": 7,
+          "choice": "A",
+          "rank_after": 7
+        },
+        {
+          "m": 6,
+          "choice": "A",
+          "rank_after": 8
+        },
+        {
+          "m": 5,
+          "choice": "A",
+          "rank_after": 9
+        },
+        {
+          "m": 4,
+          "choice": "A",
+          "rank_after": 10
+        },
+        {
+          "m": 3,
+          "choice": "A",
+          "rank_after": 11
+        },
+        {
+          "m": 2,
+          "choice": "A",
+          "rank_after": 12
+        },
+        {
+          "m": 1,
+          "choice": "A",
+          "rank_after": 13
+        }
+      ],
+      "retained": 13,
+      "restore_rank": 14,
+      "sample": 806
+    },
+    {
+      "policy": "random",
+      "k": 15,
+      "r": 31,
+      "wide": 61,
+      "blocks": [
+        [
+          15,
+          1
+        ],
+        [
+          14,
+          1
+        ],
+        [
+          13,
+          1
+        ]
+      ],
+      "tail": 12,
+      "observations": 616,
+      "small": 1234,
+      "large": 1264,
+      "records": [
+        {
+          "m": 15,
+          "rounds": [
+            {
+              "j": 0,
+              "p": 0,
+              "pre": true,
+              "choice": 0,
+              "signal_mask": 3128
+            }
+          ],
+          "rank_after": 1
+        },
+        {
+          "m": 14,
+          "rounds": [
+            {
+              "j": 0,
+              "p": 1,
+              "pre": true,
+              "choice": 0,
+              "signal_mask": 1374
+            }
+          ],
+          "rank_after": 2
+        },
+        {
+          "m": 13,
+          "rounds": [
+            {
+              "j": 0,
+              "p": 1,
+              "pre": true,
+              "choice": 0,
+              "signal_mask": 20
+            }
+          ],
+          "rank_after": 3
+        },
+        {
+          "m": 12,
+          "choice": "A",
+          "rank_after": 4
+        },
+        {
+          "m": 11,
+          "choice": "A",
+          "rank_after": 5
+        },
+        {
+          "m": 10,
+          "choice": "A",
+          "rank_after": 6
+        },
+        {
+          "m": 9,
+          "choice": "A",
+          "rank_after": 7
+        },
+        {
+          "m": 8,
+          "choice": "A",
+          "rank_after": 8
+        },
+        {
+          "m": 7,
+          "choice": "A",
+          "rank_after": 9
+        },
+        {
+          "m": 6,
+          "choice": "A",
+          "rank_after": 10
+        },
+        {
+          "m": 5,
+          "choice": "A",
+          "rank_after": 11
+        },
+        {
+          "m": 4,
+          "choice": "A",
+          "rank_after": 12
+        },
+        {
+          "m": 3,
+          "choice": "A",
+          "rank_after": 13
+        },
+        {
+          "m": 2,
+          "choice": "A",
+          "rank_after": 14
+        },
+        {
+          "m": 1,
+          "choice": "A",
+          "rank_after": 15
+        }
+      ],
+      "retained": 15,
+      "restore_rank": 31,
+      "sample": 1294
+    },
+    {
+      "policy": "greedy",
+      "k": 21,
+      "r": 43,
+      "wide": 85,
+      "blocks": [
+        [
+          21,
+          3
+        ],
+        [
+          18,
+          2
+        ],
+        [
+          16,
+          1
+        ],
+        [
+          15,
+          1
+        ],
+        [
+          14,
+          1
+        ],
+        [
+          13,
+          1
+        ]
+      ],
+      "tail": 12,
+      "observations": 1134,
+      "small": 2270,
+      "large": 2312,
+      "records": [
+        {
+          "m": 21,
+          "rounds": [
+            {
+              "j": 10,
+              "p": 1,
+              "pre": false,
+              "choice": 0,
+              "signal_mask": 1
+            },
+            {
+              "j": 10,
+              "p": 1,
+              "pre": false,
+              "choice": 0,
+              "signal_mask": 1
+            },
+            {
+              "j": 10,
+              "p": 1,
+              "pre": false,
+              "choice": 0,
+              "signal_mask": 1
+            }
+          ],
+          "rank_after": 3
+        },
+        {
+          "m": 18,
+          "rounds": [
+            {
+              "j": 9,
+              "p": 1,
+              "pre": false,
+              "choice": 0,
+              "signal_mask": 1
+            },
+            {
+              "j": 9,
+              "p": 1,
+              "pre": false,
+              "choice": 0,
+              "signal_mask": 1
+            }
+          ],
+          "rank_after": 5
+        },
+        {
+          "m": 16,
+          "rounds": [
+            {
+              "j": 8,
+              "p": 1,
+              "pre": false,
+              "choice": 0,
+              "signal_mask": 1
+            }
+          ],
+          "rank_after": 6
+        },
+        {
+          "m": 15,
+          "rounds": [
+            {
+              "j": 7,
+              "p": 1,
+              "pre": false,
+              "choice": 0,
+              "signal_mask": 1
+            }
+          ],
+          "rank_after": 7
+        },
+        {
+          "m": 14,
+          "rounds": [
+            {
+              "j": 7,
+              "p": 1,
+              "pre": false,
+              "choice": 0,
+              "signal_mask": 1
+            }
+          ],
+          "rank_after": 8
+        },
+        {
+          "m": 13,
+          "rounds": [
+            {
+              "j": 6,
+              "p": 1,
+              "pre": false,
+              "choice": 0,
+              "signal_mask": 1
+            }
+          ],
+          "rank_after": 9
+        },
+        {
+          "m": 12,
+          "choice": "A",
+          "rank_after": 10
+        },
+        {
+          "m": 11,
+          "choice": "A",
+          "rank_after": 11
+        },
+        {
+          "m": 10,
+          "choice": "A",
+          "rank_after": 12
+        },
+        {
+          "m": 9,
+          "choice": "A",
+          "rank_after": 13
+        },
+        {
+          "m": 8,
+          "choice": "A",
+          "rank_after": 14
+        },
+        {
+          "m": 7,
+          "choice": "A",
+          "rank_after": 15
+        },
+        {
+          "m": 6,
+          "choice": "A",
+          "rank_after": 16
+        },
+        {
+          "m": 5,
+          "choice": "A",
+          "rank_after": 17
+        },
+        {
+          "m": 4,
+          "choice": "A",
+          "rank_after": 18
+        },
+        {
+          "m": 3,
+          "choice": "A",
+          "rank_after": 19
+        },
+        {
+          "m": 2,
+          "choice": "A",
+          "rank_after": 20
+        },
+        {
+          "m": 1,
+          "choice": "A",
+          "rank_after": 21
+        }
+      ],
+      "retained": 21,
+      "restore_rank": 22,
+      "sample": 2312
+    },
+    {
+      "policy": "random",
+      "k": 24,
+      "r": 49,
+      "wide": 97,
+      "blocks": [
+        [
+          24,
+          3
+        ],
+        [
+          21,
+          3
+        ],
+        [
+          18,
+          2
+        ],
+        [
+          16,
+          1
+        ],
+        [
+          15,
+          1
+        ],
+        [
+          14,
+          1
+        ],
+        [
+          13,
+          1
+        ]
+      ],
+      "tail": 12,
+      "observations": 1375,
+      "small": 2752,
+      "large": 2800,
+      "records": [
+        {
+          "m": 24,
+          "rounds": [
+            {
+              "j": 0,
+              "p": 1,
+              "pre": true,
+              "choice": 0,
+              "signal_mask": 2857980
+            },
+            {
+              "j": 0,
+              "p": 2,
+              "pre": true,
+              "choice": 0,
+              "signal_mask": 1059612
+            },
+            {
+              "j": 0,
+              "p": 0,
+              "pre": true,
+              "choice": 0,
+              "signal_mask": 188987
+            }
+          ],
+          "rank_after": 3
+        },
+        {
+          "m": 21,
+          "rounds": [
+            {
+              "j": 0,
+              "p": 4,
+              "pre": true,
+              "choice": 0,
+              "signal_mask": 416410
+            },
+            {
+              "j": 0,
+              "p": 3,
+              "pre": true,
+              "choice": 0,
+              "signal_mask": 159376
+            },
+            {
+              "j": 0,
+              "p": 2,
+              "pre": true,
+              "choice": 0,
+              "signal_mask": 16383
+            }
+          ],
+          "rank_after": 6
+        },
+        {
+          "m": 18,
+          "rounds": [
+            {
+              "j": 0,
+              "p": 3,
+              "pre": true,
+              "choice": 0,
+              "signal_mask": 43933
+            },
+            {
+              "j": 0,
+              "p": 0,
+              "pre": true,
+              "choice": 0,
+              "signal_mask": 12096
+            }
+          ],
+          "rank_after": 8
+        },
+        {
+          "m": 16,
+          "rounds": [
+            {
+              "j": 0,
+              "p": 0,
+              "pre": true,
+              "choice": 0,
+              "signal_mask": 17940
+            }
+          ],
+          "rank_after": 9
+        },
+        {
+          "m": 15,
+          "rounds": [
+            {
+              "j": 0,
+              "p": 0,
+              "pre": true,
+              "choice": 0,
+              "signal_mask": 1550
+            }
+          ],
+          "rank_after": 10
+        },
+        {
+          "m": 14,
+          "rounds": [
+            {
+              "j": 0,
+              "p": 1,
+              "pre": true,
+              "choice": 0,
+              "signal_mask": 720
+            }
+          ],
+          "rank_after": 11
+        },
+        {
+          "m": 13,
+          "rounds": [
+            {
+              "j": 0,
+              "p": 0,
+              "pre": true,
+              "choice": 0,
+              "signal_mask": 511
+            }
+          ],
+          "rank_after": 12
+        },
+        {
+          "m": 12,
+          "choice": "A",
+          "rank_after": 13
+        },
+        {
+          "m": 11,
+          "choice": "A",
+          "rank_after": 14
+        },
+        {
+          "m": 10,
+          "choice": "A",
+          "rank_after": 15
+        },
+        {
+          "m": 9,
+          "choice": "A",
+          "rank_after": 16
+        },
+        {
+          "m": 8,
+          "choice": "A",
+          "rank_after": 17
+        },
+        {
+          "m": 7,
+          "choice": "A",
+          "rank_after": 18
+        },
+        {
+          "m": 6,
+          "choice": "A",
+          "rank_after": 19
+        },
+        {
+          "m": 5,
+          "choice": "A",
+          "rank_after": 20
+        },
+        {
+          "m": 4,
+          "choice": "A",
+          "rank_after": 21
+        },
+        {
+          "m": 3,
+          "choice": "A",
+          "rank_after": 22
+        },
+        {
+          "m": 2,
+          "choice": "A",
+          "rank_after": 23
+        },
+        {
+          "m": 1,
+          "choice": "B",
+          "rank_after": 24
+        }
+      ],
+      "retained": 24,
+      "restore_rank": 49,
+      "sample": 2848
+    },
+    {
+      "policy": "greedy",
+      "k": 32,
+      "r": 65,
+      "wide": 129,
+      "blocks": [
+        [
+          32,
+          5
+        ],
+        [
+          27,
+          4
+        ],
+        [
+          23,
+          3
+        ],
+        [
+          20,
+          2
+        ],
+        [
+          18,
+          2
+        ],
+        [
+          16,
+          1
+        ],
+        [
+          15,
+          1
+        ],
+        [
+          14,
+          1
+        ],
+        [
+          13,
+          1
+        ]
+      ],
+      "tail": 12,
+      "observations": 1982,
+      "small": 3966,
+      "large": 4030,
+      "records": [
+        {
+          "m": 32,
+          "rounds": [
+            {
+              "j": 16,
+              "p": 1,
+              "pre": false,
+              "choice": 0,
+              "signal_mask": 1
+            },
+            {
+              "j": 16,
+              "p": 1,
+              "pre": false,
+              "choice": 0,
+              "signal_mask": 1
+            },
+            {
+              "j": 16,
+              "p": 1,
+              "pre": false,
+              "choice": 0,
+              "signal_mask": 1
+            },
+            {
+              "j": 16,
+              "p": 1,
+              "pre": false,
+              "choice": 0,
+              "signal_mask": 1
+            },
+            {
+              "j": 16,
+              "p": 1,
+              "pre": false,
+              "choice": 0,
+              "signal_mask": 1
+            }
+          ],
+          "rank_after": 5
+        },
+        {
+          "m": 27,
+          "rounds": [
+            {
+              "j": 13,
+              "p": 1,
+              "pre": false,
+              "choice": 0,
+              "signal_mask": 1
+            },
+            {
+              "j": 13,
+              "p": 1,
+              "pre": false,
+              "choice": 0,
+              "signal_mask": 1
+            },
+            {
+              "j": 13,
+              "p": 1,
+              "pre": false,
+              "choice": 0,
+              "signal_mask": 1
+            },
+            {
+              "j": 13,
+              "p": 1,
+              "pre": false,
+              "choice": 0,
+              "signal_mask": 1
+            }
+          ],
+          "rank_after": 9
+        },
+        {
+          "m": 23,
+          "rounds": [
+            {
+              "j": 11,
+              "p": 1,
+              "pre": false,
+              "choice": 0,
+              "signal_mask": 1
+            },
+            {
+              "j": 11,
+              "p": 1,
+              "pre": false,
+              "choice": 0,
+              "signal_mask": 1
+            },
+            {
+              "j": 11,
+              "p": 1,
+              "pre": false,
+              "choice": 0,
+              "signal_mask": 1
+            }
+          ],
+          "rank_after": 12
+        },
+        {
+          "m": 20,
+          "rounds": [
+            {
+              "j": 10,
+              "p": 1,
+              "pre": false,
+              "choice": 0,
+              "signal_mask": 1
+            },
+            {
+              "j": 10,
+              "p": 1,
+              "pre": false,
+              "choice": 0,
+              "signal_mask": 1
+            }
+          ],
+          "rank_after": 14
+        },
+        {
+          "m": 18,
+          "rounds": [
+            {
+              "j": 9,
+              "p": 1,
+              "pre": false,
+              "choice": 0,
+              "signal_mask": 1
+            },
+            {
+              "j": 9,
+              "p": 1,
+              "pre": false,
+              "choice": 0,
+              "signal_mask": 1
+            }
+          ],
+          "rank_after": 16
+        },
+        {
+          "m": 16,
+          "rounds": [
+            {
+              "j": 8,
+              "p": 1,
+              "pre": false,
+              "choice": 0,
+              "signal_mask": 1
+            }
+          ],
+          "rank_after": 17
+        },
+        {
+          "m": 15,
+          "rounds": [
+            {
+              "j": 7,
+              "p": 1,
+              "pre": false,
+              "choice": 0,
+              "signal_mask": 1
+            }
+          ],
+          "rank_after": 18
+        },
+        {
+          "m": 14,
+          "rounds": [
+            {
+              "j": 7,
+              "p": 1,
+              "pre": false,
+              "choice": 0,
+              "signal_mask": 1
+            }
+          ],
+          "rank_after": 19
+        },
+        {
+          "m": 13,
+          "rounds": [
+            {
+              "j": 6,
+              "p": 1,
+              "pre": false,
+              "choice": 0,
+              "signal_mask": 1
+            }
+          ],
+          "rank_after": 20
+        },
+        {
+          "m": 12,
+          "choice": "A",
+          "rank_after": 21
+        },
+        {
+          "m": 11,
+          "choice": "A",
+          "rank_after": 22
+        },
+        {
+          "m": 10,
+          "choice": "A",
+          "rank_after": 23
+        },
+        {
+          "m": 9,
+          "choice": "A",
+          "rank_after": 24
+        },
+        {
+          "m": 8,
+          "choice": "A",
+          "rank_after": 25
+        },
+        {
+          "m": 7,
+          "choice": "A",
+          "rank_after": 26
+        },
+        {
+          "m": 6,
+          "choice": "A",
+          "rank_after": 27
+        },
+        {
+          "m": 5,
+          "choice": "A",
+          "rank_after": 28
+        },
+        {
+          "m": 4,
+          "choice": "A",
+          "rank_after": 29
+        },
+        {
+          "m": 3,
+          "choice": "A",
+          "rank_after": 30
+        },
+        {
+          "m": 2,
+          "choice": "A",
+          "rank_after": 31
+        },
+        {
+          "m": 1,
+          "choice": "A",
+          "rank_after": 32
+        }
+      ],
+      "retained": 32,
+      "restore_rank": 33,
+      "sample": 4030
+    }
+  ]
+}

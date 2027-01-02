@@ -2,7 +2,7 @@
 
 [Interactive lab](flags.html) · [Compiler](flags.py) · [Evidence](FLAGS-SOURCES.md) · [Previous schedule](TEMPORAL.md)
 
-**The previous linear schedule cannot reach the full odd-rank maximum.** Its exact increase is 2t turns at rank 4t+3. The general maximum there is 4t+2. The result doubles the previous guarantee at even t. Whether a different linear schedule can attain the general maximum remains open here.
+**The previous linear schedule cannot reach the full odd-rank maximum.** Its exact increase is 2t turns at rank 4t+3. The general maximum there is 4t+2. The result doubles the previous guarantee at even t. The [interleaved schedule](INTERLEAVE.md) now attains the general maximum with linear length by changing the release pattern and edge list.
 
 ![Overlapping and separate defects in matched six-axis returns](flags.svg)
 
