@@ -436,6 +436,8 @@ Types.rename_invariant_iff_pattern :: ∀ (a b : Nat) (t : Fin k → Nat), (L fu
 Types.self_cancel_exponent_two :: ∀ (x : Q), op x zero = x ;; ∀ (x y : Q), op x (op x y) = y
 Types.swapN_inj :: ObeliskChain.Types.swapN a b x = ObeliskChain.Types.swapN a b y
 Types.swapN_invol :: 
+Universality.univ_step :: x < 2 ;; z < 2 ;; 5 ≤ m ;; m ≤ n ;; n % 2 = 0 ;; ObeliskChain.Universality.Allowed x z m
+Universality.univ_step_full :: x < 2 ;; z < 2 ;; 5 ≤ m ;; m ≤ n ;; n % 2 = 0
 Walk.sum_append :: 
 Walk.sum_cut :: ∀ (a b : V), adj a b → δ a b = (r a ^^ r b)
 Walk.sum_reverse :: ∀ (a b : V), adj a b → adj b a ;; ∀ (a b : V), δ a b = δ b a

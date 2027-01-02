@@ -14175,6 +14175,55 @@ theorem disjoint_contacts_same_state (p q r s x : V) (h1 : C.B p r = true) (h2 :
   C.even_cross_commute p q r s x (by rw [h1, h2, h3, h4]; rfl)
 end Comparison
 
+/-! Row 107 (Jan 2 2027): the induction step of the universality theorem, for every number of marks.
+A label is a control Pauli (bits x, z; Y is x = z = 1) and a set A of marks, of size m. It is allowed (fixed by the
+antiunitary Theta) when s t = -1, that is: the control is Y exactly when m = 0, 1 mod 4. Two labels with sizes a, b and
+overlap i anticommute when x1 z2 + z1 x2 + a b + i is odd; their product has control bits added mod 2 and size
+a + b - 2i, and it fits in n marks when the target size plus the overlap is at most n. The step: every allowed label of
+size at least 5 is the product of two anticommuting allowed labels of smaller size (`univ_step`); without the symmetry,
+every label of size at least 5 is such a product of two nontrivial labels (`univ_step_full`). -/
+namespace Universality
+def Allowed (x z m : Nat) : Prop := (x = 1 ∧ z = 1 ↔ m % 4 < 2)
+def Anti (x1 z1 a x2 z2 b i : Nat) : Prop := (x1 * z2 + z1 * x2 + a * b + i) % 2 = 1
+theorem univ_step (x z m n : Nat) (hx : x < 2) (hz : z < 2) (hm : 5 ≤ m) (hmn : m ≤ n) (hn : n % 2 = 0)
+    (hA : Allowed x z m) :
+    ∃ x1 z1 a x2 z2 b i, x1 < 2 ∧ z1 < 2 ∧ x2 < 2 ∧ z2 < 2 ∧ Allowed x1 z1 a ∧ Allowed x2 z2 b ∧
+      a < m ∧ b < m ∧ i ≤ a ∧ i ≤ b ∧ a + b = m + 2 * i ∧ m + i ≤ n ∧
+      Anti x1 z1 a x2 z2 b i ∧ (x1 + x2) % 2 = x ∧ (z1 + z2) % 2 = z := by
+  unfold Allowed at hA
+  have hx' : x = 0 ∨ x = 1 := by omega
+  have hz' : z = 0 ∨ z = 1 := by omega
+  have hr : m % 4 = 0 ∨ m % 4 = 1 ∨ m % 4 = 2 ∨ m % 4 = 3 := by omega
+  rcases hx' with rfl | rfl <;> rcases hz' with rfl | rfl <;> rcases hr with h | h | h | h
+  all_goals first
+    | (exfalso; omega)
+    | exact ⟨0, 0, m - 1, 1, 1, 1, 0, by unfold Allowed Anti; omega⟩
+    | exact ⟨1, 1, m - 1, 1, 1, 1, 0, by unfold Allowed Anti; omega⟩
+    | exact ⟨1, 1, m - 2, 1, 0, 2, 0, by unfold Allowed Anti; omega⟩
+    | exact ⟨1, 1, m - 2, 0, 1, 2, 0, by unfold Allowed Anti; omega⟩
+    | exact ⟨0, 1, m - 2, 1, 0, 2, 0, by unfold Allowed Anti; omega⟩
+    | exact ⟨0, 1, m - 1, 1, 1, 1, 0, by unfold Allowed Anti; omega⟩
+    | exact ⟨1, 0, m - 1, 1, 1, 1, 0, by unfold Allowed Anti; omega⟩
+    | exact ⟨0, 0, m - 1, 0, 0, 3, 1, by unfold Allowed Anti; omega⟩
+theorem univ_step_full (x z m n : Nat) (hx : x < 2) (hz : z < 2) (hm : 5 ≤ m) (hmn : m ≤ n) (hn : n % 2 = 0) :
+    ∃ x1 z1 a x2 z2 b i, x1 < 2 ∧ z1 < 2 ∧ x2 < 2 ∧ z2 < 2 ∧ 0 < a ∧ 0 < b ∧
+      a < m ∧ b < m ∧ i ≤ a ∧ i ≤ b ∧ a + b = m + 2 * i ∧ m + i ≤ n ∧
+      Anti x1 z1 a x2 z2 b i ∧ (x1 + x2) % 2 = x ∧ (z1 + z2) % 2 = z := by
+  have hx' : x = 0 ∨ x = 1 := by omega
+  have hz' : z = 0 ∨ z = 1 := by omega
+  have hr : m % 2 = 0 ∨ m % 2 = 1 := by omega
+  rcases hx' with rfl | rfl <;> rcases hz' with rfl | rfl <;> rcases hr with h | h
+  all_goals first
+    | exact ⟨0, 0, m - 1, 0, 0, 1, 0, by unfold Anti; omega⟩
+    | exact ⟨1, 0, m - 1, 0, 0, 1, 0, by unfold Anti; omega⟩
+    | exact ⟨0, 1, m - 1, 0, 0, 1, 0, by unfold Anti; omega⟩
+    | exact ⟨1, 1, m - 1, 0, 0, 1, 0, by unfold Anti; omega⟩
+    | exact ⟨0, 1, m - 1, 1, 1, 1, 0, by unfold Anti; omega⟩
+    | exact ⟨1, 0, m - 1, 1, 1, 1, 0, by unfold Anti; omega⟩
+    | exact ⟨1, 0, m - 1, 0, 1, 1, 0, by unfold Anti; omega⟩
+    | exact ⟨0, 0, m - 1, 0, 0, 3, 1, by unfold Anti; omega⟩
+end Universality
+
 end ObeliskChain
 
 #print axioms ObeliskChain.recovery_iff_constant_on_fibres
@@ -14640,3 +14689,5 @@ end ObeliskChain
 #print axioms ObeliskChain.Comparison.pair_turn_fix
 #print axioms ObeliskChain.Comparison.even_cross_commute
 #print axioms ObeliskChain.Comparison.disjoint_contacts_same_state
+#print axioms ObeliskChain.Universality.univ_step
+#print axioms ObeliskChain.Universality.univ_step_full

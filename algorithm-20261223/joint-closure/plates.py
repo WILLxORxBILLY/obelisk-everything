@@ -109,20 +109,22 @@ body += cap
 out['plate-battery.svg'] = svg(760, yend + 14, body, 'The actual fixtures against the cover')
 
 # ---- plate 5: where the substrate stops being classical ----
-cap, yy = para(24, 56, 'Each rung is a layer of the Obelisk substrate. Blue rungs are classically simulable (proved); the orange rung leaves every finite group and the Clifford group (proved). Universality of the orange rung is open; numerical evidence says yes.')
+cap, yy = para(24, 56, 'Each rung is a layer of the Obelisk substrate. Blue rungs are classically simulable (proved). The orange rung is universal for the real or quaternionic unitary group (proved for every even number of marks). The aqua rung, with one supplied non-real phase, gives every unitary (proved).')
 body = [text(24, 34, 'Plate 5 · The quantum frontier of the Obelisk substrate', 18, weight='bold')] + cap
 rungs = [(0, 'Native turns (F18 on profiles)', 'the symplectic shadow of Clifford circuits: all of Sp(4,2), Sp(6,2) (720; 1,451,520)'),
          (0, 'Literal contacts (g_i + g_j)/sqrt2', 'Majorana braid x Majorana: a finite Clifford and free-fermion group; the sign is a classical register'),
          (0, 'Coherent two-sector control, same native endpoint', 'diag(U, V) is Clifford: 16 of 384 controlled elements of K4, exactly those with trivial endpoint'),
-         (1, 'Coherent two-sector control, different endpoints', 'non-Clifford; words of infinite order (exact, over Q(omega)); u(8) reached numerically')]
+         (1, 'Coherent two-sector control, different endpoints', 'universal: closure exactly USp(8) on 4 marks; USp or SO(2^(k+1)) on 2k marks (encoded universality)'),
+         (2, 'Plus one non-real phase S = diag(1, i)', 'closure SU(2^(k+1)), every unitary; no native or literal datum supplies this phase')]
 y = yy + 24
 for k, (cl, title, sub) in enumerate(rungs):
     body.append(f'<rect x="40" y="{y}" width="680" height="56" rx="6" fill="{COL[cl]}"><title>{html.escape(title)}</title></rect>')
-    body.append(text(56, y + 23, title, 15, '#ffffff', 'start', 'bold'))
-    body.append(text(56, y + 43, sub, 12, '#ffffff'))
+    fg = INK if cl == 2 else '#ffffff'
+    body.append(text(56, y + 23, title, 15, fg, 'start', 'bold'))
+    body.append(text(56, y + 43, sub, 12, fg))
     if k < len(rungs) - 1: body.append(f'<line x1="380" y1="{y + 56}" x2="380" y2="{y + 72}" stroke="{INK2}" stroke-width="2"/>')
     y += 72
-cap, yend = para(24, y + 12, 'The first step beyond classical simulation is the premise this lane found missing: coherent control of contact words whose native endpoints differ (quantum_frontier.py; ledger section M).')
+cap, yend = para(24, y + 12, 'The first step beyond classical simulation is the premise this lane found missing: coherent control of contact words whose native endpoints differ. The literal layer is real (every coefficient is +1 or -1), so all of SU needs one more supplied phase (quantum_frontier.py, universality.py; ledger section M).')
 body += cap
 out['plate-frontier.svg'] = svg(760, yend + 14, body, 'The quantum frontier')
 ok = True

@@ -69,7 +69,7 @@ When files arrive, rerun `checks/run_all.py` and `checks/obl_eval2.py` over the 
    - `gravity-signed-queries`: the headline numbers and the sharp construction are checked (`ALGORITHM.md` 1.16 item 35); the necessity proof is not;
    - `grounding-29199`: the 41,006-pair regrowth run (its `.obl` judgments, including the 3-of-29 panel, all hold: `ALGORITHM.md` 1.16 item 31).
 2. **A semantics document.** Done Dec 28: `SEMANTICS.md` states the evaluator's rule for each word, marks each as same, narrower, my reading or the files' other form, and lists nine choices for Billy to rule on.
-3. **More general proofs in Lean.** `checks/lean/Chain.lean` uses Lean 4.15 core; `NoIdle.lean` and `Witness.lean` use Lean 4.36 core for `grind`; none uses Mathlib. Done so far: `ALGORITHM.md` 1.19 rows 1 to 106, L1 and L2. Still open, each checked only on finite cases so far:
+3. **More general proofs in Lean.** `checks/lean/Chain.lean` uses Lean 4.15 core; `NoIdle.lean` and `Witness.lean` use Lean 4.36 core for `grind`; none uses Mathlib. Done so far: `ALGORITHM.md` 1.19 rows 1 to 107, L1 and L2. Still open, each checked only on finite cases so far:
    - the rest of `descent-3e80-ports`: the Invisible Loop and Sharp Coherent Envelope Theorems (sections 4 and 5), which are operator-algebra results. They are now checked by exact computation of the algebra (`ALGORITHM.md` 1.16 item 34: every 5-site graph and sensor set, and both constructions through n = 7), not proved in general; the counting step of section 5 is proved in Lean for every k (1.19 row 64). A Lean proof needs matrix algebras over ℂ, which core Lean lacks. Section 3 is proved (rows 52, 53, 56, 58). The Junction Theorem in full (rows 45 to 48 and 51) is proved. The Minimum Placement Theorem is proved in full (rows 49, 50, 57). (The No Idle State Theorem, which this list once mislabeled as the Junction Theorem, is proved: row L1.)
 
    Each new theorem goes into the table in `ALGORITHM.md` 1.19. Then refresh `Chain.log` and run `checks/refresh_counts.py`, which refuses a named theorem that is missing from the axiom log.
@@ -82,7 +82,7 @@ When files arrive, rerun `checks/run_all.py` and `checks/obl_eval2.py` over the 
    - Report 19's and Blueprint 20's figures are now all checked (ledger sections E and F).
    - The native battery is done (ledger section K). The actual fixtures do not embed the independent four-mark model through their receipts. What remains is a signed structure that the fixtures themselves supply: resident uniformity leaves only two, and neither works.
    - Is there a native operation, short of a supplied reference, that makes the literal sign a function of the state? The ledger's countermodel says the present words have none.
-   - Is the controlled contact set (contacts, their two-sector controls, the routing Hadamard) universal? Ledger M5: it leaves every finite group (proved) and reaches all of u(8) numerically, but its Clifford part is too small for the known theorem. A proof, or a larger native Clifford set, is the next quantum question.
+   - Answered Jan 2, 2027 (ledger M8 to M11, ALGORITHM section 1.23): the controlled contact set is universal in encoded form. Its closure is exactly USp or SO of 2^(k+1), because the literal layer is real. With one non-real phase it is SU(2^(k+1)). Still open: an explicit efficient encoding and compile cost for k logical qubits, and odd numbers of marks, where the product of all Majoranas commutes with every gate.
 
 ## 5. How to resume in a new session
 
