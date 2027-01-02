@@ -1,0 +1,17 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>S4 · Receipt bounds</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:770px;padding:4vw;background:#fbfaf6;color:#132d48;font:17px/1.55 system-ui}small,strong,a{color:#007465}h1{line-height:1.1;font-size:clamp(2rem,5vw,3rem);letter-spacing:-.04em}section{background:white;padding:1.2em;border:1px solid #d9e0df;border-radius:14px}input{width:100%;accent-color:#007465}output{font-variant-numeric:tabular-nums}#score{color:#ad4119;display:block;font-weight:bold;font-size:clamp(1.35rem,5vw,2rem)}
+</style>
+<small>COHERENT S4   /   ANALYTIC BOUND ONLY</small><h1>Could a high score hide a failed batch test?</h1>
+<p>For each possible event count, the bound below is the largest squared overlap allowed once all labels are grouped into success and failure. No circuit is run. No results are displayed.</p>
+<section><label>Failures in one batch · <output id=k></output> of 256<input type=range id=n min=0 max=256 value=51></label>
+<p>Upper bound on squared overlap<output id=score></output></p>
+<div id=note></div></section>
+<p>A score strictly greater than the exact 51-failure bound in every batch forces F ≤ 400 and G ≤ 204. The display rounds to twelve decimal places. Use unrounded data for comparisons.</p>
+<p><strong>Physical origin is a separate question.</strong> No overlap value authenticates a device.</p><a href="HANDOFF.md">Proof and access findings</a>
+<script>
+const el=id=>document.getElementById(id),p=(2-Math.SQRT2)/4
+function draw(){const k=Number(el('n').value),q=k/256;el('k').textContent=k;el('score').textContent=(Math.sqrt(p*q)+Math.sqrt((1-p)*(1-q)))**2>1?'1.000000000000':((Math.sqrt(p*q)+Math.sqrt((1-p)*(1-q)))**2).toFixed(12);el('note').textContent=k===51?'A Z batch can attain this value and make the total F reach 401.':k>=52?'This count is above the boundary and forces a lower score.':'This count falls within the 50-failure batch allowance.'}
+el('n').oninput=draw;draw()
+</script></html>
