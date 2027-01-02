@@ -1897,7 +1897,7 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   *Step 466 landed (Pusey, `f6e6a2fcf`) and is rechecked here:* `OneMotion.lean` (8 theorems) compiles on Mathlib v4.15.0 with axioms
   as logged and no `sorryAx`; `OneMotionScan.py` reruns to its log; `s466_who_acts_first.obl`, 8 judgments, all satisfied, each
   refused when turned round alone.
-- *"Force the time": two proposals (reported, not pushed, not rechecked here).* **Finster:** no single way can be marked by the record
+- *"Force the time": two proposals (reported, not pushed, not rechecked here) [rechecked later from the pushed package, `b698f8da0`, see below].* **Finster:** no single way can be marked by the record
   (`Twin.twin`, every register: with h, r silent and x other to h + r, the turn by the one of h, r that is other to x gives x a twin
   that every sure thing leaves alike; 540 cases), so the 2 + 2 is as far as it goes; but one time can come as all four ways together:
   with the ways alike and each lightlike, the table of squares has one positive direction, their sum (`AnyLaw.one_time`, in FIFTEEN),
@@ -1919,7 +1919,7 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   pairs (m = −1), and 'sure is sure' cannot tell which": what is put in is that the reading does not care whether a way and its
   opposite have been taken out, one demand in place of two. 462's answer stands for lists as made; its reason moves from "never is
   share 0" to "a way with its opposite reads as nothing".
-- *Finster on Lincoln's "J as time" (reported, not pushed):* the test holds (`KeptTime.kept_time`, any real algebra: with J² = −1
+- *Finster on Lincoln's "J as time" (reported, not pushed) [rechecked later from the pushed package, `b698f8da0`, see below]:* the test holds (`KeptTime.kept_time`, any real algebra: with J² = −1
   commuting with a_i that square to −1 and swap with a minus, (tJ + X)(tJ − X) = −(t² − Σ x_i²); in 8 × 8 matrices det(tJ + X) =
   (t² − Σ x_i²)^4 over 600 draws), but for any n, one time and not three, and beside J alone up to five made things each two other;
   three come from keeping two: with J kept and the record r sure, one cell is left with just three kinds each two other, 1 + 3 with
@@ -1933,7 +1933,7 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   "once each" is at most log₂ 3 bits per orbit, about 6.3 bits for E6; the quarter turn per act is supplied unless each way counts
   once. Net, in Lincoln's words: 466 turns 458's "who chooses the rounds" (a program without bound) into a few bits fixed once, for
   starts without rounds.
-- *The two time proposals meet (reported, not pushed).* **Finster** (`OneTime.lean`): with w the sure corner, each way to w of square
+- *The two time proposals meet (reported, not pushed) [rechecked later from the pushed package, `b698f8da0`, see below].* **Finster** (`OneTime.lean`): with w the sure corner, each way to w of square
   A and each link between open corners of square B, T the sum of the four ways from w and X, Y, Z the three pairings, the square of
   tT + xX + yY + zZ is (16A − 6B)t² + 2B(x² + y² + z²) exactly (`in_axes`, `all_steps`) [checked here by hand: |T|² = 4A + 12(A − B/2),
   each pairing 2B, cross terms 0]; 1 + 3 just when B(8A − 3B) < 0 (`one_time_iff`), never with all links alike, always with each way
@@ -2067,5 +2067,12 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   start, or one settling step that is not a turn". The pair-by-pair count of 478 follows from the core's twins and P2, so it is not
   put in (Kitaev, Ann. Phys. 321, 2, 2006, checked). On run 99 Lincoln withdraws "(2) dissolves my worry" and supports Finster's "the
   same time = the same cell".
+- *Finster's time files rechecked here* (branch `claude/finster-ten-words` at `b698f8da0`, pushed on Billy's word, draft PR #2; not
+  merged; unpacked in scratch): the package's full replay gives ALL OK: every program to its log, the new `mark`, `noarrow`, `corner`,
+  `kept`, `keptwo` and `onetime` among them; `ways.obl`, `carry.obl` and `place.obl` with every judgment refused when turned round
+  alone; all nine Lean files with axioms as logged and no `sorryAx`, the new ones `Twin.lean` (`twin`, `in_squares`), `KeptTime.lean`
+  (`kept_time`), `OneTime.lean` (`in_axes`, `all_steps`, `one_time_iff`, `lightlike_always`, `three_words`, `same_corner`) and
+  `NoArrow.lean` (`ring_fact`, `one_number`, `one_and_rest`). This is the first outside check of them. Not in it: `InStep.lean`
+  (reported as new, not pushed).
 - *The repository is public on purpose* (Billy, Jan 2, in answer to the question raised by the Ellis session).
 
