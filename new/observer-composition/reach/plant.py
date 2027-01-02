@@ -85,6 +85,16 @@ def launch():
     assert run('UEarly',U,parse('07 01'))==run('UOther',U,parse('01 07'))
     r=run('ULeaf',U,parse('07 70'))
     assert r[0]==128 and gram(r)==gram(step(U,0,7))
+    for ix,(u,v,old,new) in enumerate(json.loads(Path('evidence/triples.json').read_text())):
+        b,x=next((b,x) for b in (E,U) for x in permutations(R,3)
+                 if (B(b[x[0]],b[x[1]]),B(b[x[0]],b[x[2]]),B(b[x[1]],b[x[2]]))==(1,u,v))
+        def replay(s,w):
+            z=tuple(move(x,e) for e in parse(w))
+            tag=f'Triple{ix:02}{s}'
+            result=run(tag,b,z)
+            assert bank[tag]['actualChanges']==len(z)
+            return result
+        assert replay('A',old)==replay('B',new)
     print(len(bank),'native programs',sum(x['negative'] for x in bank.values()),'reversals')
     save('native',bank)
 if __name__=='__main__':launch()

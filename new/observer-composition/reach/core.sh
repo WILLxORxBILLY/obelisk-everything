@@ -16,13 +16,17 @@ lean --version
 python3 --version
 g++ --version |head -1
 python3 -B formal/generate.py
-for t in formal/Exact formal/Memory distance/Distance;do
+check evidence/triples.log python3 -B triple.py
+check evidence/opening.log python3 -B opening.py
+check evidence/shortest.log python3 -B shortest.py
+check formal/triple.log lean -j2 -DwarningAsError=true formal/Triple.lean
+for t in formal/Triple formal/Exact formal/Memory distance/Distance;do
   ! grep -Eq 'sorry|admit|native_decide|^axiom |^unsafe |implemented_by' "$t.lean" || exit 1
 done
 check formal/memory.log lean -j2 -DwarningAsError=true formal/Memory.lean
 check formal/exact.log lean -j2 -DwarningAsError=true formal/Exact.lean
 check distance/lean.log lean -j2 -DwarningAsError=true distance/Distance.lean
-test "$(cat formal/*.log distance/lean.log|grep -c "^'")" = 46
+test "$(cat formal/*.log distance/lean.log|grep -c "^'")" = 50
 ! grep -Eq 'sorryAx|ofReduceBool|ofReduceNat|_native|trustCompiler' formal/*.log distance/lean.log || exit 1
 check distance/checks.log python3 -B distance/check.py
 check catalogue/checks.log python3 -B catalogue/catalogue.py
@@ -36,4 +40,4 @@ check evidence/search.log python3 -B search.py
 check evidence/bare.log python3 -B raw.py
 check evidence/route.log python3 -B route.py
 check evidence/native.log python3 -B plant.py
-echo '46 Lean declarations, maximal domains, 1,424 shortest words, 31 native programs and 230 reversals verified.'
+echo '50 Lean declarations, maximal domains, 1,424 shortest words, 79 native programs and 614 reversals verified.'
