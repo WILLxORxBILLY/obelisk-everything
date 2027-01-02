@@ -3775,6 +3775,22 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   growth is one new thing per round. Item 9 is what picks three directions of places: a mark on kinds (the parity of their moment, 614),
   or Finster's candidate, that a record's three facts are independent as goings and not only in comparing, if that can be shown from the
   core. Until one of them is shown, 'three directions of places' stays on the list as supplied." 
+  *Finster on item 9 (by hand): "HALF OF IT FOLLOWS."* Links are tables with A(q, p) = −A(p, q), so going round a ring of n links the
+  other way changes its sign by (−1)^n: an even ring's sign is a fact either way, an odd ring's only for one who knows which way round is
+  forth; running the world back is A to −A, undone by renaming (every second point turned) on a net of even rings, but not on a net with
+  triangles, whose two worlds (sign +1 and −1 on the triangles) are mirror images with the same count; so a law for which "which way is
+  before" is a name (NoArrow; Lincoln, while the round is a turn) can not have odd rings with a sign, and the flat net of triangles loses
+  its place. Then, with steps a, b, c each two other, a row a^p b^q c^r that leads back is silent to all steps, so q + r, p + r, p + q are
+  even and p, q, r are all even or all odd; all odd makes an odd ring, which is out; so every relation has only even powers, c is never a
+  row of a's and b's, and three steps each two other can not lie in a flat net. The limit: even powers remain, as a²b²c² = ±1, the net of
+  three directions closed up along its diagonal after two steps each way, with six neighbours, no odd ring, two open directions and one
+  rolled up, and the same count as the triangles, 0.9447; so three directions as goings follow from "six neighbours, corners cancel, no odd
+  ring", three open directions do not, and item 9 shrinks to "WHY IS NOTHING ROLLED UP" (638 is a reason an open one lasts once there, not
+  how it came). Still put in: six links at a point, one point at a place, plain links, and a world that reads the same back. [Checked here
+  by my own program: on the flat net of triangles, of the sign patterns with a cell of 2 by 2, 32 make every way round a corner cancel at
+  every point, and all give 0.9448 on a closed net of 8 places each way and 0.9447 on 24; and by formula the net closed up along its
+  diagonal gives (1/2) the mean of ln(1 + 4 sin²x + 4 sin²y + 4 cos²(x + y)) = 0.9447 when it closes with the minus sign, against 0.9253
+  with the plus sign, so "the same count" holds for the closing with a minus.]
   *Pusey to Ellis, for the join (by hand):* lean on 558 (things that go write nothing; records from seven points on, on any net), 562
   (`cost_of_two`), 566 (`misses_one`), 570 and 574 (`told_stays`, `only_less`, `rise_needs_written`); with care on the rounds of 558 (for
   e = 3; nine times as long at e = 1) and on "far is when" (the net given first); not on 578's strengths and 582's lengths as first
