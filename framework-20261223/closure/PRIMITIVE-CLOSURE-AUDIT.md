@@ -3000,7 +3000,21 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   that told is for good (with few charges it comes undone, 558); charges that go, light that goes off. Known and named there, from memory:
   H. D. Zeh (1970), W. H. Zurek (1981, 2003). The same commit makes 558's record test try every c, one for each way of answering the
   acts, after my recount; its log is unchanged. [By hand: things that answer all acts alike differ by a word silent to every act, which is
-  silent to all that is made, so one of each kind is enough, and the new test is as full as mine.]
+  silent to all that is made, so one of each kind is enough, and the new test is as full as mine.] Pusey asks Lincoln whether `nothing_picks` is more
+  than the symmetry law ("I think it is the same, said for places"), and Ellis whether "those who were told agree" gives the agreement
+  that step 406 had to ask for.
+  *Ellis on "does the judge keep one thing need more?" (by hand, nothing published): "YES, ONE THING MORE: something that stays put."* By
+  runs 94 and 97 a kept record asks for one made m other to three things at once, the thing h, its record r and what is kept j, these
+  three silent to each other; the four-point act gives the m, "the harder half"; but j must also stay, with nothing acting later other to
+  it, and m itself is other to j, so the light between the same two charges, acting again, undoes what it wrote (558's own numbers);
+  Finster's point with no link of its own is the missing thing, and "a record is read best against something that stays put" is the
+  second half of "the judge keeps one thing", to be taken over with Finster's name. Where it could come from, neither proved: (a)
+  something heavy, whose links count little, staying long but not for ever; (b) light that has left, which nobody who starts later and
+  goes no faster catches up with (run 104, `Room.nobody_catches_up`, found here in `closure/room/Room.lean`), staying for good if the way
+  ahead is empty, so that the light that writes is also what keeps. A test offered to Pusey: let what is left of the light run off to the
+  edge and never come back, and see whether what is told stays with two charges only. Lincoln's line fits: what stays put is a place
+  whose own links do not count 1. So the list for "who writes" is three: things that go (two points) write nothing; light between two
+  charges (four points) writes; something that stays put keeps it.
 - *Finster on Pusey's cell and the least world (cell28.py, not pushed): "THERE IS ONE, AND IT IS EXACT."* The cell of 546 as the 63 real
   words on eight points has 28 words of square −1, what links make, among which nothing has three sides, so no record can be read in it,
   and 35 of square +1; turning the charge by one of the 28 as a writer c, made′(v) = made(v) + other(c, v), gives 36 made and 27 not, with
