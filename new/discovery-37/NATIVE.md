@@ -1,0 +1,15 @@
+# From actual record differences to a fresh fixed panel
+
+[Search](find.cpp) · [Input and checker](find.py) · [Trial log](find.log) · [38 routes](native/deployment.json) · [Native receipt](native/Fresh.receipt.json)
+
+On each support compare one sign assignment to each of the other fifteen. All differences of pairs occur this way because the ratios form a character group. Every legal reading hits some of these 4,050 distinctions. On one support a reading either leaves the remaining characters unchanged or halves the group. When only the trivial character remains everywhere, the hits also span each support and the full answer is forced. The final check independently compares all 4,320 transcripts.
+
+Feed the compiler only these difference masks within the three-turn access limit. It receives no field coordinates, preexisting panel, pairing of dual blocks, arm order or list of controller features. At each step choose a column reducing the largest number of remaining character groups. Break score ties with mt19937 from seed zero modulo tie count and sweep the resulting list backwards for deletions. Repeat with the same stream. The stop target 38 comes from the exclusion. This greedy search and replay order are explicit supplied choices. They have no role in the lower bound.
+
+The first trial left 45. Trial 681 reached 38 after 4,153,800 score inspections and 10,541,880 update tests, excluding deletion loops. The [measured run](ledger/find.json) includes compilation, input construction, restarts, deletion checks, output generation, independent transcript validation and Rust execution. This is a fresh witness, distinct from the [previous one](../discovery-recursion/state/panel.log). Each route lists the coefficient axis, starting local reader, sequence of actors in pullback order, and sign flip. Applying the corresponding observable transformations from scratch uses 74 turns plus 38 reads and reference handling. This is an access upper bound. It does not include physical preparation or optimize the number of turns.
+
+## Negative controls on the proof
+
+[Compiler](native.py) · [4,832 pairs](native/Lost.receipt.json) · [43 terminal pairs](native/Forced.receipt.json)
+
+Give each pair a tag with one case per side. Native covers proves every selected column is constant on each tag. Giving the tag to the decoder is an extra advantage and still fails to recover the state. Adding one differing sign chosen separately for each pair succeeds. This last test is a local positive control, with no claim of a shared repair. For the 43 terminal pairs, native force returns free on each side question and fixes the XOR of the side with the distinguishing sign. Native derive fails on the six tag bits and succeeds with the distinguishing bit. The initial attempt to pass integer tags directly to Boolean derive failed its type check and is charged. The exact-one implication uses the remaining slot count in addition to force. Native verification checks the witness records, while the exhaustive reduction and Lean check establish the quantified exclusions.
