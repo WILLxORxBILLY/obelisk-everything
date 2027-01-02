@@ -1,5 +1,22 @@
 # What changes when ancestral readings cannot be pooled?
 
+**Result.** A child can be permanently unpredictable to each whole parent branch, even when every route changes its input and every act has parents. That gives local novelty without a first act. On an unchanged case every pair distinguished by the child was already distinguished somewhere. A hidden transfer can supply a new distinction relative to all old observations.
+
+[Interactive lab](Lab.html) · [Reproduction, sources and handoff](HANDOFF.md) · [Lean](Carry.lean) · [Run log](Replay.txt)
+
+![Separate branches, a travelling input and every active route](Preview.png)
+
+| Question | Result |
+|---|---|
+| Does the immediate split tell us what a single branch knows? | [Equal shapes, opposite recovery](FORK.md) |
+| Can that ambiguity persist indefinitely? | [Two infinite completions of one finite seed](LIMITS.md) |
+| Can we read without pooling? | [A single carried probe, one final read](CARRY.md) |
+| Who supplies the order of turns? | [Sharp preparation and travel costs](PRICE.md) |
+| Does change at every route force a beginning? | [Unique fully active assignment](ACT.md) |
+| Can a new pair escape every earlier reading? | [Two hidden routes and an exact distance threshold](INCIDENCE.md) |
+
+## The experiment
+
 Use the [previous act identity](../act-identity/README.md) and the [order-free tree](../intrinsic-order/TREE.md). The same nonzero profile x denotes a distinction and its native act. Its reading on the unknown case v is qₓ(v)=B(x,v). A positive parental explanation a,b→z is the native produce(a,b)=z=a+b with B(a,b)=1. Cases initially range over the whole separated binary profile space, including zero. No clock, privileged origin or installed joint reader is assumed.
 
 ## What the earlier argument priced incorrectly if used operationally

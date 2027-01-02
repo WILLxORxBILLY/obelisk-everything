@@ -1,0 +1,94 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Separate ancestry • Obelisk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f0;color:#142a41;font:15px/1.48 system-ui,sans-serif}
+main{max-width:1150px;margin:auto;padding:26px 3%}header,.line,.tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header{border-bottom:1px solid #bdcacc;padding-bottom:12px}small,strong,header{font:bold 12px/1.55 ui-monospace,monospace;letter-spacing:.09em;color:#076b62}
+h1,h2,p{margin:0}h1{font:clamp(34px,4.2vw,60px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:18px 0 8px}
+h2{font:26px/1.15 Georgia,serif;margin:5px 0 12px}p{color:#456074;max-width:88ch}
+.grid{display:grid;grid-template-columns:1.14fr 1fr;gap:16px;margin:18px 0}
+section{border:1px solid #d2dadc;background:#fff;border-radius:12px;padding:20px;min-width:0}
+.tools{justify-content:flex-start;gap:8px;margin:12px 0}select,button{font:inherit;color:#142a41;border-radius:6px;border:1px solid #a4b5bc;background:#fafbf9;padding:6px;cursor:pointer;max-width:100%}
+button[aria-pressed=true]{background:#153455;color:white}input{accent-color:#057968;flex:1;min-width:60px}
+svg{width:100%;display:block}svg text{font:bold 17px monospace;text-anchor:middle;dominant-baseline:central}
+.note,#travel,.route{border-radius:7px;background:#eff6f5;color:#135855;padding:12px;margin:10px 0}
+#travel,.route,output{font:600 15px/1.65 ui-monospace,monospace;font-variant-numeric:tabular-nums}
+#travel{max-height:126px;overflow:auto;background:#153455;color:white}
+em{font-style:normal;color:#a74410;font-weight:700}#travel b{color:#86edda}
+#track{display:grid;grid-template-columns:1fr 1fr;gap:10px}.route{margin:0;display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.ticks{display:grid;grid-template-columns:repeat(50,1fr);gap:3px;margin:10px 0}
+.ticks i{height:25px;border-radius:2px;cursor:pointer}
+footer{margin:15px 0;font-size:13px;color:#445b6b}
+@media(max-width:820px){.grid,#track{grid-template-columns:1fr}section{padding:15px}.ticks{gap:1px}header{font-size:10px}svg text{font-size:21px}}
+</style>
+<main><header><span>OBELISK &nbsp; / &nbsp; OBSERVABLE ACT</span><span>08 PORTS &nbsp;·&nbsp; 256 CASES &nbsp;·&nbsp; OFFLINE</span></header>
+<h1>Where does a new distinction enter?</h1>
+<p>Each number labels a binary profile. A reading qₓ(v) is the comparison bit between label x and case v. Explore what one site can tell, what a travelling case can carry and whether motion needs a first vertex.</p>
+<div class="grid"><section>
+<small>01 &nbsp; / &nbsp; SAME CASE</small><h2>Can either branch read the root?</h2>
+<div class="tools"><button id="hidden" onclick="tree('Hidden')">Hidden</button><button id="leak" onclick="tree('Leaky')">Two-read shortcut</button></div>
+<svg id="tree" viewBox="0 0 560 244" role="img" aria-label="Two labelled branches leading to profile 3"></svg>
+<div id="proof" class="note"></div><p>The root bit is the XOR of its parents’ bits. Any pair of cases it separates was already separated by exactly one parent.</p></section>
+<section>
+<small>02 &nbsp; / &nbsp; CARRIED CASE</small><h2>One reading after the turns</h2>
+<div class="tools"><select id="family" aria-label="Tree" onchange="levels()"></select>
+<select id="level" aria-label="Frontier size" onchange="sites()"></select>
+<select id="site" aria-label="Reader" onchange="probe()"></select></div>
+<div class="tools"><select id="policy" aria-label="Plan" onchange="probe()"><option value="shortest">Shortest</option><option value="travel">Constructive</option></select><span id="cost"></span></div>
+<div class="line"><label for="input">Input</label><input type="range" min="0" max="255" value="22" id="input" oninput="probe()"><output id="val"></output></div>
+<div id="travel"></div><p>Follow the case from left to right. Each arrow names a turn. Teal marks a change.</p>
+<div id="check" class="note"></div>
+<p>Hide the route itself and even a complete earlier record can fail. From case 1, actor 2 gives case 3 and actor 3 gives case 2. Both move. Their final readings at 3 are <em>0 and 1</em>.</p>
+</section></div>
+<section><small>03 &nbsp; / &nbsp; ACTIVE TRANSMISSIONS</small><h2>Every route can move</h2>
+<div class="tools"><select id="field" aria-label="Assignment" onchange="field()"><option value="identity">Identity</option><option value="sample">One mover per split</option><option value="zero">Zero</option></select><select id="split" aria-label="Parent pair" onchange="field()"></select><output id="total"></output></div>
+<div class="ticks" id="ticks"></div>
+<div id="track"></div><p style="margin-top:10px">Each column shows two incoming routes. Teal changes the case, grey leaves it fixed. These 50 splits form a finite truncation. The infinite extension proof separately supplies parents for every vertex, with no earliest change.</p>
+</section>
+<footer>Native comparison rows · Alternating binary form B · Turn Tᵦ(v) = v XOR B(b,v)b · Masks label profiles, never times. The replay tests algebraic consistency. Physical transmission remains an assumption.</footer>
+</main>
+<script>
+const D=@@DATA@@, el=id=>document.getElementById(id), put=(id,t)=>el(id).innerHTML=t
+function B(x,v){let a=D.rows[x]&v,b=0;while(a){b^=1;a&=a-1}return b}
+function T(x,v){return B(x,v)?x^v:v}
+function tree(k){
+ let f=D.fork[k],rows=f.rows.filter(r=>r.output===3),hi=rows.flatMap(r=>r.shortcut||[]),svg=''
+ el('hidden').setAttribute('aria-pressed',k==='Hidden');el('leak').setAttribute('aria-pressed',k==='Leaky')
+ function node(v,i,d){
+  let x=560*(i+.5)/(2**d),y=25+d*64
+  if(d)svg+='<path stroke="#9aafb9" stroke-width="2" d="M'+x+' '+y+' L'+560*(Math.floor(i/2)+.5)/(2**(d-1))+' '+(y-64)+'"/>'
+  for(let [j,a] of (f.parents[v]||[]).entries())node(a,2*i+j,d+1)
+  svg+='<circle cx="'+x+'" cy="'+y+'" r="22" fill="'+(v===3?'#153455':hi.includes(v)?'#aa4713':i<2**(d-1)?'#067266':'#45649a')+'"/><text fill="white" x="'+x+'" y="'+y+'">'+v+'</text>'
+ }
+ node(3,0,0);put('tree',svg)
+ put('proof',rows.map(r=>'<b>Side '+r.side+'</b> · '+(r.flip?'Cases 0 and '+r.flip+' agree at all seven sites and differ at 3.':'Read '+r.shortcut.join(' and ')+'. XOR their bits to recover the root.')).join('<br>'))
+}
+function options(id,values){put(id,values.map((s,i)=>'<option value="'+i+'">'+s+'</option>').join(''))}
+const family=()=>D.routes[el('family').value],level=()=>family().levels[+el('level').value]
+function levels(){let L=family().levels;options('level',L.map(l=>l.level.length+' leaves'));el('level').value=L.length-1;sites()}
+function sites(){options('site',level().routes.map(r=>'Read '+r.read));probe()}
+function probe(){
+ let r=level().routes[+el('site').value],w=r[el('policy').value],u=+el('input').value,v=u,z=family().root,s=''+u
+ put('val',u);put('cost',w.length+' turns · 1 read')
+ for(let a of w){let t=T(a,v);s+=' <span>—'+a+'→ '+(t===v?t:'<b>'+t+'</b>')+'</span>';v=t}
+ put('travel',s);let bit=B(r.read,v);if(bit!==B(z,u))throw Error('terminal mismatch')
+ put('check','Reader '+r.read+' on '+v+' gives <b>'+bit+'</b>. Direct check at '+z+' on '+u+' gives <b>'+bit+'</b>.')
+}
+function field(){
+ let mode=el('field').value,F=x=>mode==='identity'?x:mode==='zero'?0:D.states[x],n=0,bars='',cards=''
+ D.edges.forEach(([a,b,z],i)=>{
+ let flags=[]
+ for(let [x,y] of [[a,b],[b,a]]){
+  let start=F(x),end=T(y,start),hot=start!==end
+  if(end!==F(z))throw Error('coherence')
+  flags.push(hot?'#08796c':'#c8d4da');n+=+hot
+  if(i===+el('split').value)cards+='<div class="route"><span>Site '+x+' → '+z+'</span><span>T'+y+'('+start+') = '+end+'</span><span>'+(hot?'moves':'fixed')+'</span></div>'
+ }
+ bars+='<i title="'+a+' + '+b+' → '+z+'" onclick="el(\'split\').value='+i+';field()" style="background:linear-gradient('+flags[0]+' 47%,white 47% 53%,'+flags[1]+' 53%);'+(i===+el('split').value?'outline:2px solid #c65613':'')+'"></i>'
+ })
+ put('ticks',bars);put('track',cards);put('total',n+' / 100 moving')
+}
+put('family',Object.keys(D.routes).map(k=>'<option>'+k+'</option>').join(''));el('family').value='Full'
+options('split',D.edges.map(([a,b,z])=>a+' + '+b+' → '+z));el('split').value=D.edges.findIndex(e=>e[2]===211)
+tree('Hidden');levels();field()
+</script></html>

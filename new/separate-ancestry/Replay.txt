@@ -1,0 +1,23 @@
+Python 3.12.14
+rustc 1.90.0 (1159e78c4 2025-09-14)
+Lean (version 4.15.0, x86_64-unknown-linux-gnu, commit 11651562caae, Release)
+Swift version 6.0.3 (swift-6.0.3-RELEASE)
+Target: x86_64-unknown-linux-gnu
+Ports productions 33 no shortcut either side 16 minimum histogram (0 means no solution) Counter({0: 49, 2: 14, 3: 3})
+Full productions 50 no shortcut either side 16 minimum histogram (0 means no solution) Counter({0: 66, 2: 28, 3: 6})
+Hidden products {3: [1, 2], 1: [4, 5], 2: [8, 10], 4: [17, 21], 5: [11, 14], 8: [18, 26], 10: [7, 13]} shortcuts []
+Leaky products {3: [1, 2], 1: [4, 5], 4: [8, 12], 5: [11, 14], 2: [17, 19], 17: [32, 49], 19: [35, 48]} shortcuts [(3, 1, [8, 11]), (3, 2, [32, 35])]
+private requests 24 acts 137 products 68 guards 136 ambient prefix 382
+rich requests 6 acts 249 products 124 guards 0 ambient prefix 168
+Hidden expansions 3 plans 14 last 8 first reader shortest 2
+Leaky expansions 3 plans 14 last 8 first reader shortest 1
+Ports expansions 24 plans 408 last 34 first reader shortest 2
+Full expansions 41 plans 1138 last 51 first reader shortest 3
+Incidence switches 3 minimal travel word coverage {1: 720}
+Tree and order checks 32054
+Carrier 50 splits {0: 64, 2: 64, 1: 128} reference mask 116 longest tested active past 8
+full {-1: 511, 1: 58975, 2: 5818, 3: 224, 4: 8}
+separate {-1: 16, 0: 3840, 1: 240}
+isolated {-1: 28672, 1: 36864}
+silent {-1: 96, 0: 3840, 1: 160}
+PASS native, Core, Lean, ancestral access, preparation, carrier and hidden transfers
