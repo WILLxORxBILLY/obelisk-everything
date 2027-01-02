@@ -7,8 +7,9 @@ namespace Radial
 open scoped Classical
 variable {d : ℕ}
 
-theorem twoPivots (eps : ℕ → Bool) (m : Multi d) (h : m ≠ 0) :
-    ∃ i j : Site d, i < j ∧ D eps 0 i m ≠ 0 ∧ D eps 0 j m ≠ 0 := by
+theorem outerPivots (eps : ℕ → Bool) (m : Multi d) (h : m ≠ 0) :
+    ∃ i j : Site d, i < j ∧ (∀ k, m k ≠ 0 → i.val ≤ k.val ∧ k.val < j.val) ∧
+      D eps 0 i m ≠ 0 ∧ D eps 0 j m ≠ 0 := by
   let s := univ.filter fun k => 0 < m k
   have nh : s.Nonempty := by
     by_contra bad
@@ -49,7 +50,13 @@ theorem twoPivots (eps : ℕ → Bool) (m : Multi d) (h : m ≠ 0) :
     · rfl
   have atCut (k : Fin d) : cut 0 m (k.val+1) = m k := by
     simp [cut,show k.val+1 ≤ d by omega]
-  refine ⟨a.castSucc,b.succ,by change a.val < b.val+1; omega,?_,?_⟩
+  refine ⟨a.castSucc,b.succ,by change a.val < b.val+1; omega,?_,?_,?_⟩
+  · intro k hk
+    have v : k ∈ s := mem_filter.mpr ⟨mem_univ _,Nat.pos_of_ne_zero hk⟩
+    have x : a ≤ k := min'_le s k v
+    have y : k ≤ b := le_max' s k v
+    change a.val ≤ k.val ∧ k.val < b.val+1
+    omega
   · simp only [D,Fin.val_castSucc,x,atCut,Nat.cast_zero,sub_zero]
     apply div_ne_zero _ (by norm_num)
     apply Int.cast_ne_zero.mpr
@@ -58,6 +65,11 @@ theorem twoPivots (eps : ℕ → Bool) (m : Multi d) (h : m ≠ 0) :
   · simp only [D,Fin.val_succ,y,atCut,Nat.cast_zero,zero_sub]
     apply div_ne_zero _ (by norm_num)
     exact Int.cast_ne_zero.mpr (backward _ _ (by omega)).ne'
+
+theorem twoPivots (eps : ℕ → Bool) (m : Multi d) (h : m ≠ 0) :
+    ∃ i j : Site d, i < j ∧ D eps 0 i m ≠ 0 ∧ D eps 0 j m ≠ 0 := by
+  obtain ⟨i,j,a,_,b,c⟩ := outerPivots eps m h
+  exact ⟨i,j,a,b,c⟩
 
 theorem oneOmission (eps : ℕ → Bool) (j : Site d) (f : Series d) (seed : f 0 = 0)
     (h : ∀ i, i ≠ j → ∀ m, Closure.Lower wt m f 0 → L eps 0 i f m = 0) : f = 0 := by
@@ -137,6 +149,7 @@ theorem allThird (eps : ℕ → Bool) (start : eps 0 = false) (legal : separated
   rw [z,smul_zero] at b
   simpa using b
 
+#print axioms outerPivots
 #print axioms twoPivots
 #print axioms oneOmission
 #print axioms Hseed

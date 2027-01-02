@@ -90,8 +90,21 @@ with sync_playwright() as pw:
           }
           return true;
         }""")
+        p.select_option('#fromSite','4')
+        assert p.input_value('#toSite')=='4'
+        p.select_option('#toSite','2')
+        assert p.input_value('#fromSite')=='2'
+        vals=p.evaluate("""()=>{
+          const counts=[];
+          for(let a=0;a<7;a++) for(let b=a;b<7;b++) for(let n=0;n<=30;n++){
+            $('fromSite').value=a;$('toSite').value=b;$('jetDegree').value=n;
+            counts.push(showBlock());
+          }
+          return counts;
+        }""")
+        assert vals==[comb(n+b-a,b-a) for a in range(7) for b in range(a,7) for n in range(31)]
         assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
         assert not errors,errors
         p.close()
     browser.close()
-print('Root explorer passed at 375 and 1280 px, all 125 rotation triples, all 28 moving edges, six modular orbit tests, 261 stable shapes, 32 laws, 400 exact error bounds, 256 bracket masks and 9261 pivot tests.')
+print('Root explorer passed at 375 and 1280 px, all 125 rotation triples, all 28 moving edges, six modular orbit tests, 261 stable shapes, 32 laws, 400 exact error bounds, 256 bracket masks, 9261 pivot tests and 868 omission counts.')

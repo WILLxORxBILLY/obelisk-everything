@@ -84,6 +84,7 @@ Normal symbols, sites 3 two brackets exact, perturbed potential fails both.
 43 illegal paths rejected, exceptions: []
 perturbed forward coefficient first discrepancy: (0, 1, 56, (0, -20))
 Corrected bracket and constant-edge criterion passed for all 64 padded four-bit paths at three shifts.
+Contiguous omissions at nine, degree three. 588 systems and 9702 exact nullspace basis vectors. Dimensions [1, 4, 10, 20, 35, 56, 84]
 Two full origin identities on 2800 site/word/column inputs, including illegal labels.
 Mixed Euler bracket on 32 degree-three and 256 degree-one jet spaces, all ordered pairs. Bad cubic pole rejected.
 Indicial law: 32 rational models and distinct translates, minimax at r=3 is 1/26
@@ -728,10 +729,15 @@ Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
 'Weyl.mixOne' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Weyl.mixDisjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Weyl.Euler.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Radial.outerPivots' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Radial.twoPivots' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Radial.oneOmission' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Radial.Hseed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Radial.allThird' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Radial.boundaryFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Radial.retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Radial.intervalData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Radial.adjacentData' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Radial.determined' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Radial.fullSystem' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Radial.recoverAll' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -765,7 +771,7 @@ Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
 Atlas passes at 375 and 1280 px, including exact comparisons up to 128 letters.
 Paths explorer: desktop and phone, all 32 masks, flexible, forced, empty, free outputs and all 120 turns passed.
 Nine-strand browser verification at 375 and 1280 px: inclusion, endpoint, 16 boundary masks, exact weights and input guards passed.
-Root explorer passed at 375 and 1280 px, all 125 rotation triples, all 28 moving edges, six modular orbit tests, 261 stable shapes, 32 laws, 400 exact error bounds, 256 bracket masks and 9261 pivot tests.
+Root explorer passed at 375 and 1280 px, all 125 rotation triples, all 28 moving edges, six modular orbit tests, 261 stable shapes, 32 laws, 400 exact error bounds, 256 bracket masks, 9261 pivot tests and 868 omission counts.
 Nine-strand typeset proof matches.
 Plate files match.
 Normal characters: 15625 vectors. One specified coordinate leaves 3125 choices.

@@ -32,6 +32,7 @@ python3 primary.py
 python3 pivot.py
 python3 brackets.py
 python3 test_radial.py
+python3 test_interval.py
 python3 modes.py
 python3 mixed.py
 python3 law.py

@@ -83,6 +83,18 @@ $$
 $$
 The right side is strictly lower in the coefficient recursion. The two-pivot argument gives $Y=0$. [TwoPivots](TwoPivots.lean) proves this directly for every moving site. In particular no permutation of the analytic germs is needed to transfer the third-order equation.
 
+## Sharp converse for a block of omissions
+
+Omit exactly the moving sites $a,a+1,\ldots,b$ and keep only the other moving second-order equations. Let $r=b-a+1$. Restriction to the internal ratios $t_{a+1},\ldots,t_b$ gives a **bijection** from formal solutions to arbitrary rational series in those $r-1$ variables. Setting the seed to one fixes just the constant. No convergence condition is imposed on these free data.
+
+Here is why the off-diagonal terms give no hidden constraints. Call a multi-index internal if all its positive cuts are between $a+1$ and b inclusive. Both cuts at a retained site are then zero. Any nonempty interval shift incident to a retained site would consume a positive cut outside the internal set, so every retained equation vanishes identically at every internal index.
+
+At any other index at least one outer pivot is retained. If both were in the omitted block, all positive cuts between them would be internal. Give internal indices depth zero and every other index its total degree. Every shift in a retained row decreases depth strictly. The same holds for the commutator of two retained rows. Thus the original simultaneous repair theorem applies with this new depth and with the retained sites as its index set. Its initial data are the whole internal face. This proves existence and uniqueness for arbitrary face data without dividing at a resonant diagonal.
+
+[IntervalData](IntervalData.lean) proves this for normalized L on separated paths and spells out the adjacent pair result for A with active start. The grade-zero identification transfers it to A for every block. For two neighboring omissions the free sequence can differ from the full column for the first time arbitrarily late, or even grow factorially. Hence no fixed finite precision in **order** can restore the missing uniqueness. This statement concerns formal solutions of a reduced system. The origin and third-order equations are also absent in this converse.
+
+Through total degree N the kernel dimension is $\binom{N+r-1}{r-1}$ by counting the free monomials. The construction respects truncation, since every off-diagonal retained term lowers ordinary degree too. At nine and degree three, block lengths one through seven give dimensions $1,4,10,20,35,56,84$. [Exact basis checks](test_interval.py) solve 588 systems on the 21 paths and verify every one of the 9702 basis vectors against all retained rows. This proves sharpness for the guarantee over **arbitrary** omissions. It makes no classification of disconnected omitted sets.
+
 ## The origin by grade transport
 
 An operator raising the grade by a extracts $X_0^{-a}$ from the result. Write $M_j=X_0/X_j$ and $Z_a=\sum_j M_j^a(5E_j+a-1)$ with grade increase a. The identities

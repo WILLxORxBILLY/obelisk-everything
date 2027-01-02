@@ -41,7 +41,7 @@ def program():
 
 def check_mode(bits,n):
     # Matrix columns on every monomial input of degree <= n. Compute
-    # x1^a Z_a/5 by direct Laurent differentiation and A via interval sums.
+    # Z_a in the extracted grade by Laurent differentiation and A via interval sums.
     d=len(bits)
     T=list(jets(d,n))
     ids={m:i for i,m in enumerate(T)}
