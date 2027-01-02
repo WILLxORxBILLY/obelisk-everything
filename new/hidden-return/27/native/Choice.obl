@@ -1,0 +1,18 @@
+model Choice { case [a,b,c,d,e,f,g,h,i,j,k,l] }
+read occurrence = [1,1,1,1,2,2,2,2,3,3,3,3]
+read position = [1,2,3,4,4,5,6,7,6,7,8,9]
+read magnitude = [1,1,1,5,4,1,4,11,9,5,1,9]
+read positive = [0,0,1,1,0,0,1,1,0,0,1,1]
+read winner = [0,0,1,0,0,0,1,0,0,0,1,0]
+read later = [0,0,0,1,0,0,0,1,0,0,0,1]
+refute covers(position,positive)
+refute covers(occurrence,winner)
+refute covers(positive,winner)
+refute covers(magnitude,positive)
+prove covers([occurrence,position],winner)
+prove covers([positive,later],winner)
+prove force(position,6,winner,"free")
+prove force(winner,1,positive,1)
+prove force(position,10,positive,"infeasible")
+prove force(later,1,winner,0)
+prove derive([winner,later],positive)

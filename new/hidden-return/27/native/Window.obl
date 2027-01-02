@@ -1,0 +1,18 @@
+model Window { case [aaba,abaa,baab,abab,baba] }
+read prefix = [1,2,3,2,4]
+read suffix = [2,3,1,4,2]
+read count = [1,1,2,2,2]
+read first = [0,0,1,0,1]
+read last = [0,0,1,1,0]
+read split = [0,1,0,1,0]
+refute covers(prefix,last)
+refute covers(count,last)
+prove covers(suffix,last)
+prove covers(prefix,split)
+refute covers(suffix,first)
+prove covers([prefix,last],suffix)
+prove covers([suffix,first],prefix)
+prove force(prefix,2,last,"free")
+prove force(prefix,1,last,0)
+prove force(suffix,3,first,0)
+prove force(count,0,last,"infeasible")
