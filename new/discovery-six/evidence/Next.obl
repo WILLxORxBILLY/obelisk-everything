@@ -1,0 +1,18 @@
+model Next { case 8 }
+read zero = [0,0,0,0,0,0,0,0]
+read w0 = [0, 1, 0, 0, 1, 0, 0, 1]
+read w1 = [0, 1, 0, 0, 0, 0, 0, 1]
+read w2 = [0, 1, 1, 0, 1, 1, 0, 1]
+read w3 = [0, 0, 0, 0, 0, 0, 0, 1]
+read w4 = [0, 1, 0, 0, 1, 0, 0, 1]
+read w5 = [0, 1, 0, 0, 0, 0, 0, 0]
+read w6 = [0, 0, 0, 0, 0, 0, 0, 0]
+refute force(zero,0,change(w0,change(w1,w2)),0)
+refute force(zero,0,w0,0)
+refute force(zero,0,w1,0)
+refute force(zero,0,w2,0)
+refute force(zero,0,w3,0)
+refute force(zero,0,w4,0)
+refute force(zero,0,w5,0)
+prove force(zero,0,change(w3,w5),0)
+prove force(zero,0,w6,0)

@@ -19,3 +19,15 @@ The [initial search](attempt/i1.log) broke at 387. Its failure suggested looking
 ## Independent Lean check
 
 [Exclusion.lean](evidence/Exclusion.lean) starts with the archived Joint comparison masks, the five representative frames and small losing support lists. It regenerates all three-action prefixes with the original eight actors in frame coordinates. For each covering word it requires some witness entirely invisible before turn three and losing after three further moves under free queries. At a candidate handoff frame it directly checks that some three-turn covering word exists, without loading the C++ chart list. The [four-move control](evidence/Exclusion.log) confirms for each representative some covering word succeeds on the applicable listed witnesses with the extra suffix move. This is a check of the finite obstructions, separate from the completeness argument and the price computation.
+
+## Why the triple fails
+
+[Action calculation](next.py) · [Eight-case force model](evidence/Next.obl) · [Checks](evidence/Next.receipt.json) · [Exact table](evidence/menus.json)
+
+Follow 2936 → 6518 → 7531 → 9310. Supports 0, 12 and 52 have been invisible until this arrival and show precisely grades 153 and 249 here. Write W(S) for the original actors that allow a successful finish from demand S, when observations are free. Restriction to fewer supports can only enlarge this set.
+
+* All three singleton menus contain both 2 and 128. Checking each possible object independently misses the obstruction.
+* W({0,12}) contains only 128. W({12,52}) contains only 2. W({0,52}) contains 2, 16 and 128.
+* The full demand would have to make its next movement in both disjoint menus. No new observation here can resolve that conflict. This proves failure even though each pair separately has a continuation.
+
+The native model tests that every proper nonempty subset admits an action, that the singleton menus intersect and that the indicated pair menus have zero intersection. Actor numbers denote bit masks. The exact controller computation includes all readings at their full price.
