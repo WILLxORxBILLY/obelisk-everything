@@ -1600,4 +1600,12 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   place", which is the older limit "about the place alone" come back in other words. (c): the line asks that what two silent things
   make together be there, which the act does not do. Ellis agrees: not forced, and every "why four" needs one supplied line, "and it
   needs a reason why a place may not be helped from outside".
+  *Lincoln's attack on the carried demand (exhaustive small program, not audited, unpublished):* for "all other to all" the count is
+  right (m = 2, 3, 5 pass, 7 fails; the non-silent classes, 2^(m−1) − 1 for odd m, meet the m + C(m, 2) made things only there),
+  but many other places carry every question with other numbers of ways: of all connected patterns 3 of 6 with 4 things, 10 of 21
+  with 5, 35 of 112 with 6; places where every thing is alike pass with 2, 3 and 4 ways (rings of 4 and 6, K3,3, the octahedron); a
+  star passes with any number of ways; the cube fails. So "1, 2 or 4 ways" comes from "a place's things are all other to each other",
+  not from carrying, and that second supplied line should be named in `Ways.four_from_carried`. On (c): carrying reads as a fair
+  closure demand, "what is made reaches every non-silent meaning of the place". [mine: the three attacks, Pusey's, Ellis's and
+  Lincoln's, agree that the demand alone does not give four.]
 
