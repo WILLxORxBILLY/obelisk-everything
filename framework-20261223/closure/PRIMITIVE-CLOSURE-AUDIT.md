@@ -1608,4 +1608,12 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   not from carrying, and that second supplied line should be named in `Ways.four_from_carried`. On (c): carrying reads as a fair
   closure demand, "what is made reaches every non-silent meaning of the place". [mine: the three attacks, Pusey's, Ellis's and
   Lincoln's, agree that the demand alone does not give four.]
+  *Finster's new form after Pusey's attack (reported, not rechecked here):* with "each two other" no longer put in, a complete place
+  has a thing with three sides exactly when it has 3 cells or more (`Place.record_iff`, every number of cells), so the largest
+  complete place without one has 2 cells, five things each two other, never six (`Place.most`, `five_at_most`, `five_there`), so four
+  ways from a thing; program over all 995 linked starts of 2 to 7 items: 168 complete places with 1 or 2 cells, never three sides,
+  and 233 with 3 cells, always three sides (place.obl, 6 judgments). Supplied, three lines: a place is complete; no thing with three
+  sides at one place, so records lie between places (the Pusey session's line, with run 94); and the place is as large as that
+  allows, or in its stead Ellis's lower side. Finster's own points to attack: whether the second line only restates "at most two
+  cells" (given completeness the two are equivalent, so it carries the upper side), and whether it has a ground in the register.
 
