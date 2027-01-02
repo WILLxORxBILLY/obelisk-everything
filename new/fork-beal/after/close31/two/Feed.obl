@@ -1,0 +1,11 @@
+model Feed { case 8 }
+read t = [0,1,0,1,0,1,0,1]
+read g = [0,0,1,1,0,0,1,1]
+read r = [0,0,0,0,1,1,1,1]
+read one = [1,1,1,1,1,1,1,1]
+read before = other(change(t,r),change(r,g))
+read after = change(other(t,g),r)
+read bad = other(change(t,r),change(other(one,r),g))
+prove force(one,1,other(before,after),0)
+prove force(g,1,other(bad,after),1)
+refute force(one,1,other(bad,after),0)
