@@ -652,7 +652,7 @@ For Ellis's run 87, section 7, "strong news", and step 366.
 ## The start is not made of links (Jan 2, Ellis session, run 90; hard problem 3)
 
 Full text: `closure/start/README.md`; page `closure/start/atlas.html`; plate 21; replay `closure/start/replay.sh`.
-- **Two kinds of start, and no third:** every thing is a link with two ends, or something joins three sides (is other to three things that are silent to each other and told apart). All linked nets of up to 8 items, none is both or neither (`kinds.log`); in general Brown and Humphries 1986, not read.
+- **Two kinds of start, and no third:** every thing is a link with two ends, or something joins three sides (is other to three things that are silent to each other and told apart by a comparison). All linked nets of up to 8 items, none is both or neither (`kinds.log`); in general Brown and Humphries 1986, not read.
 - **Links never join three sides,** nor does any start that compares like links (`Start.two_sides`, `always_links`, `like_links`, `never_three`).
 - **A start that treats all pairs alike is made of links** (`all_or_none`, `pairs_alike`, `star`, `nothing_singled_out`; sharpened by the framework session: that all things are alike is not enough, a closed grid of places has that and joins three sides): all things other to each other, as links from one point.
 - **Nature joins three sides:** the test with three photons (runs 23 and 32). So its start is not made of links, and it does not treat all pairs alike. Rests on what run 32 rests on.
