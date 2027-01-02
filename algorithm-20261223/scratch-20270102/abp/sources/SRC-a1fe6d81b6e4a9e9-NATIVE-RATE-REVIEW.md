@@ -1,0 +1,9 @@
+# S08 partial interval follow-up: original video frame coverage
+
+The original S08 MP4 hash matches the acquisition manifest. The ten intervals with visually clipped material were decoded at source rate, 30 frames per second, including both 2-second endpoints: 610 receipt rows, 608 distinct source frames. Two shared endpoints are intentionally referenced twice. The 226-second endpoint needed a separate integer-frame selector because the first FFmpeg floating point time predicate excluded it. Both decode logs are retained. Original frame indices and PTS are keyed to each gap in native-rate/FRAME-RECEIPTS.csv.
+
+204 machine OCR texts (approximately every third frame, including the final frame) were generated; each text and source PNG is hashed in native-rate/OCR-RECEIPTS.csv. This is finer observational evidence, not a full native token export. The five-position sheets are visual navigation aids, not substitutes for the decoded frames.
+
+The partials are still open. Sampled OCR and registered mosaics corroborate the same right-edge truncations during these intervals: G00248 (correlated pairs header), G00253 (affine-case table column), G00258/G00259 (normalized column/last formula), G00264 (optimal factor header), G00265 (first compatible binary cardinality header), G00273 (rare-reversal two cells), G00282 (whole-answer success heading), G00297 (remaining case entropy heading), G00304 (minimum paid changes heading). The missing text is not supplied by inference. Some individual letters may be inferred from context, but not original characters or report bodies. G00297 sheet directly confirms the UI's right edge clipped the heading even while the vertical scroll exposed numeric rows. No gap status promoted on the basis of these OCR results.
+
+Original source frames retained losslessly as PNG; OCR sampled, not manually adjudicated at 30 fps. No source recordings or earlier checkpoint modified.

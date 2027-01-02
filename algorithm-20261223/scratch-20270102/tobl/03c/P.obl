@@ -1,0 +1,11 @@
+read x = [0,0,0,0,1,1,1,1]
+read y = [0,0,1,1,0,0,1,1]
+read z = [0,1,0,1,0,1,0,1]
+read lhs = other(x,y)
+read rhs = other(y,z)
+read result = other(lhs,rhs)
+read target = other(x,z)
+
+prove covers([lhs,rhs],target)
+refute covers(lhs,target)
+refute covers(rhs,target)

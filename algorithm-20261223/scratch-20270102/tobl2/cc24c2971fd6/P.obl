@@ -1,0 +1,15 @@
+model Both {
+ port [A,B,C,D]
+ compare([[A,B],[B,C],[C,D]])
+}
+
+line ab = line(A,B)
+line bc = line(B,C)
+line cd = line(C,D)
+
+prove compose(ab,bc)
+prove compose(bc,cd)
+
+g = compare
+b_to_c = turn(B,C,compare)
+c_to_b = turn(C,B,compare)

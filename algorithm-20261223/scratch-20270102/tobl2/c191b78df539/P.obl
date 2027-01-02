@@ -1,0 +1,7 @@
+prove force(one,1,lat,1)
+prove force(one,0,lat,0)
+
+refute covers([src],lat)
+refute covers([dst],lat)
+
+prove covers([shift],lat)

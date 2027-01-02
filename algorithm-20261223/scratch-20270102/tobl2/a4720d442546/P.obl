@@ -1,0 +1,13 @@
+model Derivation {
+    case [ff,ft,tf,tt]
+}
+
+read a = [0,0,1,1]
+read b = [0,1,0,1]
+
+read both = change(a,b)
+read difference = other(a,b)
+
+prove covers([a,b],both)
+
+refute covers(difference,both)

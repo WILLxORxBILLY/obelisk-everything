@@ -1,0 +1,9 @@
+#check @List.nodup_range
+#check @List.range_succ
+#check @List.filter_append
+#check @List.getD
+#check @List.getD_cons_zero
+#check @List.getD_cons_succ
+#check @List.filterMap
+#check @List.mem_filterMap
+#check @List.length_filterMap_le

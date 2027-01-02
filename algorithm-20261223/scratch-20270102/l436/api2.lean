@@ -1,0 +1,14 @@
+#check @List.finRange
+#check @List.idxOf
+#check @List.length_filter_add_length_filter
+#check @List.Nodup.filter
+#check @List.Nodup.map
+#check @List.nodup_append
+#check @List.idxOf_lt_length_of_mem
+#check @List.getElem_idxOf
+#check @List.idxOf_getElem
+#check @List.Nodup.idxOf_inj
+#check @List.Subperm.length_le
+#check @List.Nodup.subperm
+#check @List.length_le_of_subperm
+#check @List.Nodup.length_le_of_subset

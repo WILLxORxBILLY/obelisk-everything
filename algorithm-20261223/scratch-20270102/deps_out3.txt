@@ -1,0 +1,1970 @@
+984 theorems
+A_mod4 <- [code_facts, hb_lt]
+AllPositive.disjoint_silent <- []
+AllPositive.turn_is_transposition4 <- []
+AllPositive.turn_is_transposition6 <- []
+Bd_alternating <- [xs_xor]
+Bd_eval <- []
+Bd_nondegenerate <- [Bd_eval]
+Bd_symm <- [xs_swap]
+Bd_well_defined <- [xs_swap]
+Bform_rep <- [coef_spec, swap_sym]
+BilinearForced.bilinear_forced <- []
+BilinearForced.compositional_needed <- []
+CF.eval_zero <- []
+CF.lift_eval <- []
+ChangeForced.and_not_affine <- []
+ChangeForced.change_forced <- [ChangeForced.table_core, ChangeForced.table_eq]
+ChangeForced.table_core <- []
+ChangeForced.table_eq <- []
+Comparison.B_L <- [Comparison.B_add_left, Comparison.B_add_right, Comparison.B_self, Comparison.B_sm_left, Comparison.B_sm_right, Comparison.B_symm]
+Comparison.B_T <- [Comparison.B_add_right]
+Comparison.B_T_left <- [Comparison.B_add_left]
+Comparison.B_add_left <- []
+Comparison.B_add_right <- [Comparison.B_add_left, Comparison.B_symm]
+Comparison.B_resid_left <- [Comparison.B_add_left, Comparison.B_sm_left]
+Comparison.B_self <- []
+Comparison.B_sm_left <- [Comparison.B_zero_left]
+Comparison.B_sm_right <- [Comparison.B_sm_left, Comparison.B_symm]
+Comparison.B_sumList <- [Comparison.B_add_left, Comparison.B_zero_left]
+Comparison.B_sumList_zero <- [Comparison.B_sumList, Comparison.B_symm]
+Comparison.B_sumPairs_perp <- [Comparison.B_add_left, Comparison.B_sm_left, Comparison.B_zero_left]
+Comparison.B_symm <- []
+Comparison.B_zero_left <- [Comparison.B_add_left, Comparison.add_self]
+Comparison.B_zero_right <- [Comparison.B_symm, Comparison.B_zero_left]
+Comparison.Descent.descends_iff <- [Comparison.T_linear, Comparison.add_assoc, Comparison.add_comm, Comparison.add_self, Comparison.add_zero]
+Comparison.L_cs <- [Comparison.add_zero]
+Comparison.L_cx <- [Comparison.add_assoc, Comparison.add_comm, Comparison.sm_xor]
+Comparison.L_cz <- [Comparison.add_zero]
+Comparison.L_ex <- [Comparison.add_zero]
+Comparison.L_inj <- [Comparison.L_cx, Comparison.add_self, ProdCo.cx_eq]
+Comparison.Restore.restore_turn <- [Comparison.B_add_left, Comparison.B_self, Comparison.add_assoc, Comparison.add_comm, Comparison.add_self, Comparison.add_zero]
+Comparison.T_by_zero <- [Comparison.B_zero_left]
+Comparison.T_eq_iff <- [Comparison.T_invol]
+Comparison.T_eq_zero_iff <- [Comparison.T_ne_zero, Comparison.T_zero]
+Comparison.T_invol <- [Comparison.B_add_right, Comparison.B_self, Comparison.add_assoc, Comparison.add_self, Comparison.add_zero]
+Comparison.T_linear <- [Comparison.B_add_right, Comparison.add_assoc, Comparison.add_cancel_left, Comparison.add_comm, Comparison.add_left_comm]
+Comparison.T_miss <- []
+Comparison.T_ne_zero <- [Comparison.T_invol, Comparison.T_zero]
+Comparison.T_preserves_B <- [Comparison.B_T, Comparison.B_T_left, Comparison.B_add_right, Comparison.B_self, Comparison.B_symm]
+Comparison.T_sm <- [Comparison.T_zero]
+Comparison.T_zero <- [Comparison.B_zero_right]
+Comparison.add_assoc <- []
+Comparison.add_cancel_left <- [Comparison.add_assoc, Comparison.add_comm, Comparison.add_self, Comparison.add_zero]
+Comparison.add_comm <- []
+Comparison.add_left_comm <- [Comparison.add_assoc, Comparison.add_comm]
+Comparison.add_ne_zero <- []
+Comparison.add_self <- []
+Comparison.add_three <- [Comparison.add_assoc]
+Comparison.add_zero <- []
+Comparison.braid_forced <- [Comparison.T_invol, Comparison.conj, Comparison.turns_determine]
+Comparison.braid_square <- [Comparison.B_symm, Comparison.T_invol, Comparison.add_comm, Comparison.conj]
+Comparison.braid_works <- [Comparison.T_invol, Comparison.conj]
+Comparison.coeff_unique <- [Comparison.add_assoc, Comparison.add_comm, Comparison.add_self, Comparison.lin2_zero, Comparison.sm_xor]
+Comparison.common_partner <- [Comparison.B_add_left, Comparison.B_symm, Comparison.witness_exists]
+Comparison.commutation_covers_iff <- [Comparison.B_zero_right, Comparison.add_assoc, Comparison.add_self, Comparison.perp_perp_span, Comparison.span_plus_radical_recovers, Comparison.zero_add']
+Comparison.compose_gates <- [Comparison.B_add_left, Comparison.B_add_right, Comparison.B_sm_left, Comparison.add_assoc, Comparison.add_cancel_left, Comparison.add_comm, Comparison.add_left_comm, Comparison.add_zero]
+Comparison.conj <- [Comparison.T_invol, Comparison.crossing]
+Comparison.crossing <- [Comparison.B_add_left, Comparison.B_add_right, Comparison.B_self, Comparison.B_symm, Comparison.add_assoc, Comparison.add_cancel_left, Comparison.add_comm, Comparison.add_left_comm]
+Comparison.detect_fails <- [Comparison.B_symm, Comparison.T_invol, Comparison.turn_keeps]
+Comparison.detect_works <- [Comparison.B_T, Comparison.B_T_left, Comparison.B_self, Comparison.B_symm, Comparison.T_invol, Comparison.braid_square]
+Comparison.disjoint_contacts_same_state <- [Comparison.even_cross_commute]
+Comparison.edges <- [Comparison.add_self, Comparison.add_zero, Comparison.form00, Comparison.form_0y, Comparison.form_x0, Comparison.form_xx, Comparison.zero_add']
+Comparison.effective_return <- [Comparison.T_invol, Comparison.T_miss]
+Comparison.equal_squares_iff <- [Comparison.receipt_parity]
+Comparison.even_cross_commute <- [Comparison.B_add_left, Comparison.B_add_right, Comparison.silent_commute]
+Comparison.even_rank <- [Comparison.sumPairs_mem, Comparison.sumPairs_unique, Comparison.symplectic_basis]
+Comparison.fibres_are_radical_cosets <- [Comparison.B_add_right]
+Comparison.fix_move <- [Comparison.B_add_left, Comparison.B_add_right, Comparison.B_self, Comparison.B_symm, Comparison.add_self, Comparison.add_zero, Comparison.prescribe, Comparison.prescribe3, Comparison.sm_false, Comparison.sm_true, Comparison.turn_keeps, Comparison.turn_moves, Comparison.zero_add']
+Comparison.fixed_perp <- [Comparison.B_zero_left, Comparison.turn_fixes]
+Comparison.flip_minus_id <- [Comparison.add_assoc, Comparison.add_comm, Comparison.add_self, Comparison.add_zero]
+Comparison.flip_rank_one <- [Comparison.B_symm, Comparison.flip_minus_id]
+Comparison.form00 <- [Comparison.T_zero, Comparison.fixed_perp, Comparison.zero_of_perp]
+Comparison.form_0y <- [Comparison.B_symm, Comparison.T_zero, Comparison.fixed_perp, Comparison.perp_perp, Comparison.turn_keeps]
+Comparison.form_pair <- [Comparison.fixed_perp, Comparison.span2, Comparison.turn_keeps]
+Comparison.form_x0 <- [Comparison.B_symm, Comparison.T_zero, Comparison.fixed_perp, Comparison.perp_perp, Comparison.turn_keeps]
+Comparison.form_xx <- [Comparison.B_symm, Comparison.fixed_perp, Comparison.perp_perp, Comparison.turn_keeps]
+Comparison.four_name_identity <- [Comparison.B_add_left, Comparison.B_add_right, Comparison.B_self, Comparison.B_symm, Comparison.B_zero_left, Comparison.B_zero_right]
+Comparison.four_name_theorem <- [Comparison.B_sumList_zero, Comparison.B_symm, Comparison.four_name_identity, Comparison.resid_fix, Comparison.resid_silent, Comparison.resid_sumList]
+Comparison.gates_commute_iff <- [Comparison.add_assoc, Comparison.add_comm, Comparison.add_self, Comparison.add_zero, Comparison.compose_gates]
+Comparison.jacobi_dichotomy <- [Comparison.B_L, Comparison.B_self, Comparison.B_symm, Comparison.B_zero_left, Comparison.B_zero_right, Comparison.L_cx, Comparison.L_ex, Comparison.add_zero, Comparison.edges, Comparison.form_pair, Comparison.pair_invariant, Comparison.prescribe, Comparison.transfer, Comparison.zero_add', ProdCo.two_triples]
+Comparison.length_filter_lt <- []
+Comparison.lin2_zero <- [Comparison.add_zero, Comparison.zero_add']
+Comparison.pair_invariant <- [Comparison.pair_trans, Comparison.turns_add, Comparison.turns_equiv, Comparison.turns_sm]
+Comparison.pair_parity <- [Comparison.B_add_left, Comparison.B_add_right]
+Comparison.pair_trans <- [Comparison.fix_move, Comparison.turns_B, Comparison.turns_append, Comparison.turns_inj, Comparison.turns_zero, Comparison.vec_trans_l]
+Comparison.pair_turn_fix <- [Comparison.B_add_left]
+Comparison.pair_turn_swap <- [Comparison.B_add_left, Comparison.B_self, Comparison.B_symm, Comparison.add_assoc, Comparison.add_comm, Comparison.add_self, Comparison.zero_add_pair]
+Comparison.partner_characterization <- [Comparison.B_add_left, Comparison.add_assoc, Comparison.add_cancel_left, Comparison.add_comm, Comparison.add_self, Comparison.add_zero, Comparison.witnesses_separate]
+Comparison.perp_perp <- [Comparison.B_symm, Comparison.prescribe]
+Comparison.perp_perp_span <- [Comparison.B_add_left, Comparison.B_add_right, Comparison.B_sm_left, Comparison.B_sm_right, Comparison.add_assoc, Comparison.add_comm, Comparison.add_zero, Comparison.zero_add']
+Comparison.prescribe <- [Comparison.B_add_left, Comparison.B_add_right, Comparison.B_zero_left, Comparison.add_ne_zero]
+Comparison.prescribe3 <- [Comparison.B_add_left, Comparison.B_add_right, Comparison.B_sm_left, Comparison.B_sm_right, Comparison.prescribe, Comparison.zero_of_perp]
+Comparison.prod_jacobi <- [Comparison.B_add_left, Comparison.B_symm, Comparison.B_zero_left, Comparison.add_assoc, Comparison.add_comm, Comparison.add_self, Comparison.add_zero, Comparison.zero_add']
+Comparison.prod_turn <- [Comparison.T_linear, Comparison.T_preserves_B, Comparison.T_sm]
+Comparison.produce_one_register <- [Comparison.add_assoc, Comparison.add_self, Comparison.add_zero]
+Comparison.produce_one_register_out <- [Comparison.zero_add']
+Comparison.production_forced <- [Comparison.B_self, Comparison.B_zero_left, Comparison.B_zero_right, Comparison.add_zero, Comparison.edges, Comparison.form_pair, Comparison.jacobi_dichotomy, Comparison.pair_invariant, Comparison.zero_add']
+Comparison.receipt_parity <- [Comparison.B_symm]
+Comparison.resid_add <- [Comparison.B_add_left, Comparison.add_assoc, Comparison.add_cancel_left, Comparison.add_comm, Comparison.add_left_comm, Comparison.add_zero]
+Comparison.resid_fix <- [Comparison.add_zero]
+Comparison.resid_silent <- [Comparison.B_add_right, Comparison.B_self, Comparison.B_symm, Comparison.B_zero_right]
+Comparison.resid_sumList <- [Comparison.resid_add, Comparison.resid_zero]
+Comparison.resid_zero <- [Comparison.B_zero_left, Comparison.add_zero]
+Comparison.rule7_complete <- [Comparison.seven_bits]
+Comparison.rule7_inj <- [Comparison.coeff_unique, Comparison.sm_inj]
+Comparison.rule7_productive <- [Comparison.add_zero, Comparison.sum_survives_but_fails, Comparison.zero_add']
+Comparison.rule7_turns <- [Comparison.T_eq_iff, Comparison.T_eq_zero_iff, Comparison.T_linear, Comparison.T_preserves_B, Comparison.T_sm, Comparison.T_zero]
+Comparison.seven_bits <- [Comparison.form00, Comparison.form_0y, Comparison.form_pair, Comparison.form_x0, Comparison.form_xx, Comparison.pair_invariant, Comparison.x0_invariant, Comparison.xx_invariant, Comparison.y0_invariant]
+Comparison.silence_survives <- [Comparison.T_zero, Comparison.add_zero]
+Comparison.silent_commute <- [Comparison.crossing]
+Comparison.sm_false <- []
+Comparison.sm_inj <- []
+Comparison.sm_true <- []
+Comparison.sm_xor <- [Comparison.add_self, Comparison.add_zero, Comparison.zero_add']
+Comparison.span2 <- [Comparison.prescribe3]
+Comparison.span_plus_radical_recovers <- [Comparison.B_add_left, Comparison.B_sumList]
+Comparison.sumList_drop <- [Comparison.add_comm, Comparison.add_zero]
+Comparison.sumList_zeros <- [Comparison.add_zero]
+Comparison.sumPairs_mem <- []
+Comparison.sumPairs_unique <- [Comparison.B_add_left, Comparison.B_self, Comparison.B_sm_left, Comparison.B_sumPairs_perp, Comparison.B_symm, Comparison.add_cancel_left]
+Comparison.sum_survives_but_fails <- [Comparison.T_linear, Comparison.add_assoc, Comparison.add_ne_zero, Comparison.add_self, Comparison.add_zero, Comparison.zero_add']
+Comparison.symplectic_basis <- [Comparison.B_add_right, Comparison.B_resid_left, Comparison.B_self, Comparison.B_symm, Comparison.B_zero_right, Comparison.add_left_comm, Comparison.add_self, Comparison.add_zero, Comparison.length_filter_lt, Comparison.resid_fix, Comparison.resid_silent, Comparison.resid_sumList, Comparison.sumList_drop, Comparison.sumList_zeros]
+Comparison.transfer <- [Comparison.B_L, Comparison.L_cs, Comparison.L_cx, Comparison.L_cz, Comparison.L_inj]
+Comparison.transport_dichotomy <- [Comparison.B_add_left, Comparison.B_add_right, Comparison.B_self, Comparison.B_symm, Comparison.B_zero_right, Comparison.add_assoc, Comparison.add_cancel_left, Comparison.add_comm, Comparison.add_self, Comparison.add_zero, Comparison.common_partner, Comparison.witness_exists]
+Comparison.turn_exists <- [Comparison.B_symm, Comparison.T_invol, Comparison.T_preserves_B, Comparison.add_assoc, Comparison.add_self, Comparison.turn_keeps, Comparison.zero_add']
+Comparison.turn_fixes <- [Comparison.add_assoc, Comparison.add_self, Comparison.zero_add']
+Comparison.turn_forced <- [Comparison.B_add_left, Comparison.B_add_right, Comparison.add_assoc, Comparison.add_comm, Comparison.add_self, Comparison.add_zero, Comparison.perp_perp, Comparison.zero_add']
+Comparison.turn_keeps <- []
+Comparison.turn_moves <- [Comparison.B_add_left, Comparison.B_self, Comparison.B_symm, Comparison.add_assoc, Comparison.add_self, Comparison.zero_add']
+Comparison.turn_needs_nondeg <- [Comparison.B_add_left, Comparison.B_add_right, Comparison.B_sm_left, Comparison.B_sm_right, Comparison.B_symm, Comparison.add_assoc, Comparison.add_self, Comparison.add_zero, Comparison.zero_add']
+Comparison.turns_B <- [Comparison.T_preserves_B]
+Comparison.turns_add <- [Comparison.T_linear]
+Comparison.turns_append <- []
+Comparison.turns_determine <- [Comparison.B_symm, Comparison.add_assoc, Comparison.add_self, Comparison.zero_add']
+Comparison.turns_equiv <- []
+Comparison.turns_inj <- [Comparison.T_invol]
+Comparison.turns_sm <- [Comparison.T_sm]
+Comparison.turns_zero <- [Comparison.T_zero]
+Comparison.two_flips_rank_two <- [Comparison.B_add_right, Comparison.B_symm, Comparison.add_zero, Comparison.prescribe, Comparison.turn_keeps, Comparison.two_flips_value, Comparison.zero_add']
+Comparison.two_flips_value <- [Comparison.add_assoc, Comparison.add_comm, Comparison.add_self, Comparison.flip_minus_id, Comparison.zero_add']
+Comparison.vec_trans <- [Comparison.B_symm, Comparison.T_by_zero, Comparison.prescribe, Comparison.turn_moves]
+Comparison.vec_trans_l <- [Comparison.vec_trans]
+Comparison.witness_exists <- [Comparison.B_symm]
+Comparison.witness_flip <- [Comparison.B_add_right, Comparison.B_self, Comparison.add_assoc, Comparison.add_comm, Comparison.add_self, Comparison.add_zero, Comparison.conj]
+Comparison.witnesses_generate <- [Comparison.B_add_left, Comparison.T_by_zero, Comparison.prescribe, Comparison.witness_flip]
+Comparison.witnesses_separate <- [Comparison.B_add_right, Comparison.B_symm, Comparison.witness_exists]
+Comparison.x0_invariant <- [Comparison.turns_equiv, Comparison.turns_sm, Comparison.turns_zero, Comparison.vec_trans_l]
+Comparison.xx_invariant <- [Comparison.turns_equiv, Comparison.turns_sm, Comparison.vec_trans_l]
+Comparison.y0_invariant <- [Comparison.turns_equiv, Comparison.turns_sm, Comparison.turns_zero, Comparison.vec_trans_l]
+Comparison.zero_add' <- [Comparison.add_comm, Comparison.add_zero]
+Comparison.zero_add_pair <- [Comparison.add_comm, Comparison.add_zero]
+Comparison.zero_of_perp <- []
+Count7.count <- []
+Directional.U0_beyond <- [ResetLifetime.U0_sharp]
+Directional.U0_count <- [ResetLifetime.U0_sharp]
+Directional.U0_survives_pow <- [ResetLifetime.U0_survives]
+Directional.V0_count <- [Directional.V0_survives, Directional.multiples]
+Directional.V0_inj <- []
+Directional.V0_maps <- []
+Directional.V0_survives <- [Directional.mod_two_mul]
+Directional.block <- []
+Directional.both_count <- [Directional.U0_survives_pow, Directional.V0_survives, Directional.block, Directional.multiples, Directional.restrict]
+Directional.mod_two_mul <- []
+Directional.multiples <- [Directional.block]
+Directional.restrict <- []
+Discriminator.commutator_scalar <- []
+Discriminator.discriminator <- []
+Discriminator.parity_blind <- []
+FreeCompare.dotFm_ok <- []
+FreeCompare.free_affine <- []
+FreeCompare.free_compositional <- [FreeCompare.free_affine]
+FreeCompare.free_wire_forms <- [FreeCompare.free_affine, FreeCompare.swap02, FreeCompare.swap_zero, FreeCompare.wire21, decomp, even_plus, even_vsumL, even_wire, even_zero, nz_mem, swap_wire_move, wire_forms]
+FreeCompare.names_needed <- []
+FreeCompare.swap02 <- []
+FreeCompare.swap_zero <- []
+FreeCompare.wire21 <- []
+FusionTie.tie_lets_and_survive <- []
+Gauge.hol_gauge <- []
+Gauge.open_not_invariant <- [Gauge.hol_gauge]
+Gauge.wilson_invariant <- [Gauge.hol_gauge]
+Graded.assoc <- []
+Graded.commutator <- []
+Graded.phase_record <- []
+HallDef.cnt_add <- []
+HallDef.cnt_congr <- []
+HallDef.cnt_erase <- [HallDef.cnt_congr]
+HallDef.cnt_exists <- []
+HallDef.cnt_false <- []
+HallDef.cnt_ie <- []
+HallDef.cnt_le <- []
+HallDef.cnt_le_one <- [HallDef.cnt_congr, HallDef.cnt_false, HallDef.cnt_ie, HallDef.cnt_mono, HallDef.cnt_single]
+HallDef.cnt_mono <- []
+HallDef.cnt_pos <- [HallDef.cnt_erase]
+HallDef.cnt_single <- [HallDef.cnt_congr, HallDef.cnt_erase, HallDef.cnt_false]
+HallDef.cnt_split <- [HallDef.cnt_congr, HallDef.cnt_false, HallDef.cnt_ie]
+HallDef.cnt_true <- []
+HallDef.cnt_two <- [HallDef.cnt_exists]
+HallDef.deficit_attained <- [HallDef.cnt_congr, HallDef.cnt_mono, HallDef.cnt_split, HallDef.hall_def, HallDef.nb_iff]
+HallDef.deficit_exists <- [HallDef.cnt_congr, HallDef.cnt_false, HallDef.cnt_le, HallDef.nb_iff]
+HallDef.deficit_upper <- [HallDef.cnt_mono, HallDef.cnt_split, HallDef.cnt_true, HallDef.inj_cnt, HallDef.nb_iff]
+HallDef.edges_del <- [HallDef.cnt_congr, HallDef.cnt_erase]
+HallDef.first_ok <- []
+HallDef.hall <- [HallDef.cnt_two, HallDef.edges_del, HallDef.hall_base, HallDef.hall_keep, HallDef.row_le_edges]
+HallDef.hall_base <- [HallDef.cnt_congr, HallDef.cnt_false, HallDef.cnt_ie, HallDef.cnt_le_one, HallDef.cnt_mono, HallDef.cnt_single, HallDef.first_ok, HallDef.nb_iff]
+HallDef.hall_def <- [HallDef.cnt_add, HallDef.cnt_congr, HallDef.cnt_false, HallDef.cnt_split, HallDef.cnt_true, HallDef.hall, HallDef.inj_cnt, HallDef.nb_iff]
+HallDef.hall_keep <- [HallDef.cnt_congr, HallDef.cnt_erase, HallDef.cnt_ie, HallDef.cnt_mono, HallDef.nb_iff]
+HallDef.inj_cnt <- [HallDef.cnt_erase]
+HallDef.nb_iff <- []
+HallDef.neighborhood_deficit <- [HallDef.deficit_attained, HallDef.deficit_exists, HallDef.deficit_upper]
+HallDef.row_le_edges <- []
+Inevitability.allL_nodup <- [Inevitability.tail_mem]
+Inevitability.count_all <- [Inevitability.count_step]
+Inevitability.count_classes <- [Inevitability.count_false, Inevitability.count_rg1, Inevitability.count_step]
+Inevitability.count_false <- []
+Inevitability.count_rg1 <- [Inevitability.count_all, Inevitability.count_false, Inevitability.count_step, Inevitability.rg_big]
+Inevitability.count_step <- []
+Inevitability.exists_rg <- [Inevitability.lab_inj, Inevitability.map_replicate_eq, Inevitability.rg1_allzero, Inevitability.rg1_zeros, Inevitability.rg_big, Inevitability.split]
+Inevitability.lab_inj <- []
+Inevitability.map_replicate_eq <- []
+Inevitability.mem_allL <- []
+Inevitability.one_per_class <- [Inevitability.exists_rg, Inevitability.unique_rg]
+Inevitability.rg1_allzero <- []
+Inevitability.rg1_zeros <- []
+Inevitability.rg1_zeros_inv <- []
+Inevitability.rg_big <- []
+Inevitability.shorter_eq <- []
+Inevitability.split <- []
+Inevitability.tail_mem <- []
+Inevitability.ten_inputs <- []
+Inevitability.unique_rg <- [Inevitability.map_replicate_eq, Inevitability.rg1_zeros_inv, Inevitability.split]
+Interaction.free_is_silent <- [FreeCompare.free_affine]
+Interaction.inter_additive <- [FreeCompare.free_affine]
+Interaction.inter_empty <- [Interaction.vplus_comm, Interaction.vplus_zero]
+Interaction.inter_other <- []
+Interaction.inter_self <- [Interaction.vplus_self]
+Interaction.inter_symm <- [Interaction.vplus_comm]
+Interaction.one_change_is_the_table <- []
+Interaction.table_realized <- [Interaction.inter_other]
+Interaction.vplus_comm <- []
+Interaction.vplus_self <- []
+Interaction.vplus_zero <- []
+JBlocks.adj_mem <- []
+JBlocks.cyc <- []
+JBlocks.ent_keep <- []
+JBlocks.ent_self <- []
+JBlocks.meet <- []
+JBlocks.nbr <- []
+JBlocks.tok_mem <- []
+Ladder.Q3.ofNat_toCtorIdx <- []
+Ladder.a0 <- []
+Ladder.a1 <- []
+Ladder.a2 <- []
+Ladder.aY <- []
+Ladder.aZ <- []
+Ladder.fits <- [Ladder.a0, Ladder.a1, Ladder.a2, Ladder.aY, Ladder.aZ, Ladder.s0X, Ladder.s0Y, Ladder.s0Z, Ladder.s1X, Ladder.s1Y, Ladder.s1Z, Ladder.sYX, Ladder.sYY, Ladder.sYZ, Ladder.sZX, Ladder.sZY, Ladder.sZZ]
+Ladder.futures_differ <- [Ladder.a0, Ladder.a1, Ladder.aZ, Ladder.separate]
+Ladder.no_merge <- [Ladder.s0X, Ladder.s0Z, Ladder.s1Y, Ladder.sZY, Ladder.separate]
+Ladder.reach <- [Ladder.runX, Ladder.s0Y, Ladder.s0Z]
+Ladder.repeats <- []
+Ladder.runX <- []
+Ladder.runX_side <- [Ladder.sYX, Ladder.sZX]
+Ladder.run_append <- []
+Ladder.s0X <- []
+Ladder.s0Y <- []
+Ladder.s0Z <- []
+Ladder.s1X <- []
+Ladder.s1Y <- []
+Ladder.s1Z <- []
+Ladder.sYX <- []
+Ladder.sYY <- []
+Ladder.sYZ <- []
+Ladder.sZX <- []
+Ladder.sZY <- []
+Ladder.sZZ <- []
+Ladder.sep_pos <- [Ladder.runX, Ladder.run_append]
+Ladder.sep_side <- [Ladder.runX, Ladder.runX_side, Ladder.run_append, Ladder.sZY]
+Ladder.separate <- [Ladder.sYZ, Ladder.sZZ, Ladder.sep_pos, Ladder.sep_side]
+OneBit.cnt_mono <- []
+OneBit.cnt_or_le <- []
+OneBit.cnt_split <- [RankCount.cnt_congr, RankCount.cnt_or]
+OneBit.cnt_true <- []
+OneBit.inP_shift <- [OneBit.sp_xor_right]
+OneBit.lower_bound <- [Comparison.B_symm, Comparison.perp_perp_span, Comparison.zero_of_perp, OneBit.cnt_mono, OneBit.perp_count, OneBit.space_nondeg, OneBit.spanB_sum, OneBit.span_count, OneBit.sumList_val]
+OneBit.nil_of <- []
+OneBit.one_bit_witness <- [Comparison.detect_fails, Comparison.detect_works, OneBit.lower_bound, OneBit.xmarks_count, OneBit.xmarks_lag, OneBit.xmarks_len, OneBit.xmarks_silent]
+OneBit.perp_count <- [OneBit.cnt_split, OneBit.cnt_true, OneBit.inP_shift, OneBit.sp_xor_right, RankCount.cnt_congr, RankCount.cnt_translate, RankCount.cnt_zero]
+OneBit.sp_nondeg <- [OneBit.nil_of, OneBit.sp_zeros, OneBit.two_cons]
+OneBit.sp_self <- [OneBit.nil_of, OneBit.two_cons]
+OneBit.sp_symm <- [OneBit.nil_of, OneBit.two_cons]
+OneBit.sp_xor_right <- [OneBit.nil_of, OneBit.two_cons]
+OneBit.sp_zeros <- [OneBit.nil_of, OneBit.two_cons]
+OneBit.sp_zeros_left <- [OneBit.sp_symm, OneBit.sp_zeros]
+OneBit.space_nondeg <- [OneBit.sp_nondeg, OneBit.sp_symm]
+OneBit.spanB_add <- [RankCount.xorL_assoc, RankCount.xorL_comm, RankCount.xorL_length, RankCount.xorL_self, RankCount.xorL_swap4, RankCount.zeros_xorL']
+OneBit.spanB_mem <- [OneBit.spanB_zero, RankCount.xorL_self]
+OneBit.spanB_sum <- [OneBit.spanB_add, OneBit.spanB_mem, OneBit.spanB_zero, OneBit.sumL_length]
+OneBit.spanB_zero <- []
+OneBit.span_count <- [OneBit.cnt_or_le, RankCount.cnt_single, RankCount.cnt_translate]
+OneBit.sumL_length <- [RankCount.xorL_length]
+OneBit.sumList_val <- []
+OneBit.two_cons <- []
+OneBit.xmarks_count <- []
+OneBit.xmarks_lag <- [OneBit.nil_of, OneBit.sp_zeros_left, OneBit.two_cons]
+OneBit.xmarks_len <- []
+OneBit.xmarks_silent <- [OneBit.sp_self, OneBit.sp_zeros, OneBit.sp_zeros_left, OneBit.xmarks_len]
+P_xor <- [xs_xor]
+P_zero <- [xs_zero]
+PriceCheck.braid_in_place <- [Comparison.T_invol]
+PriceCheck.turn_in_place <- [Comparison.T_invol]
+PriceCheck2.produce_not_affine <- []
+PriceCheck2.produce_not_in_place <- []
+Prices.extra_bit_suffices <- []
+Prices.other_free <- []
+Prices.rev2_affine <- [Prices.table_core, Prices.table_eq]
+Prices.rev2_no_change <- [Prices.rev2_affine]
+Prices.table_core <- []
+Prices.table_eq <- []
+ProdCo.cx_eq <- []
+ProdCo.two_triples <- []
+ProducePrice.no_register <- [ProducePrice.pigeon, ProducePrice.pts_dist, ProducePrice.pts_zero]
+ProducePrice.pigeon <- []
+ProducePrice.produce_needs_register <- [ProducePrice.no_register]
+ProducePrice.pts_dist <- []
+ProducePrice.pts_zero <- []
+Rank8.mixed_cross <- []
+Rank8.no_uniform_involutive_receipt <- []
+Rank8.square <- []
+Rank8.uniform_refinements <- []
+RankCount.apply_length <- [RankCount.xorL_length]
+RankCount.apply_xor <- [RankCount.apply_length, RankCount.sel_xor, RankCount.xorL_self, RankCount.xorL_swap4]
+RankCount.cnt_congr <- []
+RankCount.cnt_or <- []
+RankCount.cnt_pos <- []
+RankCount.cnt_pos_of <- []
+RankCount.cnt_single <- [RankCount.cnt_congr, RankCount.cnt_zero]
+RankCount.cnt_translate <- []
+RankCount.cnt_zero <- []
+RankCount.inIm_iff <- [RankCount.cnt_pos, RankCount.cnt_pos_of]
+RankCount.index_formula <- [RankCount.rank_count]
+RankCount.rank_count <- [RankCount.apply_length, RankCount.apply_xor, RankCount.cnt_congr, RankCount.cnt_or, RankCount.cnt_single, RankCount.cnt_translate, RankCount.cnt_zero, RankCount.inIm_iff, RankCount.xorL_assoc, RankCount.xorL_cancel, RankCount.xorL_comm, RankCount.xorL_eq_iff, RankCount.xorL_length, RankCount.xorL_self, RankCount.xorL_zeros', RankCount.zeros_xorL']
+RankCount.sel_xor <- [RankCount.xorL_self, RankCount.xorL_zeros, RankCount.zeros_xorL]
+RankCount.xorL_assoc <- []
+RankCount.xorL_cancel <- [RankCount.xorL_assoc, RankCount.xorL_self, RankCount.zeros_xorL]
+RankCount.xorL_comm <- []
+RankCount.xorL_eq_iff <- [RankCount.xorL_assoc, RankCount.xorL_self, RankCount.zeros_xorL]
+RankCount.xorL_length <- []
+RankCount.xorL_self <- []
+RankCount.xorL_swap4 <- [RankCount.xorL_assoc, RankCount.xorL_comm, RankCount.xorL_length]
+RankCount.xorL_zeros <- []
+RankCount.xorL_zeros' <- [RankCount.xorL_zeros]
+RankCount.zeros_xorL <- [RankCount.xorL_comm, RankCount.xorL_zeros]
+RankCount.zeros_xorL' <- [RankCount.zeros_xorL]
+Realize.bitOf_fb <- []
+Realize.block_colour <- [Realize.bitOf_fb, Realize.chainB_iff, Realize.chain_colour, Realize.getD_range_map, Realize.test_small, Realize.tsearch_ok]
+Realize.block_forced <- [Realize.chainB_iff, Realize.chain_forced, Realize.test_forced, SwitchSAT.proper_append]
+Realize.blocks_colour <- [Realize.block_colour]
+Realize.blocks_forced <- [Realize.block_forced, SwitchSAT.proper_append]
+Realize.bool_of <- []
+Realize.chainB_iff <- []
+Realize.chain_colour <- [Realize.chainB_iff, Realize.corners_ok]
+Realize.chain_forced <- [Realize.bool_of, SwitchSAT.proper_append, SwitchSAT.tri_ok]
+Realize.corners_ok <- []
+Realize.getD_range_map <- []
+Realize.mem_pats <- [SwitchSAT.mem_allF]
+Realize.okE_congr <- []
+Realize.only_invariant <- []
+Realize.pat_ext <- []
+Realize.pats_len <- []
+Realize.realize <- [Realize.blocks_colour, Realize.blocks_forced, Realize.mem_pats, Realize.pat_ext, Realize.pats_len, Realize.relab_inj, Realize.relab_vals, SwitchSAT.proper_append]
+Realize.relab_inj <- []
+Realize.relab_vals <- []
+Realize.test_forced <- [Realize.okE_congr, Realize.test_ok, Realize.test_small, SwitchSAT.mem_allF]
+Realize.test_ok <- []
+Realize.test_small <- []
+Realize.tsearch_ok <- []
+RecordBits.oneBit <- []
+RecordBits.pattern_occurs <- []
+RecordBits.relation_ref <- []
+RecordBits.relative_iff <- []
+Release.alphabet_iff <- [Release.legal_const]
+Release.legal_const <- []
+Release.message_exists_iff <- [Release.legal_const]
+ResetLifetime.U0_inj <- []
+ResetLifetime.U0_maps <- []
+ResetLifetime.U0_sharp <- [ResetLifetime.U0_survives, ResetLifetime.count_below]
+ResetLifetime.U0_survives <- []
+ResetLifetime.count_below <- []
+ResetLifetime.filter_true_len <- []
+ResetLifetime.halving <- [ResetLifetime.nodup_map_on, nodup_append_of, nodup_length_le]
+ResetLifetime.lifetime <- [ResetLifetime.filter_true_len, ResetLifetime.halving]
+ResetLifetime.nodup_map_on <- []
+SignedComm.comm_is_interaction <- [sdot_comm, sdot_xor_left, sdot_xor_right, xs_zero]
+SignedComm.commute <- []
+SignedComm.f9_product <- []
+SmallRules.conflict_false <- []
+SmallRules.facts4 <- []
+SmallRules.facts5 <- []
+SmallRules.no_merge_of <- []
+SmallRules.no_merge_refuted <- [SmallRules.conflict_false]
+SmallRules.no_merge_small <- [SmallRules.facts4, SmallRules.facts5, SmallRules.no_merge_refuted]
+SwitchSAT.clause_forced <- [SwitchSAT.tri_ok, SwitchSAT.two_valued]
+SwitchSAT.clause_ok <- []
+SwitchSAT.clauses_forced <- [SwitchSAT.clause_forced, SwitchSAT.proper_append]
+SwitchSAT.col_lit <- [SwitchSAT.col_x, SwitchSAT.col_xb]
+SwitchSAT.col_small <- []
+SwitchSAT.col_x <- []
+SwitchSAT.col_xb <- []
+SwitchSAT.construct <- [SwitchSAT.col_small, SwitchSAT.col_x, SwitchSAT.col_xb, SwitchSAT.region]
+SwitchSAT.edge_counts <- []
+SwitchSAT.forced_false_iff <- [SwitchSAT.switch_true]
+SwitchSAT.forced_sat <- [SwitchSAT.clauses_forced, SwitchSAT.two_valued, SwitchSAT.var_mem]
+SwitchSAT.local_ok <- []
+SwitchSAT.mem_allF <- []
+SwitchSAT.proper_append <- []
+SwitchSAT.region <- [SwitchSAT.col_lit, SwitchSAT.col_small, SwitchSAT.local_ok]
+SwitchSAT.switch_false <- [SwitchSAT.construct]
+SwitchSAT.switch_true <- [SwitchSAT.construct, SwitchSAT.forced_sat]
+SwitchSAT.tri_core <- []
+SwitchSAT.tri_ok <- [SwitchSAT.mem_allF, SwitchSAT.tri_core]
+SwitchSAT.two_valued <- []
+SwitchSAT.var_mem <- []
+TurnGraph.turn_comm <- []
+Types.app_inj <- [Types.swapN_inj]
+Types.bit_fusion_is_xor <- []
+Types.pattern_is_invariant <- [Types.swapN_inj]
+Types.rename_invariant_iff_pattern <- [Types.app_inj]
+Types.self_cancel_exponent_two <- []
+Types.swapN_inj <- [Types.swapN_invol]
+Types.swapN_invol <- []
+Walk.sum_append <- []
+Walk.sum_cut <- []
+Walk.sum_reverse <- [Walk.sum_append]
+aff_comp <- [xs_map]
+aff_mono <- []
+aff_trans <- [aff_xor]
+aff_xor <- [xs_append]
+allAssign_cover <- []
+allAssign_ext <- [allAssign_off]
+allAssign_len <- []
+allAssign_mem_of <- [allAssign_cover, allAssign_off]
+allAssign_nodup <- [allAssign_off, nodup_app, nodup_map_on, nodup_single]
+allAssign_off <- []
+allBL_len <- []
+alt_prod <- [isum_append, isum_congr, isum_mul]
+anc_const <- [bent_spec, block_token, pblk_mem]
+anc_exists <- [bent_self, exists_spath, gb_tok_mem, path_through_entrance, pblk_mem, pblk_root]
+anc_meets <- [pblk_mem]
+anc_par_inv <- []
+anc_unique <- []
+anchor_move_threshold <- [common_observation_iff]
+and_collapses <- [bool_ne]
+and_curve <- [cubeL_len, cubeL_nodup, mem_aff, odd_cube_bound, raw_aff, raw_x, raw_y]
+and_xs <- []
+arrival_least_is_1_2 <- []
+bdeg_two <- [mem_blocksL, two_le_of_ne]
+bent_self <- [bent_uniq]
+bent_spec <- [block_entrance]
+bent_uniq <- [bent_spec]
+blk_swap <- [JBlocks.adj_mem, JBlocks.ent_self, JBlocks.tok_mem]
+block_cut_or_all <- [bdeg_two, block_leaves, cut_iff, lastV_mem]
+block_entrance <- [brel_symm, brel_trans, canon_eq, chn_prefix, chn_split, chn_suffix, chn_walk, exists_spath, first_hit, gb_ent_self, gblk_path, gmem_of_edge, lastV_mem, lastV_of_split, lastV_split', nodup_app, path_in_class, spath_adj, split_last_eq, two_paths]
+block_leaves <- [gmem_of_edge]
+block_token <- [bent_spec]
+bmul_E00_off <- [edgeCol_val, xs_zero]
+bmul_E11_off <- [edgeCol_val, xs_zero]
+bmul_xor <- [xs_congr, xs_xor]
+bnm_absorb <- [bnm_one, bnm_succ, bnm_zero_right]
+bnm_big <- [bnm_succ]
+bnm_down <- [bnm_step]
+bnm_mid <- [bnm_down, bnm_up]
+bnm_one <- [bnm_succ, bnm_zero_right]
+bnm_step <- [bnm_absorb, bnm_one, bnm_zero_right]
+bnm_succ <- []
+bnm_up <- [bnm_step]
+bnm_zero_right <- []
+bool_ne <- []
+bounded_futures <- [cls_le_length, cls_pos, cls_strict, eqk_mono_le, eqk_refl, eqk_stable, eqk_symm, eqk_trans]
+bounded_futures_words <- [bounded_futures, eqk_words]
+brel_refl <- []
+brel_samee <- [oncyc_samee, samee_trans]
+brel_symm <- [oncyc_symm, samee_symm]
+brel_trans <- [oncyc_samee, oncyc_symm, oncyc_trans, samee_symm, samee_trans]
+build_comp <- [aff_comp]
+build_factor <- [mem_aff, raw_x, raw_y]
+build_join <- [build_mono, build_retarget, build_then]
+build_le <- [build_succ]
+build_mono <- [aff_mono]
+build_retarget <- [aff_mono, aff_trans]
+build_sinc <- [build_factor, build_mono, build_retarget, build_then, mem_aff, raw_mono, raw_x, raw_y, sinc_succ]
+build_succ <- [build_mono]
+build_then <- [aff_mono, aff_trans, build_mono]
+cancel_complete <- [fredholm, fredholm_exclusive]
+cancel_mul_mod <- []
+cancel_pair <- [dot_indicator, dot_xor_left]
+canon_adj <- [canon_mem, jadj_of_mem]
+canon_canon <- [brel_symm, canon_adj, canon_eq, canon_rel]
+canon_eq <- [brel_symm, brel_trans, canon_spec]
+canon_mem <- [canon_spec]
+canon_rel <- [canon_spec]
+canon_spec <- []
+cap_mono_le <- [cap_step_mono]
+cap_mono_menu <- [foldr_max_ge, sum_le_sum]
+cap_pos <- []
+cap_step_mono <- [foldr_max_mono, sum_le_sum]
+capacity_attained <- [cap_mono_le, cap_pos, extend_injection, length_catMap, length_filterMap_all, mem_catMap, nodup_catMap, nodup_filterMap_inj, nodup_map_on, sigma_bound, sigma_inj]
+capacity_exact <- [capacity_attained, capacity_lower_bound]
+capacity_lists <- [length_catMap, max_candidates, mem_catMap, nodup_catMap, nodup_map_inj, nodup_single, reach_step, sum_le_sum]
+capacity_lower_bound <- [capacity_lists, length_catMap, nodup_catMap, nodup_length_le, sum_le_sum]
+cast_sum_map <- []
+cell_code <- [code_facts, dg_lt, dm, hb_lt, tri_code]
+cf_complete <- [CF.lift_eval, ext_restrict, ext_zero]
+chn_prefix <- []
+chn_reverse <- [chn_split, jadj_symm]
+chn_split <- []
+chn_suffix <- [chn_tail]
+chn_tail <- []
+chn_walk <- []
+cls_le_length <- []
+cls_mono <- []
+cls_pos <- []
+cls_strict <- [cls_mono]
+code_facts <- []
+code_value <- [horner_shift, rt_period]
+coef_spec <- []
+combos_len <- []
+common_field <- []
+common_observation_iff <- [hd_midpoint, hd_symm, hd_triangle]
+complete_graph_constant <- [xs_congr, xs_const, xs_remove]
+complete_graph_even <- [dot_indicator, dot_xor_left, transfer_witness]
+complete_graph_odd <- [dot_indicator, dot_xor_left, inspan_of_combination]
+concat_inj <- []
+conflicting_changes <- []
+conn_symm <- []
+conn_trans <- []
+cons2_append_pair <- [cons2_cons, cons2_short]
+cons2_chn <- [chn_split]
+cons2_cons <- []
+cons2_infix <- []
+cons2_lastV <- []
+cons2_mem <- []
+cons2_of_mem <- []
+cons2_reverse <- []
+cons2_short <- []
+conservation <- [run_prefix]
+const_fw <- [tok_fw]
+const_pb <- [tok_pb]
+const_walk_pb <- [const_pb]
+convex_is_difference <- []
+cotransitivity <- [conflicting_changes]
+count_by_key <- [sum_add_map, sum_ind, sum_map_zero]
+count_fail_iff <- [nodup_length_le]
+count_inv <- [nodup_length_le, nodup_map_on]
+count_needed <- [cap_mono_le, filter_range_lt, hor_iff, length_filter_catMap]
+count_rename <- [nodup_length_le, nodup_map_on]
+count_weight <- [bnm_succ, bnm_zero_right]
+coupled_margin <- [dot_xor_left, filter_length_lt_of_sub, margin_fredholm, walk_const, xs_zero]
+cover_lower <- [count_by_key, dedupL_len, dedupL_mem, dedupL_nodup, nodup_length_le, sum_add_map, sum_const_mul, sum_ite_one, sum_le_sum]
+cover_of_identifies <- [pow3_lt, spike_bounds, spike_cell]
+cover_upper <- [filter_compl_len, nodup_length_le, pmatching_ends]
+covers_iff_no_free_fibre <- []
+crep_eq <- [conn_symm, conn_trans]
+crep_spec <- []
+cubeL_len <- []
+cubeL_mem <- []
+cubeL_nodup <- [cubeL_mem]
+cube_collision <- [allAssign_len, allAssign_nodup, allBL_len, mem_allBL, nodup_length_le, nodup_map_on]
+cube_even <- [allAssign_nodup, build_comp, cube_even_zero, filter_ne_length, isaff_congr, isaff_const, isaff_of_aff, jupd_mem, mem_allAssign_iff, subst_aff, xs_append, xs_congr, xs_congr_mem, xs_invol, xs_map, xs_same_members, xs_split_at, xs_zero]
+cube_even_zero <- [allAssign_nodup, cube_collision, mem_allAssign_iff, xs_congr, xs_pair_zero, xs_xor]
+cut_iff <- [cut_of_two_blocks, two_blocks_of_cut]
+cut_of_two_blocks <- [brel_samee, canon_eq, chn_split, chn_walk, jadj_symm, nodup_blocksL, pair_eq, walk_to_path_sub]
+cyc_edges_at <- [concat_inj, lastV_append, last_of_suffix]
+cyc_first_edge <- [cyc_rev, cyc_rot_first]
+cyc_rev <- [chn_reverse, cons2_reverse, nodup_rev]
+cyc_rot1 <- [chn_split, cons2_append_pair, cons2_cons, nodup_rot]
+cyc_rot_first <- [cyc_rot1]
+cyc_start <- [cons2_of_mem, cyc_rot_first]
+cycle_parity <- [Walk.sum_append, Walk.sum_cut, Walk.sum_reverse]
+cycle_parity_general <- [Walk.sum_append, Walk.sum_cut, Walk.sum_reverse, walk_cast_sum]
+decomp <- [nz_mem, nz_nodup, vsumL_at, xs_congr, xs_congr_mem, xs_filter, xs_ind', xs_split_at]
+dedupL_len <- []
+dedupL_mem <- []
+dedupL_nodup <- [dedupL_mem]
+derive_with_one <- [cf_complete]
+derive_without_one <- [CF.eval_zero, cf_complete]
+descent_count <- [allAssign_mem_of, allAssign_nodup, allAssign_off, count_by_key, filter_len_mono, filter_ne_len, free_count, jequiv_append, jequiv_shift, jequiv_trans, jequiv_xbit, junction_fibre, junction_position, length_catMap, mem_catMap, nodup_catMap, nodup_length_le, nodup_map_on, pow2_eq, rS_incl_excl, sum_const_mul]
+descent_count_any <- [allAssign_mem_of, allAssign_nodup, allAssign_off, descent_count, joinrec_shift, nodup_length_le, nodup_map_on]
+determinable_closed <- []
+dg_lt <- []
+digit_eq <- []
+div_lit <- [dm]
+dm <- []
+dot_comm <- []
+dot_congr' <- [xs_congr]
+dot_edgeCol <- [dot_comm, dot_indicator, dot_xor_left]
+dot_form_ok <- [xs_congr, xs_invol, xs_xor]
+dot_indicator <- [xs_zero]
+dot_split <- [dot_indicator, dot_xor_left]
+dot_xor_left <- [xs_xor]
+dot_xor_right <- [xs_xor]
+drun_append <- []
+ds_append <- []
+dstep <- []
+ecns_symm <- []
+edgeCol_val <- []
+envelope_bound <- [allAssign_mem_of, bnm_mid, count_rename, count_weight, nodup_length_le, nodup_map_on, nz_mem, nz_nodup, nz_succ, weight_split]
+envelope_bound0 <- [allAssign_mem_of, count_rename, count_weight, nodup_length_le]
+eqk_mono_le <- []
+eqk_refl <- []
+eqk_stable <- []
+eqk_symm <- []
+eqk_trans <- []
+eqk_words <- []
+even_plus <- [xs_xor]
+even_vsumL <- [even_plus, even_wire, even_zero]
+even_wire <- [xs_ind, xs_xor]
+even_zero <- [xs_zero]
+exists_max_nat <- []
+exists_spath <- [walk_to_path]
+ext_restrict <- []
+ext_zero <- []
+extend_injection <- [filter_compl_len, getD_inj, getD_irrel, getD_mem, nodup_length_le, nodup_map_on, pos_inj, pos_lt]
+facts_n <- [pow3_odd_mod4]
+fifteen_fail <- [single_orbit]
+filter_compl_len <- []
+filter_invol <- [nodup_length_le, nodup_map_on]
+filter_len_mono <- []
+filter_length_lt_of_sub <- []
+filter_ne_len <- [filter_succ]
+filter_ne_length <- [filter_compl_len, nodup_length_le, nodup_single]
+filter_range_lt <- []
+filter_split <- []
+filter_succ <- []
+first_hit <- []
+first_step <- [dstep, jinv_run, read_now]
+fold_inv <- []
+foldr_map_xs <- []
+foldr_max_ge <- []
+foldr_max_mono <- []
+four_name_raw <- [Comparison.four_name_theorem, profile_span, single_pairing]
+four_profiles <- []
+fredholm <- [dot_indicator, dot_xor_left, dot_xor_right]
+fredholm_exclusive <- [dot_xor_right, xs_zero]
+free_count <- [anc_meets, filter_compl_len, mem_blocksL, nodup_blocksL, nodup_length_le, nodup_map_on, nonroot_count, rootOf_self, rootOf_spec, seen_count, sum_filter_ite, sum_sub_one, tokR_spec, two_le_bsize]
+fusion_forced <- [and_collapses, bool_ne]
+fusion_xor_works <- []
+gb_adj_mem <- [gblk_path, gmem_of_edge, spath_pair]
+gb_cyc <- [brel_symm, brel_trans, canon_rel, chn_prefix, chn_walk, cons2_chn, cons2_mem, cons2_of_mem, cyc_first_edge, cyc_rot1, ecns_symm, gb_ent_self, gblk_path, mem_closed, spath_pair]
+gb_ent_keep <- [chn_suffix, chn_walk, exists_spath, gblk_path, jadj_symm, lastV_split']
+gb_ent_self <- [brel_symm, brel_trans, canon_eq, gblk_path, path_in_class]
+gb_meet <- [gb_ent_self]
+gb_nbr <- [jadj_symm]
+gb_tok_mem <- [exists_spath, gblk_path, gmem_of_edge, spath_adj]
+gblk_path <- [canon_eq, spath_adj, two_paths]
+getD_inj <- [getD_mem]
+getD_irrel <- []
+getD_mem <- []
+getD_pos <- []
+gmem_of_edge <- [brel_symm, canon_adj, canon_canon, canon_rel]
+hb_lt <- []
+hd_midpoint <- []
+hd_symm <- []
+hd_triangle <- []
+head_mem_part <- []
+horNum_inj <- [filter_len_mono, horNum_lt, pos_inj]
+horNum_lt <- [filter_len_mono, filter_split, pos_lt]
+hor_iff <- [cap_mono_le, count_fail_iff]
+horner_congr <- []
+horner_diff <- [horner_congr]
+horner_shift <- [code_facts, rt_lt, tri_code]
+ideal_difference_convex <- []
+identifies_of_cover <- [A_mod4, cell_code, code_facts, code_value, dg_lt, digit_eq, facts_n, hb_lt, horner_congr, horner_diff, mod_two, pow3_mod4, rt_lt, rt_mod, rt_period, rt_same]
+incl_excl_bool <- [alt_prod, isum_congr]
+inspan_combos <- []
+inspan_iff <- [xs_congr_mem]
+inspan_of_combination <- []
+installed_minimum <- [cover_lower, cover_upper, ds_append, exists_max_nat, minimum_placement, nodup_length_le, pmatching_ends, walk_first_nbr]
+isaff_congr <- []
+isaff_const <- [xs_zero]
+isaff_of_aff <- [isaff_xor, xs_zero]
+isaff_xor <- [xs_congr, xs_xor]
+isum_add <- []
+isum_append <- []
+isum_congr <- []
+isum_mul <- []
+isum_swap <- [isum_add, isum_zero]
+isum_zero <- []
+ite_cast <- []
+jadj_of_mem <- []
+jadj_symm <- []
+jequiv_append <- []
+jequiv_refl <- []
+jequiv_shift <- [junction_reduction]
+jequiv_step <- []
+jequiv_symm <- []
+jequiv_trans <- []
+jequiv_xbit <- [junction_collision, junction_reduction]
+jinv_run <- [drun_append]
+joinrec_shift <- [jequiv_shift, junction_position]
+joint_outcomes_coarsest <- []
+junction_classes <- [junction_exact, junction_position]
+junction_collision <- [JBlocks.tok_mem, const_fw]
+junction_count <- [allAssign_cover, allAssign_ext, allAssign_len, allAssign_nodup, allAssign_off, anc_meets, free_count, junction_groups, junction_position, length_catMap, mem_catMap, nodup_catMap, nodup_map_on, rootOf_self, rootOf_spec, sum_const_mul, tokR_spec]
+junction_exact <- [junction_collision, junction_reduction, junction_seen]
+junction_exact_graph <- [junction_exact]
+junction_fibre <- [allAssign_len, allAssign_mem_of, allAssign_nodup, allAssign_off, filter_compl_len, filter_ne_len, free_count, junction_groups, nodup_length_le, nodup_map_on, ref_spec]
+junction_fibre_states <- [allAssign_cover, allAssign_mem_of, allAssign_nodup, allAssign_off, filter_compl_len, junction_fibre, junction_groups, nodup_length_le, nodup_map_on, two_le_of_ne]
+junction_groups <- [anc_const, block_token, gb_adj_mem, gb_tok_mem, junction_exact, rootOf_spec, same_root_link]
+junction_no_cut <- [junction_exact, walk_first_nbr]
+junction_position <- [jadj_symm, walk_enter, walk_first_nbr]
+junction_reduction <- [transport_difference]
+junction_seen <- [const_walk_pb, jinv_run, pos_core, walk_word]
+jupd_mem <- [mem_allAssign_iff]
+lap_core <- [first_step, jinv_run, lap_shift, lap_word]
+lap_off <- [walkPat_off]
+lap_shift <- [nodup_last_not_mem, walk_shift]
+lap_word <- [drun_append, dstep, lastV_append, walk_word]
+lastV_append <- []
+lastV_concat <- []
+lastV_cons_eq <- [lastV_append]
+lastV_mem <- []
+lastV_of_split <- [lastV_split']
+lastV_split' <- []
+last_of_suffix <- [concat_inj]
+le_sum_of_mem' <- []
+legal_const_on_forced <- []
+length_catMap <- []
+length_filterMap_all <- []
+length_filter_catMap <- []
+lex_least_is_0_3 <- []
+link_pblk <- [bent_self, bent_uniq]
+link_same_root <- [anc_par_inv, anc_unique, link_pblk]
+margin_dimension <- [allAssign_len, allAssign_mem_of, allAssign_nodup, count_by_key, coupled_margin, inspan_iff, pow2_eq, sols_translate, solvable_count, sum_const_mul, sum_filter_ite, xs_congr_mem]
+margin_fredholm <- [dot_edgeCol, fredholm, fredholm_exclusive]
+matching_ends <- [nodup_app, nodup_map_on]
+matching_le <- [matching_ends, nodup_length_le]
+max_candidates <- []
+mem_aff <- []
+mem_allAssign_iff <- [allAssign_mem_of, allAssign_off]
+mem_allBL <- []
+mem_blocksL <- [canon_mem, gmem_of_edge, jadj_of_mem]
+mem_catMap <- []
+mem_closed <- []
+mem_srcList <- [mem_catMap]
+merge_core <- [brel_samee, chn_prefix, chn_reverse, chn_suffix, cons2_reverse, first_hit, last_of_suffix, nodup_infix, nodup_rev, splice_cycle]
+minimum_placement <- [bdeg_two, bent_self, bent_spec, block_cut_or_all, block_token, cut_iff, gb_tok_mem, junction_groups, junction_position, pblk_mem, rootOf_self, rootOf_spec, two_blocks_at]
+missed_count <- [filter_compl_len]
+mod_two <- []
+no_finite_machine_forever <- [cap_mono_menu, capacity_lower_bound, noninjective_misses, repeated_erasure, sum_le_sum]
+no_square_on_two <- []
+nodup_app <- []
+nodup_append_of <- []
+nodup_blocksL <- []
+nodup_catMap <- [mem_catMap, nodup_append_of]
+nodup_filterMap_inj <- []
+nodup_infix <- [nodup_app]
+nodup_last_not_mem <- []
+nodup_length_le <- []
+nodup_map_inj <- []
+nodup_map_on <- []
+nodup_replace <- [nodup_app]
+nodup_rev <- [nodup_app, nodup_single]
+nodup_rot <- [nodup_app, nodup_single]
+nodup_single <- []
+nodup_srcList <- [nodup_catMap, nodup_map_on]
+nodup_unrot <- [nodup_app]
+noninjective_misses <- [regroup, sum_const_one, sum_ge_succ, two_le_length]
+nonroot_count <- [bent_spec, count_by_key, filter_succ, link_pblk, mem_blocksL, nodup_blocksL, pblk_mem]
+not_nodup_split <- []
+nz_mem <- []
+nz_nodup <- []
+nz_succ <- []
+odd_cube_bound <- [build_comp, cube_even, xs_congr]
+oncyc_samee <- [samee_ecns]
+oncyc_symm <- []
+oncyc_trans <- [brel_samee, cons2_cons, cons2_mem, cyc_first_edge, head_mem_part, last_of_suffix, merge_core, nodup_rot, oncyc_samee, oncyc_symm, pair_eq]
+one_bit_witness <- [two_L, witness_lower, witness_upper]
+only_the_diagonals <- []
+out_block <- [JBlocks.cyc, JBlocks.nbr, first_step, jadj_symm, lap_core, lap_off, split_last]
+pair_eq <- []
+panel_one <- [build_retarget]
+panel_threshold <- [build_le]
+parity_forced <- [Walk.sum_cut]
+parity_freedom <- [Walk.sum_cut]
+path_in_class <- [chn_prefix, chn_walk, cons2_lastV, cons2_mem, cyc_start, jadj_symm, mem_closed, nodup_single, pair_eq]
+path_through_entrance <- [bent_spec, bent_uniq, chn_prefix, chn_walk, concat_inj, first_hit, gb_tok_mem, gblk_path, gmem_of_edge, lastV_mem, spath_adj]
+pblk_mem <- [gb_tok_mem, gmem_of_edge, jadj_of_mem, walk_first_nbr]
+pblk_root <- [bent_self, pblk_mem]
+perp_half <- [allAssign_mem_of, allAssign_nodup, filter_compl_len, nodup_length_le, nodup_map_on, sB_add_left]
+perp_perp_iff_covers <- []
+perp_size <- [allAssign_len, perp_half]
+placement_lower <- [count_by_key, dedupL_len, dedupL_mem, dedupL_nodup, minimum_placement, nodup_length_le, sum_add_map, sum_const_mul, sum_ite_one, sum_le_sum]
+placement_minimum <- [exists_max_nat, matching_le, placement_lower, placement_upper]
+placement_upper <- [filter_compl_len, matching_ends, matching_le, minimum_placement, nodup_length_le, walk_first_nbr]
+pmatching_ends <- [nodup_app, nodup_map_on]
+pos_core <- [JBlocks.tok_mem, dstep, jinv_run, out_block, same_block]
+pos_inj <- [getD_pos]
+pos_lt <- []
+pow2_eq <- []
+pow3_lt <- []
+pow3_mod4 <- []
+pow3_odd_mod4 <- []
+pred_le_cap <- [foldr_max_ge]
+profile_even_rank <- [Comparison.even_rank, coef_spec, dot_indicator, foldr_map_xs, profile_separating, profile_sumList_val, xs_filter]
+profile_separating <- [Bform_rep, dot_indicator]
+profile_span <- [coef_spec, foldr_map_xs, profile_sumList_val, single_val, xs_filter]
+profile_sumList_val <- []
+quarter_turn_unique <- []
+rS_cut <- [cut_iff]
+rS_family <- [cast_sum_map, incl_excl_bool, isum_add, isum_congr, isum_mul, isum_swap, ite_cast, rS_ind]
+rS_incl_excl <- [ds_append, rS_ind, sum_add_map]
+rS_ind <- [sum_filter_ite]
+rS_submodular <- [ds_append, rS_ind, sum_add_map, sum_le_sum]
+raw_aff <- [cubeL_nodup, dot_indicator]
+raw_mono <- [cubeL_mem]
+raw_x <- [cubeL_mem]
+raw_y <- [cubeL_mem]
+reach_mono <- []
+reach_step <- []
+read_now <- []
+readings_split <- []
+records_commute <- [junction_reduction]
+recovery_iff_constant_on_fibres <- []
+ref_spec <- [anc_meets, rootOf_self, rootOf_spec, tokR_spec]
+regroup <- [sum_filter_ite, sum_point, sum_swap]
+release_alphabet <- [legal_const_on_forced]
+release_theorem <- [legal_const_on_forced]
+repair_alphabet <- []
+repair_criterion <- []
+repeated_erasure <- [cap_pos, le_sum_of_mem', regroup, sum_add_map, sum_const_one, sum_ite_one]
+repeated_erasure_exact <- [capacity_exact, repeated_erasure]
+rev_lastV <- [lastV_concat]
+reversible_quotient_iff <- []
+rho_pos <- [cancel_mul_mod]
+rootOf_self <- [anc_unique, rootOf_spec]
+rootOf_spec <- [anc_exists, anc_unique]
+rt_lt <- []
+rt_mod <- [rt_period]
+rt_period <- [rt_pow]
+rt_pos <- [cancel_mul_mod, rt_lt]
+rt_pow <- []
+rt_same <- []
+run_prefix <- []
+sB_add_left <- [xs_congr, xs_xor]
+sB_add_right <- [sB_add_left, sB_symm]
+sB_self <- [count_inv, filter_compl_len, xs_count]
+sB_symm <- [xs_congr, xs_reindex]
+sB_unit <- [dot_indicator]
+sSum_split <- [edgeCol_val, xs_and_const, xs_congr_mem, xs_split3, xs_zero]
+same_block <- [JBlocks.cyc, first_step, jadj_symm, lap_core, lap_shift, nodup_last_not_mem, split_last]
+same_futures_step <- []
+same_root_link <- [link_same_root, rootOf_spec]
+samee_ecns <- [ecns_symm]
+samee_symm <- []
+samee_trans <- []
+sdot_comm <- [xs_congr]
+sdot_xor_left <- [xs_congr, xs_xor]
+sdot_xor_right <- [xs_congr, xs_xor]
+seen_count <- [count_by_key, gb_tok_mem, mem_blocksL, nodup_blocksL, token_count]
+shared_sign <- [Comparison.B_add_left, Comparison.partner_characterization, Comparison.witness_exists]
+sigma_bound <- [cap_mono_le, count_needed, horNum_lt, hor_iff, mem_srcList, pred_le_cap]
+sigma_inj <- [horNum_inj, mem_srcList]
+simultaneous_descent <- [jequiv_refl, jequiv_step, jequiv_symm, jequiv_trans, junction_position, records_commute]
+sinc_curve <- [sinc_lower, sinc_upper]
+sinc_local <- [sinc_succ]
+sinc_lower <- [cubeL_len, cubeL_nodup, odd_cube_bound, raw_aff, sinc_odd]
+sinc_odd <- [sinc_local, sinc_succ, xs_and_const, xs_append, xs_congr, xs_map]
+sinc_succ <- []
+sinc_upper <- [build_factor, build_join, build_mono, build_sinc, mem_aff, raw_mono, raw_x, raw_y, readings_split, sinc_succ]
+single_orbit <- [cover_of_identifies, identifies_of_cover]
+single_pairing <- [Bform_rep, dot_indicator, single_val]
+single_val <- [dot_indicator]
+sols_translate <- [allAssign_mem_of, allAssign_nodup, allAssign_off, bmul_xor, nodup_length_le, nodup_map_on]
+solvable_count <- [allAssign_len, allAssign_mem_of, allAssign_nodup, allAssign_off, conn_symm, conn_trans, crep_eq, crep_spec, dot_congr', dot_split, filter_compl_len, nodup_length_le, nodup_map_on, xs_congr]
+spath_adj <- [chn_walk, cons2_chn, cons2_lastV]
+spath_pair <- [nodup_single]
+spike_bounds <- [facts_n, pow3_lt, pow3_mod4]
+spike_cell <- [cell_code, facts_n, mod_two, rt_lt, spike_seq]
+spike_orbit <- [code_facts, facts_n, rt_period, rt_pow, spike_bounds, spike_seq]
+spike_orbit_criterion <- [spike_cell]
+spike_seq <- [code_facts, dm, facts_n, pow3_lt, pow3_mod4, rt_lt, succ_mod, tri_code]
+splice_cycle <- [chn_split, cons2_cons, cons2_infix, cons2_short, nodup_app, nodup_replace, nodup_rot, nodup_unrot, splice_ends]
+splice_ends <- [last_of_suffix]
+split_last <- []
+split_last_eq <- [concat_inj]
+subst_aff <- [mem_allAssign_iff, xs_and_const, xs_congr, xs_congr_mem, xs_split_at, xs_xor]
+succ_mod <- []
+sufficient_record_refines_future <- []
+sum_add_map <- []
+sum_const_mul <- []
+sum_const_one <- []
+sum_filter_ite <- []
+sum_ge_succ <- [sum_le_sum_mem]
+sum_ind <- [sum_map_zero]
+sum_ite_one <- []
+sum_le_sum <- []
+sum_le_sum_mem <- []
+sum_map_zero <- []
+sum_point <- [sum_map_zero]
+sum_sub_one <- []
+sum_swap <- [sum_add_map, sum_map_zero]
+survives_flip <- [sw_ext, xs_congr_mem, xs_count, xs_zero]
+sw_ext <- []
+swap_swap <- []
+swap_sym <- [and_xs, xs_swap]
+swap_wire_fix <- []
+swap_wire_move <- []
+swdual_dual <- [sdot_comm, sw_ext]
+swmul_assoc <- [sdot_xor_left, sdot_xor_right, sw_ext]
+swmul_inv <- [sw_ext]
+swmul_one <- [sw_ext, xs_zero]
+symmetry_is_recovery <- [swap_swap]
+thirty_three <- [identifies_of_cover]
+three_block <- [coupled_margin, inspan_iff, three_block_decouple]
+three_block_decouple <- [bmul_E00_off, bmul_E11_off, sSum_split, uSum_split, xs_congr_mem]
+tokR_spec <- [block_token]
+tok_fw <- [JBlocks.ent_keep, blk_swap]
+tok_pb <- [JBlocks.ent_keep, blk_swap]
+token_count <- [bent_spec, filter_succ, gb_tok_mem]
+transfer_theorem <- [cycle_parity]
+transfer_witness <- [dot_comm, dot_indicator, dot_xor_left, fredholm, fredholm_exclusive]
+transport_dichotomy_raw <- [Comparison.transport_dichotomy, profile_separating]
+transport_difference <- []
+tri_code <- [code_facts, dg_lt, dm, hb_lt]
+triple_witness <- [sB_add_left, sB_add_right, sB_self, sB_symm]
+two_L <- [count_inv, filter_compl_len, nodup_length_le]
+two_blocks_at <- [nodup_blocksL]
+two_blocks_of_cut <- [brel_symm, brel_trans, canon_rel, chn_prefix, chn_reverse, chn_split, chn_tail, chn_walk, cons2_chn, cons2_lastV, cons2_mem, cyc_edges_at, cyc_start, ecns_symm, exists_spath, gmem_of_edge, lastV_append, lastV_cons_eq, lastV_mem, mem_blocksL, mem_closed, nodup_app, rev_lastV, split_last, two_le_of_ne, walk_concat]
+two_cliques <- []
+two_le_bsize <- [two_le_of_ne]
+two_le_length <- []
+two_le_of_ne <- []
+two_paths <- [chn_prefix, chn_reverse, chn_split, chn_suffix, chn_walk, cons2_chn, cons2_infix, cons2_lastV, first_hit, jadj_symm, lastV_mem, lastV_split', nodup_app, nodup_rev, rev_lastV, two_le_of_ne]
+u0_parity <- [decomp, nz_mem, vsumL_at, xs_congr_mem]
+uSum_split <- [edgeCol_val, xs_and_const, xs_congr_mem, xs_split3, xs_zero]
+vsumL_at <- []
+walkPat_off <- []
+walk_append <- []
+walk_cast_sum <- []
+walk_concat <- []
+walk_const <- []
+walk_enter <- []
+walk_first_nbr <- []
+walk_shift <- [walkPat_off]
+walk_to_path <- [chn_split, chn_walk, lastV_concat, lastV_split', not_nodup_split]
+walk_to_path_sub <- [chn_split, chn_walk, lastV_concat, lastV_split', not_nodup_split]
+walk_word <- [dstep]
+weight_split <- [nz_succ]
+wire_forms <- [decomp, even_plus, even_vsumL, even_wire, even_zero, nz_mem, nz_nodup, swap_wire_fix, swap_wire_move, u0_parity, xs_and_const, xs_congr_mem, xs_const, xs_filter, xs_ind', xs_split_at, xs_xor]
+wire_single_orbit <- [facts_n, rt_lt, rt_pos, single_orbit, wires_iff_cell]
+wires_iff_cell <- [rho_pos, wires_of_q]
+wires_of_q <- [div_lit]
+witness_lower <- [allAssign_mem_of, allAssign_nodup, combos_len, fredholm, inspan_combos, nodup_length_le, perp_size, sB_add_right, sB_self, two_L, xs_reindex]
+witness_square <- []
+witness_upper <- [sB_add_left, sB_add_right, sB_self, sB_symm, sB_unit, triple_witness, xs_zero]
+xs_and_const <- [xs_zero]
+xs_append <- []
+xs_congr <- []
+xs_congr_mem <- []
+xs_const <- []
+xs_count <- []
+xs_drop <- []
+xs_filter <- []
+xs_ind <- []
+xs_ind' <- [xs_congr, xs_ind]
+xs_invol <- [filter_invol, xs_count]
+xs_map <- []
+xs_pair_zero <- [filter_compl_len, filter_invol, xs_count]
+xs_reindex <- [count_inv, xs_count]
+xs_remove <- [xs_drop]
+xs_same_members <- [nodup_length_le, xs_count]
+xs_split3 <- [xs_congr, xs_filter, xs_xor]
+xs_split_at <- [dot_indicator, xs_congr, xs_filter, xs_xor]
+xs_swap <- [xs_xor]
+xs_xor <- []
+xs_zero <- []
+A_mod4 :: M = 2 * D ;; M % 4 = 2 ;; r < D
+AllPositive.disjoint_silent :: 
+AllPositive.turn_is_transposition4 :: 
+AllPositive.turn_is_transposition6 :: 
+Bd_alternating :: ∀ (a b : U), D a b = D b a ;; ∀ (a : U), D a a = false
+Bd_eval :: 
+Bd_nondegenerate :: ObeliskChain.prof D as x = true
+Bd_symm :: ∀ (a b : U), D a b = D b a
+Bd_well_defined :: ObeliskChain.prof D as = ObeliskChain.prof D as'
+Bform_rep :: ∀ (a b : U), D a b = D b a ;; u.val = ObeliskChain.P l D s
+BilinearForced.bilinear_forced :: ∀ (s t : P), add s t = add t s ;; ∀ (s : P), add s zero = s ;; ∀ (s : P), add s s = zero ;; ∀ (u : P), B zero u = false ;; ∀ (s t u : P), B (add s t) u = f (B s u) (B t u)
+BilinearForced.compositional_needed :: 
+CF.eval_zero :: 
+CF.lift_eval :: 
+ChangeForced.and_not_affine :: 
+ChangeForced.change_forced :: ¬ObeliskChain.ChangeForced.Affine2 g
+ChangeForced.table_core :: 
+ChangeForced.table_eq :: 
+Comparison.B_L :: 
+Comparison.B_T :: 
+Comparison.B_T_left :: 
+Comparison.B_add_left :: 
+Comparison.B_add_right :: 
+Comparison.B_resid_left :: 
+Comparison.B_self :: 
+Comparison.B_sm_left :: 
+Comparison.B_sm_right :: 
+Comparison.B_sumList :: 
+Comparison.B_sumList_zero :: ∀ (x : V), x ∈ l1 → ∀ (y : V), y ∈ l2 → C.B x y = false
+Comparison.B_sumPairs_perp :: ∀ (r : V × V), r ∈ ps → C.B r.fst x = false ∧ C.B r.snd x = false
+Comparison.B_symm :: 
+Comparison.B_zero_left :: 
+Comparison.B_zero_right :: 
+Comparison.Descent.descends_iff :: ∀ (u v : V), K u → K v → K (C.add u v)
+Comparison.L_cs :: 
+Comparison.L_cx :: 
+Comparison.L_cz :: 
+Comparison.L_ex :: 
+Comparison.L_inj :: ∀ (c : ObeliskChain.ProdCo.Co), C.L x y z c = C.zero → c = ObeliskChain.ProdCo.cz ;; C.L x y z c = C.L x y z d
+Comparison.Restore.restore_turn :: C.B x z = true
+Comparison.T_by_zero :: 
+Comparison.T_eq_iff :: 
+Comparison.T_eq_zero_iff :: 
+Comparison.T_invol :: 
+Comparison.T_linear :: 
+Comparison.T_miss :: C.B a x = false
+Comparison.T_ne_zero :: x ≠ C.zero
+Comparison.T_preserves_B :: 
+Comparison.T_sm :: 
+Comparison.T_zero :: 
+Comparison.add_assoc :: 
+Comparison.add_cancel_left :: 
+Comparison.add_comm :: 
+Comparison.add_left_comm :: 
+Comparison.add_ne_zero :: u ≠ v
+Comparison.add_self :: 
+Comparison.add_three :: 
+Comparison.add_zero :: 
+Comparison.braid_forced :: ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; ∀ (v : V), C.T y (C.T a v) = C.T a (C.T x v)
+Comparison.braid_square :: C.B a b = true
+Comparison.braid_works :: 
+Comparison.coeff_unique :: C.Ind2 u v ;; C.add (C.sm p u) (C.sm q v) = C.add (C.sm p' u) (C.sm q' v)
+Comparison.common_partner :: ∀ (v : V), (∀ (s : V), C.B s v = false) → v = C.zero ;; u ≠ C.zero ;; s ≠ C.zero
+Comparison.commutation_covers_iff :: 
+Comparison.compose_gates :: C.B d b = false
+Comparison.conj :: 
+Comparison.crossing :: 
+Comparison.detect_fails :: ∀ (e : V), e ∈ M → C.B e a = false ;; ∀ (e : V), e ∈ M → C.B e b = false
+Comparison.detect_works :: ∀ (e : V), e ∈ M → ∀ (e' : V), e' ∈ M → C.B e e' = false ;; ∀ (a b : V), (∀ (e : V), e ∈ M → C.B e a = false) → (∀ (e : V), e ∈ M → C.B e b = false) → C.B a b = false ;; C.B a b = true
+Comparison.disjoint_contacts_same_state :: C.B p r = true ;; C.B p s = true ;; C.B q r = true ;; C.B q s = true
+Comparison.edges :: ∀ (a x y : V), F (C.T a x) (C.T a y) = C.T a (F x y) ;; ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; ∀ (x y z : V), C.add (C.add (F (F x y) z) (F (F y z) x)) (F (F z x) y) = C.zero
+Comparison.effective_return :: 
+Comparison.equal_squares_iff :: ∀ (a b : V), q (C.add a b) = (q a ^^ q b ^^ C.B a b) ;; C.B v x = true
+Comparison.even_cross_commute :: (C.B p r ^^ C.B p s ^^ (C.B q r ^^ C.B q s)) = false
+Comparison.even_rank :: S C.zero ;; ∀ (x y : V), S x → S y → S (C.add x y) ;; ∀ (g : V), g ∈ gens → S g ;; ∀ (v : V), S v → ∃ l, (∀ (x : V), x ∈ l → x ∈ gens) ∧ v = C.sumList l ;; ∀ (w : V), S w → (∀ (s : V), S s → C.B s w = false) → w = C.zero
+Comparison.fibres_are_radical_cosets :: 
+Comparison.fix_move :: ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; C.Ind2 x' y1 ;; C.Ind2 x' y' ;; C.B x' y1 = C.B x' y'
+Comparison.fixed_perp :: C.T a v = v
+Comparison.flip_minus_id :: 
+Comparison.flip_rank_one :: ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; v ≠ C.zero
+Comparison.form00 :: ∀ (a x y : V), F (C.T a x) (C.T a y) = C.T a (F x y) ;; ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true
+Comparison.form_0y :: ∀ (a x y : V), F (C.T a x) (C.T a y) = C.T a (F x y) ;; ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; y ≠ C.zero
+Comparison.form_pair :: ∀ (a x y : V), F (C.T a x) (C.T a y) = C.T a (F x y) ;; ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; C.Ind2 x y
+Comparison.form_x0 :: ∀ (a x y : V), F (C.T a x) (C.T a y) = C.T a (F x y) ;; ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; x ≠ C.zero
+Comparison.form_xx :: ∀ (a x y : V), F (C.T a x) (C.T a y) = C.T a (F x y) ;; ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; x ≠ C.zero
+Comparison.four_name_identity :: C.B d p = true
+Comparison.four_name_theorem :: C.B d p = true ;; ∀ (v : V), ∃ l, (∀ (x : V), x ∈ l → x ∈ gens) ∧ v = C.sumList l
+Comparison.gates_commute_iff :: d ≠ C.zero ;; C.B d b = false ;; C.B d e = false
+Comparison.jacobi_dichotomy :: ∀ (a x y : V), F (C.T a x) (C.T a y) = C.T a (F x y) ;; ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; ∀ (x y z : V), C.add (C.add (F (F x y) z) (F (F y z) x)) (F (F z x) y) = C.zero ;; ∃ x y, C.Ind2 x y ∧ C.B x y = false
+Comparison.length_filter_lt :: keep g0 = false ;; g0 ∈ l
+Comparison.lin2_zero :: C.Ind2 u v ;; C.add (C.sm c1 u) (C.sm c2 v) = C.zero
+Comparison.pair_invariant :: ∀ (a x y : V), F (C.T a x) (C.T a y) = C.T a (F x y) ;; ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; C.Ind2 x y ;; C.Ind2 x' y' ;; C.B x y = C.B x' y' ;; F x y = C.add (C.sm c1 x) (C.sm c2 y)
+Comparison.pair_parity :: 
+Comparison.pair_trans :: ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; C.Ind2 x y ;; C.Ind2 x' y' ;; C.B x y = C.B x' y'
+Comparison.pair_turn_fix :: C.B p r = C.B q r
+Comparison.pair_turn_swap :: C.B p q = true
+Comparison.partner_characterization :: ∀ (v : V), (∀ (s : V), C.B s v = false) → v = C.zero ;; d ≠ C.zero ;; ∀ (p : V), C.B d p = true → (C.B t p ^^ C.B t' p) = c
+Comparison.perp_perp :: ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; a ≠ C.zero ;; ∀ (y : V), C.B a y = false → C.B v y = false
+Comparison.perp_perp_span :: ∀ (z : V), (∀ (s : V), s ∈ l → C.B s z = false) → C.B w z = false
+Comparison.prescribe :: ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; p ≠ C.zero ;; q ≠ C.zero ;; p ≠ q
+Comparison.prescribe3 :: ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; p ≠ C.zero ;; q ≠ C.zero ;; p ≠ q ;; ∀ (c1 c2 : Bool), C.add (C.sm c1 p) (C.sm c2 q) ≠ r
+Comparison.prod_jacobi :: 
+Comparison.prod_turn :: 
+Comparison.produce_one_register :: C.add z (C.prod x y) = C.add z' (C.prod x y)
+Comparison.produce_one_register_out :: 
+Comparison.production_forced :: ∀ (a x y : V), F (C.T a x) (C.T a y) = C.T a (F x y) ;; ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; ∀ (x y z : V), C.add (C.add (F (F x y) z) (F (F y z) x)) (F (F z x) y) = C.zero ;; ∃ a b, F a b ≠ C.zero ∧ F a b ≠ a ∧ F a b ≠ b
+Comparison.receipt_parity :: ∀ (a b : V), q (C.add a b) = (q a ^^ q b ^^ C.B a b) ;; C.B v x = true
+Comparison.resid_add :: 
+Comparison.resid_fix :: C.B a p = false ;; C.B a d = false
+Comparison.resid_silent :: C.B d p = true
+Comparison.resid_sumList :: 
+Comparison.resid_zero :: 
+Comparison.rule7_complete :: ∀ (a x y : V), F (C.T a x) (C.T a y) = C.T a (F x y) ;; ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true
+Comparison.rule7_inj :: C.Ind2 u v ;; C.B u v = false ;; C.Ind2 u' v' ;; C.B u' v' = true ;; ∀ (x y : V), C.rule7 al be ga p0 q0 p1 q1 x y = C.rule7 al' be' ga' p0' q0' p1' q1' x y
+Comparison.rule7_productive :: 
+Comparison.rule7_turns :: 
+Comparison.seven_bits :: ∀ (a x y : V), F (C.T a x) (C.T a y) = C.T a (F x y) ;; ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true
+Comparison.silence_survives :: 
+Comparison.silent_commute :: C.B a x = false
+Comparison.sm_false :: 
+Comparison.sm_inj :: v ≠ C.zero ;; C.sm b v = C.sm b' v
+Comparison.sm_true :: 
+Comparison.sm_xor :: 
+Comparison.span2 :: ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; x ≠ C.zero ;; y ≠ C.zero ;; x ≠ y ;; ∀ (a : V), C.B a x = false → C.B a y = false → C.B a v = false
+Comparison.span_plus_radical_recovers :: ∀ (s : V), s ∈ l → S s ;; ∀ (x : V), C.B r x = false ;; ∀ (s : V), S s → C.B s v = C.B s v'
+Comparison.sumList_drop :: ∀ (x : V), keep x = false → r x = C.zero
+Comparison.sumList_zeros :: ∀ (x : V), x ∈ l → x = C.zero
+Comparison.sumPairs_mem :: S C.zero ;; ∀ (x y : V), S x → S y → S (C.add x y) ;; ∀ (r : V × V), r ∈ ps → S r.fst ∧ S r.snd
+Comparison.sumPairs_unique :: C.Ortho ps ;; cs.length = ps.length ;; cs'.length = ps.length ;; C.sumPairs ps cs = C.sumPairs ps cs'
+Comparison.sum_survives_but_fails :: C.Ind2 x y
+Comparison.symplectic_basis :: gens.length ≤ n ;; S C.zero ;; ∀ (x y : V), S x → S y → S (C.add x y) ;; ∀ (g : V), g ∈ gens → S g ;; ∀ (v : V), S v → ∃ l, (∀ (x : V), x ∈ l → x ∈ gens) ∧ v = C.sumList l ;; ∀ (w : V), S w → (∀ (s : V), S s → C.B s w = false) → w = C.zero
+Comparison.transfer :: ∀ (c : ObeliskChain.ProdCo.Co), C.L x y z c = C.zero → c = ObeliskChain.ProdCo.cz ;; ∀ (a : V), F a C.zero = C.zero ;; ∀ (a : V), F C.zero a = C.zero ;; ∀ (a : V), F a a = C.zero ;; ∀ (a b : V), C.Ind2 a b → C.B a b = false → F a b = C.add (C.sm p0 a) (C.sm q0 b) ;; ∀ (a b : V), C.Ind2 a b → C.B a b = true → F a b = C.add (C.sm p1 a) (C.sm q1 b)
+Comparison.transport_dichotomy :: ∀ (v : V), (∀ (s : V), C.B s v = false) → v = C.zero ;; ∀ (a x y : V), x ≠ C.zero → y ≠ C.zero → g x = g y → g (C.T a x) = g (C.T a y)
+Comparison.turn_exists :: ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; a ≠ C.zero
+Comparison.turn_fixes :: a ≠ C.zero ;; C.T a v = v
+Comparison.turn_forced :: ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; a ≠ C.zero ;; ∀ (v : V), ∃ w, g w = v ;; ∀ (x y : V), C.B (g x) (g y) = C.B x y ;; ∀ (x : V), C.B a x = false → g x = x
+Comparison.turn_keeps :: C.B a v = false
+Comparison.turn_moves :: C.B x x' = true
+Comparison.turn_needs_nondeg :: ∀ (v : V), C.B r v = false ;; r ≠ C.zero ;; r ≠ a ;; C.B a x0 = true
+Comparison.turns_B :: 
+Comparison.turns_add :: 
+Comparison.turns_append :: 
+Comparison.turns_determine :: ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; ∀ (v : V), C.T y v = C.T w v
+Comparison.turns_equiv :: ∀ (a x y : V), F (C.T a x) (C.T a y) = C.T a (F x y)
+Comparison.turns_inj :: C.turns l u = C.turns l v
+Comparison.turns_sm :: 
+Comparison.turns_zero :: 
+Comparison.two_flips_rank_two :: ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; u ≠ C.zero ;; v ≠ C.zero ;; u ≠ v
+Comparison.two_flips_value :: 
+Comparison.vec_trans :: ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; x ≠ C.zero ;; x' ≠ C.zero
+Comparison.vec_trans_l :: ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; x ≠ C.zero ;; x' ≠ C.zero
+Comparison.witness_exists :: ∀ (v : V), (∀ (s : V), C.B s v = false) → v = C.zero ;; d ≠ C.zero
+Comparison.witness_flip :: C.B a v = true
+Comparison.witnesses_generate :: ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; d ≠ C.zero
+Comparison.witnesses_separate :: ∀ (v : V), (∀ (s : V), C.B s v = false) → v = C.zero ;; d ≠ C.zero ;; ∀ (p : V), C.B d p = true → C.B v p = false
+Comparison.x0_invariant :: ∀ (a x y : V), F (C.T a x) (C.T a y) = C.T a (F x y) ;; ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; x ≠ C.zero ;; x' ≠ C.zero ;; F x C.zero = C.sm c x
+Comparison.xx_invariant :: ∀ (a x y : V), F (C.T a x) (C.T a y) = C.T a (F x y) ;; ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; x ≠ C.zero ;; x' ≠ C.zero ;; F x x = C.sm c x
+Comparison.y0_invariant :: ∀ (a x y : V), F (C.T a x) (C.T a y) = C.T a (F x y) ;; ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; x ≠ C.zero ;; x' ≠ C.zero ;; F C.zero x = C.sm c x
+Comparison.zero_add' :: 
+Comparison.zero_add_pair :: 
+Comparison.zero_of_perp :: ∀ (v : V), v ≠ C.zero → ∃ y, C.B y v = true ;; ∀ (z : V), C.B z v = false
+Count7.count :: 
+Directional.U0_beyond :: k < n
+Directional.U0_count :: n ≤ k
+Directional.U0_survives_pow :: n ≤ k ;; e < 2 ^ k
+Directional.V0_count :: n ≤ k
+Directional.V0_inj :: 1 ≤ k ;; r < 2 ^ k ;; r' < 2 ^ k ;; ObeliskChain.Directional.V0 k q r = ObeliskChain.Directional.V0 k q' r'
+Directional.V0_maps :: 1 ≤ k ;; r < 2 ^ k
+Directional.V0_survives :: n ≤ k ;; r < 2 ^ k
+Directional.block :: 0 < P ;; (List.filter (fun r => decide (r % P = 0)) (List.range (P * Q))).length = Q ;; j ≤ P
+Directional.both_count :: n ≤ k
+Directional.mod_two_mul :: 
+Directional.multiples :: 0 < P
+Directional.restrict :: 
+Discriminator.commutator_scalar :: 
+Discriminator.discriminator :: 
+Discriminator.parity_blind :: 
+FreeCompare.dotFm_ok :: 
+FreeCompare.free_affine :: φ.cost = 0
+FreeCompare.free_compositional :: ∀ (u : Nat → Bool), ∃ φ, φ.cost = 0 ∧ ∀ (v : Nat → Bool), f u v = ObeliskChain.FreeCompare.Fm.eval v φ ;; ∀ (u v : Nat → Bool), f u v = f v u ;; ∀ (u : Nat → Bool), f (fun x => false) u = false
+FreeCompare.free_wire_forms :: 3 ≤ n ;; ∀ (u : Nat → Bool),   ObeliskChain.EvenIn n u →     ∃ φ, φ.cost = 0 ∧ ∀ (v : Nat → Bool), ObeliskChain.EvenIn n v → f u v = ObeliskChain.FreeCompare.Fm.eval v φ ;; ∀ (u v : Nat → Bool), ObeliskChain.EvenIn n u → ObeliskChain.EvenIn n v → f u v = f v u ;; ∀ (u : Nat → Bool), ObeliskChain.EvenIn n u → f u u = false ;; ∀ (a b : Nat) (u v : Nat → Bool),   a < n →     b < n →       ObeliskChain.EvenIn n u →         ObeliskChain.EvenIn n v → f (ObeliskChain.swapv a b u) (ObeliskChain.swapv a b v) = f u v
+FreeCompare.names_needed :: 
+FreeCompare.swap02 :: 
+FreeCompare.swap_zero :: 
+FreeCompare.wire21 :: 
+FusionTie.tie_lets_and_survive :: 
+Gauge.hol_gauge :: 
+Gauge.open_not_invariant :: (x :: rest).getLast ⋯ ≠ x
+Gauge.wilson_invariant :: (x :: rest).getLast ⋯ = x
+Graded.assoc :: 
+Graded.commutator :: 
+Graded.phase_record :: 
+HallDef.cnt_add :: 
+HallDef.cnt_congr :: ∀ (i : Nat), i < k → p i = q i
+HallDef.cnt_erase :: x < k ;; p x = true
+HallDef.cnt_exists :: 1 ≤ ObeliskChain.HallDef.cnt p k
+HallDef.cnt_false :: 
+HallDef.cnt_ie :: 
+HallDef.cnt_le :: 
+HallDef.cnt_le_one :: ObeliskChain.HallDef.cnt p k ≤ 1 ;; a < k ;; b < k ;; p a = true ;; p b = true
+HallDef.cnt_mono :: ∀ (i : Nat), i < k → p i = true → q i = true
+HallDef.cnt_pos :: x < k ;; p x = true
+HallDef.cnt_single :: j < k
+HallDef.cnt_split :: 
+HallDef.cnt_true :: 
+HallDef.cnt_two :: 2 ≤ ObeliskChain.HallDef.cnt p k
+HallDef.deficit_attained :: ∀ (i j : Nat), G i j = G j i ;; ∀ (S : Nat → Bool),   ObeliskChain.HallDef.Indep G n S →     ObeliskChain.HallDef.cnt S n ≤ ObeliskChain.HallDef.cnt (ObeliskChain.HallDef.nb G n S) n + k
+HallDef.deficit_exists :: 
+HallDef.deficit_upper :: ObeliskChain.HallDef.PMatch G n n mt f
+HallDef.edges_del :: y < m ;; adj x y = true ;; x < n
+HallDef.first_ok :: 1 ≤ ObeliskChain.HallDef.cnt p k
+HallDef.hall :: ObeliskChain.HallDef.edges adj m n ≤ e ;; ObeliskChain.HallDef.Hall adj n m
+HallDef.hall_base :: ObeliskChain.HallDef.Hall adj n m ;; ∀ (x : Nat), x < n → ObeliskChain.HallDef.cnt (adj x) m ≤ 1
+HallDef.hall_def :: ∀ (A : Nat → Bool), ObeliskChain.HallDef.cnt A n ≤ ObeliskChain.HallDef.cnt (ObeliskChain.HallDef.nb adj n A) m + k
+HallDef.hall_keep :: x < n ;; y1 ≠ y2 ;; ObeliskChain.HallDef.Hall adj n m
+HallDef.inj_cnt :: ∀ (i : Nat), i < n → S i = true → g i < N ∧ T (g i) = true ;; ∀ (i j : Nat), i < n → j < n → S i = true → S j = true → g i = g j → i = j
+HallDef.nb_iff :: 
+HallDef.neighborhood_deficit :: ∀ (i j : Nat), G i j = G j i
+HallDef.row_le_edges :: x < n
+Inevitability.allL_nodup :: 
+Inevitability.count_all :: 
+Inevitability.count_classes :: 
+Inevitability.count_false :: 
+Inevitability.count_rg1 :: 
+Inevitability.count_step :: 
+Inevitability.exists_rg :: 
+Inevitability.lab_inj :: a ≠ b ;; ObeliskChain.Inevitability.lab a b x = ObeliskChain.Inevitability.lab a b y
+Inevitability.map_replicate_eq :: 
+Inevitability.mem_allL :: 
+Inevitability.one_per_class :: 
+Inevitability.rg1_allzero :: ∀ (x : Fin 3), x ∈ t → x = 0
+Inevitability.rg1_zeros :: ObeliskChain.Inevitability.rg 1 l = true
+Inevitability.rg1_zeros_inv :: ObeliskChain.Inevitability.rg 1 (List.replicate j 0 ++ l) = true
+Inevitability.rg_big :: 2 ≤ m
+Inevitability.shorter_eq :: 
+Inevitability.split :: 
+Inevitability.tail_mem :: a :: l ∈ L.flatMap fun l => [0 :: l, 1 :: l, 2 :: l]
+Inevitability.ten_inputs :: 
+Inevitability.unique_rg :: ∀ (x y : Fin 3), σ x = σ y → x = y ;; ObeliskChain.Inevitability.rg 0 l = true ;; ObeliskChain.Inevitability.rg 0 (List.map σ l) = true
+Interaction.free_is_silent :: φ.cost = 0
+Interaction.inter_additive :: ObeliskChain.Interaction.D1 φ
+Interaction.inter_empty :: 
+Interaction.inter_other :: 
+Interaction.inter_self :: 
+Interaction.inter_symm :: 
+Interaction.one_change_is_the_table :: 
+Interaction.table_realized :: 
+Interaction.vplus_comm :: 
+Interaction.vplus_self :: 
+Interaction.vplus_zero :: 
+JBlocks.adj_mem :: ObeliskChain.JAdj es x y
+JBlocks.cyc :: self.mem C a ;; self.mem C b ;; ObeliskChain.JAdj es a b ;; self.mem C w ;; w ≠ a ;; w ≠ b
+JBlocks.ent_keep :: ObeliskChain.JAdj es x y ;; z ≠ x ;; z ≠ y
+JBlocks.ent_self :: self.mem C x ;; self.mem C z ;; z ≠ x
+JBlocks.meet :: C ≠ C' ;; self.mem C a ;; self.mem C' a ;; self.mem C b ;; self.mem C' b
+JBlocks.nbr :: self.mem C a ;; self.mem C z ;; z ≠ a
+JBlocks.tok_mem :: z ≠ x
+Ladder.Q3.ofNat_toCtorIdx :: 
+Ladder.a0 :: 3 ≤ n
+Ladder.a1 :: 3 ≤ n
+Ladder.a2 :: 3 ≤ n
+Ladder.aY :: 3 ≤ n
+Ladder.aZ :: 3 ≤ n
+Ladder.fits :: 3 ≤ n ;; o ∈ ObeliskChain.Ladder.obs
+Ladder.futures_differ :: 3 ≤ n ;; s ≤ n + 2 ;; t ≤ n + 2 ;; s ≠ t
+Ladder.no_merge :: 3 ≤ n ;; s ≤ n + 2 ;; t ≤ n + 2 ;; s ≠ t ;; R s t ;; ∀ (u v : Nat) (q : ObeliskChain.Ladder.Q3), R u v → R (ObeliskChain.Ladder.step n u q) (ObeliskChain.Ladder.step n v q) ;; ∀ (o : List ObeliskChain.Ladder.Q3 × ObeliskChain.Ladder.Q3 × ObeliskChain.Ladder.Q3 × Bool),   o ∈ ObeliskChain.Ladder.obs →     ∀ (o' : List ObeliskChain.Ladder.Q3 × ObeliskChain.Ladder.Q3 × ObeliskChain.Ladder.Q3 × Bool),       o' ∈ ObeliskChain.Ladder.obs →         o.snd.fst = o'.snd.fst →           o.snd.snd.fst = o'.snd.snd.fst →             R (ObeliskChain.Ladder.run n 0 o.fst) (ObeliskChain.Ladder.run n 0 o'.fst) → o.snd.snd.snd = o'.snd.snd.snd
+Ladder.reach :: 3 ≤ n ;; s ≤ n + 2
+Ladder.repeats :: 3 ≤ n ;; s ≤ n + 2
+Ladder.runX :: 3 ≤ n ;; k ≤ n
+Ladder.runX_side :: 3 ≤ n
+Ladder.run_append :: 3 ≤ n
+Ladder.s0X :: 3 ≤ n
+Ladder.s0Y :: 3 ≤ n
+Ladder.s0Z :: 3 ≤ n
+Ladder.s1X :: 3 ≤ n
+Ladder.s1Y :: 3 ≤ n
+Ladder.s1Z :: 3 ≤ n
+Ladder.sYX :: 3 ≤ n
+Ladder.sYY :: 3 ≤ n
+Ladder.sYZ :: 3 ≤ n
+Ladder.sZX :: 3 ≤ n
+Ladder.sZY :: 3 ≤ n
+Ladder.sZZ :: 3 ≤ n
+Ladder.sep_pos :: 3 ≤ n ;; i < j ;; j ≤ n
+Ladder.sep_side :: 3 ≤ n ;; k ≤ n ;; side = n + 1 ∨ side = n + 2
+Ladder.separate :: 3 ≤ n ;; s ≤ n + 2 ;; t ≤ n + 2 ;; s ≠ t
+OneBit.cnt_mono :: ∀ (z : List Bool), z.length = n → p z = true → q z = true
+OneBit.cnt_or_le :: 
+OneBit.cnt_split :: 
+OneBit.cnt_true :: 
+OneBit.inP_shift :: ∀ (w : List Bool), w ∈ M → w.length = 2 * m ;; q.length = 2 * m ;; z.length = 2 * m ;; ObeliskChain.OneBit.inP M q = true
+OneBit.lower_bound :: ∀ (a b : ObeliskChain.OneBit.Vec (2 * m)),   (∀ (e : ObeliskChain.OneBit.Vec (2 * m)), e ∈ D → (ObeliskChain.OneBit.space m).B e a = false) →     (∀ (e : ObeliskChain.OneBit.Vec (2 * m)), e ∈ D → (ObeliskChain.OneBit.space m).B e b = false) →       (ObeliskChain.OneBit.space m).B a b = false
+OneBit.nil_of :: l.length = 2 * 0
+OneBit.one_bit_witness :: 
+OneBit.perp_count :: ∀ (w : List Bool), w ∈ M → w.length = 2 * m
+OneBit.sp_nondeg :: r.length = 2 * m ;; ∀ (z : List Bool), z.length = 2 * m → ObeliskChain.OneBit.sp r z = false
+OneBit.sp_self :: x.length = 2 * m
+OneBit.sp_symm :: x.length = 2 * m ;; y.length = 2 * m
+OneBit.sp_xor_right :: x.length = 2 * m ;; y.length = 2 * m ;; z.length = 2 * m
+OneBit.sp_zeros :: x.length = 2 * m
+OneBit.sp_zeros_left :: x.length = 2 * m
+OneBit.space_nondeg :: v ≠ (ObeliskChain.OneBit.space m).zero
+OneBit.spanB_add :: ∀ (w : List Bool), w ∈ M → w.length = n ;; x.length = n ;; y.length = n ;; ObeliskChain.OneBit.spanB n M x = true ;; ObeliskChain.OneBit.spanB n M y = true
+OneBit.spanB_mem :: ∀ (w : List Bool), w ∈ M → w.length = n ;; w ∈ M
+OneBit.spanB_sum :: ∀ (w : List Bool), w ∈ M → w.length = n ;; ∀ (s : List Bool), s ∈ l → s ∈ M
+OneBit.spanB_zero :: 
+OneBit.span_count :: ∀ (w : List Bool), w ∈ M → w.length = n
+OneBit.sumL_length :: ∀ (s : List Bool), s ∈ l → s.length = n
+OneBit.sumList_val :: 
+OneBit.two_cons :: l.length = 2 * (m + 1)
+OneBit.xmarks_count :: 
+OneBit.xmarks_lag :: a.length = 2 * m ;; b.length = 2 * m ;; ∀ (e : List Bool), e ∈ ObeliskChain.OneBit.xmarks m → ObeliskChain.OneBit.sp e a = false ;; ∀ (e : List Bool), e ∈ ObeliskChain.OneBit.xmarks m → ObeliskChain.OneBit.sp e b = false
+OneBit.xmarks_len :: e ∈ ObeliskChain.OneBit.xmarks m
+OneBit.xmarks_silent :: e ∈ ObeliskChain.OneBit.xmarks m ;; e' ∈ ObeliskChain.OneBit.xmarks m
+P_xor :: 
+P_zero :: 
+PriceCheck.braid_in_place :: (C.T a x, a) = (C.T a' x', a')
+PriceCheck.turn_in_place :: (a, C.T a x) = (a', C.T a' x')
+PriceCheck2.produce_not_affine :: 
+PriceCheck2.produce_not_in_place :: 
+Prices.extra_bit_suffices :: 
+Prices.other_free :: 
+Prices.rev2_affine :: ObeliskChain.Prices.Rev2 s
+Prices.rev2_no_change :: ¬ObeliskChain.ChangeForced.Affine2 g ;; ObeliskChain.Prices.Rev2 s
+Prices.table_core :: 
+Prices.table_eq :: 
+ProdCo.cx_eq :: ObeliskChain.ProdCo.cx c d = ObeliskChain.ProdCo.cz
+ProdCo.two_triples :: ObeliskChain.ProdCo.sJ p0 q0 p1 q1 false false true ObeliskChain.ProdCo.ex ObeliskChain.ProdCo.ey     ObeliskChain.ProdCo.ez =   ObeliskChain.ProdCo.cz ;; ObeliskChain.ProdCo.sJ p0 q0 p1 q1 false false true ObeliskChain.ProdCo.ex ObeliskChain.ProdCo.exy     ObeliskChain.ProdCo.ez =   ObeliskChain.ProdCo.cz
+ProducePrice.no_register :: ∀ (x y : Bool × Bool), t x y = ObeliskChain.PriceCheck2.prod2 x y ;; ∀ (x y x' y' : Bool × Bool), (t x y, u x y) = (t x' y', u x' y') → x = x' ∧ y = y'
+ProducePrice.pigeon :: 
+ProducePrice.produce_needs_register :: ∀ (x y x' y' : Bool × Bool), s x y = s x' y' → x = x' ∧ y = y'
+ProducePrice.pts_dist :: i ≠ j
+ProducePrice.pts_zero :: 
+Rank8.mixed_cross :: 
+Rank8.no_uniform_involutive_receipt :: 
+Rank8.square :: 
+Rank8.uniform_refinements :: 
+RankCount.apply_length :: ∀ (c : List Bool), c ∈ cs → c.length = m
+RankCount.apply_xor :: ∀ (c : List Bool), c ∈ cs → c.length = m ;; v.length = cs.length ;; v'.length = cs.length
+RankCount.cnt_congr :: ∀ (v : List Bool), v.length = n → P v = Q v
+RankCount.cnt_or :: ∀ (v : List Bool), v.length = n → (P v && Q v) = false
+RankCount.cnt_pos :: 0 < ObeliskChain.RankCount.cnt n P
+RankCount.cnt_pos_of :: v.length = n ;; P v = true
+RankCount.cnt_single :: u.length = m
+RankCount.cnt_translate :: u.length = n
+RankCount.cnt_zero :: ∀ (v : List Bool), v.length = n → P v = false
+RankCount.inIm_iff :: 
+RankCount.index_formula :: ∀ (c : List Bool), c ∈ cs → c.length = m
+RankCount.rank_count :: ∀ (c : List Bool), c ∈ cs → c.length = m
+RankCount.sel_xor :: c.length = m
+RankCount.xorL_assoc :: u.length = v.length ;; v.length = w.length
+RankCount.xorL_cancel :: c.length = w.length
+RankCount.xorL_comm :: 
+RankCount.xorL_eq_iff :: u.length = v.length ;; v.length = w.length
+RankCount.xorL_length :: u.length = v.length
+RankCount.xorL_self :: 
+RankCount.xorL_swap4 :: a.length = b.length ;; b.length = c.length ;; c.length = d.length
+RankCount.xorL_zeros :: 
+RankCount.xorL_zeros' :: c.length = m
+RankCount.zeros_xorL :: 
+RankCount.zeros_xorL' :: c.length = m
+Realize.bitOf_fb :: 
+Realize.block_colour :: 1 ≤ n ;; n + 3 ≤ β ;; ∀ (i : Nat), i < n → c i = w.getD i 0 ;; c n = 0 ;; c (n + 1) = 1 ;; c (n + 2) = 2 ;; ∀ (v : Nat), β ≤ v → v < β + 11 * n → c v = ObeliskChain.Realize.blockCol n w f β v ;; ∃ i, i < n ∧ w.getD i 0 ≠ f.getD i 0
+Realize.block_forced :: 1 ≤ n ;; c n = 0 ;; c (n + 1) = 1 ;; c (n + 2) = 2 ;; ObeliskChain.SwitchSAT.Proper (ObeliskChain.Realize.blockEdges n f β) c
+Realize.blocks_colour :: 1 ≤ n ;; ∀ (i : Nat), i < n → c i = w.getD i 0 ;; c n = 0 ;; c (n + 1) = 1 ;; c (n + 2) = 2 ;; n + 3 ≤ β ;; ∀ (v : Nat), β ≤ v → c v = ObeliskChain.Realize.blocksCol n w fs β v ;; ∀ (f : List (Fin 3)), f ∈ fs → ∃ i, i < n ∧ w.getD i 0 ≠ f.getD i 0
+Realize.blocks_forced :: 1 ≤ n ;; c n = 0 ;; c (n + 1) = 1 ;; c (n + 2) = 2 ;; ObeliskChain.SwitchSAT.Proper (ObeliskChain.Realize.blocks n β fs) c ;; f ∈ fs
+Realize.bool_of :: x ≠ 2
+Realize.chainB_iff :: ls ≠ []
+Realize.chain_colour :: c p0 = 0 ;; c p2 = 2 ;; lits.length = vals.length ;; c e = ObeliskChain.SwitchSAT.fb ev ;; ∀ (i : Nat), i < lits.length → c (lits.getD i 0) = ObeliskChain.SwitchSAT.fb (vals.getD i false) ;; ∀ (v : Nat), pos ≤ v → v < pos + 5 * lits.length → c v = ObeliskChain.Realize.chainCol ev vals pos v ;; ∀ (l : Nat), l ∈ lits → l < pos ;; e < pos ;; p0 < pos ;; p2 < pos ;; vals ≠ [] ;; ObeliskChain.Realize.chainB ev vals
+Realize.chain_forced :: c p0 = 0 ;; c p2 = 2 ;; lits ≠ [] ;; c e ≠ 2 ;; ∀ (l : Nat), l ∈ lits → c l ≠ 2 ;; ObeliskChain.SwitchSAT.Proper (ObeliskChain.Realize.chainEdges p0 p2 e lits pos) c
+Realize.corners_ok :: ¬(a = b ∧ b = c)
+Realize.getD_range_map :: i < n
+Realize.mem_pats :: w.length = n
+Realize.okE_congr :: ∀ (e : Nat × Nat), e ∈ E → e.fst ≤ 9 ∧ e.snd ≤ 9 ;; ∀ (v : Nat), v ≤ 9 → f v = g v
+Realize.only_invariant :: ∀ (x y : Fin 3), σ x = σ y → x = y ;; ∃ c, ObeliskChain.SwitchSAT.Proper E c ∧ ∀ (i : Nat), i < n → c i = w.getD i 0 ;; w.length = n
+Realize.pat_ext :: w.length = f.length ;; ∀ (i : Nat), i < w.length → w.getD i 0 = f.getD i 0
+Realize.pats_len :: w ∈ ObeliskChain.Realize.pats n
+Realize.realize :: 1 ≤ n ;; ∀ (σ : Fin 3 → Fin 3), (∀ (x y : Fin 3), σ x = σ y → x = y) → ∀ (w : List (Fin 3)), R (List.map σ w) = R w ;; w.length = n
+Realize.relab_inj :: a ≠ b ;; b ≠ d ;; a ≠ d ;; ObeliskChain.Realize.relab a b x = ObeliskChain.Realize.relab a b y
+Realize.relab_vals :: a ≠ b ;; b ≠ d ;; a ≠ d
+Realize.test_forced :: c n = 0 ;; c (n + 1) = 1 ;; c (n + 2) = 2 ;; ObeliskChain.SwitchSAT.Proper   (List.map (fun e => (ObeliskChain.Realize.embT n β i e.fst, ObeliskChain.Realize.embT n β i e.snd))     (ObeliskChain.Realize.testEdges a))   c
+Realize.test_ok :: 
+Realize.test_small :: e ∈ ObeliskChain.Realize.testEdges a
+Realize.tsearch_ok :: 
+RecordBits.oneBit :: ∃ x, q x = false ;; ∃ y, q y = true
+RecordBits.pattern_occurs :: p r = false
+RecordBits.relation_ref :: 
+RecordBits.relative_iff :: 
+Release.alphabet_iff :: 
+Release.legal_const :: ObeliskChain.Release.Legal S R Q L ;; ObeliskChain.Release.Forced S R Q x y
+Release.message_exists_iff :: 
+ResetLifetime.U0_inj :: e < N ;; e' < N ;; ObeliskChain.ResetLifetime.U0 N b e = ObeliskChain.ResetLifetime.U0 N b' e'
+ResetLifetime.U0_maps :: e < N
+ResetLifetime.U0_sharp :: 
+ResetLifetime.U0_survives :: e < N
+ResetLifetime.count_below :: 
+ResetLifetime.filter_true_len :: 
+ResetLifetime.halving :: ∀ (b : Bool) (e : Nat), e < N → (U b e).snd < N ;; ∀ (b : Bool) (e : Nat) (b' : Bool) (e' : Nat), e < N → e' < N → U b e = U b' e' → b = b' ∧ e = e'
+ResetLifetime.lifetime :: ∀ (b : Bool) (e : Nat), e < N → (U b e).snd < N ;; ∀ (b : Bool) (e : Nat) (b' : Bool) (e' : Nat), e < N → e' < N → U b e = U b' e' → b = b' ∧ e = e'
+ResetLifetime.nodup_map_on :: l.Nodup ;; ∀ (x : A), x ∈ l → ∀ (y : A), y ∈ l → f x = f y → x = y
+SignedComm.comm_is_interaction :: 
+SignedComm.commute :: 
+SignedComm.f9_product :: 
+SmallRules.conflict_false :: ObeliskChain.SmallRules.conflictB st u v = true ;; R u v ;; ∀ (o : List ObeliskChain.Ladder.Q3 × ObeliskChain.Ladder.Q3 × ObeliskChain.Ladder.Q3 × Bool),   o ∈ ObeliskChain.Ladder.obs →     ∀ (o' : List ObeliskChain.Ladder.Q3 × ObeliskChain.Ladder.Q3 × ObeliskChain.Ladder.Q3 × Bool),       o' ∈ ObeliskChain.Ladder.obs →         o.snd.fst = o'.snd.fst →           o.snd.snd.fst = o'.snd.snd.fst →             R (ObeliskChain.SmallRules.runG st 0 o.fst) (ObeliskChain.SmallRules.runG st 0 o'.fst) →               o.snd.snd.snd = o'.snd.snd.snd
+SmallRules.facts4 :: 
+SmallRules.facts5 :: 
+SmallRules.no_merge_of :: ObeliskChain.SmallRules.conflictB st (ObeliskChain.SmallRules.runG st s w) (ObeliskChain.SmallRules.runG st t w) = true ;; R s t ;; ∀ (u v : Nat) (q : ObeliskChain.Ladder.Q3), R u v → R (st u q) (st v q) ;; ∀ (o : List ObeliskChain.Ladder.Q3 × ObeliskChain.Ladder.Q3 × ObeliskChain.Ladder.Q3 × Bool),   o ∈ ObeliskChain.Ladder.obs →     ∀ (o' : List ObeliskChain.Ladder.Q3 × ObeliskChain.Ladder.Q3 × ObeliskChain.Ladder.Q3 × Bool),       o' ∈ ObeliskChain.Ladder.obs →         o.snd.fst = o'.snd.fst →           o.snd.snd.fst = o'.snd.snd.fst →             R (ObeliskChain.SmallRules.runG st 0 o.fst) (ObeliskChain.SmallRules.runG st 0 o'.fst) →               o.snd.snd.snd = o'.snd.snd.snd
+SmallRules.no_merge_refuted :: ObeliskChain.SmallRules.refuted st s t = true ;; ∀ (u v : Nat), R u v → R v u ;; ∀ (u v x : Nat), R u v → R v x → R u x ;; R s t ;; ∀ (u v : Nat) (q : ObeliskChain.Ladder.Q3), R u v → R (st u q) (st v q) ;; ∀ (o : List ObeliskChain.Ladder.Q3 × ObeliskChain.Ladder.Q3 × ObeliskChain.Ladder.Q3 × Bool),   o ∈ ObeliskChain.Ladder.obs →     ∀ (o' : List ObeliskChain.Ladder.Q3 × ObeliskChain.Ladder.Q3 × ObeliskChain.Ladder.Q3 × Bool),       o' ∈ ObeliskChain.Ladder.obs →         o.snd.fst = o'.snd.fst →           o.snd.snd.fst = o'.snd.snd.fst →             R (ObeliskChain.SmallRules.runG st 0 o.fst) (ObeliskChain.SmallRules.runG st 0 o'.fst) →               o.snd.snd.snd = o'.snd.snd.snd
+SmallRules.no_merge_small :: s < if absorbing = true then 5 else 4 ;; t < if absorbing = true then 5 else 4 ;; s ≠ t ;; ∀ (u v : Nat), R u v → R v u ;; ∀ (u v x : Nat), R u v → R v x → R u x ;; R s t ;; ∀ (u v : Nat) (q : ObeliskChain.Ladder.Q3),   R u v → R (ObeliskChain.SmallRules.st absorbing u q) (ObeliskChain.SmallRules.st absorbing v q) ;; ∀ (o : List ObeliskChain.Ladder.Q3 × ObeliskChain.Ladder.Q3 × ObeliskChain.Ladder.Q3 × Bool),   o ∈ ObeliskChain.Ladder.obs →     ∀ (o' : List ObeliskChain.Ladder.Q3 × ObeliskChain.Ladder.Q3 × ObeliskChain.Ladder.Q3 × Bool),       o' ∈ ObeliskChain.Ladder.obs →         o.snd.fst = o'.snd.fst →           o.snd.snd.fst = o'.snd.snd.fst →             R (ObeliskChain.SmallRules.runG (ObeliskChain.SmallRules.st absorbing) 0 o.fst)                 (ObeliskChain.SmallRules.runG (ObeliskChain.SmallRules.st absorbing) 0 o'.fst) →               o.snd.snd.snd = o'.snd.snd.snd
+SwitchSAT.clause_forced :: ObeliskChain.SwitchSAT.Proper (ObeliskChain.SwitchSAT.clauseEdges β C) c ;; c 0 ≠ c 1 ;; c 1 ≠ c 2 ;; c 0 ≠ c 2 ;; c 4 = c 0 ;; c (ObeliskChain.SwitchSAT.litv C.fst) = if la = true then c 1 else c 0 ;; c (ObeliskChain.SwitchSAT.litv C.snd.fst) = if lb = true then c 1 else c 0 ;; c (ObeliskChain.SwitchSAT.litv C.snd.snd) = if lc = true then c 1 else c 0
+SwitchSAT.clause_ok :: 
+SwitchSAT.clauses_forced :: c 0 ≠ c 1 ;; c 1 ≠ c 2 ;; c 0 ≠ c 2 ;; c 4 = c 0 ;; ∀ (C : ObeliskChain.SwitchSAT.Clause),   C ∈ F →     ∀ (l : ObeliskChain.SwitchSAT.Lit),       l ∈ [C.fst, C.snd.fst, C.snd.snd] →         c (ObeliskChain.SwitchSAT.litv l) = if ObeliskChain.SwitchSAT.lit α l = true then c 1 else c 0 ;; ObeliskChain.SwitchSAT.Proper (ObeliskChain.SwitchSAT.clauseList β F) c
+SwitchSAT.col_lit :: l.fst < k
+SwitchSAT.col_small :: 
+SwitchSAT.col_x :: j < k
+SwitchSAT.col_xb :: j < k
+SwitchSAT.construct :: ObeliskChain.SwitchSAT.WF k F ;; ∀ (C : ObeliskChain.SwitchSAT.Clause),   C ∈ F →     (!s || ObeliskChain.SwitchSAT.lit α C.fst || ObeliskChain.SwitchSAT.lit α C.snd.fst ||         ObeliskChain.SwitchSAT.lit α C.snd.snd) =       true
+SwitchSAT.edge_counts :: 
+SwitchSAT.forced_false_iff :: ObeliskChain.SwitchSAT.WF k F
+SwitchSAT.forced_sat :: ObeliskChain.SwitchSAT.WF k F ;; ObeliskChain.SwitchSAT.Proper (ObeliskChain.SwitchSAT.edges k F) c ;; c 3 = c 1
+SwitchSAT.local_ok :: (!s || la || lb || lc) = true
+SwitchSAT.mem_allF :: 
+SwitchSAT.proper_append :: ObeliskChain.SwitchSAT.Proper (E1 ++ E2) c
+SwitchSAT.region :: 5 + 2 * k ≤ β ;; ∀ (v : Nat), β ≤ v → ObeliskChain.SwitchSAT.col k F s α v = ObeliskChain.SwitchSAT.clauseCol s α G β v ;; ∀ (C : ObeliskChain.SwitchSAT.Clause),   C ∈ G →     (C.fst.fst < k ∧ C.snd.fst.fst < k ∧ C.snd.snd.fst < k) ∧       (!s || ObeliskChain.SwitchSAT.lit α C.fst || ObeliskChain.SwitchSAT.lit α C.snd.fst ||           ObeliskChain.SwitchSAT.lit α C.snd.snd) =         true
+SwitchSAT.switch_false :: ObeliskChain.SwitchSAT.WF k F
+SwitchSAT.switch_true :: ObeliskChain.SwitchSAT.WF k F
+SwitchSAT.tri_core :: 
+SwitchSAT.tri_ok :: 
+SwitchSAT.two_valued :: p0 ≠ p1 ;; p1 ≠ p2 ;; p0 ≠ p2 ;; x ≠ p2
+SwitchSAT.var_mem :: j < k
+TurnGraph.turn_comm :: i < n ;; j < n ;; i ≠ j ;; ∀ (a b : Nat), G a b = G b a ;; ∀ (a : Nat), G a a = false
+Types.app_inj :: ObeliskChain.Types.app l x = ObeliskChain.Types.app l y
+Types.bit_fusion_is_xor :: ∀ (x : Bool), op x false = x ;; ∀ (x y : Bool), op x (op x y) = y
+Types.pattern_is_invariant :: 
+Types.rename_invariant_iff_pattern :: ∀ (a b : Nat) (t : Fin k → Nat), (L fun i => ObeliskChain.Types.swapN a b (t i)) = L t ;; ∀ (i j : Fin k), t i = t j ↔ t' i = t' j
+Types.self_cancel_exponent_two :: ∀ (x : Q), op x zero = x ;; ∀ (x y : Q), op x (op x y) = y
+Types.swapN_inj :: ObeliskChain.Types.swapN a b x = ObeliskChain.Types.swapN a b y
+Types.swapN_invol :: 
+Walk.sum_append :: 
+Walk.sum_cut :: ∀ (a b : V), adj a b → δ a b = (r a ^^ r b)
+Walk.sum_reverse :: ∀ (a b : V), adj a b → adj b a ;; ∀ (a b : V), δ a b = δ b a
+aff_comp :: ObeliskChain.Aff V t
+aff_mono :: ∀ (v : X → Bool), v ∈ V → v ∈ W ;; ObeliskChain.Aff V t
+aff_trans :: ∀ (t : X → Bool), t ∈ T1 → ObeliskChain.Aff V t ;; ObeliskChain.Aff (V ++ T1) t
+aff_xor :: ObeliskChain.Aff V t1 ;; ObeliskChain.Aff V t2
+allAssign_cover :: 
+allAssign_ext :: a ∈ ObeliskChain.allAssign F ;; a' ∈ ObeliskChain.allAssign F ;; ∀ (z : V), z ∈ F → a z = a' z
+allAssign_len :: 
+allAssign_mem_of :: ∀ (z : V), ¬z ∈ F → a z = false
+allAssign_nodup :: F.Nodup
+allAssign_off :: a ∈ ObeliskChain.allAssign F ;; ¬z ∈ F
+allBL_len :: 
+alt_prod :: 
+anc_const :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ∀ (a : V), ∃ z, z ≠ a ;; ∀ (σ : V × V), σ ∈ S → ObeliskChain.JConst (ObeliskChain.graphBlocks es hes hconn) x σ δ ;; ObeliskChain.Anc es (ObeliskChain.DS S) x C R ;; ∃ v, ObeliskChain.DS S v ∧ ObeliskChain.GMem es C v ;; t ≠ x ;; ObeliskChain.gblk es x t = C ;; t' ≠ x ;; ObeliskChain.gblk es x t' = R
+anc_exists :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ∀ (a : V), ∃ z, z ≠ a ;; ∃ v, ObeliskChain.GMem es C v
+anc_meets :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ∀ (a : V), ∃ z, z ≠ a ;; ObeliskChain.Anc es (ObeliskChain.DS S) x C R ;; ∃ v, ObeliskChain.DS S v ∧ ObeliskChain.GMem es C v
+anc_par_inv :: ObeliskChain.NonRoot es D x C ;; ObeliskChain.Anc es D x C R ;; ¬ObeliskChain.NonRoot es D x R
+anc_unique :: ObeliskChain.Anc es D x C R1 ;; ObeliskChain.Anc es D x C R2 ;; ¬ObeliskChain.NonRoot es D x R1 ;; ¬ObeliskChain.NonRoot es D x R2
+anchor_move_threshold :: ∀ (x z : List α), z.length = x.length → ObeliskChain.hd x z ≤ t → dec z = anchor x ;; y.length = x.length ;; anchor x ≠ anchor y
+and_collapses :: ObeliskChain.Essential f ;; ObeliskChain.Essential g ;; ∀ (a : A) (b : B) (h h' : H), (f a h && g b h) = (f a h' && g b h')
+and_curve :: 
+and_xs :: 
+arrival_least_is_1_2 :: 
+bdeg_two :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ObeliskChain.GMem es C v ;; ObeliskChain.GMem es C' v ;; C ≠ C'
+bent_self :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ObeliskChain.GMem es B x
+bent_spec :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ObeliskChain.GMem es B v0
+bent_uniq :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ObeliskChain.GMem es B v ;; ¬(v ≠ x ∧ ObeliskChain.gblk es x v = B)
+blk_swap :: ObeliskChain.JAdj es x y
+block_cut_or_all :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; es.Nodup ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ObeliskChain.GMem es C a
+block_entrance :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ObeliskChain.GMem es B v0
+block_leaves :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ObeliskChain.JWalk es a l ;; ObeliskChain.GMem es C a ;; ∃ y, y ∈ l ∧ ¬ObeliskChain.GMem es C y
+block_token :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ObeliskChain.GMem es C v
+bmul_E00_off :: t v = true
+bmul_E11_off :: t v = false
+bmul_xor :: 
+bnm_absorb :: 
+bnm_big :: n < k
+bnm_down :: m ≤ 2 * j + 1
+bnm_mid :: 
+bnm_one :: 
+bnm_step :: 
+bnm_succ :: 
+bnm_up :: 2 * j + 1 ≤ m
+bnm_zero_right :: 
+bool_ne :: x ≠ y
+bounded_futures :: ∀ (s : S), s ∈ l ;; ObeliskChain.Eqk δ out (l.length - 1) s t
+bounded_futures_words :: ∀ (s : S), s ∈ l ;; ∀ (w : List A), w.length ≤ l.length - 1 → out (ObeliskChain.runW δ s w) = out (ObeliskChain.runW δ t w)
+brel_refl :: 
+brel_samee :: ObeliskChain.BRel es e f ;; ObeliskChain.SameE f f'
+brel_symm :: ObeliskChain.BRel es e f
+brel_trans :: ObeliskChain.BRel es e f ;; ObeliskChain.BRel es f g
+build_comp :: ObeliskChain.Build k V T
+build_factor :: 
+build_join :: ObeliskChain.Build k1 V T1 ;; ObeliskChain.Build k2 V T2
+build_le :: k ≤ k' ;; ObeliskChain.Build k V T
+build_mono :: ∀ (v : X → Bool), v ∈ V → v ∈ W ;; ObeliskChain.Build k V T
+build_retarget :: ObeliskChain.Build k V T ;; ∀ (t : X → Bool), t ∈ T' → ObeliskChain.Aff (V ++ T) t
+build_sinc :: 
+build_succ :: ObeliskChain.Build k V T
+build_then :: ObeliskChain.Build k1 V T1 ;; ObeliskChain.Build k2 (V ++ T1) T2
+cancel_complete :: l.Nodup
+cancel_mul_mod :: c = 2 ∨ c = 3 ;; D % c ≠ 0 ;; c * b % D = 0
+cancel_pair :: l.Nodup ;; i ∈ l ;; j ∈ l
+canon_adj :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ObeliskChain.JAdj es e.fst e.snd
+canon_canon :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ObeliskChain.JAdj es e.fst e.snd
+canon_eq :: ObeliskChain.JAdj es e.fst e.snd ;; ObeliskChain.BRel es e e'
+canon_mem :: ObeliskChain.JAdj es e.fst e.snd
+canon_rel :: ObeliskChain.JAdj es e.fst e.snd
+canon_spec :: ObeliskChain.JAdj es e.fst e.snd
+cap_mono_le :: s ≤ t
+cap_mono_menu :: a ∈ lA
+cap_pos :: 
+cap_step_mono :: 
+capacity_attained :: lX.Nodup ;; ∀ (x : X), x ∈ lX ;; ∀ (a : A), a ∈ lA
+capacity_exact :: lX.Nodup ;; ∀ (x : X), x ∈ lX ;; ∀ (a : A), a ∈ lA
+capacity_lists :: lX.Nodup ;; ∀ (a : A) (q q' : Q), π a q = π a q' → q = q' ;; ∀ (x : X), ρ (prep x) = x ;; ∀ (w : List A) (x : X), w.length ≤ T → ρ (ObeliskChain.runQ π w (prep x)) = ObeliskChain.runX f w x ;; t ≤ T
+capacity_lower_bound :: lX.Nodup ;; ∀ (q : Q), q ∈ lQ ;; ∀ (a : A) (q q' : Q), π a q = π a q' → q = q' ;; ∀ (x : X), ρ (prep x) = x ;; ∀ (w : List A) (x : X), w.length ≤ T → ρ (ObeliskChain.runQ π w (prep x)) = ObeliskChain.runX f w x
+cast_sum_map :: 
+cell_code :: M = 2 * D ;; r < D
+cf_complete :: 
+chn_prefix :: ObeliskChain.Chn es (A ++ B)
+chn_reverse :: ObeliskChain.Chn es L
+chn_split :: 
+chn_suffix :: ObeliskChain.Chn es (A ++ B)
+chn_tail :: ObeliskChain.Chn es (a :: L)
+chn_walk :: 
+cls_le_length :: 
+cls_mono :: ∀ (x y : S), R' x y → R x y
+cls_pos :: 
+cls_strict :: ∀ (x y : S), R' x y → R x y ;; ∀ (x y : S), R x y → R y x ;; ∀ (x y z : S), R x y → R y z → R x z ;; ∀ (x y : S), R' x y → R' y x ;; ∀ (x y z : S), R' x y → R' y z → R' x z ;; ∀ (x : S), R' x x ;; ∃ x, x ∈ l ∧ ∃ y, y ∈ l ∧ R x y ∧ ¬R' x y
+code_facts :: 0 < M
+code_value :: 3 ^ n = M + 1 ;; M = 2 * D ;; 1 < D
+coef_spec :: 
+combos_len :: 
+common_field :: ∀ (a : A) (b : B) (h : H), (f a h ^^ g b h) = (f a h0 ^^ g b h0)
+common_observation_iff :: ys.length = xs.length
+complete_graph_constant :: l.Nodup ;; ∀ (x : U), x ∈ l
+complete_graph_even :: l.Nodup ;; l.length % 2 = 0 ;; u ∈ l ;; v ∈ l ;; w ∈ l ;; u ≠ v ;; w ≠ u ;; w ≠ v
+complete_graph_odd :: l.Nodup ;; l.length % 2 = 1 ;; u ∈ l ;; v ∈ l
+concat_inj :: A ++ [x] = B ++ [y]
+conflicting_changes :: 
+conn_symm :: ObeliskChain.Conn es u v
+conn_trans :: ObeliskChain.Conn es u v ;; ObeliskChain.Conn es v w
+cons2_append_pair :: 
+cons2_chn :: ObeliskChain.Chn es L ;; ObeliskChain.Cons2 L c d
+cons2_cons :: 
+cons2_infix :: ObeliskChain.Cons2 B c d
+cons2_lastV :: 
+cons2_mem :: ObeliskChain.Cons2 L c d
+cons2_of_mem :: x ∈ L
+cons2_reverse :: ObeliskChain.Cons2 L c d
+cons2_short :: 
+conservation :: ∀ (p : P) (r : Rq), inv r (act p r) = p ;; ObeliskChain.run π ans act n h p = ObeliskChain.run π ans act n h q
+const_fw :: ObeliskChain.JAdj es x y ;; ObeliskChain.JConst G x σ δ
+const_pb :: ObeliskChain.JAdj es x y ;; ObeliskChain.JConst G y σ (ObeliskChain.jupd δ x (δ y))
+const_walk_pb :: ObeliskChain.JWalk es x l ;; ObeliskChain.JConst G (ObeliskChain.lastV x l) σ (ObeliskChain.walkPat δ x l)
+convex_is_difference :: ∀ (x : P), le x x ;; ∀ (x y z : P), le x y → le y z → le x z ;; ObeliskChain.Convex le C
+cotransitivity :: ∃ R, ObeliskChain.Fits obs R
+count_by_key :: Ks.Nodup ;; ∀ (i : I), i ∈ L → g i ∈ Ks
+count_fail_iff :: ∀ (s t : Nat), s ≤ t → P s → P t ;; t < T
+count_inv :: l.Nodup ;; ∀ (i : I), i ∈ l ;; ∀ (i : I), J (J i) = i ;; ∀ (i : I), p i = true → q (J i) = true ;; ∀ (i : I), q i = true → p (J i) = true
+count_needed :: t < T
+count_rename :: L.Nodup ;; ∀ (x : Nat), x ∈ L → π x ∈ L ∧ ρ x ∈ L ∧ ρ (π x) = x ∧ π (ρ x) = x
+count_weight :: L.Nodup
+coupled_margin :: l.Nodup ;; ∀ (x : I), x ∈ l
+cover_lower :: W.Nodup ;; ∀ (v : V), v ∈ W ↔ P v ;; ∀ (σ : V × V), σ ∈ F → ObeliskChain.JAdj es σ.fst σ.snd ;; ∀ (v : V), P v → ObeliskChain.DS F v
+cover_of_identifies :: 3 ≤ n ;; n % 2 = 1 ;; 3 ^ n = M + 1 ;; M = 2 * D ;; ∀ (t : Nat), t ∈ S → t < n ;; ObeliskChain.GridIdentifies D S
+cover_upper :: W.Nodup ;; ∀ (v : V), v ∈ W ↔ P v ;; ∀ (v : V), ∃ b, ObeliskChain.JAdj es v b ;; ObeliskChain.PMatching es P M
+covers_iff_no_free_fibre :: 
+crep_eq :: ∀ (x : I), x ∈ l ;; ObeliskChain.Conn es v w
+crep_spec :: ∀ (x : I), x ∈ l
+cubeL_len :: 
+cubeL_mem :: 
+cubeL_nodup :: 
+cube_collision :: l.Nodup ;; T.length < l.length
+cube_even :: l.Nodup ;; ∀ (v : (I → Bool) → Bool), v ∈ V → ObeliskChain.IsAffOn l v ;; ObeliskChain.Build k V T ;; T.length + k < l.length
+cube_even_zero :: l.Nodup ;; ∀ (t : (I → Bool) → Bool), t ∈ T → ObeliskChain.IsAffOn l t ;; T.length < l.length
+cut_iff :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; es.Nodup ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y
+cut_of_two_blocks :: es.Nodup ;; 2 ≤ ObeliskChain.bdeg es v
+cyc_edges_at :: ObeliskChain.CycW es v M
+cyc_first_edge :: ObeliskChain.CycW es a M ;; ObeliskChain.ECons (a :: (M ++ [a])) c d
+cyc_rev :: ObeliskChain.CycW es a M
+cyc_rot1 :: ObeliskChain.CycW es a (t :: X)
+cyc_rot_first :: ObeliskChain.CycW es a M ;; a :: (M ++ [a]) = A ++ c :: d :: B
+cyc_start :: ObeliskChain.CycW es a M ;; x ∈ a :: M
+cycle_parity :: ∀ (a b : V), adj a b → adj b a ;; ∀ (a b : V), δ a b = δ b a ;; ∀ (v : V), Nonempty (ObeliskChain.Walk adj root v)
+cycle_parity_general :: ∀ (a b : V), adj a b → adj b a ;; ∀ (a b : V), δ a b = δ b a
+decomp :: 1 ≤ n ;; ObeliskChain.EvenIn n u
+dedupL_len :: 
+dedupL_mem :: 
+dedupL_nodup :: 
+derive_with_one :: 
+derive_without_one :: 
+descent_count :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; es.Nodup ;; ∀ (σ : V × V), σ ∈ S → ObeliskChain.JAdj es σ.fst σ.snd ;; ∀ (σ : V × V), σ ∈ T → ObeliskChain.JAdj es σ.fst σ.snd ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ∀ (a b : V), ∃ z, z ≠ a ∧ z ≠ b ;; lV.Nodup ;; ∀ (v : V), v ∈ lV
+descent_count_any :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; es.Nodup ;; ∀ (σ : V × V), σ ∈ S → ObeliskChain.JAdj es σ.fst σ.snd ;; ∀ (σ : V × V), σ ∈ T → ObeliskChain.JAdj es σ.fst σ.snd ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ∀ (a b : V), ∃ z, z ≠ a ∧ z ≠ b ;; lV.Nodup ;; ∀ (v : V), v ∈ lV ;; β ∈ ObeliskChain.allAssign (List.filter (fun z => decide (z ≠ x)) lV)
+determinable_closed :: ∀ (x x' : X), r x = r x' → p x = p x' ;; ∀ (x x' : X), r x = r x' → q x = q x'
+dg_lt :: 0 < M
+digit_eq :: a ≤ 2 ;; b ≤ 2 ;; P % 4 = 1 ∨ P % 4 = 3 ;; Hf % 4 = Hg % 4 ;; ↑Hf = ↑Hg + (↑a - ↑b) * ↑P
+div_lit :: k * D ≤ x ;; x < (k + 1) * D
+dm :: 0 < M ;; a < M ;; x = a + q * M
+dot_comm :: 
+dot_congr' :: ∀ (i : I), h i = true → b i = b' i
+dot_edgeCol :: l.Nodup ;; ∀ (x : I), x ∈ l
+dot_form_ok :: 
+dot_indicator :: l.Nodup ;; i ∈ l
+dot_split :: l.Nodup ;; ∀ (x : I), x ∈ l ;; h r = true
+dot_xor_left :: 
+dot_xor_right :: 
+drun_append :: 
+ds_append :: 
+dstep :: ObeliskChain.JAdj es a b
+ecns_symm :: 
+edgeCol_val :: 
+envelope_bound :: F.Nodup ;; ∀ (T : Nat → Bool), T ∈ F → ∀ (z : Nat), k + 1 ≤ z → T z = false ;; ∀ (T : Nat → Bool), T ∈ F → (List.filter T (List.range (k + 1))).length % 2 = 0 ;; ∀ (T : Nat → Bool),   T ∈ F →     ∀ (T' : Nat → Bool),       T' ∈ F →         ∃ π ρ,           π 0 = 0 ∧             (∀ (x : Nat),                 x ∈ List.range (k + 1) →                   π x ∈ List.range (k + 1) ∧ ρ x ∈ List.range (k + 1) ∧ ρ (π x) = x ∧ π (ρ x) = x) ∧               ∀ (x : Nat), x ∈ List.range (k + 1) → T' x = T (π x)
+envelope_bound0 :: F.Nodup ;; T0 ∈ F ;; ∀ (T : Nat → Bool), T ∈ F → ∀ (z : Nat), k + 1 ≤ z → T z = false ;; ∀ (T : Nat → Bool),   T ∈ F →     ∀ (T' : Nat → Bool),       T' ∈ F →         ∃ π ρ,           (∀ (x : Nat),               x ∈ List.range (k + 1) →                 π x ∈ List.range (k + 1) ∧ ρ x ∈ List.range (k + 1) ∧ ρ (π x) = x ∧ π (ρ x) = x) ∧             ∀ (x : Nat), x ∈ List.range (k + 1) → T' x = T (π x)
+eqk_mono_le :: ObeliskChain.Eqk δ out (k + d) s t
+eqk_refl :: 
+eqk_stable :: ∀ (s t : S), ObeliskChain.Eqk δ out k s t → ObeliskChain.Eqk δ out (k + 1) s t ;; ObeliskChain.Eqk δ out k s t
+eqk_symm :: ObeliskChain.Eqk δ out k s t
+eqk_trans :: ObeliskChain.Eqk δ out k s t ;; ObeliskChain.Eqk δ out k t u
+eqk_words :: 
+even_plus :: ObeliskChain.EvenIn n u ;; ObeliskChain.EvenIn n v
+even_vsumL :: 1 ≤ n ;; ∀ (i : Nat), i ∈ L → i < n
+even_wire :: i < n ;; j < n
+even_zero :: 
+exists_max_nat :: P 0 ;; ∀ (k : Nat), P k → k ≤ B
+exists_spath :: ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; x ≠ z
+ext_restrict :: 
+ext_zero :: 
+extend_injection :: lQ.Nodup ;; ∀ (q : Q), q ∈ lQ ;; ∀ (q q' : Q), D q → D q' → σ q = σ q' → q = q'
+facts_n :: 3 ≤ n ;; n % 2 = 1 ;; 3 ^ n = M + 1 ;; M = 2 * D
+fifteen_fail :: 
+filter_compl_len :: 
+filter_invol :: L.Nodup ;; ∀ (y : Y), y ∈ L → σ y ∈ L ;; ∀ (y : Y), y ∈ L → σ (σ y) = y ;; ∀ (y : Y), y ∈ L → p y = true → q (σ y) = true ;; ∀ (y : Y), y ∈ L → q y = true → p (σ y) = true
+filter_len_mono :: ∀ (e : E), p e = true → q e = true
+filter_length_lt_of_sub :: ∀ (x : I), g' x = true → g x = true ;; g v0 = true ;; g' v0 = false ;; v0 ∈ m
+filter_ne_len :: lV.Nodup ;; x ∈ lV
+filter_ne_length :: l.Nodup ;; i ∈ l
+filter_range_lt :: 
+filter_split :: 
+filter_succ :: L.Nodup ;; e ∈ L ;; p e = true ;; q e = false ;; ∀ (y : I), y ∈ L → q y = true → p y = true ;; ∀ (y : I), y ∈ L → p y = true → q y = true ∨ y = e
+first_hit :: ∃ x, x ∈ L ∧ T x
+first_step :: ObeliskChain.JInv es S a δ ;; σ ∈ S ;; ObeliskChain.SPair σ a s ;; a ≠ s ;; ObeliskChain.JAdj es a h ;; h ≠ s
+fold_inv :: 
+foldr_map_xs :: 
+foldr_max_ge :: a ∈ l
+foldr_max_mono :: ∀ (a : A), G a ≤ G' a
+four_name_raw :: ∀ (a b : U), D a b = D b a ;; ∀ (a : U), D a a = false ;; l.Nodup ;; ∀ (x : U), x ∈ l ;; D d p = true
+four_profiles :: ∀ (a b : U), D a b = D b a ;; ∀ (a : U), D a a = false ;; D a b = true
+fredholm :: l.Nodup
+fredholm_exclusive :: ObeliskChain.InSpan l cs b ;; ∀ (c : I → Bool), c ∈ cs → ObeliskChain.dot l h c = false
+free_count :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; es.Nodup ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ∀ (a : V), ∃ z, z ≠ a ;; lV.Nodup ;; ∀ (v : V), v ∈ lV
+fusion_forced :: ObeliskChain.Essential f ;; ObeliskChain.Essential g ;; ∀ (a : A) (b : B) (h h' : H), D (f a h) (g b h) = D (f a h') (g b h') ;; ∃ a b h a' b' h', D (f a h) (g b h) ≠ D (f a' h') (g b' h')
+fusion_xor_works :: 
+gb_adj_mem :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ObeliskChain.JAdj es x y
+gb_cyc :: ObeliskChain.GMem es C a ;; ObeliskChain.GMem es C b ;; ObeliskChain.JAdj es a b ;; ObeliskChain.GMem es C w ;; w ≠ a ;; w ≠ b
+gb_ent_keep :: ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ObeliskChain.JAdj es x y ;; z ≠ x ;; z ≠ y
+gb_ent_self :: ObeliskChain.GMem es C x ;; ObeliskChain.GMem es C z ;; z ≠ x
+gb_meet :: C ≠ C' ;; ObeliskChain.GMem es C a ;; ObeliskChain.GMem es C' a ;; ObeliskChain.GMem es C b ;; ObeliskChain.GMem es C' b
+gb_nbr :: ObeliskChain.GMem es C a ;; ObeliskChain.GMem es C z ;; z ≠ a
+gb_tok_mem :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; z ≠ x
+gblk_path :: ObeliskChain.SPath es x z m
+getD_inj :: l.Nodup ;; i < l.length ;; j < l.length ;; l.getD i d = l.getD j d
+getD_irrel :: i < l.length
+getD_mem :: i < l.length
+getD_pos :: q ∈ l
+gmem_of_edge :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ObeliskChain.JAdj es f.fst f.snd ;; f.fst = v ∨ f.snd = v
+hb_lt :: M = 2 * D ;; r < D
+hd_midpoint :: ys.length = xs.length ;; ObeliskChain.hd xs ys ≤ i + j
+hd_symm :: 
+hd_triangle :: ys.length = xs.length ;; zs.length = xs.length
+head_mem_part :: A ++ y :: Y = h :: T
+horNum_inj :: e ∈ L ;; e' ∈ L ;; ObeliskChain.horNum L h e = ObeliskChain.horNum L h e'
+horNum_lt :: e ∈ L ;; h e ≤ t
+hor_iff :: t < T
+horner_congr :: ∀ (k : Nat), k < m → f k = g k
+horner_diff :: k0 < m ;; ∀ (k : Nat), k < m → k ≠ k0 → f k = g k
+horner_shift :: M = 2 * D ;; 0 < D
+ideal_difference_convex :: ∀ (x y z : P), le x y → le y z → le x z ;; ObeliskChain.Ideal le A ;; ObeliskChain.Ideal le B
+identifies_of_cover :: 3 ≤ n ;; n % 2 = 1 ;; 3 ^ n = M + 1 ;; M = 2 * D ;; ∀ (t : Nat), t ∈ S → t < n ;; ObeliskChain.AtMostOneMissed n S
+incl_excl_bool :: L ≠ []
+inspan_combos :: ∀ (i : I), i ∈ l ;; ObeliskChain.InSpan l cs b
+inspan_iff :: es.Nodup
+inspan_of_combination :: ∀ (i : I), i ∈ l → b i = ObeliskChain.xs ws fun w => r w && col w i
+installed_minimum :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; es.Nodup ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ∀ (a b : V), ∃ z, z ≠ a ∧ z ≠ b ;; lV.Nodup ;; ∀ (v : V), v ∈ lV ;; S₀ ≠ [] ;; ∀ (σ : V × V), σ ∈ S₀ → ObeliskChain.JAdj es σ.fst σ.snd
+isaff_congr :: ∀ (u : I → Bool), u ∈ ObeliskChain.allAssign l → t1 u = t2 u ;; ObeliskChain.IsAffOn l t1
+isaff_const :: 
+isaff_of_aff :: ∀ (v : (I → Bool) → Bool), v ∈ V → ObeliskChain.IsAffOn l v ;; ObeliskChain.Aff V t
+isaff_xor :: ObeliskChain.IsAffOn l t1 ;; ObeliskChain.IsAffOn l t2
+isum_add :: 
+isum_append :: 
+isum_congr :: ∀ (x : α), f x = g x
+isum_mul :: 
+isum_swap :: 
+isum_zero :: 
+ite_cast :: 
+jadj_of_mem :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; e ∈ es
+jadj_symm :: ObeliskChain.JAdj es a b
+jequiv_append :: 
+jequiv_refl :: 
+jequiv_shift :: 
+jequiv_step :: ObeliskChain.JEquiv es S s t ;; e ∈ es
+jequiv_symm :: ObeliskChain.JEquiv es S s t
+jequiv_trans :: ObeliskChain.JEquiv es S s t ;; ObeliskChain.JEquiv es S t r
+jequiv_xbit :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ∀ (z : V), z ≠ x → β z = β' z
+jinv_run :: ObeliskChain.JInv es S x δ ;; ∀ (e : V × V), e ∈ w → e ∈ es ;; ObeliskChain.drun w (x, δ) = (y, δ')
+joinrec_shift :: ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ∀ (a b : V), ∃ z, z ≠ a ∧ z ≠ b ;; ObeliskChain.JoinRec es S T (x, β₁) (x, β₂)
+joint_outcomes_coarsest :: 
+junction_classes :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ∀ (σ : V × V), σ ∈ S → ObeliskChain.JAdj es σ.fst σ.snd ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ∀ (a b : V), ∃ z, z ≠ a ∧ z ≠ b
+junction_collision :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ∀ (σ : V × V), σ ∈ S → ObeliskChain.JConst G x σ δ
+junction_count :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; es.Nodup ;; ∀ (σ : V × V), σ ∈ S → ObeliskChain.JAdj es σ.fst σ.snd ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ∀ (a b : V), ∃ z, z ≠ a ∧ z ≠ b ;; lV.Nodup ;; ∀ (v : V), v ∈ lV
+junction_exact :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ∀ (σ : V × V), σ ∈ S → ObeliskChain.JAdj es σ.fst σ.snd ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y
+junction_exact_graph :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ∀ (σ : V × V), σ ∈ S → ObeliskChain.JAdj es σ.fst σ.snd ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y
+junction_fibre :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; es.Nodup ;; ∀ (σ : V × V), σ ∈ S → ObeliskChain.JAdj es σ.fst σ.snd ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ∀ (a : V), ∃ z, z ≠ a ;; lV.Nodup ;; ∀ (v : V), v ∈ lV
+junction_fibre_states :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; es.Nodup ;; ∀ (σ : V × V), σ ∈ S → ObeliskChain.JAdj es σ.fst σ.snd ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ∀ (a : V), ∃ z, z ≠ a ;; lV.Nodup ;; ∀ (v : V), v ∈ lV
+junction_groups :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ∀ (σ : V × V), σ ∈ S → ObeliskChain.JAdj es σ.fst σ.snd ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ∀ (a : V), ∃ z, z ≠ a
+junction_no_cut :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ∀ (σ : V × V), σ ∈ S → ObeliskChain.JAdj es σ.fst σ.snd ;; S ≠ [] ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ∀ (a b : V),   ObeliskChain.JAdj es a b →     ∀ (w : V), w ≠ a → w ≠ b → ∃ m, (a :: (m ++ [b])).Nodup ∧ ObeliskChain.JWalk es a (m ++ [b]) ∧ w ∈ m
+junction_position :: ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ∀ (a b : V), ∃ z, z ≠ a ∧ z ≠ b ;; x ≠ x'
+junction_reduction :: 
+junction_seen :: ∀ (σ : V × V), σ ∈ S → ObeliskChain.JAdj es σ.fst σ.snd ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ObeliskChain.JInv es S x δ ;; σ ∈ S
+jupd_mem :: i ∈ l ;; ∀ (z : I), ¬z ∈ l → z ≠ i → u z = false
+lap_core :: (a :: (m ++ [b])).Nodup ;; ObeliskChain.JWalk es a (m ++ [b]) ;; ObeliskChain.JAdj es b a ;; m ++ [b] = h :: t ;; σ ∈ S ;; ObeliskChain.SPair σ a s ;; a ≠ s ;; h ≠ s ;; ∀ (δ : V → Bool), ObeliskChain.JInv es S a δ → ObeliskChain.lapPat δ a m b s = δ s ;; ObeliskChain.JInv es S a δ ;; z ∈ m ++ [b]
+lap_off :: ¬z ∈ a :: (m ++ [b])
+lap_shift :: (a :: (m ++ [b])).Nodup ;; m ++ [b] = h :: t
+lap_word :: ObeliskChain.JWalk es a (m ++ [b]) ;; ObeliskChain.JAdj es b a
+lastV_append :: 
+lastV_concat :: l ≠ []
+lastV_cons_eq :: c :: R = L ++ [y]
+lastV_mem :: 
+lastV_of_split :: x :: mp = A ++ w :: R0
+lastV_split' :: 
+last_of_suffix :: A ++ y :: Y = m ++ [b]
+le_sum_of_mem' :: x ∈ l
+legal_const_on_forced :: ObeliskChain.Legal S R Q L ;; ObeliskChain.Forced S R Q x y
+length_catMap :: 
+length_filterMap_all :: ∀ (a : E), a ∈ l → (g a).isSome = true
+length_filter_catMap :: 
+lex_least_is_0_3 :: 
+link_pblk :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; D v ;; ObeliskChain.GMem es C v
+link_same_root :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; D v ;; ObeliskChain.GMem es C v ;; ObeliskChain.GMem es C' v ;; ObeliskChain.Anc es D x C R ;; ¬ObeliskChain.NonRoot es D x R ;; ObeliskChain.Anc es D x C' R' ;; ¬ObeliskChain.NonRoot es D x R'
+margin_dimension :: l.Nodup ;; ∀ (x : I), x ∈ l ;; es.Nodup ;; ∃ x, ∀ (v : I), v ∈ l → ObeliskChain.bmul es x v = d v
+margin_fredholm :: l.Nodup ;; ∀ (x : I), x ∈ l
+matching_ends :: ObeliskChain.CutMatching es M
+matching_le :: ∀ (v : V), v ∈ lV ;; ObeliskChain.CutMatching es M
+max_candidates :: ∃ L, P L ∧ 1 ≤ L.length ;; ∀ (a : A), ∃ L, P L ∧ G a ≤ L.length
+mem_aff :: v ∈ V
+mem_allAssign_iff :: 
+mem_allBL :: 
+mem_blocksL :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd
+mem_catMap :: 
+mem_closed :: v ∈ a :: (M ++ [a])
+mem_srcList :: 
+merge_core :: ObeliskChain.CycW es a (b :: X1) ;; (R1 ++ u :: v :: R2).Nodup ;; ObeliskChain.Chn es (R1 ++ u :: v :: R2) ;; ∃ w, w ∈ R1 ++ [u] ∧ w ∈ b :: (X1 ++ [a]) ;; ∃ w, w ∈ v :: R2 ∧ w ∈ b :: (X1 ++ [a])
+minimum_placement :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; es.Nodup ;; ∀ (σ : V × V), σ ∈ S → ObeliskChain.JAdj es σ.fst σ.snd ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ∀ (a b : V), ∃ z, z ≠ a ∧ z ≠ b
+missed_count :: 
+mod_two :: x < 2 * n
+no_finite_machine_forever :: lX.Nodup ;; ∀ (x : X), x ∈ lX ;; a ∈ lA ;; x1 ≠ x2 ;; f a x1 = f a x2 ;; ∀ (q : Q), q ∈ lQ ;; ∀ (b : A) (q q' : Q), π b q = π b q' → q = q' ;; ∀ (x : X), ρ (prep x) = x
+no_square_on_two :: x ≠ y ;; o x = o y
+nodup_app :: 
+nodup_append_of :: l1.Nodup ;; l2.Nodup ;; ∀ (q : Q), q ∈ l1 → ¬q ∈ l2
+nodup_blocksL :: es.Nodup
+nodup_catMap :: l.Nodup ;; ∀ (x : I), x ∈ l → (g x).Nodup ;; ∀ (x : I), x ∈ l → ∀ (y : I), y ∈ l → x ≠ y → ∀ (q : Q), q ∈ g x → ¬q ∈ g y
+nodup_filterMap_inj :: ∀ (a a' : E) (b : F), g a = some b → g a' = some b → a = a' ;; l.Nodup
+nodup_infix :: (A ++ B ++ C).Nodup
+nodup_last_not_mem :: (m ++ [b]).Nodup
+nodup_length_le :: L.Nodup ;; ∀ (q : Q), q ∈ L → q ∈ lQ
+nodup_map_inj :: ∀ (q q' : Q), g q = g q' → q = q' ;; l.Nodup
+nodup_map_on :: ∀ (q : E), q ∈ l → ∀ (q' : E), q' ∈ l → g q = g q' → q = q' ;; l.Nodup
+nodup_replace :: (A ++ M ++ C).Nodup ;; I.Nodup ;; ∀ (w : Q), w ∈ I → ¬w ∈ A ++ M ++ C
+nodup_rev :: 
+nodup_rot :: (a :: L).Nodup
+nodup_single :: 
+nodup_srcList :: lX.Nodup
+nodup_unrot :: (L ++ [a]).Nodup
+noninjective_misses :: lX.Nodup ;; ∀ (x : X), x ∈ lX ;; x1 ≠ x2 ;; g x1 = g x2
+nonroot_count :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; es.Nodup ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ∀ (a : V), ∃ z, z ≠ a ;; lV.Nodup ;; ∀ (v : V), v ∈ lV
+not_nodup_split :: ¬L.Nodup
+nz_mem :: 
+nz_nodup :: 
+nz_succ :: 
+odd_cube_bound :: l.Nodup ;; ∀ (v : X → Bool), v ∈ V → ObeliskChain.IsAffOn l fun u => v (φ u) ;; (ObeliskChain.xs (ObeliskChain.allAssign l) fun u => f (φ u)) = true ;; ObeliskChain.Build k V Q ;; ObeliskChain.PCovers Q f
+oncyc_samee :: ObeliskChain.OnCyc es e f ;; ObeliskChain.SameE f f'
+oncyc_symm :: ObeliskChain.OnCyc es e f
+oncyc_trans :: ObeliskChain.OnCyc es e f ;; ObeliskChain.OnCyc es f g
+one_bit_witness :: l.Nodup ;; ∀ (i : I), i ∈ l ;; ∀ (i : I), J (J i) = i ;; L.Nodup ;; ∀ (i : I), i ∈ L ↔ ¬J i ∈ L
+only_the_diagonals :: ∀ (x y : Bool), D x y = D (!x) !y
+out_block :: σ ∈ S ;; ObeliskChain.SPair σ a s ;; a ≠ s ;; G.mem C a ;; ¬G.mem C s ;; G.mem C z ;; z ≠ a ;; ObeliskChain.JInv es S a δ
+pair_eq :: p.fst = q.fst ;; p.snd = q.snd
+panel_one :: 
+panel_threshold :: ObeliskChain.JwIs V w f J
+parity_forced :: ∀ (a b : V), adj a b → δ a b = (r a ^^ r b)
+parity_freedom :: ∀ (a b : V), adj a b → δ a b = (r a ^^ r b) ;; ∀ (a b : V), adj a b → δ a b = (r' a ^^ r' b)
+path_in_class :: ObeliskChain.JAdj es f1.fst f1.snd ;; ObeliskChain.BRel es f1 f2 ;; f1.fst = x ∨ f1.snd = x ;; f2.fst = z ∨ f2.snd = z ;; x ≠ z
+path_through_entrance :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ObeliskChain.SPath es x v m ;; v ≠ x ;; ¬ObeliskChain.GMem es (ObeliskChain.gblk es x v) x
+pblk_mem :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ∀ (a : V), ∃ z, z ≠ a
+pblk_root :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ∀ (a : V), ∃ z, z ≠ a
+perp_half :: l.Nodup ;; ∀ (i : I), i ∈ l
+perp_perp_iff_covers :: 
+perp_size :: l.Nodup ;; ∀ (i : I), i ∈ l
+placement_lower :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; es.Nodup ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ∀ (a b : V), ∃ z, z ≠ a ∧ z ≠ b ;; lV.Nodup ;; ∀ (σ : V × V), σ ∈ F → ObeliskChain.JAdj es σ.fst σ.snd ;; ObeliskChain.Recovers es F
+placement_minimum :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; es.Nodup ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ∀ (a b : V), ∃ z, z ≠ a ∧ z ≠ b ;; lV.Nodup ;; ∀ (v : V), v ∈ lV
+placement_upper :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; es.Nodup ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ∀ (a b : V), ∃ z, z ≠ a ∧ z ≠ b ;; lV.Nodup ;; ∀ (v : V), v ∈ lV ;; ObeliskChain.CutMatching es M
+pmatching_ends :: ObeliskChain.PMatching es P M
+pos_core :: σ ∈ S ;; ObeliskChain.JAdj es σ.fst σ.snd ;; ObeliskChain.JInv es S σ.fst δ ;; ObeliskChain.TokP G σ.fst σ z
+pos_inj :: q ∈ l ;; q' ∈ l ;; ObeliskChain.pos l q = ObeliskChain.pos l q'
+pos_lt :: q ∈ l
+pow2_eq :: 2 ^ a = 2 ^ b * K
+pow3_lt :: a < b
+pow3_mod4 :: 
+pow3_odd_mod4 :: n % 2 = 1
+pred_le_cap :: a ∈ lA
+profile_even_rank :: ∀ (a b : U), D a b = D b a ;; ∀ (a : U), D a a = false ;; l.Nodup ;; ∀ (x : U), x ∈ l
+profile_separating :: ∀ (a b : U), D a b = D b a ;; ∀ (a : U), D a a = false ;; l.Nodup ;; ∀ (x : U), x ∈ l ;; ∀ (w : ObeliskChain.PV l D), (ObeliskChain.profileComparison l D hs h0).B w v = false
+profile_span :: ∀ (a b : U), D a b = D b a ;; ∀ (a : U), D a a = false ;; l.Nodup ;; ∀ (x : U), x ∈ l
+profile_sumList_val :: ∀ (a b : U), D a b = D b a ;; ∀ (a : U), D a a = false
+quarter_turn_unique :: 
+rS_cut :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; es.Nodup ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y
+rS_family :: L ≠ []
+rS_incl_excl :: 
+rS_ind :: 
+rS_submodular :: ∀ (v : V), ObeliskChain.DS S v → ObeliskChain.DS S' v
+raw_aff :: v ∈ ObeliskChain.rawV D
+raw_mono :: v ∈ ObeliskChain.rawV D
+raw_x :: 
+raw_y :: 
+reach_mono :: ObeliskChain.Reach prep π t q
+reach_step :: t < T ;; ∀ (w : List A) (x : X), w.length ≤ T → ρ (ObeliskChain.runQ π w (prep x)) = ObeliskChain.runX f w x ;; ObeliskChain.Reach prep π t q
+read_now :: ObeliskChain.JInv es S y δ ;; σ ∈ S ;; ObeliskChain.SPair σ a s ;; y ≠ a ;; y ≠ s
+readings_split :: List.map (fun q => q x) (A ++ B) = List.map (fun q => q y) (A ++ B)
+records_commute :: ∃ u, ObeliskChain.JEquiv es S (x, β) (x, u) ∧ ObeliskChain.JEquiv es T (x, u) (x, β')
+recovery_iff_constant_on_fibres :: 
+ref_spec :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ∀ (a : V), ∃ z, z ≠ a ;; ObeliskChain.Seen es S x z
+regroup :: lX.Nodup ;; ∀ (x : X), g x ∈ lX
+release_alphabet :: 
+release_theorem :: 
+repair_alphabet :: 
+repair_criterion :: 
+repeated_erasure :: lX.Nodup ;; ∀ (x : X), x ∈ lX
+repeated_erasure_exact :: ∀ (b : A), b ∈ [a] ;; lX.Nodup ;; ∀ (x : X), x ∈ lX
+rev_lastV :: 
+reversible_quotient_iff :: 
+rho_pos :: D % 2 = 1 ;; D % 3 ≠ 0 ;; 0 < a ;; a < D
+rootOf_self :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ∀ (a : V), ∃ z, z ≠ a ;; ObeliskChain.GMem es R v ;; ¬ObeliskChain.NonRoot es (ObeliskChain.DS S) x R
+rootOf_spec :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ∀ (a : V), ∃ z, z ≠ a ;; ∃ v, ObeliskChain.GMem es C v
+rt_lt :: 0 < D
+rt_mod :: 3 ^ n = 2 * D + 1 ;; 1 < D
+rt_period :: 3 ^ n = 2 * D + 1 ;; 1 < D
+rt_pos :: D % 3 ≠ 0 ;; 0 < j ;; j < D
+rt_pow :: 
+rt_same :: ObeliskChain.rt D j s = ObeliskChain.rt D j' s
+run_prefix :: 
+sB_add_left :: 
+sB_add_right :: l.Nodup ;; ∀ (i : I), i ∈ l ;; ∀ (i : I), J (J i) = i
+sB_self :: l.Nodup ;; ∀ (i : I), i ∈ l ;; ∀ (i : I), J (J i) = i ;; ∀ (i : I), i ∈ L ↔ ¬J i ∈ L
+sB_symm :: l.Nodup ;; ∀ (i : I), i ∈ l ;; ∀ (i : I), J (J i) = i
+sB_unit :: l.Nodup ;; ∀ (i : I), i ∈ l
+sSum_split :: 
+same_block :: σ ∈ S ;; ObeliskChain.SPair σ a s ;; ObeliskChain.JAdj es a s ;; G.mem C a ;; G.mem C s ;; G.mem C z ;; z ≠ a ;; z ≠ s ;; ObeliskChain.JInv es S a δ
+same_futures_step :: ObeliskChain.future step out s = ObeliskChain.future step out s'
+same_root_link :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ∀ (a : V), ∃ z, z ≠ a ;; ObeliskChain.DS S v ;; ObeliskChain.GMem es C v ;; ObeliskChain.GMem es C' v
+samee_ecns :: ObeliskChain.SameE f f'
+samee_symm :: ObeliskChain.SameE e f
+samee_trans :: ObeliskChain.SameE e f ;; ObeliskChain.SameE f g
+sdot_comm :: 
+sdot_xor_left :: 
+sdot_xor_right :: 
+seen_count :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; es.Nodup ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; lV.Nodup ;; ∀ (v : V), v ∈ lV
+shared_sign :: ∀ (v : V₁), (∀ (s : V₁), C₁.B s v = false) → v = C₁.zero ;; ∀ (v : V₂), (∀ (s : V₂), C₂.B s v = false) → v = C₂.zero ;; d₁ ≠ C₁.zero ;; d₂ ≠ C₂.zero
+sigma_bound :: ∀ (x : X), x ∈ lX ;; ∀ (a : A), a ∈ lA ;; s < T ;; q.val.snd < ObeliskChain.cap lX lA f s q.val.fst
+sigma_inj :: ∀ (x : X), x ∈ lX ;; ∀ (a : A), a ∈ lA ;; ObeliskChain.isSource lX lA f T q ;; ObeliskChain.isSource lX lA f T q' ;; ObeliskChain.sigma lX lA f hcov hA T a q = ObeliskChain.sigma lX lA f hcov hA T a q'
+simultaneous_descent :: ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ∀ (a b : V), ∃ z, z ≠ a ∧ z ≠ b
+sinc_curve :: 1 ≤ w
+sinc_local :: ∀ (j : Nat), j < 2 * D → u j = u' j
+sinc_lower :: ObeliskChain.Build k (ObeliskChain.rawV D) Q ;; ObeliskChain.PCovers Q (ObeliskChain.sinc D)
+sinc_odd :: 
+sinc_succ :: 
+sinc_upper :: 1 ≤ w
+single_orbit :: 3 ≤ n ;; n % 2 = 1 ;; 3 ^ n = M + 1 ;; M = 2 * D ;; ∀ (t : Nat), t ∈ S → t < n
+single_pairing :: ∀ (a b : U), D a b = D b a ;; ∀ (a : U), D a a = false ;; l.Nodup ;; ∀ (x : U), x ∈ l
+single_val :: l.Nodup ;; ∀ (x : U), x ∈ l
+sols_translate :: es.Nodup ;; x0 ∈ ObeliskChain.solsL l es d
+solvable_count :: l.Nodup ;; ∀ (x : I), x ∈ l
+spath_adj :: ObeliskChain.SPath es x z m
+spath_pair :: ObeliskChain.JAdj es x y
+spike_bounds :: 3 ≤ n ;; n % 2 = 1 ;; 3 ^ n = M + 1 ;; M = 2 * D ;; p < n
+spike_cell :: 3 ≤ n ;; n % 2 = 1 ;; 3 ^ n = M + 1 ;; M = 2 * D ;; p < n ;; t < n
+spike_orbit :: 3 ≤ n ;; n % 2 = 1 ;; 3 ^ n = M + 1 ;; M = 2 * D ;; p < n
+spike_orbit_criterion :: 3 ≤ n ;; n % 2 = 1 ;; 3 ^ n = M + 1 ;; M = 2 * D ;; ∀ (t : Nat), t ∈ S → t < n
+spike_seq :: 3 ≤ n ;; n % 2 = 1 ;; 3 ^ n = M + 1 ;; M = 2 * D ;; p < n
+splice_cycle :: ObeliskChain.CycW es a (b :: X1) ;; b :: (X1 ++ [a]) = L1 ++ α :: (Mid ++ β :: L2) ;; (α :: (I ++ [β])).Nodup ;; ObeliskChain.Chn es (α :: (I ++ [β])) ;; ∀ (w : V), w ∈ I → ¬w ∈ b :: (X1 ++ [a]) ;; ObeliskChain.Cons2 (α :: (I ++ [β])) u v
+splice_ends :: b :: (X ++ [a]) = L1 ++ α :: (Mid ++ β :: L2)
+split_last :: 
+split_last_eq :: w ≠ v ;; A ++ w :: R = L ++ [v]
+subst_aff :: l.Nodup ;; i ∈ l ;; ObeliskChain.IsAffOn l v ;; ObeliskChain.IsAffOn (List.filter (fun j => decide (j ≠ i)) l) h
+succ_mod :: 1 < n
+sufficient_record_refines_future :: ∀ (s s' : S), r s = r s' → out s = out s' ;; ∀ (s s' : S) (i : I), r s = r s' → r (step s i) = r (step s' i) ;; r s = r s'
+sum_add_map :: 
+sum_const_mul :: 
+sum_const_one :: 
+sum_filter_ite :: 
+sum_ge_succ :: ∀ (y : I), y ∈ l → 1 ≤ F y ;; ys ∈ l ;; 2 ≤ F ys
+sum_ind :: Ks.Nodup ;; j ∈ Ks
+sum_ite_one :: 
+sum_le_sum :: ∀ (x : I), a x ≤ b x
+sum_le_sum_mem :: ∀ (y : I), y ∈ l → a y ≤ b y
+sum_map_zero :: ∀ (y : I), y ∈ l → F y = 0
+sum_point :: l.Nodup ;; v ∈ l
+sum_sub_one :: ∀ (y : I), y ∈ l → 1 ≤ c y
+sum_swap :: 
+survives_flip :: a.p < 4
+sw_ext :: ∀ (i : Nat), a.x i = b.x i ;; ∀ (i : Nat), a.z i = b.z i ;; a.p = b.p
+swap_swap :: 
+swap_sym :: ∀ (a b : U), D a b = D b a
+swap_wire_fix :: a ≠ 0 ;; b ≠ 0 ;; i ≠ a ;; i ≠ b
+swap_wire_move :: a ≠ 0 ;; b ≠ 0 ;; a ≠ b
+swdual_dual :: a.p < 4
+swmul_assoc :: 
+swmul_inv :: 
+swmul_one :: a.p < 4
+symmetry_is_recovery :: 
+thirty_three :: 
+three_block :: l.Nodup ;; ∀ (x : I), x ∈ l ;; es.Nodup
+three_block_decouple :: 
+tokR_spec :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ObeliskChain.GMem es C v
+tok_fw :: ObeliskChain.JAdj es x y ;; ObeliskChain.TokP G y σ z
+tok_pb :: ObeliskChain.JAdj es x y ;; ObeliskChain.TokP G x σ z
+token_count :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; lV.Nodup ;; ∀ (v : V), v ∈ lV ;; ObeliskChain.GMem es C v0
+transfer_theorem :: ∀ (a b : V), adj a b → adj b a ;; ∀ (v : V), Nonempty (ObeliskChain.Walk adj root v) ;; ∀ (δ δ' : V → V → Bool), (∀ (a b : V), adj a b → δ a b = δ' a b) → bd δ = bd δ'
+transfer_witness :: l.Nodup ;; u ∈ l ;; v ∈ l
+transport_dichotomy_raw :: ∀ (a b : U), D a b = D b a ;; ∀ (a : U), D a a = false ;; l.Nodup ;; ∀ (x : U), x ∈ l ;; ∀ (a x y : ObeliskChain.PV l D),   x ≠ (ObeliskChain.profileComparison l D hs h0).zero →     y ≠ (ObeliskChain.profileComparison l D hs h0).zero →       g x = g y →         g ((ObeliskChain.profileComparison l D hs h0).T a x) = g ((ObeliskChain.profileComparison l D hs h0).T a y)
+transport_difference :: 
+tri_code :: M = 2 * D ;; r < D
+triple_witness :: l.Nodup ;; ∀ (i : I), i ∈ l ;; ∀ (i : I), J (J i) = i ;; ∀ (i : I), i ∈ L ↔ ¬J i ∈ L ;; ObeliskChain.sB l J a b = true ;; ObeliskChain.sB l J c a = false ;; ObeliskChain.sB l J c b = false ;; ∀ (m : I → Bool), m ∈ M → ∀ (m' : I → Bool), m' ∈ M → ObeliskChain.sB l J m m' = false ;; ObeliskChain.vadd c a ∈ M ∨ ObeliskChain.vadd c b ∈ M ∨ ObeliskChain.vadd c (ObeliskChain.vadd a b) ∈ M
+two_L :: l.Nodup ;; ∀ (i : I), i ∈ l ;; ∀ (i : I), J (J i) = i ;; L.Nodup ;; ∀ (i : I), i ∈ L ↔ ¬J i ∈ L
+two_blocks_at :: es.Nodup ;; 2 ≤ ObeliskChain.bdeg es v
+two_blocks_of_cut :: ∀ (e : V × V), e ∈ es → e.fst ≠ e.snd ;; ∀ (x y : V), ∃ l, ObeliskChain.JWalk es x l ∧ ObeliskChain.lastV x l = y ;; ObeliskChain.CutV es v
+two_cliques :: D A B = true ;; ∀ (x : U), D x x = false
+two_le_bsize :: ∀ (v : V), v ∈ lV ;; ObeliskChain.GMem es C v
+two_le_length :: x1 ∈ L ;; x2 ∈ L ;; x1 ≠ x2
+two_le_of_ne :: p ∈ M ;; q ∈ M ;; p ≠ q
+two_paths :: (x :: (m1 ++ [z])).Nodup ;; ObeliskChain.JWalk es x (m1 ++ [z]) ;; (x :: (m2 ++ [z])).Nodup ;; ObeliskChain.JWalk es x (m2 ++ [z])
+u0_parity :: 1 ≤ n ;; ObeliskChain.EvenIn n u
+uSum_split :: 
+vsumL_at :: 
+walkPat_off :: ¬z ∈ a :: l
+walk_append :: ObeliskChain.JWalk es a m ;; ObeliskChain.JAdj es (ObeliskChain.lastV a m) b
+walk_cast_sum :: x = y
+walk_concat :: ObeliskChain.JWalk es a l1 ;; ObeliskChain.JWalk es (ObeliskChain.lastV a l1) l2
+walk_const :: ∀ (e : I × I), e ∈ es → h e.fst = h e.snd
+walk_enter :: ObeliskChain.JWalk es c l ;; ¬T c ;; T (ObeliskChain.lastV c l)
+walk_first_nbr :: z ≠ a ;; ObeliskChain.JWalk es a l ;; ObeliskChain.lastV a l = z
+walk_shift :: (a :: (m ++ [b])).Nodup
+walk_to_path :: x ≠ z ;; l.length ≤ n ;; ObeliskChain.JWalk es x l ;; ObeliskChain.lastV x l = z
+walk_to_path_sub :: x ≠ z ;; l.length ≤ n ;; ObeliskChain.JWalk es x l ;; ObeliskChain.lastV x l = z
+walk_word :: ObeliskChain.JWalk es a l
+weight_split :: 
+wire_forms :: 3 ≤ n ;; ∀ (u v w : Nat → Bool),   ObeliskChain.EvenIn n u →     ObeliskChain.EvenIn n v → ObeliskChain.EvenIn n w → f (ObeliskChain.vplus u v) w = (f u w ^^ f v w) ;; ∀ (u v w : Nat → Bool),   ObeliskChain.EvenIn n u →     ObeliskChain.EvenIn n v → ObeliskChain.EvenIn n w → f w (ObeliskChain.vplus u v) = (f w u ^^ f w v) ;; ∀ (u : Nat → Bool), ObeliskChain.EvenIn n u → f u u = false ;; ∀ (a b : Nat) (u v : Nat → Bool),   a ≠ 0 →     a < n →       b ≠ 0 →         b < n →           ObeliskChain.EvenIn n u →             ObeliskChain.EvenIn n v → f (ObeliskChain.swapv a b u) (ObeliskChain.swapv a b v) = f u v
+wire_single_orbit :: 3 ≤ n ;; n % 2 = 1 ;; 3 ^ n = M + 1 ;; M = 2 * D ;; ∀ (t : Nat), t ∈ S → t < n
+wires_iff_cell :: D % 2 = 1 ;; D % 3 ≠ 0 ;; 0 < a ;; a < D ;; 0 < a' ;; a' < D
+wires_of_q :: 18 * a = q * D + ρ ;; 0 < ρ ;; ρ < D ;; q < 18 ;; a < D
+witness_lower :: l.Nodup ;; ∀ (i : I), i ∈ l ;; ∀ (i : I), J (J i) = i ;; L.Nodup ;; ∀ (i : I), i ∈ L ↔ ¬J i ∈ L ;; M.length < L.length
+witness_square :: ∀ (x z : S), q (j (r x) (r z)) = o (star x z) ;; o (star x z) ≠ o (star y z)
+witness_upper :: l.Nodup ;; ∀ (i : I), i ∈ l ;; ∀ (i : I), J (J i) = i ;; ∀ (i : I), i ∈ L ↔ ¬J i ∈ L
+xs_and_const :: 
+xs_append :: 
+xs_congr :: ∀ (b : U), f b = g b
+xs_congr_mem :: ∀ (b : U), b ∈ l → f b = g b
+xs_const :: 
+xs_count :: 
+xs_drop :: ¬x ∈ l
+xs_filter :: 
+xs_ind :: L.Nodup
+xs_ind' :: L.Nodup
+xs_invol :: L.Nodup ;; ∀ (y : Y), y ∈ L → σ y ∈ L ;; ∀ (y : Y), y ∈ L → σ (σ y) = y
+xs_map :: 
+xs_pair_zero :: L.Nodup ;; ∀ (y : Y), y ∈ L → σ y ∈ L ;; ∀ (y : Y), y ∈ L → σ (σ y) = y ;; ∀ (y : Y), y ∈ L → G (σ y) = G y ;; ∀ (y : Y), y ∈ L → s (σ y) = !s y
+xs_reindex :: l.Nodup ;; ∀ (i : I), i ∈ l ;; ∀ (i : I), J (J i) = i
+xs_remove :: l.Nodup ;; x ∈ l
+xs_same_members :: L1.Nodup ;; L2.Nodup ;; ∀ (y : Y), y ∈ L1 ↔ y ∈ L2
+xs_split3 :: 
+xs_split_at :: l.Nodup ;; i ∈ l
+xs_swap :: 
+xs_xor :: 
+xs_zero :: ∀ (i : I), i ∈ l → f i = false
+deps exit 0

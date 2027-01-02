@@ -1,0 +1,248 @@
+/-! The switch reduction (3-studies/otherness/inevitability/boundary.md, lines 7 to 26). -/
+namespace SwitchSAT
+/-- A literal: (variable, positive?). A clause: three literals. -/
+abbrev Lit := Nat × Bool
+abbrev Clause := Lit × Lit × Lit
+/-- Vertices: 0 = r (false), 1 = t (true), 2 = b (spare), 3 = s, 4 = s̄, then x_j = 5 + 2j and x̄_j = 6 + 2j,
+    then 13 per clause. -/
+def litv (l : Lit) : Nat := if l.2 then 5 + 2 * l.1 else 6 + 2 * l.1
+def clauseEdges (β : Nat) (C : Clause) : List (Nat × Nat) :=
+  [(β, 2), (β + 1, 2), (β, β + 1), (β + 2, 2), (β + 3, 2), (β + 2, β + 3),
+   (β + 4, β + 5), (β + 5, β + 6), (β + 4, β + 6), (β + 4, 4), (β + 5, litv C.1), (β + 6, β),
+   (β + 7, β + 8), (β + 8, β + 9), (β + 7, β + 9), (β + 7, β + 1), (β + 8, litv C.2.1), (β + 9, β + 2),
+   (β + 10, β + 11), (β + 11, β + 12), (β + 10, β + 12), (β + 10, β + 3), (β + 11, litv C.2.2), (β + 12, 0)]
+def clauseList (β : Nat) : List Clause → List (Nat × Nat)
+  | [] => []
+  | C :: F => clauseEdges β C ++ clauseList (β + 13) F
+def varEdges (k : Nat) : List (Nat × Nat) := (List.range k).flatMap fun j => [(5 + 2 * j, 2), (6 + 2 * j, 2), (5 + 2 * j, 6 + 2 * j)]
+/-- The graph G_F. -/
+def edges (k : Nat) (F : List Clause) : List (Nat × Nat) :=
+  [(0, 1), (1, 2), (0, 2), (3, 2), (4, 2), (3, 4)] ++ varEdges k ++ clauseList (5 + 2 * k) F
+def Proper (E : List (Nat × Nat)) (c : Nat → Fin 3) : Prop := ∀ e ∈ E, c e.1 ≠ c e.2
+def lit (α : Nat → Bool) (l : Lit) : Bool := if l.2 then α l.1 else !α l.1
+def Sat (F : List Clause) (α : Nat → Bool) : Prop := ∀ C ∈ F, (lit α C.1 || lit α C.2.1 || lit α C.2.2) = true
+/-- The triangle gadget T: three fresh corners, joined to a, b, c, can be coloured exactly when a, b, c are not all
+    equal. -/
+def allF : List (Fin 3) := [0, 1, 2]
+theorem mem_allF : ∀ x : Fin 3, x ∈ allF := by decide
+theorem tri_core : ∀ a b c : Fin 3,
+    (∃ x ∈ allF, ∃ y ∈ allF, ∃ z ∈ allF, x ≠ y ∧ y ≠ z ∧ x ≠ z ∧ x ≠ a ∧ y ≠ b ∧ z ≠ c) ↔ ¬ (a = b ∧ b = c) := by
+  decide
+theorem tri_ok (a b c : Fin 3) :
+    (∃ x y z : Fin 3, x ≠ y ∧ y ≠ z ∧ x ≠ z ∧ x ≠ a ∧ y ≠ b ∧ z ≠ c) ↔ ¬ (a = b ∧ b = c) := by
+  rw [← tri_core]
+  constructor
+  · intro ⟨x, y, z, h⟩; exact ⟨x, mem_allF x, y, mem_allF y, z, mem_allF z, h⟩
+  · intro ⟨x, _, y, _, z, _, h⟩; exact ⟨x, y, z, h⟩
+/-- The clause gadget T(s̄, a, u), T(ū, b', v), T(v̄, c, r): it extends exactly when ¬s ∨ a ∨ b' ∨ c. -/
+theorem clause_ok : ∀ s l1 l2 l3 : Bool, (∃ u v : Bool, ¬ ((!s) = l1 ∧ l1 = u) ∧ ¬ ((!u) = l2 ∧ l2 = v) ∧
+    ¬ ((!v) = l3 ∧ l3 = false)) ↔ ((!s) || l1 || l2 || l3) = true := by decide
+theorem edge_counts (k : Nat) (F : List Clause) : (edges k F).length = 6 + 3 * k + 24 * F.length := by
+  have hv : ∀ k, (varEdges k).length = 3 * k := by
+    intro k; induction k with
+    | zero => rfl
+    | succ k ih => simp [varEdges, List.range_succ, List.flatMap_append] at ih ⊢; omega
+  have hc : ∀ (F : List Clause) β, (clauseList β F).length = 24 * F.length := by
+    intro F; induction F with
+    | nil => intro β; rfl
+    | cons C F ih => intro β; simp [clauseList, clauseEdges, ih]; omega
+  simp [edges, hv, hc]; omega
+
+def WF (k : Nat) (F : List Clause) : Prop := ∀ C ∈ F, C.1.1 < k ∧ C.2.1.1 < k ∧ C.2.2.1 < k
+theorem two_valued : ∀ p0 p1 p2 x : Fin 3, p0 ≠ p1 → p1 ≠ p2 → p0 ≠ p2 → x ≠ p2 → x = p0 ∨ x = p1 := by decide
+theorem proper_append (E1 E2 : List (Nat × Nat)) (c : Nat → Fin 3) (h : Proper (E1 ++ E2) c) :
+    Proper E1 c ∧ Proper E2 c :=
+  ⟨fun e he => h e (List.mem_append_left _ he), fun e he => h e (List.mem_append_right _ he)⟩
+/-- Colouring ⇒ satisfiable, one clause. -/
+theorem clause_forced (c : Nat → Fin 3) (β : Nat) (C : Clause) (hP : Proper (clauseEdges β C) c)
+    (h01 : c 0 ≠ c 1) (h12 : c 1 ≠ c 2) (h02 : c 0 ≠ c 2) (h4 : c 4 = c 0)
+    (la lb lc : Bool) (hla : c (litv C.1) = if la then c 1 else c 0) (hlb : c (litv C.2.1) = if lb then c 1 else c 0)
+    (hlc : c (litv C.2.2) = if lc then c 1 else c 0) : (la || lb || lc) = true := by
+  have e : ∀ x ∈ clauseEdges β C, c x.1 ≠ c x.2 := hP
+  simp only [clauseEdges, List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false, forall_eq_or_imp,
+    forall_eq] at e
+  obtain ⟨eu, eub, euu, ev, evb, evv, t1a, t1b, t1c, t1s, t1l, t1u, t2a, t2b, t2c, t2s, t2l, t2u,
+    t3a, t3b, t3c, t3s, t3l, t3u⟩ := e
+  have n1 := (tri_ok (c 4) (c (litv C.1)) (c β)).mp ⟨_, _, _, t1a, t1b, t1c, t1s, t1l, t1u⟩
+  have n2 := (tri_ok (c (β + 1)) (c (litv C.2.1)) (c (β + 2))).mp ⟨_, _, _, t2a, t2b, t2c, t2s, t2l, t2u⟩
+  have n3 := (tri_ok (c (β + 3)) (c (litv C.2.2)) (c 0)).mp ⟨_, _, _, t3a, t3b, t3c, t3s, t3l, t3u⟩
+  -- read u and v as booleans
+  have bu := two_valued _ _ _ _ h01 h12 h02 eu
+  have bub := two_valued _ _ _ _ h01 h12 h02 eub
+  have bv := two_valued _ _ _ _ h01 h12 h02 ev
+  have bvb := two_valued _ _ _ _ h01 h12 h02 evb
+  rw [h4] at n1; rw [hla] at n1; rw [hlb] at n2; rw [hlc] at n3
+  apply Classical.byContradiction; intro hno
+  have : la = false ∧ lb = false ∧ lc = false := by revert hno; cases la <;> cases lb <;> cases lc <;> simp
+  obtain ⟨rfl, rfl, rfl⟩ := this
+  simp only [Bool.false_eq_true, if_false] at n1 n2 n3
+  rcases bu with hu | hu <;> rcases bub with hub | hub <;> rcases bv with hv | hv <;> rcases bvb with hvb | hvb <;>
+    simp_all
+theorem clauses_forced (c : Nat → Fin 3) (α : Nat → Bool) (h01 : c 0 ≠ c 1) (h12 : c 1 ≠ c 2) (h02 : c 0 ≠ c 2)
+    (h4 : c 4 = c 0) : ∀ (F : List Clause) β,
+    (∀ C ∈ F, ∀ l ∈ [C.1, C.2.1, C.2.2], c (litv l) = if lit α l then c 1 else c 0) →
+    Proper (clauseList β F) c → Sat F α := by
+  intro F
+  induction F with
+  | nil => intro β _ _ C hC; cases hC
+  | cons C F ih =>
+    intro β hlit hP D hD
+    obtain ⟨h1, h2⟩ := proper_append _ _ c hP
+    rcases List.mem_cons.mp hD with e | e
+    · subst e
+      have hl := hlit D (List.mem_cons_self D F)
+      exact clause_forced c β D h1 h01 h12 h02 h4 _ _ _ (hl _ (by simp)) (hl _ (by simp)) (hl _ (by simp))
+    · exact ih (β + 13) (fun C' hC' => hlit C' (List.mem_cons_of_mem C hC')) h2 D e
+
+theorem var_mem (k j : Nat) (hj : j < k) : (5 + 2 * j, 2) ∈ varEdges k ∧ (6 + 2 * j, 2) ∈ varEdges k ∧
+    (5 + 2 * j, 6 + 2 * j) ∈ varEdges k := by
+  refine ⟨?_, ?_, ?_⟩ <;> exact List.mem_flatMap.mpr ⟨j, List.mem_range.mpr hj, by simp⟩
+/-- Colouring with the switch true ⇒ F is satisfiable. -/
+theorem forced_sat (k : Nat) (F : List Clause) (wf : WF k F) (c : Nat → Fin 3) (hP : Proper (edges k F) c)
+    (hs : c 3 = c 1) : ∃ α, Sat F α := by
+  have E : ∀ e ∈ edges k F, c e.1 ≠ c e.2 := hP
+  have pal : ∀ e ∈ [((0 : Nat), (1 : Nat)), (1, 2), (0, 2), (3, 2), (4, 2), (3, 4)], c e.1 ≠ c e.2 :=
+    fun e he => E e (List.mem_append_left _ (List.mem_append_left _ he))
+  simp only [List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at pal
+  obtain ⟨h01, h12, h02, h32, h42, h34⟩ := pal
+  have vE : ∀ e ∈ varEdges k, c e.1 ≠ c e.2 := fun e he => E e (List.mem_append_left _ (List.mem_append_right _ he))
+  let α : Nat → Bool := fun j => decide (c (5 + 2 * j) = c 1)
+  have h4 : c 4 = c 0 := by
+    rcases two_valued _ _ _ _ h01 h12 h02 h42 with h | h
+    · exact h
+    · exact absurd (hs.trans h.symm) h34
+  have hvar : ∀ j, j < k → c (5 + 2 * j) = (if α j then c 1 else c 0) ∧ c (6 + 2 * j) = (if !α j then c 1 else c 0) := by
+    intro j hj
+    obtain ⟨m1, m2, m3⟩ := var_mem k j hj
+    have a1 := vE _ m1; have a2 := vE _ m2; have a3 := vE _ m3
+    simp only at a1 a2 a3
+    rcases two_valued _ _ _ _ h01 h12 h02 a1 with x | x <;> rcases two_valued _ _ _ _ h01 h12 h02 a2 with y | y
+    · exact absurd (x.trans y.symm) a3
+    · have : α j = false := by simp [α, x, h01]
+      simp [this, x, y]
+    · have : α j = true := by simp [α, x]
+      simp [this, x, y]
+    · exact absurd (x.trans y.symm) a3
+  refine ⟨α, clauses_forced c α h01 h12 h02 h4 F (5 + 2 * k) ?_ (fun e he => E e (List.mem_append_right _ he))⟩
+  intro C hC l hl
+  have w := wf C hC
+  simp only [List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at hl
+  have hlk : l.1 < k := by rcases hl with e | e | e <;> rw [e] <;> omega
+  obtain ⟨p1, p2⟩ := hvar l.1 hlk
+  unfold litv lit; cases l.2
+  · simp only [Bool.false_eq_true, if_false]; exact p2
+  · simp only [if_true]; exact p1
+/-- Triangle corners for inputs that are not all equal, found by search. -/
+def triples : List (Fin 3 × Fin 3 × Fin 3) :=
+  allF.flatMap fun x => allF.flatMap fun y => allF.map fun z => (x, y, z)
+def corners (a b c : Fin 3) : Fin 3 × Fin 3 × Fin 3 :=
+  (triples.find? fun t => decide (t.1 ≠ t.2.1 ∧ t.2.1 ≠ t.2.2 ∧ t.1 ≠ t.2.2 ∧ t.1 ≠ a ∧ t.2.1 ≠ b ∧ t.2.2 ≠ c)).getD (0, 0, 0)
+def fb (b : Bool) : Fin 3 := if b then 1 else 0
+/-- The local colouring of one clause gadget, with the record's choice u = s ∧ ¬a, v = u ∧ ¬b'. -/
+def localB (s la lb lc : Bool) (o : Nat) : Fin 3 :=
+  let u := s && !la
+  let v := u && !lb
+  let t1 := corners (fb !s) (fb la) (fb u)
+  let t2 := corners (fb !u) (fb lb) (fb v)
+  let t3 := corners (fb !v) (fb lc) 0
+  match o with
+  | 0 => fb u | 1 => fb !u | 2 => fb v | 3 => fb !v
+  | 4 => t1.1 | 5 => t1.2.1 | 6 => t1.2.2 | 7 => t2.1 | 8 => t2.2.1 | 9 => t2.2.2
+  | 10 => t3.1 | 11 => t3.2.1 | _ => t3.2.2
+theorem local_ok : ∀ s la lb lc : Bool, ((!s) || la || lb || lc) = true →
+    let L := localB s la lb lc
+    L 0 ≠ 2 ∧ L 1 ≠ 2 ∧ L 0 ≠ L 1 ∧ L 2 ≠ 2 ∧ L 3 ≠ 2 ∧ L 2 ≠ L 3 ∧
+    L 4 ≠ L 5 ∧ L 5 ≠ L 6 ∧ L 4 ≠ L 6 ∧ L 4 ≠ fb (!s) ∧ L 5 ≠ fb la ∧ L 6 ≠ L 0 ∧
+    L 7 ≠ L 8 ∧ L 8 ≠ L 9 ∧ L 7 ≠ L 9 ∧ L 7 ≠ L 1 ∧ L 8 ≠ fb lb ∧ L 9 ≠ L 2 ∧
+    L 10 ≠ L 11 ∧ L 11 ≠ L 12 ∧ L 10 ≠ L 12 ∧ L 10 ≠ L 3 ∧ L 11 ≠ fb lc ∧ L 12 ≠ 0 := by decide
+
+def clauseCol (s : Bool) (α : Nat → Bool) : List Clause → Nat → Nat → Fin 3
+  | [], _, _ => 0
+  | C :: F, β, v => if v < β + 13 then localB s (lit α C.1) (lit α C.2.1) (lit α C.2.2) (v - β)
+                    else clauseCol s α F (β + 13) v
+/-- The colouring built from an assignment α and a switch value s. -/
+def col (k : Nat) (F : List Clause) (s : Bool) (α : Nat → Bool) (v : Nat) : Fin 3 :=
+  if v = 0 then 0 else if v = 1 then 1 else if v = 2 then 2 else if v = 3 then fb s else if v = 4 then fb (!s)
+  else if v < 5 + 2 * k then (if (v - 5) % 2 = 0 then fb (α ((v - 5) / 2)) else fb (!α ((v - 5) / 2)))
+  else clauseCol s α F (5 + 2 * k) v
+section
+variable (k : Nat) (F : List Clause) (s : Bool) (α : Nat → Bool)
+theorem col_x (j : Nat) (hj : j < k) : col k F s α (5 + 2 * j) = fb (α j) := by
+  unfold col
+  rw [if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega), if_pos (by omega),
+    if_pos (by omega), show (5 + 2 * j - 5) / 2 = j by omega]
+theorem col_xb (j : Nat) (hj : j < k) : col k F s α (6 + 2 * j) = fb (!α j) := by
+  unfold col
+  rw [if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega), if_pos (by omega),
+    if_neg (by omega), show (6 + 2 * j - 5) / 2 = j by omega]
+theorem col_lit (l : Lit) (hl : l.1 < k) : col k F s α (litv l) = fb (lit α l) := by
+  unfold litv lit; cases l.2
+  · simp only [Bool.false_eq_true, if_false]; exact col_xb k F s α l.1 hl
+  · simp only [if_true]; exact col_x k F s α l.1 hl
+theorem col_small : col k F s α 0 = 0 ∧ col k F s α 1 = 1 ∧ col k F s α 2 = 2 ∧ col k F s α 3 = fb s ∧
+    col k F s α 4 = fb (!s) := by simp [col]
+theorem region (G : List Clause) (β : Nat) (hβ : 5 + 2 * k ≤ β)
+    (H : ∀ v, β ≤ v → col k F s α v = clauseCol s α G β v)
+    (hG : ∀ C ∈ G, (C.1.1 < k ∧ C.2.1.1 < k ∧ C.2.2.1 < k) ∧
+      ((!s) || lit α C.1 || lit α C.2.1 || lit α C.2.2) = true) :
+    Proper (clauseList β G) (col k F s α) := by
+  induction G generalizing β with
+  | nil => intro e he; cases he
+  | cons C G ih =>
+    intro e he
+    rcases List.mem_append.mp he with he | he
+    · obtain ⟨⟨w1, w2, w3⟩, hc⟩ := hG C (List.mem_cons_self C G)
+      have L := local_ok s _ _ _ hc
+      have at_o : ∀ o, o < 13 → col k F s α (β + o) = localB s (lit α C.1) (lit α C.2.1) (lit α C.2.2) o := by
+        intro o ho; rw [H _ (by omega)]; simp only [clauseCol]; rw [if_pos (by omega), show β + o - β = o by omega]
+      have at0 : col k F s α β = localB s (lit α C.1) (lit α C.2.1) (lit α C.2.2) 0 := by
+        have := at_o 0 (by omega); rwa [Nat.add_zero] at this
+      obtain ⟨c0, c1, c2, c3, c4⟩ := col_small k F s α
+      have l1 := col_lit k F s α C.1 w1; have l2 := col_lit k F s α C.2.1 w2; have l3 := col_lit k F s α C.2.2 w3
+      simp only [clauseEdges, List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at he
+      obtain ⟨L0, L1, L01, L2, L3, L23, A1, A2, A3, A4, A5, A6, B1, B2, B3, B4, B5, B6, D1, D2, D3, D4, D5, D6⟩ := L
+      rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
+        rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+        simp only [at0, at_o 1 (by omega), at_o 2 (by omega), at_o 3 (by omega), at_o 4 (by omega),
+          at_o 5 (by omega), at_o 6 (by omega), at_o 7 (by omega), at_o 8 (by omega), at_o 9 (by omega),
+          at_o 10 (by omega), at_o 11 (by omega), at_o 12 (by omega), c0, c2, c4, l1, l2, l3] <;> assumption
+    · apply ih (β + 13) (by omega) _ (fun C' hC' => hG C' (List.mem_cons_of_mem C hC')) e he
+      intro v hv; rw [H v (by omega)]; simp only [clauseCol]; rw [if_neg (by omega)]
+/-- Satisfiable (or switch false) ⇒ a proper colouring with that switch value. -/
+theorem construct (wf : WF k F) (h : ∀ C ∈ F, ((!s) || lit α C.1 || lit α C.2.1 || lit α C.2.2) = true) :
+    Proper (edges k F) (col k F s α) ∧ col k F s α 3 = (if s then col k F s α 1 else col k F s α 0) := by
+  obtain ⟨c0, c1, c2, c3, c4⟩ := col_small k F s α
+  refine ⟨fun e he => ?_, by rw [c3, c1, c0]; cases s <;> rfl⟩
+  rcases List.mem_append.mp he with he | he
+  · rcases List.mem_append.mp he with he | he
+    · simp only [List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at he
+      rcases he with rfl | rfl | rfl | rfl | rfl | rfl <;> simp only [c0, c1, c2, c3, c4] <;> cases s <;> decide
+    · obtain ⟨j, hj, he⟩ := List.mem_flatMap.mp he
+      have hj' := List.mem_range.mp hj
+      simp only [List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at he
+      rcases he with rfl | rfl | rfl <;> simp only [col_x k F s α j hj', col_xb k F s α j hj', c2] <;>
+        cases α j <;> decide
+  · exact region k F s α F (5 + 2 * k) (Nat.le_refl _) (fun v hv => by
+      unfold col; rw [if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega),
+        if_neg (by omega)]) (fun C hC => ⟨wf C hC, h C hC⟩) e he
+end
+/-- The switch theorem (the boxed law): the switch can be set true exactly when F is satisfiable. -/
+theorem switch_true (k : Nat) (F : List Clause) (wf : WF k F) :
+    (∃ c, Proper (edges k F) c ∧ c 3 = c 1) ↔ ∃ α, Sat F α := by
+  constructor
+  · intro ⟨c, hP, hs⟩; exact forced_sat k F wf c hP hs
+  · intro ⟨α, hα⟩
+    obtain ⟨hP, h3⟩ := construct k F true α wf (fun C hC => by have := hα C hC; simpa using this)
+    exact ⟨_, hP, by simpa using h3⟩
+/-- And the switch can always be set false (the fallback). -/
+theorem switch_false (k : Nat) (F : List Clause) (wf : WF k F) : ∃ c, Proper (edges k F) c ∧ c 3 = c 0 := by
+  obtain ⟨hP, h3⟩ := construct k F false (fun _ => false) wf (fun C _ => by simp)
+  exact ⟨_, hP, by simpa using h3⟩
+/-- The Force reading (advance 22): the switch is forced false exactly when F is unsatisfiable. -/
+theorem forced_false_iff (k : Nat) (F : List Clause) (wf : WF k F) :
+    (∀ c, Proper (edges k F) c → c 3 ≠ c 1) ↔ ¬ ∃ α, Sat F α := by
+  rw [← switch_true k F wf]
+  constructor
+  · intro h ⟨c, hP, hs⟩; exact h c hP hs
+  · intro h c hP hs; exact h ⟨c, hP, hs⟩
+end SwitchSAT

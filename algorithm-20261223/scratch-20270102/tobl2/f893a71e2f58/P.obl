@@ -1,0 +1,7 @@
+refute covers(currentGap,rose)
+prove covers([currentGap,previousGap],rose)
+refute covers([currentGap,authorized,previousGap],accepted)
+prove covers([authorized,invoked],accepted)
+prove force(accepted,1,correct,1)
+refute covers(received,accepted)
+prove covers([rose,accepted],received)

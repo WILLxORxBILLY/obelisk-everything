@@ -1,0 +1,8 @@
+read lhs = other(x,y)
+read rhs = other(y,z)
+read result = other(lhs,rhs)
+read target = other(x,z)
+
+prove covers([lhs,rhs],target)
+refute covers(lhs,target)
+refute covers(rhs,target)

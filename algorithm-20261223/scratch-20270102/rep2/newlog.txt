@@ -1,0 +1,100 @@
+== 1. Junction Theorem (3-studies/exchange-and-witnesses/descent-3e80-ports/Proof.md, Evidence.md)
+graphs/ranks {3: (4, {0: 4, 1: 16}), 4: (38, {0: 38, 1: 36, 2: 550}), 5: (728, {0: 216, 1: 198, 2: 855, 3: 7467})} cases 9380 formula failures 0 time 25.2
+== 2. continuation-readout (3-studies/memory-and-records/continuation-readout/README.md)
+named 8 fixed 7 adaptive 5 transcripts 4 preparations 3
+every 16 fixed 6 adaptive 5 transcripts 4 preparations 3
+yes counts [1, 5, 11, 16]
+== 3. Release theorem and eight starts (obl-reconciliation-20261220/Release.md; Otherness-Discoveries-2006/Audit.md)
+release theorem vs brute force: True cases with a message 665 without 835 | study 59 no single label of any size: True each reader alone 2 labels: True
+eight starts: one time 4 pairs True every pair merges once True any two times recover True distance 6 True label for any single time needs 8 values (3 bits): injective by once
+== 4. Quantized Pairings (3-studies/memory-and-records/persistent-memory/Precision.md section 6)
+first-wire table True all four wires match the signatures True each time: four pairs True each pair shares exactly once True
+labels needed for h selected times (all selections): {1: [2], 2: [2], 3: [3], 4: [3, 4], 5: [4], 6: [4], 7: [8]}
+== 5. Three-Record Minimum (3-studies/memory-and-records/memory-from-composition/core.md)
+failed congruence square exists on 1, 2, 3 records: [False, False, True]
+== 6. Matched comparisons, stored bits n + D + [k>0] (3-studies/computation/pnp-port-reduction/README.md)
+stored bits = n + D + [k>0] on 39 cases: True
+[(2, 3, 3, (2,)), (4, 5, 5, (2, 2)), (4, 10, 10, (4,)), (6, 7, 7, (2, 2, 2)), (6, 21, 21, (6,))]
+mixed shapes: [(13, 13, [2, 4]), (7, 7, [2, 2, 2]), (15, 15, [2, 2, 4]), (20, 20, [4, 4]), (24, 24, [2, 6])] all equal: True
+== 7. Loops: the forced bit, 16 to 32 (3-studies/exchange-and-witnesses/loops-01a2915b/Report.md)
+no lift eta on E (order 16): True | order-32 extension: associative True homomorphism onto E True eta=t satisfies the law True
+== 8. SignArrow: the last reversible step (3-studies/exchange-and-witnesses/SignArrow-3e80/Proof.md, sections 2 to 4)
+star = midpoint on all 2,025 pairs: True
+round sizes [4, 9, 21, 41, 45] round 1, 2 contents True True round 3 holes ±6, ±17: True
+targets 540 max targets per reading, rounds 0-4: [1, 1, 1, 1, 540]
+forced extension, targets per reading: {'none': 1, '+-6': 1, '+-17': 3, 'both': 540}
+triples [(1, 14, 16), (2, 13, 17), (4, 11, 19), (7, 8, 22)] | orders of 3 and 5: 15 9 multipliers True fixing both pairs: [1, 44]
+== 9. Neighborhood Deficit Theorem (3-studies/memory-and-records/memory-invariant/README.md)
+graphs 33866 matching M = n - delta on all: True | requested pairs checked (n<=4): 62523 letters agree or one is identity: True
+six-cell path: delta 0 D = 64 | six-cell star: delta 4 D = 1024
+== 10. Witness flips (3-studies/exchange-and-witnesses/witness-scalar/Reduction.md)
+m = 1 cells: T_v = T_a T_(a+v) T_a with a common witness, every v reached, rank 1 and 2: (True, True, True)
+m = 2 cells: T_v = T_a T_(a+v) T_a with a common witness, every v reached, rank 1 and 2: (True, True, True)
+m = 3 cells: T_v = T_a T_(a+v) T_a with a common witness, every v reached, rank 1 and 2: (True, True, True)
+== 11. Transport Dichotomy and One Bit Witness (3-studies/exchange-and-witnesses/transport-cost/README.md)
+m = 1 merging any pair under all turns merges everything: True
+m = 2 merging any pair under all turns merges everything: True
+m = 3 merging any pair under all turns merges everything: True
+m = 1 {'positive': 3, 'commuting': 0, 'construction works': True, 'any set of m-1 marks works': False}
+m = 2 {'positive': 60, 'commuting': 45, 'construction works': True, 'any set of m-1 marks works': False}
+m = 3 {'positive': 1008, 'commuting': 945, 'construction works': True}
+== 12. Record optimum at 20% noise and the 0.04348... switch (3-studies/exchange-and-witnesses/01a2820c-untracked-v7/record-optimum/README.md). My first switch criterion (where b changes branch) gave 1/23 and was wrong; the switch is where D(1/18) changes sign.
+t=1/5: P = 6.6840441553753528 | P/28 = 0.2387158626919768 | s = 0.110342359856 b = 0.110342359856
+switch where 2r/(1+14r) reaches s: 0.04347826086956
+where D(1/18) changes sign: 0.04348533668489 | sign below: nonnegative
+== 13. Two-triangle continuation table (3-studies/otherness/Otherness-Actuality/Continuation.md)
+triangles 20 triangle-union supports 6115 | depth: (contexts, classes on all subsets, classes on triangle unions): {0: (1, 16, 16), 1: (21, 16384, 5989), 2: (211, 32768, 6115)}
+full support sums to zero: True | bits needed for 6,115 supports: 13
+== 14. Reset Lifetime and Directional Preparation (3-studies/whole-picture-and-reviews/recovery-export/README.md)
+bound |S_n| <= floor(N/2^n) for every permutation, N=1..4: True | maximum attained: True | construction sharp for N=1..64, n<=8: True
+N=512 forward, backward, both: [(512, 512, 512), (256, 256, 128), (128, 128, 32), (64, 64, 8), (32, 32, 2), (16, 16, 1), (8, 8, 1), (4, 4, 1), (2, 2, 1), (1, 1, 1), (0, 0, 0)]
+matches 2^(9-n), 2^(9-n), 2^max(9-2n,0) for n<=9 and 0 beyond: True
+== 15. Five entropy readings (3-studies/exchange-and-witnesses/Obelisk-Reverse-Entropy/minimum-recovery/reverse/README.md, section 1)
+all 10 triples of the five references span (nonzero determinants): True
+example (2,-1,±2)/3 agrees on the first four: True fifth projections: (Fraction(-1, 9), Fraction(7, 9)) (source: -1/9 and 7/9)
+sign-flip candidates agreeing on all five but not ±v: 0 | every 4-reference subset has a two-pair counterexample: True
+== 16. Two four-bit experiments, relation (1) (3-studies/exchange-and-witnesses/composition-01a2915b/Join.md, sections 3 and 4)
+attainable panels: 128 | answers left after deleting each position: [96, 96, 96, 96, 96, 96, 96, 96] | adaptive 7-answer protocol recovers every panel: True
+== 17. Returns after a record (3-studies/whole-picture-and-reviews/session-boundary-01a2820c/Return.md)
+psi = ['2/3', '1/3', '1/3', '1/3', '-1/3', '-1/3'] weights ['4/9', '1/9', '1/9', '1/9', '1/9', '1/9'] | exchange fixes [0, 1, 2, 3]
+returns: {'constant': '1', 'changed?': '41/81', 'up to exchange': '23/81', 'full': '7/27'}
+p = 4(N-1)sin^2(phi/2)/N^2 for N = 2, 6, 24: True | balanced split, crossover 1/50: echo 0.64 (source 16/25 = 0.64 )
+== 18. Closure against inputs: 27 and 3 (3-studies/exchange-and-witnesses/encounter-to-closure-dec18/Bridge.md)
+seed (a,a,b) after l r r is a triangle: True | completing laws among six: [5] (index 5 = (z,x), F)
+M_l ((1, 1), (0, 1)) M_r ((1, 0), (2, 1)) | (lr)^3 = -I: True lrl = rlr: True | group order 24
+M_P ((2, 1), (1, 1)) M_Q ((1, 1), (1, 2)) M_PQ ((0, 1), (2, 0)) | squares -I: True QP = -PQ: True | quaternion subgroup of 8 closed: True
+closing colorings C(w): {'identity': 27, 'P': 3, 'Q': 3, 'PQ': 3, 'PP': 3, 'QP': 3, 'PPP': 3, 'QQQ': 3}
+== 19. Neutral records (3-studies/memory-and-records/neutral-records/README.md)
+route strings: comparisons identify exactly s and its complement, 2^(n-1) classes, n=1..6: True
+Pauli word survives conjugation by X^n iff #Y+#Z is even, n=1..3: True | exchange observable has eigenvalues +1, -1 on (A±B): True
+== 20. Tetrahedron Theorem counts and the 15-bit record (3-studies/exchange-and-witnesses/beta-relations/README.md). Checks the rule against its own counts, not beta itself.
+selections needing 16: 219012 (source 219,012) | minimal group patterns: 17 (17) | minimal selections by size: {10: 7, 11: 3, 12: 42, 13: 33} total 85 (85: 7, 3, 42, 33)
+future classes on groups: 101 | with the 8 required lines: 256 x 101 = 25856 states -> 15 bits (source 15)
+== 21. Inevitability: the Boolean gadget and B_n = (3^n+3)/6 (3-studies/otherness/inevitability/boundary.md). The full realization of every table is not checked.
+gadget survivors (x,y): [(0, 0), (1, 1), (2, 1)] (source (0,0),(1,1),(2,1)) | orbits = (3^n+3)/6 for n=1..7: True | n=10: 9842
+== 22. Four-Name Theorem (3-studies/exchange-and-witnesses/witness-composition/REPORT.md)
+Four-Name test agrees with rank >= 4 on 251085 (graph, positive edge) cases up to 6 names: True | complete bipartite graphs have rank 2: True
+== 23. Clock-free recovery: Single Orbit Theorem (3-studies/exchange-and-witnesses/clock-free/README.md, Grid.md)
+starts distinct: True | failing triples: 33 of 5456 | criterion agrees on all triples: True | on 3,000 random subsets: True
+graph of pairs in two failing triples is one cycle through all 33 tests: True | neighbours of test 0: [1, 32]
+== 24. Five-vertex minimum on K5 and the 18-slot union (3-studies/exchange-and-witnesses/anonymous-continuation/obelisk-paley-reduction/REPORT.md; 3-studies/computation/hc4-obl-compose/README.md)
+K5 rule preserved by all 20 affine maps: True which reach every contact: True | answer is a third vertex: True | pivot-0 cycle: [1, 3, 4, 2, 1] | preserved by all of S5: False
+slot update a -> a + (1+a_i) e_j derived from the turn: True | orbits: 8 | smallest covering union: 18 orbits used (block==11 flags): [(0, 0, 1), (0, 1, 0)]
+the source's union (one of the first two blocks 11, third not): 18 slots, covers: True | all 18-slot covering unions: [((0, 0, 1), (0, 1, 0)), ((0, 0, 1), (1, 0, 0)), ((0, 1, 0), (1, 0, 0)), ((0, 0, 1), (0, 1, 1), (1, 0, 1), (1, 1, 0)), ((0, 1, 0), (0, 1, 1), (1, 0, 1), (1, 1, 0)), ((0, 1, 1), (1, 0, 0), (1, 0, 1), (1, 1, 0))]
+== 25. Recurring History Theorem, lower bound (3-studies/memory-and-records/standing-3e80/Proof.md). Attainment of 270 and 296 not checked.
+D invertible: True | path form = z(a).z(x): True | Dv = all ones only for v = [102] (102 = B+C+F+G: True ) Q(102) = 0
+c(x) = Q(x+102): True | c(a)=0 on all nine axes: True | every active turn flips c: True
+nonzero colour zero / one: 135 120 -> walk length >= 270 | reversal-fixed nonzero profiles: 15 of colour zero: 7 | folded counts: 71 64
+== 26. One active triple: 4,096 tables, eight survive the repeated-outer-letter checks (3-studies/whole-picture-and-reviews/weave-second-01a28a52/Synthesis.md, section 2)
+tables satisfying the order condition: 4096 | satisfying every repeated-outer-letter check (xy)x = x(yx): 8 (source: 4,096 and 8)
+== 27. Recurring History Theorem, attainment: a 270-step walk found by my search (standing_walk270.txt), checked here independently
+length 270 | distinct profiles 255 | all nonzero: True | every step (closing step included) is an active turn on the nine axes: True | repeat visits: 15
+== 28. HC4 Walsh readings: 952 columns, two six-sets, seven in the restricted family, 268 balanced, cost tables (3-studies/computation/hc4-native-repair/README.md; H from hc4-residual-audit/README.md). Several minutes: runs only with --full.
+skipped (use --full); recorded output at the end of the log
+== 29. HC4 residual audit: modulus-64 blindness, 64 passing residuals, DC residues, rank 78, the d_T formula (3-studies/computation/hc4-residual-audit/README.md). Runs only with --full.
+skipped (use --full); recorded output at the end of the log
+== 30. Recurring History Theorem, reversal bound: the three branches and the J layers (3-studies/memory-and-records/standing-3e80/Proof.md)
+branches (required repeat, branch, boundary orbits, branch colours, repeat colour): [(127, [255], [127], [1], 0), (157, [189], [157], [1], 0), (149, [173, 165], [149], [1, 0], 0)]
+ordinary anchors preserve w: True | active J changes w by exactly 2: True | reversal preserves w: True | weight layers: [2, 4, 6, 8]
+== 31. Arrival Bit Theorem: the bit flips under reversal on every legal arrival (3-studies/memory-and-records/standing-3e80/Proof.md)
+legal arrivals: 1152 | reversal maps axes to axes: True | b(Rx,Ra) = 1 - b(x,a) on every legal arrival: True

@@ -1,0 +1,12 @@
+#check @List.finRange
+#check @List.indexOf
+#check @List.idxOf
+#check @List.length_filter_add_length_filter
+#check @List.Nodup.filter
+#check @List.mem_range
+#check @List.pmap
+#check @List.attach
+#check @List.indexOf_lt_length
+#check @List.get_indexOf
+#check @List.Nodup.get_inj_iff
+#check @List.getElem_indexOf

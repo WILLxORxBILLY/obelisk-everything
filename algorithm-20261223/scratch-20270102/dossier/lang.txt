@@ -1,0 +1,99 @@
+Yes. There is a coherent language idea here, and I think it is worth pursuing. My Rust
+recommendation addressed what we would implement the engine in. An Obelisk language
+would address what programmers express, what their programs mean, and which
+transformations the compiler can justify. Its compiler could still be written in Rust.
+The strongest idea I see is:
+A language in which programmers specify the interactions and outcomes that
+matter, and the compiler determines what information must survive for future
+behavior to remain correct.
+That connects directly to the work we have, while giving us a larger research direction.
+
+1. What would make it a language?
+A language needs a precise answer to questions such as:
+What constitutes the state of a system?
+Which interactions can change that state?
+What can another component observe?
+When can two internal states be treated as equivalent?
+What information must remain available after a checkpoint, handoff, or change of
+representation?
+We could make those concepts explicit in the language.
+For example, a programmer could declare:
+“This component may receive these actions. These outcomes must remain
+distinguishable. You may compress its internal state, provided those outcomes remain
+correct after every permitted continuation.”
+The compiler would then have a defined job: derive an adequate representation, verify a
+proposed one, or explain why it loses necessary information.
+The interesting feature is that forgetting becomes a checked operation.
+That could apply to conversational compaction, but it also applies to durable workflows,
+protocol state, cached decisions, delegated authority, and changing the representation of a
+running computation.
+
+2. There is already a precise mathematical starting point
+
+For our current finite deterministic setting, let:
+(S) be the states;
+(A) be the allowed actions;
+(\delta) describe how an action changes the state;
+(O) describe the observations we must preserve.
+Then define:
+[ s \equiv_O t \quad\Longleftrightarrow\quad \forall w\in A^,; O!\left(\delta^(s,w)\right) =
+O!\left(\delta^*(t,w)\right). ]
+In words:
+Two states are interchangeable when every allowed future sequence produces the
+same required observations.
+A compiler can use that relation to construct a reduced state machine. The familiar finiteautomata version of this idea is established state minimization: states are distinguished by
+continuations that produce different outcomes. That is a foundation we can build on, with
+known mathematics and algorithms. people.csail.mit.edu
+The language-level opportunity is to make the observation contract, permitted
+interactions, and persistence boundaries explicit enough that the compiler can apply
+this reasoning to useful programs.
+There is a subtle but consequential detail here: permission to perform an action must itself
+count as observable. We cannot erase a difference between “this action is allowed” and
+“this action is rejected” by considering only actions that happen to be allowed in both
+states.
+
+3. What programming in it might look like
+Here is illustrative syntax for a proposed language, not a parser we have already built:
+protocol Approval:
+state target: {v1, v2} = v1
+state approved: {none, v1, v2} = none
+action select(version):
+target := version
+action approve:
+approved := target
+
+action revoke:
+approved := none
+observe may_execute:
+approved == target
+checkpoint infer:
+preserve may_execute
+across all declared actions
+
+The programmer describes the behavior and asks the compiler to infer a sufficient
+checkpoint representation.
+If someone instead requests:
+checkpoint store only may_execute
+
+the compiler could reject it with a concrete explanation:
+Both histories currently deny execution. After approve; select(v1) , one must permit
+execution and the other must deny it. The proposed checkpoint merges those histories.
+That is the kind of failure our existing checker can already produce. In the supplied
+approval fixture, the minimum observation-preserving model has six states, while storing
+only the current permission decision gives two values and fails. authorization-workflow.json
+A language would turn this from a manually assembled transition-table exercise into
+something developers can author, compose, execute, and maintain.
+There is a second useful feature hiding here: the compiler could explain why a
+requested memory budget is impossible. For a closed finite model requiring six
+distinguishable states, a standalone fixed-width encoding needs at least three bits. That
+statement counts all retained distinguishing information; moving information into an external
+database changes the accounting.
+This gives us both constructive output—“here is sufficient state”—and a lower-bound
+explanation—“this smaller representation cannot work under your contract.”
+
+4. The deeper Obelisk opportunity is composition
+The finite checker is a starting point. The harder language research question is:
+When can a representation change justified inside one component remain valid
+after that component is connected to other components?
+
+

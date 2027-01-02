@@ -1,0 +1,84 @@
+omit [DecidableEq V] in
+theorem ds_append (S T : List (V × V)) (v : V) : DS (S ++ T) v ↔ DS S v ∨ DS T v := by
+  unfold DS
+  constructor
+  · rintro ⟨σ, hσ, h⟩
+    rcases List.mem_append.mp hσ with h' | h'
+    · exact Or.inl ⟨σ, h', h⟩
+    · exact Or.inr ⟨σ, h', h⟩
+  · rintro (⟨σ, hσ, h⟩ | ⟨σ, hσ, h⟩)
+    · exact ⟨σ, List.mem_append_left T hσ, h⟩
+    · exact ⟨σ, List.mem_append_right S hσ, h⟩
+theorem rS_ind (S : List (V × V)) (lV : List V) :
+    rS es S lV = ((blocksL es).map (fun C => if decide (∃ v, DS S v ∧ GMem es C v) = true then
+        bsize es lV C - 2 else 0)).sum +
+      (lV.map (fun v => if decide (DS S v) = true then
+        (if decide (2 ≤ bdeg es v) = true then bdeg es v - 1 else 0) else 0)).sum := by
+  unfold rS BD Dl
+  rw [sum_filter_ite, sum_filter_ite, sum_filter_ite]
+/-- "a sensor's marginal gain can only decrease when more sensors are already installed": the binary rank r is
+    submodular. For banks S ⊆ S' (by sensor ends) and any bank T, r(S' ∪ T) − r(S') ≤ r(S ∪ T) − r(S). -/
+theorem rS_submodular (S S' T : List (V × V)) (lV : List V) (h : ∀ v, DS S v → DS S' v) :
+    rS es (S' ++ T) lV + rS es S lV ≤ rS es (S ++ T) lV + rS es S' lV := by
+  rw [rS_ind, rS_ind, rS_ind, rS_ind]
+  have meets : ∀ (B : List (V × V)) (C : V × V), (∃ v, DS (B ++ T) v ∧ GMem es C v) ↔
+      (∃ v, DS B v ∧ GMem es C v) ∨ (∃ v, DS T v ∧ GMem es C v) := by
+    intro B C
+    constructor
+    · rintro ⟨v, hv, hC⟩
+      rcases (ds_append B T v).mp hv with h' | h'
+      · exact Or.inl ⟨v, h', hC⟩
+      · exact Or.inr ⟨v, h', hC⟩
+    · rintro (⟨v, hv, hC⟩ | ⟨v, hv, hC⟩)
+      · exact ⟨v, (ds_append B T v).mpr (Or.inl hv), hC⟩
+      · exact ⟨v, (ds_append B T v).mpr (Or.inr hv), hC⟩
+  have hb : ((blocksL es).map (fun C => if decide (∃ v, DS (S' ++ T) v ∧ GMem es C v) = true then
+        bsize es lV C - 2 else 0)).sum +
+      ((blocksL es).map (fun C => if decide (∃ v, DS S v ∧ GMem es C v) = true then bsize es lV C - 2 else 0)).sum ≤
+      ((blocksL es).map (fun C => if decide (∃ v, DS (S ++ T) v ∧ GMem es C v) = true then
+        bsize es lV C - 2 else 0)).sum +
+      ((blocksL es).map (fun C => if decide (∃ v, DS S' v ∧ GMem es C v) = true then bsize es lV C - 2 else 0)).sum := by
+    rw [← sum_add_map, ← sum_add_map]
+    apply sum_le_sum
+    intro C
+    have m1 := meets S' C
+    have m2 := meets S C
+    by_cases ha : ∃ v, DS S v ∧ GMem es C v
+    · have ha' : ∃ v, DS S' v ∧ GMem es C v := by obtain ⟨v, hv, hC⟩ := ha; exact ⟨v, h v hv, hC⟩
+      have e1 : ∃ v, DS (S' ++ T) v ∧ GMem es C v := m1.mpr (Or.inl ha')
+      have e2 : ∃ v, DS (S ++ T) v ∧ GMem es C v := m2.mpr (Or.inl ha)
+      simp [ha, ha', e1, e2]
+    · by_cases ht : ∃ v, DS T v ∧ GMem es C v
+      · have e1 : ∃ v, DS (S' ++ T) v ∧ GMem es C v := m1.mpr (Or.inr ht)
+        have e2 : ∃ v, DS (S ++ T) v ∧ GMem es C v := m2.mpr (Or.inr ht)
+        by_cases ha' : ∃ v, DS S' v ∧ GMem es C v <;> simp [ha, ha', e1, e2]
+      · have e2 : ¬ ∃ v, DS (S ++ T) v ∧ GMem es C v := fun h' => (m2.mp h').elim ha ht
+        by_cases ha' : ∃ v, DS S' v ∧ GMem es C v
+        · have e1 : ∃ v, DS (S' ++ T) v ∧ GMem es C v := m1.mpr (Or.inl ha')
+          simp [ha, ha', e1, e2]
+        · have e1 : ¬ ∃ v, DS (S' ++ T) v ∧ GMem es C v := fun h' => (m1.mp h').elim ha' ht
+          simp [ha, ha', e1, e2]
+  have hv : (lV.map (fun v => if decide (DS (S' ++ T) v) = true then
+        (if decide (2 ≤ bdeg es v) = true then bdeg es v - 1 else 0) else 0)).sum +
+      (lV.map (fun v => if decide (DS S v) = true then
+        (if decide (2 ≤ bdeg es v) = true then bdeg es v - 1 else 0) else 0)).sum ≤
+      (lV.map (fun v => if decide (DS (S ++ T) v) = true then
+        (if decide (2 ≤ bdeg es v) = true then bdeg es v - 1 else 0) else 0)).sum +
+      (lV.map (fun v => if decide (DS S' v) = true then
+        (if decide (2 ≤ bdeg es v) = true then bdeg es v - 1 else 0) else 0)).sum := by
+    rw [← sum_add_map, ← sum_add_map]
+    apply sum_le_sum
+    intro v
+    have d1 := ds_append S' T v
+    have d2 := ds_append S T v
+    by_cases ha : DS S v
+    · have ha' := h v ha
+      simp [ha, ha', d1.mpr (Or.inl ha'), d2.mpr (Or.inl ha)]
+    · by_cases ht : DS T v
+      · by_cases ha' : DS S' v <;> simp [ha, ha', ht, d1.mpr (Or.inr ht), d2.mpr (Or.inr ht)]
+      · have e2 : ¬ DS (S ++ T) v := fun h' => (d2.mp h').elim ha ht
+        by_cases ha' : DS S' v
+        · simp [ha, ha', e2, d1.mpr (Or.inl ha')]
+        · have e1 : ¬ DS (S' ++ T) v := fun h' => (d1.mp h').elim ha' ht
+          simp [ha, ha', e1, e2]
+  omega

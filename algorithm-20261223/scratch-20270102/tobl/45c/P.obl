@@ -1,0 +1,14 @@
+read srcBit = [0,0,1,1]
+read dstBit = [0,1,0,1]
+read source = srcBit
+read dest = dstBit
+read high = other(srcBit,dstBit)
+read fused = other(srcBit,dstBit)
+refute covers([source],high)
+refute covers([dest],high)
+
+prove covers([srcBit,dstBit],high)
+
+prove force(fused,0,high,0)
+prove force(fused,1,high,1)
+prove build([srcBit,dstBit],[high],0)

@@ -1,0 +1,10 @@
+#check @List.chain_cons
+#check @List.map_take
+#check @List.take_append_of_le_length
+#check @List.take_length
+#check @List.take_of_length_le
+#check @List.take_succ_cons
+#check @List.foldl_append
+#check @List.map_append
+#check @List.length_append
+#check @List.mem_take

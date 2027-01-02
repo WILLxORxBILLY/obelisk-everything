@@ -1,0 +1,44 @@
+CARRIER-ALGEBRA MEMORY UNDERCUT, FUSION-INDEX LOCKING,
+AND 2d + 1 CONFINEMENT HORIZONS IN MONITORED QUANTUM
+PROCESSES
+ANONYMOUS PREPRINT
+Abstract. A monitored stochastic schedule on a ﬁnite alphabet is divisible, in the sense that
+every later transition matrix factors through an earlier one, if and only if each separated probability column recovers the next. On an unbalanced binary return whose display is four-dimensional,
+two blocks of size two, spanned by display basis vectors (equivalently, containing the display’s diagonal algebra), are a minimum-index carrier and cost one bit of hidden entropy, while the single
+block M4 costs exactly the binary entropy h2 (1/4). The reduction is 18.87 percent to two decimal
+places. A balanced Tambara–Yamagami defect attains the logarithm of its complete index, so
+the same enlargement does not undercut that task. On the alternating hexagon, the kernel of the
+escape eﬀect at time 2d + 1 is the span of the arc-conﬁned states, for every site dimension d. The
+resulting horizon is at most 2d + 1. The cyclic shift has S = 0 and ker E2 = H, so the horizon at
+d = 1 is exactly 3. A written construction matches this bound for every d ≥ 1.
+
+1. Introduction
+Quantum computational mechanics compares the memory needed to generate a classical process
+with the memory of a quantum model of the same statistics [1, 2, 3, 4, 5, 6, 7, 8]. The comparison is
+useful only when the visible stochastic law and the carrier algebra are kept separate. A one-qubit
+generator of a classically non-Markovian renewal can have inﬁnite causal-state entropy. That fact
+is not new, and this article does not reprove it. Elliott’s account of causal memory identiﬁes
+the minimum memory entropy of a ﬁnite-dimensional primitive generator with an entanglement
+entropy, and shows that memoryful processes in that class have inﬁnite quantum Markov order
+under sharp measurements [5]. Barandes formulates the visible law as an indivisible stochastic
+process: later transition matrices need not factor through earlier ones [8]. Poem-Kalogerakis
+bounds that indivisibility by hidden information [7]. None of these statements is the theorem
+proved below.
+Three facts are. First, for a stochastic schedule whose rows separate inputs, divisibility is
+equivalent to recovery of successive columns. Second, on one unbalanced binary return, enlarging
+the carrier from two blocks of size two, spanned by the display basis, to one block of size four lowers
+the required hidden entropy from one bit to h2 (1/4), whereas a balanced Tambara–Yamagami
+defect of cyclic order n locks the minimum at the logarithm of its complete index. Third, on a
+six-cycle instrumented by two perfect matchings, every state outside the arc-conﬁned subspace
+has a nonzero escape amplitude by time 2d + 1, uniformly in the site dimension d.
+The conﬁnement theorem is independent of that comparison. Its upper bound, the persistence
+of the kernel after the cutoﬀ, and the existence of a dimension-one cyclic witness are kernel-checked
+in Lean 4.36.0. The equality of the horizon at d = 1 with 3 is the direct count of that cyclic shift,
+not a further kernel theorem. Matching lower bounds for every d ≥ 1 are written arguments.
+Their combinatorial side, including the kernels of the permutation device for d = 1 through 8, is
+2020 Mathematics Subject Classiﬁcation. Primary 81P45; Secondary 46L53, 81P16, 60J10.
+Key words and phrases. quantum memory, stochastic divisibility, fusion index, conﬁnement, quant-ph, math.OA.
+
+1
+
+

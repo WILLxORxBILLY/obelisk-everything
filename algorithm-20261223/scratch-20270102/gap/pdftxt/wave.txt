@@ -1,0 +1,154 @@
+QUANTUM MECHANICS
+
+/
+
+S TAT E A N D E V O L U T I O N
+
+01
+
+/
+
+02
+
+What must a wave function remember?
+A record suffices if equal records imply equal probabilities for every allowed future test. Prove the
+converse to show it distinguishes exactly what the experiment can distinguish.
+
+One prediction in several languages
+Take a normalized pure state |ψ⟩, a closed system with fixed self-adjoint Hamiltonian H, and a yes/no
+projector P. Write U = exp(−iHt/ ) and ρ = |ψ⟩⟨ψ|. The Born rule gives
+
+ℏ
+
+p(yes) = ‖PUψ‖² = ⟨ψ|U†PU|ψ⟩ = tr(PUρU†).
+Use P†P = P for the first identity and cyclicity of the trace for the second.
+
+Schrödinger
+
+ℏ
+
+ℏ∇
+
+i ∂tψ(x,t) = [− ² ²/(2m) + V(x)] ψ(x,t)
+For a spinless particle, ψ(x,t) = ⟨x|U|ψ⟩. Integrate |ψ(x,t)|² over the detector region to predict
+a hit.
+
+Energy basis
+
+ℏ
+
+ψ(x,t) = ∑n cn φn(x) exp(−iEnt/ ), Hφn = Enφn
+For a complete discrete orthonormal eigenbasis, cn = ⟨φn|ψ⟩. Each component rotates at its
+own rate. Relative phases can change the counts.
+
+Heisenberg
+
+ℏ
+
+P(t) = U†PU, i dP(t)/dt = [P(t), H]
+Move the detector back to the preparation. Keep the initial state fixed.
+
+von Neumann
+
+ℏ
+
+ρ(t) = UρU†, i dρ(t)/dt = [H, ρ(t)]
+The density operator removes overall phase and also describes mixtures.
+
+Propagator
+and paths
+
+⟨f|U₂U₁|ψ⟩ = ∑j ⟨f|U₂|j⟩⟨j|U₁|ψ⟩
+Insert a basis. Multiply along routes, sum indistinguishable routes, then square the modulus.
+Time slicing yields a path integral where defined.
+
+How much of Schrödinger follows from composition?
+In finite dimensions assume a differentiable unitary group with U(0) = I and U(t+s) = U(t)U(s). Set A = U′(0).
+Differentiate the group law and U†U = I to obtain
+
+U′(t) = AU(t), A† = −A
+
+⇒ H = iℏA = H , iℏψ′(t) = Hψ(t).
+†
+
+This derives the form of the evolution given those assumptions. It leaves the physical H, the complex state
+space and the probability rule to be justified separately.
+
+What can safely disappear?
+With all projectors allowed, two normalized vectors agree on every test exactly when they differ by a global
+phase. Test one against the projector onto the other. Agreement forces squared overlap one, hence
+proportionality. Conversely, the phase cancels from every probability. This equivalence class is a ray.
+
+Further reading MIT · Density matrices / Feynman · Space-time approach (1948)
+
+State → test → probability
+
+QUANTUM MECHANICS
+
+/
+
+T W O PAT H S
+
+02
+
+/
+
+02
+
+One phase shift reveals the missing information
+Let X swap paths |0⟩ and |1⟩. Then H = −ℏωX/2 gives R(β) = cos(β/2)I + i sin(β/2)X with β = ωt. Apply R(π/2)
+to |0⟩, then give path 1 a phase ±φ to prepare A or B.
+
+|ψ±⟩ = (|0⟩ + i e±iφ|1⟩)/√2
+Add phase δ to path 1 in both cases. Without measuring, apply R(β). The two routes to path 0 give
+
+a± = [cos(β/2) − ei(δ±φ) sin(β/2)] / √2
+p± = |a±|² = [1 − sin β cos(δ ± φ)] / 2.
+Detector probability · φ = 90° · δ = 90° · marker at β = 90°
+
+1
+
+A / +φ ━━
+
+100.0%
+B / −φ ┄┄
+0.0%
+
+0.5
+
+Gap 100.0 pp
+
+0
+0°
+
+90°
+
+180°
+
+270°
+
+360° β
+
+At this setting the routes cancel for one preparation and reinforce for the other.
+
+Which record predicts every continuation?
+For any two-path density matrix, let x, y, z be the expectations of the Pauli matrices X, Y, Z. The phase shift
+rotates y to y cos δ + x sin δ. The final mixer gives
+
+2p − 1 = z cos β − (y cos δ + x sin δ) sin β.
+Waiting only. At δ = 0 the pair (z, y) suffices. Read β = 0 and 90° to recover z and −y as detector contrasts.
+So equal future curves are equivalent to equal pairs. At φ = 90°, both preparations have y = z = 0. A classical
+fair coin reproduces both entire curves.
+Allow a phase shift. At δ = β = 90° the contrast is −x. This completes the record (x,y,z) and determines ρ =
+(I + xX + yY + zZ)/2. The two preparations have x = −1 and +1. If the paths had been measured and the
+outcome ignored, both would give ½ instead.
+Compose systems. Independent preparations give ρA ⊗ ρB. For correlated pairs, local records can fail. The
+states (|00⟩ ± |11⟩)/√2 have the same local states I/2, yet X ⊗ X swaps the two terms, giving opposite
+eigenvalues.
+Measured interference. Grangier, Roger and Aspect reported fringe visibility above 98% in a gated singlephoton experiment. This tests phase sensitivity. It leaves the physical interpretation of ψ open.
+
+Experimental comparison Grangier, Roger & Aspect (1986), Figs. 4–5
+
+Ideal predictions · no sampled data
+
+

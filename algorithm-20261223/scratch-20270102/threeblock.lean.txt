@@ -1,0 +1,142 @@
+/-- The three blocks of free exchange pairs: both, neither, or exactly one endpoint selected. -/
+def E11 (t : I → Bool) : List (I × I) := es.filter (fun e => t e.1 && t e.2)
+def E00 (t : I → Bool) : List (I × I) := es.filter (fun e => !t e.1 && !t e.2)
+def E10 (t : I → Bool) : List (I × I) := es.filter (fun e => xor (t e.1) (t e.2))
+/-- The parities of the chosen pairs from v to its selected and to its unselected neighbours. -/
+def sSum (Δ : I × I → Bool) (t : I → Bool) (v : I) : Bool :=
+  xs es (fun e => Δ e && xor (decide (v = e.1) && t e.2) (decide (v = e.2) && t e.1))
+def uSum (Δ : I × I → Bool) (t : I → Bool) (v : I) : Bool :=
+  xs es (fun e => Δ e && xor (decide (v = e.1) && !t e.2) (decide (v = e.2) && !t e.1))
+omit [DecidableEq I] in
+theorem xs_and_const {U : Type} (c : Bool) (f : U → Bool) (l : List U) : xs l (fun e => c && f e) = (c && xs l f) := by
+  cases c
+  · exact xs_zero _ l (fun _ _ => rfl)
+  · rfl
+theorem xs_split3 (f : I × I → Bool) (t : I → Bool) :
+    xs es f = xor (xs (E11 es t) f) (xor (xs (E00 es t) f) (xs (E10 es t) f)) := by
+  unfold E11 E00 E10
+  rw [← xs_filter, ← xs_filter, ← xs_filter, ← xs_xor, ← xs_xor]
+  apply xs_congr; intro e
+  cases t e.1 <;> cases t e.2 <;> cases f e <;> rfl
+theorem edgeCol_val (e : I × I) (v : I) : edgeCol e v = xor (decide (v = e.1)) (decide (v = e.2)) := rfl
+/-- On each block the neighbour sums are incidence columns. -/
+theorem sSum_split (Δ : I × I → Bool) (t : I → Bool) (v : I) :
+    sSum es Δ t v = xor (bmul (E11 es t) Δ v) (!t v && bmul (E10 es t) Δ v) := by
+  unfold sSum bmul
+  rw [xs_split3 es _ t, ← xs_and_const]
+  have h11 : xs (E11 es t) (fun e => Δ e && xor (decide (v = e.1) && t e.2) (decide (v = e.2) && t e.1)) =
+      xs (E11 es t) (fun e => Δ e && edgeCol e v) := by
+    apply xs_congr_mem; intro e he
+    have hp := (List.mem_filter.mp he).2
+    rw [edgeCol_val]
+    cases h1 : t e.1 <;> cases h2 : t e.2 <;> simp_all
+  have h00 : xs (E00 es t) (fun e => Δ e && xor (decide (v = e.1) && t e.2) (decide (v = e.2) && t e.1)) = false := by
+    apply xs_zero; intro e he
+    have hp := (List.mem_filter.mp he).2
+    cases h1 : t e.1 <;> cases h2 : t e.2 <;> simp_all
+  have h10 : xs (E10 es t) (fun e => Δ e && xor (decide (v = e.1) && t e.2) (decide (v = e.2) && t e.1)) =
+      xs (E10 es t) (fun e => !t v && (Δ e && edgeCol e v)) := by
+    apply xs_congr_mem; intro e he
+    have hp := (List.mem_filter.mp he).2
+    rw [edgeCol_val]
+    by_cases hv1 : v = e.1 <;> by_cases hv2 : v = e.2
+    · subst hv1; rw [hv2] at hp; cases t e.2 <;> simp at hp
+    · subst hv1; cases h1 : t e.1 <;> cases h2 : t e.2 <;> simp_all
+    · subst hv2; cases h1 : t e.1 <;> cases h2 : t e.2 <;> simp_all
+    · simp [hv1, hv2]
+  rw [h11, h00, h10]; simp
+theorem uSum_split (Δ : I × I → Bool) (t : I → Bool) (v : I) :
+    uSum es Δ t v = xor (bmul (E00 es t) Δ v) (t v && bmul (E10 es t) Δ v) := by
+  unfold uSum bmul
+  rw [xs_split3 es _ t, ← xs_and_const]
+  have h11 : xs (E11 es t) (fun e => Δ e && xor (decide (v = e.1) && !t e.2) (decide (v = e.2) && !t e.1)) = false := by
+    apply xs_zero; intro e he
+    have hp := (List.mem_filter.mp he).2
+    cases h1 : t e.1 <;> cases h2 : t e.2 <;> simp_all
+  have h00 : xs (E00 es t) (fun e => Δ e && xor (decide (v = e.1) && !t e.2) (decide (v = e.2) && !t e.1)) =
+      xs (E00 es t) (fun e => Δ e && edgeCol e v) := by
+    apply xs_congr_mem; intro e he
+    have hp := (List.mem_filter.mp he).2
+    rw [edgeCol_val]
+    cases h1 : t e.1 <;> cases h2 : t e.2 <;> simp_all
+  have h10 : xs (E10 es t) (fun e => Δ e && xor (decide (v = e.1) && !t e.2) (decide (v = e.2) && !t e.1)) =
+      xs (E10 es t) (fun e => t v && (Δ e && edgeCol e v)) := by
+    apply xs_congr_mem; intro e he
+    have hp := (List.mem_filter.mp he).2
+    rw [edgeCol_val]
+    by_cases hv1 : v = e.1 <;> by_cases hv2 : v = e.2
+    · subst hv1; rw [hv2] at hp; cases t e.2 <;> simp at hp
+    · subst hv1; cases h1 : t e.1 <;> cases h2 : t e.2 <;> simp_all
+    · subst hv2; cases h1 : t e.1 <;> cases h2 : t e.2 <;> simp_all
+    · simp [hv1, hv2]
+  rw [h11, h00, h10]; simp
+theorem bmul_E11_off (Δ : I × I → Bool) (t : I → Bool) (v : I) (hv : t v = false) : bmul (E11 es t) Δ v = false := by
+  apply xs_zero; intro e he
+  have hp := (List.mem_filter.mp he).2
+  rw [edgeCol_val]
+  by_cases hv1 : v = e.1
+  · subst hv1; simp_all
+  · by_cases hv2 : v = e.2
+    · subst hv2; simp_all
+    · simp [hv1, hv2]
+theorem bmul_E00_off (Δ : I × I → Bool) (t : I → Bool) (v : I) (hv : t v = true) : bmul (E00 es t) Δ v = false := by
+  apply xs_zero; intro e he
+  have hp := (List.mem_filter.mp he).2
+  rw [edgeCol_val]
+  by_cases hv1 : v = e.1
+  · subst hv1; simp_all
+  · by_cases hv2 : v = e.2
+    · subst hv2; simp_all
+    · simp [hv1, hv2]
+/-- The Three-Block Radical Completion Theorem, decoupled: a correction Δ on the free pairs with Δ1 = 0 and Δt = b
+    (every vertex's sums to its selected and to its unselected neighbours both equal b) exists exactly when three
+    independent incidence systems are solvable: E11 with demand b on selected vertices, E00 with demand b on unselected
+    vertices, and E10 with demand b everywhere. -/
+theorem three_block_decouple (t b : I → Bool) :
+    (∃ Δ : I × I → Bool, ∀ v ∈ l, sSum es Δ t v = b v ∧ uSum es Δ t v = b v) ↔
+      (∃ x, ∀ v ∈ l, bmul (E11 es t) x v = (t v && b v)) ∧ (∃ x, ∀ v ∈ l, bmul (E00 es t) x v = (!t v && b v)) ∧
+        (∃ x, ∀ v ∈ l, bmul (E10 es t) x v = b v) := by
+  constructor
+  · rintro ⟨Δ, hΔ⟩
+    refine ⟨⟨Δ, fun v hv => ?_⟩, ⟨Δ, fun v hv => ?_⟩, ⟨Δ, fun v hv => ?_⟩⟩ <;>
+      have h1 := (hΔ v hv).1 <;> have h2 := (hΔ v hv).2 <;> rw [sSum_split] at h1 <;> rw [uSum_split] at h2 <;>
+      cases ht : t v
+    · rw [bmul_E11_off es Δ t v ht]; rfl
+    · rw [ht, bmul_E00_off es Δ t v ht] at h2; rw [ht] at h1; simpa using h1
+    · rw [ht, bmul_E11_off es Δ t v ht] at h1; rw [ht] at h2; simpa using h2
+    · rw [bmul_E00_off es Δ t v ht]; rfl
+    · rw [ht, bmul_E11_off es Δ t v ht] at h1; simpa using h1
+    · rw [ht, bmul_E00_off es Δ t v ht] at h2; simpa using h2
+  · rintro ⟨⟨x11, h11⟩, ⟨x00, h00⟩, ⟨x10, h10⟩⟩
+    let Δ : I × I → Bool := fun e => if t e.1 && t e.2 then x11 e else if !t e.1 && !t e.2 then x00 e else x10 e
+    have e11 : ∀ v, bmul (E11 es t) Δ v = bmul (E11 es t) x11 v := fun v => by
+      apply xs_congr_mem; intro e he
+      have hp := (List.mem_filter.mp he).2
+      simp only [Δ, hp, if_true]
+    have e00 : ∀ v, bmul (E00 es t) Δ v = bmul (E00 es t) x00 v := fun v => by
+      apply xs_congr_mem; intro e he
+      have hp := (List.mem_filter.mp he).2
+      have hn : (t e.1 && t e.2) = false := by cases h1 : t e.1 <;> cases h2 : t e.2 <;> simp_all
+      simp only [Δ, hn, hp, if_true, if_false]; rfl
+    have e10 : ∀ v, bmul (E10 es t) Δ v = bmul (E10 es t) x10 v := fun v => by
+      apply xs_congr_mem; intro e he
+      have hp := (List.mem_filter.mp he).2
+      have hn1 : (t e.1 && t e.2) = false := by cases h1 : t e.1 <;> cases h2 : t e.2 <;> simp_all
+      have hn2 : (!t e.1 && !t e.2) = false := by cases h1 : t e.1 <;> cases h2 : t e.2 <;> simp_all
+      simp only [Δ, hn1, hn2, if_false]; rfl
+    refine ⟨Δ, fun v hv => ⟨?_, ?_⟩⟩
+    · rw [sSum_split, e11, e10, h11 v hv, h10 v hv]; cases t v <;> cases b v <;> rfl
+    · rw [uSum_split, e00, e10, h00 v hv, h10 v hv]; cases t v <;> cases b v <;> rfl
+/-- The Three-Block Radical Completion Theorem: "a correction exists exactly when the sum of b on every component of
+    each following graph vanishes" (the three blocks, with their demands), for every finite graph. -/
+theorem three_block (hnd : l.Nodup) (hall : ∀ x, x ∈ l) (hesn : es.Nodup) (t b : I → Bool) :
+    (∃ Δ : I × I → Bool, ∀ v ∈ l, sSum es Δ t v = b v ∧ uSum es Δ t v = b v) ↔
+      (∀ v0 : I, dot l (fun v => decide (Nonempty (Walk (eadj (E11 es t)) v0 v))) (fun v => t v && b v) = false) ∧
+      (∀ v0 : I, dot l (fun v => decide (Nonempty (Walk (eadj (E00 es t)) v0 v))) (fun v => !t v && b v) = false) ∧
+      (∀ v0 : I, dot l (fun v => decide (Nonempty (Walk (eadj (E10 es t)) v0 v))) b = false) := by
+  rw [three_block_decouple]
+  have n11 : (E11 es t).Nodup := (List.filter_sublist _).nodup hesn
+  have n00 : (E00 es t).Nodup := (List.filter_sublist _).nodup hesn
+  have n10 : (E10 es t).Nodup := (List.filter_sublist _).nodup hesn
+  rw [← inspan_iff l _ n11, ← inspan_iff l _ n00, ← inspan_iff l _ n10, coupled_margin l _ hnd hall,
+    coupled_margin l _ hnd hall, coupled_margin l _ hnd hall]

@@ -1,0 +1,14 @@
+model TwoBits {
+    case [ff, ft, tf, tt]
+}
+
+read a = [0,0,1,1]
+read b = [0,1,0,1]
+
+read difference = other(a,b)
+read joint = change(a,b)
+
+prove force(difference, 1, joint, 0)
+prove force(difference, 0, joint, "free")
+
+refute covers(difference, joint)

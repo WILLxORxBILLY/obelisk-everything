@@ -1,0 +1,14 @@
+#check @List.append_of_mem
+#check @List.nodup_reverse
+#check @List.eq_nil_or_concat
+#check @List.reverse_inj
+#check @List.Nodup.sublist
+#check @List.sublist_append_left
+#check @List.sublist_append_right
+#check @List.reverse_append
+#check @List.mem_reverse
+#check @List.nodup_middle
+#check @List.Sublist.cons
+#check @List.disjoint_of_nodup_append
+#check @List.nodup_append
+#check @List.Nodup.of_append_left

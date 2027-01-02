@@ -1,0 +1,7 @@
+refute covers([source],high)
+refute covers([dest],high)
+
+prove covers([srcBit,dstBit],high)
+
+prove force(fused,0,high,0)
+prove force(fused,1,high,1)

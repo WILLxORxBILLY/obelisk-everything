@@ -1,0 +1,63 @@
+# Atlas late memory and measurement sequence
+T01 S10; these observations are supplemental to v8. UI times are displayed markers, original native artifact files are not present. Each statement references a specific gap mosaic and independent raw source via the ledger.
+
+## 9:37 — G00935
+2,563 assessments / 161 groups; earlier Ising streaming paper and exact/PPT receipts reported. Next 3m16s: same physical measurement effect and success normalization, different access order radically changes quantum memory. 120-spin example:
+| Access order | Quantum memory |
+|---|---|
+| Physical ring order | At least 73 qubits |
+| Column order | At most 8 qubits |
+“That is a greater than ninefold separation.”
+
+## 9:40 — G00936
+Identical effect with radically different access costs B73; lower bound covering all fixed access orders B73; piecewise-linear streaming exponent B66; exact two-column ordering classification B66; graph characterization of finest shared record B65; optimal width for three or more columns B65. Two-column classification derived in review vs untreated manuscript. 31 tested grids optimized exhaustively, nine .obl judgments passed. Exact within shared-record construction, broader unrestricted memory question separate. 2,569/161; recommended integration into streaming-memory paper.
+Next 2m47s: “The central result is that measuring just one exact binary duality outcome can force a device to preserve every previously received qubit, even when the device returns no quantum output.” Following distinction between exact measurement and postselected measurement only partly shown here.
+
+## 9:43–9:46 — G00942, G00945
+Two local duality-symmetric energy measurements (one binary/one ternary). Recipient chooses after processing. Minimum output dimension at least 3s2^n, s surviving momentum sectors, n encoded data qubits. Two binary projective measurements alone admit classical record + one qubit. B76 exponential output; B73 inverse-square threshold; B73 threshold under rare success; B73 routing halves leading spatial rank exponent; B68 phase-independent algebraic right-port isolation; B66 complete measurement algebra per momentum sector. Phase independence derived in review, removes special hopping phase; 1,527 algebraic cases, 12 direct numerical checks and .obl judgments. Measurement-relative compression prior art; actual local symmetric realization and quantitative threshold candidate. At 9:46 physical construction still pending, 2,582/161.
+
+Next 2m44s: promoted binary/ternary energy measurement theorem B→A76, 26th A-grade publication lead; previously outstanding marker constraints, wrong-alignment rejection, local duality-symmetric interactions and reduction to encoded algebra reported passed.
+| Property | Original manuscript | New construction |
+|---|---:|---:|
+| Minimum supported k | 12 | 5 |
+| Smallest cell | 144 spins | 25 spins |
+| Independent checks k=12 | 41 | 29 |
+| Encoded data qubits k=12 | 101 | 113 |
+| Leading check overhead | 3k | 2k |
+Optimal leading constant within specified opposite-sign alignment-witness model only. 113 parameter instances (both constructions through k=64), three native judgments. Table's last grade row partially UI-obscured; keep open.
+
+## 9:48–9:53 — G00948, G00949, G00952
+Physical probes A76, reduced marker overhead B68, restricted alignment-witness lower bound C54, score promotion reflects stronger evidence but external novelty provisional against quantum synchronization and measurement-relative compression. 2,584/161.
+Quantum LDPC associated Gemini24, open-probs manuscript credits Antigravity explicitly. Half-volume theorem sound but follows existing proof of transversal Singleton bound paper Theorem3.4; reduced B64→C53; stronger dimension accounting from prior art C51. Review deduction B60: for levels t≥4, saturation forces active generator columns into proportional pairs with weighted cancellation, nonradical logical dimension vanishes. Level3 differs. 109 passing binary presentations and levels + native .obl dimension-only refutation. 2,586/161,9:51.
+Unrestricted binary proposed rate 2^{2−t}, existing affine-block construction t/2^t greater t≥5; growing-X-distance version remains open. Explicit rows t4 25%/25%, t5 12.5%/15.625%, t6 6.25%/9.375%, t7 3.125%/5.469%. Generator-budget B72, corrected suspension B68 (stronger Lean hypotheses), equality disjoint affine blocks B65, proposed unrestricted optimum D51. Counterexamples if either omitted prose hypothesis removed. Transversal Singleton still leaves gap to corrected lower bound.2,589/161 9:53. Then 2,594/161 with three code constructions, visible table:
+| Construction | Qubits | X-distance | Z-distance | [right header clipped] |
+|---|---:|---:|---:|---:|
+| BipSplit-Steane13 | 13 | 4 | 3 | 7 |
+| BipSplit-QRM25 | 25 | 9 | 3 | 12 |
+| PairedBipSplit-QRM35 | 35 | 11 | 3 | 16 |
+
+## 10:01 — G00956
+Improved 35-qubit X distance 11→13, Z remains3. 2,160 successful normalized configurations, four distinct affine classes, exactly one attains improved distances; character-sum optimality in specified construction family, ordinary code distance3. Sharp X-distance theorem B66, four-class/bent function B66, improved25 B63, improved35 C58. 2,598/161. 23 Antigravity references Dec19 Downloads digest matched actual local filenames/work folders; ten truncation markers, not complete transcript. Sibson exact binary regularization B66, universal interpolated upper B65, arbitrary finite deterministic extension B64; review derives last via conditional averaging/single-type. General noisy-channel problem open. Two numerical corrections mentioned but values not yet in this bridge.
+
+## 10:04–10:17 — G00959, G00962, G00963, G00964
+Sibson two corrected numerical values (not shown in these mosaics) leave strict interpolation improvement intact. 2,602/161 10:04. Antigravity b03cda01 matched via Downloads digest to ArkenOS Lean sources, unknown graph + complement bit crossings; adaptive cuts no advantage under specified parity promise. Exact residual uncertainty arbitrary host graph, including impossible full recovery; B65 adaptive transcript multiplicity and complete-graph residual; C58 fixed cuts and no gain.
+10:10: Lean4.36 all45 theorem declarations (not 35 axiom-report commands): 14 no axioms,2 propext only,29 propext and Quot.sound,9/9 companion controls. 11 grade C entries: composition, bidirectional admissibility, resource, trace, masking, memory, conical ordering, signed differences, shared bias. Complete two-pulse table needs exactly3 deterministic modes; cross-order alone permits2, repeated-input controls essential. Observable memory not quantum advantage. 2,620/161.
+10:13: Pijul/FormalGen matching archived transcript: two stiffness edits commute/pass individually but fail jointly; another input passes all6 Lean numerical assertions but fails Python coupling. Exact independent perturbation caps in display 0.172628% Lean, 0.162298% both. Four C-grade results, FormalGen design prior art. 2,624/161.
+10:17: three-mode Gaussian order-two/order-three entropy. Exact visible normalized vectors p=(1,1,1,2)/5 and q=(1,1,1,9)/12, identical order-two ratio 2025/2197, opposite strict signs at order3. Exactly three supplementary labels necessary/sufficient symmetric family B66; no countable supplement full continuous simplex B65; opposite signs B62; original Bell-dimer C57. Earlier one-bit theorem is order2 from three local purities, distinct input task; replica contraction 1,024 assignments,76 monomials, polynomial identities and .obl checks; original Lean not recompiled. 2,628/161.
+Next SIC dimension four seven overlap conditions: every six impossible, every five simultaneously attainable,21 explicit choices. Target squared overlap1/5, sharp minimum worst error all seven4/45≈.088889; six excluding central .028427; six excluding any other .031377. B66 exact threshold, B66 two six-cond error minima, B65 seven error bound, C57 original obstruction. Only seven shared involutions, lower bounds larger suites not attainability, complete bases and priority open. 2,632/161, final sentence clipped.
+
+## 10:20–10:40+ — G00965, G00967, G00969, G00970, G00972
+10:24: native Atlas states Hermes archive integrity 18 profile DBs,294 sessions,40,127 message records,294/294 ordered digests matched. S00003 five previously ungraded reservoir-reduction results: elimination polynomial can vanish on wrong root even required root strictly excluded; native agent says original interval cert reproduced byte for byte and selector independently checked. B65 certified rejected root; C58 signed elimination common field; C57 third-moment kernel; C57 correct root failed complementary gap; C55 neutral kernel inertia. Global mixed inequality open.2,637/161/49 dedicated Hermes grades. This is visible evidence of their verification, not our possession of that original certificate.
+10:30: 12 formerly title-only Gemini conversations have partial actual interface excerpts; 46→34 title-only. Gemini28 conditional Sibson: exact finite additive-channel optimization arbitrary priors/events; four uses strict improvement, three cannot, original five-use construction. B66 optimum, C58 four threshold, C57 five construction, C57 harmonic deficit. 74,250 rational prior/event combinations,400 .obl.2,641/161.
+10:35: another14 Gemini partial,26 cumulative formerly title-only,20 title-only remain. Gemini36 IndDhrFrontier.lean in open-probs; Lean4.36 44 declarations,36 no axioms;152 cyclotomic object norms exact integer,180 odd-divisor products; proposed odd-prime product extends all odd divisors by elementary roots-of-unity. Gemini28 four additional binary subadditivity order1/2 / violations changing alphabet or Rényi. 11 C-grade support entries; 2,652/161.
+10:40: 2,656/161, A51 B795 C1,625 D74 open111. Folding Defect on an Axisymmetric Grid exact 4-site criterion under reconstructed doubled-diagonal model:
+\[
+X=a-2b+c,\qquad Y=b-2c+d,\qquad G=X(b^2+Y^2)+Y(c^2+X^2).
+\]
+Both weights strictly positive, strict convexity or concavity excludes nonconstant kernel at this size, polynomial shows exact affine nullity. B68, all-size open, not intrinsic primitive implication. Downloads4,168 regular+99,751 expanded, open-probs12,652+8,367, thirty formerly title-only Gemini now partial,16 title-only remain, Hermes49 dedicated anchored grade entries. v6wt40,106;v7wt13,786;v6 2,217;v7 13,617;v8 17;frontier2,792;frontier-lean13,556. Remaining Gemini Resolving Obelisk Measurement Penalty Conjecture and both Quantum Operator Analysis titles cannot establish content. Distinct levels: file screening; conversation recovery; construction identification; proof verification; novelty. Last48h novelty unfinished.
+Following 8m50s review: 2,660/161. Cofactor Sign — Hinge and Bessel Routes second recovered manuscript changes grid-fold presentation. B71 arbitrary-size normalized determinant, B68 polynomial quotient kernel dimension, B68 complete four-site criterion, C53 concavity argument gap. Written arbitrary-size reduction,76 rational cases incl32 direct full-grid comparisons; slower process outstanding, optimized exact completed. General curvature conjecture remains OPEN, negation of positive concave sequence outside positive domain of proposed convexity proof. Screen-recording boundary enters Gemini inclusion but next line obscured.
+
+## Independent repeat witnesses in S06
+G00039 gives cross-record readable table for improved 25-qubit family X9→10 and 35-qubit X11→13, both Z3. Confirms G00956. G00043 confirms G00945/G00948/G00949 with complete A76 marker construction, prior-art LDPC downgrade and equality claim.
+G00056 adds material original-source recovery targets that were outside other S10 intervals: Gemini52 two longest exports match character-for-character 132,005-character bodies, two shorter overlap, one retains additional 68-character transition; Gemini53 shorter is prefix of 97,493-character longer body. Corresponding v4 conversation bodies match longest saved Downloads. Complete desktop histories still unverified. At 8:42 2,526 assessments/157 publication groups/50 A records/25 A group leads. This identifies exact candidates for future independent saved-file retrieval.
+G00065 supplies the full qualification missing at S10 G00895: eight-setting Bell prior overlap with Pan/Mahato, so standalone novelty downgraded. Original Probe.lean decoder distinguishes three explicitly specified implementations only, not arbitrary physical realizations. Sharp preparation constraints necessary for uniqueness; explicit alternative carrier preserves same noisy measurements and affine equivalences. 2,490/153.

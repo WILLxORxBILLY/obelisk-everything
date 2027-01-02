@@ -1,0 +1,15 @@
+model Junction {
+  port [A = [1,0], B = [0,1], C = [1,1]]
+}
+line ab = line(A,B)
+line cb = line(C,B)
+line ac = line(A,C)
+line bc = line(B,C)
+case inputs = [ab,cb,ac]
+read seesB = compare(B,inputs)
+read seesC = compare(C,inputs)
+prove compose(ab,bc)
+refute compose(cb,bc)
+refute compose(ac,bc)
+refute reuse(inputs,seesB,[compose(bc)])
+prove reuse(inputs,[seesB,seesC],[compose(bc)])

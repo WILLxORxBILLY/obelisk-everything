@@ -1,0 +1,193 @@
+=========== 3-studies/computation/pnp-law/README.md
+# What the multiplication law reveals about one decision
+[Checks](verify.py) · [Receipts](receipts.json) · [Lean](Probe.lean) · [Kernel log](lean.log) · [Figure](law.svg) · [Previous multiplication law](../pnp-ceiling/README.md)
+## Contract
+Everything is over F₂. The domain is V=F₂ⁿ. Charge binary AND gates with constants, arbitrary affine operations, fan-out and ordered reuse free. One scalar output. For each odd-weight target f translate its inputs so that the XOR of its accepting inputs is zero. This centered representative is
+Write C_f(p)(a) = Σ_x p(x) f(x+a). This is p in the translate basis of f. That basis is orthonormal because at each nonzero displacement the terms pair off, and the weight is odd. Thus C_f is self-inverse. It fixes affine functions under centering. The product law is u ⋆_f v = C_f(C_f(u) C_f(v)),
+## 1. Exact obstruction for ordered histories
+Let R_s(f) retain every coefficient vector at every step of every legal circuit of at most s paid products, including affine combinations of its bank. Compare equal labelled programs from the same affine bank. No target operand or arbitrary external vector is supplied. This includes adaptive choices
+For any two centered odd targets,
+    R_s(f) = R_s(g)   iff   deg(f+g) ≤ n−s−2.
+Use degree minus infinity for zero. Indeed any s-product computation has degree at most s+1. Replace its first product by an extra variable and induct, restoring the quadratic expression at an increase of at most one in multilinear degree. Conversely every monomial of degree at most s+1 is separatel
+Put h=f+g. If deg h ≤ n−s−2, then p(x)h(x+a) has degree below n for every reachable p and every a, so its sum is zero. This gives literal equality of every coordinate at every step. Conversely choose any top monomial S of h and the product p of all variables outside S. The only term of h that 
+=========== 3-studies/otherness/Otherness-Dynamics/README.md
+# Can irreducibility determine motion?
+**The Obeliskal Theory of Otherness · Dynamics**  
+[Explore the proof](Read.html) · [Kernel replay](verify.log) · [Finite checks](finite.log) · [Earlier invariant](../Otherness-Invariant/README.md)
+There are two questions here. Which differences can be discarded today? Which differences can stay invisible through every repetition of the same experiment? The second question has dynamical content. In two binary dimensions it determines the exchange up to reversal. In four binary dimensions it fi
+## 1 · What the static invariant leaves open
+Let $V$ be a full binary vector space, $g$ a response and
+$$K_g=\{v\mid g(x+v)=g(x)\text{ for every }x\}.$$
+For a record required to answer $g(x+z)$ for any later choice of $z$, the minimum number of labels is $2^{\dim V-\dim K_g}$. Take $g(x)=[x=0]$. Now $K_g=0$ and every state needs its own label. Yet on the four charges both the identity and the permutation $X\to Z\to XZ\to X$ preserve zero, addition, 
+Even requiring that no state except zero stay fixed is too weak at larger scale. Repeat the four-state cycle independently on two registers. Only the joint zero stays fixed, but a question about the first register never reveals the second. The subspace containing differences confined to that second 
+Here is the extra principle I propose testing. **No proper nonzero space of differences can remain closed under the update.** It concerns a deterministic, repeatable update $T$. Time is indexed by applications of $T$. The principle introduces neither a duration nor a direction. It is an additional h
+## 2 · Deriving the evolution of the invisible differences
+For the moment take $T$ linear. For any subspace $W$, put $K_0=V$ and
+=========== 3-studies/exchange-and-witnesses/Obelisk-Witness-Closure/README.md
+# Where does the seventh link come from?
+[8K diagram](six-8k.png) · [Census](census.py) · [Replay](verify.txt) · [Earlier phase calculation](previous.md)
+The [foundational account](../otherness/OTHERNESS.md#L13) distinguishes a symmetric, irreflexive difference with some positive pair from stronger claims. The [historical wording](../unify-land/research/codex-studies/axiom-backend/EVIDENCE.md) and the [witness assumptions](../witness-independence/REP
+## The Unmarked Encounter Theorem
+Even granting two four-name inequality tables, a uniquely definable cross relation is empty or full. Any possible cross pair can be renamed to any other by independent permutations of the two sides. Truth of a formula using only the two tables survives these renamings by induction on the formula. He
+Alternatively, if cross differences may be additional facts, every binary table extends the same two local inequalities to a symmetric irreflexive relation by using its transpose in reverse. If difference must be literal inequality of values, cross equalities form a partial matching since names with
+## The Six-to-Seven Theorem
+Take uncolored bipartite tables with four names per side, covering every name. Require each name to have a distinct structural role within its side, meaning no nonidentity pair of side-preserving permutations fixes the table. Minimize the number of links. These are experimental requirements. **The u
+Proof. With at most six edges the eight vertices have at least two components. Two isolated edge components could be exchanged. A three-vertex component has interchangeable leaves. Therefore at most two components are possible, with sizes 2 and 6 or 4 and 4. Six edges are necessary, and at equality 
+Identify matched names. Index along the path so the two remaining entries are (1,2) and (2,3). Write A = I + N over the binary field. Now N² has just (1,3) and N³ = 0. Consequently
+    A⁻¹ = I + N + N²
+    (I + N)(I + N + N²) = I.
+=========== 3-studies/memory-and-records/history-replay-29159/README.md
+# One executable history on the original four profiles
+[One turn](Trace1.obl) · [Five turns](Trace5.obl) · [Core request](Trace5.core.json) · [Digests](verified.json) · [Proof](Machine.lean) · [Kernel log](Machine.log) · [Checker](check.py) · [Closure](closure.json)
+## Contract
+The existing [policy](../concord-29159/Policy.obl) permits ab, bc, ac, ab on 00, 01, 10, 11. The previous [history](../concord-29159/History.obl) gives the updates as columns. Use the supplied constant one, two initial readings x,y and one external selector s per tick, zero for A and one for B. The 
+## Execution
+Encode memory 1,2,3 as (u,v)=00,10,01. Initialize v=xy and u=x+v. At every observation expose a=u+v and b=1+a. Reuse a as an input to the next update. Simultaneously set
+    u' = v + s a
+    v' = u + s (1+v)
+At s=0 this swaps u and v. At s=1 it gives (u,1+u+v). Applied to valid codes these are precisely the transpositions (2 3) and (1 3). Both right sides use old wires. A sequential overwrite of u before computing v' would change the machine.
+Each generated .obl file and Core request comes from one ordered list of wires. Only the checker receives the reference columns. The raw graph including output at time zero costs 1 AND and 3 XOR initially, then 2 AND and 5 XOR through the next output per tick. The constant is an input. At time zero 
+For a word of length L the streaming implementation uses two persistent memory bits and constant temporary workspace, with L updates and L+1 outputs. Keeping a trace on disk takes linear space. The finite truth-table tests enumerate 4 times 2^L input words. They are not the streaming implementation.
+## Construction and proof
+=========== 3-studies/computation/pnp-six-closure/README.md
+# Six disjoint edges require 24 binary ANDs
+[Figure](closure.svg) · [Kernel lemmas](Last.lean) · [Log](last.log) · [DAG and normalized polynomial](dag.json) · [Receipts](receipts.json)
+## Contract and upper bound
+Over F₂ take independent x,y,w of length m. XOR, constants, copying and cancellation are free. Charge binary ANDs with arbitrary operands from the existing affine bank. The only output is
+    F = x·y + H,    H = Σ_{ij in G} xᵢxⱼ wᵢwⱼ.
+For the six-edge instance m=12 and edges i,i+6 for i=0,…,5. For each edge use four products to return
+    xᵢ yᵢ + xⱼ (yⱼ + wⱼ (xᵢ wᵢ)).
+XOR the six results. For any bipartite graph with n active vertices, computing each active left xᵢwᵢ once and multiplying each active right wⱼ by the sum of its neighbors' results gives m+n.
+## What survives the earlier reductions
+This proof uses the [extraction argument](../pnp-factored-exact/README.md) and the [six failed slices lemma](../pnp-graph-turns/README.md). The latter gives a necessary pattern at a particular gate, without assuming a circuit has that pattern. The relevant arguments are included below.
+Eliminate the earliest gate depending on y by solving one operand to zero for one remaining y coordinate. Before that gate its operand is a constant linear form in the remaining y plus a computed offset. The substitution deletes one product, preserves the offsets in the bank, and retains linearly in
+=========== 3-studies/outside-problems/open-probs-filed/A3-quadratic-and-general-ecc/GENERAL_ECC_PROOF.md
+# Complete Proof of the General (Arbitrary-Degree) Easy Coefficients Conjecture and Universal Rational Generating Function for Rotation Symmetric Boolean Functions
+## Abstract
+We prove the **General Easy Coefficients Conjecture** for rotation symmetric (RS) Boolean functions of **arbitrary algebraic degree $d \ge 1$** (Conjecture 6.1 of Chirvasitu and Cusick, *Cryptogr. Commun.* 14 (2022), 1091–1115; Conjecture 1 of Cusick, *Inform. Sci.* 659 (2024); Section 5 of Cusick
+Previous results established the conjecture only for quadratic monomial RS functions (Chirvasitu–Cusick 2022), quadratic RS functions with squarefree characteristic polynomial (Cusick, `arXiv:2502.10864`), and homogeneous quadratic RS functions via finite-type shifts and Artin–Mazur zeta functio
+We resolve the general arbitrary-degree problem by introducing an explicit deterministic **pending-monomial semiconjugacy** $\Phi : \mathbb{F}_2^M \to \prod_{k=1}^m \mathbb{F}_2^{d_k}$ from the $2^M$-state binary de Bruijn shift register to the state space of Cusick's 2017 expanded $m$-action rules 
+$$\chi_{B_f}(X) = X^{2^M - |K|}\,\chi_{W_K}(X), \qquad \chi_{\mathcal{R}(f)}(X) = (X - 2)\,\chi_{W_K}(X), \qquad \chi_{E(f)}(X) = X^{|Y| - |K|}(X - 2)\,\chi_{W_K}(X)$$
+over $\mathbb{Z}[X]$, establishing that the nonzero spectrum (counted with full algebraic multiplicity, even for singular and non-diagonalizable $W_K$) of Cusick's reduced rules matrix $\mathcal{R}(f)$ coincides with $\{2\} \cup \mathrm{Spec}_{\ne 0}(B_f)$ and yields
+$$\mathrm{wt}(f_n^{\mathrm{cyc}}) = 2^{n-1} - \frac{(-1)^{c_0}}{2}\sum_{\substack{\eta \in \mathrm{roots}(\chi_{W_K}) \\ \eta \ne 0}} \eta^n \qquad \text{for every } n \ge 1.$$
+From the same transfer-operator framework we derive four structural consequences for arbitrary degree $d \ge 1$:
+1. **Unconditional Strict Spectral Gap & Non-Asymptotic Exponential Balancedness:** For every non-constant distinct RS function of arbitrary degree, every eigenvalue $\eta \in \mathbb{C}$ of $W_K$ satisfies $|\eta| < 2$ strictly (no rotated norm-$2$ eigenvalues $2e^{i\theta}$ can exist), yielding th
+2. **Mod-$2$ Nilpotency & Parity Law:** $B_f^{M+1} \equiv 0 \pmod{2}$, hence $\chi_{W_K}(X) \equiv X^{|K|} \pmod{2}$ and $P_K(z) := \det(I - z W_K) = 1 + 2 H_K(z) \in 1 + 2z\mathbb{Z}[z]$.
+3. **Universal Arbitrary-Degree Rational Generating Function Formula** (resolving the open question in Section 5 of `arXiv:2502.10864`): For every RS function of any degree $d \ge 1$,
+   $$\mathrm{gen}(f)(z) := \sum_{n=1}^{\infty} \mathrm{wt}(f_n^{\mathrm{cyc}})\,z^{n-1} = \frac{1}{1 - 2z} + \frac{(-1)^{c_0}}{2}\,\frac{P_K'(z)}{P_K(z)} = \frac{P_K(z) + (-1)^{c_0}(1 - 2z) H_K'(z)}{(1 - 2z) P_K(z)},$$
+   which automatically cancels repeated roots down to the squarefree radical of $P_K$ and produces explicit closed-form generating functions for all higher-degree RS functions—including the exact closed formula for every consecutive degree-$d$ monomial RS function $(1, 2, \dots, d)_n$.
+4. **Sharp No-Collision Threshold ($n \ge 2M + 1$) & Unique Backward Extension:** For all $n \ge 2M + 1$, distinct monomials exhibit zero degree collapse and zero orbit collisions, and the zero-stripped characteristic polynomial $(X - 2)\,q_K(X)$ (with $q_K(0) \ne 0$) extends $\mathrm{wt}(f_n^{\math
+All theorems are **machine-checked in Lean 4.36.0** (`GeneralECC.lean` for arbitrary degree $d \ge 1$ and `Probe.lean` for the quadratic specialization and Appendix `(E2)`–`(E3)` erratum, zero `sorry`/`admit`/`native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only) and inde
+=========== 3-studies/memory-and-records/Obelisk-Neutral-Records/README.md
+# What survives neutral fusion?
+Use two distinguishable momentum modes \(p,q\). Fix all labels outside the charge assignment. The alternatives are \(A=(p_+,q_-)\) and \(B=(p_-,q_+)\). Both have total charge zero and momentum \(r=p+q\). The charge sum is constant on this set. It puts **no restriction** on a rule defined inside the 
+The conclusions below depend on the reader. We distinguish the full outgoing system, a detector invariant under one simultaneous reversal, and a specific geometric response obeying contact conditions. The quantum part assumes addressable orthogonal charge states and available superpositions in the n
+## The Relative Route Theorem
+For \(n\ge1\) indexed pairs write the classical route string \(s\in\{0,1\}^n\). Suppose the reader is unchanged by **one simultaneous** flip of all signs. All possible invariant readings factor through
+\[
+(s_2\oplus s_1,\ldots,s_n\oplus s_1).
+\]
+Indeed, two strings with the same comparisons are identical or complementary. Each comparison pattern occurs. Thus there are exactly \(2^{n-1}\) classes. Independent reversal of each pair would instead be transitive. The first nonconstant classical reading uses two pairs and asks whether the charges
+## The Neutral Exchange Theorem
+Use the code \(|A\rangle=|01\rangle,\ |B\rangle=|10\rangle\) with a phase convention in which simultaneous reversal acts as logical \(X\). This is a **unitary** reversal. A Hermitian reading has matrix \(\left(\begin{smallmatrix}a&z\\\bar z&b\end{smallmatrix}\right)\). Conjugating by \(X\) exchanges
+A concrete charge-conserving observable is
+\[
+ X_{\rm ex}=(X_pX_q+Y_pY_q)/2=|01\rangle\langle10|+|10\rangle\langle01|.
+\]
+=========== 3-studies/exchange-and-witnesses/complete-01a2915b/Proof.md
+# The hidden action of a reciprocal fusion gate
+[Interactive experiment](index.html) · [Static figure](Return.svg) · [Receipts and scope](Evidence.md) · [Prior reduction](../projector-01a2915b/Proof.md)
+**Finding.** A complete active three-defect test forces the otherwise unknown gate into a family indexed by one self-adjoint involution W on its retained workspace. The bare central exchange acts there by W. One edge of the local four-defect comparison exposes it. A three-use circuit cancels it with
+This is a realization theorem for a declared port experiment. The original comparison axioms do not compel a coherent experiment or a first action.
+## 1. Get the exchange from the ports
+[The mixed star](../reference-01a2915b/Boundary.md) with demands 14, 15 and 16 gives the pairwise sums 45, 46, 56 and the total sum 23. The two-turn rule on generated profiles induces (h,k) → (k,1+h). Encode j=h⊕k and b=h. A half-turn fixes j and exchanges b. Call that exchange X.
+Independently, [the finite multiplicity calculation](../otherness-01a290db/Boundary.md) obtains a center and two leaves. On directed incidences M exchanges source type, while S changes the leaf exactly at the center. The joined word MSMS changes the leaf on both sides. [Probe.lean](Probe.lean) appli
+The abstract order-two exchange is the only compulsory action used in the next test. We never set its eigenvalue by hand.
+## 2. Remove the known mixing gate from the local recoupling
+Start with the aligned three-defect wiring of [the local recoupling study](../../../open-probs/gauging-kramers-wannier-symmetry-in-critical-ising-model/two-defect-fusion/RECOUPLING.md). The actual [checker](../../../open-probs/gauging-kramers-wannier-symmetry-in-critical-ising-model/two-defect-fusio
+Let x and y be alternative two-valued port labels. Keep an arbitrary nonzero finite-dimensional workspace K, including all records that matter. A single unknown unitary U acts on one label and K. The opposite traversal is U†. Both locations access **the same** U and K. A routed XOR toggles x when 
+=========== 3-studies/otherness/one-law 4/README.md
+# Obelisk from one exchange
+Take one nonempty type $B$ and one unary operator $s$ on it. The entire primitive law is
+$$
+\boxed{\displaystyle \forall x,y\in B,\qquad s(x)=y\ \Longleftrightarrow\ x\ne y.}
+$$
+**Each thing has exactly one other.** Pick any $a$. Then $s(a)\ne a$, every element different from $a$ equals $s(a)$, and $s(s(a))=a$. Thus $B$ has exactly two elements. Either can be called $a$. The law specifies no preferred one.
+There are two results here. The first is an equivalence between this law and a four-move experiment using only equality and $s$. The second reconstructs [Obelisk P1–P6](../chatgpt-intake/THEORY.md#L37-L55) by taking finite strings, signed counts, linear combinations and sums of outer products. Tho
+## The four moves
+Write two entries $(b,t)$, each of type $B$. Call the first the position and the second the mark. Three abbreviations describe uses of the same operation.
+| Move | What it does |
+|---|---|
+| $X$ | Apply $s$ to the position. |
+| $Z_a$ | Apply $s$ to the mark exactly when the position differs from $a$. |
+| $N$ | Apply $s$ to the mark. |
+=========== 3-studies/memory-and-records/Obelisk-Compulsory-Memory/README.md
+# Compulsory memory at the end of an encounter
+An encounter can leave a detectable distinction with no separately specified history bit. It can also be undone completely. We distinguish a record at the output, preservation across separated evolution and a permanent record of an entire closed history.
+## The Compulsory Memory Theorem
+Use the [two-input interaction criterion](../interaction-without-agreement/README.md) in the binary model. Let V be a binary vector space with a nondegenerate alternating comparison B, and consider all ordered pairs with \(B(x,y)=1\). The proof needs no dimension cutoff. The clean state of a partici
+\[
+ (L(x,y),L(y,x)).
+\]
+Use the same deterministic rule with the participant itself first. Both arguments are essential on legal inputs. Holding either one fixed, varying the other changes the local result somewhere. This rules out a swap and a pair of independent updates. This condition refers to the output at the chosen 
+We require comparison symmetry **across the clean and encountered preparations**. For \(T_qx=x+B(x,q)q\) assume
+\[
+ L(x,y)=u(z)\quad\Longrightarrow\quad
+ L(T_qx,T_qy)=u(T_qz).
+\]
+This follows if the common state representation is equivariant. Symmetry of the comparison table or of output-output equalities alone does not assert it. It allows overlap between the preparations, even complete overlap in the fusion case.
+Then the set of encountered output pairs and the set of clean legal pairs are disjoint. In particular the encounter cannot restore both original operational states. The stronger classification is
+* **Fusion.** For every legal pair, \(L(x,y)=u(x+y)=L(y,x)\). Both participants look individually clean but coincide. A clean legal pair is always distinct.
+=========== 3-studies/exchange-and-witnesses/self-admit-29199/Read.md
+# What the interaction needs to remember
+[Inspect both phases](index.html) · [Six proofs](Probe.lean) · [Axioms](lean.log) · [All 32 definitions and 20 complexity groups](../grounding-29199/definitions.md) · [Sources and bridges](Bridges.md)
+## The exact fork
+Let A be a nonempty finite set of alternative histories still compatible with the record. Let pₓ(a) mean that x is present on a given step of a. Let E f mean that some compatible history answers yes. This is precisely the presence of 1 among the [F16](../../../ArkenOS/qntm-oblsk/obelisk/spec/F16/t
+In [D7](../../../ArkenOS/qntm-oblsk/obelisk/spec/D7/text.md), change is conjunction. Each input to one change must be evaluated on the **same case**. Consider the claim that the possible readings can themselves function as inputs to further changes. This requires
+    E(change(f,g)) = change(E f,E g).
+The left always implies the right. For the reverse, take f to be any finite conjunction of presence questions and g one further question. On a finite population this law holds exactly when some actual history contains the union of all the populations. Proof. List the individually possible inputs. Th
+**Sharp boundary.** Admitting other(unit,f) requires E(¬f) = ¬E(f). By Erase.complement this holds iff f is constant across histories. Thus exact single-bit substitution in the full Boolean language forces identical readings, even if a greatest history exists. Keeping both F16 outcomes separately 
+## Derive the target from the actual transition
+Use the previously specified strict pair table r(x,y,z) on 203 partitions. A pair of distinct co-present inputs is productive when it can emit some z after parent exclusion. L(P) is the set of these pairs. D(P) is all outputs from L(P). This is simultaneous generation. Relabeling the input types cha
+On recurrent phases of this monotone dynamics,
+=========== 3-studies/computation/pnp-directed-72/README.md
+# The 18-edge matching costs 72 ANDs
+[Figure](directed.svg) · [Lean identities](Directed.lean) · [Lean log](directed.log) · [Executable tests](verify.py) · [Core and .obl receipts](receipts.json)
+## Contract
+Work in the Boolean ring over F₂, so addition is XOR and bits satisfy u²=u. All 108 input bits are independent. Constants, XOR, fan-out and arbitrary reuse are free. Charge binary ANDs. With edges i ↔ i+18 for 0 ≤ i < 18 the sole output is
+    F = Σᵢ₌₀³⁵ xᵢyᵢ + H,     H = Σ_{ij in the matching} xᵢxⱼ wᵢwⱼ.
+Each edge contributes xᵢyᵢ + xⱼ(yⱼ + wⱼ(xᵢwᵢ)), costing four ANDs. See [the DAG](dag.json). Below is a written lower bound allowing arbitrary mixing.
+## 1. Preserve the affine dependence on x
+At the first product involving y, solve one operand to zero for one y coordinate. Its offset is already available and its y coefficients are constants. Substitute through all later wires, remove the product, and retain the offset. Continue. Each substitution embeds the remaining y by an affine map o
+Suppose at most 71 products suffice. The remaining budget is at most 35. Do **not** grant arbitrary nonlinear state functions as raw readings. They must be paid for. The final weights in x are allowed only at readout.
+## 2. Expose the exceptional gates
+Here is the [earlier sweep](../pnp-shared-selectors/README.md) specialized to a matching. At each stage the remaining controls are z in a binary vector space D, initially the 36 w coordinates. The original w is a translate of a constant linear embedding of D. Offsets are computed from x, previously 
+=========== 3-studies/otherness/inevitability/README.md
+# What every successful code must agree on
+**Obelisk · 11 December 2026 · A conditional theorem and its converse**
+Assume $\mathrm P=\mathrm{NP}$. Someone hands you an experiment, a working code for three messages and two named inputs. In polynomial time you can determine whether those inputs must carry equal relative phases in **every perfect three-message code**. Whenever equality can fail, you can construct a
+For the family below, each algorithmic assertion implies $\mathrm P=\mathrm{NP}$ in return. The hardest part survives even if **the first working code comes free**. A single additional connection can ask the whole question.
+There is also a limit on elimination that survives the complexity assumption. An exact record of how $n$ named inputs can respond to later connections can require $(3^n+3)/6$ bits in the worst case, for $n\ge1$. Efficient computation in the size of an explicit experiment and the amount of informatio
+There is a simpler description of the invariant. Mark zero or two of the three inputs in every cell, consistently wherever an input is shared. Three messages fit exactly when two such markings together cover every input. Under the complexity hypothesis one can compute the span of **all** such pairs 
+## One linear equation, two different demands
+Take a finite list of triples of distinct input labels. Let $H$ be its zero-one incidence matrix, one row per triple and one column per input. Every input occurs. Assume the triples are connected through shared labels. Let $K$ count the most perfectly readable messages whose original port probabilit
+$$
+\boxed{\begin{aligned}
+K\ge2 &\iff \exists\,w\ne0,\quad Hw=0,\\
+K=3 &\iff \exists\,z,\quad Hz=0,\quad |z_x|=1\quad\text{for every }x.
+\end{aligned}}
+$$
+=========== 3-studies/gravity-and-charge/gravity-cells/selection.md
+# What selects the coincidence rule and the null direction?
+Two assumptions do different jobs. Attenuation under enlargement of a uniformly sampled ordered table restricts where a write can occur. Exact addition under repeated positive updates restricts what a write can do. Together they leave a direction and a gain to be supplied.
+## Which positions can respond?
+Let $S$ range over all nonempty finite chains of nonapex labels. For a single event assign each ordered pair a real-linear increment $D^S_{ij}$ on the same space of Hermitian two-by-two symbols. Require the following.
+1. Every strictly increasing injection $u:S\to T$ preserves the response, so $D^T_{u(i),u(j)}=D^S_{ij}$. This includes insertion of arbitrary extra labels.
+2. All increments send positive semidefinite inputs to positive semidefinite outputs. The next section gives a sufficient condition.
+3. A uniform average over the full square $S^2$ attenuates a single event. It suffices that the trace of the mean increment at the identity tends to zero as $n=|S|\to\infty$.
+Embedding a singleton or a two-element chain realizes every pair. Consequently there are just three maps $D_{<},D_{>},D_{=}$, independent of $n$. Counting gives
+$$
+\bar D_n=\frac{n-1}{2n}(D_{<}+D_{>})+\frac{1}{n}D_{=}.
+$$
+By attenuation and positivity both strict increments have zero trace at the identity. Their outputs there are positive semidefinite, hence zero. A positive linear map vanishing at $I$ vanishes everywhere, by applying it to $-cI\le H\le cI$ for sufficiently large $c$. Thus $\bar D_n=D_{=}/n$. The sur
+**Dependence on the sampling rule.** The full square includes both strict orders. Only the triangle $i\le j$ consists of cells in that meridian. Sampling the triangle uniformly instead gives $2D_{=}/(n+1)$ after attenuation, with the omitted order unconstrained. Folding the square with weight two on
