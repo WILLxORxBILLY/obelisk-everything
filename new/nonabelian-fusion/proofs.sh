@@ -35,6 +35,6 @@ for file in Components Path Nine Audit Grading Analytic Support; do
   lean -DwarningAsError=true -o "$obj/$file.olean" "$file.lean"
 done
 lp=$(cd "$MATHLIB_DIR" && lake env printenv LEAN_PATH)
-for file in Root Degree Geometry Blocks Index Connect Hodge Skein Curvature Maximum Chern Flow Transport Realization Assembly NineLink Charts Cluster Fibers Horizon Global Skeleton Removable Bundles Kummer Compact Atlas Polar MetricExtension; do
+for file in Root Degree Geometry Blocks Index Connect Hodge Skein Curvature Maximum Chern Flow Transport Realization Assembly NineLink Charts Cluster Fibers Horizon Global Skeleton Removable Bundles Kummer Compact Atlas Incidence Plumbing PairChart Triple Polar Cyclic MetricExtension; do
   LEAN_PATH="$obj:$lp" lean -DwarningAsError=true -o "$obj/$file.olean" "$file.lean"
 done
