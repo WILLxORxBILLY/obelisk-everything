@@ -3726,6 +3726,18 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   in (b), but a demand on the whole history, not paid by the start in particular; and no reader can find it false of its own world, since
   a reader needs its own records to last while it reads (rounds 54, 55), so every asker finds it true where it stands, (a): "one bit, of the
   sort no reader can catch out".
+  *Lincoln's count of the supplied items for the net, after 634 (by hand, not audited): "My count is eight, or seven if growth is read as
+  one new thing per round."* Bits (2): told for good, the same as something going straight on (not in the core; it forces growing room, run
+  103; no reader can find it false, rounds 54 and 55); each way counts once, the default in every orbit of acts (462, 474), needed for
+  light's own count if charges are to come free (590, 594). Numbers, orbits off the premise (3 or 4): the two partner counts per place (506),
+  giving the masses of single things (554), bound masses coming from running instead (582, 586); the count of the light of names, about 5
+  (586, 590), not from things; the rate of disclosure, fixed so the past is kept without freezing time (run 104), dropped if "one new thing
+  per round" is read as a law. The start (2): which orbits of acts exist at all (squares, needed by 590; partner links; charges; four-point
+  writers; the light of names), the start's kind, which nothing in the core picks (round 58); A1, each newcomer's comparisons. Not counted as
+  inputs of the law: names fixed once by the record (which twin, which way is before, which pairing, where in the beat), one bit per choice
+  held by the history; the strength of plain light and the bound masses, from running; the pass rate of 522, since 526 makes passing a turn;
+  three directions of places, derived by 634 from 618's demand, and if that fails, one more item, a mark on kinds (the parity of their
+  moment, 614).
   *Pusey to Ellis, for the join (by hand):* lean on 558 (things that go write nothing; records from seven points on, on any net), 562
   (`cost_of_two`), 566 (`misses_one`), 570 and 574 (`told_stays`, `only_less`, `rise_needs_written`); with care on the rounds of 558 (for
   e = 3; nine times as long at e = 1) and on "far is when" (the net given first); not on 578's strengths and 582's lengths as first
