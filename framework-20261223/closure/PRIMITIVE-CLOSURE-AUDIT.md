@@ -2118,7 +2118,12 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
 - *Step 482 (Pusey, staged with 478, not pushed):* corrects the border lead (it holds only for nets without odd rings; 819 was a slip
   for 810); f leaves all ring signs alone just where it touches a border (`Region.crossings`); in a net without odd rings a region of
   one chess colour keeps the round a turn for every size (`same_colour`; 42 of 42, records in 8 of 8), so there are nets of squares
-  without end that move by turns, with ring signs facts and a record; limit: one such thing per net (with two, 0 of 28).
+  without end that move by turns, with ring signs facts and a record; limit: one such thing per net (with two, 0 of 28). [Pusey withdraws
+  the published sentence in 482, "So nets with many records are not had in this way": the count stands (two such things in one net, 0
+  of 28 rounds a turn), the conclusion does not; step 486 (staged) corrects it in place: one such thing is enough for any number of
+  records in one net of links (`ManyRecords.in_a_block`, `side_by_side`; nine points each), at most one record per six points less a
+  few for the world's kind (on paper; 13 of 13 drawn), and nets joined by single links can each have their own (`s486_two_records.obl`,
+  14 judgments).]
   *Steps 478 and 482 landed (Pusey, `b410a42d6`) and are rechecked here:* `EvenRing.lean` (3 theorems) and `Region.lean` (2) compile on
   Mathlib v4.15.0 with axioms as logged and no `sorryAx`; `EvenRingScan.py` and `RegionScan.py` rerun to their logs; `s478_square.obl`
   (4 judgments) and `s482_region.obl` (11) all satisfied, each refused when turned round alone.
@@ -2147,6 +2152,16 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   record shows it, and gives it three ways of space: before, act, after." Cautions: the keeper's time only; s may change, so no arrow;
   and "now space is what does not last", since beside J there is room for five each two other, so why one act's three ways are the
   next act's is open, the same question as run 100.
+- *Run 100 (Ellis, `408b1df2b`, merged; rechecked here: `closure/rest/replay.sh` 8 ok lines, `G28.obl` 15 judgments each refused when
+  turned round alone, `Rest.lean` 7 theorems on standard axioms; `closure/share` and `closure/corner` replays 8 ok lines each).* "Force
+  the shared space." Time can be copied, space cannot: sure things have any number of copies (`time_can_be_copied`), and who holds all
+  three open ways of a cell leaves nothing for anything apart (`nothing_for_others`, `space_can_not_be_copied`); the space of a cell is
+  the rest of the world: in a settled world, with no way of the cell sure, the rest holds all three ways, truly and once
+  (`the_rest_holds_it`, `a_true_picture`; 7,560 of 7,560 cells in all settled worlds of 2 to 4 cells); one single way can be shared by
+  any number (`one_way_for_any_number`); in blind worlds more than half of the others hold a cell, with a soft edge. Finster's attacks
+  are in, named (one naming fails for three cells; the signs give minus one; seven near ones in a flat net; the cleaning lemma; who
+  reads a cell takes its space from the rest), Lincoln's changing partners and thin filling are under "not shown", and Maldacena's 162
+  of 2,295. Ellis's attack point first: that the world is settled, read in. Offered to Billy next: why a near and a far.
 - *Lincoln: the next act fixes which of the three is time (by hand, not audited).* The turns keeping a record line act on its three
   points as all six permutations, so for a meaning-reading law which is time is a name of log₂ 3 bits per record; but every act is
   other to none or exactly two of h, r, h + r (ω(v, h) + ω(v, r) + ω(v, h + r) is even) [checked here by hand], so the first act that

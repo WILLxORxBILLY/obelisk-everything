@@ -291,6 +291,8 @@ out=$(OBL="$OBL" LEAN_BIN="$WORK/lean-4.15.0-linux/bin" MATHPROJ="$ML" bash "$FW
 report "closure/corner/replay.sh (Ellis run 98: a record makes one of five sure; time is the way from sure to open)" $rc "$(echo "$out" | grep -c '^ok') ok lines"
 out=$(OBL="$OBL" LEAN_BIN="$WORK/lean-4.15.0-linux/bin" MATHPROJ="$ML" bash "$FW/closure/share/replay.sh" 2>&1); rc=$?
 report "closure/share/replay.sh (Ellis run 99: one time because facts do not clash; one fact gives one time to all who miss a copy)" $rc "$(echo "$out" | grep -c '^ok') ok lines"
+out=$(OBL="$OBL" LEAN_BIN="$WORK/lean-4.15.0-linux/bin" MATHPROJ="$ML" bash "$FW/closure/rest/replay.sh" 2>&1); rc=$?
+report "closure/rest/replay.sh (Ellis run 100: time can be copied, space can not; the rest of the world holds a cell's space)" $rc "$(echo "$out" | grep -c '^ok') ok lines"
 out=$(LEAN="$(command -v lean)" OBL="$OBL" bash "$FW/coherent-source/replay.sh" 2>&1); rc=$?
 report "coherent-source/replay.sh (step 232, Maldacena session)" $rc "$(echo "$out" | tail -1)"
 out=$(OBL="$OBL" bash "$FW/../new/primitive-closure/replay.sh" --no-browser 2>&1); rc=$?
