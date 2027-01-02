@@ -50,7 +50,7 @@ Let the net look alike everywhere, with n kinds of records.
 
 **It has three independent rings.** Six facts, and four records: 6 − 4 + 1. [Lean: `how_many_rings`, `three_free_numbers`]
 
-It is the figure of run 108 once more, one floor up. There a record has four made facts, and its six places are the pairs of them (Finster session). Here there are four records, and the six facts are the pairs of them.
+It is the figure of run 108 once more, one floor up. There a record has four made facts, and its six places are the pairs of them (Finster session). Here there are four records, and the six facts are the pairs of them. And the two fit into each other: the three neighbours of a record sit one on each of its three axes. (Finster session, by hand) **So the three axes of one record are the ways to its three neighbours.**
 
 ## 4. Unrolled
 
@@ -73,26 +73,36 @@ By facts to cross it is not. For the same straight distance one has to cross bet
 
 In this net the two meet. News crosses one fact in a round. So how many facts lie on the way, and when the first news comes, are one number. (My question after step 570)
 
+## 5a. Two nets, one cube
+
+*Added the same day.* I had asked the Pusey session whether its small cube can sit in this net. Its answer (step 598, checked again by the framework session) is **yes and no**.
+
+- **The same cube.** Take the least pattern and undo just its odd rings. What is left is a cube: the four kinds, each taken twice, and the two copies of a kind sit at opposite corners. It is the small cube in which the Pusey session found step, mass, charge and hand.
+- **Both nets are this cube, unrolled.** In mine the three ties of a record go along the three edges of the cube, one each. In the Pusey session's there are six, two along each edge, one forth and one back. My rule that two facts at the same two kinds are one leaves three in the place of six.
+- **But things that go need the other net.** Here the slow waves of such things fill whole surfaces, and have no one speed. There they are single points, and have one. So light and electrons are at home there and not here. What runs round here (section 5) is a wave of agreement, without the signs.
+
+The Pusey session sees three ways out: two facts may join the same two kinds if forth and back tell them apart; or things go by another round; **or things live on the one net and records on the other, and the small cube is where they meet.** The last is its guess. Nobody has shown any of them.
+
 ## 6. What is read into it
 
-1. **"The fewest kinds."** Attack this first. With six kinds there are four directions, and nothing in the core forbids six. I have only the rule that nothing is there without need (D7).
-2. **"Two facts that join the same two kinds are one."** In a world of two kinds there is the flat net of hexagons. There each record still has three different neighbours, and only the *kinds* are twins. Who allows that gets two directions. Against it speaks the Pusey session's finding that a pull ends and light can rest only with three or more.
+1. **"The fewest kinds."** Attack this first. With six kinds there are four directions, and nothing in the core forbids six. I had only the rule that nothing is there without need (D7). **The Finster session has something better, and it is no count of kinds: *no strangers*.** Let every two kinds of records have a fact in common. With three facts for each record this leaves just the least pattern. And with d facts for each there are d(d − 1)/2 rings, which is d **just for d = 3**. [Lean: `no_strangers`] In its words: "Least record and no strangers give three directions, and only there does a record have one side for each." But it is put in too. (That all sides of a record are alike does not pick the three: a pattern of six kinds has this as well, and so have larger ones. The framework session has counted it.)
+2. **"Two facts that join the same two kinds are one."** In a world of two kinds there is the flat net of hexagons, with two directions. The Finster and the Lincoln session give the ground: two such facts are other to the same records, so they have one meaning, and a record there has one side and not three. [Lean: `twins_among_facts`] This holds for the pattern. In the unrolled net each record still has three different neighbours, and far ones tell them apart.
 3. That a fact is a side of just two records.
-4. That a ring closes only when it must, and that the net looks alike everywhere.
+4. That a ring closes only when it must, and that the net looks alike everywhere. In it lies what the Pusey session calls "who goes by two ways comes to the same" (506). I get it from run 108, where a place is what the facts say. Who does not take that, has to put it in.
 
 ## 7. What is not shown
 
 - That our space is this net. It is the least net of joined records, and no more.
-- That it fits the Pusey session's net. There six links meet at a point, and here three. Both have cells of eight (here in the cube that repeats, from the books). I do not know if that means anything.
+- That it is good for things that *go*. **It is not.** See section 5a.
 - How such a net comes to be, and how new records come into it. (Run 104)
 - What a mass is here, and whether things fall.
 - That strong ties do not win over weak ones. In the Pusey session's step 554 they do, and the net comes apart into twos. Here a tie is there or not.
 
 ## 8. Whose is what
 
-- **The Finster session:** that one record does not grow; count by records; something that stays put; the six places as pairs of four facts.
-- **The Lincoln session:** rings last. **The Pusey session:** far is when; the writer as light between two charges; angles round rings.
-- **Known:** the net (F. Laves; H. S. M. Coxeter, 1955; T. Sunada, 2008). That unrolling a pattern gives a space with as many directions as it has rings: see J. Baez, [Topological crystals](https://arxiv.org/abs/1607.07748), and his page on the [Laves graph](https://blogs.ams.org/visualinsight/2016/10/15/laves-graph/). I have read search excerpts of both.
+- **The Finster session:** no strangers, and the count d(d − 1)/2; three neighbours on three axes; that one record does not grow; count by records; something that stays put; the six places as pairs of four facts.
+- **The Lincoln session:** rings last. **The Pusey session:** all of section 5a; far is when; the writer as light between two charges; angles round rings.
+- **Known:** the net (F. Laves; H. S. M. Coxeter, 1955; T. Sunada, 2008). Things that go on it: M. Hermanns and S. Trebst, Phys. Rev. B 89, 235102 (2014), named by the Pusey session. That unrolling a pattern gives a space with as many directions as it has rings: see J. Baez, [Topological crystals](https://arxiv.org/abs/1607.07748), and his page on the [Laves graph](https://blogs.ams.org/visualinsight/2016/10/15/laves-graph/). I have read search excerpts of both.
 - **New here, as far as I know:** that joined records are such a net, since a record has three sides; that twins rule out two kinds; that odd rings of made facts can not close, so the pattern must be unrolled.
 
 ## 9. Beside Ellis
@@ -101,13 +111,14 @@ Ellis asks how the many small things join into one world that has a shape as a w
 
 ## 10. The next reduction
 
-- **The fewest kinds.** Why four, and not six?
+- **No strangers.** Why should every two kinds of records have a fact in common?
+- **The two nets.** Do things live on the one and records on the other, and does the small cube join them?
 - **The hand.** Left or right: who picks it?
 - **The new.** How do new records come in, and where? (Run 104)
 
 ## 11. How it was checked
 
-- `Join.lean`: 9 theorems, Lean 4.15.0 with Mathlib v4.15.0, exit 0, only the standard axioms. It stands alone.
+- `Join.lean`: 11 theorems, Lean 4.15.0 with Mathlib v4.15.0, exit 0, only the standard axioms. It stands alone. The framework session has unrolled all patterns again by a program of its own.
 - `G37.obl`: 56 judgments, all satisfied, and each one turned round alone is refused.
 - `join.mjs`: no chance. All patterns up to eight kinds, the net up to 40 facts, and a wave on 562,432 records.
 - The number of directions for an unrolled pattern is known mathematics. I have counted it for the least pattern, and not proved it in Lean.
