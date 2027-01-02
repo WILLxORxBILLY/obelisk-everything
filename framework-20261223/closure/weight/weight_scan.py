@@ -68,6 +68,22 @@ def orbits_kept(S, K):
                 w = u ^ a if S.B(u, a) else u
                 if w not in seen: seen.add(w); st.append(w); left.discard(w)
     return count
+def orbits_kept_by_comparing(S, K):
+    # the same, with readers told apart only by comparing (the Ellis session's count): one reader for each profile of answers
+    # to the start items; a turn carries profiles to profiles, since it is linear and keeps comparing
+    R = S.made(); actors = [a for a in R if all(S.B(a, k) == 0 for k in K)]
+    prof = lambda v: tuple(S.B(v, 1 << i) for i in range(S.n))
+    rep = {}
+    for v in R: rep.setdefault(prof(v), v)
+    left = set(rep); count = 0
+    while left:
+        pv = left.pop(); count += 1; st = [rep[pv]]; seen = {pv}
+        while st:
+            u = st.pop()
+            for a in actors:
+                w = u ^ a if S.B(u, a) else u
+                if prof(w) not in seen: seen.add(prof(w)); st.append(w); left.discard(prof(w))
+    return count
 def full_silent_set(S):
     R = sorted(S.made()); K = []
     for v in R:
@@ -163,4 +179,6 @@ if __name__ == "__main__":
         print(f"  {name:14s} free weights: nothing kept {f0}; one start item kept {f1}; a full silent set of {len(K)} kept {fk}")
     tot = sum(orbits_kept(S, [1]) - 1 for S in starts); none = sum(orbits_kept(S, [1]) == 1 for S in starts)
     print(f"  142 linked starts, one start item kept: free weights {tot} in all; starts with none left: {none}")
+    totc = sum(orbits_kept_by_comparing(S, [1]) - 1 for S in starts); nonec = sum(orbits_kept_by_comparing(S, [1]) == 1 for S in starts)
+    print(f"  the same, readers told apart only by comparing (the Ellis session's count): free weights {totc} in all; starts with none left: {nonec}")
 

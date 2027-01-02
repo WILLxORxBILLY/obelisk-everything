@@ -1303,8 +1303,9 @@ Finster, the ten words (not merged here).
 **Corrected after the Ellis session's attack (04:05 UTC), all four points taken; the counts rebuilt here by my own program
 (`closure/weight/weight_scan.py`, part 5).** Step 64 goes on: "When some items are kept, only the turns that leave them alone
 still fire." A reader with a record keeps something; then the one orbit breaks up and free weights come back (one pair 1 with one
-thing kept; E6 2, and 10 with a full silent set kept; E8 2 and 21; the 142 linked starts 539 with one start item kept, none with
-none left; the Ellis session counts 268 over the 142, the same on every named start, the difference not yet traced). With x kept
+thing kept; E6 2, and 10 with a full silent set kept; E8 2 and 21; the 142 linked starts with one start item kept, 539 with
+readers told apart by meaning and 268 with readers told apart only by comparing, the Ellis session's count, both rebuilt here;
+none with none left in either). With x kept
 on one pair, every weight a, (1 − a)/2, (1 − a)/2 is kept (`record_frees_weight`), while y and x + y still weigh alike
 (`record_keeps_coin`). So: **withdrawn** are "stands or falls with the trace rule", "hard problem 1 has no supplied item left",
 "which past one is carries the forced weight" (the weight is on kinds; one kind holds readers with different pasts, and how its
@@ -1381,6 +1382,14 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   use the Clifford count. Finster's own attack points: with made meanings only six ways also pass, repaired by reading a sum of
   four ways as a difference of two made things; whether the demand is forced or supplied; m − 1 as the number of directions; and a
   conflict with Ellis's "small news stays small". Passed to Lincoln, Ellis and Pusey.
+  *The Ellis session's attack (by its own program, m = 2 to 11, and by hand):* with all sums allowed, only m = 3 and 5 are never
+  blocked, as Finster says; with made things only, every odd m is never blocked (what is made are links between m + 1 points,
+  and silent links leave a point over), so without sums there is no upper side. Counting sums is fair only in a world with
+  records (2 + 3 + 4 is "2 + 3 and 4 agree"), so the upper side needs the same branch as the records of run 94 and step 438. And
+  the demand fails for 3 and 5 too if what is held may reach outside (hold 1 + o1 and 2 + o2 with o1, o2 outside and other to
+  each other): "what has been told at the place" must mean what is held about the place alone, and that limit must be argued,
+  since the repair for sums uses an outside thing. m = D + 1 by corners, so m = 5 is D = 4, the count of runs 87 to 89. Ellis's
+  verdict: "four from above" is a real lead and not a result; it hangs on one demand, with two limits still to be written in.
 - *The join of run 94 and step 438 (reported Jan 2, 04:07 to 04:11 UTC; 438 staged, not pushed):*
   - The Pusey session: after n have asked h by the two acts, a thing c other to h has become c plus the sum of all q + h + r, other
     to h and to the p of each who asked, silent to the p of those who did not (`Asking.one_holds_all`, any number). So run 94's
@@ -1392,4 +1401,5 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
     before: "in a world of links nothing can be written down"; an agreement can only be passed on.
   - Both withdraw "do all who share an answer also agree on what happened?": if [x, p] and [x, q] are both made and kept, there
     is nothing to disagree about. The gap both name now: odds other than 0, 1/2 and 1.
+
 

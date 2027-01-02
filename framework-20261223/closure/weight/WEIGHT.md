@@ -9,8 +9,10 @@ The first version said more than it shows. Withdrawn:
 Why. Step 64 goes on (`CHAIN.md`, line 162): "When some items are kept, only the turns that leave them alone still fire." A reader
 with a record keeps something. Then only the turns by things silent to what is kept still fire, the one orbit breaks up, and free
 weights come back: one pair, 0 with nothing kept and 1 with one thing kept; E6, 0, then 2, then 10 with a full silent set of 4
-kept; E8, 0, 2, 21; over the 142 linked starts of 2 to 6 items, 539 with one start item kept (the Ellis session counts 268; the
-counts agree on every named start, and the difference in the total is not yet traced), and not one start with none left. In the
+kept; E8, 0, 2, 21; over the 142 linked starts of 2 to 6 items, with one start item kept, 539 if readers are told apart by
+meaning and 268 if they are told apart only by comparing (the Ellis session's count; one reader for each profile of answers to the
+start items; both rebuilt here, `weight_scan.py` part 5; they differ only where some things are told apart by no comparing), and
+in either count not one start with none left. In the
 smallest case, with x kept, every weight a, (1 − a)/2, (1 − a)/2 on x, y, x + y is kept (`record_frees_weight`). The coin for an
 answer needs only the turns that leave the record alone (`record_keeps_coin`; run 94, `which_is_no_fact`), so the trace rule
 holds where the weight on kinds is free. And the weight is on kinds of reader: readers of one kind have different pasts, and how
