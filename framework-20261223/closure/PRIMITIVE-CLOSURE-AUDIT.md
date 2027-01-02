@@ -3533,6 +3533,22 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   two sheets of 502), and K3,3 mod 2 closes into 96 records, so it too needs a forth and a back (308) for four directions. [By hand: in
   614's weave with three directions every tie joins an even moment to an odd one (steps of 1 and 3), so there the two sides are the even
   and the odd moments and every fact crosses; with two directions the link tie is a step of 2 and does not cross.]
+- *Step 622 (Pusey, `da5034d9d`; rechecked here: `HoldAndPart.lean` (4 theorems) compiles on Mathlib v4.15.0 with axioms as logged and
+  no `sorryAx`; `HoldAndPartScan.py` reruns to its log; no `.obl`), why not more than three directions: held and free.* Two opposite
+  charges with the light between them at rest cost −g K(x) (522, 530); to take them apart costs, over g, 2, 4, 8, 16, 32 in one direction
+  and 0.48, 0.59, 0.70, 0.81, 0.92 in two for larger and larger boxes, growing without end, so no charge comes free there; in three 0.21,
+  0.23, 0.24, 0.25, in four 0.15, in five 0.11, staying (498 has the same for a hole). As a rough count, a charge held in s links costs
+  a/s² and light gives back g/s^(d − 2): in three there is a size for each g, however small (`three`), the best 2a/g (`size`); in four the
+  size drops out and it holds only if g is more than a (`four`); with more, no better (`more`). On the net the least g that holds is 6.1,
+  3.5, 1.8, 0.9 for boxes of 7 to 63 in three directions, halving as the box doubles, but 19.2 to 18.2 in four and 36.4 to 36.2 in five,
+  staying; with e² from far below 1 (578, 590), in four directions nothing would hold a charge to another. In three, the mean distance is
+  8.6 links for g = 2 and 5.9 for g = 3 (9.4 and 6.3 by hand without end), so weak light makes large bodies with no small number chosen.
+  Pusey's reading: three is the only number with both, and with 618 there are two grounds from two sides. Put in: that both should be,
+  held and free, for each strength, a demand and no law; one charge stays, the light at rest. Known and named there, checked in OpenAlex by
+  Pusey: Ehrenfest (1917) and Tangherlini (1963), the old form of this ground. [Checked here by hand: the two-direction steps, 0.111 and
+  0.110 for each doubling, are ln 2/(2π) = 0.110; the values that stay, 0.25, 0.154 and 0.115 in three, four and five directions, are the
+  known values at the start of the net's cost (about 0.2527, 0.1549, 0.1157, from memory); a/s² − g/s is least at s = 2a/g; and the mean
+  distance 3/2 of 4π/g, as for hydrogen with g/(4π) for its strength, is 9.42 for g = 2 and 6.28 for g = 3.]
   *Pusey to Ellis, for the join (by hand):* lean on 558 (things that go write nothing; records from seven points on, on any net), 562
   (`cost_of_two`), 566 (`misses_one`), 570 and 574 (`told_stays`, `only_less`, `rise_needs_written`); with care on the rounds of 558 (for
   e = 3; nine times as long at e = 1) and on "far is when" (the net given first); not on 578's strengths and 582's lengths as first
