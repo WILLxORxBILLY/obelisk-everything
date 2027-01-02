@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Joined records make a space of three directions</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Joined records make a net of three directions</title>
 <style>
 :root{color-scheme:light;--bg:#fff;--ink:#191919;--soft:#666;--grid:#cfcfcf;--s1:#257de0;--s2:#d9541a}
 @media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#191919;--ink:#efefef;--soft:#9c9c9c;--grid:#4a4a4a;--s1:#4a9bf2;--s2:#f08040}}
@@ -9,11 +9,11 @@ label{display:block;margin:12px 0 0;font-weight:600}input[type=range]{width:min(
 .verdict{font-weight:600;min-height:3em}figure{margin:8px 0 0;max-width:460px}svg{width:100%;height:auto;display:block}svg text{font-size:15px;fill:var(--ink)}#n svg{touch-action:pan-y;cursor:grab;max-width:520px}
 table{border-collapse:collapse;margin:12px 0;font-size:15px;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:6px 16px 6px 0;border-bottom:1px solid var(--grid);vertical-align:top}tr.hit td{font-weight:600}.wide{overflow-x:auto}
 </style></head><body><main>
-<h1>Joined records make a space of three directions, if forth and back are told apart</h1>
+<h1>Joined records make a net of three directions</h1>
 <p>A record has three sides. Let each side be a fact that it has in common with one other record. Then records are the knots of a net, and facts are its ties.</p>
 <h2>1. The least pattern</h2><p>Four kinds of records, each joined to each other one. Show a ring, or what one writer turns.</p><div class="row" id="k"></div><figure id="g"></figure><p class="verdict" id="say" aria-live="polite"></p>
 <h2>2. Unrolled</h2><p>Let a ring close only if it has crossed each kind of fact as often forth as back. Then the pattern goes on without end. Drag to turn it. (If back counts as forth, as in the register alone, it closes after 32 records.)</p><label for="m">Records up to <output id="mo"></output> facts away</label><input type="range" id="m" min="1" max="8" step="1" value="5"><label for="a">Turn</label><input type="range" id="a" min="0" max="360" step="1" value="25"><div class="row" id="h"></div><figure id="n" style="max-width:520px"></figure><p class="verdict" id="sayn" aria-live="polite"></p><p class="soft">Black: the record in the middle. Blue: near. Grey: farther away.</p>
-<h2>3. How many directions</h2><p>Patterns in which no two facts join the same two kinds of records.</p><div class="wide"><table id="t"></table></div>
+<h2>3. How many directions</h2><p>Patterns in which no two facts join the same two kinds of records.</p><div class="wide"><table id="t"></table></div><p>What are these directions? They need not all be of space. The Pusey session has shown that the net of four kinds is the same as <b>a flat net of places with its moments</b>: two directions of places, and one of before and after. Places in three directions, with their moments, have six kinds of knots and four directions.</p>
 </main><script>
 const W=/*LOG*/0,$=i=>document.getElementById(i),css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const E=[[0,1],[0,2],[0,3],[1,2],[2,3],[3,1]],P=[[200,135],[200,30],[300,210],[100,210]],SHOW=[['Ring 1',[0,3,1]],['Ring 2',[1,4,2]],['Ring 3',[2,5,0]],['Outer ring',[3,4,5]],['Writer 1',[0,1,2]],['Writer 2',[0,3,5]]];let on=0;
