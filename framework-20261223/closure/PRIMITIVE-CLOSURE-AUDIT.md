@@ -1570,5 +1570,7 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   without a bridge"; the other case closes with "at least the writer is left out": the writer b changes a record thing p, so it is
   other to p, and brings h, so it has a part in both; after the writing b and the record can not both be sure, so b is not among
   what is asked (two lines from `open_has_none` and the shape of a turn). It is a made thing that is left out, so the sentence is
-  "not all things", not "not all start things". Ellis: 454 is attacked enough and should be rechecked as it stands.
+  "not all things", not "not all start things". Ellis: 454 is attacked enough and should be rechecked as it stands. Pusey put
+  it in Lean (`Asking.the_writer_is_left_out`, every world, nothing said of the start), with `nothing_written` beside it as "no
+  writing without a bridge"; 454 is staged (43 files) and is to be rechecked here when it lands.
 
