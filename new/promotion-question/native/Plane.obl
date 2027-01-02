@@ -1,0 +1,29 @@
+model Plane { port [a,b] compare = [[0,1],[1,0]] }
+h = other(a,b)
+z = other(a,a)
+read pa = [compare(a,z),compare(a,a),compare(a,b),compare(a,h)]
+read pb = [compare(b,z),compare(b,a),compare(b,b),compare(b,h)]
+read q = change(pa,pb)
+u0 = other(turn(z,a),a)
+u1 = other(turn(a,a),a)
+u2 = other(turn(b,a),a)
+u3 = other(turn(h,a),a)
+c0 = other(turn(b,u0),u0)
+c1 = other(turn(b,u1),u1)
+c2 = other(turn(b,u2),u2)
+c3 = other(turn(b,u3),u3)
+read live = [compare(c0,z),compare(c1,a),compare(c2,b),compare(c3,h)]
+read frozen = [compare(c3,z),compare(c3,a),compare(c3,b),compare(c3,h)]
+read y = [compare(a,turn(c0,a)),compare(a,turn(c1,a)),compare(a,turn(c2,a)),compare(a,turn(c3,a))]
+read undo = [compare(a,turn(c0,turn(c0,a))),compare(a,turn(c1,turn(c1,a))),compare(a,turn(c2,turn(c2,a))),compare(a,turn(c3,turn(c3,a)))]
+prove force([0,0,0,1],0,q,0)
+prove force([0,0,0,1],1,q,1)
+prove force([0,0,0,0],0,other(live,q),0)
+prove force([0,0,0,0],0,other(y,q),0)
+prove force([0,0,0,0],0,undo,0)
+refute covers([frozen],q)
+refute covers([pa],q)
+refute covers([pb],q)
+refute covers([other(pa,pb)],q)
+refute covers([other(pa,pa)],q)
+prove covers([pa,pb],q)
