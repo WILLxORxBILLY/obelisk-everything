@@ -1404,5 +1404,13 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
     before: "in a world of links nothing can be written down"; an agreement can only be passed on.
   - Both withdraw "do all who share an answer also agree on what happened?": if [x, p] and [x, q] are both made and kept, there
     is nothing to disagree about. The gap both name now: odds other than 0, 1/2 and 1.
-
+- *Ellis, run 94 addition* (`f9f5d0199`, merged; rechecked here: 13 checks, `Write.lean` 4 theorems on standard axioms, `G22` 19
+  judgments each refused when turned round alone). The Pusey session's open point is proved for every start: given c made and other
+  to q, h and r, which are made and silent to each other, and one made t that does not answer all three alike, q + h + r is made
+  and some made p is other to one of the three only, so one takes the part of q and either other can be asked
+  (`Write.three_sides_ask`; the two acts in `Write.it_writes`; G22 in a net of places). Not proved: from one asking to three sides
+  at all sizes (the Pusey session's count covers 142 nets and 34 trees). And in a world of links nothing can be written down
+  (`Write.nothing_is_written`, from `turn_is_swap`): what agrees with x after any acts was there and agreed before, only carried
+  along. Section 10 of run 94 now names 438 as settling whether all agree on what happened. Ellis offers Billy the next question:
+  where odds other than none, half and all come from.
 

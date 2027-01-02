@@ -731,6 +731,7 @@ Full text: `closure/first/README.md`; page `closure/first/atlas.html`; plate 22;
 - **Steps 418 and 422 rechecked here** (Pusey, `d0b0882c7`: `EmptyPlace.lean` and `KeptStart.lean` as logged, no `sorryAx`; `KeptScan.py` as logged).
 - **Run 93 rechecked here** (`c7b57f1e0`; `closure/minus/replay.sh` 12 checks, 0 not ok: `rounds.log`, `rules.log`, `star.log`, `goes.log` as logged, `G20.obl` rebuilt byte for byte and 13 judgments each refused when turned round alone, `Minus.lean` as logged with 10 theorems on standard axioms and no `sorryAx`, page checked in the browser; run 92's replay still passes with its new note; now in `tools/run_all.sh`).
 - **Run 94 rechecked here** (`37680d697`; `closure/answer/replay.sh` 13 checks, 0 not ok: `share.log`, `generic.log` as logged, `G21.obl` rebuilt byte for byte and 26 judgments each refused when turned round alone, `Answer.lean` as logged with 14 theorems on standard axioms and no `sorryAx`, page checked in the browser; run 93's replay still passes with its new note; now in `tools/run_all.sh`).
+- **Run 94 addition rechecked here** (`f9f5d0199`; `closure/answer/replay.sh` 13 checks, 0 not ok, now with `G22.obl` 19 judgments each refused when turned round alone and `Write.lean` 4 theorems on standard axioms, no `sorryAx`): three sides give an asking in every start (`Write.three_sides_ask`), and in a world of links nothing can be written down (`Write.nothing_is_written`).
 
 ## Who reads? Anyone who knows more of the start than you do (Jan 2, Ellis session, run 92; hard problems 3 and 1)
 
