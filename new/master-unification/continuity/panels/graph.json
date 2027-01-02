@@ -1,0 +1,91 @@
+{
+ "nodes": [
+  {
+   "id": "vii-panels-sector",
+   "title": "Physical hot tensor",
+   "statement": "At fixed squared diagonal mass d and N=2^(n−1), the physical squared hot tensor norm fills exactly [d,N(1+d)/2].",
+   "source": "README.md",
+   "status": "Written proof and component checks"
+  },
+  {
+   "id": "vii-panels-interval",
+   "title": "Leakage interval",
+   "statement": "Two independent preserving branch gains give a sharp energy interval. The Gram deficit equals the sum of moving masses times their off-axis leakage fractions on responsive panels.",
+   "source": "README.md",
+   "status": "Written proof and component checks"
+  },
+  {
+   "id": "vii-panels-common",
+   "title": "Common operation",
+   "statement": "With one binary-preserving channel the two advanced means have support (4), a convex hull of two ellipses. The unit circle forces a common scalar gain.",
+   "source": "README.md",
+   "status": "Written proof and component checks"
+  },
+  {
+   "id": "vii-panels-blocks",
+   "title": "Common channel test",
+   "statement": "For arbitrary odd n the complete two-panel common-channel criterion uses N positive semidefinite sector blocks of order at most four with quadratic norm constraints.",
+   "source": "README.md",
+   "status": "Written proof and component checks"
+  },
+  {
+   "id": "vii-panels-saturation",
+   "title": "Saturated axis",
+   "statement": "At the first axis with S=N a common preserving channel requires and permits precisely Nc²≤S′≤N(1+c⁴)/2 on the five layouts.",
+   "source": "README.md",
+   "status": "Written proof and component checks"
+  },
+  {
+   "id": "vii-panels-turn",
+   "title": "Orthogonal sector switch",
+   "statement": "One extra turned cross-comparison separates the 16 sector pairs by agreement where both panels and an ordinary cross-comparison leave a collision.",
+   "source": "README.md",
+   "status": "Written proof and component checks"
+  },
+  {
+   "id": "vii-panels-robust",
+   "title": "Correcting conservation",
+   "statement": "Wrong binary parity probability p on a calibrated maximally entangled probe implies distance at most √(2dp) in isometry operator norm to a preserving map for input dimension d.",
+   "source": "README.md",
+   "status": "Written proof under matched-channel assumptions"
+  }
+ ],
+ "edges": [
+  {
+   "from": "vii-panels-sector",
+   "to": "vii-panels-interval",
+   "type": "construction",
+   "claim": "Project each branch onto its possible active coordinates and self-read."
+  },
+  {
+   "from": "vii-panels-sector",
+   "to": "vii-panels-blocks",
+   "type": "construction",
+   "claim": "Resolve the relative J sign projectors in a dilation."
+  },
+  {
+   "from": "vii-panels-common",
+   "to": "vii-panels-blocks",
+   "type": "construction",
+   "claim": "Retain both self-reads instead of projecting to mixed means alone."
+  },
+  {
+   "from": "vii-panels-blocks",
+   "to": "vii-panels-saturation",
+   "type": "implication",
+   "claim": "The occupied sector on the first axis is unique at saturation."
+  },
+  {
+   "from": "vii-panels-saturation",
+   "to": "vii-panels-turn",
+   "type": "obstruction",
+   "claim": "Switching to a different sector leaves the five records unchanged but violates the turned identity."
+  },
+  {
+   "from": "vii-panels-common",
+   "to": "vii-panels-robust",
+   "type": "construction",
+   "claim": "Use polar isometries to fit one preserving operation to both tested input choices."
+  }
+ ]
+}

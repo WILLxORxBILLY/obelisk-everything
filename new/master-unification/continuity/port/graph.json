@@ -1,0 +1,78 @@
+{
+ "nodes": [
+  {
+   "id": "vii-port-missing",
+   "title": "Missing inverse",
+   "statement": "If a single signed setting is absent, Bell localization loss δ is compatible with per-setting rejection δ²/(4−2δ) on every remaining setting.",
+   "source": "README.md",
+   "status": "Written proof, native E/U and exact component checks"
+  },
+  {
+   "id": "vii-port-local",
+   "title": "Optimal signed localization",
+   "statement": "For the signed original eight, the optimal linear localization-loss coefficient is 12/(6−√22). Uniform private axis and sign attain it.",
+   "source": "README.md",
+   "status": "Written proof, native E/U and exact component checks"
+  },
+  {
+   "id": "vii-port-joint",
+   "title": "Optimal signed delivery",
+   "statement": "For two fixed isometric slots the sharp coefficient bounding joint Bell loss by signed-test rejection is 1/(1−b), b the root of 72b³−16b²−56b+7 in (0.939,0.940).",
+   "source": "README.md",
+   "status": "Written proof, native E/U and exact component checks"
+  },
+  {
+   "id": "vii-port-reuse",
+   "title": "Transfer through a private port",
+   "statement": "For unchanged slots and initialization the arbitrary-strategy trace distance is at most the square root of 32 times the joint Bell loss.",
+   "source": "README.md",
+   "status": "Written proof, native E/U and exact component checks"
+  },
+  {
+   "id": "vii-port-early",
+   "title": "Advance classical side signal",
+   "statement": "With perfect signed Bell results, information budget b bits at both slots allows mean localization loss exactly up to min(1,b/log₂(8/7)).",
+   "source": "README.md",
+   "status": "Written proof, native E/U and exact component checks"
+  },
+  {
+   "id": "vii-port-late",
+   "title": "Delayed classical side signal",
+   "statement": "If the slot before the port is fixed independently of the signal, perfect signed Bell results and positive localization loss need at least h₂(1/8) bits of challenge information at delivery, attained.",
+   "source": "README.md",
+   "status": "Written proof, native E/U and exact component checks"
+  }
+ ],
+ "edges": [
+  {
+   "from": "vii-port-missing",
+   "to": "vii-port-local",
+   "type": "obstruction",
+   "claim": "Every one of the sixteen signed settings is necessary in this restricted single-axis menu for any finite linear coefficient."
+  },
+  {
+   "from": "vii-port-local",
+   "to": "vii-port-joint",
+   "type": "shared-lemma",
+   "claim": "Apply the same coefficient estimate after separating delivery of the identity component."
+  },
+  {
+   "from": "vii-port-joint",
+   "to": "vii-port-reuse",
+   "type": "implication",
+   "claim": "Project off the ideal output line after telescoping two isometries."
+  },
+  {
+   "from": "vii-port-local",
+   "to": "vii-port-early",
+   "type": "obstruction",
+   "claim": "Leakage of excluded axes breaks the private challenge hypothesis."
+  },
+  {
+   "from": "vii-port-early",
+   "to": "vii-port-late",
+   "type": "resource",
+   "claim": "Withholding the signal until after the port fixes the set of active axes across all modes."
+  }
+ ]
+}

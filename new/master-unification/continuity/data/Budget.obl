@@ -1,0 +1,6 @@
+model Budget { case 4 }
+read audit = [0,0,1,1]
+read sumflag = [0,1,0,1]
+read want = [0,0,0,1]
+refute build([audit,sumflag],[want],0)
+prove build([audit,sumflag],[want],1)

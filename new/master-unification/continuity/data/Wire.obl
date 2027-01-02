@@ -1,0 +1,130 @@
+model Wire { case 4 }
+read both = [0,1,2,3]
+read x1z1 = [0,1,1,0]
+refute covers(x1z1,both)
+read x1z2 = [0,2,1,3]
+prove covers(x1z2,both)
+read x1z4 = [0,4,1,5]
+prove covers(x1z4,both)
+read x1z8 = [0,8,1,9]
+prove covers(x1z8,both)
+read x1z16 = [0,16,1,17]
+prove covers(x1z16,both)
+read x1z32 = [0,32,1,33]
+prove covers(x1z32,both)
+read x1z64 = [0,32,1,33]
+prove covers(x1z64,both)
+read x1z128 = [0,128,1,129]
+prove covers(x1z128,both)
+read x2z1 = [0,1,2,3]
+prove covers(x2z1,both)
+read x2z2 = [0,2,2,0]
+refute covers(x2z2,both)
+read x2z4 = [0,4,2,6]
+prove covers(x2z4,both)
+read x2z8 = [0,8,2,10]
+prove covers(x2z8,both)
+read x2z16 = [0,16,2,18]
+prove covers(x2z16,both)
+read x2z32 = [0,32,2,34]
+prove covers(x2z32,both)
+read x2z64 = [0,32,2,34]
+prove covers(x2z64,both)
+read x2z128 = [0,128,2,130]
+prove covers(x2z128,both)
+read x4z1 = [0,1,4,5]
+prove covers(x4z1,both)
+read x4z2 = [0,2,4,6]
+prove covers(x4z2,both)
+read x4z4 = [0,4,4,0]
+refute covers(x4z4,both)
+read x4z8 = [0,8,4,12]
+prove covers(x4z8,both)
+read x4z16 = [0,16,4,20]
+prove covers(x4z16,both)
+read x4z32 = [0,32,4,36]
+prove covers(x4z32,both)
+read x4z64 = [0,32,4,36]
+prove covers(x4z64,both)
+read x4z128 = [0,128,4,132]
+prove covers(x4z128,both)
+read x8z1 = [0,1,8,9]
+prove covers(x8z1,both)
+read x8z2 = [0,2,8,10]
+prove covers(x8z2,both)
+read x8z4 = [0,4,8,12]
+prove covers(x8z4,both)
+read x8z8 = [0,8,8,0]
+refute covers(x8z8,both)
+read x8z16 = [0,16,8,24]
+prove covers(x8z16,both)
+read x8z32 = [0,32,8,40]
+prove covers(x8z32,both)
+read x8z64 = [0,32,8,40]
+prove covers(x8z64,both)
+read x8z128 = [0,128,8,136]
+prove covers(x8z128,both)
+read x16z1 = [0,1,16,17]
+prove covers(x16z1,both)
+read x16z2 = [0,2,16,18]
+prove covers(x16z2,both)
+read x16z4 = [0,4,16,20]
+prove covers(x16z4,both)
+read x16z8 = [0,8,16,24]
+prove covers(x16z8,both)
+read x16z16 = [0,16,16,0]
+refute covers(x16z16,both)
+read x16z32 = [0,32,16,48]
+prove covers(x16z32,both)
+read x16z64 = [0,32,16,48]
+prove covers(x16z64,both)
+read x16z128 = [0,128,16,144]
+prove covers(x16z128,both)
+read x32z1 = [0,1,32,33]
+prove covers(x32z1,both)
+read x32z2 = [0,2,32,34]
+prove covers(x32z2,both)
+read x32z4 = [0,4,32,36]
+prove covers(x32z4,both)
+read x32z8 = [0,8,32,40]
+prove covers(x32z8,both)
+read x32z16 = [0,16,32,48]
+prove covers(x32z16,both)
+read x32z32 = [0,32,32,0]
+refute covers(x32z32,both)
+read x32z64 = [0,32,32,0]
+refute covers(x32z64,both)
+read x32z128 = [0,128,32,160]
+prove covers(x32z128,both)
+read x64z1 = [0,1,32,33]
+prove covers(x64z1,both)
+read x64z2 = [0,2,32,34]
+prove covers(x64z2,both)
+read x64z4 = [0,4,32,36]
+prove covers(x64z4,both)
+read x64z8 = [0,8,32,40]
+prove covers(x64z8,both)
+read x64z16 = [0,16,32,48]
+prove covers(x64z16,both)
+read x64z32 = [0,32,32,0]
+refute covers(x64z32,both)
+read x64z64 = [0,32,32,0]
+refute covers(x64z64,both)
+read x64z128 = [0,128,32,160]
+prove covers(x64z128,both)
+read x128z1 = [0,1,128,129]
+prove covers(x128z1,both)
+read x128z2 = [0,2,128,130]
+prove covers(x128z2,both)
+read x128z4 = [0,4,128,132]
+prove covers(x128z4,both)
+read x128z8 = [0,8,128,136]
+prove covers(x128z8,both)
+read x128z16 = [0,16,128,144]
+prove covers(x128z16,both)
+read x128z32 = [0,32,128,160]
+prove covers(x128z32,both)
+read x128z64 = [0,32,128,160]
+prove covers(x128z64,both)
+read x128z128 = [0,128,128,0]
+refute covers(x128z128,both)
