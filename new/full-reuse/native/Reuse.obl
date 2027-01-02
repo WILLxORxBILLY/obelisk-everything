@@ -1,0 +1,12 @@
+model Reuse {
+ port [p0,p1]
+ compare = [[0, 1], [1, 0]]
+}
+pc = other(p0,p1)
+case live = [p0,p1,pc]
+read oneprobe = compare(p0,live)
+read exact = [0,1,2]
+refute reuse(live,oneprobe,[turn(p0),turn(p1)])
+prove reuse(live,exact,[turn(p0),turn(p1)])
+prove compile(live,oneprobe,[turn(p0),turn(p1)],3)
+prove reversible(live,exact,oneprobe,[turn(p0),turn(p1)])

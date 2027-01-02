@@ -1,0 +1,43 @@
+model One {
+ port [p0,p1]
+ compare = [[0, 1], [1, 0]]
+}
+pc = other(p0,p1)
+z0 = turn(p0,p0)
+q0 = braid(p0,p0)
+back0 = turn(p0,z0)
+z1 = turn(p1,p0)
+q1 = braid(p1,p0)
+back1 = turn(p1,z1)
+z2 = turn(pc,p0)
+q2 = braid(pc,p0)
+back2 = turn(pc,z2)
+z3 = turn(p0,p1)
+q3 = braid(p0,p1)
+back3 = turn(p0,z3)
+z4 = turn(p1,p1)
+q4 = braid(p1,p1)
+back4 = turn(p1,z4)
+z5 = turn(pc,p1)
+q5 = braid(pc,p1)
+back5 = turn(pc,z5)
+z6 = turn(p0,pc)
+q6 = braid(p0,pc)
+back6 = turn(p0,z6)
+z7 = turn(p1,pc)
+q7 = braid(p1,pc)
+back7 = turn(p1,z7)
+z8 = turn(pc,pc)
+q8 = braid(pc,pc)
+back8 = turn(pc,z8)
+read old0 = [compare(p0,p0),compare(p0,p0),compare(p0,p0),compare(p1,p0),compare(p1,p0),compare(p1,p0),compare(pc,p0),compare(pc,p0),compare(pc,p0)]
+read old1 = [compare(p0,p1),compare(p0,p1),compare(p0,p1),compare(p1,p1),compare(p1,p1),compare(p1,p1),compare(pc,p1),compare(pc,p1),compare(pc,p1)]
+read newer0 = [compare(z0,p0),compare(z1,p0),compare(z2,p0),compare(z3,p0),compare(z4,p0),compare(z5,p0),compare(z6,p0),compare(z7,p0),compare(z8,p0)]
+read newer1 = [compare(z0,p1),compare(z1,p1),compare(z2,p1),compare(z3,p1),compare(z4,p1),compare(z5,p1),compare(z6,p1),compare(z7,p1),compare(z8,p1)]
+read given0 = [compare(p0,p0),compare(p1,p0),compare(pc,p0),compare(p0,p0),compare(p1,p0),compare(pc,p0),compare(p0,p0),compare(p1,p0),compare(pc,p0)]
+read given1 = [compare(p0,p1),compare(p1,p1),compare(pc,p1),compare(p0,p1),compare(p1,p1),compare(pc,p1),compare(p0,p1),compare(p1,p1),compare(pc,p1)]
+refute covers([old0,old1],newer0)
+refute derive([old0,old1],newer1)
+prove force(old0,0,newer0,"free")
+prove derive([old0,old1,given0,given1],newer0)
+prove derive([old0,old1,given0,given1],newer1)

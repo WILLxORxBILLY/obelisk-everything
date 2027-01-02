@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>All nine pairs · Obelisk</title>
+<style>
+:root{color-scheme:light;--fg:#103143;--muted:#496873;--sea:#007874;--warm:#b44a22;--rule:#cadae0;--blue:#22456b;--paper:#f5f8f7}
+*{box-sizing:border-box}body{margin:0;color:var(--fg);background:var(--paper);font:15px/1.48 'Open Sans',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header{max-width:1480px;margin:auto;padding:0 clamp(16px,4vw,70px)}
+header,.row,nav,.tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header{padding-top:19px;padding-bottom:13px;justify-content:space-between}
+strong,button,b,th{font-weight:650}
+label,.small,small,output{font:12px/1.5 'DejaVu Sans Mono',monospace;color:var(--muted)}
+label,.small,small{letter-spacing:.055em;text-transform:uppercase}
+.logo{letter-spacing:.2em;font:700 15px monospace}.logo span{margin-left:13px;color:var(--sea);font-size:11px}
+button,select{cursor:pointer;padding:7px 12px;font:600 13px system-ui;background:white;border:1px solid var(--rule);color:inherit;border-radius:5px}button:hover,select:hover{border-color:var(--sea)}button[aria-pressed=true]{background:var(--sea);color:white}
+nav{border-bottom:1px solid var(--rule);flex-wrap:nowrap;overflow:auto;gap:4px}
+nav button{padding:13px 15px;border:none;white-space:nowrap;background:transparent;border-radius:0}
+nav button[aria-pressed=true]{background:transparent;color:var(--sea);box-shadow:inset 0 -3px var(--sea)}
+h1{margin:22px 0 3px;font:400 clamp(30px,3.3vw,49px)/1.12 Georgia,serif;letter-spacing:-.02em}
+h2{font:400 26px/1.18 Georgia,serif;margin:7px 0 15px}p{margin:5px 0 12px;color:var(--muted)}
+#lead{font-size:16px;max-width:106ch;margin-bottom:22px}
+#view{display:grid;grid-template-columns:minmax(0,1.92fr) minmax(314px,1fr);gap:15px;align-items:start}
+article,aside{border:1px solid var(--rule);border-radius:10px;min-width:0;background:white;overflow:hidden}
+aside{padding:22px}aside p{font-size:14px}
+#board{background:#0e2533;min-height:230px;position:relative;display:flex;align-items:center}
+#board svg{width:100%;height:auto;display:block;cursor:grab;touch-action:none}
+#board svg:active{cursor:grabbing}
+#legend{background:#0e2533;padding:8px 18px 15px;color:#bbd7e1;font-size:12px;line-height:1.5}
+#board svg text{font-family:'DejaVu Sans Mono',monospace}#set{padding:13px 15px}
+input{accent-color:var(--sea);width:100%}#scrub{display:grid;grid-template-columns:auto auto 1fr auto auto;align-items:center;gap:9px;padding:12px 15px;border-bottom:1px solid var(--rule)}
+output{min-width:61px;text-align:right}table{width:100%;font-size:13px;border-collapse:collapse;margin:12px 0}td,th{padding:7px 4px;text-align:left;border-bottom:1px solid #e0e9eb}th{color:var(--muted);font-size:12px}
+.note{background:#e6f3f1;padding:12px;border-left:3px solid var(--sea);margin:14px 0;font-size:14px}
+.stat{font:500 31px/1.2 monospace;color:var(--sea);letter-spacing:-.035em}
+#more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:20px 0;padding:20px 0;border-top:1px solid var(--rule)}
+#more p{font-size:14px}#more small{color:var(--sea)}footer{border-top:1px solid var(--rule);padding:14px 0 26px;display:flex;justify-content:space-between;color:var(--muted);font-size:12px;flex-wrap:wrap;gap:8px}
+[hidden]{display:none!important}.printonly{display:none}
+@media(max-width:880px){#view,#more{grid-template-columns:1fr}#more{gap:11px}aside{padding:16px}#lead{font-size:14px}.logo span{display:none}#scrub{padding:10px 8px;gap:5px}#scrub button{padding:6px 9px}nav button{padding:13px 10px}#board{min-height:unset}output{font-size:11px;min-width:48px}header button{font-size:12px;padding:5px 8px}}
+@media print{@page{size:1250px 1000px;margin:0}*{print-color-adjust:exact}body{background:white}header,main{padding-left:48px;padding-right:48px}header{padding-top:29px}#view{grid-template-columns:1.8fr 1fr}#more{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:17px 0 4px;padding:14px 0 0}#more p{font-size:13px}#more small{font-size:11px}#lead{margin-bottom:15px}h1{font-size:41px}nav,.tools,#scrub,#set,button,select,input{display:none!important}.printonly{display:block}aside{padding:20px}footer{padding-top:10px}}
+</style>
+<header><div class="logo">OBELISK<span>FULL REUSE  /  07</span></div><div class="tools"><button id="reset">Reset</button><button id="save">Export SVG</button></div><small id="plate" class="printonly"></small></header>
+<main>
+<nav id="tabs"></nav><h1 id="title"></h1><p id="lead"></p>
+<div id="view"><article><div id="board"></div><div id="legend"></div><div id="scrub"><button id="play">Play</button><button aria-label="Previous" id="prev">−</button><input type="range" min="0" id="slider" aria-label="Step"><button aria-label="Next" id="next">+</button><output id="at"></output></div><div class="row" id="set"></div></article>
+<aside><small id="sub"></small><h2 id="question"></h2><div id="facts"></div></aside></div>
+<div id="more"></div><footer><b>OBELISK &nbsp; / &nbsp; REVIEW CODEX SESSIONS</b><span>Input 01cb11a5 &nbsp; · &nbsp; F₂ &nbsp; · &nbsp; Diagram coordinates are illustrative</span></footer></main>
+<script>
+const D=DATA_HERE, $=s=>document.getElementById(s), put=(id,s)=>$(id).innerHTML=s
+const ink='#e7f3fa',sub='#9bbdce',sea='#5ae0ce',sun='#ffab69',violet='#beacff',muted='#416377',bg='#0e2533'
+let page=0,t=0,bank="E8",theta=0,tilt=.18,play=0,mode=0,limit=1,fault=-1
+const range=n=>Array.from({length:n},(_,i)=>i),clone=a=>[...a],bit=(M,i,j)=>M[i]>>j&1, pairs=n=>range(n).flatMap(i=>range(i).map(j=>[j,i])),number=n=>n.toLocaleString('en-US')
+const box=(x,y,w,h,c,r=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" rx="'+r+'"/>'
+const label=(x,y,s,c=ink,f=14,a='middle')=>'<text x="'+x+'" y="'+y+'" font-family="monospace" font-size="'+f+'" fill="'+c+'" text-anchor="'+a+'">'+s+'</text>'
+const line=(x,y,u,v,c,w=2,opacity=1)=>'<line stroke-linecap="round" x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'" opacity="'+opacity+'"/>'
+const circle=(x,y,r,c,s='none')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="'+s+'" stroke-width="1.7"/>'
+const table=(h,r)=>'<table><thead><tr>'+h.map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+r.map(a=>'<tr>'+a.map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+const note=s=>'<div class="note">'+s+'</div>',stat=s=>'<div class="stat">'+s+'</div>',p=s=>'<p>'+s+'</p>'
+function text(title,lead,question,legend,facts,notes){
+ put('title',title);put('lead',lead);put('question',question);put('facts',facts);put('legend',legend)
+ put('more',notes.map((v,i)=>'<div><small>'+['01  /  Observation','02  /  Deduction','03  /  Limit'][i]+'</small>'+p(v)+'</div>').join(''))
+}
+const count=n=>n.toString(2).replace(/0/g,'').length
+const edgeList=n=>range(n).flatMap(i=>range(n-i-1).map(j=>[i,i+1+j]))
+const left=(x,y,s,c=ink,f=14)=>label(x,y,s,c,f,'start')
+const btn=(s,cmd,a=false)=>'<button aria-pressed="'+a+'" onclick="'+cmd+'">'+s+'</button>'
+const set=s=>put('set',s)
+const wire=(q,c,w=1.7,op=1)=>'<polyline stroke-linejoin="round" points="'+q.map(([x,y])=>x+','+y).join(' ')+'" opacity="'+op+'" stroke-width="'+w+'" stroke="'+c+'" fill="none"/>'
+const grid=(x,y,w,h,c=muted)=>wire([[x,y],[x+w,y],[x+w,y+h],[x,y+h],[x,y]],c,1)
+function project(x,y,z,u,v,r){
+ const a=theta+.63,b=tilt+.24
+ let i=x*Math.cos(a)-y*Math.sin(a),j=y*Math.cos(a)+x*Math.sin(a)
+ return [u+r*i,v-r*(z*Math.cos(b)-j*Math.sin(b)),j*Math.cos(b)+z*Math.sin(b)]
+}
+const names=['One turn','Two hits','Four roles','Six roles','Cycle in 3D','Missing triples','Future closure','Optimal cost']
+const colors=[sea,sun,violet],letters='ABC'
+const fmt=x=>x.map(i=>letters[i]).join(''),col=x=>colors[x],tr=(a,b)=>(6-a-b)%3
+let drag,idx=0,start=0,goal=1,lo=0
+const colorsKey='A, B and C are the three nonzero grades. Color A has trit label 0.'
+function token(x,y,a,r=27){return circle(x,y,r,col(a),bg)+label(x,y+6,letters[a],bg,18)}
+function one(){
+ let x=Math.floor(t/3),y=t%3,a=tr(x,y),s=left(39,37,'TARGET ↓    ACTOR →',sub)+left(443,37,'REUSE THE SAME ACTOR',sub)
+ set(btn('All actors','mode=0;update()',mode===0)+btn('Fix selected actor','mode=1;update()',mode===1)+btn('Require a hit','mode=2;update()',mode===2))
+ for(let i=0;i<3;i++){
+  s+=label(144+i*100,104,letters[i],col(i),21)+label(61,175+i*100,letters[i],col(i),21)
+  for(let j=0;j<3;j++){
+   let f=mode===0||mode===1&&j===a||mode===2&&i!==j
+   s+=box(96+100*j,121+100*i,95,95,f?'#234556':'#142e3b',3)
+   if(f)s+=token(144+100*j,169+100*i,tr(j,i))
+   if(j===a&&i===x)s+=grid(93+100*j,118+100*i,101,101,ink)
+  }
+ }
+ for(let [i,d]of [x,y,x].entries()){
+  let h=138+i*133
+  if(i<2)s+=line(522,h,522,h+133,muted,2)+token(522,h+66,a,19)+left(564,h+70,'actor',sub)
+  s+=token(522,h,d)+left(574,h+5,['before','next','restored'][i],ink,17)
+ }
+ s+=label(246,469,mode===2&&x===y?'Excluded by hit condition':'Read the output in the cell',sub,14)
+ text('Every pair, with a reversible update','Keep the actor. Turn the target once. Apply the identical instruction again. The original bank returns even though the visible target alone admits any successor.','What can the port do?',colorsKey+' The slider ranges over desired input and output pairs. An empty cell is disallowed by the selected condition.',
+ stat([9,3,6][mode]+' / 9 pairs')+table(['Role','Value'],[['Target',letters[x]],['Actor',letters[a]],['Next',letters[y]],['Comparison',x===y?'miss':'hit']])+note('For each ordered pair there is exactly one actor. A fixed visible value leaves three hidden possibilities.'),
+ ['A diagonal pair uses an equal actor. For a distinct pair the third color is the actor.','The nine alternating histories are closed under coordinatewise turns. Two consecutive values identify an entire future.','The actor address is fixed. Its initial value varies across this family of preparations.'])
+ return s
+}
+function routes(){
+ let q=D.roots[bank],N=q.q,step=390/N
+ let [x,a,z,b,y]=q.paths[t],s=left(36,33,bank+'   /   NUMBER OF INTERMEDIATES',sub)+left(476,33,'TWO POSITIVE TURNS',sub)
+ let paths={same:'',edge:'',silent:''}
+ const score=(x,y)=>x===y?'same':count(D.G[bank].reduce((s,r,i)=>x>>i&1?s^r:s,0)&y)%2?'edge':'silent'
+ for(let i=0;i<q.paths.length;i++){
+  let [j,,,,l]=q.paths[i];paths[score(j,l)]+='M'+(36+i%N*step)+' '+(65+Math.floor(i/N)*step)+'h'+step+'v'+step+'h-'+step+'Z'
+ }
+ for(let [key,c]of [['same',ink],['edge','#238c85'],['silent','#344366']])
+  s+='<path d="'+paths[key]+'" fill="'+c+'" shape-rendering="crispEdges"/>'
+ s+=circle(36+(t%N+.5)*step,65+(Math.floor(t/N)+.5)*step,8,'none',sun)
+ for(let i=0;i<3;i++){
+  let h=112+145*i
+  if(i<2)s+=line(536,h,536,h+145,muted,3)+left(562,h+79,'actor '+[a,b][i],sun,16)
+  s+=circle(536,h,34,'#1a3f50',sea)+label(536,h+7,[x,z,y][i],ink,19)+left(588,h+6,['input','intermediate','output'][i],ink,17)
+ }
+ s+=left(36,489,'◼ equal',ink)+left(156,489,'◼ hit',sea)+left(266,489,'◼ silent',violet)
+ set(Object.keys(D.roots).map(k=>btn(k,"bank='"+k+"';t=1;update()",bank===k)).join('')+btn('Diagonal','t=0;update()'))
+ text('Two positive turns reach every endpoint','A direct positive turn forbids a return to the same value. With one intermediate neighbor, every input can return or reach any other member of its connected orbit.','How many routes exist?','Choose a matrix cell. Rows and columns follow ascending formal masks of the generated orbit. Each displayed route uses the least common neighbor mask.',
+ stat(number(N*N)+' pairs')+table(['Endpoints','Common neighbors'],['same','edge','silent'].map(k=>[k===score(x,y)?'• '+k:k,q.counts[k][0]]))+note('The first actor is the sum of input and intermediate. The second is the sum of intermediate and output.'),
+ ['Numbers denote sums of named roles. The two moves can also be enacted as successive factor-preserving crossings.','A shortest hit path has no chords. The interior sum supplies a neighbor of both silent endpoints.','Selecting and installing each actor is an additional service. This experiment prices the two turns after that choice.'])
+ return s
+}
+function loop(){
+ let f=page===3,g=D.cycles[f?'Six':'Four'],w=g.word,n=g.start.length,k=w.length,r=Math.floor(t/k),j=t%k,h=g.rounds[r],R=h.states[j],N=h.states[j+1], [a,b]=w[j]
+ let s=left(34,34,'PHASE  '+(r+1)+'   /   INSTRUCTION  '+(j+1),sub)+left(498,34,'ROLE '+a+'  →  '+b,sea,17)
+ let dx=680/k
+ for(let i=0;i<k;i++){
+  s+=label(91+dx*(i+.5),77,w[i].join(''),sub,13)
+  for(let l=0;l<12;l++){
+   let Q=g.rounds[l],y=91+l*21
+   s+=box(91+dx*i,y,dx-3,18,Q.hits[i]?col(Q.states[i+1][w[i][1]]):'#2a4858',2)
+   if(i===j&&l===r)s+=grid(89+dx*i,y-2,dx+1,22,ink)
+  }
+ }
+ for(let l=0;l<12;l++)s+=label(34,105+l*21,l+1,r===l?ink:sub,13)+label(65,105+l*21,letters[g.y[l]],col(g.y[l]))
+ for(let [q,L] of [R,N].entries()){
+  s+=left(39,397+70*q,q?'AFTER':'BEFORE',sub,14)
+  for(let i=0;i<n;i++){
+   let x=171+i*550/n
+   if(!q)s+=label(x,358,i,sub,12)
+   s+=token(x,392+70*q,L[i],21)
+   if(i===(q?b:a))s+=circle(x,392+70*q,25,'none',ink)
+  }
+ }
+ let hits=g.rounds.flatMap(x=>x.hits).reduce((a,b)=>a+b,0)
+ set(btn('Previous round','t=(t+limit+1-'+k+')%(limit+1);update()')+btn('Next round','t=(t+'+k+')%(limit+1);update()')+btn('Missing triples','goto(5)'))
+ text(f?'All 216 turns hit':'Four roles suffice on one orbit','One initial bank. One repeated word. The same visible role is read at the start of each round. The entire bank returns after twelve rounds.','Follow every write','Rows are rounds. Columns are actor and target indices. A colored cell gives the updated target on a hit. Muted cells are misses. Rings below mark actor before and target after.',
+ stat(hits+' / '+(k*12)+' hits')+p('Cyclic reading &nbsp; '+fmt(g.y))+table(['Current','Value'],[['Actor',letters[R[a]]],['Target',letters[R[b]]],['Result',letters[N[b]]],['Status',h.hits[j]?'hit':'miss']])+note('Every pair occurs, including AA, BB and CC. A return between readings can hide internal changes.'),
+ ['Start '+fmt(g.start)+'. Each target is read from the preceding instruction. No new profile is introduced.','The 12 visible triples identify the 12 phases. The nine pairs do not.','The fixed update law is iterated in this experiment. The comparison law alone does not schedule it.'])
+ return s
+}
+function wheel(){
+ let g=D.cycles.Six, pts=[],s=left(29,33,'POSITIVE CYCLE   /   FROM THE STEP DATA',sub)
+ for(let i=0;i<12;i++){
+  let f=i*Math.PI/6
+  const Q=(r,h=0)=>project(Math.sin(f)*r,-Math.cos(f)*r,h,314,274,2)
+  s+=wire([Q(15),Q(112)],muted,1)
+  let [x,y]=Q(125);s+=label(x,y+5,i+1,t===i?sun:sub,13)
+  for(let j=0;j<18;j++){
+   let r=25+5*j,v=g.rounds[i].states[j+1][g.word[j][1]]
+   pts.push([Q(r),Q(r,4+4*v),v,i])
+  }
+ }
+ for(let [a,b,c,u]of pts.sort((p,q)=>p[0][2]-q[0][2]))s+=wire([a,b],col(c),u==t?6:4,u==t?1:.58)+circle(b[0],b[1],u===t?3.6:2.5,col(c),u===t?ink:bg)
+ for(let j=0;j<18;j++){
+  const u=g.rounds[t].states[j+1][g.word[j][1]]
+  s+=left(610,76+23*j,g.word[j].join(''),sub,13)+box(647,66+23*j,30*(u+1),11,col(u))+left(750,77+23*j,letters[u],ink,13)
+ }
+ set(btn('Plan view','tilt=1.33;theta=-.63;update()')+btn('Oblique','tilt=.43;theta=.23;update()')+btn('Replay writes','spot=t;goto(3);t=18*spot;update()'))
+ text('The entire cycle in one assembly','The radial drawing and STEP model encode the same 216 updated targets. Inspect a spoke from its innermost to outermost post.','Which values were written?','Drag to rotate. The spoke is the round. Radius is the instruction number. The right strip shows actor, target and post height in the chosen round.',
+ stat('Round '+(t+1))+table(['Grade','Post height'],[['A','4 mm'],['B','8 mm'],['C','12 mm']])+note('The CAD reader recovered all 216 colors from the exported solids and checked them against binary XOR evolution.'),
+ ['The reference tab identifies the first round. The radial pitch is 5 mm and the twelve spokes are 30 degrees apart.','The six-role output cycle can be checked from the initial bank, the word and the heights.','The drawing is a data encoding. Its geometric dimensions carry no physical claim.'])
+ return s
+}
+function triple(){
+ const g=D.cycles.Six
+ let s=left(28,35,'THREE CONSECUTIVE READINGS',sub)+left(509,35,'PLANES  /  THIRD READ',sub)
+ const z=new Set(range(12).map(i=>fmt([g.y[i],g.y[(i+1)%12],g.y[(i+2)%12]])))
+ const P=a=>project(a[0]-1,a[1]-1,a[2]-1,258,266,115)
+ let v=[]
+ for(let i=0;i<3;i++)for(let j=0;j<3;j++){
+   for(let w of [[[i,j,0],[i,j,2]],[[i,0,j],[i,2,j]],[[0,i,j],[2,i,j]]])s+=wire(w.map(P),muted,1)
+   for(let k=0;k<3;k++){
+     let a=[i,j,k],f=z.has(fmt(a)),c=g.missing.findIndex(b=>fmt(b)===fmt(a))
+     v.push([P(a),c,f,k])
+     let x=592+j*39,y=70+k*143+i*39
+     s+=box(x,y,35,35,c==2?'#a84f2a':c>=0?'#856aaa':f?'#1b756d':'#244353',3)
+     if(c>=0)s+=label(x+17,y+23,['x','y','!'][c],ink,16)
+     if(i+j===0)s+=label(542,y+61,letters[k],col(k),22)
+   }
+ }
+ for(let [[x,y,d],c,f,k]of v.sort((a,b)=>a[0][2]-b[0][2])){
+   s+=circle(x,y,c>=0?16:f?9:4,c===2?sun:c>=0?violet:f?sea:bg,f||c===2?bg:muted)
+   if(c>=0)s+=label(x,y+5,['x','y','!'][c],bg,15)
+   if(k==t)s+=circle(x,y,19,'none',sub)
+ }
+ set(btn('Rotate','theta+=.4;update()')+btn('Go to loop','goto(3)'))
+ text('A missing triple behind nine visible pairs','Two windows really occur on the six-role orbit. Apply the turn position by position. The result is outside the orbit even though each of its adjacent pairs occurs.','Does substitution commute?','Drag to rotate. The ring marks the selected plane. Teal and purple are present. Dark cells are absent. The orange point is the excluded result. Slices have A, B, C rows and columns.',
+ stat('12 / 27 triples')+table(['Point','Window'],['x','y','Turn x on y'].map((s,i)=>[s,fmt(g.missing[i])]))+note('The next reading after AC is fixed on this loop. It cannot be C. A pair support test does not ask that question.'),
+ ['X is the actor history and Y is the target history. Purple selects both, orange marks their combination.','All three-color pairs can occur. Closure under turns can still fail one level later.','Substitution inside one expression does not demand that the entire combined future be another phase of this orbit.'])
+ return s
+}
+function future(){
+ let k=t,g=D.windows[k],m=3**k
+ let s=left(36,36,'EVERY '+k+'-WINDOW  /  EULER TOUR',sub)+left(508,36,'ONE STEP FURTHER',sub)
+ let n=Math.ceil(Math.sqrt(m)),r=392/n
+ for(let i=0;i<m;i++){
+  let f=range(k).reduce((a,j)=>3*a+g.y[(i+j)%m],0)
+  let x=38+f%n*r,y=70+Math.floor(f/n)*r,q=g.y[(i+k)%m]
+  s+=box(x,y,r-2,r-2,col(q),2)
+  if(k<4)s+=label(x+r/2-1,y+r/2+5,fmt(range(k).map(v=>g.y[(i+v)%m])),bg,15)
+ }
+ for(let [i,a]of g.miss.entries()){
+  s+=left(506,108+122*i,['ACTOR','TARGET','ABSENT RESULT'][i],i===2?sun:sub)
+  a.forEach((c,j)=>s+=token(523+34*j,148+122*i,c,16))
+ }
+ s+=left(38,493,'A, B, C   /   NEXT OBSERVED COLOR',sub,14)
+ set(range(5).map(i=>btn('m = '+(i+2),'t='+(i+2)+';update()',i+2===k)).join(''))
+ text('The extra observation that decides closure','If the next reading is determined by m readings, closure at length m + 1 is equivalent to closure on the complete futures of this cycle. Here every shorter test passes.','How long is enough?',
+ 'Each cell is a word in increasing ternary order, read left to right by rows. Color gives the next grade. Every cell is occupied. Only the following reading exposes the missing continuation.',
+ stat(m+' phases')+table(['Horizon','Support'],[['m',m+' of '+m],['m + 1',m+' of '+(3*m)],['Positive lift',2*m+' roles']])+note('The example is a cyclic de Bruijn word. A bridge color between successive symbols enables a fixed all-hit implementation.'),
+ ['The two windows on the right occur. Their pointwise turn has the wrong final value.','A deterministic m-step continuation extends each legal window uniquely, so matching all windows of length m + 1 fixes the whole combined history.','The threshold assumes a known memory bound. An unbounded hidden continuation law cannot be certified this way.'])
+ return s
+}
+function cost(){
+ let f=D.lower.results[t],s=left(34,38,'ONE CLOSED ALL-HIT LOOP',sub)+left(464,38,'BINARY STREAM RANK',sub)
+ let j=0
+ for(let n of [4,5,6]){
+  let h=87+j*122,w=D.lower.results[n]
+  s+=box(38,h,355,95,n===t?'#1c5359':'#1a394b',5)+left(56,h+29,n+' roles   /   '+w.candidates.length+' candidates',ink,18)+left(56,h+61,'periods  '+(w.common.join('  ')||'none'),sub,15)
+  j++
+ }
+ let counts={}
+ for(let c of f.candidates)counts[c.r]=(counts[c.r]||0)+1
+ let ks=Object.keys(counts)
+ if(!ks.length)s+=left(470,145,'No common period',sun)
+ let b=338/Math.max(1,ks.length)
+ ks.forEach((v,j)=>{let h=95+j*b;s+=label(484,h,v,sub,15,'end')+box(500,h-13,191*counts[v]/Math.max(...Object.values(counts)),Math.min(b-4,18),v<=t?sea:violet,2)+left(707,h,counts[v])})
+ s+=left(45,484,'Minimum  6 roles   /   18 turns   /   12 phases',sea,18)
+ set([4,5,6].map(n=>btn(n+' roles','t='+n+';update()',n===t)).join(''))
+ text('Two arithmetic descriptions give a sharp lower bound','A turn on three colors acts linearly over the ternary field. If every turn hits, the same execution also adds a binary grade. Candidate cycles must satisfy both descriptions.','What can fit?',
+ 'The bars count normalized candidate sequences by binary rank. Purple exceeds the available roles. Teal survives this test. The period list gives necessary divisibility conditions only.',
+ stat(f.candidates.filter(c=>c.r<=t).length+' survive')+p('After the binary rank test on '+t+' roles.')+table(['Six-role audit','Count'],[['Starting sets',720],['Representatives',144],['Shortest word',18]])+note('The surviving streams must also allow a positive turn path to their own time shift. Radius-nine searches from both ends settle the remaining cases.'),
+ ['Every full cycle contains AA. Rotate the word to start there and choose the first different grade to be B.','The lower certificate enumerates small linear recurrences and then checks the graph of legal instantaneous writes.','These are nonzero plane roles and repeated, fixed F18 words. Permuting addresses for free changes the problem.'])
+ return s
+}
+let spot=0
+function update(){
+ lo=page===6?2:page===7?4:0
+ limit=[8,D.roots[bank].paths.length-1,47,215,11,2,6,6][page]
+ t=Math.max(lo,Math.min(limit,t))
+ let s=[one,routes,loop,loop,wheel,triple,future,cost][page]()
+ put('board','<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520" role="img" aria-label="'+names[page]+'"><title>'+names[page]+'</title>'+box(0,0,800,520,bg)+s+'</svg>')
+ $('slider').max=limit;$('slider').min=lo;$('slider').value=t
+ $('at').textContent=t+' / '+limit
+ $('sub').textContent='EXPERIMENT 0'+(page+1)+'   /   '+names[page]
+ $('plate').textContent='PLATE   0'+(page+1)+'   /   08'
+}
+function stop(){clearInterval(play);play=0;put('play','Play')}
+function goto(i){
+ stop();page=i;mode=0;t=[2,717,17,55,2,2,3,6][i];theta=0;tilt=i===4?.56:.22;bank='E8';drag=null
+ put('tabs',names.map((n,j)=>btn(n,'goto('+j+')',i===j)).join(''))
+ update()
+ $('tabs').scrollLeft=Math.max(0,$('tabs').children[i].offsetLeft-120)
+}
+$('slider').oninput=e=>{stop();t=+e.target.value;update()}
+$('play').onclick=()=>{if(play)return stop();if(t===limit)t=lo;update();put('play','Pause');play=setInterval(()=>{t++;update();if(t>=limit)stop()},page===3?170:600)}
+$('prev').onclick=()=>{stop();t--;update()}
+$('next').onclick=()=>{stop();t++;update()}
+$('reset').onclick=()=>goto(page)
+$('save').onclick=()=>{const l=document.createElement('a');l.download='Reuse-'+(page+1)+'-'+t+'.svg';l.href=URL.createObjectURL(new Blob([$('board').innerHTML],{type:'image/svg+xml'}));l.click();setTimeout(()=>URL.revokeObjectURL(l.href),3000)}
+$('board').onpointerdown=e=>{
+ if(page===4||page===5){drag=[e.clientX,e.clientY,theta,tilt];$('board').setPointerCapture(e.pointerId);return}
+ let r=$('board').firstChild.getBoundingClientRect(),x=(e.clientX-r.left)*800/r.width,y=(e.clientY-r.top)*520/r.height
+ let inside=(v,n)=>v>=0&&v<n
+ if(page===1){let n=D.roots[bank].q,i=Math.floor((y-65)*n/390),j=Math.floor((x-36)*n/390);if(inside(i,n)&&inside(j,n))t=n*i+j}
+ if(page===0){let i=Math.floor((y-121)/100),j=Math.floor((x-96)/100);if(inside(i,3)&&inside(j,3))t=3*i+tr(j,i)}
+ if(page===2||page===3){let w=page===2?4:18,i=Math.floor((y-91)/21),j=Math.floor((x-91)*w/680);if(inside(i,12)&&inside(j,w))t=i*w+j}
+ update()
+}
+$('board').onpointermove=e=>{if(!drag)return;theta=drag[2]+(e.clientX-drag[0])*.012;tilt=Math.max(-1.65,Math.min(1.3,drag[3]+(e.clientY-drag[1])*.009));update()}
+$('board').onpointerup=$('board').onpointercancel=$('board').onlostpointercapture=()=>drag=null
+goto(0)
+</script></html>

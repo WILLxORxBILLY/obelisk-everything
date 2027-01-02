@@ -1,0 +1,72 @@
+model Four {
+ port [p0,p1]
+ compare = [[0, 1], [1, 0]]
+}
+pc = other(p0,p1)
+r0g0 = turn(p0,p0)
+r0g1 = turn(r0g0,p1)
+r0g2 = turn(p0,p0)
+r0g3 = turn(r0g1,p0)
+r1g0 = turn(r0g2,r0g0)
+r1g1 = turn(r1g0,r0g1)
+r1g2 = turn(r0g3,r0g2)
+r1g3 = turn(r1g1,r0g3)
+r2g0 = turn(r1g2,r1g0)
+r2g1 = turn(r2g0,r1g1)
+r2g2 = turn(r1g3,r1g2)
+r2g3 = turn(r2g1,r1g3)
+r3g0 = turn(r2g2,r2g0)
+r3g1 = turn(r3g0,r2g1)
+r3g2 = turn(r2g3,r2g2)
+r3g3 = turn(r3g1,r2g3)
+r4g0 = turn(r3g2,r3g0)
+r4g1 = turn(r4g0,r3g1)
+r4g2 = turn(r3g3,r3g2)
+r4g3 = turn(r4g1,r3g3)
+r5g0 = turn(r4g2,r4g0)
+r5g1 = turn(r5g0,r4g1)
+r5g2 = turn(r4g3,r4g2)
+r5g3 = turn(r5g1,r4g3)
+r6g0 = turn(r5g2,r5g0)
+r6g1 = turn(r6g0,r5g1)
+r6g2 = turn(r5g3,r5g2)
+r6g3 = turn(r6g1,r5g3)
+r7g0 = turn(r6g2,r6g0)
+r7g1 = turn(r7g0,r6g1)
+r7g2 = turn(r6g3,r6g2)
+r7g3 = turn(r7g1,r6g3)
+r8g0 = turn(r7g2,r7g0)
+r8g1 = turn(r8g0,r7g1)
+r8g2 = turn(r7g3,r7g2)
+r8g3 = turn(r8g1,r7g3)
+r9g0 = turn(r8g2,r8g0)
+r9g1 = turn(r9g0,r8g1)
+r9g2 = turn(r8g3,r8g2)
+r9g3 = turn(r9g1,r8g3)
+r10g0 = turn(r9g2,r9g0)
+r10g1 = turn(r10g0,r9g1)
+r10g2 = turn(r9g3,r9g2)
+r10g3 = turn(r10g1,r9g3)
+r11g0 = turn(r10g2,r10g0)
+r11g1 = turn(r11g0,r10g1)
+r11g2 = turn(r10g3,r10g2)
+r11g3 = turn(r11g1,r10g3)
+read hits = [compare(p0,p0),compare(r0g0,p1),compare(p0,p0),compare(r0g1,p0),compare(r0g2,r0g0),compare(r1g0,r0g1),compare(r0g3,r0g2),compare(r1g1,r0g3),compare(r1g2,r1g0),compare(r2g0,r1g1),compare(r1g3,r1g2),compare(r2g1,r1g3),compare(r2g2,r2g0),compare(r3g0,r2g1),compare(r2g3,r2g2),compare(r3g1,r2g3),compare(r3g2,r3g0),compare(r4g0,r3g1),compare(r3g3,r3g2),compare(r4g1,r3g3),compare(r4g2,r4g0),compare(r5g0,r4g1),compare(r4g3,r4g2),compare(r5g1,r4g3),compare(r5g2,r5g0),compare(r6g0,r5g1),compare(r5g3,r5g2),compare(r6g1,r5g3),compare(r6g2,r6g0),compare(r7g0,r6g1),compare(r6g3,r6g2),compare(r7g1,r6g3),compare(r7g2,r7g0),compare(r8g0,r7g1),compare(r7g3,r7g2),compare(r8g1,r7g3),compare(r8g2,r8g0),compare(r9g0,r8g1),compare(r8g3,r8g2),compare(r9g1,r8g3),compare(r9g2,r9g0),compare(r10g0,r9g1),compare(r9g3,r9g2),compare(r10g1,r9g3),compare(r10g2,r10g0),compare(r11g0,r10g1),compare(r10g3,r10g2),compare(r11g1,r10g3)]
+read ob0 = [compare(p0,p0),compare(r0g2,p0),compare(r1g2,p0),compare(r2g2,p0),compare(r3g2,p0),compare(r4g2,p0),compare(r5g2,p0),compare(r6g2,p0),compare(r7g2,p0),compare(r8g2,p0),compare(r9g2,p0),compare(r10g2,p0)]
+read edge0 = [compare(p0,p1),compare(r0g2,p1),compare(r1g2,p1),compare(r2g2,p1),compare(r3g2,p1),compare(r4g2,p1),compare(r5g2,p1),compare(r6g2,p1),compare(r7g2,p1),compare(r8g2,p1),compare(r9g2,p1),compare(r10g2,p1)]
+read ob1 = [compare(r0g2,p0),compare(r1g2,p0),compare(r2g2,p0),compare(r3g2,p0),compare(r4g2,p0),compare(r5g2,p0),compare(r6g2,p0),compare(r7g2,p0),compare(r8g2,p0),compare(r9g2,p0),compare(r10g2,p0),compare(p0,p0)]
+read edge1 = [compare(r0g2,p1),compare(r1g2,p1),compare(r2g2,p1),compare(r3g2,p1),compare(r4g2,p1),compare(r5g2,p1),compare(r6g2,p1),compare(r7g2,p1),compare(r8g2,p1),compare(r9g2,p1),compare(r10g2,p1),compare(p0,p1)]
+read ob2 = [compare(r1g2,p0),compare(r2g2,p0),compare(r3g2,p0),compare(r4g2,p0),compare(r5g2,p0),compare(r6g2,p0),compare(r7g2,p0),compare(r8g2,p0),compare(r9g2,p0),compare(r10g2,p0),compare(p0,p0),compare(r0g2,p0)]
+read edge2 = [compare(r1g2,p1),compare(r2g2,p1),compare(r3g2,p1),compare(r4g2,p1),compare(r5g2,p1),compare(r6g2,p1),compare(r7g2,p1),compare(r8g2,p1),compare(r9g2,p1),compare(r10g2,p1),compare(p0,p1),compare(r0g2,p1)]
+refute covers([ob0,edge0],ob1)
+refute derive([ob0,edge0,ob1,edge1],ob2)
+read end0 = [compare(r2g2,p0),compare(r3g2,p0),compare(r4g2,p0),compare(r5g2,p0),compare(r6g2,p0),compare(r7g2,p0),compare(r8g2,p0),compare(r9g2,p0),compare(r10g2,p0),compare(p0,p0),compare(r0g2,p0),compare(r1g2,p0)]
+prove derive([ob0,edge0,ob1,edge1,ob2,edge2],end0)
+read end1 = [compare(r2g2,p1),compare(r3g2,p1),compare(r4g2,p1),compare(r5g2,p1),compare(r6g2,p1),compare(r7g2,p1),compare(r8g2,p1),compare(r9g2,p1),compare(r10g2,p1),compare(p0,p1),compare(r0g2,p1),compare(r1g2,p1)]
+prove derive([ob0,edge0,ob1,edge1,ob2,edge2],end1)
+read stop0 = [compare(r11g2,p0),compare(r11g0,p0),compare(r11g1,p0),compare(r11g3,p0)]
+read stop1 = [compare(r11g2,p1),compare(r11g0,p1),compare(r11g1,p1),compare(r11g3,p1)]
+read ret0 = [compare(r11g2,p0)]
+prove force([0],0,ret0,0)
+read ret2 = [compare(r11g1,p1)]
+prove force([0],0,ret2,0)

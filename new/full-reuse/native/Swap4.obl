@@ -1,0 +1,29 @@
+model Swap4 {
+ port [p0,p1]
+ compare = [[0, 1], [1, 0]]
+}
+pc = other(p0,p1)
+r0g0 = turn(p1,pc)
+r0g1 = turn(r0g0,p1)
+r0g2 = turn(r0g1,p0)
+r0g3 = turn(r0g2,r0g1)
+r0g4 = turn(r0g3,r0g2)
+r0g5 = turn(r0g0,r0g4)
+r0g6 = turn(r0g5,r0g0)
+r1g0 = turn(r0g3,r0g6)
+r1g1 = turn(r1g0,r0g3)
+r1g2 = turn(r1g1,r0g5)
+r1g3 = turn(r1g2,r1g1)
+r1g4 = turn(r1g3,r1g2)
+r1g5 = turn(r1g0,r1g4)
+r1g6 = turn(r1g5,r1g0)
+read hits = [compare(p1,pc),compare(r0g0,p1),compare(r0g1,p0),compare(r0g2,r0g1),compare(r0g3,r0g2),compare(r0g0,r0g4),compare(r0g5,r0g0),compare(r0g3,r0g6),compare(r1g0,r0g3),compare(r1g1,r0g5),compare(r1g2,r1g1),compare(r1g3,r1g2),compare(r1g0,r1g4),compare(r1g5,r1g0)]
+prove force([0,0,0,0,0,0,0,0,0,0,0,0,0,0],0,hits,1)
+read stop0 = [compare(r1g3,p0),compare(r1g5,p0),compare(r1g6,p0)]
+read stop1 = [compare(r1g3,p1),compare(r1g5,p1),compare(r1g6,p1)]
+read ret0 = [compare(r1g3,p1)]
+prove force([0],0,ret0,0)
+read ret1 = [compare(r1g5,p0)]
+prove force([0],0,ret1,0)
+read ret2 = [compare(r1g6,pc)]
+prove force([0],0,ret2,0)

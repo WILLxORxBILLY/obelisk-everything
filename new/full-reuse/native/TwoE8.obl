@@ -1,0 +1,30 @@
+model TwoE8 {
+ port [p0,p1,p2,p3,p4,p5,p6,p7]
+ compare = [[0, 1, 1, 0, 1, 0, 0, 0], [1, 0, 0, 1, 0, 1, 0, 0], [1, 0, 0, 1, 0, 0, 1, 0], [0, 1, 1, 0, 0, 0, 0, 1], [1, 0, 0, 0, 0, 1, 1, 0], [0, 1, 0, 0, 1, 0, 0, 1], [0, 0, 1, 0, 1, 0, 0, 1], [0, 0, 0, 1, 0, 1, 1, 0]]
+}
+x0 = p0
+u0 = other(p0,p1)
+v0 = other(p0,p1)
+r0 = braid(u0,x0)
+z0 = turn(u0,x0)
+s0 = braid(v0,z0)
+y0 = turn(v0,z0)
+back0 = turn(u0,turn(v0,y0))
+x1 = p0
+u1 = other(p0,p1)
+v1 = other(p1,p3)
+r1 = braid(u1,x1)
+z1 = turn(u1,x1)
+s1 = braid(v1,z1)
+y1 = turn(v1,z1)
+back1 = turn(u1,turn(v1,y1))
+x2 = p0
+u2 = p1
+v2 = p0
+r2 = braid(u2,x2)
+z2 = turn(u2,x2)
+s2 = braid(v2,z2)
+y2 = turn(v2,z2)
+back2 = turn(u2,turn(v2,y2))
+read contacts = [compare(u0,x0),compare(v0,z0),compare(u1,x1),compare(v1,z1),compare(u2,x2),compare(v2,z2)]
+prove force([0,0,0,0,0,0],0,contacts,1)
