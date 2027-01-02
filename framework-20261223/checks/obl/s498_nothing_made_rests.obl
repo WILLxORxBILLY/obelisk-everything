@@ -1,0 +1,45 @@
+# Step 498. A row of five links, a to e, between the points 0 to 5, and a thing f at the border of the points 0, 2, 4: the least world of this kind that can keep a record (step 482).
+# When all act, a made thing lasts only if it is silent to each start thing. Here are all 36 made things, each beside a start thing that it meets. So none of them lasts.
+model Row {
+  port [a, b, c, d, e, f]
+  compare = [[0, 1, 0, 0, 0, 1], [1, 0, 1, 0, 0, 1], [0, 1, 0, 1, 0, 1], [0, 0, 1, 0, 1, 1], [0, 0, 0, 1, 0, 1], [1, 1, 1, 1, 1, 0]]
+}
+read meets = [compare(a, b),
+  compare(b, a),
+  compare(c, b),
+  compare(d, c),
+  compare(e, d),
+  compare(f, a),
+  compare(turn(b, a), a),
+  compare(turn(f, a), a),
+  compare(turn(c, b), a),
+  compare(turn(f, b), b),
+  compare(turn(d, c), b),
+  compare(turn(f, c), a),
+  compare(turn(e, d), c),
+  compare(turn(f, d), a),
+  compare(turn(f, e), a),
+  compare(turn(c, turn(b, a)), a),
+  compare(turn(c, turn(f, a)), a),
+  compare(turn(d, turn(f, a)), a),
+  compare(turn(e, turn(f, a)), a),
+  compare(turn(d, turn(c, b)), a),
+  compare(turn(d, turn(f, b)), b),
+  compare(turn(e, turn(f, b)), b),
+  compare(turn(e, turn(d, c)), b),
+  compare(turn(e, turn(f, c)), a),
+  compare(turn(d, turn(c, turn(b, a))), a),
+  compare(turn(f, turn(c, turn(b, a))), b),
+  compare(turn(e, turn(c, turn(f, a))), a),
+  compare(turn(e, turn(d, turn(c, b))), a),
+  compare(turn(f, turn(d, turn(c, b))), c),
+  compare(turn(f, turn(e, turn(d, c))), a),
+  compare(turn(e, turn(d, turn(c, turn(b, a)))), a),
+  compare(turn(e, turn(f, turn(c, turn(b, a)))), b),
+  compare(turn(d, turn(e, turn(c, turn(f, a)))), a),
+  compare(turn(f, turn(e, turn(c, turn(f, a)))), f),
+  compare(turn(f, turn(e, turn(d, turn(c, turn(b, a))))), b),
+  compare(turn(c, turn(f, turn(e, turn(d, turn(c, turn(b, a)))))), c)]
+read yes = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+prove force(meets, 1, yes, 1)
+prove force(yes, 1, meets, 1)
