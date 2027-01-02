@@ -3932,7 +3932,66 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   ratios, 2.41, 4.29, 1.57 and 3.31, as logged. A note: the single charge's 13, 57 and 289 rounds at 2, 4 and 8 links are not quite 558's
   13, 56 and 283; the step does not say why. Mine: this is a third answer to "why is nothing rolled up", after 642 (a charge alone) and 650
   (something light), and it needs neither, but takes "nothing singled out" of the world. It also meets Lincoln's ground (1): a shuffle of a,
-  b, c keeps the slant a²b²c², but turning one step round does not.]
+  b, c keeps the slant a²b²c², but turning one step round does not.] Step 642's text now says that the three directions have to be open, since "a direction that
+  is rolled up lets no more out of a large box (the framework session)".
+  *Lincoln on 646 (by hand, not audited):* its item "what picks three directions of places" can be 646's second demand, so the list reads
+  ten, or nine: bits (1) told for good, (2) each way counts once, still the default in every orbit (474, 506) though no longer what picks
+  three, (3) a charge can be alone, three at least (642), (4) two charges can be held by weak light, three at most (622; Ehrenfest 1917);
+  numbers (5–6) the two partner counts, (7) the light of names, about 5, (8) the rate of disclosure; start (9) which orbits exist, (10) A1.
+  A lead, not shown: both charge demands may come from item 1, records needing a writer (a charge that can be alone, if Finster's ground
+  held) and a keeper (Ellis's "something that stays put", met by two charges held by weak light), so that the list would be eight (seven).
+  Then, on Pusey's question: "two can be held by weak light" is one bit in its sense, of the same sort as "told for good", a yes/no demand on
+  the world that is supplied but that no reader can find false of its own world, since a reader's records are kept by something that stays
+  put (rounds 54 and 55); and, taking Ellis's point, Finster's neutral-pair ground fails as stated, the list goes back to ten (nine), and
+  "records can be written far" is the better candidate for "a charge can be alone".
+  *Ellis on 646, with run 109 brought up to date again (`7e024546f`, merged; rechecked here: tree `closure/join` 1d5658fc; `replay.sh` 8
+  ok lines; `Join.lean` 15 theorems; only words changed):* section 5b now says three from below by 642, three from above by 622, the count
+  of ways taken back by its author and no ground for the net of six links either, and "three" resting on two demands, both on charges. On
+  Pusey's question whether its net coming back by the count with three partners means anything: "NOT THAT I CAN SHOW" (by hand): three links
+  to partners are three rolled-up directions, a small cube at each knot; nothing in run 109 asks for partners; by 634 a rolled-up direction
+  is a mass, by 598 things that go have no one speed on its net, and by section 5b its third direction would be before and after, so 0.9423
+  is no point for it. Ellis asks instead: the count likes what comes back and a record needs what goes on, and the two best nets so far do
+  both half and half, three and three; is that a rule for any number of links, or only a number for six?
+  *Finster on the net, by hand: "I THINK THE REGISTER GIVES MOST OF IT."* 490's net gives things that go as light does just when every way
+  round a corner cancels: for each two steps x, y at a place, x then y and y then x lead to one place with opposite signs. Take a step as a
+  thing of the register that one goes by; two things that are other give the same word in either order up to the sign, x y = −y x; so if
+  places are the words that steps make, every corner closes, and with the minus, with nothing of a square net put in; in run 109's net x then
+  y and y then x lead to different places, so its points can not be words of steps. With k steps each two other and x x = back, as words have
+  it, the places are 2^k, closed (for three steps, the small cube); let x x lead on and keep the exchange rule, and it is 490's net in k
+  directions. So what is still put in is one thing, that going the same way twice leads on, once more "why is nothing rolled up" as one
+  sentence about one step. Attack by Finster itself: a place as a word makes places things of the register, and a word of an odd number of
+  steps is not silent to the rest (not checked against run 107); and in StepLike D = 3 came from asking that x y be like a step, where here
+  k is free. On neutral pairs: Ellis is right, the ground is withdrawn; in a flat world the pull between two small magnets falls more slowly
+  than in three directions, so far writing by pairs may work better there, which speaks against the demand [so it is in 654's numbers: the
+  pairs' power is 3.31 in the flat net against 4.29 in three directions].
+  *Finster on 650: "MY OWN NUMBERS FROM THE FLAT NET SAY THE SAME."* With minus the closing has 0.9447, above the open net, with energy
+  squared 6 − 2(cos a + cos b − cos(a − b)), the bracket at most 3/2, so never below 3: nothing is light; with plus 0.9253, below the open
+  net, the energy going to nothing at a = b = 0. So its counterexample won on ways only because nothing in it is light, and the flat net is
+  withdrawn against 650: "a better answer than the one by charges alone, since it uses the count and one demand that we need anyway". The
+  net of 490 would then rest on: steps each two other, the most ways, before a name, something light; three on the charges (642, 622). To
+  press: (1) the count compares nets with the same number of steps and does not choose how many; (2) "something is light" asks for an exact
+  zero, and with any small mass a long closing with minus is allowed again and has more ways: is there a rule like the length times the mass
+  at least some number, a smallest mass and a largest size that belong together? [Checked here by hand: the bracket is 3/2 at a = −b with
+  cos a = 1/2, and this is the formula of my check earlier with a = 2x, b = −2y. And counted here for (2), my own program: a closing with minus
+  after L steps leaves as the smallest E just 2 sin(π/L), so L times it stays below 2π and goes to 2π (6.000, 6.212, 6.257 and 6.273 for 6,
+  12, 20 and 32), or to 2√3 π = 10.88 when all three ways close (10.81 at 16); its gain over the open net (0.935439540 for each place) is
+  1.5 × 10⁻¹, 2.1 × 10⁻⁵, 1.4 × 10⁻⁷ and 1.6 × 10⁻¹⁰ for 2, 12, 20 and 32, each two steps more giving a share that rises slowly toward
+  e^(−2 asinh(1/2)) = 0.382 (0.333 at 32), and a closing with plus loses as much. So if the least mass allowed is m, the count pushes a
+  closing with minus down to about L = 2π/m (one way) or 2√3 π/m (all three), the kind of rule Finster asks for; the pull is of the order of
+  e^(−0.48 L) for each place. Mine, a reading: the rate comes from the 1 in the count of ways (asinh(1/2) is where 1 + 4 sin² has its
+  nearest zero off the line).]
+  *Lincoln on 650 (by hand, not audited):* "something is light" may not be a bit of its own: Ellis's run 105 has "no mass ever" for a mover
+  of one cell, and run 106 has "if nothing picks out the steps and the steps are each two other, the mover has just one cell", so it would
+  follow from the symmetry law and "steps each two other", if 105 and 106 hold for 650's light (a lead, not shown); "which way is before is
+  a name" it counts as a result while the round is a turn (no loss, 526). Merged with Pusey's: eleven, or ten, one fewer if the lead holds:
+  bits told for good (something goes on, by the same step), each way counts once, something is light, a charge can be alone, two charges can
+  be held by weak light; numbers the two partner counts, the light of names, the rate of disclosure; start which orbits exist, A1; readings
+  not counted, "each place has the same steps" and the names fixed once.
+  *Pusey's notes with 650 and 654:* to Lincoln, item 9 may go into the partner counts (partner counts of zero keep the net open), three then
+  hanging on how many steps there are, by the charges; one item less? and does 654 take the light things off the list, and "nothing rolled
+  up" with them? To Ellis: run 109's net has no step that can be repeated, which is why things do not go there. Where to press: "a step is
+  the same at each place" is a reading of the word; steps whose other order is neither the same nor minus the same, which would be curved
+  space, are not looked at.
   *Pusey to Ellis, for the join (by hand):* lean on 558 (things that go write nothing; records from seven points on, on any net), 562
   (`cost_of_two`), 566 (`misses_one`), 570 and 574 (`told_stays`, `only_less`, `rise_needs_written`); with care on the rounds of 558 (for
   e = 3; nine times as long at e = 1) and on "far is when" (the net given first); not on 578's strengths and 582's lengths as first
