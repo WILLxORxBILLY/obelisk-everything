@@ -1,0 +1,15 @@
+model CapacityE8 { port [p0,p1,p2,p3,p4,p5,p6,p7] compare = [22, 41, 73, 134, 97, 146, 148, 104] }
+read xl = [0, 0, 0, 1, 1, 1, 1, 1, 1]
+read xh = [0, 0, 0, 0, 0, 0, 1, 1, 1]
+read yl = [0, 1, 1, 0, 1, 1, 0, 1, 1]
+read yh = [0, 0, 1, 0, 0, 1, 0, 0, 1]
+read el = [0, 1, 1, 1, 1, 1, 1, 1, 1]
+read eh = [0, 0, 0, 0, 0, 1, 1, 1, 1]
+read one = [1, 1, 1, 1, 1, 1, 1, 1, 1]
+read lo = other(other(xl,yl),change(xl,yl))
+read carry = change(xl,yh)
+read hi = other(other(xh,carry),change(xh,carry))
+read dl = other(lo,el)
+read dh = other(hi,eh)
+prove force(one,1,dl,0)
+prove force(one,1,dh,0)
