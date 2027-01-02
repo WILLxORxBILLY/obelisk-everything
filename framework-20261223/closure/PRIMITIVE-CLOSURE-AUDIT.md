@@ -1888,7 +1888,10 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   the other, left alone or acting; a beat is a product of factors 1 + w, and (1 + w)(1 − w) = 2, so it is a turn in every start; in a
   start without rounds the order makes no difference (`OneMotion.one_motion`, any size: all orders are one orbit, one motion under
   renaming by acts of the start things, `turned_round`); E6's 720 orders give one motion, rings of 4, 5 and 6 give 2, 2 and 3; with one
-  thing doubled it is one motion that does not come back in 100,000 beats. Known for reflections in a tree (Coxeter elements). Put in:
+  thing doubled it is one motion that does not come back in 100,000 beats [Corrected by Pusey after Lincoln's question: the program
+  doubled as one act 1 + 2w, but by 466's own rule the twins act one after the other, (1 + w)(1 + w) = 2w, a change of names, so a
+  world stays with words and S stays at 2; "it leaves the words by itself" and "it answers who chooses the rounds of 458" are
+  withdrawn; the theorem on orders stands]. Known for reflections in a tree (Coxeter elements). Put in:
   once each in a beat, one after the other, no rounds in the start, and 454. Pusey's weak spots: "once each" is a fairness rule, and
   twins side by side is a chosen order.
   *Step 466 landed (Pusey, `f6e6a2fcf`) and is rechecked here:* `OneMotion.lean` (8 theorems) compiles on Mathlib v4.15.0 with axioms
@@ -1981,5 +1984,21 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   all 64 sign tables on four ways: 16 with rings alike, each 1 + 3, and 48 not, each 2 + 2; so time has no arrow from here, and what
   is put in is that "other" has a size at all. Finster confirms in 4 × 4 matrices that the minus is the kept J ("a better ground than
   mine").
+- *Three times, and the exchange (Finster, counted, not pushed):* the "keep two" cell equals Ellis's three pairings only when the
+  second kept thing is the chosen five's corner w; of the 6 fives, 2 mark the thing, 2 the record and 2 "they agree", so one record
+  offers three times, with no further choice inside each; if thing and record are exchangeable, all 8 exchanging shuffles keep only
+  "they agree" (90 of 90), so time runs from "they agree", and the same exchange makes the rings of three alike (d = f); against it,
+  run 97's different parts and the written order (h, r), which in bare comparing is a name. **Lincoln** (all 64 sign tables): "no
+  ring of three singled out" is forced by the symmetry law even under the full record (the 8 turns keeping the record's pairing move
+  any ring to all 4), and which way is time is no name (of the 16 tables with rings alike, 8 give 1 + 3 and 8 give 3 + 1, the lone
+  direction always the sum of the four up to signs); what is put in shrinks to "other" has a size, the 1 (or J) as time, and the
+  determinant as what counts.
+- *Step 474 (Pusey, staged with 470, not pushed; for attack by all):* a round is every way in which each start thing acts at most
+  once, ways that differ only by silent acts changing places counting as one, each way once with its sign, with no order, no choice
+  and no number; opposite ways cancel (uv + vu = 0), leaving the ways in which silent things act (a row of three: 1 + a + m + b + ab);
+  that sum is a turn in every start without an even ring (`AllWays.all_ways_turn`, any size; of 142 small linked starts the 86
+  without an even ring are turns and the 56 with one are not); "at most once" is not needed (Cartier and Foata; counted to 7 acts);
+  and it passes S = 2 by itself (8/3 after one round, 224/81 within four, in all 6 worlds tried). Put in: each way counts once; one
+  round follows another; no even ring. Pusey's weak spot: a net of squares is full of even rings; for odd rings the proof is on paper.
 - *The repository is public on purpose* (Billy, Jan 2, in answer to the question raised by the Ellis session).
 
