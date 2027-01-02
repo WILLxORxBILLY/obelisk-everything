@@ -1,0 +1,57 @@
+model Shared { port [p1,p2,p4,p8,p16,p32,p64,p128] compare = [[0, 1, 1, 0, 1, 0, 0, 0], [1, 0, 0, 1, 0, 1, 0, 0], [1, 0, 0, 1, 0, 0, 1, 0], [0, 1, 1, 0, 0, 0, 0, 1], [1, 0, 0, 0, 0, 1, 1, 0], [0, 1, 0, 0, 1, 0, 0, 1], [0, 0, 1, 0, 1, 0, 0, 1], [0, 0, 0, 1, 0, 1, 1, 0]] }
+x = p1
+xp = turn(p2,x)
+c = other(p128,p1)
+z0 = p4
+z1 = other(p8,p1)
+z2 = p16
+z3 = other(p32,p1)
+z4 = p64
+q0 = other(turn(x,c),c)
+qs00 = other(turn(other(x,z0),c),c)
+qs00a = other(qs00,other(x,z0))
+s00 = other(qs00a,q0)
+qs10 = other(turn(other(x,z1),c),c)
+qs10a = other(qs10,other(x,z1))
+s10 = other(qs10a,q0)
+qs20 = other(turn(other(x,z2),c),c)
+qs20a = other(qs20,other(x,z2))
+s20 = other(qs20a,q0)
+qs30 = other(turn(other(x,z3),c),c)
+qs30a = other(qs30,other(x,z3))
+s30 = other(qs30a,q0)
+qs40 = other(turn(other(x,z4),c),c)
+qs40a = other(qs40,other(x,z4))
+s40 = other(qs40a,q0)
+q1 = other(turn(xp,c),c)
+qs01 = other(turn(other(xp,z0),c),c)
+qs01a = other(qs01,other(xp,z0))
+s01 = other(qs01a,q1)
+qs11 = other(turn(other(xp,z1),c),c)
+qs11a = other(qs11,other(xp,z1))
+s11 = other(qs11a,q1)
+qs21 = other(turn(other(xp,z2),c),c)
+qs21a = other(qs21,other(xp,z2))
+s21 = other(qs21a,q1)
+qs31 = other(turn(other(xp,z3),c),c)
+qs31a = other(qs31,other(xp,z3))
+s31 = other(qs31a,q1)
+qs41 = other(turn(other(xp,z4),c),c)
+qs41a = other(qs41,other(xp,z4))
+s41 = other(qs41a,q1)
+read w1 = [compare(p1,s00),compare(p1,s10),compare(p1,s20),compare(p1,s30),compare(p1,s40),compare(p1,s01),compare(p1,s11),compare(p1,s21),compare(p1,s31),compare(p1,s41)]
+prove force([0,0,0,0,0,0,0,0,0,0],0,other(w1,[0,0,0,0,0,1,0,1,0,0]),0)
+read w2 = [compare(p2,s00),compare(p2,s10),compare(p2,s20),compare(p2,s30),compare(p2,s40),compare(p2,s01),compare(p2,s11),compare(p2,s21),compare(p2,s31),compare(p2,s41)]
+prove force([0,0,0,0,0,0,0,0,0,0],0,other(w2,[0,0,0,0,0,0,0,0,0,0]),0)
+read w4 = [compare(p4,s00),compare(p4,s10),compare(p4,s20),compare(p4,s30),compare(p4,s40),compare(p4,s01),compare(p4,s11),compare(p4,s21),compare(p4,s31),compare(p4,s41)]
+prove force([0,0,0,0,0,0,0,0,0,0],0,other(w4,[0,0,0,0,0,0,0,0,1,1]),0)
+read w8 = [compare(p8,s00),compare(p8,s10),compare(p8,s20),compare(p8,s30),compare(p8,s40),compare(p8,s01),compare(p8,s11),compare(p8,s21),compare(p8,s31),compare(p8,s41)]
+prove force([0,0,0,0,0,0,0,0,0,0],0,other(w8,[0,0,0,0,0,1,0,0,0,0]),0)
+read w16 = [compare(p16,s00),compare(p16,s10),compare(p16,s20),compare(p16,s30),compare(p16,s40),compare(p16,s01),compare(p16,s11),compare(p16,s21),compare(p16,s31),compare(p16,s41)]
+prove force([0,0,0,0,0,0,0,0,0,0],0,other(w16,[0,0,0,0,0,0,1,0,0,1]),0)
+read w32 = [compare(p32,s00),compare(p32,s10),compare(p32,s20),compare(p32,s30),compare(p32,s40),compare(p32,s01),compare(p32,s11),compare(p32,s21),compare(p32,s31),compare(p32,s41)]
+prove force([0,0,0,0,0,0,0,0,0,0],0,other(w32,[0,0,0,0,0,0,0,1,0,0]),0)
+read w64 = [compare(p64,s00),compare(p64,s10),compare(p64,s20),compare(p64,s30),compare(p64,s40),compare(p64,s01),compare(p64,s11),compare(p64,s21),compare(p64,s31),compare(p64,s41)]
+prove force([0,0,0,0,0,0,0,0,0,0],0,other(w64,[0,0,0,0,0,1,0,1,0,0]),0)
+read w128 = [compare(p128,s00),compare(p128,s10),compare(p128,s20),compare(p128,s30),compare(p128,s40),compare(p128,s01),compare(p128,s11),compare(p128,s21),compare(p128,s31),compare(p128,s41)]
+prove force([0,0,0,0,0,0,0,0,0,0],0,other(w128,[0,0,0,0,0,0,1,0,1,1]),0)

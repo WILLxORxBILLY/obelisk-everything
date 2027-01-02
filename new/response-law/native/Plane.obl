@@ -1,0 +1,22 @@
+model Plane { port [a,b] compare = [[0,1],[1,0]] }
+z = other(a,a)
+h = other(a,b)
+y = other(turn(a,b),b)
+xNext = turn(y,b)
+yNext = other(turn(a,xNext),xNext)
+sumNext = other(yNext,xNext)
+read fixed = [compare(a,other(y,yNext)),compare(b,other(y,yNext))]
+read motion = [compare(a,other(b,xNext)),compare(b,other(b,xNext))]
+read fused = [compare(a,other(h,sumNext)),compare(b,other(h,sumNext))]
+read internal = [compare(y,b),compare(yNext,xNext)]
+read anchor = [compare(b,b),compare(b,xNext)]
+read yDepends = [compare(b,other(turn(a,a),a)),compare(b,y),compare(b,yNext)]
+prove force([0,0],0,fixed,0)
+prove force([0,1],0,motion,0)
+prove force([0,1],1,motion,1)
+prove force([0,0],0,other(fused,motion),0)
+prove force([0,0],0,internal,1)
+refute covers([internal],anchor)
+prove covers([motion],anchor)
+prove force([0,1,1],0,yDepends,0)
+prove force([0,1,1],1,yDepends,1)
