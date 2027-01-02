@@ -5,6 +5,14 @@ Use [the theorem](THEOREM.md), [execution contract](EXECUTION.md) and
 [live certificate](live.json). This is a shared handoff, with no assertion
 that any sibling has consumed it.
 
+## Accumulated dimension cost
+
+[Exact family and upper bound](PENALTY.md) · [Controller and adversary](penalty.py) · [Evidence](PENALTY-SOURCES.md)
+
+* Blueprint can use price(k,t,n) with 1≤t≤k and n≥k+1+t. Pass actual public row tuples, late labels and branches to witness. Preserve the finishing choice and observe only at reads. A fixed finishing label can change the guarantee.
+* Reducibility can use the sharp leading coefficient of the rank penalty and exact odd-rank extremum. Account for the finite menu description, quadratic observation count at k=t, and the two-turn uncertainty at even rank. The simulation pays at most one correction per independent disclosure after half the starting width.
+* obl research can replay Prime6A/B and Dyadic6A/B on the old bank. TwoMisses and OmitFirst are seven-axis binary controls. Removing either correction damages 64 of 128 inputs. Counts of damaged inputs do not add when both are removed.
+
 ## Dimension and permutation update
 
 [Proof](DIMENSION.md) · [Game values](residual.py) · [Actor compiler](dimension.py) · [Evidence](DIMENSION-SOURCES.md)

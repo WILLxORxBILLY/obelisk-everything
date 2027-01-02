@@ -61,6 +61,12 @@ One bit selecting opposite returns on t binary cells costs exactly 2⌈t/2⌉ ex
 
 For public relation menus of rank r the price is nondecreasing in width and stabilizes by 2r−1 axes. This is sharp for every r≥3. Run `python3 residual.py` to evaluate the older fork with the new solver. For descending hidden returns the checkpoint theorem is now exact in every feasible dimension. A permutation of distinct returns can cost at most two extra turns, attained by exchanging two positions on the six-prime example.
 
+## Accumulated dimension cost
+
+[Proof](PENALTY.md) · [Interactive lab](penalty.html) · [Plate](penalty.svg) · [Checks](PENALTY-SOURCES.md)
+
+The maximum increase from minimum width to saturation is asymptotic to r turns at rank r. It is exactly r−1 at odd ranks and either r−2 or r at even ranks. Run `python3 penalty.py 8 8` for an exact rank-17 menu with eight consecutive two-turn increases, or `python3 penalty.py 2 2` for the 21-read example.
+
 ## Replay
 
 Use the release ZIP for a self-contained copy of the public interpreter sources, or this folder in the full base repository. The ZIP omits the toolchains and third-party Cargo packages. The public archive lacks obelisk-v8's crate. build.sh copies the documented obelisk-core-stand-in into a temporary tree without modifying the historical interpreter, and requires byte equality with the archived dictionary receipt. This verifies the selected dictionary, not full v8 equivalence. No private v6 sources are required.
@@ -87,4 +93,4 @@ The JSON format uses bit 0 for the first prime, integer row masks, and explicit 
 
 ## Checks and scope
 
-All main commands in the fresh replay exited zero on the recorded versions. Fifty-two .obl files carry 3,506 judgments including deliberate refutations. One flipped claim per file is required to fail. The provisional failed discoveries supply the required repair collisions. Lean checks fifty-three components independently, see lean.txt, synthesis-lean.txt, carry-lean.txt, zero-lean.txt, order-lean.txt, pattern-lean.txt, scale-lean.txt and dimension-lean.txt. The verifier uses independent prime sieving and local tests, not an independent proof of the local-global theorem. The run includes no physical measurements, Diophantine search, or universal speed comparison.
+All main commands in the fresh replay exited zero on the recorded versions. Sixty-two .obl files carry 5,194 judgments including deliberate refutations. One flipped claim per file is required to fail. The provisional failed discoveries supply the required repair collisions. Lean checks sixty-one components independently, see lean.txt, synthesis-lean.txt, carry-lean.txt, zero-lean.txt, order-lean.txt, pattern-lean.txt, scale-lean.txt, dimension-lean.txt and penalty-lean.txt. The verifier uses independent prime sieving and local tests, not an independent proof of the local-global theorem. The run includes no physical measurements, Diophantine search, or universal speed comparison.

@@ -95,6 +95,13 @@ python3 check_dimension.py > dimension-check.json
 cmp dimension-check.json "$here/dimension-check.json"
 lean Dimension.lean > dimension-lean.txt
 cmp dimension-lean.txt "$here/dimension-lean.txt"
+python3 penalty_native.py
+cmp penalty.json "$here/penalty.json"
+diff -qr penalty-native "$here/penalty-native"
+python3 check_penalty.py > penalty-check.json
+cmp penalty-check.json "$here/penalty-check.json"
+lean Penalty.lean > penalty-lean.txt
+cmp penalty-lean.txt "$here/penalty-lean.txt"
 if [ "${VISUALS:-0}" = 1 ]; then
     python3 visuals.py
     cmp explorer.html "$here/explorer.html"
@@ -126,5 +133,9 @@ if [ "${VISUALS:-0}" = 1 ]; then
     cmp dimension.svg "$here/dimension.svg"
     cmp threshold.svg "$here/threshold.svg"
     python3 dimension_ui.py
+    python3 penalty_view.py
+    cmp penalty.html "$here/penalty.html"
+    cmp penalty.svg "$here/penalty.svg"
+    python3 penalty_ui.py
 fi
 echo PASS
