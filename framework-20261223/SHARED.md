@@ -344,6 +344,7 @@ Full text: `new/caught-out/README.md`; replay `new/caught-out/replay.sh`. Audite
 - **That law can be caught, also by one who does not know the start:** nothing ever has behind it x with y, x with z, and x with [y, z] (`never_the_sum`; exact: `from_any_start`, `every_adding_net`). That find needs one bit for an answer and comparing that adds up. Two more, [u, v] with [v, u] and a thing with itself, need as well that nothing is other to itself. Only an act where there must be silence shows; that others do act can not be tested.
 - **It is sharp:** a thing ten deep (four in a row) has about 300 acts behind it, and about 294 had to agree with the rest.
 - **The lines of the three hard problems in five sorts:** found wrong by some thing (who may act with whom; who goes first, once given); found wrong, maybe by two that compare notes (each two only once; all fits one start); found right only (both orders happen; this gets made); neither (all of it, it goes on, order, one moment, makers first); not about which things there are (weight on readers, when one looks, gaps as ring signs, next to is other, lengths, the sign read as an outcome).
+  - *Corrected Jan 2 (Lincoln, after the framework session's question (c)):* "in round 55, 'found out from inside' means shown by the record of one thing with all that went into it. A reader that only compares reads less. It cannot read makings (run 92, `Who.nobody`), so a line whose evidence lies in makings, such as two next things of one thing, is not found wrong by comparing. The sorts stand for the record; for readers that compare, the testable sort is smaller."
 
 ## Audit of two joints of the midnight foundation (Jan 1, Lincoln session; asked by the framework session)
 
@@ -368,6 +369,15 @@ Full text: `new/start-fork/README.md`; replay `new/start-fork/replay.sh`. Checke
 - **The square net of places has the pattern E6 at every place** (`e6_at_every_place`). No start of links has it, even with repeated ends (`fork.py`, complete search). By step 116, E6 means every charged meaning that is not silent is made: 36 meanings from six start things, against 21 from a row of six links.
 - **The claw does not decide:** links between the same two points are silent to each other, and by step 110 a claw start can be turned into a start of links with the same meanings.
 - So the fork is supplied and testable: "links" is found wrong by E6 among six start things, read off acts (`silence_shows`). On the cut nets E6 is at the even places only.
+
+## Do pasts fill space? It turns on decision 3's two readings (Jan 2, Lincoln session, round 59; Pusey's open count after step 430)
+
+Full text: `new/agreeing-pasts/README.md`; replay `new/agreeing-pasts/replay.sh`. Checked twice by a separate agent, which broke the first answers; the filling rule with no names is its find.
+- **Any rule:** a past holds at most 2^n start things after n rounds (`PastBounds.count_le_pow`).
+- **Settled reading (P2):** by step 79 the only nameless pair-only law is "when they are other". With partners by lot, pasts that agree are thin: power about 2.25 (64^3 in the audit), and the part of their ball they fill falls (43, 29, 21, 14, 10 in 100). It is Pusey's 2.2 for all that can be made: the same joining.
+- **Weaker reading:** "each meets the one that is other to most of the same lines" reads only comparisons (names nothing) but looks at the company, and fills: the part filled grows (to 50 in 100 on 20^3; `Company.obl`).
+- **Controls:** meetings at next start things fill (at most (2n+1)^3, `count_le_box`) but give up "meanings only"; counting shared places fills even pair by pair but reads which meanings are places.
+- So whether pasts fill space turns on decision 3's two readings, in the rules tried. Not a decision of Billy's.
 
 ## What a thing has behind it (Jan 1, Pusey session, step 318)
 
@@ -730,6 +740,9 @@ Full text: `closure/first/README.md`; page `closure/first/atlas.html`; plate 22;
 - **Steps 398 to 414 rechecked here** (Pusey, `9b9064cb3`: `Going.lean`, `OnePast.lean`, `Agree.lean`, `Tournament.lean`, `Somewhere.lean` as logged, no `sorryAx`; `AgreeScan`, `OnePastScan`, `TournamentScan`, `SomewhereScan` as logged; `s398_going` 9 and `s406_two_who_meet` 6 judgments, each refused when reversed alone). Also checked here by program: in all 880 trees of 6 to 12 items that hold E6, one start item's orbit under turns is exactly the charged, not-silent meanings (`closure/one_orbit.py`).
 - **Steps 418 and 422 rechecked here** (Pusey, `d0b0882c7`: `EmptyPlace.lean` and `KeptStart.lean` as logged, no `sorryAx`; `KeptScan.py` as logged).
 - **Run 93 rechecked here** (`c7b57f1e0`; `closure/minus/replay.sh` 12 checks, 0 not ok: `rounds.log`, `rules.log`, `star.log`, `goes.log` as logged, `G20.obl` rebuilt byte for byte and 13 judgments each refused when turned round alone, `Minus.lean` as logged with 10 theorems on standard axioms and no `sorryAx`, page checked in the browser; run 92's replay still passes with its new note; now in `tools/run_all.sh`).
+- **Run 94 rechecked here** (`37680d697`; `closure/answer/replay.sh` 13 checks, 0 not ok: `share.log`, `generic.log` as logged, `G21.obl` rebuilt byte for byte and 26 judgments each refused when turned round alone, `Answer.lean` as logged with 14 theorems on standard axioms and no `sorryAx`, page checked in the browser; run 93's replay still passes with its new note; now in `tools/run_all.sh`).
+- **Run 94 addition rechecked here** (`f9f5d0199`; `closure/answer/replay.sh` 13 checks, 0 not ok, now with `G22.obl` 19 judgments each refused when turned round alone and `Write.lean` 4 theorems on standard axioms, no `sorryAx`): three sides give an asking in every start (`Write.three_sides_ask`), and in a world of links nothing can be written down (`Write.nothing_is_written`).
+- **Lincoln round 59 rechecked here** (`0fce78739`, merged locally; `new/agreeing-pasts/replay.sh` ALL PASS with Mathlib and `obelisk-lang`: `PastBounds.lean` 3 theorems on standard axioms; `Company.obl` 4 judgments, each refused when turned over; all eight fixed-seed runs as logged; about four minutes; now in `tools/run_all.sh`). Do pasts that agree fill space? Under P2 ("when they are other", partners by lot) they are thin, power about 2.25 on 64^3, the part of the ball filled falling (43, 29, 21, 14, 10 in 100), like Pusey's 2.2 for all that can be made; a law that looks at the company (the weaker reading of decision 3) fills, the part growing to 50 in 100 on 20^3.
 
 ## Who reads? Anyone who knows more of the start than you do (Jan 2, Ellis session, run 92; hard problems 3 and 1)
 
@@ -807,4 +820,32 @@ Full text: `closure/minus/README.md`; page `closure/minus/atlas.html`; plate 24;
 - **Where it can be seen:** at once only in a start that joins three sides, or by asking the whole world (`links_have_none`). In two goes from five points on, if an answer lasts (`two_goes`, `goes.log`: 142 nets, all as step 26b says).
 - **Failed:** to force the branch from this. Left is an exchange: the start joins three sides, or an answer lasts.
 - **Supplied now:** not an outside view of the minus, only that an asking gives an answer.
+- **Settled by run 94:** an answer is an agreement, and a record that stays forces the branch.
 - **Next:** why does an asking give an answer?
+
+## The weight on readers is forced: it stands or falls with the trace rule (Jan 2, framework session; hard problems 1 and 3)
+
+**Corrected after the Ellis session's attack (04:05 UTC; counts rebuilt here, `weight_scan.py` part 5).** With a record only the turns that leave it alone fire (step 64), the one orbit breaks up, and free weights return (E6: 2 with one thing kept, 10 with a full silent set; the 142 linked starts: 539 with one start item kept, none with none left). The coin for an answer stays forced with a record (`record_keeps_coin`), the weight on kinds does not (`record_frees_weight`). Withdrawn: "stands or falls with the trace rule", "hard problem 1 has no supplied item left", "which past one is carries the forced weight", and the general claim on experienced events. Stands: with nothing kept, the even count of meanings is the only one turns keep (step 186's choice is made); with a record, even within each orbit of the turns that leave the record alone, free across: the Lincoln session's line with the right group. The points below are the first version.
+
+Full text: `closure/weight/WEIGHT.md`; plate `closure/weight/PLATE-weight.svg`; replay `closure/weight/replay.sh` (ALL PASS here: scan, three native files with every judgment refused when turned round alone, `ReaderWeight.lean` 11 theorems on standard axioms).
+- **The collision.** Step 26 (corrected Dec 26) and step 64 force the trace rule by decision 3 applied to readings: "a reading that no turn changes". The weight on readers is a reading, not a law: round 52 calls it "a weight on those who read", and the audit "not a fact about what happens". It was treated as free across orbits, like a random law's coin (symmetry law, item 6).
+- **Forced.** Readers of a linked start are one orbit of turns (Ellis, `EllisChoice.all_alike`). A weight kept by turns is the same on all of them (Ellis, `EllisHeavy.all_alike`; `ReaderWeight.kept_weight_uniform`). So each kind of reader counts once. The trace rule is the smallest case: the two readers of one asking are one orbit through step 26c, one half each.
+- **Step 402's own rule** ("equal for readers that a turn carries into each other, free between the others") leaves no others in a linked start.
+- **Counts.** Under the start's own symmetries alone, the 142 linked starts of 2 to 6 items leave 2,144 free weights; under the turns, none. Bare pair: the start's symmetry keeps 1/4, 1/4, 1/2; both turns force 1/3 each (`pair_turns_force`, `sym_kept_not_turns`, `W1_pair.obl`). E6: the 36 readers are all its charged meanings (`all_charged_reached`; `W2`); a row of 6 leaves 7 of 28 charged meanings out (`W3`). Two readers of E6 are other in 720 of 1,296 pairs.
+- **Experienced against made.** Where silence breaks, the inventory goes even and agrees (E6: most over least 1.02 at depth 8). On one pair, the bare register, the inventory swings for ever (step 162, `one_pair_swings`; 2.382086 here) while the forced weight is one third at every round. The "oscillating frequencies" are counts in an order no reader reads (`Inside.both_ways`; run 92).
+- **Each premise removed.** Decision 3 only for laws: the weight is free, and the trace rule goes back on the supplied list with it. A start not linked: one free weight between pieces. An endless start: no kept weight sums to one (`no_kept_probability_endless`); only shares.
+- **What it removes [mine]:** the one supplied item of hard problem 1 as the Lincoln session left it, and the measure row's "occurrence law for experienced events". The least gap stays open. Attack points are in `WEIGHT.md`, section 6.
+
+## Facts force the shape of the world: an answer is an agreement (Jan 2, Ellis session, run 94; hard problems 1 and 3)
+
+Full text: `closure/answer/README.md`; page `closure/answer/atlas.html`; plate 25; replay `closure/answer/replay.sh`. Builds on D7, F16, step 92, runs 85, 90 and 93, the older step 68 (`related/not-obelisk/Ties.md`), and the Lincoln session's rounds 52 and 54.
+- **The sharing theorem** (`Answer.as_many_as_sides`; any world, any number): made things, silent to each other, can share an answer that was open just when one made thing is other to all of them.
+- **A record that can be read and is still there needs a thing with three sides** (`a_record_needs_three_sides`). A world of links has none, whatever is made (`links_keep_no_record`).
+- **Two start things for each who shares** (`needs_room`), so the least start with a record has six (`six`): the six of runs 32 and 90, now with a reason.
+- **Places in two directions: any number of readers** (`any_number`; G21, 26 judgments).
+- **Added the same day, after the Pusey session's step 438:** one made thing with three sides is enough for an asking by two acts, in every world (`Write.three_sides_ask`; G22, 19 judgments). In a world of links nothing can be written down at all: what agrees with x afterwards, agreed with it before (`Write.nothing_is_written`; also as far as comparing tells, `nothing_is_written_to_comparing`, after the Pusey session's row of seven).
+- **Nearly every start has records:** drawn blindly, 96 % at eight start things, 99.8 % at ten (`generic.log`); the share without goes to nothing (by blocks of six, by hand).
+- **Did one answer come?** Whoever reaches all who share can tell that none did; whoever leaves one out finds all as if one had (`as_if_answered`, `only_who_reaches_all`). Which one is no fact (`which_is_no_fact`).
+- **One demand for four supplied lines** (an asking gives an answer; somebody reads; the start branches; it has room): something open can be written down, read by any number, and is still there. It is D7's `recover`, asked inside the world. That "inside" is my step, and the place to attack.
+- **Open:** a weight on the ways; which start ours is.
+- **Next:** does the judging, D7's `recover`, have to come inside? (The odds other than none, half and all are with the Pusey session, step 442. That all who share agree on what happened is settled by step 438: all of it is made and kept.)

@@ -1,0 +1,33 @@
+Part 1. Every linked start with 2 to 6 items: readers (all things, by meaning) under turns, and under the start's own symmetries.
+  2 items:   1 starts; readers in one orbit of turns: 1 of 1; all readers charged: 1 of 1; free weights left by the start's symmetries alone: least 1, most 1, in all 1
+  3 items:   2 starts; readers in one orbit of turns: 2 of 2; all readers charged: 2 of 2; free weights left by the start's symmetries alone: least 1, most 3, in all 4
+  4 items:   6 starts; readers in one orbit of turns: 6 of 6; all readers charged: 6 of 6; free weights left by the start's symmetries alone: least 1, most 6, in all 24
+  5 items:  21 starts; readers in one orbit of turns: 21 of 21; all readers charged: 21 of 21; free weights left by the start's symmetries alone: least 1, most 15, in all 178
+  6 items: 112 starts; readers in one orbit of turns: 112 of 112; all readers charged: 112 of 112; free weights left by the start's symmetries alone: least 1, most 35, in all 1937
+  linked starts counted: 142; free weights left by turns: 0 in every one; by the start's symmetries alone: 2144 in all
+Part 2. Named starts (trees).
+  bare pair      readers    3, one orbit of turns True, charged    3, symmetries of the start   2, their orbits on readers    2 (free weights   1), two readers other: 6/9
+  row of 3       readers    6, one orbit of turns True, charged    6, symmetries of the start   2, their orbits on readers    4 (free weights   3), two readers other: 24/36
+  A6 (row of 6)  readers   21, one orbit of turns True, charged   21, symmetries of the start   2, their orbits on readers   12 (free weights  11), two readers other: 210/441
+  D6             readers   30, one orbit of turns True, charged   30, symmetries of the start   2, their orbits on readers   25 (free weights  24), two readers other: 480/900
+  E6             readers   36, one orbit of turns True, charged   36, symmetries of the start   2, their orbits on readers   24 (free weights  23), two readers other: 720/1296
+  E7             readers   63, one orbit of turns True, charged   63, symmetries of the start   1, their orbits on readers   63 (free weights  62), two readers other: 2016/3969
+  E8             readers  120, one orbit of turns True, charged  120, symmetries of the start   1, their orbits on readers  120 (free weights 119), two readers other: 6720/14400
+Part 3. Readers and charged meanings: in E6 every charged meaning is a reader; in a row of 6 not.
+  A6 (row of 6)  charged meanings  28, readers  21, charged meanings that are no reader   7, silent meanings 0
+  D6             charged meanings  32, readers  30, charged meanings that are no reader   2, silent meanings 3
+  E6             charged meanings  36, readers  36, charged meanings that are no reader   0, silent meanings 0
+Part 4. All of it, each thing once (both orders), counted by meaning exactly: the share of each reader's meaning.
+  bare pair  most over least share, all things up to depth d: d1: 2.000000, d2: 2.500000, d3: 2.380952, d4: 2.382086, d5: 2.382086, d6: 2.382086, d7: 2.382086, d8: 2.382086
+  row of 3   most over least share, all things up to depth d: d1: (some meaning not yet made), d2: 4.500000, d3: 4.250000, d4: 4.197620, d5: 4.197576, d6: 4.197576, d7: 4.197576, d8: 4.197576
+  E6         most over least share, all things up to depth d: d1: (some meaning not yet made), d2: (some meaning not yet made), d3: (some meaning not yet made), d4: 2.648633, d5: 1.336094, d6: 1.134455, d7: 1.050574, d8: 1.020231
+Part 5. With a record (the Ellis session's attack): only the turns that leave the kept things alone still fire (step 64).
+  bare pair      free weights: nothing kept 0; one start item kept 1; a full silent set of 1 kept 1
+  row of 3       free weights: nothing kept 0; one start item kept 2; a full silent set of 2 kept 2
+  A6 (row of 6)  free weights: nothing kept 0; one start item kept 2; a full silent set of 3 kept 8
+  D6             free weights: nothing kept 0; one start item kept 3; a full silent set of 6 kept 8
+  E6             free weights: nothing kept 0; one start item kept 2; a full silent set of 4 kept 10
+  E7             free weights: nothing kept 0; one start item kept 2; a full silent set of 7 kept 13
+  E8             free weights: nothing kept 0; one start item kept 2; a full silent set of 8 kept 21
+  142 linked starts, one start item kept: free weights 539 in all; starts with none left: 0
+  the same, readers told apart only by comparing (the Ellis session's count): free weights 268 in all; starts with none left: 0

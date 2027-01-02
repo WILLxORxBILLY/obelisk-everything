@@ -252,11 +252,15 @@ out=$(OBL="$OBL" LEAN_BIN="$WORK/lean-4.15.0-linux/bin" MATHPROJ="$ML" bash "$FW
 report "closure/midnight/replay.sh (the midnight foundation: Force on a shared link)" $rc "$(echo "$out" | tail -1)"
 out=$(OBL="$OBL" LEAN_BIN="$WORK/lean-4.15.0-linux/bin" MATHPROJ="$ML" bash "$FW/closure/symmetry/replay.sh" 2>&1); rc=$?
 report "closure/symmetry/replay.sh (the symmetry law of selection)" $rc "$(echo "$out" | tail -1)"
+out=$(OBL="$OBL" LEAN_BIN="$WORK/lean-4.15.0-linux/bin" MATHPROJ="$ML" bash "$FW/closure/weight/replay.sh" 2>&1); rc=$?
+report "closure/weight/replay.sh (the weight on readers is forced: it stands or falls with the trace rule)" $rc "$(echo "$out" | tail -1)"
 MLP=$(cd "$ML" && lake env sh -c 'echo $LEAN_PATH' | tr ':' '\n' | sed "s|^\./\./|$ML/|; s|^\./|$ML/|" | paste -sd:)
 out=$(OBL="$OBL" LEAN="$WORK/lean-4.15.0-linux/bin/lean" MATHLIB_LEAN_PATH="$MLP" bash "$FW/../new/who-acts/replay.sh" 2>&1); rc=$?
 report "new/who-acts/replay.sh (Lincoln: who acts; the price of one act at a time)" $rc "$(echo "$out" | tail -1)"
 out=$(OBL="$OBL" LEAN="$WORK/lean-4.15.0-linux/bin/lean" bash "$FW/../new/start-fork/replay.sh" 2>&1); rc=$?
 report "new/start-fork/replay.sh (Lincoln: the start fork; E6 tells places from links)" $rc "$(echo "$out" | tail -1)"
+out=$(OBL="$OBL" LEAN="$WORK/lean-4.15.0-linux/bin/lean" MATHLIB_LEAN_PATH="$MLP" OPENBLAS_NUM_THREADS=1 bash "$FW/../new/agreeing-pasts/replay.sh" 2>&1); rc=$?
+report "new/agreeing-pasts/replay.sh (Lincoln round 59: do pasts that agree fill space? it turns on decision 3's two readings)" $rc "$(echo "$out" | tail -1)"
 out=$(OBL="$OBL" LEAN_BIN="$WORK/lean-4.15.0-linux/bin" MATHPROJ="$ML" bash "$FW/closure/forced/replay.sh" 2>&1); rc=$?
 report "closure/forced/replay.sh (Ellis run 87: one thing to tell round a ring; the laws)" $rc "$(echo "$out" | grep -c '^ok') ok lines"
 out=$(OBL="$OBL" LEAN_BIN="$WORK/lean-4.15.0-linux/bin" MATHPROJ="$ML" bash "$FW/closure/time/replay.sh" 2>&1); rc=$?
@@ -271,6 +275,8 @@ out=$(OBL="$OBL" LEAN_BIN="$WORK/lean-4.15.0-linux/bin" MATHPROJ="$ML" bash "$FW
 report "closure/who/replay.sh (Ellis run 92: nobody reads how a thing was made; a newcomer is a double)" $rc "$(echo "$out" | grep -c '^ok') ok lines"
 out=$(OBL="$OBL" LEAN_BIN="$WORK/lean-4.15.0-linux/bin" MATHPROJ="$ML" bash "$FW/closure/minus/replay.sh" 2>&1); rc=$?
 report "closure/minus/replay.sh (Ellis run 93: the minus of order is one bit, seen by asking; five rounds tell it)" $rc "$(echo "$out" | grep -c '^ok') ok lines"
+out=$(OBL="$OBL" LEAN_BIN="$WORK/lean-4.15.0-linux/bin" MATHPROJ="$ML" bash "$FW/closure/answer/replay.sh" 2>&1); rc=$?
+report "closure/answer/replay.sh (Ellis run 94: the sharing theorem; a record needs three sides)" $rc "$(echo "$out" | grep -c '^ok') ok lines"
 out=$(LEAN="$(command -v lean)" OBL="$OBL" bash "$FW/coherent-source/replay.sh" 2>&1); rc=$?
 report "coherent-source/replay.sh (step 232, Maldacena session)" $rc "$(echo "$out" | tail -1)"
 out=$(OBL="$OBL" bash "$FW/../new/primitive-closure/replay.sh" --no-browser 2>&1); rc=$?

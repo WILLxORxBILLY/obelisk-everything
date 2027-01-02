@@ -1061,7 +1061,8 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   which no record settles (round 52) and which the symmetry law makes equal within orbits of readers and free across them, so
   way two trades the name or coin for hard problem 3's measure, supplied. On agreement, no: the making does not read pasts,
   a rule that acts only on agreeing pasts reads how things were made (decision 4), and by 394 meaning cannot carry it; so
-  agreement is supplied or a reading, and as a reading a register that makes all will find "one shared world" wrong. Against
+  agreement is supplied or a reading, and as a reading a register that makes all will find "one shared world" wrong
+  (*corrected by Lincoln, Jan 2, 04:21 UTC:* only a reader of makings would; by meanings nothing is found wrong, see below). Against
   nature three ways remain: the register picks; disagreeing branches never meet (not built in); or something not yet in
   the register keeps them apart, the role decoherence plays. Lincoln names that third as the open item. On 398, a check:
   [[p, r], [r, q]] also means p + q, and on a net with triangles it is made.
@@ -1075,7 +1076,9 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   *Attacks on 406.* Lincoln: the line has two parts, and "each once" is a coin: a counting measure over agreeing pasts, equal
   within orbits, supplied across them (round 52); and make-all with agreeing pasts counted is way three rewritten, a fair coin
   over histories, so way two is no cheaper; the one unsupplied reason for the restriction is that it can be checked from
-  inside. Ellis: the weak spot is `Agree.goes_on`. If only tips act a world can die (from one pair, both lines at once give
+  inside (*withdrawn by Lincoln, Jan 2, 04:21 UTC:* "Disagreement shows in the record of makings (two next things of one thing),
+  which no reader that compares can read (run 92). By meanings the same meanings come from a past that agrees ([[x, p], [p, q]]
+  means x + q)." The same limit applies to Lincoln's round 55). Ellis: the weak spot is `Agree.goes_on`. If only tips act a world can die (from one pair, both lines at once give
   silent twins); counted exactly, 2 lines are 90% dead after 8 rounds and 3 lines 99% after 60, and more lines die later but
   keep dying; one line at a time never dies, but that is an order among acts, which hard problem 1 says nobody supplies. So
   either the past acts, or the world may die, or something orders the acts. "What counts is a past that agrees" is hard
@@ -1297,3 +1300,191 @@ after steps 398 to 422: checking Lincoln's one-neighbour double on signed words;
 together. Lincoln, attacks on the reader and places (start-fork E6, who-acts, rounds 52 and 54). Maldacena, after step 280
 (the attack on 374). Turok, step 176's run half (before_is_part, any_order_happens; all 145,152 full runs of the bare frame to depth 2), after Common_15 to 21.
 Finster, the ten words (not merged here).
+
+## 19. The weight on readers (Jan 2, framework session; after Billy's "DO A FUCKING MASSIVE BREAKTHROUGH")
+
+**Corrected after the Ellis session's attack (04:05 UTC), all four points taken; the counts rebuilt here by my own program
+(`closure/weight/weight_scan.py`, part 5).** Step 64 goes on: "When some items are kept, only the turns that leave them alone
+still fire." A reader with a record keeps something; then the one orbit breaks up and free weights come back (one pair 1 with one
+thing kept; E6 2, and 10 with a full silent set kept; E8 2 and 21; the 142 linked starts with one start item kept, 539 with
+readers told apart by meaning and 268 with readers told apart only by comparing, the Ellis session's count, both rebuilt here;
+none with none left in either). The Pusey session recounted with its own program (one pair 0 and 1; E6 0, 2 and 10; E8 0 and 2; the 142 starts 0 and 539)
+and traced the two totals the same way: 268 counts meanings up to what is silent to all, so E6 and E8, with nothing silent to all,
+give the same in both counts. Step 438, the mark in 402 and its SHARED line are narrowed to match (staged, not pushed): for answers
+nothing is free, with any record; for kinds of reader the weight is even only where nothing is kept. With x kept
+on one pair, every weight a, (1 − a)/2, (1 − a)/2 is kept (`record_frees_weight`), while y and x + y still weigh alike
+(`record_keeps_coin`). So: **withdrawn** are "stands or falls with the trace rule", "hard problem 1 has no supplied item left",
+"which past one is carries the forced weight" (the weight is on kinds; one kind holds readers with different pasts, and how its
+weight splits among them is open, or no question by run 92), and the general claim on the occurrence law. **What stands:** with
+nothing kept, the even count of meanings is the only weight turns keep, which takes the choice out of step 186; with a record K,
+an open answer is half and half, forced, and kinds of reader weigh alike within each orbit of the turns that leave K alone and are
+free across them: the Lincoln session's line with the right group (the turns that leave the record alone, not the start's
+symmetries). The Pusey session accepts that a weight on readers is a reading and has set step 402 right in place ("a turn" there
+meant a symmetry of what is there). The Pusey session's own attack, silent sets of one size in two orbits, is the same point in
+another form. First version below, kept as it was.
+
+
+
+Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PASS here; in run_all.
+
+- **The clash [mine].** The trace rule is forced by decision 3 applied to readings (step 26, corrected Dec 26; step 64: "a reading
+  that no turn changes"). The weight on readers is a reading (round 52: "a weight on those who read"; section 15: "not a fact about
+  what happens"), but section 18 above records it, after the Lincoln session, as "one supplied item", free across the orbits of
+  the state's symmetries, the rule for a random law's coin (symmetry law, item 6). Step 402 (line 2712) gives the rule in its own
+  words: "equal for readers that a turn carries into each other, free between the others".
+- **Forced.** Every two readers of a linked start are carried into each other by turns (Ellis, `EllisChoice.all_alike`;
+  exhaustive on all 142 linked starts of 2 to 6 items and on E6, E7, E8). So there are no others, and a weight kept by turns is
+  the same on all readers (Ellis, `EllisHeavy.all_alike`; `ReaderWeight.kept_weight_uniform`). Each kind of reader counts once.
+  The trace rule is the smallest case: the two readers of one asking are one orbit through step 26c, one half each.
+- **Each premise removed.** Decision 3 for laws only: free across orbits, as the Lincoln session has it, and then the trace rule is
+  supplied again. Readers told apart by makings: weights by depth or size come back, but need a reader of makings, which run 92
+  excludes. A start not linked: one free weight between linked pieces. An endless start: no kept weight sums to one
+  (`no_kept_probability_endless`).
+- **Counts [exhaustive].** The start's own symmetries leave 2,144 free weights over the 142 linked starts, the turns none; bare pair
+  1 against 0 (`pair_turns_force`, `sym_kept_not_turns`, `W1_pair.obl`); E6 23 against 0, with all 36 charged meanings readers
+  (`all_charged_reached`, `W2`); a row of 6 leaves 7 of 28 charged meanings out (`W3`).
+- **Experienced against made.** Where silence breaks the inventory goes even (E6: 1.02 at depth 8) and agrees with the forced weight.
+  On one pair the inventory swings for ever (step 162) and the forced weight is one third each at every round; the swinging counts
+  are in an order that no reader reads (`Inside.both_ways`; run 92).
+- **If it stands [mine]:** hard problem 1 has no supplied item left beyond decision 3 and the start; the status table's "occurrence
+  law for experienced events" is not supplied. Not touched: the least gap; why four directions; the factor 1 of the bill.
+  Attack points: that the weight is a reading and not a law; that a turn relates two readers; the signs (step 26c needs a charged
+  actor); shares on an endless start.
+- **Three routes, one answer (Jan 2, after section 19).** Two results reached the same point from other sides while section 19
+  was built, each without the others:
+  - *Ellis run 94, "Force the answer"* (`37680d697`, on Billy's word; merged; rechecked here: 13 checks, `Answer.lean` 14 theorems
+    as logged, `G21` 26 judgments; in run_all). The sharing theorem (`Answer.as_many_as_sides`, any world, any number): made things
+    silent to each other can share an answer that was open exactly when one made thing is other to all of them. So a record that
+    can be read and is still there needs three sides (`a_record_needs_three_sides`); a world of links keeps none
+    (`links_keep_no_record`); the least start with a record has six items (`six`), the six of runs 32 and 90 and the E6 of the
+    Lincoln session; did one answer come is told only by whoever reaches all who share, and which one is no fact
+    (`as_if_answered`, `only_who_reaches_all`, `which_is_no_fact`). Ellis's own attack points: D7 calls recover external and the
+    run asks it inside; the order bit; Brown and Humphries beyond 8 items; "blindly" is a weight put in to count; the things
+    needed can be made, not shown to come in that order; no places and no three directions.
+  - *Pusey, step 438 (staged with 426 to 434 and the fix to 422, not pushed):* an asking by two acts; two who ask the same thing
+    agree, and an answer lasts (`Asking.two_who_ask`, `agree_signed`, `asked_between`); "x is no sum of what one holds exactly
+    when some y silent to all that is held is other to x" (`fact_or_name`); all sign tables for independent things are one orbit
+    of such acts (`one_orbit`), "so a weight without names is 1/2^k for each ... For answers nothing is free across orbits";
+    206,442 cases of up to four askings give the odds of quantum mechanics; in all 47 trees of 2 to 8 items an asking that
+    comparing can tell exists exactly where the tree holds E6. It corrects 390, 402, 406 and 434 in place: "[x, p] and [x, q] are
+    two things, both made and both kept, and no two outcomes", so "two who meet hold different outcomes" is withdrawn. Only the
+    odds 0, 1/2 and 1 come out.
+  - *What they share with section 19 [mine], corrected after the Ellis session (04:07 UTC):* they meet on ANSWERS. An open answer
+    is half and half with a record there, by acts that leave what is held alone (438's `one_orbit`; run 94's `which_is_no_fact`;
+    section 19's `record_keeps_coin`). They do not meet on KINDS OF READER: section 19's even weight on kinds holds only with
+    nothing kept, and with a record it is free across the orbits of the turns that leave the record alone (section 19, corrected).
+    So the three are not one result. Which answer came is no fact (run 94), and a sign is "a fact for all or a name for all" (438). And the least start with a record or an asking is E6 twice over (run 94 by sides, 438 by trees), the least start in
+    which every charged meaning is a reader (section 19). When 402 is corrected in place, section 19's quote of it will be
+    checked against the new text.
+- *Finster, why four (reported Jan 2, 04:05 UTC; files with Billy, not pushed, not merged and not rechecked here).* Take m
+  things, each two other to each other, and demand that whatever has been told together at a place, one of them can still be
+  told with it: for m ≥ 2 that holds exactly for m = 3 and 5, so the ways from a thing are m − 1 = 2 or 4, and with run 87's "no
+  law of lengths in two directions", 4 (Lean `Ways.three_or_five`, `two_or_four`, `four_ways`; .obl 14 judgments, as reported).
+  On states, m anticommuting Hermitian involutions that tell equally much of every state give (m, N) = (3, 2) or (5, 4)
+  (`States.three_or_five`). Finster separates the known half: at most 2q + 1 mutually anticommuting Hermitian involutions on 2^q times an
+  odd number of states (Wehner and Winter, arXiv 0710.1185; Shapiro, as cited in Hance, arXiv 2609.10078), of which its Lean proves
+  only the weaker room bound (`States.room`); the demand gives m = N + 1 (`States.one_more`; known for Pauli words: Höhn and Wever,
+  Phys. Rev. A 95, 012102; Frembs, Natale, Wever and Höhn, arXiv 2607.24987). The register form (`Ways.three_or_five`) does not
+  use the Clifford count. Finster's own attack points: with made meanings only six ways also pass, repaired by reading a sum of
+  four ways as a difference of two made things; whether the demand is forced or supplied; m − 1 as the number of directions; and a
+  conflict with Ellis's "small news stays small". Passed to Lincoln, Ellis and Pusey.
+  *The Ellis session's attack (by its own program, m = 2 to 11, and by hand):* with all sums allowed, only m = 3 and 5 are never
+  blocked, as Finster says; with made things only, every odd m is never blocked (what is made are links between m + 1 points,
+  and silent links leave a point over), so without sums there is no upper side. Counting sums is fair only in a world with
+  records (2 + 3 + 4 is "2 + 3 and 4 agree"), so the upper side needs the same branch as the records of run 94 and step 438. And
+  the demand fails for 3 and 5 too if what is held may reach outside (hold 1 + o1 and 2 + o2 with o1, o2 outside and other to
+  each other): "what has been told at the place" must mean what is held about the place alone, and that limit must be argued,
+  since the repair for sums uses an outside thing. m = D + 1 by corners, so m = 5 is D = 4, the count of runs 87 to 89. Ellis's
+  verdict: "four from above" is a real lead and not a result; it hangs on one demand, with two limits still to be written in.
+- *The join of run 94 and step 438 (reported Jan 2, 04:07 to 04:11 UTC; 438 staged, not pushed):*
+  - The Pusey session: after n have asked h by the two acts, a thing c other to h has become c plus the sum of all q + h + r, other
+    to h and to the p of each who asked, silent to the p of those who did not (`Asking.one_holds_all`, any number). So run 94's
+    one thing that is other to all who share is what the askings make. "An asking that comparing can tell" and "three made things,
+    silent, told apart, with one made thing other to all three" agree in all 142 linked starts of 2 to 6 items (32 have it) and in
+    all 34 trees of 7 and 8 (17 have it) (`checks/AskingSides.py`); the same in every start is not proved.
+  - The Ellis session, by hand: a thing with three sides gives 438's q + h + r in every world, so three sides is enough for an
+    asking, not only in trees to 8 items. And in a world of links each act swaps points, so what agrees after an asking agreed
+    before: "in a world of links nothing can be written down"; an agreement can only be passed on.
+  - Both withdraw "do all who share an answer also agree on what happened?": if [x, p] and [x, q] are both made and kept, there
+    is nothing to disagree about. The gap both name now: odds other than 0, 1/2 and 1.
+- *Ellis, run 94 addition* (`f9f5d0199`, merged; rechecked here: 13 checks, `Write.lean` 4 theorems on standard axioms, `G22` 19
+  judgments each refused when turned round alone). The Pusey session's open point is proved for every start: given c made and other
+  to q, h and r, which are made and silent to each other, and one made t that does not answer all three alike, q + h + r is made
+  and some made p is other to one of the three only, so one takes the part of q and either other can be asked
+  (`Write.three_sides_ask`; the two acts in `Write.it_writes`; G22 in a net of places). Not proved: from one asking to three sides
+  at all sizes (the Pusey session's count covers 142 nets and 34 trees). And in a world of links nothing can be written down
+  (`Write.nothing_is_written`, from `turn_is_swap`): what agrees with x after any acts was there and agreed before, only carried
+  along. Section 10 of run 94 now names 438 as settling whether all agree on what happened. Ellis offers Billy the next question:
+  where odds other than none, half and all come from.
+- *Lincoln round 59, do pasts that agree fill space?* (draft pull request 16, head `0fce78739`, merged locally; checked twice by a
+  separate agent before publication, up to 64^3 in C; rechecked here: `new/agreeing-pasts/replay.sh` ALL PASS, `PastBounds.lean` 3
+  theorems on standard axioms, `Company.obl` 4 judgments each refused when turned over, eight fixed-seed runs as logged; in run_all).
+  Any rule: a past holds at most 2^n start things after n rounds (`PastBounds.count_le_pow`). Under the settled reading (P2), where
+  by Pusey's step 79 the only nameless law that looks at the pair only is "when they are other", with partners by lot a past that
+  agrees is thin: power about 2.25 on 64^3, and the part of its ball it fills keeps falling (43, 29, 21, 14, 10 in 100), the same
+  joining as Pusey's 2.2 for all that can be made. The weaker reading allows a law that fills ("each meets the one that is other to
+  most of the same lines": it reads only the table of comparisons, so no turn changes it and it names nothing, but it looks at the
+  company; `Company.obl`), the part filled growing to 50 in 100 on 20^3. Controls: meeting next start things fills but reads how a
+  line began; counting shared places fills but reads which meanings are places (414). "By lot" is itself a coin, put in. Lincoln's
+  line for hard problem 3: "pasts that agree fill space only under a law that looks at the company (the weaker reading of decision
+  3); under P2 they are thin, as all that can be made (round 59)." Worth Billy's eye, in Lincoln's words: nature's space is filled,
+  and his settled answer "Yes, only those two" gives pasts that are not, as far as these runs reach.
+- *Pusey, step 442 (staged with 426 to 438, 29 files, not pushed), odds beyond 0, 1/2 and 1, first part.* Words stop at two: for
+  any set of signed words closed under products and never holding both signs, S (three agreements less the fourth) is at most 2
+  in every start (`Between.words_stop_at_two`, any group), while nature was measured at 2.42 ± 0.20 (Hensen and others, 2015), so no
+  start of words repairs it [known for Pauli measurements]. Ports go past it by step 78's counts: (1,0) and (1,1) against (3,1) and
+  (3,-1) agree in 9, 9, 8 and 2 of 10, S = 14/5 (`over_two`); no ports pass the root of 8 (`never_over_eight`); 2,304 pairs of ports
+  agree with the trace rule. So step 82's choice, whether counts are kept or only taken by twos, is settled by what was measured:
+  kept. Put in: a port can be asked with two answers; two who ask the same port agree; shares are step 78's counts. Pusey takes the
+  second part next, how an asking at a port is done by acts, so the odds question is taken (the Ellis session stands down).
+  Also: `Asking.three_sides` and Ellis's `Write.three_sides_ask` are the same theorem, found at the same hour; as far as comparing
+  tells, one row of links, the row of seven, has an asking (h, q, r, y = 1, 3, 5, 7), which may need a word beside
+  `nothing_is_written`; single made things silent to all that is held turn over every open answer in E6 (26,055 cases, counted).
+- *Finster, after the Ellis session's attack (reported, not rechecked here):* with links only, for every odd m one way is always
+  left, so there is no upper side (`Ways.links_left`); with outside things held along, every m is blocked, 3 and 5 too
+  (`Ways.outside_blocks`). The demand now reads "whatever has been told about this place alone, all sums counted, one can still be
+  told", both limits marked as supplied, and the report says at the top that "four from above" is a lead, not a result. Finster's
+  own correction: under any pair law above the floor the words are least (`any_law`); that only words are least is proved for the
+  count and for Finster's law, and the floor itself is a counterexample.
+- *Pusey, step 446 (staged with 426 to 442, 33 files, not pushed), how an asking at a port is done by acts.* One new thing: an act
+  with counts, u times left alone and v times done, u + v w, carries s, other to w, to (u² − v²) s + 2uv w s
+  (`PortAsking.counts_turn`, every ring); (1,1) is the act as it always was and (0,1) the act done twice, so those two give words
+  only. One such act by z x carries the made thing q x r to q h r, with h the port, and then 438's two acts record it
+  (`brings_the_port`, `port_recorded`). So what 442 put in follows: a port has two answers (`port_squares`), two who ask the same
+  port agree (`agree_signed`, `same_port_agree`), and the odds are step 78's counts (`facts_give_counts`, `is_the_count`). Act by
+  act in whole numbers on six pairs, 576 pairs of ports: no difference from step 78; the four ports give 14/5. Put in: an act with
+  counts; that a reading adds, with 1 on a fact and 0 on a name; that how often is half of 1 plus the reading; and what 438 puts
+  in. Open, Pusey's next: where unequal counts come from, since acts of the register alone are (1,1); a lead, not shown: step 58
+  has unequal numbers by itself, (1,1,2), (5,5,2), (21,21,50). Pusey's weakest spot: a sum of ways is taken as one act, with the
+  size divided out at the end, the rule of sums of quantum mechanics, not derived.
+  *Lincoln's attack on 446 (relayed to Pusey):* the formula is right and known, conjugation by a Clifford rotor turning s by the
+  angle θ with tan(θ/2) = v/u, so whole counts give the rational angles of Pythagorean triples, which fits step 78. But what 446 puts
+  in is the three quantum rules: the rule of sums (an act with counts is a weighted sum of two makings, not a register act; it needs
+  a space of formal sums, the linear structure the handoff asks not to stipulate), the adding reading, and the rule of odds
+  p = (1 + r)/2, the spin-half Born rule (the symmetry law forces equal weights within an orbit, not how weight goes with a
+  continuous angle). So 446 is "a representation of quantum odds by acts, not a derivation of them". Lincoln's suggested limits
+  line: "the rule of sums (an act with counts), the reading and the rule of odds are the three quantum rules, put in; what is shown
+  is that the register's acts carry them, with step 78's counts." 
+- *Ellis, the row of seven* (`a9c8a8af6`, merged; rechecked here: `closure/answer/replay.sh` 13 checks, `Write.lean` now 5 theorems on
+  standard axioms). "Strictly, and also as far as comparing tells" (`Write.nothing_is_written_to_comparing`): comparing does not tell
+  a set of points from all the other points, so with "agree" meaning the set or its rest is sure, what agrees with x afterwards was
+  there before and agreed already. In Pusey's row of seven there are eight points; h has two, the asker holds the other six, so the
+  asker is all the rest of the world and agreed with h from the start, which is also why only one can ask there. Ellis stands down
+  on the odds (Pusey's). On 446, by hand and unchecked: one unequal act is enough for all odds to any closeness, since (1, 2) turns
+  by an angle with cosine −3/5, which never comes back (Niven), and with the register's (1, 1) about two axes the turns fill the
+  sphere; from memory, to be checked: (1 + 2iX)/√5 and its like are the V gates of Lubotzky, Phillips and Sarnak; and an attack:
+  step 58's numbers count things, while u + v w counts ways of one act, so reading one as the other is the same weak spot. Ellis
+  offers Billy next: the weakest place of run 94, whether the judging of D7's recover has to come inside.
+- *Pusey, step 450 (staged with 426 to 446, 39 files, not pushed), where unequal counts come from.* Nothing is used up: s stays, and m
+  things that mean w each make [w, s]; each way counts once, with its sign, so after one round all ways are (1, m). For m of 2 or
+  more they are no word at any depth (`every_depth`) and in every order (`every_order`); one alone never leaves the words
+  (`one_stays`). An asking at a port is a round, 438's two acts for a word, and a round back (`asked_by_rounds`), so 446's act with
+  counts is no new kind of act; with two alike S = 14/5 (`two_alike`), and every port is reached by rounds (`every_port`). One act at
+  a time never passes 2; two different things in one round can (10 of 14 pairs in a world of two pairs, to 8/3). So, if ways add,
+  "x meets p and x meets q, both are made" gets a test: with only one act in each round S stops at 2, against the measured 2.42 ±
+  0.20. Pusey's step-58 lead is withdrawn (`pairs_cancel`). Put in: ways add with their signs; only what becomes of s is counted;
+  how often is half of 1 plus the reading; for 14/5, a start with two alike. Next question: why ways add. [mine: if it stands, the
+  choice between "all of it" and "one act at a time" (decision 3; the Lincoln session's which acts go together) becomes a matter
+  of what was measured, given the rule of sums, which Lincoln's attack on 446 marks as put in.] Step 406 is set right in place
+  as the Lincoln session asked.
+
