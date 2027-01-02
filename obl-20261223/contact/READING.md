@@ -1,6 +1,6 @@
 # A root reads the sign on the actual square
 
-Agent-written, 2027-01-01, revised on 2027-01-02 after each of six rounds of independent reviews. DERIVATION step 38. Follows steps 35 (`CONTACT.md` §7), 36 (`SQUARE.md`) and 37 (`REALTURNS.md`).
+Agent-written, 2027-01-01, revised on 2027-01-02 after each of seven rounds of independent reviews. DERIVATION step 38. Follows steps 35 (`CONTACT.md` §7), 36 (`SQUARE.md`) and 37 (`REALTURNS.md`).
 
 ## What is shown
 
@@ -52,9 +52,11 @@ python3 -I obl/check.py                                    # runs it, each claim
 
 ## What the checks do not cover
 
-192 of the 469 claims hold whatever the words are, given the program's text: the silence claims of q39, q35, xg, zg, ug, yg, wg and d32; the silence and square claims of the ten protocol quotients, sd's among them; and t32 and u against e5. The reading's content is its sign, which the text ties to x's square and the x–z comparison, both claimed earlier. No claim fixes a word's sign. The conjugating word is tied to the receipt by its row, not by the words' values alone.
+192 of the 469 claims hold whatever the words are, given the program's text, with the phase words i1, mi1 and the inline i as written (148 if i1 and mi1 are free too, as SQUARE.md counts): the silence claims of q39, q35, xg, zg, ug, yg, wg and d32; the silence and square claims of the ten protocol quotients, sd's among them; and t32 and u against e5. The reading's content is its sign, which the text ties to x's square and the x–z comparison, both claimed earlier. No claim fixes the sign of a chart word (axis, probe, grade or question word); the signs of i1, mi1 and the protocol's words are fixed, through the ten quotients' sign claims. The conjugating word is tied to the receipt by its row, not by the words' values alone.
 
 ## Review
+
+**Jan 2, eighth round** (two reviews of b9af7141): the section "What the checks do not cover" was added, and the sweep is marked as a reviewer's, not saved here. (Ninth round: its count basis and the sign statement were made exact.)
 
 **Jan 2, seventh round** (two reviews of bc00ef2a): a reviewer's sweep of 307,125 single edits of 57 (its script is not saved here) accepted only sign, phase and equivalent-basis changes. The question-word pins turned out to add nothing; root()'s row check is what catches a wrong conjugating word, and the docs now say so. Some claims (the quotients q39, q35, xg, zg) check the program's own text and cannot fail.
 

@@ -33,8 +33,8 @@ if len(probes) != 10 or 'sd' not in exact: raise SystemExit('emit_realreading: 5
 out += ['# the spare wire is reserved (these claims are not 57\'s): sX and sZ are X and Z of the spare wire; i1 is other to both,',
         '# silent to the ten probes, squares to -1 and has sign 0, so i1 is +J of the spare wire (mi1 likewise -J); every word',
         '# carried over from 57 commutes with i1, so none has X alone or Z alone on the spare wire; every exact scalar of 57 commutes',
-        '# with sX and sZ (this catches an extra factor put into those lines; the scalar value itself rests on 57\'s sign and square',
-        '# claims)']
+        '# with sX and sZ (these repeat what the i1 and mi1 pins force; kept as explicit statements; the scalar value itself rests',
+        '# on 57\'s sign claims)']
 out += ['word sX = word("IIIIIX")', 'word sZ = word("IIIIIZ")', cl(comm('sX', 'sZ'), 1)]
 for j, sg in (('i1', 0), ('mi1', 1)):
     out += [cl(comm(j, 'sX'), 1), cl(comm(j, 'sZ'), 1), cl(f'enact(enact({j}, {j}), "sign")', 1), cl(f'enact({j}, "sign")', sg)]

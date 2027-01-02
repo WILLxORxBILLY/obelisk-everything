@@ -16,9 +16,11 @@
 #    line checks i1's pins, one claim with i1 (value 0) for every word of 57 other than i1, and sd against sX; no phase i and
 #    no Y in any word;
 #  5 contact/realify.py refuses what it cannot carry: `dual` (also written with an escape), a word with several arguments,
-#    and a word whose argument is not one quoted literal; it reads the program by the compiler's tokens, so spaces and comments
-#    inside a word call are carried as the compiler reads them (checked by the compiler on three crafted programs, both
-#    orientations); it refuses a character the compiler does not read; it accepts all 58 programs.
+#    a word whose argument is not one quoted literal, a carriage return and a vertical tab, each tested as a full program
+#    with realify's own message, the same program without the offending part being carried; it reads the program by the
+#    compiler's tokens, so spaces and all three kinds of comment around and inside a word call are carried as the compiler
+#    reads them (the compiler compares every named word of six crafted programs with the map's image, both orientations);
+#    it accepts all 58 programs. (Other characters the compiler does not read make the compiler refuse the program.)
 import itertools, json, os, re, shutil, subprocess, sys, tempfile
 B = sys.argv[1]; HERE = os.path.dirname(os.path.abspath(__file__)); OBL = os.path.join(HERE, '..', 'obl')
 LIT = re.compile(r'word\("([^"]*)"\)')
@@ -125,7 +127,7 @@ try:
     r58 = open(os.path.join(OBL, '58-RealReading.obl')).read().split('\n'); k58 = next(i for i, l in enumerate(r58) if not l.startswith('#'))
     mark = next(i for i, l in enumerate(r58) if l.startswith('# the spare wire is reserved'))
     ok4 = [l.replace('model RealReading {', 'model Reading {') for l in r58[k58:mark]] == [mapped(l, real_word) for l in src[k:]][:mark - k58]
-    ok4 &= len(src[k:]) - (mark - k58) <= 1
+    ok4 &= src[k:][mark - k58:] in ([], [''])
     names57 = [m.group(1) for m in (re.match(r'word (\w+) = ', l) for l in src) if m]
     tail = [l for l in r58[mark:] if l.startswith('prove')]
     withi1 = [m.group(1) for m in (re.fullmatch(r'prove force\(zero, 0, \[enact\(enact\(enact\((\w+), i1\), enact\(enact\(i1, \1\), "inv"\)\), "sign"\)\], 0\)', l) for l in tail) if m]
@@ -135,18 +137,30 @@ try:
              'word sX = word("IIIIIX")', 'word sZ = word("IIIIIZ")',
              'prove force(zero, 0, [enact(enact(enact(sd, sX), enact(enact(sX, sd), "inv")), "sign")], 0)']
     ok4 &= all(p_ in r58 for p_ in pins)
-    ok4 &= not any(re.match(r'(-?i)', m) for m in LIT.findall('\n'.join(r58))) and 'Y' not in ''.join(LIT.findall('\n'.join(r58)))
+    strs = re.findall(r'"([^"]*)"', '\n'.join(r58))   # every string of 58, spaced literals too
+    ok4 &= not any(re.fullmatch(r'(-?i)[IXZJY]+|-?[IXZJ]*Y[IXZJY]*', m) for m in strs)
     print('4 58-RealReading.obl is 57-Reading\'s real image line for line, then i1\'s pins, one claim with i1 (value 0) for every word',
           'of 57, and sd against sX; no phase i, no Y:', ok4)
     RF = os.path.join(HERE, '..', 'contact', 'realify.py')
     def refuses(text):
         p = os.path.join(tmp, 'r.obl'); open(p, 'w').write(text)
         return subprocess.run([sys.executable, '-I', RF, p], capture_output=True).returncode != 0
-    ok5 = all(refuses(t_) for t_ in ('word a = enact(word("X"), "dual")\n', 'read q = "du\\al"\n', 'word a = word("X", "iZ")\n', 'word a = word(b)\n',
-                                     'word a = word("X", enact(b, c))\n', 'word a = word()\n', 'word a = word(enact)\n'))
+    HEAD_ = 'model T { case 1 }\nread zero = [0]\nword b = word("X")\nword c = word("Z")\n'
+    TAIL_ = 'prove force(zero, 0, [enact(enact(b, b), "sign")], 0)\n'
+    bad_ = ['word a = enact(word("X"), "dual")\n', 'word a = word("X", "iZ")\n', 'word a = word("X", enact(b, c))\n',
+            'word a = word(b)\n', 'word a = enact(word("iX"), word("Y") # note\r, word("Z")\n)\n', 'word a = word\x0b("iX")\n']
+    def refuses_msg(text):
+        p = os.path.join(tmp, 'r.obl'); open(p, 'w', newline='').write(text)
+        r = subprocess.run([sys.executable, '-I', RF, p], capture_output=True)
+        return r.returncode != 0 and b'realify:' in r.stderr + r.stdout
+    ok5 = all(refuses_msg(HEAD_ + b_ + TAIL_) for b_ in bad_) and not refuses_msg(HEAD_ + 'word a = word("iX")\n' + TAIL_)
+    ok5 &= refuses_msg(HEAD_ + 'read q = "du\\al"\n' + TAIL_)
     crafted = ['model T { case 1 }\nread zero = [0]\nword a = word( "iX")\nword b = word ("Y" )\nprove force(zero, 0, [enact(a, "sign")], 0)\n',
                'model T { case 1 }\nread zero = [0]\nword a = word/**/("iX")\nprove force(zero, 0, [enact(a, "sign")], 0)\n',
-               'model T { case 1 }\nread zero = [0]\nword d = word("Z")\nword a = word #\n( # word(\n"iX") word b = enact(d,\nd)\nprove force(zero, 0, [enact(a, "sign")], 0)\n']
+               'model T { case 1 }\nread zero = [0]\nword d = word("Z")\nword a = word #\n( # word(\n"iX") word b = enact(d,\nd)\nprove force(zero, 0, [enact(a, "sign")], 0)\n',
+               'model T { case 1 }\nread zero = [0]\n# a "quote\nword a = word("iX")\n# end"\nprove force(zero, 0, [enact(a, "sign")], 0)\n',
+               'model T { case 1 }\nread zero = [0]\n// a "quote\nword a = word("iX")\n// end"\nprove force(zero, 0, [enact(a, "sign")], 0)\n',
+               'model T { case 1 }\nread zero = [0]\n/* a "quote */ word a = word("iX") /* end" */\nprove force(zero, 0, [enact(a, "sign")], 0)\n']
     for c_ in crafted:   # comments and spaces inside a word call: carried as the compiler reads it
         for o_ in (1, -1):
             p_ = os.path.join(tmp, 's.obl'); open(p_, 'w').write(c_)
@@ -154,6 +168,6 @@ try:
             ok5 &= r_.returncode == 0 and image_ok(c_, r_.stdout, o_)
     ok5 &= refuses('word a = word\x0b("iX")\n')   # a character the compiler does not read
     ok5 &= not any(refuses(open(os.path.join(OBL, f)).read()) for f in os.listdir(OBL) if f.endswith('.obl'))
-    print('5 realify.py refuses dual (also escaped), several-argument and non-literal words and unread characters; carries spaces and comments inside word calls as the compiler reads them; accepts all 58 programs:', ok5)
+    print('5 realify.py refuses dual (also escaped), several-argument and non-literal words, carriage returns and vertical tabs, as full programs with its own message; carries spaces and #, // and /* */ comments as the compiler reads them (every named word compared); accepts all 58 programs:', ok5)
 finally:
     shutil.rmtree(tmp, ignore_errors=True)

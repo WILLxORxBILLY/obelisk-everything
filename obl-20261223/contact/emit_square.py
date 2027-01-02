@@ -3,8 +3,8 @@
 fixtures in .obl's words. Own code, self-contained. Each chart (rank-eight J8 and rank-six J6 of Origin Report 57; J8 is
 also Blueprint 16's cube chart) is carried to words by a basis change that keeps the comparison (checks/square_checks.py,
 line 1). The program first claims every comparison of the chart's axis words, so the words have the chart's comparisons
-(that the chart is Report 57's rests on the literal, which the emitter checks against the cube chart at rank eight, and
-against R's rank-six tables at rank six); then it builds each receipt as a product of axis words, so every hit, turn and table
+(that the chart is Report 57's rests on the literal, which the emitter checks against the cube chart at rank eight; at rank
+six its checks together leave J6 and 15 other charts); then it builds each receipt as a product of axis words, so every hit, turn and table
 is computed and claimed.
 Run: python3 -I emit_square.py > ../obl/56-Square.obl"""
 import itertools

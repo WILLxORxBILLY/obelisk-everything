@@ -1,6 +1,6 @@
 # The actual fixtures, read with step 35
 
-Agent-written, 2027-01-01, revised after each of eight rounds of independent reviews (sections "Review"). DERIVATION step 36. Language lane, branch `claude/obl-language-walkthrough`.
+Agent-written, 2027-01-01, revised after several rounds of independent reviews (sections "Review"; the J6 wording of the third-round section was corrected in the eighth round).
 
 ## The question
 
@@ -92,11 +92,11 @@ The plate is `contact/plate-5-square.svg`.
 
 ## Review (Jan 2, sixth to eighth rounds)
 
-The generator now pins by their rows, against all eight axis words, the lines alR, alS, alR2, alS2 and the fusion cd, and R at rank six; it checks the whole probe table and J6's entries, and counts two claim groups (the probe table and the axis comparisons) and the fixed list of R's charges. After the seventh round (two reviews of bc00ef2a), the PairFold receipts' pins were dropped: they compared axis words with themselves or repeated chart claims. 56 has 418 claims.
+The generator now pins by their rows, against all eight axis words, the lines alR, alS, alR2, alS2 and the fusion cd, and R at rank six (against the six rank-six axis words); it checks the whole probe table and J6's entries, and counts two claim groups (the probe table and the axis comparisons) and the fixed list of R's charges. After the seventh round (two reviews of bc00ef2a), the PairFold receipts' pins were dropped: they compared axis words with themselves or repeated chart claims. 56 has 418 claims.
 
 **What the checks do not cover** (seventh and eighth rounds).
 - Each of the 94 independence products is held by one claim, which shows it is not a scalar; a different word that is other to the same probe would pass in its place.
-- 62 of the 418 claims hold for any values of the literal words: the scalar tests of aback, bback, ad39, ad68, ad32, au32d, bd39 and bd58, the squares of ad32 and au32d, and alS and alS2 against ae6. So "back at 7", "grade N up to a phase" and "a scalar of square +1" follow from grade arithmetic, whatever the chart is. (In 57, 148 of 469 claims are of this kind; in 58, 129 of 592.)
+- 62 of the 418 claims hold for any values of the named literal words (the inline phase i as written; 48 if it is free too): the scalar tests of aback, bback, ad39, ad68, ad32, au32d, bd39 and bd58, the squares of ad32 and au32d, and alS and alS2 against ae6. So "back at 7", "grade N up to a phase" and "a scalar of square +1" follow from grade arithmetic, whatever the chart is. (In 57, 148 of 469 claims are of this kind; in 58, 129 of 592.)
 - No claim fixes any word's sign: every result is meant to hold for every choice of signs. 127 of the 162 words could also take a factor i; only the words whose squares are claimed are fixed there.
 - A generator edit can still drop an uncounted claim group. `check.py`'s byte-for-byte comparison and the saved receipts catch that only when the program is not regenerated; after a regeneration with `--write`, only the git diff shows it.
 
@@ -107,7 +107,7 @@ Two independent reviews of the third version (e751ea6e) found these, and all are
 - "With real turns only the actual hit R carries the sign" was too broad. It is the silent pair's plane that fails; Report 20's all-one choice works in 32 of the 64 real structures. The K9 row now credits Report 20's rank-six all-one pair.
 - R's route works where R's own turn is live (32 of 64), not in "all" structures by choice of the 32.
 - The sources now say that R's own turn is outside Report 58's interface, and that Report 20's r = 36 is built from R's own 35.
-- The generator's docstring and its comment still said "the fixture is the actual chart"; fixed. `check.py` re-runs the generators and compares them with the programs. J6 rests on the literal: the generator checks that it is symmetric, zero on the diagonal and nondegenerate, and its rank-six checks together (the square, Report 20's pair, R's tables, and the parities of 10, 48 and 58) exclude every single symmetric change of it; 15 other charts pass them all, and R's tables alone admit 448.
+- The generator's docstring and its comment still said "the fixture is the actual chart"; fixed. `check.py` re-runs the generators and compares them with the programs. J6 rests on the literal: the generator checks that it is symmetric, zero on the diagonal and nondegenerate, and its rank-six checks together (the square, Report 20's pair, R's tables, and the parities of 10, 48 and 58) exclude every single symmetric change of it; 15 other charts pass them all, and R's tables alone admit 447 others.
 
 ## Review (Jan 2, second round)
 

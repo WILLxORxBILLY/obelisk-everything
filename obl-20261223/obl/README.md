@@ -675,7 +675,7 @@ Step 35's port count applied to the actual receipts (`../checks/Square.lean`, 11
 
 ## Every signed program in real words (step 39)
 
-The shared i (above) makes `word`'s i into J on one shared i-wire. `../contact/realify.py` applies that to any program without `dual`: each power of i goes to J on one more wire. All 11 programs with signed words, 2,714 claims, hold in their real images, also with i flipped to −J (as "Against the record" found for counts). Dropping the spare J makes 55 claims fail. `58-RealReading` is the real root reading. With the i-wire, for each even g the odd actor J g has a live real turn, g's own turn staying dead (`../checks/SparePair.lean`, 7 theorems; `../checks/realify_checks.py`; `../contact/SPAREPAIR.md`).
+The shared i (above) makes `word`'s i into J on one shared i-wire. `../contact/realify.py` applies that to any program without `dual`: each power of i goes to J on one more wire. All 11 programs with signed words other than 58 (which is already real), 2,714 claims, hold in their real images, also with i flipped to −J (as "Against the record" found for counts). Dropping the spare J makes 55 claims fail. `58-RealReading` is the real root reading. With the i-wire, for each even g the odd actor J g has a live real turn, g's own turn staying dead (`../checks/SparePair.lean`, 7 theorems; `../checks/realify_checks.py`; `../contact/SPAREPAIR.md`).
 
 ## What could not be written in .obl
 

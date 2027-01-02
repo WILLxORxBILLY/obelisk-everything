@@ -1,6 +1,6 @@
 # Replay of the core-concordance fixture with the original Rust compiler and Lean
 
-Agent-written, 2027-01-02, revised the same day after two independent reviews (section "Review"). Language lane, branch `claude/obl-language-walkthrough`.
+Agent-written, 2027-01-02, revised the same day after several rounds of independent reviews (section "Review"). Language lane, branch `claude/obl-language-walkthrough`.
 
 ## Why
 
@@ -15,7 +15,7 @@ The joint board (`new/joint-acquisition-frontier/CORE-CONCORDANCE-PRIORITY-20270
 
 ## Three semantic disagreements, and why the rewrites keep the meaning
 
-The original compiler refuses Concordance.obl as written, on three forms. Each form is accepted by the archived Python evaluator (`algorithm-20261223/checks/obl_eval2.py` at e5cac119), and each is refused by the Rust checker. The dictionary (`fundamental-9d56c052/DICTIONARY.md`) does not say "one model per file"; its `enact` signature lists three slots but states no limit. The limits come from the Rust checker. What shows that the rewrites keep the meaning is the evaluator's own code, which agrees with each rewrite:
+The original compiler refuses Concordance.obl as written, on three forms. Each form is accepted by the archived Python evaluator (`algorithm-20261223/checks/obl_eval2.py` at e5cac119), and each is refused by the Rust checker. The dictionary (`fundamental-9d56c052/DICTIONARY.md`) does not say "one model per file"; its `enact` signature has three slots, as the Rust checker does; it does not say what more arguments would mean. The evaluator's reading of more arguments goes beyond it. What shows that the rewrites keep the meaning is the evaluator's own code, which agrees with each rewrite:
 
 1. **Several `model` statements in one file.** The Rust parser allows one model per program. The dictionary's `model` "isolates carrier, port set, ordered cases, and declared laws; forbids implicit cross-model casts". The evaluator does not reset names at `model` (about line 355). So splitting is safe only because each scope, run alone by the compiler, has no undefined name. The compiler checks that directly.
 2. **`enact` with more than three arguments** (263 lines, with 4, 6 or 8 arguments, in the scope Literal_words). The Rust checker takes 1 to 3 arguments. The evaluator reads an n-argument `enact` as the ordered product (from about line 55), and PROOF.md §2 means that product. So each one is written as nested `enact`.
@@ -79,3 +79,4 @@ The Lean chunking is described above. It is not automated here, because the inpu
 - "Recomputes §1 to §3" now says "the numbers of".
 - Aside, the fixture's own issue: PROOF.md's pinned evaluator SHA (778bc817…) matches none of the three committed versions of obl_eval2.py, and PROOF.md exists at 5126de60 but not at 98bd9bd4.
 
+**Jan 2, later rounds**: the replay script now reads the ten cases from the pinned file, counts only lines that change (263), and its header cites the evaluator's reading (fifth to seventh rounds); the dictionary wording was corrected (eighth and ninth rounds).

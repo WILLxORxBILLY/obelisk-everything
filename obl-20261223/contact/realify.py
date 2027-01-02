@@ -48,9 +48,12 @@ def tokens(text):
     return out
 
 def realify(text, orient=1):
-    """carries every word("literal") call, found by tokens as the compiler finds it; refuses `dual`, backslashes, and any word
-    call whose argument is not exactly one literal"""
+    """carries every word("literal") call, found by tokens as the compiler finds it; refuses `dual`, backslashes, carriage
+    returns, control characters, and any word call that is not exactly word( one literal ) in the forms it models (it also
+    refuses some forms the compiler reads, such as word("iX",) or "iiX"); other characters the compiler does not read make
+    the compiler refuse the program"""
     if '\\' in text: raise SystemExit('realify: a backslash in the program (an escape could hide dual or a phase)')
+    if '\r' in text: raise SystemExit('realify: a carriage return (the compiler reads it as a space, so it does not end a comment)')
     T = tokens(text); val = lambda t: text[t[1]:t[2]]
     if any(t[0] == 'str' and val(t) == '"dual"' for t in T): raise SystemExit('realify: the program uses dual, which the map does not keep')
     edits = []
@@ -63,4 +66,4 @@ def realify(text, orient=1):
     return text
 
 if __name__ == '__main__':
-    sys.stdout.write(realify(open(sys.argv[1]).read(), int(sys.argv[2]) if len(sys.argv) > 2 else 1))
+    sys.stdout.write(realify(open(sys.argv[1], newline='').read(), int(sys.argv[2]) if len(sys.argv) > 2 else 1))
