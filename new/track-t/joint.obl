@@ -1,0 +1,15 @@
+model Joint { case [emptycase,inside,outside,paired] }
+read neg = [0,1,0,0]
+read pos = [0,0,1,0]
+read meter = [0,0,1,1]
+read ebit = [0,0,1,1]
+read ibit = [0,1,0,1]
+refute covers([neg,pos],ebit)
+refute covers([neg,pos],ibit)
+prove covers([neg,pos],other(ebit,ibit))
+refute derive([neg,pos],change(ebit,ibit))
+prove covers([neg,pos,meter],ibit)
+prove derive([neg,pos,meter],ibit)
+prove covers([neg,pos,meter],ebit)
+prove force(neg,1,ibit,1)
+prove force(pos,1,ebit,1)

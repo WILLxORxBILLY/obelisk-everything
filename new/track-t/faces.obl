@@ -1,0 +1,21 @@
+model TrackT { case [zero,split,mode,bothcases] }
+read first = [0, 0, 0, 0]
+read bad = [0, 1, 0, 1]
+read lo = [0, 1, 0, 1]
+read hi = [0, 0, 1, 1]
+read extra = [0, 0, 1, 1]
+read alpha = [0, 0, 1, 1]
+read beta = [0, 1, 0, 1]
+refute covers([first],beta)
+prove covers([bad],beta)
+refute covers([first,bad],alpha)
+refute derive([bad],alpha)
+prove force(bad,0,alpha,"free")
+prove force(bad,1,alpha,"free")
+prove covers([bad,extra],alpha)
+prove derive([bad,extra],other(alpha,beta))
+prove covers([lo,hi],alpha)
+prove covers([lo,hi],beta)
+refute covers([lo],alpha)
+refute covers([hi],beta)
+prove derive([lo,hi],change(alpha,beta))
