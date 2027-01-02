@@ -984,9 +984,9 @@ An answer to step 288 (the Maldacena session): why does an opposite pair count m
 For hard problem 1.
 - **In a start without rounds all orders are one motion,** seen with other names, if each start thing acts once in each beat (`checks/OneMotion.lean`, any size). The names are changed by acts of the start things.
 - **Each beat is a turn.** So such a world has quantum motion by itself, and nobody picks.
-- **With one start thing doubled** it leaves the words by itself and is never just as it was.
+- **Corrected (step 474):** by this rule a world stays with words, also with a start thing doubled.
 - **Put in:** each start thing acts once in each beat, one after the other. No rounds.
-- **Open:** why once each. And starts with rounds, where the order is more than a name.
+- **Why once each, and starts with rounds:** step 470.
 ## Time is the way between sure and open (Jan 2, Ellis session, run 98; hard problem 3)
 
 Full text: `closure/corner/README.md`; page `closure/corner/atlas.html`; plate 29; replay `closure/corner/replay.sh`. Builds on runs 87 to 97, steps 27, 160 and 170, the Finster session's twins and light-like ways, and the Lincoln session's proof that no corner of the four is singled out (told to me).
@@ -996,3 +996,22 @@ Full text: `closure/corner/README.md`; page `closure/corner/atlas.html`; plate 2
 - **The minus** does not come from counting (`counting_is_flat`, as steps 160 and 170). It comes from: no share below nothing (`shares_make_a_cone`), or news that stays small (`marked_is_time`, run 88), or light-like links to the sure corner (`light_ways`, Finster). Not shown: that these speak of one length.
 - **Read into it:** ways are directions (attack this first); the record is full; a ground for the sign.
 - **Next:** why is there one time for all?
+
+## One fact for each ring (Jan 2, Pusey session, step 470)
+
+For hard problem 1, and for "Force the time".
+- **Of the order of acting only one number for each ring is a fact:** steps forward less steps back (`checks/RingOrder.lean`). Without a ring before and after is a name.
+- **No beats and no clock for all:** it is enough that two that are other take turns. 200 runs gave the motion of the beats (`checks/RingOrderScan.py`).
+- **Acting twice in a row is a change of names** (`twice_is_names`). For two things alone that forces the turns.
+- **Same shape as step 236:** one bit more around a cycle, none without. That they are one is not shown.
+- **Open:** why take turns where a thing is other to several. And which start things are the ones that act.
+
+## Let all act, in every way (Jan 2, Pusey session, step 474)
+
+For hard problem 1. What a world does by itself.
+- **Every way counts once, and opposite ways go out.** Then just the ways are left in which silent things act.
+- **That is a turn** in every start without an even ring (`checks/AllWays.lean` for starts without rounds, any size; 86 of 86 small starts). With an even ring never (56 of 56).
+- **No order, no pick, no how often.** All ways of every length come to the same round (Cartier and Foata).
+- **Past the words by itself:** two things that are other give S = 8/3 after one round.
+- **Corrects step 466:** by its rule a doubled thing only changes names.
+- **Open:** why no even ring. A net of squares is full of them. And why one round follows another.
