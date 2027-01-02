@@ -1,0 +1,29 @@
+Ref,Qty,Part,Mechanical requirements or value,Function
+PCB,1,VII Rev B,259.08 x 152.40 mm FR4 1.6 mm 2 layers 2 oz finished each side ENIG,See BUILD.md
+K1-K7,7,Panasonic TQ2-L2-5V ATQ229,standard straight PC dual coil 10 leads 5 VDC,Magnetic state
+Q1-Q14,14,Infineon IRLZ44NPbF,TO-220 upright 2.54 mm G D S,Low side driver
+Z1-Z14,14,Vishay P6KE12CA-E3/54,bidirectional DO-15 pitch 12.70 mm,Coil clamp
+U1,1,Microchip ATmega1284P-PU,40 pin DIP 15.24 row spacing,Controller
+U2 U3,2,TI CD74HC238E,16 pin DIP 7.62 row spacing,Positive output decoder
+U4,1,TI LM4040AIZ-2.5/NOPB,TO-92 inline formed 2.54 pitch center cathode,2.5 V reference
+X1,1,8.000 MHz fundamental quartz crystal,HC49/S through hole pitch 4.88-5.08 CL=12pF ESR<=60ohm,Onboard clock
+C1-C5,5,100 nF X7R >=16V,2.54 pitch radial compact,Decoupling
+C6 C7,2,18 pF C0G >=16V,2.54 pitch radial compact,Crystal load
+C8,1,10 nF X7R >=16V,2.54 pitch radial compact,Sense filter
+C9,1,47 uF >=10V radial electrolytic,2.5 pitch <=6.3 mm diameter square pad positive,Supply
+L1 L2,2,Kingbright WP710A10LID,3 mm red 2.54 pitch cathode left,XY and target ready
+R1-R14,14,22k 1 percent,axial 10.16 mm pitch,Tap pulls
+R15-R28 R54 R55,16,330 ohm 1 percent,axial 10.16 mm pitch,Gate and scan limits
+R29-R42,14,100k 1 percent,axial 10.16 mm pitch,Gate bias
+R43-R53 R61-R63,14,10k 1 percent,axial 10.16 mm pitch,Logic bias and sense isolation
+R56,1,1k 1 percent,axial 10.16 mm pitch,ADC filter
+R57,1,12k 0.1 percent,axial 10.16 mm pitch,Supply divider
+R58,1,10k 0.1 percent,axial 10.16 mm pitch,Supply divider
+R59 R64 R65,3,2.2k 1 percent,axial 10.16 mm pitch,Reference and LED bias
+R60,1,2.00 ohm 1 percent noninductive,axial 10.16 mm pitch,Shared return shunt
+J1 J7,2,1x2 header,2.54 mm straight 0.64 post,J1 input and J7 spare decoder outputs
+J2 J6,2,2x3 header,2.54 mm straight 0.64 post,ISP and taps
+J3,1,1x7 header,2.54 mm straight 0.64 post,Data
+J4,1,2x5 header,2.54 mm straight 0.64 post,Test
+J5,1,2x4 header,2.54 mm straight 0.64 post,Taps
+Mount,4,Nylon M3 standoff and screws,3.2 mm hole,Board support
