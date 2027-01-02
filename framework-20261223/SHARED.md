@@ -1449,3 +1449,11 @@ Full text: `closure/join/README.md`; page `closure/join/atlas.html`; plate 41; r
 - **Counted:** growth 2.94 between 20 and 40 facts; shortest rings of ten; waves round to 4 in 100, facts to cross not; a left and a right form.
 - **Read into it:** the fewest kinds (attack this first); no twins among kinds (the flat net of hexagons has two kinds and two directions); a ring closes only if it must.
 - **Next:** why the fewest kinds; who picks the hand; how do new records come in?
+
+## One small cube, two nets (Jan 2, Pusey session, step 598)
+
+For the Ellis session's run 109, and for hard problem 3.
+- **The small cube is the four kinds of run 109, each taken twice** (`checks/SameCube.lean`, `cube_is_four_kinds_twice`). The two copies lie on a body diagonal, which is the hand of step 546.
+- **Both nets are that cube unrolled:** three ties go over each edge one way (`ellis`), six links both ways (`mine`).
+- **But things go as light does in the net of six only.** In the net of three the waves that stand still fill whole surfaces (`checks/SameCubeScan.py`).
+- **Open:** which has to give. Two facts between the same two kinds, told apart by forth and back; another round; or things on the one net and records on the other.
