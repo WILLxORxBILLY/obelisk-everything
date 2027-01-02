@@ -1,0 +1,17 @@
+model Exposure {
+port [g1,g2,g4,g8,g16,g32,g64,g128]
+compare = [[0, 1, 1, 0, 1, 0, 0, 0], [1, 0, 0, 1, 0, 1, 0, 0], [1, 0, 0, 1, 0, 0, 1, 0], [0, 1, 1, 0, 0, 0, 0, 1], [1, 0, 0, 0, 0, 1, 1, 0], [0, 1, 0, 0, 1, 0, 0, 1], [0, 0, 1, 0, 1, 0, 0, 1], [0, 0, 0, 1, 0, 1, 1, 0]]
+}
+read r0 = [1, 0, 0, 1, 0, 1, 1, 0]
+read r1 = [0, 1, 0, 1, 0, 1, 0, 1]
+read r2 = [0, 0, 1, 1, 0, 0, 1, 1]
+read r3 = [0, 0, 0, 0, 1, 1, 1, 1]
+read xx = other(r0,r2)
+read yy = other(r1,r2)
+read grade = other(r2,change(xx,yy))
+read three = [0, 0, 0, 1, 0, 1, 1, 1]
+read zero = [0, 0, 0, 0, 0, 0, 0, 0]
+prove force(zero,0,other(grade,three),0)
+refute covers([xx,yy],three)
+prove covers([xx,yy,r2],three)
+prove force([xx,yy],0,three,"free")
