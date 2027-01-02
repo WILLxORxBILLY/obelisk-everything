@@ -1446,4 +1446,15 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   told", both limits marked as supplied, and the report says at the top that "four from above" is a lead, not a result. Finster's
   own correction: under any pair law above the floor the words are least (`any_law`); that only words are least is proved for the
   count and for Finster's law, and the floor itself is a counterexample.
+- *Pusey, step 446 (staged with 426 to 442, 33 files, not pushed), how an asking at a port is done by acts.* One new thing: an act
+  with counts, u times left alone and v times done, u + v w, carries s, other to w, to (u² − v²) s + 2uv w s
+  (`PortAsking.counts_turn`, every ring); (1,1) is the act as it always was and (0,1) the act done twice, so those two give words
+  only. One such act by z x carries the made thing q x r to q h r, with h the port, and then 438's two acts record it
+  (`brings_the_port`, `port_recorded`). So what 442 put in follows: a port has two answers (`port_squares`), two who ask the same
+  port agree (`agree_signed`, `same_port_agree`), and the odds are step 78's counts (`facts_give_counts`, `is_the_count`). Act by
+  act in whole numbers on six pairs, 576 pairs of ports: no difference from step 78; the four ports give 14/5. Put in: an act with
+  counts; that a reading adds, with 1 on a fact and 0 on a name; that how often is half of 1 plus the reading; and what 438 puts
+  in. Open, Pusey's next: where unequal counts come from, since acts of the register alone are (1,1); a lead, not shown: step 58
+  has unequal numbers by itself, (1,1,2), (5,5,2), (21,21,50). Pusey's weakest spot: a sum of ways is taken as one act, with the
+  size divided out at the end, the rule of sums of quantum mechanics, not derived.
 
