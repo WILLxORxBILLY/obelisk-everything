@@ -210,6 +210,22 @@ fn main() {
             v
         })
         .collect();
+    // Push the projected preparation forward instead of pulling an effect back.
+    assert_eq!(ids[0], 0);
+    assert_eq!(e[0], 6);
+    let mut col = z[0].clone();
+    let mut grade = e[0];
+    for i in [0, 1, 2, 5, 6] {
+        col = turn(&col, &g[i]);
+        grade ^= crate::b(1 << i, grade) << i;
+    }
+    let got = red(col.iter().zip(&rows[0].0).map(|(x, y)| x * y).sum());
+    assert_eq!(got, 188);
+    assert_eq!(r(6, grade), 748);
+    println!(
+        "Rust seventh turn, pushed input 6 to {grade}, residues {got} vs {}",
+        r(6, grade)
+    );
     let mut f = vec![];
     for _ in 0..23 {
         let l = s.next().unwrap() as usize;

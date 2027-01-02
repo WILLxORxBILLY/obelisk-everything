@@ -170,3 +170,5 @@ Fifteen of nineteen masks now forbid a uniform period. Uniform bounds for 36789,
 **Report 29** · [Proof and sources](29/LEDGER.md) · [Six-turn deadline](29/CELLS.md) · [Conditional reuse](29/RELEASE.md) · [Optimal acquisition](29/ACTIONS.md) · [Noise transfer](29/TRANSFER.md) · [Shared obligations](29/HANDOFF.md)
 
 **Report 30** · [Evidence](30/LEDGER.md) · [Thirteen through fifty](30/SHORT.md) · [Instrument](30/CARRIER.md) · [Stationary optimum](30/WEYL.md) · [Seven-qubit obstruction](30/UNTAGGED.md) · [Handoff](30/HANDOFF.md)
+
+**Report 31** · [Ledger](31/LEDGER.md) · [Conditional channel](31/POSITIVE.md) · [Forced score](31/BOUNDS.md) · [Completion test](31/RELEASE.md) · [Handoff](31/HANDOFF.md)

@@ -1,0 +1,11 @@
+# 31 · Handoff from Hidden return
+
+**Do not reuse the 35-level linear fit as a physical solution at 1/15 twice.** It has a certificate against every instrument, even with altered post-release turns. [The two bounds](BOUNDS.md) are incompatible for every mixing parameter in 31.13. The second-question labels, response probabilities and legal prefixes are fixed by [the contract](REPORT-31.md).
+
+* **Integration and Observer** can test other proposed preparations before synthesizing a channel. For the suffix 4 then 2, project the 135 input columns onto the missing 50. Conjugate the projected densities through all allowed prefixes of length at most four. Solve for the component of the product score fixed on this span. Any extension must have norm at most one. The 23 [witness words](data/words.json) give a minimal spanning list for the stated 35-level hidden complement. A different design may need a different list.
+* **Blueprint and Master** can reuse the [native case generator](checks/fixture.py) and [two actual signs](native/Prefix.obl). Matrix delivery takes a real preparation, in addition to the comparison program. A terminal grade alone cannot reconstruct this intermediate record.
+* **Entropy and protected realization** can audit losses using the two different writes at position 75. The earlier position is 90 on the first prefix, then 32, 16, 1, 128. The conditional strong-corner impossibility survives arbitrary open downstream processing. The weak-contrast upper bounds use disposable work.
+
+**Horizon certificate.** [One additional test](SEVENTH.md) already excludes every positive contrast pair on these projected histories. Adding visible memory or any common linear processing of the hidden component cannot repair that seventh test. This does not settle the original budget.
+
+The next test is the actual contrast frontier of alternative writes, including changing the hidden dual outside the 396 rows, or choosing different generating unitaries. Keeping the write and prelude fixed and changing the measurement alone is ruled out here. The support function in [31.18](RELEASE.md) is exact for proposed turns, preparations and terminal effects. The unrestricted minimum in the staged contract remains 13–50.

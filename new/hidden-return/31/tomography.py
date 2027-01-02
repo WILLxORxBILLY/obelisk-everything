@@ -66,3 +66,17 @@ if __name__=='__main__':
     rank=tomography(Z,words)
     print('prime',p,'input rank 50, 23 prefixes give',rank)
     assert rank==1105
+    # Pull back one more legal positive prefix on the forced effect.
+    m,_,_,den=allrows()
+    a=m[0,:1225]*pow(int(den[0,0]),-1,p)+m[0,1225:]*pow(int(den[0,1]),-1,p)
+    M=a.reshape(35,35)%p
+    f=6
+    trace=[f]
+    for j in [64,32,4,2,1]:
+        f=turn(j,f)
+        trace.append(f)
+        M=(gates[j]@M@gates[j])%p*pow(64,-1,p)%p
+    actual=(Z[:,:1225]+Z[:,1225:])@M.ravel()%p
+    wanted=4*R[E.index(f)]*pow(27,-1,p)%p
+    assert E[0]==6 and f==96 and actual[0]==188 and wanted[0]==748
+    print('Seventh turn. Pullback',trace,'forced residue',actual[0],'required',wanted[0])

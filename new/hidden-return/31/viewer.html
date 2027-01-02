@@ -1,0 +1,252 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The price of a joint answer · Obelisk 31</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#112f42;background:#f5f4ec;font:15px/1.5 system-ui,sans-serif;--sea:#00695d;--ink:#102f42;--rust:#ae4021;--line:#cbd8d5;--mono:ui-monospace,'DejaVu Sans Mono',monospace}
+main{max-width:1480px;margin:auto;padding:18px 3vw}
+header,nav,.row,.top,.rail,.command,footer{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+header,.top,footer{justify-content:space-between}
+header,.tag,output,footer{font:600 12px/1.5 var(--mono);letter-spacing:.07em;color:var(--sea);text-transform:uppercase}
+header{border-bottom:1px solid var(--line);padding-bottom:13px}
+h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,serif;letter-spacing:-.035em;font-weight:400;line-height:1.08}h1{font-size:clamp(34px,4.7vw,76px);margin:18px 0 6px}h2{font-size:clamp(25px,2.1vw,36px);margin:8px 0 14px}h3{font-size:17px}
+p{color:#425d68;max-width:84ch}b{font-weight:650}
+button,select,input{accent-color:#00746b;color:inherit;cursor:pointer;font:600 14px system-ui;border-radius:6px;min-width:0}
+button,select{padding:8px 13px;background:#fff;border:1px solid #b5c8c8}
+button:hover,select:hover{border-color:#249384;color:var(--sea)}button.on{color:white;background:var(--ink);border-color:var(--ink)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d46922}
+nav{border-bottom:1px solid var(--line);gap:2px;margin:18px 0}
+nav button{border:0;background:none;border-bottom:3px solid transparent;padding:10px 14px;border-radius:0}
+nav button.on{color:var(--sea);background:#e2ede8;border-bottom-color:var(--sea)}
+.rail,.command{padding:11px 14px;background:#e2eae6;border-radius:9px;margin:12px 0}
+.rail input{flex:1}.rail button{min-width:50px}.rail output{min-width:84px;text-align:center}
+.split{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(350px,1fr);gap:16px}
+article,aside{padding:clamp(14px,1.6vw,26px);background:#fffefa;border:1px solid var(--line);border-radius:13px;min-width:0}
+aside{display:flex;flex-direction:column;justify-content:space-between;gap:13px}
+.dark{background:#0c2637;color:#fbfaf3}.dark .tag,.dark p{color:#a2d7d0}.dark button{background:#173a4b;border-color:#567481;color:white}
+.call{border-left:3px solid var(--sea);background:#e8f3eb;padding:12px 14px;color:#164e44;margin-top:10px}.warn{border-color:var(--rust);background:#faece0;color:#833317}
+svg{display:block;width:100%;height:auto;overflow:visible}svg text{font:14px var(--mono)}
+#orb{touch-action:none;cursor:grab}#orb:active{cursor:grabbing}
+.num{font:500 clamp(22px,2.4vw,36px)/1.36 var(--mono);letter-spacing:-.04em;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td{border-bottom:1px solid var(--line);padding:7px 0}td:last-child{text-align:right;font-family:var(--mono)}
+#tape{overflow:auto;padding:3px 2px 8px;display:flex;gap:3px}#tape button,.bit{flex:0 0 auto;border-radius:4px;background:#dcece6;color:#075d54;font:600 14px var(--mono);padding:7px 8px;border:1px solid transparent}
+#tape .b,.bit.b{background:#f6dfce;color:#993612}#tape .past{box-shadow:inset 0 -3px #4c7579}#tape .here{background:#17374e;color:white}#tape button:hover{border-color:#127870}
+details{margin:14px 0 0}summary{cursor:pointer;font-weight:600;color:var(--sea)}details p{margin:6px 0}
+code{font-family:var(--mono);overflow-wrap:anywhere}
+.legend{font-size:13px;color:#4b6270;display:flex;gap:12px;flex-wrap:wrap;margin:8px 0}
+.stack{display:grid;gap:7px}.stage{display:grid;grid-template-columns:48px auto;align-items:center;gap:10px;padding:12px;background:#edf2ee;border-radius:8px}.stage .num{color:var(--sea)}.stage.hot{background:#fbebd9}
+footer{border-top:1px solid var(--line);margin-top:20px;padding:14px 0;font-size:11px}
+#legacy{width:100%;height:86vh;border:0}label{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media(max-width:880px){.split{grid-template-columns:1fr}main{padding:11px 3vw}nav button,button,select{padding:8px 10px;font-size:13px}.rail input{order:5;flex-basis:100%}.rail output{margin-left:auto}.rail,.command{padding:9px}#orb{margin:15px 0}svg text{font-size:17px}.scroll{overflow-x:auto}.scroll svg{min-width:500px}td{font-size:13px}}
+h2{font-size:clamp(26px,3vw,42px);margin:8px 0}article h3{margin:7px 0}
+#canvas{margin-top:10px}#canvas svg{max-height:570px}.dark svg{max-height:485px}
+.hot{color:#ad411e}td{padding:6px 3px}input[type=range]{width:100%;max-width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:4px;margin:8px 0}
+.grid button{font:14px var(--mono)}button.sel{background:#f1cb8b;color:#0d2d3a}.muted{color:#567775}
+.bar{display:block;background:#cfe6df;height:9px;border-radius:3px;margin:3px 0}.stat{display:flex;gap:26px;flex-wrap:wrap}
+</style>
+<main>
+<header><span>OBELISK &nbsp; / &nbsp; HIDDEN RETURN &nbsp; 31</span><button onclick="save()">Save data ↓</button></header>
+<h1>The price of a joint answer</h1>
+<p>Move the same source through the 23 test histories. See why a 35-level linear fit fails the physical test, and where weaker detectors work.</p>
+<nav id="tabs" aria-label="Experiments"></nav>
+<div id="bar" class="rail"><button id="play" onclick="play()">Play</button><button onclick="step(-1)" aria-label="Back one">−</button><button onclick="step(1)" aria-label="Forward one">+</button><input aria-label="Cut" id="cut" type="range" min="0" max="6" value="6" oninput="seek(+value)"><output id="clock"></output></div>
+<div id="out"></div><iframe title="Previous study" hidden id="legacy"></iframe>
+<footer><span>Exact binary arithmetic · display probabilities rounded</span><span>Offline study &nbsp; / &nbsp; no external requests</span></footer>
+</main>
+<script>
+'use strict'
+const data=/*DATA*/, {carrier:F,s:C,lift:U}=data
+const $=i=>document.getElementById(i), E=Array.from({length:8},(_,k)=>2**k)
+const B=(i,x)=>E.reduce((v,a,j)=>v^(i&a?F.comparison[j][x]:0),0)
+const turn=(a,x)=>x^(B(a,x)*a),range=n=>Array.from({length:n},(_,j)=>j)
+const ink='#112e43',sea='#007466',red='#af431d',violet='#655092',fog='#dce8e5',ice='#a2ebe0',sand='#ffbb7a',gold='#ffd580'
+const text=(x,y,s,c=ink,a='middle',sz=16)=>`<text x="${x}" y="${y}" fill="${c}" text-anchor="${a}" style="font-size:${sz}px">${s}</text>`
+const box=(x,y,w,h,c,r=4)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`
+const line=(a,b,c,w=1)=>`<path d="M${a} L${b}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`
+const svg=(w,h,t,id='')=>`<svg viewBox="0 0 ${w} ${h}" id="${id}">${t}</svg>`
+const row=xs=>`<table>${xs.map(x=>'<tr>'+x.map(y=>'<td>'+y+'</td>').join('')+'</tr>').join('')}</table>`
+const btn=(s,f,on)=>`<button class="${on?'on':''}" onclick="${f}">${s}</button>`
+const group=s=>'<div class="row">'+s+'</div>'
+const opts=(name,vals,v)=>group(vals.map((x,i)=>btn(x,`${name}=${i};draw()`,i===v)).join(''))
+const split=(l,r,dark=false)=>`<div class="split"><article class="${dark?'dark':''}">${l}</article><aside>${r}</aside></div>`
+let tab=0,n=4,max=6,timer=null,legacy=false,pos=90,yaw=.7,pitch=.37,plane=0
+const pages=['01  Moving frame','02  Private history','03  Pair score','04  Contrast map','05  23 prefixes','06  Report 30']
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+function seek(t){stop();n=Math.max(0,t);draw()}
+function step(k){seek(n+k)}
+function play(){if(timer)return stop();if(n===max)n=tab===4?1:0;draw();$('play').textContent='Pause';timer=setInterval(()=>{n++;draw();if(n>=max)stop()},720)}
+function go(j){let keep=tab<3&&j<3;tab=j;if(keep){stop();draw()}else seekReset()}
+function seekReset(){stop();n=[w.length-2,w.length-2,w.length,0,23,0][tab];draw()}
+function save(){let a=document.createElement('a');a.download='return-31.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+function steps(w,a=[]){return '<div id="tape">'+['in',...w].map((x,i)=>`<button class="${i===n?'here':i<n?'past':''} ${a.includes(i)?'b':''}" onclick="seek(${i})">${x}${a.includes(i)?' •':''}</button>`).join('')+'</div>'}
+const allWords=[...data.words,[1,2,4,32,64]];let pick=0,w=data.words[0].concat([4,2]),td=15,ud=15,part=0
+const state=(v=pos,h=n)=>w.slice(0,h).reduce((x,a)=>turn(a,x),v)
+const names=['Return','Other','Disagree']
+const profile=x=>F.first.map(z=>z[1-B(1,x)])
+const choose=()=>group('Initial position <select aria-label="Position" onchange="pos=+value;draw()">'+F.even.map(x=>`<option ${x===pos?'selected':''}>${x}</option>`).join('')+'</select>'+btn('Ray A','pos=90;draw()',pos===90)+btn('Ray B','pos=54;draw()',pos===54))
+const dot=(x,y)=>x.reduce((s,a,i)=>s+a*y[i],0)
+const weighted=(i,j)=>i===j?40:B(i,j)?-5:4
+const axis=(k)=>range(8).map(j=>Math.cos(Math.PI*(2*j+1)*k/16)/(k?2:Math.sqrt(8)))
+function project(v){
+ let [a,b,c]=[axis(plane),axis(plane+2),axis(plane+5)].map(p=>dot(p,v))
+ const h=a*Math.cos(yaw)-b*Math.sin(yaw),t=a*Math.sin(yaw)+b*Math.cos(yaw)
+ return [290+230*h,244+230*(Math.sin(pitch)*t-c*Math.cos(pitch)),t*Math.cos(pitch)+c*Math.sin(pitch)]
+}
+function circle(x,y,r,c){return `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`}
+function paint(){
+ let x=state(),root=U.root[1],t='',rows=[]
+ const unit=r=>r.map(v=>v/Math.sqrt(dot(r,r)))
+ for(let [k,f]of Object.entries(U.norm4))for(let r of f){
+   let p=project(unit(r)),q=project(unit(r).map(j=>-j))
+   if(+k!==x){for(let a of [p,q])t+=circle(a[0],a[1],1.05,'#80a6bf50');continue}
+   let c=dot(r,root)?sand:ice
+   rows.push([p,q,c])
+ }
+ for(let [i,[p,q,c]]of rows.entries()){
+   t+=line(p.slice(0,2),q.slice(0,2),c,1.9)+circle(...p.slice(0,2),4.4,c)+circle(...q.slice(0,2),3,c)+text(p[0]+9,p[1]-7,i+1,c,'start',12)
+ }
+ let a=project(unit(root)),b=project(unit(root).map(z=>-z))
+ t+=line(a.slice(0,2),b.slice(0,2),'#fff',3)+circle(...a.slice(0,2),6,'white')+text(24,22,'x = '+x+'   /   actor 1',ice,'start')
+ $('orb').innerHTML=t
+}
+function drag(){
+ paint();let last,z=$('orb')
+ z.onpointerdown=e=>{z.setPointerCapture(e.pointerId);last=[e.clientX,e.clientY,yaw,pitch]}
+ z.onpointermove=e=>{if(last){yaw=last[2]+(e.clientX-last[0])/135;pitch=last[3]+(e.clientY-last[1])/135;paint()}}
+ z.onlostpointercapture=()=>last=null
+}
+const head=()=>(pick===23?'<div class="call warn">Seventh turn · projected score 188 ≠ 748 modulo 1,009. Residues are for the whole test across inputs.</div>':'')+'<div class="row"><label>Prefix <select aria-label="Prefix" onchange="pick=+value;w=allWords[pick].concat([4,2]);seek(w.length-2)">'+allWords.map((x,j)=>'<option value="'+j+'" '+(j===pick?'selected':'')+'>'+(j===23?'7-turn test':j+1)+' · '+x.join(' ')+'</option>').join('')+'</select></label>'+btn('Next','pick=(pick+1)%24;w=allWords[pick].concat([4,2]);seek(w.length-2)')+'</div>'+steps(w,[w.length-2,w.length])
+const reading=x=>1-2*B(1,x)
+function rootFrames(){
+ let x=state(),k=w.length-2
+ return split(`<div class="tag">E₈ · drag to rotate</div><h2>Eight directions of position ${x}</h2>
+ ${svg(580,490,'','orb')}${opts('plane',['View I','View II','View III'],plane)}
+ <p>Each line joins antipodes. The white line is actor 1. Gold lines meet it, mint lines are perpendicular. The three cosine coordinates can hide angles.</p>`,
+ `${choose()}${head()}
+ <div class="num">${n<k?'Approach':n===k?'First request':n===max?'Second request':'Between requests'}</div>
+ ${row([['Earlier comparison',n<k?'pending':reading(state(pos,k))],['Current comparison',reading(x)],['Required product',n===max?reading(x)*reading(state(pos,k)):'pending'],['State after prelude',n<k?'pending':state(pos,k)]])}
+ <div class="tag">Doubled coordinates · overlap²</div>${svg(390,203,U.norm4[x].map((r,i)=>text(12,26+i*23,i+1)+r.map((v,j)=>box(34+j*29,10+i*23,27,21,v<0?red:v>0?sea:fog,2)+text(47+j*29,26+i*23,v,v?'white':ink,'middle',13)).join('')+text(323,26+i*23,dot(r,U.root[1])**2+' /128',ink,'middle',13)).join(''))}
+ <p>Dots mark requests. The last turns 4 then 2 pull actor 1 back to 7, so the product reads grade 6 at the first cut.</p>`,true)
+}
+function moveZ(a,g){
+ let b=Array(1225).fill(0),c=Array(1225).fill(0)
+ for(let i=0;i<35;i++)for(let j=0;j<35;j++)if(g[i][j])for(let k=0;k<35;k++)b[35*i+k]+=g[i][j]*a[35*j+k]/8
+ for(let i=0;i<35;i++)for(let j=0;j<35;j++)if(g[i][j])for(let k=0;k<35;k++)c[35*k+i]+=g[i][j]*b[35*k+j]/8
+ return c
+}
+const z=x=>data.Z[F.even.indexOf(x)].map(i=>i/10000)
+function hiddenTrack(){
+ let t='',v=z(pos),dist=[0],k=Math.min(n,w.length-2)
+ for(let j=0;j<k;j++){
+   v=moveZ(v,data.motion[E.indexOf(w[j])])
+   dist.push(Math.hypot(...v.map((s,i)=>s-z(state(pos,j+1))[i])))
+ }
+ let cur=state(pos,k),fresh=z(cur),A=v.map((a,i)=>part===0?a-fresh[i]:part===1?a:fresh[i])
+ let m=Math.max(.000001,...A.map(Math.abs))
+ for(let [i,x]of A.entries()){
+   let a=i%35,b=Math.floor(i/35)
+   t+='<rect x="'+(44+12*a)+'" y="'+(10+12*b)+'" width="11.5" height="11.5" fill="'+(x>0?sea:red)+'" opacity="'+(.07+.93*Math.sqrt(Math.abs(x)/m))+'"><title>'+(b+1)+' × '+(a+1)+'    '+x.toFixed(4)+'</title></rect>'
+ }
+ for(let a of [0,6,13,20,27,34])t+=text(50+12*a,453,a+1)+text(27,21+a*12,a+1)
+ return split(`<div class="tag">35 × 35 matrix · before first release</div><h2>What changes in private</h2>
+ ${opts('part',['Difference','Arriving','Fresh write'],part)}
+ <div style="max-width:530px;margin:auto">${svg(480,465,t)}</div>
+ <p>Teal is positive, rust negative. Color intensity scales as the square root of magnitude up to ${m.toFixed(3)}. Entries pack real symmetric and imaginary skew parts by addition.</p>`,
+ `${choose()}${head()}
+ <div class="tag">Distance to a fresh write at ${cur}</div><div class="num">≈ ${dist[k].toFixed(3)}</div>
+ ${svg(380,123,dist.map((x,i)=>box(10+i*61,88-x*72/Math.max(1,...dist),50,x*72/Math.max(1,...dist),i===k?violet:sea)+text(34+i*61,110,'t'+i)).join(''))}
+ <p>Frobenius distance of the hidden correction, before multiplying by the preparation amplitude. Values use rounded dual coordinates. The graph freezes at the first request.</p>
+ <div class="call">One-time charged means agree. The two matrices can differ when they reach the same position. This is why continued-service lower bounds require more than six turns.</div>`)
+}
+const presets=()=>group([[15,15,'Requested'],[3200,3200,'Both weak'],[15,20000000,'Full first'],[6000000,15,'Full second'],[250,250,'Open']].map(([a,b,c])=>btn(c,'td='+a+';ud='+b+';draw()',td===a&&ud===b)).join(''))
+function verdict(t=td,u=ud){
+ if(BigInt(225*171)*(14n*BigInt(u)+9170000n)<=223n*BigInt(t)*(171n*BigInt(u)-2240n))return 1
+ if(100n*16220n*BigInt(u)+9n*385n*2976n>9n*16220n*BigInt(t)*BigInt(u))return -1
+ return 0
+}
+const outcome=()=>tab===2&&pick===23?'<div class="call warn">Outside the six-turn contract. This family cannot add the seventh turn for any two positive contrasts.</div>':`<div class="call ${verdict()<0?'warn':''}"><b>${verdict()===1?'35 levels certified':verdict()===-1?'This family is impossible':'Undecided by both tests'}</b><br>First 1/${td.toLocaleString('en-US')} · Second 1/${ud.toLocaleString('en-US')}</div>`
+function score(){
+ const k=max-2,x=state(pos,k),y=state(pos,max),s=reading(x),r=reading(y)
+ const f=(s,t)=>[1/225,.5+s/(2*t)-1/225,.5-s/(2*t)]
+ let t='',a=f(s,td),b=f(r,ud)
+ for(let i=0;i<3;i++)for(let j=0;j<3;j++){
+   let u=92+141*j,v=60+88*i,p=a[i]*b[j]
+   t+=box(u,v,137,84,p>.1?sea:p>.001?'#b4dad1':fog)
+   t+=text(u+68,v+46,p.toFixed(7),p>.1?'white':ink)
+   if(!j)t+=text(84,v+46,names[i],ink,'end',14)
+   if(!i)t+=text(u+68,v-16,names[j])
+ }
+ return split(`<div class="tag">Required law · rows first · columns second</div><h2>Two scores on one input</h2>${svg(540,353,t)}
+ ${row([['First sign',s],['Second sign',r],['Grade 6 at the cut',1-2*B(x,6)],['Product expectation',(r*s/(td*ud)).toExponential(5)]])}
+ <p>All nine cells are positive. That condition alone cannot certify delivery by a physical channel.</p>`,
+ `${choose()}${head()}<div class="tag">Actual progress · ${n}/${max}</div>
+ ${row([['Position now',state()],['First request',n>=k?x:'pending'],['Second request',n===max?y:'pending']])}
+ <p>The table previews the target at completion. The settings change the response law only.</p>${presets()}${outcome()}`)
+}
+const horizon=d=>Math.log10(d/15)/Math.log10(20000000/15),invert=a=>Math.min(20000000,Math.max(15,Math.round(15*(20000000/15)**a)))
+function contrast(){
+ let t='',conv=d=>Math.min(1,Math.max(0,horizon(d)))
+ const xy=(a,b)=>[80+420*conv(a),392-350*conv(b)]
+ t+=box(80,42,420,350,'#f4ebd3',0)
+ for(let j=0;j<350;j++){
+    let u=invert(j/350),f=(14+9170000/u)*225/223/(1-2240/171/u),x=xy(f,u)[0]
+    t+=box(x,391-j,500-x,1.3,'#92cec0',0)
+ }
+ for(let a of [15,100,1000,10000,100000,1000000,20000000]){
+    let [x,y]=xy(a,a),s=a===15?'15':a<1000?a:a<1e6?a/1000+'k':a/1e6+'m'
+    t+=text(x,414,s,ink,'middle',14)+text(70,y+4,s,ink,'end',14)
+    t+=line([x,42],[x,392],'#6d868649')+line([80,y],[500,y],'#6d868649')
+ }
+ t+=text(80,22,'Second denominator ↑',ink,'start')+text(500,447,'First denominator →',ink,'end')
+ t+=text(367,135,'35 works',ink,'middle',20)+text(175,276,'Open',ink,'middle',20)
+ let [a,b]=xy(td,ud)
+ t+=line([a,42],[a,392],violet)+line([80,b],[500,b],violet)+circle(a,b,7,violet)+circle(80,392,10,'none')
+
+ t+=text(604,222,'Strong corner',red,'middle',14)
+ for(let j=0;j<130;j++){
+   let u=15+j/130*10,h=100/9+385*2976/16220/u
+   t+=box(547,370-j,114,1.4,'#f4ebd3',0)+box(547,370-j,114*Math.max(0,(h-15)/1.5),1.4,'#d2603d',0)
+ }
+ t+=text(535,248,'25',ink,'end',13)+text(535,373,'15',ink,'end',13)+text(547,393,'15',ink,'middle',13)+text(656,393,'16.5',ink,'middle',13)
+ if(ud<=25&&td<=16)t+=circle(547+(td-15)*76,370-(ud-15)*13,6,violet)
+ return split(`<div class="tag">35 levels · denominators on log axes</div><h2>Where positivity breaks</h2>${svg(680,462,t,'map')}
+ <p>Choose a point on the main chart. Larger denominators weaken a detector. Teal certifies a quantum device. The red inset enlarges the excluded corner on linear axes. Gold is unresolved.</p>`,
+ `${presets()}${outcome()}
+ ${[td,ud].map((x,i)=>'<label>'+['First','Second'][i]+' denominator <input type="range" aria-label="'+['First','Second'][i]+' denominator" min="0" max="10000" value="'+Math.round(10000*horizon(x))+'" onchange="'+['td','ud'][i]+'=invert(+value/10000);draw()"></label>').join('')}
+ ${row([['Sufficient ratio',((14+9170000/ud)*225/(td*223*(1-2240/171/ud))).toPrecision(5)],['Necessary ratio',((100/9+385*2976/16220/ud)/td).toPrecision(6)]])}
+ <p>A sufficient ratio at most one certifies both releases. A necessary ratio above one rules out every instrument on these preparations and turns.</p>
+ <div class="call warn">At 1/15 twice the general minimum remains between 13 and 50. Other encodings are outside this exclusion.</div>`)
+}
+function tour(){
+ let t='',r=Math.min(1105,50*n)
+ for(let j=0;j<23;j++){
+    let x=35+22*j,h=310*Math.min(1105,50*(j+1))/1105
+    t+=box(x,350-h,18,h,j>=n?fog:j===22?red:sea,2)
+    if((j+1)%5===0||!j||j===22)t+=text(x+8,374,j+1)
+ }
+ t+=line([25,40],[546,40],violet)+text(30,26,'1,105 dimensions',violet,'start')
+ return split(`<div class="tag">Tomography · each prefix contributes at most 50</div><h2>The last five directions</h2>${svg(565,393,t)}
+ <p>Rust and Python check the span over the field of 1,009 elements. The 1,105 upper bound follows from orthogonality. The final rank is exact over the rationals. Each earlier prefix in this list adds 50 through step 22.</p>`,
+ `<div class="num">${r} / 1,105</div><div class="grid">${data.words.map((a,i)=>btn('#'+(i+1),'seek('+(i+1)+')',n===i+1)).join('')}</div>
+ <div class="tag">Prefix ${n}</div><div class="num">${data.words[n-1].join(' → ')}</div>
+ ${btn('Inspect this history','pick=n-1;w=allWords[pick].concat([4,2]);go(0)')}
+ ${n===23?btn('See the seventh turn','pick=23;pos=6;w=allWords[23].concat([4,2]);go(2)'):''}
+ <div class="call ${n===23?'warn':''}">${n===23?'The hidden part of the product score is now forced. Its imaginary entry at (13, 11) is too large at the requested contrast.':(1105-r)+' directions remain outside the span. Each setting refers to a whole table across all initial positions.'}</div>`)
+}
+async function old(){if(legacy)return;let raw=Uint8Array.from(atob('/*PREV*/'),c=>c.charCodeAt(0));$('legacy').srcdoc=await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).text();legacy=true}
+function draw(){
+ $('tabs').innerHTML=pages.map((s,j)=>btn(s,'go('+j+')',tab===j)).join('')
+ $('bar').hidden=$('out').hidden=tab===5;$('legacy').hidden=tab!==5
+ if(tab===5){stop();old();return}
+ max=tab===4?23:w.length;$('cut').min=tab===4?1:0;n=Math.max(tab===4?1:0,Math.min(max,n));$('bar').hidden=tab===3
+ $('out').innerHTML=[rootFrames,hiddenTrack,score,contrast,tour][tab]()
+ $('cut').max=max;$('cut').value=n;$('clock').textContent=n+' / '+max+(tab===4?' prefixes':' turns')
+ if(tab===0)drag()
+ if(tab===3)$('map').onclick=e=>{
+  const a=new DOMPoint(e.clientX,e.clientY).matrixTransform($('map').getScreenCTM().inverse())
+  if(a.x<76||a.x>504||a.y<38||a.y>396)return
+  td=invert((a.x-80)/420);ud=invert((392-a.y)/350);draw()
+ }
+}
+draw()
+</script></html>
