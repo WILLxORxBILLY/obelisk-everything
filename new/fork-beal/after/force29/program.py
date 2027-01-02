@@ -36,7 +36,7 @@ class Model:
             self.src.append('read '+a+' = '+expr);self.V[a]=pack(V);return a
         self.raw=[put('x'+str(j),'compare(q'+str(j)+',domain)',v)for j,v in enumerate(zip(*X))]
         self.const=self.table('unit',[1]*self.N)
-        self.zero=self.add(self.raw[0],self.raw[0])
+        self.zero=self.add(self.const,self.const)
     def table(self,k,v):
         self.src.append('read '+k+' = '+array(v))
         self.V[k]=pack(v);return k

@@ -1,0 +1,185 @@
+model Extra {
+ port [p0,q0,p1,q1,p2,q2,p3,q3,p4,q4]
+ compare = [[0, 1, 0, 0, 0, 0, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 1, 0, 0, 0, 0], [0, 0, 0, 0, 1, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 0, 0, 0, 0, 1, 0]]
+ case 32
+}
+blank = other(p0,p0)
+case domain = [blank,p4,p3,other(p3,p4),p2,other(p2,p4),other(p2,p3),other(p2,other(p3,p4)),p1,other(p1,p4),other(p1,p3),other(p1,other(p3,p4)),other(p1,p2),other(p1,other(p2,p4)),other(p1,other(p2,p3)),other(other(p1,p2),other(p3,p4)),p0,other(p0,p4),other(p0,p3),other(p0,other(p3,p4)),other(p0,p2),other(p0,other(p2,p4)),other(p0,other(p2,p3)),other(other(p0,p2),other(p3,p4)),other(p0,p1),other(p0,other(p1,p4)),other(p0,other(p1,p3)),other(other(p0,p1),other(p3,p4)),other(p0,other(p1,p2)),other(other(p0,p1),other(p2,p4)),other(other(p0,p1),other(p2,p3)),other(other(p0,p1),other(p2,other(p3,p4)))]
+read x0 = compare(q0,domain)
+read x1 = compare(q1,domain)
+read x2 = compare(q2,domain)
+read x3 = compare(q3,domain)
+read x4 = compare(q4,domain)
+read unit = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read g0 = other(unit,unit)
+read g1 = other(x2,unit)
+read g2 = other(x3,unit)
+read g3 = change(g1,g2)
+read g4 = other(x0,unit)
+read g5 = other(x1,unit)
+read g6 = change(g4,g5)
+read g7 = other(g3,g6)
+read g8 = other(x0,x2)
+read g9 = other(g8,g3)
+read g10 = change(g7,g9)
+read g11 = change(g7,x4)
+read g12 = other(g10,g3)
+read g13 = other(x1,x3)
+read g14 = other(g13,x4)
+read g15 = change(g12,g14)
+read g16 = change(g6,g3)
+read g17 = change(g11,g3)
+read g18 = change(g10,g3)
+read g19 = change(g15,g3)
+read g20 = change(g15,g6)
+read g21 = change(g10,g11)
+read g22 = change(g15,g11)
+read g23 = change(g10,g17)
+read g24 = change(g15,g17)
+read g25 = other(g15,g16)
+read g26 = other(g19,g20)
+read g27 = other(g25,g26)
+read g28 = other(g19,g20)
+read g29 = other(g15,g28)
+read g30 = other(g6,g11)
+read g31 = other(g10,g16)
+read g32 = other(g30,g31)
+read g33 = other(g17,g18)
+read g34 = other(g21,g23)
+read g35 = other(g33,g34)
+read g36 = other(g32,g35)
+read g37 = other(g11,g17)
+read g38 = other(g21,g23)
+read g39 = other(g37,g38)
+read g40 = other(g10,g15)
+read g41 = other(g18,g19)
+read g42 = other(g40,g41)
+read g43 = other(g21,g22)
+read g44 = other(g23,g24)
+read g45 = other(g43,g44)
+read g46 = other(g42,g45)
+read g47 = other(g22,g24)
+read g48 = other(g15,g19)
+read g49 = other(g22,g24)
+read g50 = other(g48,g49)
+read g51 = other(g21,g22)
+read g52 = other(g23,g24)
+read g53 = other(g51,g52)
+read g54 = other(g18,g23)
+read g55 = other(g3,g15)
+read g56 = other(g16,g17)
+read g57 = other(g55,g56)
+read g58 = other(g18,g20)
+read g59 = other(g23,g24)
+read g60 = other(g58,g59)
+read g61 = other(g57,g60)
+read g62 = other(g20,g24)
+read g63 = other(g15,g62)
+read g64 = other(g23,g24)
+read g65 = other(g17,g64)
+read live = [1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,1,0,0,0,0,0,0]
+read truth0 = [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove derive([g3,g6,g11,g10,g15],truth0)
+prove force(unit,1,other(truth0,g27),0)
+read truth1 = [0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove derive([g3,g6,g11,g10,g15],truth1)
+prove force(unit,1,other(truth1,g29),0)
+read truth2 = [0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove derive([g3,g6,g11,g10,g15],truth2)
+prove force(unit,1,other(truth2,g36),0)
+read truth3 = [0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove derive([g3,g6,g11,g10,g15],truth3)
+prove force(unit,1,other(truth3,g39),0)
+read truth4 = [0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove derive([g3,g6,g11,g10,g15],truth4)
+prove force(unit,1,other(truth4,g46),0)
+read truth5 = [0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove derive([g3,g6,g11,g10,g15],truth5)
+prove force(unit,1,other(truth5,g47),0)
+read truth6 = [0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove derive([g3,g6,g11,g10,g15],truth6)
+prove force(unit,1,other(truth6,g50),0)
+read truth7 = [0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove derive([g3,g6,g11,g10,g15],truth7)
+prove force(unit,1,other(truth7,g53),0)
+read truth8 = [0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove derive([g3,g6,g11,g10,g15],truth8)
+prove force(unit,1,other(truth8,g54),0)
+read truth9 = [0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove derive([g3,g6,g11,g10,g15],truth9)
+prove force(unit,1,other(truth9,g23),0)
+read truth10 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove derive([g3,g6,g11,g10,g15],truth10)
+prove force(unit,1,other(truth10,g0),0)
+read truth11 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove derive([g3,g6,g11,g10,g15],truth11)
+prove force(unit,1,other(truth11,g0),0)
+read truth12 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove derive([g3,g6,g11,g10,g15],truth12)
+prove force(unit,1,other(truth12,g0),0)
+read truth13 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove derive([g3,g6,g11,g10,g15],truth13)
+prove force(unit,1,other(truth13,g0),0)
+read truth14 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove derive([g3,g6,g11,g10,g15],truth14)
+prove force(unit,1,other(truth14,g0),0)
+read truth15 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove derive([g3,g6,g11,g10,g15],truth15)
+prove force(unit,1,other(truth15,g0),0)
+read truth16 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove derive([g3,g6,g11,g10,g15],truth16)
+prove force(unit,1,other(truth16,g61),0)
+read truth17 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove derive([g3,g6,g11,g10,g15],truth17)
+prove force(unit,1,other(truth17,g24),0)
+read truth18 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove derive([g3,g6,g11,g10,g15],truth18)
+prove force(unit,1,other(truth18,g0),0)
+read truth19 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove derive([g3,g6,g11,g10,g15],truth19)
+prove force(unit,1,other(truth19,g0),0)
+read truth20 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove derive([g3,g6,g11,g10,g15],truth20)
+prove force(unit,1,other(truth20,g0),0)
+read truth21 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove derive([g3,g6,g11,g10,g15],truth21)
+prove force(unit,1,other(truth21,g0),0)
+read truth22 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove derive([g3,g6,g11,g10,g15],truth22)
+prove force(unit,1,other(truth22,g0),0)
+read truth23 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove derive([g3,g6,g11,g10,g15],truth23)
+prove force(unit,1,other(truth23,g0),0)
+read truth24 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0]
+prove derive([g3,g6,g11,g10,g15],truth24)
+prove force(unit,1,other(truth24,g63),0)
+read truth25 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0]
+prove derive([g3,g6,g11,g10,g15],truth25)
+prove force(unit,1,other(truth25,g65),0)
+read truth26 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove derive([g3,g6,g11,g10,g15],truth26)
+prove force(unit,1,other(truth26,g0),0)
+read truth27 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove derive([g3,g6,g11,g10,g15],truth27)
+prove force(unit,1,other(truth27,g0),0)
+read truth28 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove derive([g3,g6,g11,g10,g15],truth28)
+prove force(unit,1,other(truth28,g0),0)
+read truth29 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove derive([g3,g6,g11,g10,g15],truth29)
+prove force(unit,1,other(truth29,g0),0)
+read truth30 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove derive([g3,g6,g11,g10,g15],truth30)
+prove force(unit,1,other(truth30,g0),0)
+read truth31 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove derive([g3,g6,g11,g10,g15],truth31)
+prove force(unit,1,other(truth31,g0),0)
+prove force(live,1,truth0,"free")
+refute covers(live,truth0)
+prove force([g3,g6,g11,g10,g15],0,truth0,1)
+prove force([g3,g6,g11,g10,g15],15,truth0,"infeasible")
+refute derive([g6,g11,g10,g15],truth0)
+refute derive([g3,g11,g10,g15],truth2)
+refute derive([g3,g6,g10,g15],truth2)
+refute derive([g3,g6,g11,g15],truth2)
+refute derive([g3,g6,g11,g10],truth0)
