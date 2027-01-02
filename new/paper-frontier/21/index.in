@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Obelisk 21 • One column, many cuts</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4ef;color:#152e39;font:16px/1.5 system-ui}main{max-width:1360px;margin:auto;padding:32px 4vw 80px}h1,h2{font:normal clamp(42px,5vw,68px)/1.03 Georgia;margin:14px 0}h2{font-size:31px}p{max-width:85ch;margin:12px 0}small{font:700 12px/1.6 monospace;color:#076859;letter-spacing:1.3px;text-transform:uppercase}section{background:white;border:1px solid #dbe2e0;border-radius:14px;padding:21px;margin-top:22px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}.row b{font-size:17px}.grid{display:grid;grid-template-columns:1.27fr 1fr;gap:18px}.grid>*{min-width:0}.panel{background:#0c2231;color:white;border-radius:10px;padding:8px 14px}button,select{font:inherit;background:white;border:1px solid #aec4c5;border-radius:6px;color:#143a4a;padding:6px 11px;cursor:pointer;max-width:100%}button:hover,button.active{background:#07665d;color:white}#stage{width:100%;height:370px;touch-action:none}canvas,svg,img{max-width:100%;display:block}svg,img{width:100%}input{width:100%;accent-color:#117967}output,.num{font:14px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}.hint{font-size:14px;color:#48626b}.dark{font:13px/1.6 monospace;color:#91dcd1}#holds{border-left:3px solid #d85e2c;padding-left:12px}.strip{background:#e9f6f1;padding:10px 12px}.strip b{font-variant-numeric:tabular-nums}summary{cursor:pointer}button:focus-visible{outline:solid orange 3px}#events{cursor:crosshair}#views{overflow:auto}.pan{min-width:540px}
+@media(max-width:810px){.grid{grid-template-columns:1fr}main{padding:25px 3vw}section{padding:12px}#stage{height:280px}.row{font-size:14px}h2{font-size:27px}}
+</style><main>
+<small>Obelisk / Paper frontier 21 &nbsp; · &nbsp; Computational supplement</small>
+<h1>One column, many cuts</h1>
+<p>A moving priority constrains the whole path. A shared word constrains every input column. Explore the traffic behind the near-linear error bound and the 145-call lower bound in dimension twelve. The witness uses 169 calls.</p>
+<section><small>01 &nbsp; / &nbsp; One flag across two cuts</small>
+<div class="row"><label>Outer offset r <select id="offset"></select></label><button id="cross">Next outer crossing</button><output id="traffic"></output></div>
+<div class="row"><select aria-label="Transport instance" id="case"></select><label>Wire <select id="wire"></select></label><button id="csv">Ledger CSV</button><button id="png">Render PNG</button></div>
+<div class="grid"><div class="panel"><div class="dark">TIME → &nbsp; / &nbsp; FAR EDGE ↑ &nbsp; / &nbsp; AMBER PLANE = CUT</div><div id="stage"></div>
+<div class="row"><button id="iso">Orbit</button><button id="flat">Plan</button><span class="dark">Drag to rotate · Scroll to zoom</span></div></div>
+<div><small>Suffix at the marked call</small><h2 id="type"></h2><div id="instant"></div><div id="detail" class="hint"></div></div></div>
+<div class="row"><button id="prev">−1</button><button id="next">+1</button><button id="jump">Next payment</button><button id="change">Next flag</button><output id="at"></output></div>
+<input type="range" min="1" value="106" aria-label="Call" id="time">
+<div id="history" style="cursor:crosshair"></div><p id="bill" class="strip"></p>
+<p class="hint">Select any time on the chart. Physical wires follow every swap, including equal bits. Pivots belong to a linear elimination order and can change labels as the tests change. Gold marks a priority move. The cyan plane tracks the outer edge at offset r. The half-integer label denotes the carrier test u. A payment is one of the three disjoint kinds used by the proof.</p></section>
+<section><small>02 &nbsp; / &nbsp; Why two payments cannot claim the same crossing</small>
+<h2>The lifetime of a resident</h2><div class="row"><label>Born at call <select id="resident"></select></label><button id="visit">Go to entry</button></div><div id="life"></div><p id="explain" class="hint"></p>
+<h2>Departures within h first exits</h2><div id="short"></div><p id="windowinfo" class="hint"></p>
+<div id="strip"></div><p id="cutinfo" class="strip"></p></section>
+<section><small>03 &nbsp; / &nbsp; From finite cuts to the limit</small><h2>Distance below 2d²</h2><div id="graph"></div>
+<label>Dimension, powers of two<input id="size" type="range" min="0" max="15" value="15"></label><p id="finite" class="strip"></p><p class="hint">All plotted points belong to the path family. Lines connect integer certificates. The controller is a witness, not a finite universal upper bound. The vertical axis is logarithmic. Values measure the gap below 2d² divided by d.</p></section>
+<section><small>04 &nbsp; / &nbsp; Beyond transport trees</small><h2>Four simultaneous inputs</h2>
+<div class="row"><label>Projection <select id="probe"><option value="0">2 · 7 · 10 · 5</option><option value="1">2 · 7 · 10 · 6</option></select></label><output id="distance"></output></div>
+<div id="depth"></div><p class="hint">Green vertices are tested inputs. Orange shows a farthest compulsory actor. Numbers below vertices give distance to the tested set. Layer sizes count newly reached states. Any full relation must meet all four targets.</p>
+<label>Search depth<input type="range" id="layer" min="1"></label><p id="reached" class="strip"></p>
+<h2>Gather the silent interval</h2><p>Each dot is a call from a normalized 169-call word. The shaded columns mark the selected nines. Grow the nested intervals to extract the inactive prefix. The number inside each dot is the actor.</p>
+<div id="nest"></div><label>Include successive levels<input type="range" min="0" max="4" value="4" id="levels"></label><p class="strip" id="nestinfo"></p>
+<h2>Why 143 fails</h2><p>At most 17 silent calls would force perfect alternation on the chain. These are the surviving five-column states for every possible number of rounds. The vertical scale is logarithmic.</p><div id="sweeps"></div><label>Number of rounds<input type="range" min="10" max="23" value="19" id="rounds"></label><p id="ends" class="strip"></p><h2>Test the 169-call witness</h2><div id="matrix"></div>
+<label>Calls completed<input type="range" id="played" min="0" max="169" value="169"></label>
+<p class="hint">Each row is the evolving mask from one unit guard. Colored squares are ones. These are algebraic test columns. The final target is the radical on marked inputs and zero on the others.</p></section>
+<section><small>05 &nbsp; / &nbsp; Native comparison</small><h2>Four readings distinguish eleven guards</h2>
+<p>The same 169 calls can start at four different positions. Toggle a reading to see which guards merge. Orange outlines mark collisions.</p><div id="toggles" class="row"></div><div id="codes"></div><p id="distinct" class="strip"></p></section>
+<p class="hint">Offline research atlas · CPU rank ledger and exact integer certificates · Three.js geometry in drawing coordinates · No physical execution assumed.</p></main>
+<script>window.DATA=__DATA__</script><script>__BUNDLE__</script>

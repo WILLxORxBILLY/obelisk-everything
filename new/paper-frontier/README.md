@@ -1,6 +1,8 @@
 # Obelisk • paper frontier
 
-**Latest · [20, the price of closure](20/README.md)** · [16-page report](20/Notes.pdf) · [Sharper deficit](20/Windows.md) · [Twelve](20/Twelve.md) · [Rotation closure](20/Rotations.md) · [3D atlas](20/atlas.html)
+**Latest · [21, one column, many cuts](21/README.md)** · [Near-linear deficit](21/Deficit.md) · [Dimension twelve ≥ 145](21/Fork.md) · [3D atlas](21/atlas.html) · [CAD](21/Carrier.step)
+
+**[20, the price of closure](20/README.md)** · [16-page report](20/Notes.pdf) · [Sharper deficit](20/Windows.md) · [Twelve](20/Twelve.md) · [Rotation closure](20/Rotations.md) · [3D atlas](20/atlas.html)
 
 **[19, the price of reversal](19/README.md)** · [11-page report](19/Notes.pdf) · [Limit theorem](19/Theorem.md) · [Four readings](19/Controls.md) · [3D atlas](19/atlas.html) · [CAD](19/Flow.step)
 
