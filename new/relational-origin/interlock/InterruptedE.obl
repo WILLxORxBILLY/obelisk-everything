@@ -1,0 +1,41 @@
+model Local {
+ port [r0,r1,r2,r3,r4,r5,r6,r7]
+ compare = [[0,1,1,0,1,0,0,0],[1,0,0,1,0,1,0,0],[1,0,0,1,0,0,1,0],[0,1,1,0,0,0,0,1],[1,0,0,0,0,1,1,0],[0,1,0,0,1,0,0,1],[0,0,1,0,1,0,0,1],[0,0,0,1,0,1,1,0]]
+}
+t4 = turn(r0,r1)
+t5 = turn(t4,r2)
+t6 = turn(t5,r5)
+t7 = turn(r6,r7)
+t8 = turn(t7,t5)
+t9 = produce(r0,r4)
+t10 = produce(t9,r6)
+t11 = produce(t10,t6)
+t12 = produce(t11,t8)
+t13 = produce(t12,r3)
+t14 = turn(r4,t4)
+t15 = turn(r3,t14)
+t16 = turn(r6,t15)
+t17 = turn(t13,t16)
+t18 = turn(t6,t17)
+t19 = turn(r0,t18)
+t20 = turn(r4,t7)
+case c0 = [t4,t14,t15,t16,t17,t18,t19,t15,t15,t15,t15,t15,t15,t15,t15,t15,t16,t16,t16,t16,t16,t17,t17]
+case c1 = [t4,t14,t15,t16,t17,t18,t19,t15,t15,t15,t16,t16,t16,t17,t17,t18,t16,t16,t17,t17,t18,t17,t18]
+case c2 = [t4,t14,t15,t16,t17,t18,t19,t16,t17,t18,t16,t17,t18,t17,t18,t18,t17,t18,t17,t18,t18,t18,t18]
+read bit0 = compare(r0,c0)
+read bit4 = compare(t8,c1)
+read bit6 = compare(t13,c1)
+read bit1 = compare(r4,c1)
+read bit3 = compare(t6,c2)
+read live = compare(t20,c0)
+read unit = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read want = other(live,unit)
+read high = change(bit1,bit3)
+read old = branch(bit0,high,bit4)
+read safe = branch(bit0,high,other(unit,bit6))
+read frozen = [1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove force(frozen,1,other(want,old),0)
+prove force(old,1,want,"free")
+refute covers(old,want)
+prove force(safe,0,want,0)
+prove force(safe,1,want,1)
