@@ -3073,7 +3073,8 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   would go both ways from a start, but nothing comes before the start, so there is one direction. Finster's 36 with a record and Ellis's
   three-part list are taken in and counted (36 and a record; 63 with seven that go). Put in: what 570 puts in, but for the empty start;
   that the thing and what is round it are apart at the start. [Checked here by hand: for one wave, m lumps, the log's 0.843665, 0.556819,
-  0.123892 and 0.249629 are e^(−x/2)·|L_m(x)| with x = −2 ln 0.843665 = 0.34 and L_m the Laguerre sums for m = 0, 1, 3, 6.]
+  0.123892 and 0.249629 are e^(−x/2)·|L_m(x)| with x = −2 ln 0.843665 = 0.34 and L_m the Laguerre sums for m = 0, 1, 3, 6, to the
+  sixth place (0.249628 for m = 6, one off in the last place, from taking x back from a rounded number).]
 - *Finster on Pusey's cell and the least world (cell28.py, not pushed): "THERE IS ONE, AND IT IS EXACT."* The cell of 546 as the 63 real
   words on eight points has 28 words of square −1, what links make, among which nothing has three sides, so no record can be read in it,
   and 35 of square +1; turning the charge by one of the 28 as a writer c, made′(v) = made(v) + other(c, v), gives 36 made and 27 not, with
