@@ -2074,5 +2074,18 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   (`kept_time`), `OneTime.lean` (`in_axes`, `all_steps`, `one_time_iff`, `lightlike_always`, `three_words`, `same_corner`) and
   `NoArrow.lean` (`ring_fact`, `one_number`, `one_and_rest`). This is the first outside check of them. Not in it: `InStep.lean`
   (reported as new, not pushed).
+- *Finster: the exchange exists in every world that keeps records (`Exchange.lean`, not pushed; 12,800 samples in the 32 least worlds,
+  400 in E7, 400 in E8):* the four acts u, r, h, u, with u other to h and r, silent to the kept J and other to c, swap h and r and keep
+  every comparison, J, c and whatever is silent or other to all three (`exchange`; such a u is made, `made_u`) [the swap checked here
+  by hand]; so item 2 is derived when the law reads meanings (decision 4, run 92). But the same acts swap the thing with "they agree"
+  and the record with it (`agree_is_alike`), so Finster's way out ("only 'they agree' stays") fails, and Lincoln's agreement to it
+  with it: the three sure things are alike for a meaning-reading law, which of them is time is a name, and four acts carry time into
+  the marked way of space. Line: "one record makes one against three, in three ways that are alike". Open for "Force the time": what
+  tells time from the marked way of space; only the order of making does, and decision 4 bars the law from reading it.
+- *Pusey, a lead on step 478's open question (scratch counts):* a thing f added to a net of links leaves the round a turn just when
+  the links it is other to form the border of a region (the duality of cuts and cycles; 136 of 136 over 819 cases), and also lets a
+  record be kept just when the region has three points or more on each side (39 of 39); in the 3 × 3 net the region can be three
+  points in an L, so f can be local; E6 is the least case, five links in a row and a sixth thing crossing the border with three points
+  on each side. Passed to the Turok session as a place for ports on a boundary.
 - *The repository is public on purpose* (Billy, Jan 2, in answer to the question raised by the Ellis session).
 
