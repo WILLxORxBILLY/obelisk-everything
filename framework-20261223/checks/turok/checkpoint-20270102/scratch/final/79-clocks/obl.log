@@ -1,0 +1,12 @@
+Clocks   holds  prove force(part, 1, dl, 1)                                Is
+Clocks   holds  prove force(part, 1, sl, 1)                                Is
+Clocks   holds  prove force(part, 1, kl, 1)                                Is
+Clocks   holds  prove force(one, 1, lowest, 1)                             Is
+Clocks   holds  refute force(change(other(dl, one), other(de, one)), 1, sl, 0) Both (c2_0: no, c92_60: yes)
+Clocks   holds  refute force(change(other(dl, one), other(de, one)), 1, kl, 0) Both (c2_0: no, c92_61: yes)
+Clocks   holds  prove force(lw, 1, change(other(dl, one), other(de, one)), 1) Is
+Clocks   holds  prove force(lw, 1, sl, 1)                                  Is
+Clocks   holds  prove force(part, 1, other(dl, sl), 0)                     Isn't
+Clocks   holds  prove force(change(change(other(dl, one), other(de, one)), sl), 1, rel, 0) Isn't
+Clocks   holds  prove force(change(change(other(dl, one), other(de, one)), kl), 1, rel, 0) Isn't
+all hold: True 11

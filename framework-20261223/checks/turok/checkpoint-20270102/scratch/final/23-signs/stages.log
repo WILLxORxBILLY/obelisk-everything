@@ -1,0 +1,13 @@
+check 1, e8 e8: every triple count of the 448 signed roots agrees with direct counting: True  (49 kinds, total 89915392 = 448^3: True)
+check 1, d16: every triple count of the 448 signed roots agrees with direct counting: True  (49 kinds, total 89915392 = 448^3: True)
+check 2, e8 e8: pair counts for weights 4 and 8 agree with direct counting: True  (total 2614890496 pairs = 51136^2: True)
+check 2, d16: pair counts for weights 4 and 8 agree with direct counting: True  (total 2614890496 pairs = 51136^2: True)
+
+signed vectors only (entries 0, +-1), triples sorted by lengths and inner products:
+   roots only (length^2 2)                  kinds    49, kinds where the counts differ: 0
+   up to length^2 4                         kinds  1107, kinds where the counts differ: 773
+      first difference: weights (4, 4, 8), inner products x.y (twice the value) (-2, -4, 0):  e8 e8 86016, d16 430080
+   up to length^2 6                         kinds  7404, kinds where the counts differ: 6058
+      first difference: weights (4, 4, 8), inner products x.y (twice the value) (-2, -4, 0):  e8 e8 86016, d16 430080
+   all signed vectors (up to length^2 8)    kinds 28833, kinds where the counts differ: 6058
+      first difference: weights (4, 4, 8), inner products x.y (twice the value) (-2, -4, 0):  e8 e8 86016, d16 430080

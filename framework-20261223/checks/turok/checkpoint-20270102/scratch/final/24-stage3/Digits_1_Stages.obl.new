@@ -1,0 +1,10 @@
+Digits   holds  prove force(other(one,s2),1,tie,1)                         Is
+Digits   holds  prove force(change(s2,change(other(one,s3),other(one,c2))),1,tie,0) Isn't
+Digits   holds  prove force(change(s2,change(other(one,s3),c2)),1,tie,1)   Is
+Digits   holds  prove force(change(s3,other(one,c3)),1,tie,0)              Isn't
+Digits   holds  prove force(change(s3,c3),1,tie,1)                         Is
+Digits   holds  prove force(change(s2,change(other(one,s3),tie)),1,c2,1)   Is
+Digits   holds  prove force(change(s3,tie),1,c3,1)                         Is
+Digits   holds  refute covers([c2,c3], tie)                                collision (s1_cut1, s2_cut1)
+Digits   holds  prove covers([s2,s3,c2,c3], tie)                           determined
+all hold: True 9

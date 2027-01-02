@@ -1,0 +1,35 @@
+Braid    holds  refute covers([fam_hi, fam_lo, act0, act1], order)         collision (w_ef, w_fe)
+Braid    holds  refute covers([fam_hi, fam_lo, act0, act1], phase)         collision (w_ef, w_fe)
+Braid    holds  prove covers([lit0, lit1, lit2], phase)                    determined
+Braid    holds  prove force(other(phase, change(order, kern)), 1, one, "infeasible") Neither
+Braid    holds  prove force(other(kern, one), 1, phase, 0)                 Isn't
+Cross    holds  prove force(other(same5, change(other(other(m11, m12), one), change(other(other(m11, m21), one), other(other(m11, m22), one)))), 1, one, "infeasible") Neither
+Cross    holds  prove force(other(same4, other(change(other(other(m11, m12), one), change(other(other(m11, m21), one), other(other(m11, m22), one))), change(other(m11, m12), change(other(m11, m21), other(other(m11, m22), one))))), 1, one, "infeasible") Neither
+Cross    holds  prove force(change(other(m11, m12), change(other(m11, m21), other(other(m11, m22), one))), 1, same4, 1) Is
+Cross    holds  prove force(change(other(m11, m12), change(other(m11, m21), other(other(m11, m22), one))), 1, same5, 0) Isn't
+Cross    holds  prove force(change(other(m11, m12), change(other(m11, m21), other(other(m11, m22), one))), 1, cen, 1) Is
+Cross    holds  prove force(change(other(m11, m12), change(other(m11, m21), other(other(m11, m22), one))), 1, flip, 0) Isn't
+Cross    holds  prove force(change(change(other(m11, m12), change(other(m11, m21), other(other(m11, m22), one))), order), 1, out0, 1) Is
+Cross    holds  prove force(change(change(other(m11, m12), change(other(m11, m21), other(other(m11, m22), one))), order), 1, out1, 1) Is
+Cross    holds  prove force(change(m11, change(other(other(m11, m12), one), change(other(other(m11, m21), one), other(other(m11, m22), one)))), 1, flip, 1) Is
+Cross    holds  prove force(change(other(m11, one), change(other(other(m11, m12), one), change(other(other(m11, m21), one), other(other(m11, m22), one)))), 1, flip, 0) Isn't
+Cross    holds  prove force(flip, 1, same5, 1)                             Is
+Cross    holds  prove covers([other(m11, m12), other(m11, m21), other(m11, m22)], same5) determined
+Cross    holds  refute covers([other(m11, m12), other(m11, m21), other(m11, m22)], flip) collision (m0000_UV, m1111_UV)
+Cross    holds  prove covers([m11, other(m11, m12), other(m11, m21), other(m11, m22)], flip) determined
+Cross    holds  refute covers([m11, m12, m21, m22, act0, act1, act2, act3, act4], order) collision (m0000_UV, m0000_VU)
+Cross    holds  refute covers([m11, m12, m21, m22, lit0, lit1, lit2, lit3, lit4], order) collision (m0000_UV, m0000_VU)
+Cross    holds  prove force(change(other(m11, one), change(other(other(m11, m12), one), change(other(other(m11, m21), one), other(other(m11, m22), one)))), 1, out1, 0) Isn't
+Cross    holds  prove force(change(m11, change(other(other(m11, m12), one), change(other(other(m11, m21), one), other(other(m11, m22), one)))), 1, other(out1, order), 0) Isn't
+Cross    holds  prove force(change(m11, change(other(other(m11, m12), one), change(other(other(m11, m21), one), other(other(m11, m22), one)))), 1, other(out0, order), 1) Is
+Price    holds  prove force(other(silent, one), 1, other(sign, inv), 0)    Isn't
+Price    holds  refute covers([silent, inv], first_hi)                     collision (c_efh, c_hef)
+Price    holds  refute covers([silent, inv], first_lo)                     collision (c_efh, c_fhe)
+Price    holds  prove force(silent, 1, sign, 0)                            Isn't
+Price    holds  refute covers([silent, lit0, lit1], inv)                   collision (s_efh, s_ehf)
+Slot     holds  prove force(other(order, sign), 1, one, "infeasible")      Neither
+Slot     holds  prove covers([se_hi, se_lo, sf_hi, sf_lo], order)          determined
+Slot     holds  refute covers([order], se_lo)                              collision (t_efn, t_nef)
+Slot     holds  refute covers([lit0], se_lo)                               collision (t_efn, t_nef)
+Slot     holds  prove covers([lit0], order)                                determined
+all hold: True 34

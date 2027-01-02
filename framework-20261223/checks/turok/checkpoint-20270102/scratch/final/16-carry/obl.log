@@ -1,0 +1,12 @@
+Readers  holds  prove force(carry,1,tie,1)                                 Is
+Readers  holds  prove force(carry,1,sees1,0)                               Isn't
+Readers  holds  prove force(change(bits,other(one,g3)),1,tie,1)            Is
+Readers  holds  prove force(change(bits,g3),1,tie,0)                       Isn't
+Readers  holds  prove force(change(gauss,other(one,g4)),1,tie,1)           Is
+Readers  holds  prove force(change(gauss,g4),1,tie,0)                      Isn't
+Readers  holds  prove force(change(change(other(one,bits),change(other(one,carry),other(one,gauss))),g3),1,tie,0) Isn't
+Readers  holds  prove force(change(g3,change(tie,sees1)),1,gauss,1)        Is
+Readers  holds  refute covers([g2,g3,g4], tie)                             collision (bits3, carry3)
+Readers  holds  prove covers([bits,carry,gauss,g2,g3,g4], tie)             determined
+Readers  holds  refute covers([carry,g2,g3,g4], tie)                       collision (bits3, gauss3)
+all hold: True 11

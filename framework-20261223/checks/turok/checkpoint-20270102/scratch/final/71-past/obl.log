@@ -1,0 +1,15 @@
+Past     holds  refute force(one, 1, evenT, 1)                             Both (t12_u0: no, t21_u0: yes)
+Past     holds  refute force(one, 1, evenT, 0)                             Both (t12_u0: no, t21_u0: yes)
+Past     holds  prove force(size7, 1, evenT, 0)                            Isn't
+Past     holds  prove force(size5, 1, evenT, 0)                            Isn't
+Past     holds  prove force(tw, 1, rd1, 1)                                 Is
+Past     holds  refute force(change(other(one, start), rd1), 1, tw, 1)     Both (t12_u2: no, t21_u2: yes)
+Past     holds  prove force(size5, 1, tw2, 0)                              Isn't
+Past     holds  prove force(tw, 1, opp, 1)                                 Is
+Past     holds  prove force(tw, 1, other(opp, cross), 0)                   Isn't
+Past     holds  refute force(change(change(other(one, start), other(one, tw)), alt), 1, altopp, 1) Both (t13_u5: no, t12_u2: yes)
+Past     holds  refute force(change(change(other(one, start), other(one, tw)), alt), 1, altopp, 0) Both (t13_u5: no, t12_u2: yes)
+Past     holds  refute covers([start, rd1, mx, my, evenT, tw2, tw], sgn)   collision (t12_u2, t13_u3)
+Past     holds  refute covers([tw2], evenT)                                collision (t12_u0, t39_u0)
+Past     holds  refute covers([evenT], tw2)                                collision (t12_u0, t40_u0)
+all hold: True 14

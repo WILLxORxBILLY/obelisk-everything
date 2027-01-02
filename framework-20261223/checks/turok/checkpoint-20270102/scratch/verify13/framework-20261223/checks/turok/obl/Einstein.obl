@@ -1,0 +1,24 @@
+# Can ghost parity survive the Einstein term?  Agent-written, 2026-12-26.
+# Eight words only. The column "safe" is computed by backgrounds.py; the others describe the worlds.
+# metric: the metric field is switched on.  added: an Einstein term is put in by hand.
+# total: an Einstein term is present, by hand or made by curvature.
+# up, down: some breaking term carries charge up, or down.  balanced: a positive swap leaves the whole world unchanged.
+model Worlds { case [empty, flat, flat_up, flat_down, de_sitter, anti_de_sitter, de_sitter_plus, de_sitter_minus] }
+read metric   = [0,1,1,1,1,1,1,1]
+read added    = [1,0,1,1,0,0,1,1]
+read total    = [1,0,1,1,1,1,1,1]
+read up       = [1,0,1,1,1,1,1,1]
+read down     = [0,1,1,1,1,1,1,1]
+read balanced = [0,0,0,0,1,0,0,0]
+read safe     = [1,1,0,0,1,0,0,0]
+refute covers([added], safe)
+prove force(added,1,safe,"free")
+prove force(change(metric,added),1,safe,0)
+prove force(change(metric,total),1,safe,"free")
+refute covers([metric,total], safe)
+refute covers([up,down], safe)
+prove force(change(up,down),0,safe,1)
+prove covers([up,down,balanced], safe)
+prove force(balanced,1,safe,1)
+prove force(other(change(up,down),balanced),1,safe,0)
+prove force(other(change(up,down),balanced),0,safe,1)

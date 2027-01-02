@@ -1,0 +1,16 @@
+Names    holds  prove force(change(other(one, pieceW), other(one, held)), 1, seen, 0) Isn't
+Names    holds  refute force(change(other(one, pieceW), other(one, held)), 1, lam, 0) Both (a0000000_abc: no, a0011111_bac: yes)
+Names    holds  prove force(change(other(one, pieceW), held), 1, other(seen, lam), 0) Isn't
+Names    holds  prove force(change(pieceW, other(one, third)), 1, seen, 0) Isn't
+Names    holds  prove force(change(pieceW, third), 1, other(seen, change(kw, w_ac)), 0) Isn't
+Names    holds  refute covers([pieceW, c_xa, c_xb, c_xc, c_ab, c_bc, c_ac, o_hi, o_lo, k1, k2, k3, k4, k5, k6, kw, w_at, w_ac, w_tc, third], seen) collision (a0011111_bac, a1011111_bac)
+Names    holds  prove covers([pieceW, c_xa, c_xb, c_xc, c_ab, c_bc, c_ac, o_hi, o_lo, k1, k2, k3, k4, k5, k6, kw, w_at, w_ac, w_tc, third, dep], seen) determined
+Names    holds  refute covers([pieceW, c_xa, c_xb, c_xc, c_ab, c_bc, c_ac, w_at, w_ac, w_tc, third], dep) collision (a0000000_abc, a1000000_abc)
+Names    holds  refute covers([pieceW, w_at, w_ac, w_tc, third], dep)      collision (a0000000_abc, a1000000_abc)
+Names    holds  prove covers([pieceW, c_xa, c_xb, c_xc, c_ab, c_bc, c_ac, k1, k2, k3, k4, k5, k6, kw, w_at, w_ac, w_tc, third, dep], seen) determined
+Names    holds  refute covers([pieceW, c_xa, c_xb, c_xc, c_ab, c_bc, c_ac, o_hi, o_lo, k1, k2, k3, k4, k5, k6, w_ac, w_tc, third, dep], seen) collision (w010, w110)
+Names    holds  prove covers([pieceW, kw, w_at, w_ac, w_tc, third, dep, c_xa, c_xb, c_xc, c_ab, c_bc, c_ac, o_hi, o_lo], seen) determined
+Names    holds  refute covers([pieceW, c_xa, c_xb, c_xc, c_ab, c_bc, c_ac, w_at, w_ac, w_tc, dep], seen) collision (a1011111_abc, a1011111_bac)
+Names    holds  refute covers([pieceW, o_hi, o_lo, dep], seen)             collision (a1000000_abc, a1101111_abc)
+Names    holds  refute covers([pieceW, k1, k2, k3, k4, k5, k6, kw, dep], seen) collision (a1011111_bac, a1111000_abc)
+all hold: True 15

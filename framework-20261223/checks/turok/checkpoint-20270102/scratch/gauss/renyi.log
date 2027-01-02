@@ -1,0 +1,40 @@
+check of the fast formulas at g=2 against all pairs of words: True True
+
+BITS (psi free): largest relative difference
+   g=1  2.0e-14
+   g=2  1.8e-14
+   g=3  1.3e+00
+   g=4  1.5e+00
+
+WITH CARRY: psi from k carry bits, at random whole S; count of S where the difference is not zero (relative > 1e-9)
+   k=1 g=2   not zero at    0 of 4000   (largest relative 1.4e-15)
+   k=1 g=3   not zero at    0 of 4000   (largest relative 1.5e-15)
+   k=1 g=4   not zero at    0 of 1500   (largest relative 1.8e-15)
+   k=2 g=2   not zero at    0 of 4000   (largest relative 1.3e-15)
+   k=2 g=3   not zero at    0 of 4000   (largest relative 1.5e-15)
+   k=2 g=4   not zero at    0 of 1500   (largest relative 1.4e-15)
+   k=3 g=2   not zero at    0 of 4000   (largest relative 1.3e-15)
+   k=3 g=3   not zero at    0 of 4000   (largest relative 1.4e-15)
+   k=3 g=4   not zero at    0 of 1500   (largest relative 1.4e-15)
+
+REAL (psi = theta sums at random Omega): relative difference
+   g=2  smallest 3.5e-18  largest 6.4e-15
+   g=3  smallest 2.6e-17  largest 5.0e-15
+   g=4  smallest 4.2e-16  largest 3.2e-02
+Every weight is set to the same spread E[t] for every Q.  Relative difference D_3/W, largest over 10 Q, at cut-off 14 and 20.
+order a   spread 0.5             spread 1.5
+0.8       6.0e-06 6.0e-06        4.6e-03 4.6e-03
+0.9       1.1e-05 1.1e-05        4.1e-04 4.1e-04
+0.97      4.2e-06 4.2e-06        9.2e-05 9.2e-05
+1         2.0e-15 2.0e-15        1.0e-15 1.3e-15
+1.03      2.8e-06 2.8e-06        5.6e-05 5.6e-05
+1.1       7.8e-06 7.8e-06        8.9e-05 8.9e-05
+1.5       7.4e-05 7.4e-05        2.1e-04 2.1e-04
+2         1.4e-04 1.4e-04        5.1e-04 5.1e-04
+3         7.4e-16 7.4e-16        4.1e-03 4.1e-03
+
+How many of the 8 parity classes does each weight reach (smallest over the 10 Q, cut-off 14)?
+   order 2 spread 0.5: 3
+   order 2 spread 1.5: 6
+   order 3 spread 0.5: 2
+   order 3 spread 1.5: 4

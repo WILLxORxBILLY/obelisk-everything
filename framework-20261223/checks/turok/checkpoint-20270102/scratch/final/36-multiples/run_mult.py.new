@@ -1,0 +1,18 @@
+=== sample.py
+=== classes.py
+=== lin.py
+d4^4 d8^2 d10   codes 60; rank of the variation after 10, 20, 40, all codes: [9, 10, 10, 10]
+d6^4 e7^2       codes 60; rank of the variation after 10, 20, 40, all codes: [7, 10, 10, 10]
+rank of both variations together: 10 (fingerprint length 96)
+difference between the patterns inside that span: True
+code pairs (one of each pattern) with equal stage-2 fingerprints: 0
+the new pair has equal fingerprints: False
+=== explain.py
+classes of word triples seen: 294;  rank of their variation: 18
+pairs only (a word repeated in the triple)    classes  73: rank  5; with stage-2 tables 12 -> explains: False
+triples with two weight-4 words               classes  80: rank  4; with stage-2 tables 12 -> explains: False
+triples with at most one weight-8 word        classes  80: rank  4; with stage-2 tables 12 -> explains: False
+triples with at most two weight-8 words       classes 197: rank  9; with stage-2 tables 14 -> explains: False
+all triples                                   classes 294: rank 18; with stage-2 tables 18 -> explains: True
+d4^4 d8^2 d10   rank of the variation of all triple counts: 17; of the stage-2 tables: 10
+d6^4 e7^2       rank of the variation of all triple counts: 17; of the stage-2 tables: 10

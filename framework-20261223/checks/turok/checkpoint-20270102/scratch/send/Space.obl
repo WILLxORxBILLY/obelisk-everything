@@ -1,0 +1,35 @@
+# Does anything force which space the string lives in?  Agent-written, 2026-12-26.  Eight words only.
+# Cases: the string in 4 flat directions with nothing else; with a small hidden circle R=1/1.3, a large one R=1.3, the size R=1
+#        (each filled up to 26 directions); and two 16-dimensional spaces, E (E8+E8) and D (D16+).
+# waves: many-wave tables find nothing negative.  donut: the count of all states does not change when the donut is turned.
+# full: 26 directions in all.  hot: the smooth average at high temperature has the common value.
+# extra: extra massless states.  four: the larger number of four shortest vectors at right angles.
+model Spaces { case [bare, small, large, middle, twin_E, twin_D] }
+read waves    = [1,1,1,1,1,1]
+read donut    = [0,1,1,1,1,1]
+read full     = [0,1,1,1,1,1]
+read hot      = [0,1,1,1,1,1]
+read extra    = [0,0,0,1,1,1]
+read four     = [0,0,0,0,1,0]
+read is_small = [0,1,0,0,0,0]
+read is_mid   = [0,0,0,1,0,0]
+read is_E     = [0,0,0,0,1,0]
+read circle   = [0,1,1,1,0,0]
+refute covers([waves], full)
+prove force(waves,1,full,"free")
+prove covers([donut], full)
+prove force(donut,1,full,1)
+prove force(donut,0,full,0)
+prove force(donut,1,is_mid,"free")
+refute covers([waves,donut,hot], extra)
+refute covers([waves,donut,hot,extra], is_E)
+prove covers([waves,donut,hot,extra,four], is_E)
+refute covers([waves,donut,hot,extra,four,circle], is_small)
+prove covers([extra,circle], is_mid)
+prove force(change(extra,circle),1,is_mid,1)
+prove force(donut,1,hot,1)
+prove force(circle,1,is_small,"free")
+prove force(four,1,is_E,1)
+prove force(four,0,is_E,0)
+prove force(circle,0,is_mid,0)
+prove force(extra,0,is_mid,0)

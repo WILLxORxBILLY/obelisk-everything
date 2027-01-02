@@ -1,0 +1,26 @@
+# Does the sign clash remain when gravity's constraints are kept?  Agent-written, 2026-12-26.
+# Eight words only.  Columns come from modes.py, scalars.py, desitter.py and the earlier runs.
+# weyl: the Weyl term is present.  stretch: a stretch wave is left after the constraints.
+# total: the total Einstein coefficient is positive.  light: the ghost has m^2 < 2H^2.
+# safe: no negative probability from the stretch part (Turok limit; the spin-2 waves are not tested).
+# room: the ghost is much heavier than the expansion rate, so Newton's law has room inside the horizon.
+model Gravity { case [no_weyl, flat_full, flat_turok, ds_plus, ds_turok, ds_heavy] }
+read weyl    = [0,1,1,1,1,1]
+read stretch = [0,1,1,1,1,1]
+read total   = [1,1,1,1,0,1]
+read light   = [0,0,0,0,1,0]
+read room    = [1,1,1,0,0,1]
+read safe    = [1,0,0,0,1,0]
+prove covers([weyl], stretch)
+prove force(weyl,0,stretch,0)
+prove force(weyl,1,stretch,1)
+prove force(total,0,light,1)
+prove force(total,1,light,0)
+refute covers([weyl], safe)
+prove force(weyl,1,safe,"free")
+prove force(change(weyl,room),1,safe,0)
+prove force(change(weyl,total),1,safe,0)
+refute covers([total], safe)
+prove covers([weyl,total], safe)
+prove force(light,1,safe,1)
+prove force(light,1,room,0)

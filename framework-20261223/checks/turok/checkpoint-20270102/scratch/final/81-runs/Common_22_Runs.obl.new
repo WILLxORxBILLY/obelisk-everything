@@ -1,0 +1,8 @@
+Runs     holds  prove force(one, 1, other(always, other(other(startc, part), change(startc, part))), 0) Isn't
+Runs     holds  prove force(change(change(other(startc, one), other(startd, one)), other(rel, one)), 1, always, 0) Isn't
+Runs     holds  prove force(change(change(other(startc, one), other(startd, one)), other(rel, one)), 1, never, 0) Isn't
+Runs     holds  refute force(dl, 1, always, 1)                             Both (p2_5: no, p0_2: yes)
+Runs     holds  prove force(rsm, 1, dl, 1)                                 Is
+Runs     holds  prove force(rsm, 1, always, 0)                             Isn't
+Runs     holds  prove force(rsm, 1, rel, 0)                                Isn't
+all hold: True 7

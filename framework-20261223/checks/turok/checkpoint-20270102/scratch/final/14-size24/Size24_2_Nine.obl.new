@@ -1,0 +1,15 @@
+Nine     holds  refute covers([one], n0)                                   collision (d24, d16e8)
+Nine     holds  refute covers([w0,w1,w2,w3], n0)                           collision (d16e8, e8x3)
+Nine     holds  prove covers([w0,w1,w2,w3], n2)                            determined
+Nine     holds  prove covers([w0,w1,w2,w3], n3)                            determined
+Nine     holds  prove covers([w0,w1,w2,w3,tri], n0)                        determined
+Nine     holds  prove covers([w0,w1,w2,w3,tri], n1)                        determined
+Nine     holds  prove covers([w0,w1,w2,w3,tri], n2)                        determined
+Nine     holds  prove covers([w0,w1,w2,w3,tri], n3)                        determined
+Nine     holds  prove force(mixed,1,short,0)                               Isn't
+Nine     holds  prove force(other(one,short),1,mixed,1)                    Is
+Nine     holds  prove force(copies,1,mixed,0)                              Isn't
+Nine     holds  prove force(heavy,1,mixed,0)                               Isn't
+Nine     holds  prove force(copies,1,heavy,0)                              Isn't
+Nine     holds  refute covers([copies,heavy], mixed)                       collision (d16e8, golay)
+all hold: True 14

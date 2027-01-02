@@ -1,0 +1,7 @@
+Next     holds  prove force(change(hits,at448),1,holds,1)                  Is
+Next     holds  prove force(change(hits,other(one,at448)),1,holds,0)       Isn't
+Next     holds  prove force(change(other(one,hits),at448),1,holds,0)       Isn't
+Next     holds  prove force(linear,1,holds,1)                              Is
+Next     holds  prove covers([hits,at448,linear], holds)                   determined
+Next     holds  refute covers([hits], holds)                               collision (c_at_444, new_pair_at_448)
+all hold: True 6

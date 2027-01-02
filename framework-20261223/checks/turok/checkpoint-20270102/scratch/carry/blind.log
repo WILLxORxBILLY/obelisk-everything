@@ -1,0 +1,39 @@
+check of the fast formulas at g=2 against all pairs of words: True True
+
+BITS (psi free): largest relative difference
+   g=1  2.0e-14
+   g=2  1.8e-14
+   g=3  1.3e+00
+   g=4  1.5e+00
+
+WITH CARRY: psi from k carry bits, at random whole S; count of S where the difference is not zero (relative > 1e-9)
+   k=1 g=2   not zero at    0 of 4000   (largest relative 1.4e-15)
+   k=1 g=3   not zero at    0 of 4000   (largest relative 1.5e-15)
+   k=1 g=4   not zero at    0 of 1500   (largest relative 1.8e-15)
+   k=2 g=2   not zero at    0 of 4000   (largest relative 1.3e-15)
+   k=2 g=3   not zero at    0 of 4000   (largest relative 1.5e-15)
+   k=2 g=4   not zero at    0 of 1500   (largest relative 1.4e-15)
+   k=3 g=2   not zero at    0 of 4000   (largest relative 1.3e-15)
+   k=3 g=3   not zero at    0 of 4000   (largest relative 1.4e-15)
+   k=3 g=4   not zero at    0 of 1500   (largest relative 1.4e-15)
+
+REAL (psi = theta sums at random Omega): relative difference
+   g=2  smallest 3.5e-18  largest 6.4e-15
+   g=3  smallest 2.6e-17  largest 5.0e-15
+   g=4  smallest 4.2e-16  largest 3.2e-02
+1. d24 against golay.  bits, one word: relative difference 1.64;  two words: 1.94
+   with 1 carry bit(s): one word, largest relative difference 2.1e-27;  two words 2.2e-16
+   with 2 carry bit(s): one word, largest relative difference 3.4e-27;  two words 2.2e-16
+   real space, one vector: relative difference from 6.6e-17 to 2.0e+00
+
+2. size 16, three vectors.  Weights h(m.Qm/2) for 30 random Q:
+   exp(-pi t)  (Gaussian)         relative difference: largest 3.0e-15
+   exp(-3 t^2)                    relative difference: largest 1.3e-02
+   exp(-4 sqrt t)                 relative difference: largest 7.0e-04
+   (1+t)^-8                       relative difference: largest 3.6e-07
+   exp(-pi t)+0.01 exp(-2 pi t)   relative difference: largest 1.1e-04
+
+3. The other weights, one vector, d24 against golay (do they see the one-word difference?):
+   exp(-3 t^2)      relative difference from 1.0e-08 to 8.8e-02
+   exp(-4 sqrt t)   relative difference from 1.7e-04 to 1.3e-01
+   (1+t)^-8         relative difference from 4.4e-14 to 7.5e-02

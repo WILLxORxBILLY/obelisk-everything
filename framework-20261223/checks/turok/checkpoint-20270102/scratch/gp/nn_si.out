@@ -1,0 +1,26 @@
+theorem GhostParity.four_places (φ : Int → Real)
+  (H :
+    (forall (a b c d a' b' c' d' : Int),
+    Eq
+        (HAdd.hAdd
+          (HAdd.hAdd (HAdd.hAdd (HPow.hPow a (OfNat.ofNat 2)) (HPow.hPow b (OfNat.ofNat 2)))
+            (HPow.hPow c (OfNat.ofNat 2))) (HPow.hPow d (OfNat.ofNat 2)))
+        (HAdd.hAdd
+          (HAdd.hAdd (HAdd.hAdd (HPow.hPow a' (OfNat.ofNat 2)) (HPow.hPow b' (OfNat.ofNat 2)))
+            (HPow.hPow c' (OfNat.ofNat 2))) (HPow.hPow d' (OfNat.ofNat 2))) →
+    Eq (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (φ a) (φ b)) (φ c)) (φ d))
+      (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (φ a') (φ b')) (φ c')) (φ d')))) :
+  forall (m : Int),
+  Eq (φ m)
+    (HAdd.hAdd
+      (HMul.hMul (HSub.hSub (φ (OfNat.ofNat 1)) (φ (OfNat.ofNat 0))) (HPow.hPow (Int.cast m) (OfNat.ofNat 2)))
+      (φ (OfNat.ofNat 0))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 7821 declarations with no errors

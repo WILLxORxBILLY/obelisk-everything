@@ -1,0 +1,422 @@
+                                                                 A theory for multiple partially massless spin-2 fields
+                                                         Nicolas Boulanger,1 Cédric Deffayet,2, 3 Sebastian Garcia-Saenz,2 and Lucas Traina1
+                                                               1
+                                                                 Service de Physique de l’Univers, Champs et Gravitation, Université de Mons,
+                                                          UMONS Research Institute for Complex Systems, Place du Parc 20, 7000 Mons, Belgium
+                                                                        2
+                                                                          Sorbonne Université, UPMC Paris 6 and CNRS, UMR 7095,
+                                                           Institut d’Astrophysique de Paris, GReCO, 98bis Boulevard Arago, 75014 Paris, France
+                                                                3
+                                                                  IHES, Le Bois-Marie, 35 Route de Chartres, 91440 Bures-sur-Yvette, France
+                                                         We revisit the problem of building consistent interactions for a multiplet of partially massless spin-
+                                                      2 fields in (anti-)de Sitter space. After rederiving and strengthening the existing no-go result on the
+                                                      impossibility of Yang–Mills type non-abelian deformations of the partially massless gauge algebra,
+                                                      we prove the uniqueness of the cubic interaction vertex and field-dependent gauge transformation
+                                                      that generalize the structures known from single-field analyses and in four spacetime dimensions,
+arXiv:1906.03868v2 [hep-th] 25 Feb 2020
+
+
+
+
+                                                      where our results also hold. Unlike in the case of one partially massless field, however, we show
+                                                      that for two or more particle species the cubic deformations can be made consistent at the complete
+                                                      non-linear level, albeit at the expense of allowing for negative relative signs between kinetic terms,
+                                                      making our new theory akin to conformal gravity. Our construction thus provides the first example
+                                                      of an interacting theory containing only partially massless fields.
+
+
+                                                          I.   INTRODUCTION                                 ized model has been rediscovered recently in [25].) To the
+                                                                                                            best of our knowledge, these are the only instances of La-
+                                             De Sitter and anti-de Sitter ((A)dS) spaces allow for          grangian theories coupling PM fields in a non-trivial way.
+                                          the existence of exotic particles known as partially mass-        They necessitate massless spin-2 fields in the spectrum,
+                                          less (PM), which have no counterpart in flat space.               thus still leaving open the question of whether purely PM
+                                          PM fields have physical properties intermediate between           theories may be written, even in principle.
+                                          those of massless and generic massive fields: they pos-
+                                          sess a non-zero mass proportional to the (A)dS curva-
+                                          ture scale, and also a gauge symmetry that reduces the               A natural starting point when attempting a bottom-up
+                                          number of propagating degrees of freedom [1, 2]. The              construction of interactions involving only PM particles
+                                          simplest PM field has spin s = 2, and the possible rele-          is to consider a multiplet of PM spin-2 fields haµν , with
+                                          vance of a PM graviton in the contexts of gravitational           a = 1, . . . , N . Indeed, asking the same question in rela-
+                                          physics and cosmology has attracted much attention over           tion to massless spin-1 fields leads one to Yang–Mills the-
+                                          the past decade due its potential role in novel approaches        ory [26], which overcomes the obstructions encountered
+                                          to the cosmological constant problem and its distinctive          by the single-field Maxwell theory, namely the impossibil-
+                                          signatures in the physics of the early universe [3–6]. At         ity of generalizing the gauge algebra and gauge symmetry
+                                          a more formal level, PM fields are of interest in the en-         in order to allow for non-trivial interactions. For a collec-
+                                          deavor to understand the structure of higher-spin gauge           tion of PM spin-2 fields the problem was first addressed
+                                          theories for which the irreducible representations of the         in [27], where it was established that the gauge algebra of
+                                          (A)dS group play a prominent role [7–11].                         the PM symmetry does not admit any non-abelian exten-
+                                             In view of their theoretical and phenomenological in-          sion to first non-trivial order in the fields. This however
+                                          terest, building consistent interacting theories involving        does not rule out the existence of non-linear deformations
+                                          PM fields remains a major open problem in field theory.           of the gauge symmetry or the possibility of construct-
+                                          While interactions for PM fields of spin s > 2 remain             ing interactions. In addition, it does not rule out more
+                                          largely unexplored, the spin-2 case has proved amenable           general non-abelian deformations of the gauge algebra at
+                                          to some detailed analyses (see e.g. [12–17]). An impor-           higher order in the fields. In the present work we re-
+                                          tant outcome of these studies is the no-go theorem stat-          visit these two questions and give the following answers:
+                                          ing the absence of two-derivative interaction vertices for        (i) given two or more PM spin-2 fields, there exist two-
+                                          a single PM graviton [18–20], suggesting that any non-            derivative cubic interaction vertices, allowed only in four
+                                          trivial PM spin-2 theory must contain additional fields.          dimensions, that require a field-dependent deformation of
+                                          In fact, a consistent theory—in the sense that interac-           the PM gauge symmetry and are consistent at the fully
+                                          tions preserve the counting of degrees of freedom—that            non-linear level, although with the restriction that some
+                                          contains a PM spin-2 particle does exist: conformal grav-         kinetic terms must have negative relative signs; and (ii)
+                                          ity, which can be regarded as a non-linear model for a            there is no possible non-abelian deformation of the gauge
+                                          massless and a PM spin-2 field in (A)dS [21, 22]. Con-            algebra—it remains abelian to all orders in perturbations.
+                                          formal gravity can moreover be extended so as to include          As a corollary, in the case where all kinetic terms have
+                                          interactions among several conformal gravitons [23, 24],          the same sign, our results extend the no-go theorems [18–
+                                          thus leading a non-linear theory for arbitrarily many             20] on the impossibility of two-derivative interactions to
+                                          massless-PM pairs. (The cubic sector of this general-             an arbitrary number of PM spin-2 fields.
+                                                                                                                                  2
+
+             II.   DEFORMATION ANALYSIS                                                  A.    Gauge algebra
+
+   Our starting point is the action for a collection of N                The consistency requirement that gauge transforma-
+free PM spin-2 fields haµν ,                                          tions must form an algebra can be written as
+         1        √
+           Z
+  S0 = −      dD x −g kab F aµνρ Fµνρ
+                                   b
+                                        − 2F aµ Fµb , (1)
+                                                                                  [δǫ1 , δǫ2 ] haµν = δχ haµν + trivial ,      (3)
+         4
+         a                                                            where “trivial” denotes gauge transformations that van-
+where Fµνρ   := ∇µ haνρ − ∇ν haµρ , Fµa := g νρ Fµνρ
+                                                 a
+                                                     , and kab
+                                                                      ish on-shell and that leave the action identically invari-
+is an internal metric that may be chosen to be a diagonal
+                                                                      ant, and for some functional χ that depends on the gauge
+matrix with entries +1 and −1.1 In a dS background,
+                                                                      parameters ǫ1 and ǫ2 as well as possibly on the fields.
+a unitary theory corresponds to kab = δab , although we
+                                                                      An important advantage of the cohomological approach
+will see that this choice does not admit fully consistent
+                                      a                               is that χ, and hence the structure of the algebra, can be
+cubic interactions. The tensor Fµνρ       is an abelian field
+                                                                      strongly constrained from algebraic considerations with
+strength in the sense that it is invariant under the PM
+                                                                      no a priori knowledge of the possible deformations of the
+gauge symmetry,
+                                                                      gauge symmetry itself.
+                                       σ                                 At zeroth order in our deformation parameter α we
+              δǫ(0) haµν = ∇µ ∇ν ǫa − 2 gµν ǫa .           (2)
+                                      L                               obviously have [δǫ1 , δǫ2 ] haµν = 0 + O(α), stating that
+   The goal of the deformation analysis is to extend the              the algebra of the free theory is abelian. At first order
+action (1) with non-trivial interactions in a consistent              we find the unique candidate extension to be given by
+                                                                                           (0)                        (0)
+manner, i.e. while maintaining the number of gauge sym-               [δǫ1 , δǫ2 ] haµν = δχ haµν + O(α2 ), with δχ as in Eq. (2)
+metries. In general, this may require modifying the gauge             and
+transformation law in (2) with field-dependent terms,
+                                                                              χ = α mabc ǫb1 ǫc2 + nabc ∇µ ǫb1 ∇µ ǫc2 + O(α2 ) , (4)
+                                                                                                                     
+                         (0)  (1)    (2)
+schematically δǫ = δǫ + δǫ + δǫ + · · · , in a way that
+the non-linear action, S = S0 +S1 +S2 +· · · , respects the
+                                                                      where mabc = ma[bc] and nabc = na[bc] are otherwise ar-
+gauge invariance, that is δǫ S = 0. In our case, since S0 is
+quadratic in the fields, S1 will encode the cubic interac-            bitrary at this stage. They correspond to the structure
+tion vertices, S2 the quartic ones, and so on. In practice            constants of the gauge algebra. In fact, it can be shown
+we will introduce a bookkeeping parameter α to perform                that there are no terms of order α2 in the above expres-
+                                                  (n)                 sion for χ . That χ is field-independent is not an as-
+the perturbative expansion, so that Sn and δǫ are each
+                     n                                                sumption and can be proved indeed. The proof is rather
+proportional to α .
+                                                                      technical and will be presented elsewhere, but it is simi-
+   Instead of solving directly for the deformations Sn and
+  (n)                                                                 lar to the corresponding proof given in Section 7 of [30]
+δǫ , what is known as the Noether procedure as spelled                for the case of massless spin-2 fields and combines it with
+out in [28], we make use its cohomological reformulation              embedding-space techniques as used e.g. in [19, 33, 34].
+[29]. This method is specially well suited to deal with                  Further constraints on mabc and nabc arise by demand-
+ambiguities related to trivial deformations arising from              ing that the algebra is realized on the fields by some
+redefinitions of the fields and gauge parameters. We re-              infinitesimal gauge symmetry. We find that this require-
+fer the reader to the Section 2 of [30] and to [31] for               ment is very strong and leads to the result
+pedagogical introductions. The case of deformations of
+massive theories was analyzed in the same framework in                                 mabc = 0 ,        nabc = 0 .             (5)
+[32].
+                                                                      This implies that the PM spin-2 gauge algebra does not
+                                                                      allow for any non-abelian extension. This no-go result
+      III.     FIRST-ORDER DEFORMATIONS                               was first established in [27], although the present deriva-
+                                                                      tion is stronger in that no assumption is needed on the
+   At the first order in the deformation procedure we seek            number of derivatives entering in the algebra or on the
+to extend the gauge algebra, gauge symmetry and clas-                 (in)dependence of χ on the fields—our result remains true
+sical action to leading non-trivial order in the fields.              to all orders in perturbations.
+
+
+1 Latin or “color” indices label the different fields, and they are                     B.    Gauge symmetry
+  raised and lowered with the internal metric kab . Greek indices
+  label the coordinates, and they are raised and lowered with the        An abelian gauge algebra does not imply the absence
+  background space metric gµν . We initially work in an arbitrary
+                                                                      of non-trivial extensions of the gauge symmetry. For in-
+  number D of spacetime dimensions and use the mostly-plus met-
+  ric signature. Covariant derivatives are compatible with the met-   stance, the Chapline–Manton and Freedman–Townsend
+  ric tensor g of the (A)dS background. The curvature scalar of       theories of differential form fields belong to this class [35–
+  the background is −σ/L2 , with σ = +1 for AdS and σ = −1 for        37]. In the present setting, abelian deformations of the
+  dS.                                                                 PM gauge symmetry are simple to classify, since they are
+                                                                                                                                    3
+
+                                                             a
+constructed solely out of the field strength tensor Fµνρ           under the undeformed PM symmetry (2), it suffices to
+and its derivatives. At first order we restrict our atten-         observe that it defines a conserved current in the sense
+                                                a
+tion to contractions that are linear in Fµνρ       , finding the   that
+following six candidate structures:                                                                σ
+                                                                                   ∇µ ∇ν Jaµν −       gµν Jaµν ≈ 0 ,             (10)
+                                                                                                  L2
+    δǫ(1) haµν = α u(1)bc
+                     a
+                          ∇ρ Fρ(µν)
+                              b
+                                    ǫc + u(2)bc
+                                           a          b c
+                                                ∇(µ Fν) ǫ
+                   a                                               where “≈” means equality modulo the equations of mo-
+              + u(3)bc gµν ∇ρ Fρb ǫc + v(1)bc
+                                          a    b
+                                              Fρ(µν) ∇ρ ǫc   (6)   tion of the free theory.
+                                                                      The current Jaµν actually satisfies stronger conditions:
+                                                        
+                  a     b
+              + v(2)bc F(µ ∇ν) ǫc + v(3)bc
+                                       a
+                                           gµν Fρb ∇ρ ǫc ,
+                                                                   it is identically traceless in D = 4, i.e. gµν Jaµν = 0 ,
+                        a
+where the constants u(i)bc         a
+                            and v(i)bc are arbitrary at this       and it is (covariantly) conserved in the usual sense, i.e.
+                                                                   ∇ν Jaµν ≈ 0 . These properties stem from the fact that
+stage of the calculation. We remark that this ansatz
+                                                                   Jaµν is related to the Noether current associated with
+is the most general one containing two derivatives. Al-
+                                                                   some rigid symmetries of the free PM theory. Explicitly,
+though this is a restrictive assumption, it is enough for
+                                                                   defining
+our purposes as it will allow us to classify all cubic inter-
+action vertices that have no more than two derivatives.                                µ     √
+                                                                                     Jab := −g Jaµν ∇ν ǭb ,              (11)
+Notice that, a priori, gauge transformation terms bring-
+ing more than two derivatives could be required in order           it is straightforward to verify that Jabµ
+                                                                                                             is a true Noether
+to produce a vertex with two derivatives or less. How-                                               µ
+                                                                   current in the sense that ∂µ Jab ≈ 0 , and again only in
+ever, we checked that this is not the case for the couplings       D = 4 dimensions. The function ǭa in Eq. (11) is by
+of PM spin-2 fields.                                               definition a Killing parameter of the free theory, i.e., a
+                                                                   solution of ∇µ ∇ν ǭa − Lσ2 gµν ǭa = 0.2 The correspond-
+                                                                   ing rigid symmetry of the quadratic theory is obtained
+                     C.    Cubic action
+                                                                   by considering (7) where the gauge parameters ǫa are
+                                                                   replaced by ǭa .
+   Although the result in Eq. (6) is consistent from the
+point of view of the gauge algebra, there is of course no
+guarantee that there exists a local action that realizes this            IV.    HIGHER-ORDER CONSISTENCY
+symmetry in full. By demanding consistency with the
+existence of non-trivial cubic interactions with no more
+                                                          a           Having found the most general first-order deforma-
+than two derivatives we obtain that the constants u(i)bc
+        a                                                          tion of the PM spin-2 gauge symmetry and classical ac-
+and v(i)bc  are all forced to vanish with the exception of         tion (assuming up to two-derivative interactions), we now
+v(1)bc ≡ f ab,c , that is
+  a
+                                                                   turn to the question of its consistency at higher orders in
+                                                                   perturbations.
+               δǫ(1) haµν = α f ab,c Fρ(µν)
+                                      b
+                                            ∇ρ ǫc ,          (7)
+
+and fab,c must be symmetric under the exchange of the               A.   Consistency of the deformed gauge symmetry
+first two indices. Moreover, this non-trivial possibility is
+only available when the spacetime dimension is D = 4.
+The cubic vertex is given explicitly by                               The statement that a gauge symmetry must be con-
+                                                                   sistent with an algebra leads to further constraints at
+                             √                                     higher orders in the deformation analysis. For instance,
+                      Z
+                S1 = α d4 x −g haµν Jaµν ,              (8)        in Yang–Mills theory, the consistency of the extended
+                                                                   gauge transformation law implies the Jacobi identity on
+where                                                              the structure constants [39, 40]. A similar quadratic con-
+                                                                  straint also applies to the coefficients of the first-order
+   Jaµν := fbc,a F bµρσ F cνρσ − F bµ F cν − F bρ(µν) Fρc          extension of the PM gauge symmetry that we derived in
+                                                            (9)   the previous section, Eq. (7). We find that the constants
+             1 µν bρσλ c          1 µν bρ c                        fab,c must satisfy
+          − g F          Fρσλ + g F Fρ .
+             4                    2
+                                                                                  fae,b f ec,d ≡ k ef fea,b ff c,d = 0 .         (12)
+Given the symmetries of the constants fab,c , we have that
+the number of independent non-trivial deformations of
+the free PM spin-2 theory is given by 12 N 2 (N + 1) at this
+order in the analysis.                                             2 Explicit expressions for the Killing parameters associated to the
+   The consistency of the cubic action (8) is rather easy            PM spin-2 theory have been found in [38] for D = 4 dimensions
+to check (the strength of our result lies in having proved           (although the procedure may be readily generalized to arbitrary
+its uniqueness): given that Jaµν is manifestly invariant             D).
+                                                                                                                           4
+
+Two simple conclusions readily follow. The first is that       signature of the internal metric kab and on the number N
+in the case of one field (N = 1) one immediately gets that     of particle species) is a highly non-trivial task that will be
+f11,1 = 0, implying the failure of the field-dependent PM      addressed elsewhere. However we can show that there is a
+gauge symmetry to extend beyond lowest order. This is          unique solution (modulo trivial rescalings) for N = 2 and
+the well known no-go result on the absence of deforma-         kab = diag(+1, −1), and have found particular solutions
+tions for a single PM spin-2 field.                            for all N ≥ 3 and different choices of kab that give rise
+   The second remark is that solutions to (12) do not ex-      to three-particle interactions. They are given explicitly
+ist when kab = δab . Indeed, if this were the case, taking     in the Appendix.
+c = a and d = b (with no summation) in Eq. (12) leads
+to the conclusion that fea,b = 0. It follows that the con-
+sistency of the deformed gauge symmetry can only be                               V.    DISCUSSION
+achieved provided that at least one or more of the fields
+enter in the action with a “wrong-sign” kinetic term.
+                                                                  In the Introduction we recalled the existence of the
+Thus we conclude that any non-trivial theory (subject to
+                                                               fully nonlinear theories of multi-conformal gravitons ob-
+our assumptions) of multiple PM spin-2 particles must
+                                                               tained in [23, 24], corresponding to models that couple a
+be non-unitary. As a corollary, for a positive-definite in-
+                                                               set of massless spin-2 fields to the same number of PM
+ternal metric our result provides a rigorous extension of
+                                                               spin-2 fields. Given that the family of theories we have
+the aforementioned no-go result to multiple PM spin-2
+                                                               uncovered here in four dimensions are built on the cubic
+fields.
+                                                               vertex of conformal gravity, this shows a posteriori that
+                                                               there does exist a fully nonlinear truncation of the con-
+                                                               formal multi-graviton models of [23, 24] to an interacting
+       B.   Consistency of the deformed action
+                                                               PM theory. This truncation should be done in conjunc-
+                                                               tion with the imposition of the constraint that the inter-
+  The consistency of the deformed classical action is sim-     nal structure constants aabc of the multi-conformal gravi-
+ply the requirement of gauge invariance at higher orders       ton theories should satisfy our quadratic constraints (12)
+in perturbations. In our setting, this is the statement        and (14). This consistent truncation thereby avoids the
+that the extended action S0 + S1 be invariant under the        no-go results obtained in [19, 41], thanks to our allowing
+                      (0)   (1)
+deformed symmetry δǫ + δǫ . We find                            for several conformal gravitons from the beginning.
+                                                                  More interestingly, our findings show that there exist
+ (δǫ(0) + δǫ(1) )(S0 + S1 ) =                                  other branches of consistent theories of interacting PM
+                        √ h                                    fields, that cannot be attained by a truncation of the
+                  Z                                       i
+ 2α2 fab,e f ec,d d4 x −g F aµρσ F bνρσ Fλµν
+                                         c
+                                             ∇λ ǫd + · · · ,   multi-conformal graviton models. This happens when
+                                                      (13)     the structure constants fab,c entering our model are not
+where the ellipses contain terms that vanish on the free       totally symmetric. Indeed, the aforementioned theories
+equations of motion, and which may be removed by               of conformal multi-gravity necessitate completely sym-
+extending the gauge symmetry with appropriate O(α2 )           metric internal structure constants aabc = a(abc) , while
+terms. On the other hand, the expression shown repre-          the present construction allows for coupling constants
+sents an obstruction to the invariance of the action that      fab,c which are not. One such solution with a mixed-
+may in principle be removed by the inclusion of quar-          symmetric fab,c is given in the Appendix.
+tic interactions to the action, i.e. by a new deformation         Our results are relevant in that they provide a proof
+term S2 . Although it would be interesting to pursue this      of principle that it is possible to construct non-trivial
+route, it goes beyond our present scope as it would re-        theories of finitely many PM fields that are fully consis-
+quire a cumbersome classification of candidate quartic         tent from the point of view of the gauge structure. It
+operators as well as consistency checks at O(α3 ).             is indeed an outstanding field theoretical problem to de-
+   We will instead impose the vanishing of the obstruction     termine what theories containing PM fields may in prin-
+in Eq. (13) by choosing coefficients fab,c satisfying the      ciple be written purely on the basis of consistency, and
+second quadratic constraint                                    our construction is a step forward in this program. The
+                                                               requirement that some fields must have negative kinetic
+              fab,e f ec,d ≡ k ef fab,e ff c,d = 0 .    (14)   energy around (A)dS space could in principle be evaded
+                                                               by changing the background to a less symmetric one or by
+In conclusion, the unique first-order deformations to the      embedding our model in a theory with dynamical gravity.
+PM gauge symmetry (Eq. (7)) and PM action (Eq. (8))            It is also feasible that our non-linear theory (or a general-
+remain consistent at the complete non-linear level pro-        ization thereof) may allow for non-trivial solutions about
+vided (a) that no further deformations are introduced          which fluctuations are no longer ghostly, a phenomenon
+beyond O(α), and (b) that the constants fab,c satisfy the      that is known to occur for instance in massive gravity
+constraints in Eqs. (12) and (14).                             [42]. We hope to return to these issues in the future.
+  Understanding the space of solutions of the quadratic        Regarding the applicability of our model of multiple PM
+constraints (12) and (14) (which depends of course on the      spin-2 particles, it would be interesting to see whether it
+                                                                                                                             5
+
+could be embedded into a higher-spin theory that should         the quadratic constraints, Eqs. (12) and (14), is given by
+in turn provide an extension of the higher-spin model
+proposed in [7] and discussed later in [8, 9]. This the-                         fab,c = (N − 1)(ng )abc /2 ,            (A1)
+ory is of interest as it has been conjectured to be dual
+to the O(N ) model at a multi-critical isotropic Lifshitz       for the choice of internal metric kab                        =
+point (see [43] for a review). The non-unitarity of the         diag(+1, . . . , +1, −1) , and where (ng )abc ∈ {0, 1, 2, 3}
+dual theory is not necessarily a pathology in this con-         denotes the number of times that the index “N ” (cor-
+text, as non-unitary conformal theories are of potential        responding to the “ghostly” field in our convention)
+interest in condensed matter physics [44] (see also e.g.        appears in fab,c ; for instance fN N,N = (N − 1)3/2 .
+[45, 46] for other applications of non-unitary CFTs). It           Another simple particular solution that is valid for all
+could actually be more likely, in connection to what we         even N is fab,c = 1 , ∀ a, b, c ∈ {1, . . . , N } , with metric
+explained previously, that our model could be embedded          kab = diag(+1, . . . , +1, −1, . . . , −1) that has the same
+into an extended version of conformal higher-spin gravity       number of “+1” and “−1” in its entries. Notice that
+(see e.g. [47, 48]), the existence of which is an interesting   both these solutions give a totally symmetric fab,c , in
+question on its own.                                            which case the two constraints (12) and (14) are in fact
+                                                                equivalent.
+                                                                   For N = 2 fields these two solutions reduce to fab,c =
+               ACKNOWLEDGMENTS                                  1 , ∀ a, b, c ∈ {1, 2} , with metric kab = diag(+1, −1).
+                                                                In this case we can moreover show that this solution is
+   We would like to thank Andrea Campoleoni, Kurt               unique modulo rescalings of the fields and gauge param-
+Hinterbichler and Per Sundell for useful comments and           eters. We remark that for N ≥ 3 the constants (A1) lead
+discussions. The work of NB is partially supported by           to cubic vertices that couple three distinct fields, so that
+an F.R.S.-FNRS PDR grant “Fundamental issues in ex-             it is not a trivial extension of the N = 2 solution.
+tended gravity” № T.0022.19. LT is Research Fellow
+of the Fund for Scientific Research-FNRS. He wants to             Mixed symmetric solutions.—For N = 2 the unique
+thank IAP for kind hospitality. CD and SGS are sup-             solution to the constraints was totally symmetric under
+ported by the European Research Council under the               the exchange of the three indices. However, for N ≥ 3 ,
+European Community’s Seventh Framework Programme                there also exist solutions for mixed-symmetric constants
+(FP7/2007-2013 Grant Agreement no. 307934, NIRG                 fab,c . For example, when N = 3 and the metric is kab =
+project). SGS would also like to thank the unit “Physics        diag(+1, +1, −1) , one such solution is given by
+of the Universe, Fields and Gravitation” of UMONS for
+generous hospitality.                                                  f11,1 = f22,2 = 1 ,
+                                                                       f11,2 = −f12,1 = f22,1 = −f12,2 = 1 ,
+                                                                                                         √
+                                                                       f13,1 = f13,2 = −f23,1 = −f23,2 = 2 ,             (A2)
+     Appendix A: Explicit solutions of quadratic
+                   constraints                                         f33,1 = f33,2 = 2 ,
+                                                                       fab,3 = 0 ∀ a, b ∈ {1, 2, 3} .
+  Totally symmetric solutions.—An explicit solution of
+
+
+
+
+ [1] S.      Deser      and      R.      I.     Nepomechie,      [9] C. Brust and K. Hinterbichler, JHEP 01, 126 (2017),
+     Annals Phys. 154, 396 (1984).                                   arXiv:1610.08522 [hep-th].
+ [2] S. Deser and A. Waldron, Nucl. Phys. B607, 577 (2001),     [10] T. Basile, X. Bekaert,            and N. Boulanger,
+     arXiv:hep-th/0103198 [hep-th].                                  JHEP 05, 081 (2017), arXiv:1612.08166 [hep-th].
+ [3] D. Baumann, G. Goon, H. Lee, and G. L. Pimentel,           [11] S. Garcia-Saenz, K. Hinterbichler, and R. A. Rosen,
+     JHEP 04, 140 (2018), arXiv:1712.06624 [hep-th].                 JHEP 11, 166 (2018), arXiv:1810.01881 [hep-th].
+ [4] G. Franciolini, A. Kehagias,           and A. Riotto,      [12] Yu.    M.    Zinoviev,     Nucl. Phys. B770, 83 (2007),
+     JCAP 1802, 023 (2018), arXiv:1712.06626 [hep-th].               arXiv:hep-th/0609170 [hep-th].
+ [5] N. Arkani-Hamed, D. Baumann, H. Lee, and G. L. Pi-         [13] C.     de      Rham       and      S.     Renaux-Petel,
+     mentel, (2018), arXiv:1811.00024 [hep-th].                      JCAP 1301, 035 (2013), arXiv:1206.3482 [hep-th].
+ [6] G. Goon, K. Hinterbichler, A. Joyce, and M. Trodden,       [14] S. F. Hassan, A. Schmidt-May, and M. von Strauss,
+     (2018), arXiv:1812.07571 [hep-th].                              Phys. Lett. B726, 834 (2013), arXiv:1208.1797 [hep-th].
+ [7] X.         Bekaert         and          M.        Grig-    [15] S.    Deser,   M.    Sandora,         and    A.   Wal-
+     oriev,                    Nucl. Phys. B876, 667 (2013),         dron,                  Phys. Rev. D87, 101501 (2013),
+     arXiv:1305.0162 [hep-th].                                       arXiv:1301.5621 [hep-th].
+ [8] C. Brust and K. Hinterbichler, JHEP 02, 086 (2017),        [16] L.       Apolo      and        S.      F.       Hassan,
+     arXiv:1610.08510 [hep-th].                                      Class. Quant. Grav. 34, 105005 (2017),
+                                                                                                                            6
+
+     arXiv:1609.09514 [hep-th].                                 [33] X. Bekaert and E. Meunier, JHEP 11, 116 (2010),
+[17] L. Apolo,       S. F. Hassan,          and A. Lund-             arXiv:1007.4384 [hep-th].
+     kvist,                  Phys. Rev. D94, 124055 (2016),     [34] J. Bonifacio, K. Hinterbichler, A. Joyce, and R. A.
+     arXiv:1609.09515 [hep-th].                                      Rosen, JHEP 02, 178 (2019), arXiv:1812.08167 [hep-th].
+[18] C. de Rham, K. Hinterbichler, R. A. Rosen,                 [35] D.    Z.     Freedman     and     P.     K.     Townsend,
+     and A. J. Tolley, Phys. Rev. D88, 024003 (2013),                Nucl. Phys. B177, 282 (1981).
+     arXiv:1302.0025 [hep-th].                                  [36] G.     F.     Chapline     and     N.      S.     Manton,
+[19] E.     Joung,     W.   Li,        and    M.    Taronna,         Phys. Lett. B120, 105 (1983), [,105(1982)].
+     Phys. Rev. Lett. 113, 091101 (2014),                       [37] M.        Henneaux         and        B.         Knaepen,
+     arXiv:1406.2335 [hep-th].                                       Phys. Rev. D56, R6076 (1997),
+[20] S. Garcia-Saenz and R. A. Rosen, JHEP 05, 042 (2015),           arXiv:hep-th/9706119 [hep-th].
+     arXiv:1410.8734 [hep-th].                                  [38] K.         Hinterbichler        and           R.       A.
+[21] J. Maldacena, (2011), arXiv:1105.5632 [hep-th].                 Rosen,                   Phys. Rev. D92, 105019 (2015),
+[22] S. Deser,       E. Joung,          and A. Waldron,              arXiv:1507.00355 [hep-th].
+     J. Phys. A46, 214019 (2013), arXiv:1208.1307 [hep-th].     [39] R. M. Wald, Phys. Rev. D33, 3613 (1986).
+[23] N.         Boulanger         and         M.        Hen-    [40] G. Barnich,       F. Brandt,            and M. Hen-
+     neaux,                    Annalen Phys. 10, 935 (2001),         neaux,            Commun. Math. Phys. 174, 93 (1995),
+     arXiv:hep-th/0106065 [hep-th].                                  arXiv:hep-th/9405194 [hep-th].
+[24] N. Boulanger, M. Henneaux, and P. van Nieuwenhuizen,       [41] S.    Deser,     E.    Joung,          and     A.    Wal-
+     JHEP 01, 035 (2002), arXiv:hep-th/0201023 [hep-th].             dron,                    Phys. Rev. D86, 104004 (2012),
+[25] E. Joung, K. Mkrtchyan, and G. Poghosyan, (2019),               arXiv:1301.4181 [hep-th].
+     arXiv:1904.05915 [hep-th].                                 [42] G.         Gabadadze         and         A.        Gruzi-
+[26] S. Deser and R. Arnowitt, Nucl. Phys. 49, 133 (1963).           nov,                     Phys. Rev. D72, 124007 (2005),
+[27] S. Garcia-Saenz, K. Hinterbichler, A. Joyce, E. Mit-            arXiv:hep-th/0312074 [hep-th].
+     sou,      and R. A. Rosen, JHEP 02, 043 (2016),            [43] H. W. Diehl, Acta Physica Slovaca 52 (2002),
+     arXiv:1511.03270 [hep-th].                                      cond-mat/0205284.
+[28] F. A. Berends, G. J. H. Burgers, and H. van Dam,           [44] Z.         Maassarani         and          D.        Ser-
+     Nucl. Phys. B260, 295 (1985).                                   ban,                      Nucl. Phys. B489, 603 (1997),
+[29] G.          Barnich         and         M.         Hen-         arXiv:hep-th/9605062 [hep-th].
+     neaux,                     Phys. Lett. B311, 123 (1993),   [45] S.     El-Showk,       Y.      Nakayama,             and
+     arXiv:hep-th/9304057 [hep-th].                                  S.        Rychkov,        Nucl. Phys. B848, 578 (2011),
+[30] N. Boulanger, T. Damour, L. Gualtieri,              and         arXiv:1101.5385 [hep-th].
+     M.        Henneaux,       Nucl. Phys. B597, 127 (2001),    [46] J. Penedones, E. Trevisani,         and M. Yamazaki,
+     arXiv:hep-th/0007220 [hep-th].                                  JHEP 09, 070 (2016), arXiv:1509.00428 [hep-th].
+[31] M.       Henneaux,     Contemp. Math. 219, 93 (1998),      [47] T. Adamo, S. Nakach,            and A. A. Tseytlin,
+     arXiv:hep-th/9712226 [hep-th].                                  JHEP 07, 016 (2018), arXiv:1805.00394 [hep-th].
+[32] N.      Boulanger,    C.     Deffayet,    S.    Garcia-    [48] T. Basile,       X. Bekaert,          and E. Joung,
+     Saenz,        and L. Traina, JHEP 07, 021 (2018),               JHEP 11, 167 (2018), arXiv:1808.07728 [hep-th].
+     arXiv:1806.04695 [hep-th].
+

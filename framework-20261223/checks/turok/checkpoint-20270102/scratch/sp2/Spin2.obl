@@ -1,0 +1,20 @@
+# Can a ghost parity pair the graviton with its spin-2 ghost?  Agent-written, 2026-12-26.
+# Eight words only.  De Sitter worlds with no scale put in by hand, in the window of the last run.
+# spin2: gravitons and their ghosts are present.  coupled: they interact with nonzero strength.
+# odd: a process with an odd number of ghosts exists (computed by cubic.py: three ghosts).
+# exact: ghost parity is exact.  safe: no negative probability when detectors can tell ghosts from gravitons.
+model Spin2 { case [no_gravitons, free_gravitons, coupled_gravitons] }
+read spin2   = [0,1,1]
+read coupled = [0,0,1]
+read odd     = [0,0,1]
+read exact   = [1,1,0]
+read safe    = [1,1,0]
+refute covers([spin2], safe)
+prove force(spin2,1,safe,"free")
+prove covers([coupled], odd)
+prove force(coupled,1,odd,1)
+prove force(coupled,0,exact,1)
+prove force(coupled,1,safe,0)
+prove force(coupled,0,safe,1)
+prove force(change(coupled,exact),1,safe,"infeasible")
+prove covers([coupled], safe)

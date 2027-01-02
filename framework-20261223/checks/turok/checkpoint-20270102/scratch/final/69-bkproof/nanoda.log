@@ -1,0 +1,51 @@
+theorem TwistSign.twist0110.{u_1} :
+  forall {R : Type u_1} [inst._@.TwistSign.154433062._hygCtx._hyg.3 : Ring R] (A B C D : R),
+  Eq (HMul.hMul A A) (OfNat.ofNat 1) → Eq (HMul.hMul B B) (OfNat.ofNat 1) → Eq (HMul.hMul C C) (OfNat.ofNat 1) →
+  Eq (HMul.hMul D D) (OfNat.ofNat 1) → Eq (HMul.hMul B A) (Neg.neg (HMul.hMul A B)) → Eq (HMul.hMul D C)
+      (Neg.neg (HMul.hMul C D)) →
+  Eq (HMul.hMul C A) (HMul.hMul A C) → Eq (HMul.hMul D A) (Neg.neg (HMul.hMul A D)) → Eq (HMul.hMul C B)
+      (Neg.neg (HMul.hMul B C)) →
+  Eq (HMul.hMul D B) (HMul.hMul B D) → (let h : R := HMul.hMul (HMul.hMul (HMul.hMul A B) C) D;
+  And (Eq (HMul.hMul h h) (OfNat.ofNat 1))
+    (And (Eq (HMul.hMul h A) (HMul.hMul A h))
+      (And (Eq (HMul.hMul h B) (HMul.hMul B h))
+        (And (Eq (HMul.hMul h C) (HMul.hMul C h))
+          (And (Eq (HMul.hMul h D) (HMul.hMul D h))
+            (Eq (HMul.hMul (HAdd.hAdd A B) (HAdd.hAdd C D))
+              (Neg.neg (HMul.hMul h (HMul.hMul (HAdd.hAdd C D) (HAdd.hAdd A B)))))))))) :=
+  _
+
+theorem TwistSign.twist1001.{u_1} :
+  forall {R : Type u_1} [inst._@.TwistSign.1226282830._hygCtx._hyg.3 : Ring R] (A B C D : R),
+  Eq (HMul.hMul A A) (OfNat.ofNat 1) → Eq (HMul.hMul B B) (OfNat.ofNat 1) → Eq (HMul.hMul C C) (OfNat.ofNat 1) →
+  Eq (HMul.hMul D D) (OfNat.ofNat 1) → Eq (HMul.hMul B A) (Neg.neg (HMul.hMul A B)) → Eq (HMul.hMul D C)
+      (Neg.neg (HMul.hMul C D)) →
+  Eq (HMul.hMul C A) (Neg.neg (HMul.hMul A C)) → Eq (HMul.hMul D A) (HMul.hMul A D) → Eq (HMul.hMul C B)
+      (HMul.hMul B C) →
+  Eq (HMul.hMul D B) (Neg.neg (HMul.hMul B D)) → (let h : R := HMul.hMul (HMul.hMul (HMul.hMul A B) C) D;
+  And (Eq (HMul.hMul h h) (OfNat.ofNat 1))
+    (And (Eq (HMul.hMul h A) (HMul.hMul A h))
+      (And (Eq (HMul.hMul h B) (HMul.hMul B h))
+        (And (Eq (HMul.hMul h C) (HMul.hMul C h))
+          (And (Eq (HMul.hMul h D) (HMul.hMul D h))
+            (Eq (HMul.hMul (HAdd.hAdd A B) (HAdd.hAdd C D))
+              (HMul.hMul h (HMul.hMul (HAdd.hAdd C D) (HAdd.hAdd A B))))))))) :=
+  _
+
+theorem TwistSign.zsum_twist.{u_1} :
+  forall {V : Type u_1} [inst._@.TwistSign.3500388707._hygCtx._hyg.3 : AddCommGroup V]
+    (B : V → V → ZMod (OfNat.ofNat 2))
+    (hadd : (forall (u v w : V), Eq (B u (HAdd.hAdd v w)) (HAdd.hAdd (B u v) (B u w))))
+    (hsym : (forall (u v : V), Eq (B u v) (B v u))) (halt : (forall (v : V), Eq (B v v) (OfNat.ofNat 0))) (x y z w : V),
+  Eq (B x y) (OfNat.ofNat 1) → Eq (B z w) (OfNat.ofNat 1) → Eq w (HAdd.hAdd (HAdd.hAdd x y) z) → And
+    (Eq (B x w) (B y z)) (And (Eq (B y w) (B x z)) (Eq (HAdd.hAdd (B x z) (B x w)) (OfNat.ofNat 1))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 3056 declarations with no errors
+nanoda exit 0

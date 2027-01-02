@@ -1,0 +1,64 @@
+=== level2.py
+level (4,4,4): D = c J with c in [Fraction(1, 8)]  (blocks give 1/8)
+level (4,4,8): classes 21; J has 16 of them; shifted J has 9
+the new pair: one g1 fits all (4,4,8) equations: False
+   classes with no G term (shifted J = 0) but a nonzero residual: 0
+linear test over 120 codes: rank of variations + shifted J: 3; with the residual: 3 -> residual in the span: True
+rank of the within-pattern variation alone at (4,4,8): first 3, second 3, both 3
+=== level2b.py
+level (4,4,4): D = c J with c in [Fraction(1, 8)]  (blocks give 1/8)
+level (4,4,8): classes 21; J has 16 of them; shifted J has 9
+the new pair: one g1 fits all (4,4,8) equations: False
+   classes with no G term (shifted J = 0) but a nonzero residual: 0
+linear test over 120 codes: rank of variations + shifted J: 3; with the residual: 3 -> residual in the span: True
+rank of the within-pattern variation alone at (4,4,8): first 3, second 3, both 3
+cross pairs: 3600; pairs where one g1 fits the (4,4,8) equations: 0
+d4^4 d8^2 d10   rank of (A8, t, 1): 3; of (counts, 1): 4; of (A8, t, counts, 1): 5 -> counts fixed by A8 and t: False
+d6^4 e7^2       rank of (A8, t, 1): 3; of (counts, 1): 4; of (A8, t, counts, 1): 5 -> counts fixed by A8 and t: False
+conditions on a pair at (4,4,8): rank of the variations 3 minus 1 for g1 = 2
+=== all448.py
+codes: 2206 (first pattern 1323, second 883); blocks as named: True
+=== match448.py
+level (4,4,4): D = c J with c in [Fraction(1, 8)]  (blocks give 1/8)
+level (4,4,8): classes 21; J has 16 of them; shifted J has 9
+the new pair: one g1 fits all (4,4,8) equations: False
+   classes with no G term (shifted J = 0) but a nonzero residual: 0
+linear test over 120 codes: rank of variations + shifted J: 3; with the residual: 3 -> residual in the span: True
+rank of the within-pattern variation alone at (4,4,8): first 3, second 3, both 3
+fast counts equal the full triple counts: 120 of 120 sampled codes
+distinct (4,4,8) vectors: first pattern 267, second 34
+cross pairs (1323 x 883): meeting level (4,4,8): 132
+   A8 814 vs 814
+   A8 814 vs 814
+   A8 814 vs 814
+   A8 814 vs 814
+   A8 814 vs 814
+=== hits.py
+level (4,4,4): D = c J with c in [Fraction(1, 8)]  (blocks give 1/8)
+level (4,4,8): classes 21; J has 16 of them; shifted J has 9
+the new pair: one g1 fits all (4,4,8) equations: False
+   classes with no G term (shifted J = 0) but a nonzero residual: 0
+linear test over 120 codes: rank of variations + shifted J: 3; with the residual: 3 -> residual in the span: True
+rank of the within-pattern variation alone at (4,4,8): first 3, second 3, both 3
+hits: 132, from 11 codes of the second pattern and 12 of the first
+   t 52308 vs 51936 (equal False); stage-2 tables equal: False; of the 10 cells, differ: 8  -> 132 pairs
+pairs with equal stage-2 tables: 0
+=== joint.py
+level (4,4,4): D = c J with c in [Fraction(1, 8)]  (blocks give 1/8)
+level (4,4,8): classes 21; J has 16 of them; shifted J has 9
+the new pair: one g1 fits all (4,4,8) equations: False
+   classes with no G term (shifted J = 0) but a nonzero residual: 0
+linear test over 120 codes: rank of variations + shifted J: 3; with the residual: 3 -> residual in the span: True
+rank of the within-pattern variation alone at (4,4,8): first 3, second 3, both 3
+fast counts equal the full triple counts: 120 of 120 sampled codes
+distinct (4,4,8) vectors: first pattern 267, second 34
+cross pairs (1323 x 883): meeting level (4,4,8): 132
+   A8 814 vs 814
+   A8 814 vs 814
+   A8 814 vs 814
+   A8 814 vs 814
+   A8 814 vs 814
+codes with t on record: 1284 and 815
+t mod 48 by pattern: first {0: 1284}; second {30: 91, 12: 181, 6: 152, 36: 96, 24: 86, 0: 99, 42: 74, 18: 36}
+rank of within-pattern variations of (A8, t, N448) plus shifted J: 4; with a cross residual: 4 -> in the span: True
+g1 of the 132 hits: [Fraction(85, 28)]

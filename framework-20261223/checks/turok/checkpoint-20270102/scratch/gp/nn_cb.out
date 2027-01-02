@@ -1,0 +1,14 @@
+theorem GhostParity.word_not_assoc_mod8 :
+  Not
+    (forall (a b c : Prod (ZMod (OfNat.ofNat 8)) (Prod (ZMod (OfNat.ofNat 2)) (ZMod (OfNat.ofNat 2)))),
+    Eq (GhostParity.wordMul (OfNat.ofNat 8) (GhostParity.wordMul (OfNat.ofNat 8) a b) c)
+      (GhostParity.wordMul (OfNat.ofNat 8) a (GhostParity.wordMul (OfNat.ofNat 8) b c))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 5922 declarations with no errors

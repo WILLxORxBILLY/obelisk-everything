@@ -1,0 +1,8 @@
+Levels   holds  prove force(change(other(one,p32),other(one,n4)),1,tie,1)  Is
+Levels   holds  prove force(change(other(one,p32),n4),1,tie,0)             Isn't
+Levels   holds  prove force(change(p32,other(one,n3)),1,tie,1)             Is
+Levels   holds  prove force(change(p32,n3),1,tie,0)                        Isn't
+Levels   holds  prove force(change(n3,tie),1,p32,0)                        Isn't
+Levels   holds  refute covers([n3,n4], tie)                                collision (twins_3, pair32_3)
+Levels   holds  prove covers([p32,n3,n4], tie)                             determined
+all hold: True 7

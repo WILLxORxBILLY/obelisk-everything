@@ -1,0 +1,54 @@
+theorem GhostParity.bit_maxwell (p000 p001 p010 p011 p100 p101 p110 p111 : Real)
+  (h :
+    Eq (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd p111 p100) p010) p001)
+      (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd p110 p101) p011) p000)) :
+  Exists
+    (fun (s1 : Real) =>
+    Exists
+      (fun (s2 : Real) =>
+      Exists
+        (fun (s3 : Real) =>
+        Exists
+          (fun (s12 : Real) =>
+          Exists
+            (fun (s13 : Real) =>
+            Exists
+              (fun (s23 : Real) =>
+              Exists
+                (fun (c : Real) =>
+                And
+                  (Eq p000
+                    (GhostParity.bitGauss s1 s2 s3 s12 s13 s23 c (OfNat.ofNat 0) (OfNat.ofNat 0) (OfNat.ofNat 0)))
+                  (And
+                    (Eq p001
+                      (GhostParity.bitGauss s1 s2 s3 s12 s13 s23 c (OfNat.ofNat 0) (OfNat.ofNat 0) (OfNat.ofNat 1)))
+                    (And
+                      (Eq p010
+                        (GhostParity.bitGauss s1 s2 s3 s12 s13 s23 c (OfNat.ofNat 0) (OfNat.ofNat 1) (OfNat.ofNat 0)))
+                      (And
+                        (Eq p011
+                          (GhostParity.bitGauss s1 s2 s3 s12 s13 s23 c (OfNat.ofNat 0) (OfNat.ofNat 1) (OfNat.ofNat 1)))
+                        (And
+                          (Eq p100
+                            (GhostParity.bitGauss s1 s2 s3 s12 s13 s23 c (OfNat.ofNat 1) (OfNat.ofNat 0)
+                              (OfNat.ofNat 0)))
+                          (And
+                            (Eq p101
+                              (GhostParity.bitGauss s1 s2 s3 s12 s13 s23 c (OfNat.ofNat 1) (OfNat.ofNat 0)
+                                (OfNat.ofNat 1)))
+                            (And
+                              (Eq p110
+                                (GhostParity.bitGauss s1 s2 s3 s12 s13 s23 c (OfNat.ofNat 1) (OfNat.ofNat 1)
+                                  (OfNat.ofNat 0)))
+                              (Eq p111
+                                (GhostParity.bitGauss s1 s2 s3 s12 s13 s23 c (OfNat.ofNat 1) (OfNat.ofNat 1)
+                                  (OfNat.ofNat 1)))))))))))))))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 7194 declarations with no errors

@@ -1,0 +1,14 @@
+1. three words, weights (1/2)^(m.Y.m/2): relative difference by the range of whole numbers used
+   Y=A3: N=1 1e-07  N=2 2e-12  N=3 1e-13  N=4 6e-15  N=5 7e-16  N=8 2e-16
+   Y=B3: N=1 8e-08  N=2 2e-10  N=3 5e-12  N=4 4e-14  N=5 3e-16  N=8 3e-16
+2. four words, N=6:
+   Y=D4: relative difference 2.61e-16
+   Y=A4: relative difference 1.94e-16
+3. three words, Y=A3, N=8, with a digit part e^(c * number of odd entries):
+   c=0.0: relative difference 1.8e-16
+   c=0.1: relative difference 1.2e-10
+   c=0.5: relative difference 3.7e-07
+4. four words again, with the form scaled by a whole number k: weights (1/2)^(k m.Y.m/2), still powers of 1/2
+   Y=D4: k=1 2.6e-16  k=2 2.1e-06  k=3 9.9e-03  k=4 9.4e-04  k=6 1.8e-08  k=8 2.8e-13  k=12 0.0e+00  k=16 2.2e-16
+   Y=A4: k=1 1.9e-16  k=2 1.1e-06  k=3 6.7e-04  k=4 7.4e-06  k=6 8.9e-12  k=8 6.7e-16  k=12 0.0e+00  k=16 2.2e-16
+   and three words, A3 scaled the same way, for comparison: k=1 2e-16  k=4 4e-16  k=8 2e-16  k=16 2e-16

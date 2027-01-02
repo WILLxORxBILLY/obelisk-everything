@@ -1,0 +1,42 @@
+== check_cells_and_words.py
+one cell, one T: wrong verdicts 0 of 600
+one cell, two different safe T together: not negative 0 of 300
+n= 1 word families 5 x kappa = 15 verdict differs from "all silent to kappa": 0
+n= 2 word families 67 x kappa = 1005 verdict differs from "all silent to kappa": 0
+6.6 s
+== check_theorem_and_time.py
+A. hidden positive algebras: ghost parity rebuilt in 248 of 248 | with a null part: 120 | worst residual 2.3e-10
+B. generic algebras: no negative witness in 0 of 200
+C. n= 1 turn allowed <=> question allowed <=> silent to kappa: True
+C. n= 2 turn allowed <=> question allowed <=> silent to kappa: True
+C. n= 3 turn allowed <=> question allowed <=> silent to kappa: True
+D. (0, 1) silent weights {(0, 0): np.float64(0.585), (0, 1): np.float64(0.415)} sum 1.0 sin^2 0.4150 sinh^2 0.5754
+D. (1, 0) other weights {(0, 0): np.float64(1.5754), (1, 0): np.float64(-0.5754)} sum 1.0 sin^2 0.4150 sinh^2 0.5754
+E. law (1-cos t * c(rt))/2 against matrices, max error 5.3e-09
+   r=0.01 first negative at t=6.2210 of 2pi=6.2832
+   r=0.05 first negative at t=5.9882 of 2pi=6.2832
+   r=0.10 first negative at t=5.7385 of 2pi=6.2832
+   r=0.20 first negative at t=5.3707 of 2pi=6.2832
+   r=0.50 first negative at t=4.8858 of 2pi=6.2832
+   r=1.00 first negative at t=4.7300 of 2pi=6.2832
+F. T^2 sign 1 : fields that go negative 0 of 200, lowest 6.14e-06
+F. T^2 sign 0 : fields that go negative 0 of 200, lowest 4.59e-06
+F. T^2 sign -1 : fields that go negative 200 of 200, lowest -7.37e+05
+16.1 s
+== check_reversal_and_field.py
+G. S+ S = 1: True
+   seen part: a -> transpose(a), and Prob(p->q)=|<q*|p>|^2 for 500 random: True | lowest single-system probability 0.0016
+   with an entangled reference: {'phi+': np.float64(0.5), 'phi-': np.float64(0.5), 'psi+': np.float64(0.5), 'psi-': np.float64(-0.5)}
+   solver on the blocks of S: NEGATIVE
+H. companion is self-adjoint for an indefinite length (det -1): True
+   T^2 = [[b**2/4 - c, 0], [0, b**2/4 - c]]
+I. T^2 at N+e*d, N=(1,1,0): -e**2*x**2 - e**2*y**2 + e**2*z**2 - 2*e*x + 2*e*z
+J. label algebra of shift alone: NEGATIVE | swap alone: POSITIVE | both: POSITIVE
+K. nothing happens, unrestricted questions: Prob = -0.3333
+L. interior label motion equal at every place: lowest Prob over 3000 chains 5.4e-05; solver on the algebra: NEGATIVE
+== check_real_field.py
+box^2 (Turok)                        T^2=b^2/4-c=  0.0000  packets that go negative:   0 of 300  lowest 5.093e-10
+box^2 with shift-symmetric term b    T^2=b^2/4-c=  1.0000  packets that go negative:   0 of 300  lowest 9.855e-07
+split masses                         T^2=b^2/4-c=  1.2500  packets that go negative:   0 of 300  lowest 3.854e-06
+complex pair, mu^2=0.05              T^2=b^2/4-c= -0.0025  packets that go negative: 162 of 300  lowest -0.07381
+complex pair, mu^2=0.5               T^2=b^2/4-c= -0.2500  packets that go negative: 300 of 300  lowest -218

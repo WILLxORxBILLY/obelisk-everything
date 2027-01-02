@@ -1,0 +1,6 @@
+Ten      holds  prove force(first,1,tie_new,1)                             Is
+Ten      holds  prove force(other(one,first),1,tie_new,0)                  Isn't
+Ten      holds  prove force(other(one,first),1,tie_close,0)                Isn't
+Ten      holds  prove covers([first], tie_close)                           determined
+Ten      holds  refute covers([one], tie_new)                              collision (c1_2_2_4_m4_m2_2, c2_2_2_4_0_m2_m2)
+all hold: True 5

@@ -1,0 +1,10 @@
+G. S+ S = 1: True
+   seen part: a -> transpose(a), and Prob(p->q)=|<q*|p>|^2 for 500 random: True | lowest single-system probability 0.0016
+   with an entangled reference: {'phi+': np.float64(0.5), 'phi-': np.float64(0.5), 'psi+': np.float64(0.5), 'psi-': np.float64(-0.5)}
+   solver on the blocks of S: NEGATIVE
+H. companion is self-adjoint for an indefinite length (det -1): True
+   T^2 = [[b**2/4 - c, 0], [0, b**2/4 - c]]
+I. T^2 at N+e*d, N=(1,1,0): -e**2*x**2 - e**2*y**2 + e**2*z**2 - 2*e*x + 2*e*z
+J. label algebra of shift alone: NEGATIVE | swap alone: POSITIVE | both: POSITIVE
+K. nothing happens, unrestricted questions: Prob = -0.3333
+L. interior label motion equal at every place: lowest Prob over 3000 chains 5.4e-05; solver on the algebra: NEGATIVE

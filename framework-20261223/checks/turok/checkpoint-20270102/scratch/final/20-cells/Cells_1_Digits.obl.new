@@ -1,0 +1,9 @@
+Cells    holds  prove force(change(other(one,c2),change(consistent,sign)),1,b2,1) Is
+Cells    holds  prove force(change(other(one,c2),change(consistent,sign)),1,b3,0) Isn't
+Cells    holds  prove force(change(c2,change(other(one,c3),change(b3,other(one,b4)))),1,consistent,1) Is
+Cells    holds  prove force(change(c2,change(other(one,c3),consistent)),1,b4,0) Isn't
+Cells    holds  prove force(change(c3,change(b4,other(one,b5))),1,consistent,1) Is
+Cells    holds  prove force(change(c3,consistent),1,b5,0)                  Isn't
+Cells    holds  refute covers([b2,b3,b4,b5], consistent)                   collision (m1_k3, m2_k3)
+Cells    holds  prove covers([c2,c3,b2,b3,b4,b5], consistent)              determined
+all hold: True 8

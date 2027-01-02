@@ -1,0 +1,15 @@
+PairFold holds  refute covers([m11, m12, m21, m22], same)                  collision (f6_i0110, f6_z0110r2a)
+PairFold holds  prove covers([m11, m12, m21, m22, zsum], same)             determined
+PairFold holds  prove force(ind, 1, other(same, change(change(other(one, other(m11, m12)), other(one, other(m11, m21))), other(one, other(m11, m22)))), 0) Isn't
+PairFold holds  refute force(one, 1, other(same, change(change(other(one, other(m11, m12)), other(one, other(m11, m21))), other(one, other(m11, m22)))), 0) Both (f6_i0000: no, f6_z0110r2a: yes)
+PairFold holds  prove force(zsum, 1, change(change(other(m11, m12), other(m11, m21)), other(one, other(m11, m22))), 1) Is
+PairFold holds  prove force(zsum, 1, same, 1)                              Is
+PairFold holds  prove force(change(other(one, zsum), other(one, change(change(other(one, other(m11, m12)), other(one, other(m11, m21))), other(one, other(m11, m22))))), 1, same, 0) Isn't
+PairFold holds  prove force(change(change(other(one, other(m11, m12)), other(one, other(m11, m21))), other(one, other(m11, m22))), 1, other(neg, m11), 0) Isn't
+PairFold holds  refute covers([m11, m12, m21, m22, zsum, ind], neg)        collision (f6_z0110r2a, f6_z0110r2a_s)
+PairFold holds  prove covers([m11, m12, m21, m22, zsum, hneg], neg)        determined
+PairFold holds  prove force(zsum, 1, other(neg, other(hneg, other(one, m11))), 0) Isn't
+PairFold holds  refute force(change(zsum, other(one, hneg)), 1, neg, 0)    Both (f6_z1001r3a: no, f6_z0110r2a_s: yes)
+PairFold holds  refute covers([f8, m11, m12, m21, m22], same)              collision (f6_i0110, f6_z0110r2a)
+PairFold holds  prove covers([m11, m12, m21, m22, zsum, hneg], same)       determined
+all hold: True 14

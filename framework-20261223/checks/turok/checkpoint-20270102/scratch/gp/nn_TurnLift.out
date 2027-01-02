@@ -1,0 +1,13 @@
+theorem GhostParity.lift_quarter :
+  forall {U : Matrix (Fin (OfNat.ofNat 2)) (Fin (OfNat.ofNat 2)) Complex} {s : Complex},
+  Eq (HMul.hMul U GhostParity.flipW) (HSMul.hSMul s (HMul.hMul GhostParity.bothW U)) → Eq
+    (U (OfNat.ofNat 1) (OfNat.ofNat 1)) (HMul.hMul (HMul.hMul s Complex.I) (U (OfNat.ofNat 0) (OfNat.ofNat 0))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 7332 declarations with no errors

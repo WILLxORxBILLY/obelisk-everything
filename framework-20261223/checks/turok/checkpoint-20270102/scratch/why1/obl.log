@@ -1,0 +1,8 @@
+Parts    holds  prove force(other(one,three),1,tie,1)                      Is
+Parts    holds  prove force(change(other(one,s2),three),1,tie,1)           Is
+Parts    holds  prove force(change(s2,three),1,tie,0)                      Isn't
+Parts    holds  prove force(change(s2,three),1,wordcarry,"free")           Both (s2_ss_w8: no, s2_ss_mix: yes)
+Parts    holds  prove force(wordcarry,1,s2,1)                              Is
+Parts    holds  refute covers([s2], tie)                                   collision (s2_ss_w8, s2_ss_22)
+Parts    holds  prove covers([s2,three], tie)                              determined
+all hold: True 7

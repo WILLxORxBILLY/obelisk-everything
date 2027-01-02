@@ -1,0 +1,14 @@
+# Which way do interactions push Turok's field?  Agent-written, 2026-12-26.
+# Eight words only: case, read, other, change, covers, force, prove, refute.
+# Columns are computed by push_checks.py and decay.py, or follow from the sources named in the report.
+# free: interaction off. split = the mass split b is not zero. up = b is positive.
+model Free { case [square, up, down] }
+read split    = [0,1,1]
+read up       = [0,1,0]
+read boundary = [1,0,0]
+read exterior = [0,1,0]
+read interior = [0,0,1]
+refute covers([split], interior)
+prove covers([split,up], interior)
+prove force(up,1,exterior,1)
+prove force(split,0,interior,0)

@@ -1,0 +1,7 @@
+Stage2   holds  prove force(four,1,tie,0)                                  Isn't
+Stage2   holds  prove force(change(twins,stage2),1,tie,1)                  Is
+Stage2   holds  prove force(change(other(one,twins),stage2),1,tie,0)       Isn't
+Stage2   holds  prove force(change(other(one,stage2),other(one,four)),1,tie,1) Is
+Stage2   holds  prove covers([twins,stage2,four], tie)                     determined
+Stage2   holds  refute covers([stage2,four], tie)                          collision (twins_stage2_three, new_stage2_three)
+all hold: True 6

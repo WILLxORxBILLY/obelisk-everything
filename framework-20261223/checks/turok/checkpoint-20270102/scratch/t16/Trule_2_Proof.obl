@@ -1,0 +1,16 @@
+# The t rule for codes with blocks d4^4 d8^2 d10: 16 divides t.  Agent-written, 2026-12-30.  Eight words only.
+# A case is one step of the proof (sections 7ai to 7ao), plus the 3-part, which is not proved.
+# INPUT: finite = uses a finite computer check.  hand = uses an argument by hand.  done = proved.  seen = rests only on the codes seen.
+model Trule16 { case [orbit_reduction, buckets_1_2_4, bucket8_cases_i_iii, diagonal_shortcut, class_rule, g1_pairing, no_single_split, count_mod_4, three_divides_t] }
+read one = [1,1,1,1,1,1,1,1,1]
+read finite = [0,1,1,1,1,1,1,0,0]
+read hand = [1,1,1,1,0,1,1,1,0]
+read done = [1,1,1,1,1,1,1,1,0]
+read seen = [0,0,0,0,0,0,0,0,1]
+# every step of the 16-part is proved; the 3-part rests only on the codes seen
+prove force(other(one,seen),1,done,1)
+prove force(seen,1,done,0)
+prove covers([seen], done)
+# each proved step uses a finite check or an argument by hand
+prove force(change(other(one,finite),other(one,hand)),1,done,0)
+refute covers([finite], done)

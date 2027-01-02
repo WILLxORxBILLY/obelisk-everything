@@ -1,0 +1,8 @@
+Comparisonsholds  prove force(record,1,tie,1)                                Is
+Comparisonsholds  prove force(record,1,sees24,0)                             Isn't
+Comparisonsholds  prove force(change(onbits,change(sees24,g3)),1,tie,0)      Isn't
+Comparisonsholds  prove force(change(g3,change(tie,sees24)),1,onbits,0)      Isn't
+Comparisonsholds  prove force(change(other(one,onbits),g4),1,tie,0)          Isn't
+Comparisonsholds  refute covers([onbits,g3,g4], tie)                         collision (cmp2_g3, cmp8_g3)
+Comparisonsholds  prove covers([onbits,sees24,g3,g4], tie)                   determined
+all hold: True 7

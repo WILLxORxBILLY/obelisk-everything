@@ -1,0 +1,29 @@
+theorem GhostParity.signs_hide :
+  forall {P Q R : Real},
+  Ne P (OfNat.ofNat 0) → Ne Q (OfNat.ofNat 0) → Ne R (OfNat.ofNat 0) → (let a : Real := HAdd.hAdd P (Inv.inv P);
+  let b : Real := HAdd.hAdd Q (Inv.inv Q);
+  let c : Real := HAdd.hAdd R (Inv.inv R);
+  let J : Real := GhostParity.Jp P Q R;
+  Eq
+    (HSub.hSub
+      (HAdd.hAdd
+        (HSub.hSub
+          (HSub.hSub (HMul.hMul (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 2) a) b) c) J)
+            (HMul.hMul (OfNat.ofNat 2)
+              (HAdd.hAdd
+                (HAdd.hAdd (HMul.hMul (HPow.hPow a (OfNat.ofNat 2)) (HPow.hPow b (OfNat.ofNat 2)))
+                  (HMul.hMul (HPow.hPow b (OfNat.ofNat 2)) (HPow.hPow c (OfNat.ofNat 2))))
+                (HMul.hMul (HPow.hPow c (OfNat.ofNat 2)) (HPow.hPow a (OfNat.ofNat 2))))))
+          (HMul.hMul (OfNat.ofNat 2) (HPow.hPow J (OfNat.ofNat 2))))
+        (HMul.hMul (OfNat.ofNat 8)
+          (HAdd.hAdd (HAdd.hAdd (HPow.hPow a (OfNat.ofNat 2)) (HPow.hPow b (OfNat.ofNat 2)))
+            (HPow.hPow c (OfNat.ofNat 2))))) (OfNat.ofNat 32)) (OfNat.ofNat 0)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 7656 declarations with no errors

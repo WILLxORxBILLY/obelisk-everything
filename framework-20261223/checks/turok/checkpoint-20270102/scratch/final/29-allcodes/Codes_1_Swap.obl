@@ -1,0 +1,18 @@
+# Is the hiding forced for every pair of codes?  Agent-written, 2026-12-28.  Eight words only.
+# A case is a kind of code pair with different three-word data.  twins_16: e8+e8 and d16.  twins_24: d16+e8 and e8+e8+e8.
+# sums_of_codes: the 114 such pairs among sums of known codes up to length 64.  pair_32: two codes of length 32, blocks d6^4 and d4^6 d8.
+# INPUT, from allcodes.py, blocks.py, walk32.py, verify32.py and swaps.py: swap = the pair differs by e8+e8 <-> d16.
+# real = both are doubly even self-dual codes.  pairs = equal one- and two-word data over all words.  hidden = equal signed three-word counts.
+model Codes { case [twins_16, twins_24, sums_of_codes, pair_32] }
+read one = [1,1,1,1]
+read swap = [1,1,1,0]
+read real = [1,1,1,1]
+read pairs = [1,1,1,1]
+read hidden = [1,1,1,0]
+# every twins swap is hidden
+prove force(swap,1,hidden,1)
+# a real pair with equal one- and two-word data that is not a swap: not hidden
+prove force(change(real,change(pairs,other(one,swap))),1,hidden,0)
+# equal one- and two-word data do not decide it; the swap does
+refute covers([real,pairs], hidden)
+prove covers([swap], hidden)

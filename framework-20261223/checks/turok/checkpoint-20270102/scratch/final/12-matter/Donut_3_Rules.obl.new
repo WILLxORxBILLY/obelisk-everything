@@ -1,0 +1,5 @@
+Rules    holds  prove force(one,1,other(change(r1,r2),change(other(r1,other(r2,one)),r2)),0) Isn't
+Rules    holds  prove force(one,1,other(change(r1,r2),change(r1,other(r1,other(r2,one)))),0) Isn't
+Rules    holds  prove force(change(r1,r2),1,other(r1,other(r2,other(one,r1))),0) Isn't
+Rules    holds  prove force(change(other(one,r2),one),1,other(r1,other(r2,other(one,r1))),1) Is
+all hold: True 4

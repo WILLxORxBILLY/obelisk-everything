@@ -1,0 +1,19 @@
+Repair   holds  prove force(change(p1, cross_a1), 1, moved_a1, 1)          Is
+Repair   holds  prove force(other(one, change(p1, cross_a1)), 1, moved_a1, 0) Isn't
+Repair   holds  prove force(change(p2, cross_a2), 1, moved_a2, 1)          Is
+Repair   holds  prove force(other(one, change(p2, cross_a2)), 1, moved_a2, 0) Isn't
+Repair   holds  prove force(change(q1, cross_b1), 1, moved_b1, 1)          Is
+Repair   holds  prove force(other(one, change(q1, cross_b1)), 1, moved_b1, 0) Isn't
+Repair   holds  prove force(change(q2, cross_b2), 1, moved_b2, 1)          Is
+Repair   holds  prove force(other(one, change(q2, cross_b2)), 1, moved_b2, 0) Isn't
+Repair   holds  prove force(change(r, cross_c1), 1, moved_c1, 1)           Is
+Repair   holds  prove force(other(one, change(r, cross_c1)), 1, moved_c1, 0) Isn't
+Repair   holds  prove covers([moved_a1, moved_a2, moved_b1, moved_b2, moved_c1], bill_par) determined
+Repair   holds  prove force(other(other(other(other(change(p1, cross_a1), change(p2, cross_a2)), change(q1, cross_b1)), change(q2, cross_b2)), change(r, cross_c1)), 1, bill_par, 1) Is
+Repair   holds  prove force(other(one, other(other(other(other(change(p1, cross_a1), change(p2, cross_a2)), change(q1, cross_b1)), change(q2, cross_b2)), change(r, cross_c1))), 1, bill_par, 0) Isn't
+Repair   holds  refute covers([cross_a1, cross_a2, cross_b1, cross_b2, cross_c1], bill_par) collision (i00000, i00001)
+Repair   holds  refute covers([cmp0, cmp], bill_par)                       collision (i00000, i01011)
+Repair   holds  refute covers([r, mid_c1], moved_c1)                       collision (i10001, i10101)
+Repair   holds  prove covers([r, cross_c1], moved_c1)                      determined
+Repair   holds  refute covers([mid_c1], cross_c1)                          collision (i10000, i10100)
+all hold: True 18

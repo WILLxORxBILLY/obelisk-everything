@@ -1,0 +1,20 @@
+Spaces   holds  refute covers([waves], full)                               collision (bare, small)
+Spaces   holds  prove force(waves,1,full,"free")                           Both (bare: no, small: yes)
+Spaces   holds  prove covers([donut], full)                                determined
+Spaces   holds  prove force(donut,1,full,1)                                Is
+Spaces   holds  prove force(donut,0,full,0)                                Isn't
+Spaces   holds  prove force(donut,1,is_mid,"free")                         Both (small: no, middle: yes)
+Spaces   holds  refute covers([waves,donut,hot], extra)                    collision (small, middle)
+Spaces   holds  refute covers([waves,donut,hot,extra], is_E)               collision (middle, twin_E)
+Spaces   holds  prove covers([waves,donut,hot,extra,four], is_E)           determined
+Spaces   holds  refute covers([waves,donut,hot,extra,four,circle], is_small) collision (small, large)
+Spaces   holds  prove covers([extra,circle], is_mid)                       determined
+Spaces   holds  prove force(change(extra,circle),1,is_mid,1)               Is
+Spaces   holds  prove force(donut,1,hot,1)                                 Is
+Spaces   holds  prove force(circle,1,is_small,"free")                      Both (large: no, small: yes)
+Spaces   holds  prove force(four,1,is_E,1)                                 Is
+Spaces   holds  prove force(four,0,is_E,0)                                 Isn't
+Spaces   holds  prove force(circle,0,is_mid,0)                             Isn't
+Spaces   holds  prove force(extra,0,is_mid,0)                              Isn't
+all hold: True 18
+controls: a wrong verdict in one case is caught in 18 of 18

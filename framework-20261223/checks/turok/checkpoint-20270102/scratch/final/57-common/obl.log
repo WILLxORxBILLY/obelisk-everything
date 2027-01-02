@@ -1,0 +1,26 @@
+Common   holds  prove covers([act1_hi, act1_lo], st1_hi)                   determined
+Common   holds  prove covers([act1_hi, act1_lo], st1_lo)                   determined
+Common   holds  prove covers([act1_hi, act1_lo, act2_hi, act2_lo], st2_hi) determined
+Common   holds  prove covers([act1_hi, act1_lo, act2_hi, act2_lo], st2_lo) determined
+Common   holds  refute covers([one], moved1)                               collision (h_nn, h_an)
+Common   holds  prove force(chose1, 1, moved1, "free")                     Both (h_bn: no, h_an: yes)
+Common   holds  refute covers([chose1], moved1)                            collision (h_an, h_bn)
+Common   holds  refute covers([st2_hi, st2_lo], moved1)                    collision (h_nn, h_aa)
+Common   holds  prove covers([st1_hi, st1_lo], moved1)                     determined
+Common   holds  prove covers([st1_hi, st1_lo, st2_hi, st2_lo], moved2)     determined
+Common   holds  refute covers([st1_hi, st1_lo, st2_hi, st2_lo], act1_hi)   collision (h_nn, h_bn)
+Common   holds  refute covers([st1_hi, st1_lo, st2_hi, st2_lo], chose1)    collision (h_nn, h_bn)
+Common   holds  prove covers([st2_hi, st2_lo, act2_hi, act2_lo], st1_hi)   determined
+Common   holds  prove covers([st2_hi, st2_lo, act2_hi, act2_lo], st1_lo)   determined
+Common   holds  prove covers([st2_hi, st2_lo, did2_hi, did2_lo], st1_hi)   determined
+Common   holds  prove covers([st2_hi, st2_lo, did2_hi, did2_lo], st1_lo)   determined
+Common   holds  refute covers([st1_hi, st1_lo, st2_hi, st2_lo, did2_hi, did2_lo], chose2) collision (h_nn, h_nb)
+Common   holds  refute covers([st2_hi, st2_lo], st1_hi)                    collision (h_nn, h_cc)
+Common   holds  prove covers([moved1, moved2], bill_hi)                    determined
+Common   holds  prove covers([st1_hi, st1_lo, st2_hi, st2_lo], bill_hi)    determined
+Common   holds  prove covers([st1_hi, st1_lo, st2_hi, st2_lo], bill_lo)    determined
+Common   holds  refute covers([st2_hi, st2_lo], bill_hi)                   collision (h_nn, h_aa)
+Common   holds  prove force(back, 1, bill_lo, 0)                           Isn't
+Common   holds  prove force(back, 1, bill_hi, "free")                      Both (h_nn: no, h_aa: yes)
+Common   holds  prove force(other(one, back), 1, bill_hi, "free")          Both (h_na: no, h_ab: yes)
+all hold: True 25

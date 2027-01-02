@@ -1,0 +1,6 @@
+Search   holds  prove force(swap,1,hidden,1)                               Is
+Search   holds  prove force(change(real,hidden),1,swap,1)                  Is
+Search   holds  prove force(change(hidden,other(one,swap)),1,real,0)       Isn't
+Search   holds  refute covers([hidden], swap)                              collision (real_swaps, block_nonswaps)
+Search   holds  refute covers([hidden,real], swap)                         collision (block_swaps, block_nonswaps)
+all hold: True 5

@@ -1,0 +1,11 @@
+Spin2    holds  refute covers([spin2], safe)                               collision (free_gravitons, coupled_gravitons)
+Spin2    holds  prove force(spin2,1,safe,"free")                           Both (coupled_gravitons: no, free_gravitons: yes)
+Spin2    holds  prove covers([coupled], odd)                               determined
+Spin2    holds  prove force(coupled,1,odd,1)                               Is
+Spin2    holds  prove force(coupled,0,exact,1)                             Is
+Spin2    holds  prove force(coupled,1,safe,0)                              Isn't
+Spin2    holds  prove force(coupled,0,safe,1)                              Is
+Spin2    holds  prove force(change(coupled,exact),1,safe,"infeasible")     Neither
+Spin2    holds  prove covers([coupled], safe)                              determined
+all hold: True 9
+controls: a wrong verdict in one case is caught in 9 of 9

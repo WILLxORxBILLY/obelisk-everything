@@ -1,0 +1,14 @@
+judgments: 10 ; broken by one flip: 5
+  broken by flipping stays at case 0 (signature (0, 0)): prove force(one, 1, other(stays, prop), 0)
+  skipped (covers): prove covers([prop], stays)
+  skipped (covers): prove covers([stays], prop)
+  no single flip changes it (all 2 signature-read trials): refute force(one, 1, stays, 1)
+  no single flip changes it (all 2 signature-read trials): refute force(one, 1, stays, 0)
+  broken by flipping alike at case 19 (signature (0, 0, 1)): prove force(alike, 1, other(stays, sconst), 0)
+  broken by flipping stays at case 19 (signature (0, 0, 1)): prove force(change(sconst, other(alike, one)), 1, stays, 0)
+  no single flip changes it (all 8 signature-read trials): refute force(alike, 0, stays, 0)
+  broken by flipping stays at case 0 (signature (0, 0)): prove force(one, 1, other(stays, staysb), 0)
+  broken by flipping stayssym at case 0 (signature (0,)): prove force(one, 1, stayssym, 0)
+
+  broken by flipping stays at case 0: prove covers([prop], stays)
+  broken by flipping prop at case 0: prove covers([stays], prop)

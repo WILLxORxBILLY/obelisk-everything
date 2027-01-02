@@ -1,0 +1,9 @@
+judgments: 14 broken by some single flip: 6 never broken: 8
+  unbroken: refute force(one, 1, evenT, 1)
+  unbroken: refute force(one, 1, evenT, 0)
+  unbroken: refute force(change(other(one, start), rd1), 1, tw, 1)
+  unbroken: refute force(change(change(other(one, start), other(one, tw)), alt), 1, altopp, 1)
+  unbroken: refute force(change(change(other(one, start), other(one, tw)), alt), 1, altopp, 0)
+  unbroken: refute covers([start, rd1, mx, my, evenT, tw2, tw], sgn)
+  unbroken: refute covers([tw2], evenT)
+  unbroken: refute covers([evenT], tw2)

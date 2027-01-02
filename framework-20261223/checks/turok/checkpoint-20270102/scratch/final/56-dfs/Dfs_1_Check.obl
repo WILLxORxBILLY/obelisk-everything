@@ -1,0 +1,12 @@
+# The depth-first symmetry search (dfs.c, canonical augmentation) against the complete lists.  Agent-written, 2026-12-31.  Eight words only.
+# A case is one block pattern.
+# INPUT, from run_dfs.py: listed = a complete list of its glue codes exists.  equal = the sum of |G| / |Aut| over the classes found equals that list.
+model Dfs { case [d4x2e8d10x3, d4d6x3d12d14, d4x2d8e7x4, d6x3d12d14, d6x2d10x3, d6x5e7x2, main_d4x4d8x2d10, main_d6x4e7x2] }
+read one = [1,1,1,1,1,1,1,1]
+read listed = [1,1,1,1,1,1,0,0]
+read equal = [1,1,1,1,1,1,0,0]
+# the depth-first search reproduces every complete list; the main pair is running
+prove force(listed,1,equal,1)
+prove force(other(one,listed),1,equal,0)
+prove covers([listed], equal)
+refute covers([one], equal)

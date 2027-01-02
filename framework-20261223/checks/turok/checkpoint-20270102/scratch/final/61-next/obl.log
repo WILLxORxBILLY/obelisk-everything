@@ -1,0 +1,13 @@
+Next     holds  prove covers([p1, p2, q1, q2, moved_a1, moved_a2, moved_b1, moved_b2, cross_a1, cross_a2, cross_b1, cross_b2], cross_c1) determined
+Next     holds  refute covers([p1, p2, q1, q2, moved_a1, moved_a2, moved_b1, moved_b2, cross_a1, cross_a2, cross_b1, cross_b2], moved_c1) collision (i00000, i00001)
+Next     holds  prove covers([cross_c1, r], moved_c1)                      determined
+Next     holds  refute covers([cross_c1], moved_c1)                        collision (i00000, i00001)
+Next     holds  refute covers([r], moved_c1)                               collision (i00001, i10001)
+Next     holds  prove force(other(one, cross_c1), 1, moved_c1, 0)          Isn't
+Next     holds  prove force(change(cross_c1, r), 1, moved_c1, 1)           Is
+Next     holds  prove force(change(cross_c1, other(one, r)), 1, moved_c1, 0) Isn't
+Next     holds  refute covers([moved_a1, moved_a2, moved_b1, moved_b2, moved_c1, end1, end2, end3, end4], r) collision (i10000, i10001)
+Next     holds  prove covers([p1, p2, moved_a1, moved_a2, cross_a1, cross_a2], cross_b1) determined
+Next     holds  refute covers([p1, p2, moved_a1, moved_a2, cross_a1, cross_a2], moved_b1) collision (i10000, i10100)
+Next     holds  prove covers([cross_b1, q1], moved_b1)                     determined
+all hold: True 12

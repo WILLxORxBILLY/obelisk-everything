@@ -1,0 +1,32 @@
+# Does matter decide the size of hidden space?  Agent-written, 2026-12-26.  Eight words only.  Columns from menu2.py, energy.py, hot.py.
+# Cases: the five worlds that the turns allow, each on a hidden circle; and type II (balanced) on a circle that flips the sign of fermions.
+# tachyon: a state with negative mass squared at every size.  match: every boson has a fermion partner, level by level, in flat space.
+# more_b, more_f: more massless bosons, more massless fermions.  flip: going round the circle flips the fermion sign.
+# free: the energy is the same at every size.  valley: the energy is least at R=1 when only the size changes (other hidden directions are not included).  slide: the energy pushes to the size where a tachyon starts.
+model Worlds { case [E8E8, SO32, SO16SO16, SO32t, SO16E8, flipped] }
+read one     = [1,1,1,1,1,1]
+read tachyon = [0,0,0,1,1,0]
+read match   = [1,1,0,0,0,1]
+read more_b  = [0,0,0,1,1,0]
+read more_f  = [0,0,1,0,0,0]
+read flip    = [0,0,0,0,0,1]
+read free    = [1,1,0,0,0,0]
+read valley  = [0,0,1,0,0,0]
+read slide   = [0,0,0,0,0,1]
+# exactly one of: match, more bosons, more fermions
+prove force(one,1,other(match,other(more_b,more_f)),1)
+# on this menu, too many bosons and a tachyon are the same bit
+prove force(one,1,other(more_b,tachyon),0)
+prove force(more_b,1,free,0)
+prove force(more_f,1,valley,1)
+prove force(more_f,0,valley,0)
+prove force(match,1,free,"free")
+refute covers([match], free)
+prove covers([match,flip], free)
+prove force(change(match,other(match,flip)),1,free,1)
+prove force(flip,1,slide,1)
+prove force(flip,0,slide,0)
+prove covers([match,more_f,flip], valley)
+prove force(tachyon,0,other(free,other(valley,slide)),1)
+prove force(tachyon,1,other(free,other(valley,slide)),0)
+prove force(tachyon,0,valley,"free")

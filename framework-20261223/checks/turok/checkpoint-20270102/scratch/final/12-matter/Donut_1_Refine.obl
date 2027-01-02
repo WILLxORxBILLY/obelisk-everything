@@ -1,0 +1,14 @@
+# The donut is the four-charge plane.  Agent-written, 2026-12-26.  Eight words: case, read, other, change, covers, force, prove, refute.
+# A donut has two loops, so a closed path on it is a profile (x1,x2) of two bits.  Two paths cross an odd number of times when B(x,y)=1:
+# B is the comparison of built questions (F8), other(change(x1,y2),change(x2,y1)).  Cutting the donut along a, turning once and gluing again
+# sends x to other(x, change(B(a,x),a)): that is the turn (F18).  A sign rule for fermions round the loops is a refinement q of B.
+# 1. q(x) = r1 x2 + r2 x1 + x1 x2 is a refinement of B, for every choice of the two bits r1, r2
+model Refine { case [c000000, c000001, c000010, c000011, c000100, c000101, c000110, c000111, c001000, c001001, c001010, c001011, c001100, c001101, c001110, c001111, c010000, c010001, c010010, c010011, c010100, c010101, c010110, c010111, c011000, c011001, c011010, c011011, c011100, c011101, c011110, c011111, c100000, c100001, c100010, c100011, c100100, c100101, c100110, c100111, c101000, c101001, c101010, c101011, c101100, c101101, c101110, c101111, c110000, c110001, c110010, c110011, c110100, c110101, c110110, c110111, c111000, c111001, c111010, c111011, c111100, c111101, c111110, c111111] }
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read x1 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read x2 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read y1 = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read y2 = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read r1 = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read r2 = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+prove force(one,1,other(other(change(r1,other(x2,y2)),other(change(r2,other(x1,y1)),change(other(x1,y1),other(x2,y2)))),other(other(change(r1,x2),other(change(r2,x1),change(x1,x2))),other(other(change(r1,y2),other(change(r2,y1),change(y1,y2))),other(change(x1,y2),change(x2,y1))))),0)

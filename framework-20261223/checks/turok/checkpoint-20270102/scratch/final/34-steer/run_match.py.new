@@ -1,0 +1,19 @@
+=== meet.py
+d6^4 e7^2       distinct (A8, t): 43;  t mod 48: {0: 8, 6: 5, 12: 9, 18: 3, 24: 5, 30: 3, 36: 6, 42: 4}
+d4^4 d8^2 d10   distinct (A8, t): 285;  t mod 48: {0: 285}
+(A8, t) reached by both patterns: [(886, 63120)]
+closest with equal A8: [(0, (886, 63120), (886, 63120)), (36, (886, 62256), (886, 62220)), (42, (742, 39600), (742, 39558))]
+=== match48.py
+d6^4 e7^2       self-dual, doubly even; blocks d6+d6+d6+d6+e7+e7; A4=26 P2=108; weight counts [1, 26, 886, 29266, 550751, 3810196, 7994964, 3810196, 550751, 29266, 886, 26, 1]
+d4^4 d8^2 d10   self-dual, doubly even; blocks d10+d4+d4+d4+d4+d8+d8; A4=26 P2=108; weight counts [1, 26, 886, 29266, 550751, 3810196, 7994964, 3810196, 550751, 29266, 886, 26, 1]
+same weight counts (one word, every weight): True
+same weight-4 pair data: True;  same three-word data: False;  signed three-word counts equal (hidden): True
+pairs of nonzero words of weight <= 8, by both weights and overlap: kinds that differ: 0
+pairs of nonzero words of weight <= 12, by both weights and overlap: kinds that differ: 0
+=== roots48.py
+quadruples counted: [68719476736, 68719476736] (512^4 = 68719476736)
+pairs of roots by inner product: same True  [512, 11904, 237312, 11904, 512]
+triples of roots: kinds 49, kinds where the counts differ: 0
+quadruples of roots: kinds 945, kinds where the counts differ: 393
+the four-root difference is an exact multiple of the twins four-root difference (same tables, one ratio): False, ratio [Fraction(-1, 200), Fraction(1, 56), Fraction(31, 840)]
+the same tables differ in both pairs: True

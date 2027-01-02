@@ -1,0 +1,16 @@
+Linked   holds  prove force(one, 1, evenT, 0)                              Isn't
+Linked   holds  prove force(one, 1, two, 0)                                Isn't
+Linked   holds  prove force(tw2, 1, pd1, 1)                                Is
+Linked   holds  refute force(one, 1, tw2, 1)                               Both (t85: no, t270: yes)
+Linked   holds  prove force(tw2, 1, opp, 1)                                Is
+Linked   holds  prove force(tw2, 1, other(opp, cross), 0)                  Isn't
+Linked   holds  refute force(change(lone1, lonealt), 1, loneall, 1)        Both (t97: no, t85: yes)
+Linked   holds  refute force(change(lone1, lonealt), 1, loneopp, 0)        Both (t97: no, t85: yes)
+Linked   holds  prove force(one, 1, other(opp, opp5), 0)                   Isn't
+Linked   holds  prove force(one, 1, other(loneopp, loneopp5), 0)           Isn't
+Linked   holds  prove force(one, 1, other(loneall, loneall5), 0)           Isn't
+Linked   holds  refute covers([tw2], s0)                                   collision (t85, t87)
+Linked   holds  refute covers([s0, s1, s2], tw2)                           collision (t87, t270)
+Linked   holds  refute covers([n0, n1, n2, n3], tw2)                       collision (t85, t270)
+Linked   holds  refute covers([s0, s1, s2, n0, n1, n2, n3], tw2)           collision (t270, t661)
+all hold: True 15

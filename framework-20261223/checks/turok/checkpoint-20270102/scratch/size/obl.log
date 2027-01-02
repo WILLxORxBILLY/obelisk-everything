@@ -1,0 +1,6 @@
+Places   holds  prove force(change(p4,lengthonly),1,quad,1)                Is
+Places   holds  prove force(change(other(one,p3),lengthonly),1,quad,"free") Both (odd_2: no, quad_2: yes)
+Places   holds  prove force(change(p3,change(other(one,p4),lengthonly)),1,quad,"free") Both (odd_3: no, quad_3: yes)
+Places   holds  prove force(quad,1,lengthonly,1)                           Is
+Places   holds  refute covers([lengthonly], quad)                          collision (quad_2, odd_2)
+all hold: True 5

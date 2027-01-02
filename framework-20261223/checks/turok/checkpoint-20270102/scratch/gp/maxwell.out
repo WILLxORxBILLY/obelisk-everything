@@ -1,0 +1,26 @@
+Maxwell.lean:47:24: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  G (x ^ 2)
+in the target expression
+  φ x + φ 0 = G (x ^ 2 + 0 ^ 2)
+φ G : ℝ → ℝ
+hφ : Continuous φ
+h : ∀ (x y : ℝ), φ x + φ y = G (x ^ 2 + y ^ 2)
+K : ℝ → ℝ := fun s => φ √s - φ 0
+hK : K = fun s => φ √s - φ 0
+hGs : ∀ (s : ℝ), 0 ≤ s → G s = φ √s + φ 0
+hneg : ∀ u ≤ 0, K u = 0
+hadd : ∀ (s t : ℝ), 0 ≤ s → 0 ≤ t → K (s + t) = K s + K t
+hKc : Continuous K
+L : ℝ → ℝ := fun s => K s - K (-s)
+hL : L = fun s => K s - K (-s)
+hLadd : ∀ (s t : ℝ), L (s + t) = L s + L t
+f : ℝ →+ ℝ := AddMonoidHom.mk' L hLadd
+hf : Continuous ⇑f
+hlin : ∀ (s : ℝ), L s = s * L 1
+x : ℝ
+e1 : φ x + φ 0 = G (x ^ 2 + 0 ^ 2)
+e2 : G (x ^ 2) = φ √(x ^ 2) + φ 0
+⊢ φ x = φ √(x ^ 2) - φ 0 + φ 0
+'GhostParity.maxwell' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+Maxwell exit 1
+done

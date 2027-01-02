@@ -1,0 +1,12 @@
+Vacua    holds  prove force(attract,1,safe,0)                              Isn't
+Vacua    holds  prove force(size,1,safe,0)                                 Isn't
+Vacua    holds  prove force(swap,1,attract,0)                              Isn't
+Vacua    holds  prove force(zero,1,attract,0)                              Isn't
+Vacua    holds  refute covers([attract], safe)                             collision (turok, mixed)
+Vacua    holds  refute covers([attract,size], safe)                        collision (turok, mixed)
+Vacua    holds  refute covers([zero,swap], safe)                           collision (turok, turok_size)
+Vacua    holds  prove covers([zero,swap,size], safe)                       determined
+Vacua    holds  prove force(zero,1,safe,"free")                            Both (turok_size: no, turok: yes)
+Vacua    holds  prove force(swap,1,safe,"free")                            Both (positive_size: no, positive: yes)
+all hold: True 10
+controls: a wrong verdict in one case is caught in 8 of 8

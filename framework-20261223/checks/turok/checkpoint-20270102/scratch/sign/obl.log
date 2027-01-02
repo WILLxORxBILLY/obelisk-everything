@@ -1,0 +1,20 @@
+Law      holds  prove force(other(one,other(lo,one)),1,lo,1)               Is
+Law      holds  prove force(other(one,other(lo,one)),1,hi,"free")          Both (c10: no, c11: yes)
+Law      holds  prove force(other(one,other(lo,one)),1,change(lo,one),1)   Is
+Law      holds  refute covers([one], lo)                                   collision (c00, c10)
+all hold: True 4
+Eight    holds  prove force(change(other(x1,x2),other(x3,x4)),1,other(x1,other(x2,other(x3,x4))),0) Isn't
+Eight    holds  prove force(change(other(one,other(x1,x2)),other(one,other(x3,x4))),1,other(x1,other(x2,other(x3,x4))),0) Isn't
+Eight    holds  prove force(change(other(x1,x2),other(x3,x4)),1,other(other(change(x1,x2),other(change(x1,x3),other(change(x1,x4),other(change(x2,x3),other(change(x2,x4),change(x3,x4)))))),change(h,other(x1,other(x2,other(x3,x4))))),1) Is
+Eight    holds  prove force(change(other(one,other(x1,x2)),other(one,other(x3,x4))),1,other(other(other(change(x1,x2),other(change(x1,x3),other(change(x1,x4),other(change(x2,x3),other(change(x2,x4),change(x3,x4)))))),change(h,other(x1,other(x2,other(x3,x4))))),other(x1,x3)),0) Isn't
+Eight    holds  prove force(other(x1,x2),1,other(x1,x2),1)                 Is
+all hold: True 5
+Sixteen  holds  prove force(change(other(one,lo1),change(hi1,change(other(one,lo2),hi2))),1,other(hi1,other(hi2,change(lo1,lo2))),0) Isn't
+Sixteen  holds  prove force(change(other(one,lo1),change(hi1,change(other(one,lo2),hi2))),1,other(lo1,lo2),0) Isn't
+all hold: True 2
+Total    holds  prove force(change(other(one,other(s3,other(t,s4))),change(other(one,other(t,m)),change(other(one,s),change(other(one,other(s4,other(s,s2))),other(one,s3))))),1,other(t,m),0) Isn't
+Total    holds  prove force(change(other(one,other(s3,other(t,s4))),change(other(one,other(t,m)),change(other(one,s),change(other(one,other(s4,other(s,s2))),other(one,s3))))),1,other(s2,m),0) Isn't
+Total    holds  prove force(change(change(other(one,other(s3,other(t,s4))),change(other(one,other(t,m)),change(other(one,s),change(other(one,other(s4,other(s,s2))),other(one,s3))))),m),1,s2,1) Is
+Total    holds  prove force(change(change(other(one,other(s3,other(t,s4))),change(other(one,other(t,m)),change(other(one,s),change(other(one,other(s4,other(s,s2))),other(one,s3))))),other(one,m)),1,s2,0) Isn't
+Total    holds  prove force(change(other(one,other(s3,other(t,s4))),change(other(one,s),change(other(one,other(s4,other(s,s2))),change(other(one,s3),m)))),1,s2,"free") Both (c100000: no, c110011: yes)
+all hold: True 5

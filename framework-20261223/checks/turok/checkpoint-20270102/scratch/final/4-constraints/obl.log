@@ -1,0 +1,15 @@
+Gravity  holds  prove covers([weyl], stretch)                              determined
+Gravity  holds  prove force(weyl,0,stretch,0)                              Isn't
+Gravity  holds  prove force(weyl,1,stretch,1)                              Is
+Gravity  holds  prove force(total,0,light,1)                               Is
+Gravity  holds  prove force(total,1,light,0)                               Isn't
+Gravity  holds  refute covers([weyl], safe)                                collision (flat_full, ds_turok)
+Gravity  holds  prove force(weyl,1,safe,"free")                            Both (flat_full: no, ds_turok: yes)
+Gravity  holds  prove force(change(weyl,room),1,safe,0)                    Isn't
+Gravity  holds  prove force(change(weyl,total),1,safe,0)                   Isn't
+Gravity  holds  refute covers([total], safe)                               collision (no_weyl, flat_full)
+Gravity  holds  prove covers([weyl,total], safe)                           determined
+Gravity  holds  prove force(light,1,safe,1)                                Is
+Gravity  holds  prove force(light,1,room,0)                                Isn't
+all hold: True 13
+controls: a wrong verdict in one case is caught in 12 of 12

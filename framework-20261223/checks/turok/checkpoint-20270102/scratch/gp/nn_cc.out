@@ -1,0 +1,14 @@
+theorem GhostParity.cell_not_more (m : Nat) (hm : LE.le (OfNat.ofNat 1) m) :
+  Not
+    (Dvd.dvd (HPow.hPow (OfNat.ofNat 2) (HAdd.hAdd m (OfNat.ofNat 2)))
+      (GhostParity.cellDefect m (OfNat.ofNat 1) (HSub.hSub (HPow.hPow (OfNat.ofNat 2) m) (OfNat.ofNat 1))
+        (OfNat.ofNat 0) (OfNat.ofNat 1))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 2215 declarations with no errors

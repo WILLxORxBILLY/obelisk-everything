@@ -1,0 +1,8 @@
+Bucket   holds  prove force(one,1,observed,1)                              Is
+Bucket   holds  prove force(other(one,small),1,proved,1)                   Is
+Bucket   holds  refute covers([small], proved)                             collision (bucket_f1, bucket_f2)
+Bucket   holds  refute force(small,1,proved,1)                             Both (bucket_f2: no, bucket_f1: yes)
+Bucket   holds  refute force(small,1,proved,0)                             Both (bucket_f2: no, bucket_f1: yes)
+Bucket   holds  prove force(f1,1,proved,1)                                 Is
+Bucket   holds  prove force(change(small,other(one,f1)),1,proved,0)        Isn't
+all hold: True 7

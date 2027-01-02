@@ -1,0 +1,30 @@
+Shared   holds  prove force(p1, 1, moved_a1, 1)                            Is
+Shared   holds  prove force(other(one, p1), 1, moved_a1, 0)                Isn't
+Shared   holds  prove force(p2, 1, moved_a2, 1)                            Is
+Shared   holds  prove force(other(one, p2), 1, moved_a2, 0)                Isn't
+Shared   holds  prove force(q1, 1, moved_b1, 1)                            Is
+Shared   holds  prove force(other(one, q1), 1, moved_b1, 0)                Isn't
+Shared   holds  prove force(q2, 1, moved_b2, 1)                            Is
+Shared   holds  prove force(other(one, q2), 1, moved_b2, 0)                Isn't
+Shared   holds  prove force(change(free, other(other(p1, p2), other(q1, q2))), 1, bill_par, 1) Is
+Shared   holds  prove force(change(free, other(one, other(other(p1, p2), other(q1, q2)))), 1, bill_par, 0) Isn't
+Shared   holds  prove covers([prod1, prod2], cmp)                          determined
+Shared   holds  refute covers([prod1], cmp)                                collision (i000000, i010100)
+Shared   holds  refute covers([prod2], cmp)                                collision (i000000, i101000)
+Shared   holds  prove force(other(prod1, prod2), 1, cmp, 1)                Is
+Shared   holds  prove force(other(one, other(prod1, prod2)), 1, cmp, 0)    Isn't
+Shared   holds  refute covers([bill_par], cmp)                             collision (i000000, i010100)
+Shared   holds  refute covers([x1, x2, x3, x4, y1, y2, y3, y4], bill_par)  collision (i000000, i100011)
+Shared   holds  prove force(at_x, 1, bill_par, "free")                     Both (i100010: no, i000001: yes)
+Shared   holds  refute covers([cmp, cmp_end], bill_par)                    collision (i000000, i000100)
+Shared   holds  prove covers([moved_a1, moved_a2, moved_b1, moved_b2, moved_s, moved_c1], bill_par) determined
+Shared   holds  prove force(change(s, cross_s), 1, moved_s, 1)             Is
+Shared   holds  prove force(other(one, change(s, cross_s)), 1, moved_s, 0) Isn't
+Shared   holds  prove force(change(r, cross_c1), 1, moved_c1, 1)           Is
+Shared   holds  prove force(other(one, change(r, cross_c1)), 1, moved_c1, 0) Isn't
+Shared   holds  prove covers([p1, p2, q1, q2, s, moved_a1, moved_a2, moved_b1, moved_b2, moved_s, cross_a1, cross_a2, cross_b1, cross_b2, cross_s], cross_c1) determined
+Shared   holds  refute covers([p1, p2, q1, q2, s, moved_a1, moved_a2, moved_b1, moved_b2, moved_s, cross_a1, cross_a2, cross_b1, cross_b2, cross_s], moved_c1) collision (i000000, i000001)
+Shared   holds  prove covers([cross_c1, r], moved_c1)                      determined
+Shared   holds  refute covers([cross_c1], moved_c1)                        collision (i000000, i000001)
+Shared   holds  refute covers([r], moved_c1)                               collision (i000001, i100001)
+all hold: True 29

@@ -1,0 +1,15 @@
+Refine   holds  prove force(one,1,other(other(change(r1,other(x2,y2)),other(change(r2,other(x1,y1)),change(other(x1,y1),other(x2,y2)))),other(other(change(r1,x2),other(change(r2,x1),change(x1,x2))),other(other(change(r1,y2),other(change(r2,y1),change(y1,y2))),other(change(x1,y2),change(x2,y1))))),0) Isn't
+Turns    holds  prove force(one,1,other(other(x1,change(other(change(one,x2),change(other(one,one),x1)),one)),other(x1,x2)),0) Isn't
+Turns    holds  prove force(one,1,other(other(change(r1,x2),other(change(r2,other(x1,x2)),change(other(x1,x2),x2))),other(change(other(r1,other(r2,one)),x2),other(change(r2,x1),change(x1,x2)))),0) Isn't
+Turns    holds  prove force(one,1,other(other(change(r1,other(x1,x2)),other(change(r2,x1),change(x1,other(x1,x2)))),other(change(r1,x2),other(change(other(r1,other(r2,one)),x1),change(x1,x2)))),0) Isn't
+Rules    holds  prove force(one,1,other(change(r1,r2),change(other(r1,other(r2,one)),r2)),0) Isn't
+Rules    holds  prove force(one,1,other(change(r1,r2),change(r1,other(r1,other(r2,one)))),0) Isn't
+Rules    holds  prove force(change(r1,r2),1,other(r1,other(r2,other(one,r1))),0) Isn't
+Rules    holds  prove force(change(other(one,r2),one),1,other(r1,other(r2,other(one,r1))),1) Is
+Signs    holds  prove force(change(other(one,other(s3,other(s4,e))),change(other(one,other(s4,s2)),other(one,s3))),1,other(s2,e),0) Isn't
+Signs    holds  prove force(change(change(other(one,other(s3,other(s4,e))),change(other(one,other(s4,s2)),other(one,s3))),e),1,s2,1) Is
+Signs    holds  prove force(change(change(other(one,other(s3,other(s4,e))),change(other(one,other(s4,s2)),other(one,s3))),other(one,e)),1,s2,0) Isn't
+Signs    holds  prove force(change(other(one,s3),e),1,s2,"free")           Both (c1000: no, c1001: yes)
+Signs    holds  refute covers([e], s2)                                     collision (c0000, c0001)
+Signs    holds  prove force(other(one,s3),1,s2,"free")                     Both (c0000: no, c0001: yes)
+all hold: True 14

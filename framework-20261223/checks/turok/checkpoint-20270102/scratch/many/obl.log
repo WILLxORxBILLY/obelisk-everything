@@ -1,0 +1,12 @@
+Rivals   holds  refute covers([two], isstring)                             collision (string, rival_a)
+Rivals   holds  prove force(two,1,isstring,"free")                         Both (rival_a: no, string: yes)
+Rivals   holds  prove force(two,0,isstring,0)                              Isn't
+Rivals   holds  prove covers([three], isstring)                            determined
+Rivals   holds  prove force(three,1,isstring,1)                            Is
+Rivals   holds  prove force(three,0,isstring,0)                            Isn't
+Rivals   holds  prove covers([mem3], isstring)                             determined
+Rivals   holds  prove force(mem3,1,three,1)                                Is
+Rivals   holds  prove force(mem3,0,three,0)                                Isn't
+Rivals   holds  prove force(change(two,other(three,two)),1,isstring,0)     Isn't
+all hold: True 10
+controls: a wrong verdict in one case is caught in 8 of 8

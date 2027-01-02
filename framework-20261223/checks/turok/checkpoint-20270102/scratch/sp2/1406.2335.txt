@@ -1,0 +1,1106 @@
+                                                                                                                       AEI-2014-027
+
+
+
+
+                                         No-Go Theorems for Unitary and Interacting
+                                             Partially Massless Spin-Two Fields
+arXiv:1406.2335v2 [hep-th] 20 Sep 2014
+
+
+
+
+                                         Euihun JOUNG,a Wenliang LIa and Massimo TARONNAb,c
+
+                                         a
+                                           AstroParticule et Cosmologie1
+                                           10 rue Alice Domon et Léonie Duquet, 75205 Paris Cedex 13, France
+                                         b
+                                           Max-Planck-Institut für Gravitationsphysik (Albert-Einstein-Institut)
+                                           Am Mühlenberg 1, 14476 Golm, Germany
+                                         c
+                                           Kavli Institute for Theoretical Physics China, CAS
+                                           Beijing 100190, China
+
+
+                                             E-mail: joung@apc.univ-paris7.fr, wenliang.li@apc.univ-paris7.fr,
+                                             massimo.taronna@aei.mpg.de
+
+
+
+
+                                         Abstract: We examine the generic theory of a partially massless (PM) spin-two field
+                                         interacting with gravity in four dimensions from a bottom-up perspective. By analyzing
+                                         the most general form of the Lagrangian, we first show that if such a theory exists, its de
+                                         Sitter background must admit either so(1, 5) or so(2, 4) global symmetry depending on the
+                                         relative sign of the kinetic terms: the former for a positive sign the latter for a negative
+                                         sign. Further analysis reveals that the coupling constant of the PM cubic self-interaction
+                                         must be fixed with a purely imaginary number in the case of a positive sign. We conclude
+                                         that there cannot exist a unitary theory of a PM spin-two field coupled to Einstein gravity
+                                         with a perturbatively local Lagrangian. In the case of a negative sign we recover conformal
+                                         gravity. As a special case of our analysis, it is shown that the PM limit of massive gravity
+                                         also lacks the PM gauge symmetry.
+
+
+
+
+                                             1
+                                                 Unité Mixte de Recherche 7164 du CNRS
+Contents
+
+1 Introduction                                              1
+
+2 Gravitationally interacting PM field                      3
+  2.1 Quadratic part                                        4
+  2.2 Cubic part                                            5
+
+3 Symmetries of the PM plus gravity theory                   6
+  3.1 Algebra of gauge symmetries                            7
+  3.2 Lie algebra of global symmetries                       8
+  3.3 Admissibility condition                               10
+
+4 Conclusions                                               12
+
+A PM bimetric gravity as a theory of gravity plus matter    13
+
+B Cubic-interaction analysis in ambient-space formulation   14
+  B.1 Cubic interactions of PM field                        14
+  B.2 Global symmetries                                     15
+
+
+
+
+                                    –i–
+1       Introduction
+
+In de Sitter space (dS) space, unitary spin-two modes have a mass gap, as opposed to
+those in the flat space or anti-de Sitter space. The lightest massive spin-two modes do not
+correspond to the massless graviton but to a special massive field called partially massless
+spin-two [1, 2]. This lower bound is also known as Higuchi bound [3]. The partially-massless
+spin-two (PM) field has one less degree of freedom (DoF) than a generic massive spin-two
+field due to the decoupling of the scalar mode: for example in four dimensions, it has four
+DoFs instead of the five of the usual massive field.
+     The PM field is gaining renewed interest in the context of the massive gravity theory
+of [4–6] and the bimetric gravity theory of [7, 8]. With a suitable choice of parameters,
+these theories can be linearized around dS space and describe the propagation of massive
+spin-two modes. One of the natural questions is the following: when the mass is tuned to
+that of PM 1 , can the resulting theory consistently describe the dynamics of an interacting
+PM field? In other words, does the scalar DoF decouple from the theory in the PM limit?
+In the free theory of the PM field ϕµν , the decoupling of the scalar DoF is due to the
+emergence of a gauge symmetry of the form,
+                                                         
+                                δ ϕµν = ∇     ¯ ν + Λ ḡµν α ,
+                                           ¯ µ∇                                        (1.1)
+                                                    3
+
+where ḡµν and ∇ ¯ µ are the metric and covariant derivative of dS space with cosmological
+constant Λ . If the PM limit of massive or bimetric gravity is consistent, then they should
+also admit a PM gauge symmetry which extends the free one (1.1) to the interacting level.
+While the emergence of such a gauge symmetry has not yet been reported, there have been
+many discussions on the possible (in-)consistencies of this limit: see [10–13] for positive
+and [14–18] for negative results. One of the aims of the present work is to provide a definite
+answer to this question.
+     Another playground for the PM field is conformal gravity (CG), which has six propa-
+gating DoFs [19–21]. Two DoFs correspond to the usual graviton while the additional four
+DoFs organize themselves into a PM representation around dS space (see e.g. [22, 23]). In
+order to see this point, it is convenient to recast the action into
+
+                             4 √
+                                                                         
+                                        Λ               6
+                         Z
+                 SCG = d x −g − (R − 2 Λ) + LPM (ϕ, ∇ϕ, g, R) ,                          (1.2)
+                                        6              Λ
+
+by introducing an auxiliary field ϕµν which can then be interpreted as a PM field. Here,
+LPM is a Lagrangian whose quadratic part coincides with that of the free PM field, while
+the higher power parts involve interactions of ϕµν — see [23] for more details.
+    CG is non-unitary because of the wrong relative sign between the Einstein-Hilbert
+term and LPM . Nevertheless, as far as the number of DoFs is concerned, CG provides a
+consistent theory of PM plus gravity. One can see this from the presence of the PM gauge
+symmetry in CG, which is nothing but a disguised version of Weyl symmetry. Since the
+    1
+    The possibility of having partially massless fields in the context of massive gravity has been first
+discussed in 3D massive gravity [9].
+
+
+
+
+                                                 –1–
+relative negative sign makes the theory non-unitary, one may think of naively flipping this
+sign. The redefinition ϕµν → ±i ϕµν might do the job, but it would introduce an imaginary
+part in LPM , due to the presence of odd-power interactions involving PM fields. Hence,
+there is no obvious simple way to obtain a unitary theory of PM plus gravity out of CG.
+     In the search of a consistent theory of interacting PM field, it is instructive to try to
+build it starting from the free theory order by order in powers of the PM field. About
+two-derivative cubic interactions, the task has been carried out in [24]2 while the cubic
+interactions with general number of derivatives have been analyzed in a wider context in
+[27, 28] for the fields of arbitrary spins and arbitrary masses in generic dimensions. Let us
+briefly summarize the results:
+
+      • Two-derivative couplings:          The cubic self-interaction of PM field is unique and
+        exists only in four dimensions. It is associated with Abelian conserved charges. More-
+        over, it coincides with the coupling that can be extracted from the CG action (1.2)
+        [23]. The PM–PM–graviton interaction, which corresponds to the gravitational min-
+        imal coupling, is consistent provided that the graviton also transform under PM
+        transformation. It is associated with non-Abelian conserved charges.
+
+      • Higher-derivative couplings:        Any of the cubic self-interactions of PM field
+        with more than two derivatives is not associated with a conserved charge.
+
+    In the present paper, we prove that there cannot exist a unitary interacting theory
+for PM plus gravity. Our proof is based on the following two consequences of the gauge
+invariance condition:
+
+      • Global symmetry:             Conserved charges must form a Lie algebra.
+
+      • Admissibility: The linearized theory must carry a unitary representation of the
+        global symmetry algebra.
+
+We first show, by demanding PM field to be gravitationally interacting, that the first
+condition is automatically satisfied, and that the corresponding global symmetry turns
+out to be so(1, 5) containing the dS isometry algebra so(1, 4). Since the cubic PM self-
+interaction does not give rise to any non-Abelian charge, its coupling constant, say λ ,
+does not enter in the structure constants of so(1, 5) . Moving to the second requirement,
+admissibility condition, we demonstrate that the linearized field can carry a representation
+of so(1, 5) only when the PM self-interaction coupling constant λ satisfies
+
+                                              λ2 + 8 π GN = 0 ,                           (1.3)
+
+where GN is the Newton’s gravitational constant. This shows that the gauge invariance
+of PM plus gravity action requires the PM self interaction to have an imaginary coupling
+                 √
+constant λ = ±i 8 π GN , which manifestly violates the unitarity. In the case of PM
+theory without gravity, which can be achieved by taking GN → 0 limit, we get λ = 0
+so the theory cannot have a cubic interaction. In particular, this implies that the PM
+  2
+      See also [25, 26] for the other related results of the same author.
+
+
+
+
+                                                     –2–
+limit of massive/bimetric gravity cannot lead to a gauge invariant Lagrangian theory, and
+consequently it should suffer from a kind of Boulware-Deser ghost problem [29]: the scalar
+DoF does not decouple from the theory. Moreover, one can notice that this choice of
+imaginary λ coincides with the redefinition ϕµν → ±i ϕµν of CG: in such a case, the global
+symmetry so(1, 5) is replaced by the conformal algebra so(2, 4). Therefore, we conclude
+that the only interacting theory of PM field and gravity is CG, irrespectively of the unitarity
+issue.
+     The organization of the present paper is as follows. In section 2, we describe the
+bottom-up construction of the PM plus gravity action together with the associated de-
+formations of gauge symmetries. In section 3, we examine the induced symmetries of this
+theory and the corresponding representation arriving to our main results. Finally, section 4
+contains our conclusion while some additional materials can be found in the appendices.
+
+2       Gravitationally interacting PM field
+
+In search for a theory of PM plus gravity, one may begin with the most general form of
+the action S . It has two parts:
+                                    S = SEH + SPM ,                               (2.1)
+where the gravity sector SEH is given by Einstein-Hilbert term:
+                                      1        √
+                                        Z
+                           SEH [g] =       d4 x −g (R − 2 Λ) ,                                        (2.2)
+                                     2κ
+with κ = 8 π GN , while the PM part SPM is not fixed for the moment except that it is
+given through a quasi-local3 Lagrangian LPM of manifestly diffeomorphism-invariant form:
+                                        √
+                                  Z
+                      SPM [ϕ, g] = d4 x −g LPM (ϕ, ∇ϕ, g, R, . . .) ,               (2.3)
+
+where, . . . means that there may be higher derivatives of ϕµν or curvature Rµνρσ . Let us
+emphasize that this ansatz also covers the bimetric gravity of [7, 8]: see Appendix A for
+more details.
+   Besides the diffeomorphism symmetries, we also require the action to be invariant
+under PM gauge symmetries:
+                                        δα S = 0 ,                                   (2.4)
+where δα is the nonlinearly deformed PM transformation which we aim to determine to-
+gether with LPM . For further analysis of this gauge invariance condition, it is convenient
+to expand the action and the PM gauge transformations in powers of the PM field ϕµν as
+
+              SEH = S (0) ,         SPM = S (2) + S (3) + · · · ,      δα = δα(0) + δα(1) + · · · ,   (2.5)
+
+where
+                                     √
+                                                                                      
+                                                             δ                     δ
+                           Z
+                    (n)         4                     (n)                   (n−1)
+                   δα =        d x −g (δα ϕµν )                  + (δα gµν )             ,            (2.6)
+                                                            δϕµν                  δgµν
+    3
+    By quasi-local Lagrangian, we mean that there exists an expansion parameter such that every truncation
+of the Lagragian to a finite power of this parameter contains finitely many derivatives. The number of
+derivatives of the full Lagrangian may be unbounded.
+
+
+
+
+                                                     –3–
+while the superscript (n) means that the corresponding term involves the nth power of
+ϕµν . Then, the PM gauge invariance condition (2.4) provides an infinite set of equations:
+
+                               δα(1) S (0) = 0 ,                                          (2.7)
+                               δα(0) S (2) + δα(2) S (0) = 0 ,                            (2.8)
+                                (0)   (3)     (1)    (2)     (3)    (0)
+                               δα S         + δα S         + δα S         = 0,            (2.9)
+                                      ··· .
+
+The first condition (2.7) simply tells us that (δα gµν )(0) = 0 — the metric does not transform
+under PM at the lowest order — whereas the other conditions constrain possible forms of
+LPM and δα . The advantage of the expansion (2.5) is that we can attack the gauge
+invariance conditions one by one from the lowest level. In the following, we shall analyze
+the second and third conditions (2.8 , 2.9).
+
+2.1   Quadratic part
+The quadratic part of the gauge invariance condition (2.8) reads
+
+                     4 √
+                                          (2)                    
+                                           δS
+                Z
+                                      (0)                    (1) µν
+                    d x −g (δα ϕµν )              + (δα gµν ) GΛ = 0 ,                  (2.10)
+                                           δϕµν
+
+where GµνΛ ≡R
+               µν − g µν R/2 + Λ g µν is the cosmological Einstein tensor. The lowest-order
+
+PM gauge transformation is given by the covariantization of the free PM transformation
+(1.1) around the dS background:
+                                                          
+                                                     Λ
+                            (δα ϕµν )(0) = ∇µ ∇ν + gµν α ,                           (2.11)
+                                                     3
+
+up to trivial transformations proportional to Gµν Λ . Eq. (2.8) can be solved by properly
+covariantizing the free action of the PM field around dS background. The solution for S (2)
+reads
+
+               4 √
+                       
+                            1                                                 1
+           Z
+  S = σ d x −g − ∇α ϕµν ∇α ϕµν + ∇α ϕµν ∇ν ϕµα − ∇µ ϕ ∇ν ϕµν + ∇µ ϕ ∇µ ϕ
+   (2)
+
+                            2                                                 2
+                                          2
+                                                                          
+                                1       m
+              + Λ ϕµν ϕµν − ϕ2 − PM (ϕµν ϕµν − ϕ2 ) + Lm.r.      (2)
+                                                                     (ϕ, ∇ϕ) ,     (2.12)
+                                2         2
+
+where the mass of the PM field is given by m2PM = 23 Λ , and Lm.r.
+                                                              (2)
+                                                                   is proportional to Gµν
+                                                                                       Λ :
+
+         (2)
+        Lm.r. (ϕ, ∇ϕ) = Gµν        ρ           ρσ                      2
+                         Λ (a ϕµρ ϕ ν + b gµν ϕ ϕρσ + c ϕµν ϕ + d gµν ϕ ) ,             (2.13)
+                                                          (2)
+hence arbitrary for the moment. Different choices of Lm.r.    are all physically equivalent as
+they are related by a field redefinition:
+                                                                            
+               gµν → gµν + ã ϕµρ ϕρ ν + b̃ gµν ϕρσ ϕρσ + c̃ ϕµν ϕ + d˜gµν ϕ2 .         (2.14)
+
+In eq. (2.12), we have also introduced a sign factor σ in order to keep track of the role of
+the relative sign between the graviton and PM kinetic terms:
+
+
+
+
+                                                   –4–
+      • σ = +1 : the kinetic terms of gravity and PM field have a relatively positive sign,
+        hence the theory may eventually be unitary;
+
+      • σ = −1 : the relative sign is negative, so the gravitons and the PM modes are rela-
+        tively ghost violating unitarity already at the linearized level.
+
+Finally, by plugging the solution (2.12) into the condition (2.10), we derive the form
+of (δα gµν )(1) for each choice of Lm.r.  (2)
+                                              . Without loss of generality, we choose Lm.r. (2)
+                                                                                                with
+                     1       1                                                          (1)
+(a, b, c, d) = (2, − 2 , −1, 4 ) , to end up with a relatively simple form for (δα gµν )α :
+
+                         (δα gµν )(1) = 2 σ κ 2 ∇(µ ϕν)ρ − ∇ρ ϕµν ∂ ρ α ,
+                                                                 
+                                                                                             (2.15)
+
+where we use the weight-one normalization convention for (anti-)symmetrization: T(µν) =
+(Tµν + Tνµ )/2 and T[µν] = (Tµν − Tνµ )/2 .
+    To summarize, we have shown that whenever the PM field is interacting with gravity
+through the gravitational minimal coupling — which has been realized by covariantizing
+the free PM action — the metric tensor transforms under PM gauge transformations as
+(2.15), up to field redefinitions.
+
+2.2     Cubic part
+We turn to the cubic part of the gauge invariance condition (2.9):
+
+       4 √
+                             (3)                  (2)                    
+                              δS                     δS
+   Z
+                         (0)                    (1)                    (2) µν
+      d x −g (δα ϕµν )               + (δα ϕµν )            + (δα gµν ) GΛ = 0 .             (2.16)
+                              δϕµν                   δϕµν
+
+In this case, we aim to identify S (3) together with (δα ϕµν )(1) and (δα gµν )(2) . Similar to
+the quadratic part, one can solve the condition (2.16) by properly covariantizing the PM
+cubic self-interaction derived for the dS background [24]. Checking its gauge invariance on
+general backgrounds, we get
+                    √ h
+             Z
+                d4 x −g Λ 83 ϕµ ρ ϕµν ϕνρ − 2 ϕµ µ ϕνρ ϕνρ + 31 ϕµ µ ϕν ν ϕρ ρ
+    (3)
+                                                                               
+   S =λ
+
+                          − 2 ϕµν ∇µ ϕρσ ∇ν ϕρσ + 2 ϕµν ∇µ ϕρ ρ ∇ν ϕσ σ − 3 ϕµν ∇ν ϕσ σ ∇ρ ϕµ ρ
+
+                          − 3 ϕµν ∇ν ϕµ ρ ∇ρ ϕσ σ + 2 ϕµν ∇ρ ϕσ σ ∇ρ ϕµν − ϕµ µ ∇ρ ϕσ σ ∇ρ ϕν ν
+
+                          − 2 ϕµν ∇ρ ϕµν ∇σ ϕρ σ + 2 ϕµ µ ∇ρ ϕν ν ∇σ ϕρ σ + 6 ϕµν ∇ν ϕρσ ∇σ ϕµ ρ
+
+                          + 2 ϕµν ∇ρ ϕνσ ∇σ ϕµ ρ − 2 ϕµν ∇σ ϕνρ ∇σ ϕµ ρ − 2 ϕµ µ ∇ρ ϕνσ ∇σ ϕνρ
+                                                i
+                          + ϕµ µ ∇σ ϕνρ ∇σ ϕνρ .                                           (2.17)
+
+See subsection B.1 for the ambient-space formulation of the cubic interactions along the
+lines of [27]. By plugging the solution (2.17) into the condition (2.16), the gauge transfor-
+mations (δα ϕµν )(1) and (δα gµν )(2) can be determined straightforwardly. In particular, the
+
+
+
+
+                                               –5–
+expression for (δα ϕµν )(1) will be important for the forthcoming analysis and it is given by4
+
+                               (δα ϕµν )(1) = 2 σ λ ∇(µ ϕν)ρ − ∇ρ ϕµν ∂ ρ α .
+                                                                     
+                                                                                                            (2.20)
+
+Let us remind the reader that the expression (2.17) for S (3) is the covariantization of the
+unique two-derivative self-interaction which exists only in four dimensions. On the other
+hand, higher-derivative PM self-interactions are shown [27, 28] to not affect the form of
+(δα ϕµν )(1) . Therefore, the expression (2.20) provides the only possible form for the ϕ-linear
+part of nonlinear PM gauge transformation, up to redefinitions of ϕµν which are physically
+irrelevant.
+     Notice that the cubic-order gauge-invariance condition (2.9) does not constrain the
+coupling constant λ at all. The coupling constants can be determined by the quartic or
+higher-order consistency conditions. Hence, in principle, we may have to proceed to higher
+orders to see the eventual (in-)consistency of the PM-plus-gravity theory. However, there
+exist other consequences of gauge invariance that cubic couplings must satisfy. They can
+be examined without analyzing quartic interactions. In the following, we shall explain this
+point and solve the correponding conditions.
+
+3       Symmetries of the PM plus gravity theory
+
+Until now, we have analyzed the gauge invariance of the PM plus gravity action up to the
+cubic order in the PM field. In general, when an action S , involving a set of bosonic fields
+χi , admits gauge symmetries, then the gauge symmetries must form an (open) algebra:
+
+                                      δε δη − δε δη = δ[η,ε] + (trivial) ,                                   (3.1)
+                                δ
+where δε stands for δε = δε χi δχ i
+                                    in deWitt notation. The gauge-algebra bracket [η, ε] might
+in principle also depend on fields: [η, ε] = f (η, ε, χi ) , while the term “(trivial)” denotes
+any trivial symmetry generated by an arbitrary antisymmetric matrix Cij = −Cji as
+
+                                                                   δS δ
+                                        (trivial) = Cij (η, ε)             .                                 (3.2)
+                                                                   δχi δχj
+
+In the following, we will seek the consequences of the above condition for the PM plus
+gravity theory.
+    4
+     The expression for (δα gµν )(2) can be equally determined, though we shall not use it in later analysis.
+It takes the following relatively simple form,
+
+              (δα gµν )(2) = 8 κ λ (ϕρ σ ∇(µ ϕν)σ − ϕ(µ σ ∇ν) ϕρσ + ϕ(µ σ ∇ρ ϕν)σ − ϕρ σ ∇σ ϕµν ) ∂ ρ α ,   (2.18)
+
+after the redefinition,
+
+            gµν → gµν + κλ (12 ϕµ ρ ϕνρ ϕσ σ − 16 ϕµ ρ ϕν σ ϕρσ + 4 ϕµν ϕρσ ϕρσ + 20 g ϕ α ϕρσ ϕσα
+                                                                                   3 µν ρ
+
+                                  − 4 ϕµν ϕρ ρ ϕσ σ − 6 gµν ϕρ ρ ϕσα ϕσα + 34 gµν ϕρ ρ ϕσ σ ϕα α ) .        (2.19)
+
+
+
+
+                                                        –6–
+3.1   Algebra of gauge symmetries
+In the previous sections, we have identified the PM gauge transformations up to linear
+order in the PM fields: see (2.11), (2.15) and (2.20). This makes it possible to identify
+the ϕµν -independent part of the brackets by explicitly evaluating the commutator of two
+successive gauge transformations. First, the diffeomorphisms give rise to the usual Lie
+derivative:
+                           [ ξ2 , ξ1 ] = ( ξ2ν ∇ν ξ1µ − ξ1ν ∇ν ξ2µ ) ∂µ .           (3.3)
+Next, the commutators between diffeomorphism and PM transformations give
+
+                 (δα δξ − δξ δα ) gµν = O(ϕ) ,
+                                                  
+                                               Λ
+                 (δα δξ − δξ δα ) ϕµν = ∇µ ∇ν + gµν (ξ σ ∂σ α) + O(ϕ).                    (3.4)
+                                               3
+
+From the above, one can extract the corresponding bracket as
+
+                                   [ ξ , α ] = ξ µ ∂µ α + O(ϕ) .                          (3.5)
+
+Finally, there is the commutator of two PM transformations: its action on gµν is given by
+                                     h
+      (δα1 δα2 − δα2 δα1 ) gµν = −σ κ ∇µ (∂ρ α2 ∇ν ∂ ρ α1 − ∂ρ α1 ∇ν ∂ ρ α2 )
+                                                                                i
+                                       + ∇ν (∂ρ α2 ∇µ ∂ ρ α1 − ∂ρ α1 ∇µ ∂ ρ α2 ) + O(ϕ) . (3.6)
+
+For the action on ϕµν , let us notice that the transformation (2.20) involves the covarianti-
+zation of the tensor,
+                                 Cµν,ρ = ∇¯ (µ ϕν)ρ − ∇
+                                                      ¯ ρ ϕµν ,                         (3.7)
+which is invariant under the free PM symmetry (1.1). Indeed, one can show that
+
+                               (δα1 δα2 − δα2 δα1 ) ϕµν = O(ϕ) .                          (3.8)
+
+The absence of ϕµν -independent part in the above commutator implies that the bracket
+between two PM transformations does not give a PM transformation, while eq. (3.6) shows
+that it results in a diffeomorphism:
+
+                [ α2 , α1 ] = −σ κ (∂ρ α2 ∇µ ∂ ρ α1 − ∂ρ α1 ∇µ ∂ ρ α2 ) ∂µ + O(ϕ) .       (3.9)
+
+So far, we have determined the ϕµν -independent part of the gauge-algebra brackets. Due
+to the (possible) field-dependent pieces, the full gauge-algebra brackets do not define a
+Lie algebra. However, their restriction to the Killing fields, namely the global-symmetry
+brackets, must define a Lie algebra. We will discuss this point in more detail in the next
+section.
+
+
+
+
+                                              –7–
+3.2   Lie algebra of global symmetries
+Once we get the field-independent part of the gauge-algebra brackets, it is already sufficient
+to fully determine the global-symmetry structure constants. Similarly to the gauge sym-
+metries, the global-symmetry transformations must be closed; what is more is that they
+must also form a Lie algebra. Hence, this point — whether the brackets indeed satisfy the
+Jacobi identity and define a Lie algebra — provides us with a simple necessary condition
+for the consistency of the theory.
+     In order to see this point more clearly, let us briefly move back to the general discussions
+presented at the beginning of section 3. We shall now analyze the closure of the symmetry
+algebra perturbatively. One considers the expansions:
+
+                            S = S [2] + S [3] + · · · ,                         δε = δε[0] + δε[1] + · · · ,
+                                                                                       [0]    [1]
+                     [η, ε] = [η, ε][0] + [η, ε][1] + · · · ,                   Cij = Cij  + Cij  + ··· ,             (3.10)
+
+where the superscript [n] stands for the total power of fields χi involved. Then, the lowest-
+order part of the closure condition (3.1) reads simply
+                                                                            [0]
+                                               δε[0] δη[1] − δη[0] δε[1] = δ[η,ε] [0] .                               (3.11)
+
+At the next-to-lowest order, it gives
+
+                                                               [1]          [0]         [0]              δS [2] δ
+      δε[1] δη[1] − δη[1] δε[1] + δε[0] δη[2] − δη[0] δε[2] = δ[η,ε] [0] + δ[η,ε][1] + Cij (η, ε)                 .   (3.12)
+                                                                                                          δχi δχj
+Restricting gauge parameters to Killing fields, the above two conditions (3.11) and (3.12)
+provide simple but important consistency requirements for the theory. The Killing fields ε̄
+are defined by the solutions of the Killing equations:
+
+                                                              δε̄[0] = 0 .                                            (3.13)
+
+The first condition (3.11) becomes
+                                                            [0]
+                                                           δ[η̄,ε̄] [0] = 0 ,                                         (3.14)
+meaning that the global symmetry is closed under the bracket [[η̄, ε̄]] := [η̄, ε̄][0] . The second
+condition (3.12) reduces to
+                                                                                                   δS [2] δ
+                        δε̄[1] δη̄[1] − δη̄[1] δε̄[1] = δ[[η̄,ε̄]]
+                                                         [1]          [0]
+                                                                   + δ[η̄,ε̄]        [0]
+                                                                              [1] + Cij (η̄, ε̄)            ,         (3.15)
+                                                                                                    δχi δχj
+
+meaning that δε̄[1] provides a representation of the Lie algebra of the global symmetries on
+the space of fields.
+     Having the above general lessons in mind, let us come back to the PM-plus-gravity
+theory and consider the dS metric gµν = ḡµν and ϕµν = 0 as the background. The global
+symmetries of this background are the subset of gauge symmetries which leave it invariant.
+The gauge parameters of the global transformations are defined as the solutions of the
+following Killing equations:
+                                                                       
+               
+                        ¯
+                                                
+                                                         ¯  ¯     Λ
+         δξ̄ gµν bg = 2 ∇(µ ξ̄ν) = 0 ,    δᾱ ϕµν bg = ∇µ ∇ν + ḡµν ᾱ = 0 ,          (3.16)
+                                                                  3
+
+
+
+
+                                                                –8–
+where [ · ]bg means the evaluation gµν = ḡµν and ϕµν = 0 . From the lowest part of the gauge-
+algebra brackets (3.3), (3.5) and (3.9), we get the following brackets of global symmetries:
+                                                                 
+                                                      Λ
+                 [[ ε̄2 , ε̄1 ]] = 2 ξ[2 ∂ν ξ̄1] − σ κ ᾱ[2 ∂ ᾱ1] ∂µ + 2 ξ¯[2
+                                      ¯ν      µ              µ              µ
+                                                                               ∂µ ᾱ1] , (3.17)
+                                                      3
+
+where we have conveniently packed the parameters as ε̄ = ξ̄ µ ∂µ +ᾱ . The ξ̄ µ -transformations
+form the isometry algebra of dS space, while the ᾱ-transformation extends the isometry to
+a larger global symmetry. In order to identify such global symmetry, we need to solve the
+Killing equations (3.16). For that, it is convenient to reformulate them in the ambient-space
+formalism through the standard embedding:
+
+                                        ΞM (X) ∂µ X M               A(X)
+                          ξµ (x) = ℓ2                 ,    α(x) = ℓ √    ,                 (3.18)
+                                             X2                       X2
+
+where ℓ2 = 3/Λ and the X M ’s are the coordinates of the ambient space containing dS space
+as a hyperboloid:
+
+                                                                       R2
+                          X ∈ R1,4 X 2 = ℓ2 ,         dX 2 = dR2 +        ḡµν dxµ dxν .
+                      
+             dS4 =                                                                         (3.19)
+                                                                       ℓ2
+In terms of the ambient space fields, the Killing equations simply read
+
+                                  ∂(M Ξ̄N ) = 0 ,     ∂M ∂N Ā = 0 ,                       (3.20)
+
+and the solutions are given by
+
+                              Ξ̄M ∂M = WAB M AB ,         Ā = VA K A .                    (3.21)
+
+Here WAB = −WBA and VA are arbitrary parameters while M AB and K A are the global
+symmetry generators:
+                      M AB = 2 X [A ∂ B ] , KA = XA .                      (3.22)
+To recapitulate, the global symmetries are generated by the Killing fields:
+                                    [A µ
+                                          B]
+                                                                   
+                     µ          2 X ∂ X                         XA
+                   ξ̄ = WAB 2 ℓ                 ,   ᾱ = VA ℓ √         .                  (3.23)
+                                      X2                         X2
+Using these explicit form of the generators and eq. (3.17), one can calculate their brackets
+and get
+                           
+                  M AB , M CD = η AD M BC + η BC M AD − η AC M BD − η BD M AC ,
+                   AB      
+                    M , K C = η BC K A − η AC K B ,
+                     A         Λ
+                      K , K B = − σ κ M AB .                                               (3.24)
+                                   3
+The structure constants do not involve the PM self-interaction coupling constant λ as it
+was manifest already from eq. (3.17). This means that the PM cubic self-interaction is
+
+
+
+
+                                                    –9–
+Abelian.5 One can easily check that the above brackets (3.24) define a simple Lie algebra
+for any value of the relative sign σ between the kinetic terms:
+
+       • for σ = +1 , they define so(1, 5) ,
+
+       • for σ = −1 , they define so(2, 4) .
+
+These algebras contain the isometry algebra so(1, 4) generated by M AB as a subalgebra.
+Hence, we conclude that any unitary theory of gravitationally interacting PM fields, if such
+a theory exists, must have the global symmetry so(1, 5) .
+
+3.3      Admissibility condition
+We are now at the point to examine the condition (3.15), namely the admissibility condition,
+which implies that the linearized theory must carry a representation of the global symmetry.
+The admissibility condition plays an important role in higher-spin field theories [30] as well
+as in supergravities. In the case of PM plus gravity, it will also turn out to be a decisive
+condition.
+     In order to examine the admissibility condition for the system under consideration,
+one first needs to linearize the transformations with respect to the metric perturbation
+hµν = gµν − ḡµν as
+
+                                       δε̄ hµν = δε̄ gµν = δε̄[1] h + O(h, ϕ) ,
+                                       δε̄ ϕµν = δε̄[1] ϕ + O(h, ϕ) ,                                     (3.25)
+
+where the superscript [1] means that the corresponding terms are linear in hµν or ϕµν .
+First, from the diffeomorphism symmetry, we get
+
+                       ¯ (µ ξ̄ ρ hν)ρ + ξ¯ρ ∇
+        δξ̄[1] hµν = 2 ∇                    ¯ ρ hµν ,                    ¯ (µ ξ¯ρ ϕν)ρ + ξ̄ ρ ∇
+                                                          δξ̄[1] ϕµν = 2 ∇                    ¯ ρ ϕµν ,   (3.26)
+
+which tell how the so(1, 4) charges act on the fields. Then, from eq. (2.11), (2.15) and
+(2.20) , we get the PM transformations as
+
+  δᾱ[1] hµν = −2 σ κ ∂ ρ ᾱ 2 ∇¯ (µ ϕν)ρ − ∇ ¯ ρ ϕµν ,
+                                                     
+                                                                                                (3.27)
+                            ¯ (µ ϕν)ρ − ∇
+  δᾱ[1] ϕµν = 2 λ σ ∂ ρ ᾱ ∇             ¯ ρ ϕµν − 1 ∂ ρ ᾱ 2 ∇           ¯ ρ hµν + Λ ᾱ hµν . (3.28)
+                                                               ¯ (µ hν)ρ − ∇
+                                                                                 
+                                                       2                             3
+This indicates how the PM charges K A act on the fields. For more explicit expressions, we
+can replace ξ̄ µ and ᾱ with the solutions (3.23) of the Killing equations. Such expressions
+can be found in subsection B.2 where we carry out the derivation in the ambient-space
+formalism.
+   5
+     In fact, the brackets (3.24) also encode the properties of the other cubic interactions. First, the gravita-
+tional self-interaction is associated with the bracket [[M, M ]] = M : the fact that it does not vanish implies
+that the interaction is non-Abelian. Second, the gravitational minimal-coupling of PM field is associated
+with the brackets [[M, K]] = K and [[K, K]] = M : it is also a non-Abelian interaction. Finally, the absence
+of [[K, K]] = K structure means that the PM self-interaction is Abelian.
+
+
+
+
+                                                        – 10 –
+     With (3.27) and (3.28), we are ready to compute the LHS of eq. (3.15), which is the
+commutator between two PM transformations.6 After straightforward calculations and
+imposing the global symmetry condition on gauge parameters, we obtain the commutator
+of two PM transformations as
+
+                                                      ¯ (µ Aρ hν)ρ + Aρ ∇
+            δᾱ[1]1 δᾱ[1]2 − δᾱ[1]2 δᾱ[1]1 hµν = 2 ∇                 ¯ ρ hµν + 2 ∇
+                                                                                    ¯ (µ Bν) ,
+                                             
+
+            δᾱ[1] δᾱ[1] − δᾱ[1] δᾱ[1] ϕµν = 2 ∇   ¯ (µ Aρ ϕν)ρ + Aρ ∇
+                                                                        ¯ ρ ϕµν + (λ2 + σκ) Cµν ,
+                                             
+                  1   2       2   1
+                                                                                                  (3.29)
+
+where Aµ , Bµ and Cµν are given by
+                           Λ
+             Aµ = 2 σ κ       ᾱ ∂µ ᾱ2] ,                                                            (3.30)
+                           3  [1                                                               
+                                            ¯ ρ hσµ − 4 σ λ ∇
+                                                            ¯ ρ ϕσµ ) +       2Λ
+             Bµ = −2 σ κ ∂ ρ ᾱ[1 ∂ σ ᾱ2] (∇                                     ᾱ ∂ ρ ᾱ2] hρµ ,   (3.31)
+                                                                               3 [1
+                                     ¯ (µ| ∇
+             Cµν = 4 ∂ ρ α[1 ∂ σ α2] ∇     ¯ σ ϕ|ν)ρ + 4 Λ α[1 ∂ ρ α2] (∇
+                                                                        ¯ (µ ϕν)ρ − ∇
+                                                                                    ¯ ρ ϕµν ) .       (3.32)
+
+Let us analyze each term in (3.29) to see whether they are compatible with the RHS of
+eq. (3.15):
+
+       • First, the terms involving Aµ in (3.29) take the form of a Lie derivative. Moreover
+         one can show that the form (3.30) of Aµ coincides with the bracket (3.17):
+
+                                                 Aµ ∂µ = [[ ᾱ2 , ᾱ1 ]] .                            (3.33)
+
+         Hence, these terms correspond to the δ[[[1]ᾱ2 ᾱ1 ]] contribution in the RHS of eq. (3.15).
+
+       • Second, the terms involving Bµ in (3.29) take the form of linearized diffeomorphism,
+         hence corresponding to the δ[[0]ᾱ ᾱ ][1] contribution in the RHS of eq. (3.15) with
+                                             2    1
+
+
+                                                 [ ᾱ2 , ᾱ1 ][1] = B µ ∂µ .                          (3.34)
+
+         The above relation can be explicitly checked by extracting δα[2] hµν from eq. (2.18).
+
+       • Finally, there remains the Cµν term in (3.29), which does not correspond to any of the
+         contributions in the RHS of eq. (3.15). Therefore, in order the admissibility condition
+         to be satisfied, we must require that the coefficient of the Cµν term vanishes:
+
+                                                      λ2 + σ κ = 0 .                                  (3.35)
+
+         This determines the coupling constant λ for the PM self-interaction in terms of the
+                                                    √
+         gravitational constant κ = 8 π GN as λ = ± −σ κ . Now one has two options for a
+         theory of PM-plus-gravity theory depending on the relative sign σ between the kinetic
+         terms:
+                                        √
+            – for σ = −1, we get λ = ± κ which coincides with the coupling constant of the
+              PM self-interaction in CG;
+   6
+    One can examine also the other commutators, but they do actually satisfy the admissibility condition
+(3.15) without constraining any coupling constant.
+
+
+
+
+                                                      – 11 –
+         – for σ = +1, the coupling constant λ becomes purely imaginary. This choice
+           simply corresponds to the ϕµν → ± i ϕµν redefinition of CG.
+
+In this section, we have shown how the admissibility condition allows us to determine the
+Abelian interaction — the cubic self-interaction of PM field. In particular, this demon-
+strates that the relatively positive kinetic terms in PM plus gravity theory cannot be
+compatible with a real Lagrangian.
+
+4   Conclusions
+
+In this paper, we have investigated the most general form of Lagrangian for PM field and
+gravity with a positive cosmological constant. By examining its gauge symmetries, we have
+shown that
+
+    • There cannot exist a real-valued Lagrangian whose kinetic terms have the relatively
+      positive sign for the PM field and graviton. In other words, there cannot exist a
+      unitary theory for PM plus gravity.
+
+    • The PM cubic self-interaction is entirely fixed by gauge invariance. For the relatively
+      negative sign of the kinetic terms, the linearization of this theory admits the global
+      symmetry of so(2, 4), which is the conformal algebra in four dimensions.
+
+    • The case of PM theory without gravity is covered by taking the limit κ → 0 and
+      choosing the background to be dS space. This limit effectively freezes out the dy-
+      namics of the metric tensor. In such a case, the global symmetry reduces to an
+      Abelian one instead of so(1, 5). The admissibility condition then requires the PM
+      cubic coupling constant λ to vanish; therefore, no two-derivative cubic interaction is
+      consistent in the pure PM theory. This rules out the PM limit of massive gravity
+      from the possible consistent theories of the PM field due to the presence of its two-
+      derivative cubic interaction inherited from the Einstein- Hilbert term.
+
+Our results imply in particular that the PM limit of the bimetric gravity cannot have the
+putative gauge symmetries of PM field. Besides, for the relative negative sign of kinetic
+terms, CG has been recovered as the result of the analysis up to the cubic order in ϕµν .
+However, we argue that the conclusion can be valid beyond the cubic order, without any
+assumption on the number of derivatives for the following reasons:
+
+    • The inclusion of higher-derivative interactions cannot change the conclusion since
+      they do not affect the form of PM transformations [27], on which our analysis is
+      based on.
+
+    • The validity beyond the cubic order can be argued from the two points: first, CG
+      is the unique Weyl invariant as well as the unique invariant theory of so(2, 4)-gauge
+      connection [31]; second, the interaction structure of CG is the unique one up to four
+      derivatives [32].
+
+
+
+
+                                           – 12 –
+We expect that a similar construction might be possible in higher dimensions where the
+corresponding CG equations still have a factorized form on any Einstein background [33]
+involving some massive modes.
+
+Acknowledgments
+
+EJ thanks J. Mourad for useful discussions. MT thanks Stefan Theisen for useful discus-
+sions. MT is also grateful to KITPC for the hospitality and support during the final stages
+of this work.
+
+A    PM bimetric gravity as a theory of gravity plus matter
+
+In this section, we show how the bimetric gravity of [7, 8] can be recast into the form (2.1).
+For simplicity, let us consider the model with a particular choice of parameters, which was
+considered as the unique candidate for the PM plus gravity theory in that context. Its
+                                                                         m 2
+action takes the following form after a rescaling of the metric fµν → mfg fµν ,
+
+                             √
+                                                                         
+                 1                                              Λ
+                     Z
+                          4
+                                              p
+     S[g, f ] =          d x  −g (R(g) − 2Λ) + −f (R(f ) − 2Λ) − V (g, f ) ,                (A.1)
+                2κ                                              3
+
+where the potential term V (g, f ) is given by
+                                  √
+                                      −g (TrS)2 − TrS 2 ,           (S 2 )µ ν = gµρ fρν .
+                                                      
+                  V (g, f ) =                                                               (A.2)
+
+The constants κ and Λ are related to the parameters used in [12] as follows,
+
+                                             1                 m4
+                                      2κ =       ,      Λ=3        β2 .                     (A.3)
+                                             m2g               m2f
+
+Then one can redefine its two tensors into the physical metric Gµν and the massive spin-two
+field ϕµν as
+                           1                            1
+                    gµν = (Gµν + 2 ϕµν ) ,       fµν = (Gµν − 2 ϕµν ) ,                (A.4)
+                           2                            2
+in order to recover an action S[G, ϕ] of the form (2.1). This action can be derived by ex-
+panding S[g, f ] around the background gµν = Gµν /2 = fµν and by replacing the fluctuation
+by the PM field ϕµν : the ϕn -order part of the action is given by
+                              Z                    n
+                (n)        1              δ      δ
+              S [G, ϕ] =         ϕµν         −            S[g, f ]                   . (A.5)
+                           n!           δgµν    δfµν               gµν = 21 Gµν =fµν
+
+For example, the zeroth order action S (0) gives the Einstein-Hilbert action:
+                                                1        √
+                                                  Z
+                                                     d4 x −G R(G) − 2 Λ .
+                (0)
+                                                                          
+              S = S[g, f ]                   =                                              (A.6)
+                                  1
+                            gµν = 2 Gµν =fµν   2κ
+
+At the first order, we get S (1) = 0 due to the symmetry,
+
+                                             S[g, f ] = S[f, g] .                           (A.7)
+
+
+
+
+                                                     – 13 –
+The quadratic action S (2) linearized around dS space was already computed in [12], which
+confirms that it coincides with the PM free Lagrangian. Therefore, one can see that the
+action of the bimetric gravity can be recast into the stardard form of the gravity plus matter,
+which our analysis concerned. Moreover, one can also see, from the symmetry (A.7), that
+all odd powers of PM field do not appear in the action S[G, ϕ] .
+
+B     Cubic-interaction analysis in ambient-space formulation
+
+In subsection 2.2 and subsection 3.3, we provided the form of the PM cubic self-interaction
+(2.17), and computed the commutator of the linearized transformations (3.29). In this
+appendix, we present the ambient-space version of such calculations, which makes the dS
+symmetry and the link to the previous works [27, 28] more transparent. For that, we first
+recast everything into the objects in the ambient space (3.19): the metric perturbation hµν
+and the PM field ϕµν correspond to the ambient-space fields H(X, U ) and Φ(X, U ) as
+
+                  ∂µ X M ∂ν X N ∂ 2 H(X, U )                     ∂µ X M ∂ν X N ∂ 2 Φ(X, U )
+      hµν (x) =                              ,       ϕµν (x) =       √                      ,   (B.1)
+                       X2        ∂U M ∂U N                             X2      ∂U M ∂U N
+
+while the corresponding gauge parameters are already given in eq. (3.18). Here, we have
+also introduced the auxiliary variables U M to handle the tensor indices conveniently.
+
+B.1    Cubic interactions of PM field
+Following [34] (see [35] for more details), the part of the cubic interactions not involving
+traces and divergences can be obtained as a function of six independent scalar contractions:
+
+                      Zi = ∂Ui+1· ∂Ui−1 ,        Yi = ∂Ui · ∂Xi+1      [i ≃ i + 3] .            (B.2)
+
+About the two-derivative cubic interactions considered in this paper, it reads
+              Z 
+                      1 
+                          (Y1 Z1 + Y2 Z2 + Y3 Z3 )2 + 3 Λ Z1 Z2 Z3 H1 H2 H3
+                                                                    
+                dS   2κ
+                        σ
+                            (Y1 Z1 + Y2 Z2 + Y3 Z3 )2 + Λ Z1 Z2 Z3 H1 Φ2 Φ3
+                                                                    
+                     +
+                        2                                     
+                        λ                          2
+                     + (Y1 Z1 + Y2 Z2 + Y3 Z3 ) Φ1 Φ2 Φ3              ,                         (B.3)
+                        2                                       Xi =X
+                                                                        Ui =0
+
+
+where Hi and Φi stand for H(Xi , Ui ) and Φ(Xi , Ui ) . This form of the action is invariant
+under the gauge transformation,
+
+                             δ H = U · ∂X Ξ ,         δ Φ = (U · ∂X )2 A ,                      (B.4)
+
+modulo the terms involving divergences and traces. Several comments are in order:
+
+    • First, the H1 H2 H3 term corresponds to the usual gravitational self-interactions.
+
+
+
+
+                                                 – 14 –
+   • Second, the H1 Φ2 Φ3 term corresponds the the gravitational minimal coupling of the
+     PM field. In fact, as far as the TT part is concerned [27], there exists one more
+     two-derivative coupling of the form:
+
+                         (Y1 Z1 + Y2 Z2 + Y3 Z3 )(Y1 Z1 − Y2 Z2 − Y3 Z3 ) .            (B.5)
+
+      However, there do not exist divergence and trace pieces that can uplift the above
+      coupling to a fully gauge invariant one.
+
+   • Finally, the Φ1 Φ2 Φ3 term corresponds to the PM self interaction, which exists only in
+     four dimensions. The work [27] does not contain this coupling since it only concerns
+     the interactions existing in generic dimensions. A particular dimensional dependence
+     in the latter work was hidden in the variable δ̂ , which can be eventually replaced as
+
+                          (∆ + d − 1)(∆ + d − 3) · · · (∆ + d − 2n + 1)
+             Z                                                          Z
+                    n
+                  δ̂ I∆ =                                                    I∆ ,     (B.6)
+               dS                              ℓn                         dS
+
+      where the integrand I∆ satisfies (X · ∂X − ∆) I∆ = 0 . Taking into account the above
+      identity, one can easily find the two-derivative Φ1 Φ2 Φ3 coupling. Let us also rectify
+      one claim in the literature — the footnote 7 of [23] and the footnote 11 of [27]: the
+      four-derivative PM self-interaction does not reduce to the two-derivative one due to
+      the Gauss-Bonnet identity, but it actually coincides with the Gauss-Bonnet term,
+      hence vanishing identically in four dimensions.
+
+B.2   Global symmetries
+After identifying the cubic interactions in the ambient-space form, one can systematically
+extract the corresponding deformations of gauge transformations following [36]. Upon
+restricting on global symmetries adopting a ℓ = 1 convention, we obtain the following set
+of deformations from the expression (B.3) and the results obtained in [36]:
+                                                                   
+       [1]                    1
+      δ H = −Π U · ∂U2          U · ∂U2 ∂U1 · ∂X2 − U · ∂U1 ∂U2 · ∂X1 Ξ1 H2
+                              2
+                                                            
+                                                    1
+                    + σ κ (U · ∂U2 )2 ∂X1 · ∂X2 −       A1 Φ2 ,                         (B.7)
+                                                    2
+                                                                   
+        [1]                   1
+      δ Φ = −Π U · ∂U2          U · ∂U2 ∂U1 · ∂X2 − U · ∂U1 ∂U2 · ∂X1 Ξ1 Φ2
+                              2
+                                                                                    
+                   1                           1            λ
+                 + (U · ∂U2 )2 ∂X1 · ∂X2 −         A1 H2 + (U · ∂U2 )2 ∂X1 · ∂X2 A1 Φ2 ,(B.8)
+                   4                           2            2
+
+where Π is the operator adjusting tangent or radial contributions so that the resulting
+deformations of the gauge transformations remain compatible with the tangentiality and
+homogeneity constraints. Making use of the solution (3.21), the M AB -transformations of
+the isometry algebra so(1, 4) with parameters WAB become
+                           [1]
+                          δW   H = (X · W · ∂X + U · W · ∂U ) H ,
+                            [1]
+                           δW   Φ = (X · W · ∂X + U · W · ∂U ) Φ .                     (B.9)
+
+
+
+
+                                           – 15 –
+On the other hand, the K A -transformations, associated to the additional generators of the
+global symmetries with parameters VA , take the form,
+                                                                    
+                        3                              X·U                − 1
+    δV[1] H = −2 σ κ X 2 2 U · ∂X V · ∂U − V · ∂X + 2      2
+                                                              V · ∂U   X 2 2 Φ , (B.10)
+                                                         X
+                1                                     1
+     δV[1] Φ = − (U · ∂X V · ∂U − V · ∂X ) H + λ X 2 2 (U · ∂X V · ∂U − 2 V · ∂X ) Φ . (B.11)
+                                                    
+                2
+Using these expressions of the gauge transformations, one can easily compute the rele-
+vant commutators. In particular, we are interested in the commutator between two K A -
+transformations δV[1][2 δV[1]1] . After a straightforward computation, one gets
+
+       δV[1][2 δV[1]1] H = −σ κ V[1 · X V2] · ∂X + V[1 · U V2] · ∂U H + U · ∂X B ,
+                                                                     
+                                                                                                  (B.12)
+       δV[1][2 δV[1]1] Φ = (2 σ κ + 3 λ2 ) V[1 · X V2] · ∂X + V[1 · U V2] · ∂U Φ + (λ2 + σ κ) C , (B.13)
+                                                                              
+
+
+with
+                                                                    3
+   B = σ κ X 2 V[1 · ∂X V2] · ∂U + V[1 · X V2] · ∂U H − 4 σ κ λ X 2 2 V[1 · ∂X V2] · ∂U Φ ,
+                                                   
+       h
+   C = U · ∂X V[1 · ∂X V2] · ∂U X 2 − 4 U · ∂X V[1 · X V2] · ∂U + X · U V[1 · ∂X V2] · ∂U
+                                              i
+         + V[1 · X V2] · ∂X − V[1 · U V2] · ∂U Φ .                                        (B.14)
+
+Comparing the above expression with the bracket,
+
+                              [[ V1 · K , V2 · K ]] = −σ κ V1 · M · V2 ,                        (B.15)
+
+and imposing closure one can conclude that the C term has to vanish:
+
+                                           λ2 + σ κ = 0 ,                                       (B.16)
+                                                     [0]
+while the B term corresponds to the contribution of δ[η̄,ε̄] [2] .
+
+
+
+References
+ [1] S. Deser and R. I. Nepomechie, Gauge invariance versus masslessness in de sitter space,
+     Annals Phys. 154 (1984) 396.
+ [2] S. Deser and A. Waldron, Partial masslessness of higher spins in (A)dS, Nucl.Phys. B607
+     (2001) 577–604, [hep-th/0103198].
+ [3] A. Higuchi, Forbidden mass range for spin-2 field theory in de sitter space-time, Nucl.Phys.
+     B282 (1987) 397.
+ [4] C. de Rham and G. Gabadadze, Generalization of the Fierz-Pauli Action, Phys.Rev. D82
+     (2010) 044020, [arXiv:1007.0443].
+ [5] C. de Rham, G. Gabadadze, and A. J. Tolley, Resummation of Massive Gravity,
+     Phys.Rev.Lett. 106 (2011) 231101, [arXiv:1011.1232].
+ [6] S. Hassan and R. A. Rosen, On Non-Linear Actions for Massive Gravity, JHEP 1107 (2011)
+     009, [arXiv:1103.6055].
+
+
+
+
+                                                – 16 –
+ [7] S. Hassan and R. A. Rosen, Confirmation of the Secondary Constraint and Absence of Ghost
+     in Massive Gravity and Bimetric Gravity, JHEP 1204 (2012) 123, [arXiv:1111.2070].
+ [8] S. Hassan and R. A. Rosen, Bimetric Gravity from Ghost-free Massive Gravity, JHEP 1202
+     (2012) 126, [arXiv:1109.3515].
+ [9] E. A. Bergshoeff, O. Hohm and P. K. Townsend, More on Massive 3D Gravity Phys.Rev.
+     D79 (2009) 124042, [arXiv:0905.1259].
+[10] C. de Rham and S. Renaux-Petel, Massive Gravity on de Sitter and Unique Candidate for
+     Partially Massless Gravity, JCAP 1301 (2013) 035, [arXiv:1206.3482].
+[11] S. Hassan, A. Schmidt-May, and M. von Strauss, On Partially Massless Bimetric Gravity,
+     Physics Letters B726, (2013) 834, [arXiv:1208.1797].
+[12] S. Hassan, A. Schmidt-May, and M. von Strauss, Bimetric theory and partial masslessness
+     with Lanczos–Lovelock terms in arbitrary dimensions, Class.Quant.Grav. 30 (2013) 184010,
+     [arXiv:1212.4525].
+[13] S. Hassan, A. Schmidt-May, and M. von Strauss, Higher Derivative Gravity and Conformal
+     Gravity From Bimetric and Partially Massless Bimetric Theory, arXiv:1303.6940.
+[14] S. Deser and A. Waldron, Acausality of Massive Gravity, Phys.Rev.Lett. 110 (2013), no. 11
+     111101, [arXiv:1212.5835].
+[15] S. Deser, M. Sandora, and A. Waldron, Nonlinear Partially Massless from Massive Gravity?,
+     Phys.Rev. D87 (2013) 101501, [arXiv:1301.5621].
+[16] C. de Rham, K. Hinterbichler, R. A. Rosen, and A. J. Tolley, Evidence for and Obstructions
+     to Non-Linear Partially Massless Gravity, Phys.Rev. D88 (2013) 024003,
+     [arXiv:1302.0025].
+[17] S. Deser, M. Sandora, and A. Waldron, No consistent bimetric gravity?, Phys.Rev. D88
+     (2013) 081501, [arXiv:1306.0647].
+[18] M. Fasiello and A. J. Tolley, Cosmological Stability Bound in Massive Gravity and Bigravity,
+     JCAP 1312 (2013) 002, [arXiv:1308.1647].
+[19] E. Fradkin and A. A. Tseytlin, Renormalizable asymptotically free quantum theory of gravity,
+     Nucl.Phys. B201 (1982) 469–491.
+[20] S. Lee and P. van Nieuwenhuizen, Counting of States in Higher Derivative Field Theories,
+     Phys.Rev. D26 (1982) 934.
+[21] R. Riegert, The particle content of linearized Conformal Gravity, Phys.Lett. A105 (1984)
+     110–112.
+[22] J. Maldacena, Einstein Gravity from Conformal Gravity, arXiv:1105.5632.
+[23] S. Deser, E. Joung, and A. Waldron, Partial Masslessness and Conformal Gravity, J.Phys.
+     A46 (2013) 214019, [arXiv:1208.1307].
+[24] Y. Zinoviev, On massive spin 2 interactions, Nucl.Phys. B770 (2007) 83–106,
+     [hep-th/0609170].
+[25] Y. Zinoviev, All spin-2 cubic vertices with two derivatives, Nucl.Phys. B872 (2013) 21–37,
+     [arXiv:1302.1983].
+[26] Y. M. Zinoviev, Massive spin-2 in the Fradkin-Vasiliev formalism. I. Partially massless case,
+     arXiv:1405.4065.
+
+
+
+
+                                             – 17 –
+[27] E. Joung, L. Lopez, and M. Taronna, On the cubic interactions of massive and
+     partially-massless higher spins in (A)dS, JHEP 1207 (2012) 041, [arXiv:1203.6578].
+[28] E. Joung, L. Lopez, and M. Taronna, Generating functions of (partially-)massless
+     higher-spin cubic interactions, JHEP 1301 (2013) 168, [arXiv:1211.5912].
+[29] D. Boulware and S. Deser, Can gravitation have a finite range?, Phys.Rev. D6 (1972)
+     3368–3382.
+[30] S. Konstein and M. A. Vasiliev, Extended Higher Spin Superalgebras and Their Massless
+     Representations, Nucl.Phys. B331 (1990) 475–499.
+[31] M. Kaku, P. Townsend, and P. van Nieuwenhuizen, Gauge Theory of the Conformal and
+     Superconformal Group, Phys.Lett. B69 (1977) 304–308.
+[32] N. Boulanger and M. Henneaux, A Derivation of Weyl gravity, Annalen Phys. 10 (2001)
+     935–964, [hep-th/0106065].
+[33] T. Nutma and M. Taronna, On conformal higher spin wave operators, arXiv:1404.7452.
+[34] E. Joung, L. Lopez, and M. Taronna, Solving the Noether procedure for cubic interactions of
+     higher spins in (A)dS, J.Phys. A46 (2012) 214020, [arXiv:1207.5520].
+[35] M. Taronna, Higher-Spin Interactions: three-point functions and beyond, arXiv:1209.5755.
+[36] E. Joung and M. Taronna, Cubic-interaction-induced deformations of higher-spin
+     symmetries, JHEP 1403 (2014) 103, [arXiv:1311.0242].
+
+
+
+
+                                            – 18 –
+

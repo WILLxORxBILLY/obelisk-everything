@@ -1,0 +1,6 @@
+Block    holds  prove force(one,1,blocks,0)                                Isn't
+Block    holds  prove force(exact,1,unlikely,0)                            Isn't
+Block    holds  prove force(other(one,exact),1,unlikely,1)                 Is
+Block    holds  prove covers([exact], unlikely)                            determined
+Block    holds  refute covers([one], unlikely)                             collision (lattice_mod_m, chance_estimate)
+all hold: True 5

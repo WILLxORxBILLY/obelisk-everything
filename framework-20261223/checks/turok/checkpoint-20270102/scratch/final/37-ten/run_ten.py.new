@@ -1,0 +1,29 @@
+=== check_exact.py
+exact tables agree with the mod-p fingerprints: 120 of 120 codes
+exact tables equal the section 7t tables for both twins: True
+=== name10.py
+table cells: 1028; cells that vary across the 120 codes: 703
+exact rank of the variation: 10
+ten cells that carry it (lengths^2 of x,y,z; x.y, x.z, y.z):
+   2,2,4,-4,-2,2          range over codes 5460992 .. 9081856
+   2,2,4,0,-2,-2          range over codes 131021824 .. 240745472
+   2,4,4,-2,-2,-2         range over codes 3398301696 .. 9256515584
+   2,4,4,-2,-2,0          range over codes 32319601664 .. 90332445696
+   2,4,4,0,0,-4           range over codes 72370598912 .. 179242906624
+   4,4,4,-4,-4,0          range over codes 60973782016 .. 219645604864
+   4,4,4,-4,-4,2          range over codes 176677617664 .. 743086915584
+   4,4,4,-4,-2,0          range over codes 2601877225472 .. 10341975441408
+   4,4,4,-2,-2,-2         range over codes 8084381970432 .. 32719205314560
+   4,4,4,-2,-2,0          range over codes 75292248868864 .. 292737324779520
+the new pair: cells that differ 535 of 1028; differences in the ten cells: [0, 5046272, 42401792, -47448064, -284688384, 6973292544, 17366646784, -83394101248, 598749609984, -904361672704]
+=== fast3.py
+d6^4 e7^2: fast 7.3 s, equal to the old count: True
+d4^4 d8^2 d10: fast 8.3 s, equal to the old count: True
+=== meet10.py
+distinct 10-vectors: 58 and 27; exact matches across the patterns: 0
+closest cross pair: scaled distance 0.0195; cells that differ 9 of 10
+=== verify10.py
+walker final codes recomputed, 10 numbers equal to the log: 4 of 4
+new pair, cells equal: [1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+closest cross pair (distance 0.0195), cells equal: [1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+closest cross pair, A8-type check: scaled gap per cell: ['0.0000', '0.0064', '0.0055', '0.0005', '0.0012', '0.0021', '0.0003', '0.0021', '0.0008', '0.0006']

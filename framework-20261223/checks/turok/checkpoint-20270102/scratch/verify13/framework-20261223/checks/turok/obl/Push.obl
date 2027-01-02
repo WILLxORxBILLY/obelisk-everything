@@ -1,0 +1,38 @@
+# Which way do interactions push Turok's field?  Agent-written, 2026-12-26.
+# Eight words only: case, read, other, change, covers, force, prove, refute.
+# Columns are computed by push_checks.py and decay.py, or follow from the sources named in the report.
+# free: interaction off. split = the mass split b is not zero. up = b is positive.
+model Free { case [square, up, down] }
+read split    = [0,1,1]
+read up       = [0,1,0]
+read boundary = [1,0,0]
+read exterior = [0,1,0]
+read interior = [0,0,1]
+refute covers([split], interior)
+prove covers([split,up], interior)
+prove force(up,1,exterior,1)
+prove force(split,0,interior,0)
+
+# turned on: the same three, with the split written in the plain way or in gravity's way.
+model TurnedOn { case [square, plain_up, gravity_up, plain_down, gravity_down] }
+read loops    = [1,1,1,1,1]
+read split    = [0,1,1,1,1]
+read up       = [0,1,1,0,0]
+read shift    = [1,1,0,1,0]
+read ward     = [1,0,1,0,1]
+read boundary = [1,0,0,0,0]
+read exterior = [0,0,0,0,0]
+read interior = [0,1,1,1,1]
+prove force(loops,1,interior,"free")
+prove force(loops,1,exterior,0)
+refute covers([loops], interior)
+refute covers([loops,up], interior)
+refute covers([loops,shift], interior)
+refute covers([loops,ward], interior)
+prove covers([loops,split], interior)
+prove force(split,1,interior,1)
+prove force(split,0,boundary,1)
+prove force(shift,1,boundary,"free")
+prove force(ward,1,boundary,"free")
+prove force(change(shift,ward),1,boundary,1)
+prove covers([shift,ward], interior)

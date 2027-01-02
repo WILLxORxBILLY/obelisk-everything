@@ -1,0 +1,17 @@
+Worlds   holds  prove force(one,1,other(match,other(more_b,more_f)),1)     Is
+Worlds   holds  prove force(one,1,other(more_b,tachyon),0)                 Isn't
+Worlds   holds  prove force(more_b,1,free,0)                               Isn't
+Worlds   holds  prove force(more_f,1,valley,1)                             Is
+Worlds   holds  prove force(more_f,0,valley,0)                             Isn't
+Worlds   holds  prove force(match,1,free,"free")                           Both (flipped: no, E8E8: yes)
+Worlds   holds  refute covers([match], free)                               collision (E8E8, flipped)
+Worlds   holds  prove covers([match,flip], free)                           determined
+Worlds   holds  prove force(change(match,other(match,flip)),1,free,1)      Is
+Worlds   holds  prove force(flip,1,slide,1)                                Is
+Worlds   holds  prove force(flip,0,slide,0)                                Isn't
+Worlds   holds  prove covers([match,more_f,flip], valley)                  determined
+Worlds   holds  prove force(tachyon,0,other(free,other(valley,slide)),1)   Is
+Worlds   holds  prove force(tachyon,1,other(free,other(valley,slide)),0)   Isn't
+Worlds   holds  prove force(tachyon,0,valley,"free")                       Both (E8E8: no, SO16SO16: yes)
+all hold: True 15
+controls: a wrong verdict in one case is caught in 18 of 18

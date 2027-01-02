@@ -1,0 +1,19 @@
+Kept     holds  prove force(one, 1, other(nfF, keptF), 0)                  Isn't
+Kept     holds  prove covers([keptF], nfF)                                 determined
+Kept     holds  refute force(one, 1, keptF, 1)                             Both (p1_6: no, p1_30: yes)
+Kept     holds  refute force(one, 1, keptF, 0)                             Both (p1_6: no, p1_30: yes)
+Kept     holds  prove force(one, 1, other(nfA, keptA), 0)                  Isn't
+Kept     holds  prove force(nfL, 1, keptL, 1)                              Is
+Kept     holds  refute force(keptL, 1, nfL, 1)                             Both (p22_169: no, p1_30: yes)
+Kept     holds  refute covers([keptL], nfL)                                collision (p1_30, p22_169)
+Kept     holds  prove force(keptF, 1, keptL, 1)                            Is
+Kept     holds  refute force(keptL, 1, keptF, 1)                           Both (p2_5: no, p1_30: yes)
+Kept     holds  prove force(one, 1, keptT, 1)                              Is
+Kept     holds  prove force(one, 1, nfT, 1)                                Is
+Kept     holds  prove force(one, 1, lab, 1)                                Is
+Kept     holds  refute force(nfF, 0, oneorb, 1)                            Both (p3_84: no, p1_6: yes)
+Kept     holds  refute force(nfF, 0, oneorb, 0)                            Both (p3_84: no, p1_6: yes)
+Kept     holds  prove force(nfF, 0, other(other(other(other(lo2, lo3), lo4), lo6), lo7), 1) Is
+Kept     holds  refute force(nfF, 0, lo2, 0)                               Both (p1_14: no, p1_6: yes)
+Kept     holds  refute force(nfF, 0, lo7, 0)                               Both (p1_6: no, p1_254: yes)
+all hold: True 18

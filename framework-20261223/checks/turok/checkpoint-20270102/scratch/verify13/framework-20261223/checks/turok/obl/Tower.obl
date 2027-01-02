@@ -1,0 +1,34 @@
+# Can an endless tower tame gravity without a ghost?  Agent-written, 2026-12-26.  Eight words only.
+# endless: infinitely many states.  spins: no highest spin.  attract: gravity attracts.  room: the dimension is at most critical.
+# tame: scattering falls fast at every angle.  safe: every state found has positive length.
+# weyl = fields with a Weyl term.  rival = the string tower changed by one parameter (rivals.py).  isstring marks the string itself.
+model Towers { case [fields, weyl, endless_low_spin, repulsive, string, string_high_D, rival] }
+read endless  = [0,0,1,1,1,1,1]
+read spins    = [0,0,0,1,1,1,1]
+read attract  = [1,1,1,0,1,1,1]
+read room     = [1,1,1,1,1,0,1]
+read tame     = [0,1,0,0,1,1,1]
+read safe     = [1,0,1,1,1,0,1]
+read isstring = [0,0,0,0,1,0,0]
+read wterm    = [0,1,0,0,0,0,0]   # the Weyl term
+read plain    = [1,0,1,1,0,0,0]   # no Weyl term, and not both spins and attraction
+prove force(change(tame,safe),1,endless,1)
+prove force(change(tame,safe),1,spins,1)
+prove force(change(tame,safe),1,attract,1)
+prove force(change(tame,safe),1,room,1)
+prove force(endless,1,tame,"free")
+refute covers([endless], tame)
+refute covers([endless,attract], tame)
+refute covers([spins,attract], safe)
+prove force(change(change(spins,attract),room),1,change(tame,safe),1)
+prove force(change(tame,safe),1,isstring,"free")
+refute covers([endless,spins,attract,room], isstring)
+prove force(spins,0,change(tame,safe),0)
+prove force(attract,0,change(tame,safe),0)
+prove force(room,0,safe,0)
+prove force(endless,0,change(tame,safe),0)
+prove force(wterm,1,tame,1)
+prove force(wterm,1,safe,0)
+prove force(plain,1,tame,0)
+prove force(plain,1,safe,1)
+prove force(change(spins,attract),1,tame,1)

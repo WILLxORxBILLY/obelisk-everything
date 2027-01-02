@@ -1,0 +1,24 @@
+# Lifting the record's comparison.  Agent-written, 2026-12-26.  Eight words only.
+# A case is a way to read the size-16 twins and a number g of words read together.
+# cmpN: on bits, the overlap of two words mod N (cmp2 is the record's B, cmp4 the dictionary's refinement).  whole: the whole overlap.
+# gausscarry: real space, bits plus carry with the Gaussian weight (section 7j).
+# INPUT, from compare.py, exact.py and carry.py: tie (the twins agree), sees24 (tells d24 from golay with one word).
+model Comparisons { case [cmp2_g2, cmp2_g3, cmp2_g4, cmp4_g2, cmp4_g3, cmp4_g4, cmp8_g2, cmp8_g3, cmp8_g4, cmp16_g2, cmp16_g3, cmp16_g4, whole_g2, whole_g3, whole_g4, gausscarry_g2, gausscarry_g3, gausscarry_g4] }
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read onbits = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0]
+read record = [1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0]
+read g3 = [0,1,1,0,1,1,0,1,1,0,1,1,0,1,1,0,1,1]
+read g4 = [0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1]
+read tie = [1,1,1,1,1,1,1,0,0,1,0,0,1,0,0,1,1,0]
+read sees24 = [0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1]
+# the record's own comparisons see nothing
+prove force(record,1,tie,1)
+prove force(record,1,sees24,0)
+# on bits, every comparison that sees anything already differs at three words
+prove force(change(onbits,change(sees24,g3)),1,tie,0)
+# so the reader that sees something and still ties at three is the Gaussian carry
+prove force(change(g3,change(tie,sees24)),1,onbits,0)
+prove force(change(other(one,onbits),g4),1,tie,0)
+# being on bits and the number of words do not decide; with "sees anything" they do
+refute covers([onbits,g3,g4], tie)
+prove covers([onbits,sees24,g3,g4], tie)

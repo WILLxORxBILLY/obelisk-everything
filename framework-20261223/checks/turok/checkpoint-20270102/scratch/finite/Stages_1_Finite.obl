@@ -1,0 +1,19 @@
+# A finite statement about the twins.  Agent-written, 2026-12-26.  Eight words only.
+# A case is a set of vectors, a number of vectors read together (3 or 4), and a stage (1: length^2 2; 2: length^2 at most 4).
+# words: the 28 weight-4 words, no signs.  signs: with all signs.  carry: and the carry roots.  full: every vector of the space.
+# INPUT, from carryroots.py, stage2.py and roots.py: tie = for every table of lengths and inner products the two spaces have the same count.
+model Stages { case [words_g3_s1, signs_g3_s1, signs_carry_g3_s1, full_g3_s2, full_g4_s1] }
+read one = [1,1,1,1,1]
+read signs = [0,1,1,1,1]
+read g4 = [0,0,0,0,1]
+read stage2 = [0,0,0,1,0]
+read tie = [0,1,1,1,0]
+# with signs, three vectors tie, at both stages
+prove force(change(signs,other(one,g4)),1,tie,1)
+# without signs they do not
+prove force(other(one,signs),1,tie,0)
+# four vectors differ
+prove force(g4,1,tie,0)
+# signs and the number of vectors decide it; the stage does not
+prove covers([signs,g4], tie)
+refute covers([stage2], tie)

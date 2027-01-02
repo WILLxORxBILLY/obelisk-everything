@@ -1,0 +1,21 @@
+# Does the closed string, the one with gravity, have any slack?  Agent-written, 2026-12-26.  Eight words only.
+# Cases: the string; the string changed a little (either sign, any of the six kinds); the string with a small hidden direction.
+# two: two waves at level 2 find nothing negative.  three: three waves at levels 1 and 2 find nothing negative.
+# more: the memory grows.  space: a direction of space was added.
+model Closed { case [string, changed_up, changed_down, hidden_direction] }
+read two    = [1,1,1,1]
+read three  = [1,0,0,1]
+read more   = [0,1,1,1]
+read space  = [0,0,0,1]
+read same   = [1,0,0,0]
+refute covers([two], three)
+prove force(two,1,three,"free")
+prove force(more,1,three,"free")
+prove force(more,0,three,1)
+prove force(change(more,three),1,space,1)
+prove force(change(three,other(space,three)),1,same,1)
+prove covers([more,space], three)
+prove covers([three,space], same)
+refute covers([three], same)
+prove force(space,1,three,1)
+prove force(change(more,other(more,space)),1,three,0)

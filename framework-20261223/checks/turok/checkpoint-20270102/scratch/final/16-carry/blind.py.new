@@ -1,0 +1,16 @@
+1. d24 against golay.  bits, one word: relative difference 1.64;  two words: 1.94
+   with 1 carry bit(s): one word, largest relative difference 2.1e-27;  two words 2.2e-16
+   with 2 carry bit(s): one word, largest relative difference 3.4e-27;  two words 2.2e-16
+   real space, one vector: relative difference from 3.0e-17 to 1.5e+00
+
+2. size 16, three vectors.  Weights h(m.Qm/2) for 30 random Q:
+   exp(-pi t)  (Gaussian)         relative difference: largest 3.0e-15
+   exp(-3 t^2)                    relative difference: largest 1.3e-02
+   exp(-4 sqrt t)                 relative difference: largest 7.0e-04
+   (1+t)^-8                       relative difference: largest 3.6e-07
+   exp(-pi t)+0.01 exp(-2 pi t)   relative difference: largest 1.1e-04
+
+3. The other weights, one vector, d24 against golay (do they see the one-word difference?):
+   exp(-3 t^2)      relative difference from 1.0e-08 to 8.8e-02
+   exp(-4 sqrt t)   relative difference from 1.7e-04 to 1.3e-01
+   (1+t)^-8         relative difference from 4.4e-14 to 7.5e-02

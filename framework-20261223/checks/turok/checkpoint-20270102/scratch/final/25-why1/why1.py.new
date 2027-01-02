@@ -1,0 +1,21 @@
+A. stage 1, all 480^3 triples split by the number k of carry roots (0 to 3):
+   k=0: triples 89915392 and 89915392, kinds 49, kinds where the counts differ: 0
+   k=1: triples 19267584 and 19267584, kinds 45, kinds where the counts differ: 0
+   k=2: triples 1376256 and 1376256, kinds 37, kinds where the counts differ: 0
+   k=3: triples 32768 and 32768, kinds 11, kinds where the counts differ: 0
+B. E8+E8: ordered pairs of weight-4 words by overlap 0, 2, 4: [420, 336, 28]
+   k=1 recomputed from those pair counts equals the direct count, cell by cell: True
+   k=2 recomputed from the number of words (28) equals the direct count: True;   k=3 has no code word: True
+B. D16+: ordered pairs of weight-4 words by overlap 0, 2, 4: [420, 336, 28]
+   k=1 recomputed from those pair counts equals the direct count, cell by cell: True
+   k=2 recomputed from the number of words (28) equals the direct count: True;   k=3 has no code word: True
+C. stage 2, the table length^2 2,2,4 with inner products -1,-2,0; counts by kind of each vector:
+   E8+E8: total 725760
+   D16+: total 725760
+      signed root  signed root  signed weight-8  E8+E8    86016   D16+   430080   DIFFERENT
+      signed root  signed root  two 2s           E8+E8    26880   D16+    26880   same
+      signed root  signed root  word and a 2     E8+E8   516096   D16+   172032   DIFFERENT
+      signed root  carry root   two 2s           E8+E8     5376   D16+     5376   same
+      signed root  carry root   word and a 2     E8+E8    43008   D16+    43008   same
+      carry root   signed root  two 2s           E8+E8     5376   D16+     5376   same
+      carry root   signed root  word and a 2     E8+E8    43008   D16+    43008   same

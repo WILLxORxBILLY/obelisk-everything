@@ -1,0 +1,25 @@
+# Does each stage need its own carry digit?  Agent-written, 2026-12-27.  Eight words only.
+# A case is a stage (1: length^2 2; 2: up to 4; 3: up to 6) and a cut on the entries in code coordinates (1: 0 and +-1; 2: up to +-2; 3: up to +-3).
+# At stage 2 entries reach +-2, at stage 3 they reach +-3.  Stage 3 is checked on two roots and one vector of length^2 6.
+# INPUT, from stages.py, direct.py, stage2.py, stage3.py, compare3.py and standard3.py: tie = the two spaces have the same count for every table.
+model Digits { case [s1_cut1, s2_cut1, s2_cut2, s3_cut2, s3_cut3] }
+read one = [1,1,1,1,1]
+read s2 = [0,1,1,1,1]
+read s3 = [0,0,0,1,1]
+read c2 = [0,0,1,1,1]
+read c3 = [0,0,0,0,1]
+read tie = [1,0,1,0,1]
+# stage 1: the sign is enough
+prove force(other(one,s2),1,tie,1)
+# stage 2: cut at 1 breaks, cut at 2 ties
+prove force(change(s2,change(other(one,s3),other(one,c2))),1,tie,0)
+prove force(change(s2,change(other(one,s3),c2)),1,tie,1)
+# stage 3: cut at 2 breaks, cut at 3 ties
+prove force(change(s3,other(one,c3)),1,tie,0)
+prove force(change(s3,c3),1,tie,1)
+# a tie at stage 2 needs digit 2, a tie at stage 3 needs digit 3
+prove force(change(s2,change(other(one,s3),tie)),1,c2,1)
+prove force(change(s3,tie),1,c3,1)
+# the cut alone does not decide; with the stage it does
+refute covers([c2,c3], tie)
+prove covers([s2,s3,c2,c3], tie)

@@ -1,0 +1,14 @@
+CarryBound.lean:33:6: error(lean.unknownIdentifier): Unknown constant `ZMod.natCast_zmod_eq_zero_iff_dvd`
+CarryBound.lean:27:74: error: unsolved goals
+k : ℕ
+hk : 3 ≤ k
+h : 4 = 0
+h8 : 8 ∣ 2 ^ k
+this : ↑4 = 0
+⊢ False
+'GhostParity.word_assoc_mod4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GhostParity.word_not_assoc_mod8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GhostParity.four_ne_zero_pow' depends on axioms: [propext, sorryAx, Quot.sound]
+'GhostParity.whole_assoc' depends on axioms: [propext]
+CarryBound exit 1
+end

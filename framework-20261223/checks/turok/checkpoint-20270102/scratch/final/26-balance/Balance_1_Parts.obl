@@ -1,0 +1,22 @@
+# The balance at stage 2, in every table.  Agent-written, 2026-12-28.  Eight words only.
+# A case is a group of parts of the count of triples at stage 2 (all 1,028 tables, all 62,400^3 triples, classes exact).
+# INPUT, from count.py and analyse.py: tie = the same in both spaces in every table.
+# place = the part has a vector that is only places (a single 2, or two 2s).  three = its triples see three code words.
+# sum = the sum of all parts that see three code words.  s2 = the part has a vector of length^2 4.
+model Balance { case [place_parts, three_signed_roots, other_word_parts, sum_of_word_parts] }
+read one = [1,1,1,1]
+read place = [1,0,0,0]
+read three = [0,1,1,1]
+read sum = [0,0,0,1]
+read s2 = [1,0,1,1]
+read tie = [1,1,0,1]
+# a part with a vector that is only places ties
+prove force(place,1,tie,1)
+# a single part that sees three words, with a stage-2 vector, differs
+prove force(change(three,change(other(one,sum),s2)),1,tie,0)
+# the sum of the three-word parts ties
+prove force(change(three,sum),1,tie,1)
+# the one three-word part without a stage-2 vector ties (stage 1)
+prove force(change(three,other(one,s2)),1,tie,1)
+refute covers([three], tie)
+prove covers([place,sum,s2], tie)

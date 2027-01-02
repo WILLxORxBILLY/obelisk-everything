@@ -1,0 +1,16 @@
+theorem GhostParity.three_rounds :
+  Eq
+    (HMul.hMul
+      (HMul.hMul (HMul.hMul GhostParity.otherTurn GhostParity.phaseTurn)
+        (HMul.hMul GhostParity.otherTurn GhostParity.phaseTurn))
+      (HMul.hMul GhostParity.otherTurn GhostParity.phaseTurn))
+    (HSMul.hSMul (HMul.hMul (OfNat.ofNat 2) (HAdd.hAdd (OfNat.ofNat 1) Complex.I)) (OfNat.ofNat 1)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 7395 declarations with no errors

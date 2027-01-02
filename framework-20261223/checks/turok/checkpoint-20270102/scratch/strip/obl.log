@@ -1,0 +1,16 @@
+Attract  holds  prove force(quiet,1,safe,1)                                Is
+Attract  holds  prove force(cancel,1,safe,0)                               Isn't
+Attract  holds  prove force(change(matter,reach),1,safe,0)                 Isn't
+Attract  holds  prove force(change(weyl,reach),1,safe,0)                   Isn't
+Attract  holds  prove force(reach,1,safe,"free")                           Both (w0011: no, w0001: yes)
+Attract  holds  prove force(reach,0,safe,"free")                           Both (w0100: no, w0000: yes)
+Attract  holds  refute covers([cancel,reach], safe)                        collision (w0001, w0011)
+Attract  holds  refute covers([czero,reach], safe)                         collision (w0000, w1100)
+Attract  holds  prove covers([cancel,reach,badgrav], safe)                 determined
+Attract  holds  prove covers([matter,cancel,weyl,reach], safe)             determined
+Attract  holds  prove force(change(change(matter,czero),reach),1,safe,0)   Isn't
+Attract  holds  prove force(change(safe,reach),1,matter,0)                 Isn't
+Attract  holds  prove force(change(safe,reach),1,badgrav,0)                Isn't
+Attract  holds  prove force(change(safe,matter),1,reach,0)                 Isn't
+all hold: True 14
+controls: a wrong verdict in one case is caught in 16 of 16

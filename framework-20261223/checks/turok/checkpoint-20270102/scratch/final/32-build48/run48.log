@@ -1,0 +1,28 @@
+=== build48.py
+d4^4 d8^2 d10    built: True
+d6^4 e7^2        built: True
+=== check48.py
+d4^4 d8^2 d10   doubly even and self-dual: True;  blocks d10+d4+d4+d4+d4+d8+d8;  A4=26, P2=108
+   weight counts (weights 0,4,8,...,48): [1, 26, 694, 30802, 545375, 3820948, 7981524, 3820948, 545375, 30802, 694, 26, 1]
+d6^4 e7^2       doubly even and self-dual: True;  blocks d6+d6+d6+d6+e7+e7;  A4=26, P2=108
+   weight counts (weights 0,4,8,...,48): [1, 26, 760, 30274, 547223, 3817252, 7986144, 3817252, 547223, 30274, 760, 26, 1]
+same weight counts: False
+same three-word data: False;  signed three-word counts equal (hidden): True
+=== many48.py
+d4^4 d8^2 d10   built 11 of 24; A4 always 26: True; A8 values: [(622, 1), (718, 2), (766, 1), (814, 1), (838, 4), (862, 1), (934, 1)]
+d6^4 e7^2       built 6 of 24; A4 always 26: True; A8 values: [(688, 1), (760, 1), (814, 1), (850, 1), (868, 2)]
+A8 values found for both patterns: [814]
+=== pair48.py
+d4^4 d8^2 d10   self-dual, doubly even; blocks d10+d4+d4+d4+d4+d8+d8; A4=26 P2=108; weight counts [1, 26, 814, 29842, 548735, 3814228, 7989924, 3814228, 548735, 29842, 814, 26, 1]
+d6^4 e7^2       self-dual, doubly even; blocks d6+d6+d6+d6+e7+e7; A4=26 P2=108; weight counts [1, 26, 814, 29842, 548735, 3814228, 7989924, 3814228, 548735, 29842, 814, 26, 1]
+same weight counts (one word, every weight): True
+same weight-4 pair data: True;  same three-word data: False;  signed three-word counts equal (hidden): True
+pairs of nonzero words of weight <= 8, by both weights and overlap: kinds that differ: 3
+   weights 8 and 8, overlap 0: 282438 against 279180
+   weights 8 and 8, overlap 2: 322776 against 329292
+   weights 8 and 8, overlap 4: 50976 against 47718
+pairs of nonzero words of weight <= 12, by both weights and overlap: kinds that differ: 16
+   weights 8 and 8, overlap 0: 282438 against 279180
+   weights 8 and 8, overlap 2: 322776 against 329292
+   weights 8 and 8, overlap 4: 50976 against 47718
+   weights 8 and 12, overlap 0: 4890664 against 4858084

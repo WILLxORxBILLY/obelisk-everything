@@ -1,0 +1,22 @@
+Towers   holds  prove force(change(tame,safe),1,endless,1)                 Is
+Towers   holds  prove force(change(tame,safe),1,spins,1)                   Is
+Towers   holds  prove force(change(tame,safe),1,attract,1)                 Is
+Towers   holds  prove force(change(tame,safe),1,room,1)                    Is
+Towers   holds  prove force(endless,1,tame,"free")                         Both (endless_low_spin: no, string: yes)
+Towers   holds  refute covers([endless], tame)                             collision (fields, weyl)
+Towers   holds  refute covers([endless,attract], tame)                     collision (fields, weyl)
+Towers   holds  refute covers([spins,attract], safe)                       collision (fields, weyl)
+Towers   holds  prove force(change(change(spins,attract),room),1,change(tame,safe),1) Is
+Towers   holds  prove force(change(tame,safe),1,isstring,"free")           Both (rival: no, string: yes)
+Towers   holds  refute covers([endless,spins,attract,room], isstring)      collision (string, rival)
+Towers   holds  prove force(spins,0,change(tame,safe),0)                   Isn't
+Towers   holds  prove force(attract,0,change(tame,safe),0)                 Isn't
+Towers   holds  prove force(room,0,safe,0)                                 Isn't
+Towers   holds  prove force(endless,0,change(tame,safe),0)                 Isn't
+Towers   holds  prove force(wterm,1,tame,1)                                Is
+Towers   holds  prove force(wterm,1,safe,0)                                Isn't
+Towers   holds  prove force(plain,1,tame,0)                                Isn't
+Towers   holds  prove force(plain,1,safe,1)                                Is
+Towers   holds  prove force(change(spins,attract),1,tame,1)                Is
+all hold: True 20
+controls: a wrong verdict in one case is caught in 14 of 14

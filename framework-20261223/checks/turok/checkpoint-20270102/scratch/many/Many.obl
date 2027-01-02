@@ -1,0 +1,19 @@
+# Do many-wave processes remove the rivals?  Agent-written, 2026-12-26.  Eight words only.
+# Records: two = passes the two-wave test at every level tried.  three = passes the three-wave test (levels 2 and 3).
+# mem2 = has the string's number of states as seen by two waves.  mem3 = as seen by three waves.
+# rival_a: e=-0.01, dimension 4.  rival_b: e=+0.1.  same: the string written with the change that does nothing.
+model Rivals { case [string, same, rival_a, rival_b] }
+read two      = [1,1,1,0]
+read three    = [1,1,0,0]
+read mem3     = [1,1,0,0]
+read isstring = [1,1,0,0]
+refute covers([two], isstring)
+prove force(two,1,isstring,"free")
+prove force(two,0,isstring,0)
+prove covers([three], isstring)
+prove force(three,1,isstring,1)
+prove force(three,0,isstring,0)
+prove covers([mem3], isstring)
+prove force(mem3,1,three,1)
+prove force(mem3,0,three,0)
+prove force(change(two,other(three,two)),1,isstring,0)

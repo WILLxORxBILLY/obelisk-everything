@@ -1,0 +1,16 @@
+# The donut is the four-charge plane.  Agent-written, 2026-12-26.  Eight words: case, read, other, change, covers, force, prove, refute.
+# A donut has two loops, so a closed path on it is a profile (x1,x2) of two bits.  Two paths cross an odd number of times when B(x,y)=1:
+# B is the comparison of built questions (F8), other(change(x1,y2),change(x2,y1)).  Cutting the donut along a, turning once and gluing again
+# sends x to other(x, change(B(a,x),a)): that is the turn (F18).  A sign rule for fermions round the loops is a refinement q of B.
+model Turns { case [c0000, c0001, c0010, c0011, c0100, c0101, c0110, c0111, c1000, c1001, c1010, c1011, c1100, c1101, c1110, c1111] }
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read x1 = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read x2 = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read r1 = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read r2 = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+# the turn along a=(1,0), written with B(a,x): x1 becomes other(x1,x2)
+prove force(one,1,other(other(x1,change(other(change(one,x2),change(other(one,one),x1)),one)),other(x1,x2)),0)
+prove force(one,1,other(other(change(r1,x2),other(change(r2,other(x1,x2)),change(other(x1,x2),x2))),other(change(other(r1,other(r2,one)),x2),other(change(r2,x1),change(x1,x2)))),0)
+prove force(one,1,other(other(change(r1,other(x1,x2)),other(change(r2,x1),change(x1,other(x1,x2)))),other(change(r1,x2),other(change(other(r1,other(r2,one)),x1),change(x1,x2)))),0)
+
+# 3. the four rules.  The odd one, change(r1,r2)=1, is left alone by every turn; the other three are carried into each other

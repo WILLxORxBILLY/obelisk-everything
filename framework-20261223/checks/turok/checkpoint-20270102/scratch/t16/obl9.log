@@ -1,0 +1,6 @@
+Trule16  holds  prove force(other(one,seen),1,done,1)                      Is
+Trule16  holds  prove force(seen,1,done,0)                                 Isn't
+Trule16  holds  prove covers([seen], done)                                 determined
+Trule16  holds  prove force(change(other(one,finite),other(one,hand)),1,done,0) Isn't
+Trule16  holds  refute covers([finite], done)                              collision (orbit_reduction, three_divides_t)
+all hold: True 5

@@ -1,0 +1,31 @@
+Common4  holds  prove covers([p1, p2, q1, q2], end1)                       determined
+Common4  holds  prove covers([p1, p2, q1, q2], end2)                       determined
+Common4  holds  prove covers([p1, p2, q1, q2], end3)                       determined
+Common4  holds  prove covers([p1, p2, q1, q2], end4)                       determined
+Common4  holds  prove force(q1, 1, moved_b1, "free")                       Both (i0010: no, i1010: yes)
+Common4  holds  prove force(change(p1, q1), 1, moved_b1, 1)                Is
+Common4  holds  prove force(other(one, change(p1, q1)), 1, moved_b1, 0)    Isn't
+Common4  holds  prove force(change(p2, q2), 1, moved_b2, 1)                Is
+Common4  holds  prove force(other(one, change(p2, q2)), 1, moved_b2, 0)    Isn't
+Common4  holds  prove force(change(p1, q1), 1, prod1, 1)                   Is
+Common4  holds  prove force(other(one, change(p1, q1)), 1, prod1, 0)       Isn't
+Common4  holds  prove force(change(p2, q2), 1, prod2, 1)                   Is
+Common4  holds  prove force(other(one, change(p2, q2)), 1, prod2, 0)       Isn't
+Common4  holds  refute covers([end1, end2, end3, end4], q1)                collision (i0000, i0010)
+Common4  holds  prove covers([end1, end2, end3, end4], moved_b1)           determined
+Common4  holds  prove covers([end1, end2, end3, end4], bill_par)           determined
+Common4  holds  prove covers([end1, end2, end3, end4, moved_b1, moved_b2], mid1) determined
+Common4  holds  prove covers([end1, end2, end3, end4, moved_b1, moved_b2], mid3) determined
+Common4  holds  refute covers([end1, end2, end3, end4], q2)                collision (i0000, i0001)
+Common4  holds  prove covers([p1, p2], cmp0)                               determined
+Common4  holds  prove force(other(p1, p2), 1, cmp0, 1)                     Is
+Common4  holds  prove force(other(one, other(p1, p2)), 1, cmp0, 0)         Isn't
+Common4  holds  refute covers([p1, p2], cmp)                               collision (i0100, i0101)
+Common4  holds  refute covers([prod1], cmp)                                collision (i0000, i0101)
+Common4  holds  refute covers([prod2], cmp)                                collision (i0000, i1010)
+Common4  holds  prove covers([prod1, prod2], cmp)                          determined
+Common4  holds  prove force(other(prod1, prod2), 1, cmp, 1)                Is
+Common4  holds  prove force(other(one, other(prod1, prod2)), 1, cmp, 0)    Isn't
+Common4  holds  prove force(other(cmp0, cmp), 1, bill_par, 1)              Is
+Common4  holds  prove force(other(one, other(cmp0, cmp)), 1, bill_par, 0)  Isn't
+all hold: True 30

@@ -1,0 +1,7 @@
+Place    holds  prove force(first,1,pairs,1)                               Is
+Place    holds  prove force(first,1,base1,1)                               Is
+Place    holds  prove force(other(one,first),1,pairs,0)                    Isn't
+Place    holds  prove covers([first], pairs)                               determined
+Place    holds  prove covers([pairs], base1)                               determined
+Place    holds  refute covers([one], pairs)                                collision (first_d10, second_d6)
+all hold: True 6

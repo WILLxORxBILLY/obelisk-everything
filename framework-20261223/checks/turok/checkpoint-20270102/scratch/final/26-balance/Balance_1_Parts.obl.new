@@ -1,0 +1,7 @@
+Balance  holds  prove force(place,1,tie,1)                                 Is
+Balance  holds  prove force(change(three,change(other(one,sum),s2)),1,tie,0) Isn't
+Balance  holds  prove force(change(three,sum),1,tie,1)                     Is
+Balance  holds  prove force(change(three,other(one,s2)),1,tie,1)           Is
+Balance  holds  refute covers([three], tie)                                collision (three_signed_roots, other_word_parts)
+Balance  holds  prove covers([place,sum,s2], tie)                          determined
+all hold: True 6

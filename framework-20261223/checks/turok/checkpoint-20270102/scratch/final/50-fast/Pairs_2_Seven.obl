@@ -1,0 +1,12 @@
+# The seven non-swap hidden block pairs (section 7y), after the C search.  Agent-written, 2026-12-30.  Eight words only.
+# A case is one pair of block patterns; p8, p4, p2 = multiple c = 1/8, 1/4, 1/2 of a twins swap.
+# INPUT, from classify3.py, enum.c and run_fast.py: settled = every possible glue code of both patterns was listed (or one side has none).  excluded = no two codes, one of each pattern, have the same (A8, t).
+model Pairs7b { case [p8_d6x4e7x2_vs_d4x4d8x2d10, p8_d4d6x4e7x2_vs_d4x5d8x2d10, p8_d6x5e7x2_vs_d4x4d6d8x2d10, p4_d4x3d8e7x4_vs_d4d6x2d10x3, p4_d4x2d8e7x4_vs_d6x2d10x3, p2_d4x2e8d10x3_vs_d4d6x3d12d14, p2_d4e8d10x3_vs_d6x3d12d14] }
+read one = [1,1,1,1,1,1,1]
+read settled = [0,0,0,1,0,1,1]
+read excluded = [0,0,0,1,0,1,1]
+# every settled pair is excluded; the rest are open
+prove force(settled,1,excluded,1)
+prove force(other(one,settled),1,excluded,0)
+prove covers([settled], excluded)
+refute covers([one], excluded)

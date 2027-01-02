@@ -1,0 +1,18 @@
+# Size on whole numbers: how many places force the Gaussian form?  Agent-written, 2026-12-26.  Eight words only.
+# A case is a weight on whole numbers (quad: a n^2 + b; odd: is n odd; three: does 3 divide n) and a number of places (2, 3, 4).
+# INPUT, from SizeInput.lean and places.py: lengthonly = the weight read place by place depends only on squared length.
+model Places { case [quad_2, quad_3, quad_4, odd_2, odd_3, odd_4, three_2, three_3, three_4] }
+read one = [1,1,1,1,1,1,1,1,1]
+read quad = [1,1,1,0,0,0,0,0,0]
+read p3 = [0,1,1,0,1,1,0,1,1]
+read p4 = [0,0,1,0,0,1,0,0,1]
+read lengthonly = [1,1,1,1,1,0,1,0,0]
+# four places and length only: the weight is quadratic
+prove force(change(p4,lengthonly),1,quad,1)
+# two places do not decide it
+prove force(change(other(one,p3),lengthonly),1,quad,"free")
+# nor do three
+prove force(change(p3,change(other(one,p4),lengthonly)),1,quad,"free")
+# the quadratic sees only length at every number of places
+prove force(quad,1,lengthonly,1)
+refute covers([lengthonly], quad)

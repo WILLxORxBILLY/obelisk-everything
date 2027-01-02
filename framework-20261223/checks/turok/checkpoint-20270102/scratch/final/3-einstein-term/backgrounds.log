@@ -1,0 +1,14 @@
+world             pushes up/down   lowest probability on unit processes (N=2,3,4)   safe
+empty              1 / 0            -1.3e-15  -2.1e-14  -1.4e-13      yes
+flat               0 / 1            -1.4e-14  -1.5e-12  -1.5e-14      yes
+flat_up            1 / 1            -1.0e+00  -1.0e+00  -1.0e+00      NO
+flat_down          1 / 1            -1.0e+00  -1.0e+00  -9.8e-01      NO
+de_sitter          1 / 1            +1.0e+00  +1.0e+00  +1.0e+00      yes
+de_sitter_2        1 / 1            +2.5e-02  +2.7e-03  +6.7e-03      yes
+anti_de_sitter     1 / 1            -1.0e+00  -1.0e+00  -1.0e+00      NO
+de_sitter_plus     1 / 1            -1.0e+00  -1.0e+00  -9.9e-01      NO
+de_sitter_minus    1 / 1            -1.0e+00  -1.0e+00  -9.1e-01      NO
+curvature identity: True -> Einstein term b = 2 rho, cosmological term rho^2/2
+de Sitter: box(phi)/phi^3 = 2*H**2
+coupling needed for the observed values of H and M: lam^2 = 2H^2/(3M^2) = 2.3e-121
+ghost+normal -> ghost+ghost at s=10m^2, t=-3m^2: M/lam^2 = -1.933

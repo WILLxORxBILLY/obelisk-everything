@@ -1,0 +1,23 @@
+collision read two ways agrees: sum of squares of the output = the count of words at r = 2p(1-p) = delta/2
+Shannon most mixed at each p: ['golay', 'golay', 'golay', 'golay', 'golay', 'golay', 'golay', 'golay', 'golay', 'golay', 'golay', 'golay', 'golay']
+collision (order two) most mixed at each p: ['golay', 'golay', 'golay', 'golay', 'golay', 'golay', 'golay', 'golay', 'golay', 'golay', 'golay', 'golay', 'golay']
+min-entropy most mixed at each p: ['golay', 'golay', 'golay', 'golay', 'golay', 'golay', 'golay', 'golay', 'golay', 'golay', 'golay', 'golay', 'golay']
+order one half most mixed at each p: ['golay', 'golay', 'golay', 'golay', 'golay', 'golay', 'golay', 'golay', 'golay', 'golay', 'golay', 'golay', 'golay']
+p=0.05, bits:
+   d24                Shannon 18.1947  collision 15.4447  min 13.7753
+   d16 e8             Shannon 18.3641  collision 15.4489  min 13.7755
+   e8 e8 e8           Shannon 18.3881  collision 15.4489  min 13.7755
+   d12 d12            Shannon 18.4446  collision 15.4510  min 13.7757
+   d10 e7 e7          Shannon 18.5025  collision 15.4520  min 13.7757
+   d8 d8 d8           Shannon 18.5493  collision 15.4531  min 13.7758
+   d6 d6 d6 d6        Shannon 18.6080  collision 15.4541  min 13.7759
+   d4 d4 d4 d4 d4 d4  Shannon 18.6722  collision 15.4552  min 13.7759
+   golay              Shannon 18.7483  collision 15.4562  min 13.7760
+missing bits, best other space over golay, minus 1: Shannon ['3e-06', '4e-04', '4e-03', '1e-02', '4e-02', '1e-01', '2e-01', '7e-01', '2e+00', '1e+01', '3e+03', '8e+05', '3e+11']
+missing bits, best other space over golay, minus 1: collision ['1e-11', '1e-07', '1e-05', '1e-04', '1e-03', '7e-03', '5e-02', '4e-01', '2e+00', '1e+01', '3e+03', '8e+05', '3e+11']
+missing bits, best other space over golay, minus 1: min-entropy ['7e-13', '8e-09', '7e-07', '6e-06', '5e-05', '3e-04', '1e-03', '8e-03', '4e-02', '2e-01', '5e+00', '8e+01', '5e+04']
+missing bits, best other space over golay, minus 1: order one half ['3e-03', '2e-02', '5e-02', '8e-02', '1e-01', '2e-01', '4e-01', '9e-01', '3e+00', '1e+01', '3e+03', '8e+05', '3e+11']
+collision entropy falls strictly as short words increase, at every p: True
+largest count (free energy) at every y in (0,1): {'d24'}
+most copies: d6 d6 d6 d6
+choice made by copies alone: 1.637 bits of the 3.170 possible

@@ -1,0 +1,5 @@
+1. vectors of each length, E8+E8: [1, 480, 61920, 1050240, 7926240, 37500480, 135480960]
+                           D16+ : [1, 480, 61920, 1050240, 7926240, 37500480, 135480960]  equal to length 16: True
+2. questions about 2 of the 480 shortest vectors at a time: equal True (np.int64(1), np.int64(56), np.int64(366), np.int64(56), np.int64(1))
+   3 at a time: equal True (27 kinds)
+   4 at a time: 143 of 270 kinds differ; example: all four at right angles: 18884880 against 18454800

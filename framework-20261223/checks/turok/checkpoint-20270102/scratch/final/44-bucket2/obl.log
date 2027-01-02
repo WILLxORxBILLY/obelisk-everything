@@ -1,0 +1,7 @@
+Bucket2  holds  prove force(one,1,observed,1)                              Is
+Bucket2  holds  prove force(checked,1,proved,1)                            Is
+Bucket2  holds  prove force(change(small,other(one,checked)),1,proved,0)   Isn't
+Bucket2  holds  prove force(other(one,small),1,proved,1)                   Is
+Bucket2  holds  prove covers([small,checked], proved)                      determined
+Bucket2  holds  refute covers([small], proved)                             collision (bucket_f1, bucket_f4)
+all hold: True 6

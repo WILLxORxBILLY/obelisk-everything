@@ -1,0 +1,8 @@
+C2 = Derivative(h(tau, z), (tau, 2))**2 + 2*Derivative(h(tau, z), (tau, 2))*Derivative(h(tau, z), (z, 2)) + Derivative(h(tau, z), (z, 2))**2 - 4*Derivative(h(tau, z), tau, z)**2
+R0 = 12*H**2
+R1 = 0
+sR = (Derivative(h(tau, z), tau)**2 - Derivative(h(tau, z), z)**2)/(2*H**2*tau**2)
+sR2 = 12*(Derivative(h(tau, z), tau)**2 - Derivative(h(tau, z), z)**2)/tau**2
+s = 0
+fR = Derivative(h(tau, z), tau)**2/2 - Derivative(h(tau, z), z)**2/2
+fR1 = 0

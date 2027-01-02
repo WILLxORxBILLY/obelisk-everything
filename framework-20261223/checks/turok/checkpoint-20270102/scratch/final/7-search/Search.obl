@@ -1,0 +1,25 @@
+# The search: all 16 worlds with attractive gravity.  Agent-written, 2026-12-26.  Eight words only.
+# Name wMCWR: matter, cancel, weyl, reach.  Built by search.py from three rules.
+model Attract { case [w0000, w0001, w0010, w0011, w0100, w0101, w0110, w0111, w1000, w1001, w1010, w1011, w1100, w1101, w1110, w1111] }
+read matter  = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read cancels = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read weyl    = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read reach   = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read czero   = [1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1]
+read badgrav = [0,0,1,1,1,1,1,1,1,1,1,1,0,0,1,1]
+read safe    = [1,1,1,0,0,0,0,0,1,0,1,0,0,0,0,0]
+read quiet   = [1,0,1,0,0,0,0,0,1,0,1,0,0,0,0,0]   # no cancelling fields, limited energy
+prove force(quiet,1,safe,1)
+prove force(cancels,1,safe,0)
+prove force(change(matter,reach),1,safe,0)
+prove force(change(weyl,reach),1,safe,0)
+prove force(reach,1,safe,"free")
+prove force(reach,0,safe,"free")
+refute covers([cancels,reach], safe)
+refute covers([czero,reach], safe)
+prove covers([cancels,reach,badgrav], safe)
+prove covers([matter,cancels,weyl,reach], safe)
+prove force(change(change(matter,czero),reach),1,safe,0)
+prove force(change(safe,reach),1,matter,0)
+prove force(change(safe,reach),1,badgrav,0)
+prove force(change(safe,matter),1,reach,0)

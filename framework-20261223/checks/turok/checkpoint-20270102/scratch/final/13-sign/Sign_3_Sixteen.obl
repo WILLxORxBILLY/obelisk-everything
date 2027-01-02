@@ -1,0 +1,10 @@
+# 3. Sixteen fermions: two blocks of eight.  Agent-written, 2026-12-26.  Eight words only.
+# Phases add mod 4: low = other(lo1,lo2), high = other(hi1,hi2) plus the carry change(lo1,lo2).
+model Sixteen { case [c0000, c0001, c0010, c0011, c0100, c0101, c0110, c0111, c1000, c1001, c1010, c1011, c1100, c1101, c1110, c1111] }
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read lo1 = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read hi1 = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read lo2 = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read hi2 = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+prove force(change(other(one,lo1),change(hi1,change(other(one,lo2),hi2))),1,other(hi1,other(hi2,change(lo1,lo2))),0)
+prove force(change(other(one,lo1),change(hi1,change(other(one,lo2),hi2))),1,other(lo1,lo2),0)

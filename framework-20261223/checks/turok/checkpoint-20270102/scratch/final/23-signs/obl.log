@@ -1,0 +1,7 @@
+Signs    holds  prove force(other(one,s2),1,tie,1)                         Is
+Signs    holds  prove force(change(other(one,carry),s2),1,tie,0)           Isn't
+Signs    holds  prove force(carry,1,tie,1)                                 Is
+Signs    holds  prove force(change(s2,tie),1,carry,1)                      Is
+Signs    holds  prove covers([carry,s2], tie)                              determined
+Signs    holds  refute covers([s2], tie)                                   collision (signed_s2, full_s2)
+all hold: True 6

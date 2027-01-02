@@ -1,0 +1,7 @@
+Bound    holds  prove force(change(other(one,whole),change(consistent,sign)),1,m4,1) Is
+Bound    holds  prove force(change(nobound,consistent),1,whole,1)          Is
+Bound    holds  prove force(change(other(one,whole),nobound),1,consistent,0) Isn't
+Bound    holds  prove force(whole,1,consistent,1)                          Is
+Bound    holds  refute covers([sign], consistent)                          collision (bits_m4, bits_m8)
+Bound    holds  prove covers([whole,m4,nobound,sign], consistent)          determined
+all hold: True 6

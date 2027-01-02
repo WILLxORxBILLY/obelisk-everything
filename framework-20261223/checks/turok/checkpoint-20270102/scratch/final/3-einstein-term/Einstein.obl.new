@@ -1,0 +1,13 @@
+Worlds   holds  refute covers([added], safe)                               collision (empty, flat_up)
+Worlds   holds  prove force(added,1,safe,"free")                           Both (flat_up: no, empty: yes)
+Worlds   holds  prove force(change(metric,added),1,safe,0)                 Isn't
+Worlds   holds  prove force(change(metric,total),1,safe,"free")            Both (flat_up: no, de_sitter: yes)
+Worlds   holds  refute covers([metric,total], safe)                        collision (flat_up, de_sitter)
+Worlds   holds  refute covers([up,down], safe)                             collision (flat_up, de_sitter)
+Worlds   holds  prove force(change(up,down),0,safe,1)                      Is
+Worlds   holds  prove covers([up,down,balanced], safe)                     determined
+Worlds   holds  prove force(balanced,1,safe,1)                             Is
+Worlds   holds  prove force(other(change(up,down),balanced),1,safe,0)      Isn't
+Worlds   holds  prove force(other(change(up,down),balanced),0,safe,1)      Is
+all hold: True 11
+controls: a wrong verdict in one case is caught in 8 of 8

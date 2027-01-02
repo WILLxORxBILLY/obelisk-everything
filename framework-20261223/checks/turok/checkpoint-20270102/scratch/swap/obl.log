@@ -1,0 +1,7 @@
+Swap     holds  prove force(swap,1,whole,1)                                Is
+Swap     holds  prove force(other(one,swap),1,whole,0)                     Isn't
+Swap     holds  prove covers([swap], whole)                                determined
+Swap     holds  prove force(e7,1,swap,0)                                   Isn't
+Swap     holds  prove force(one,1,gauss,1)                                 Is
+Swap     holds  refute covers([e7], whole)                                 collision (swap_c1, nonswap_c1_2)
+all hold: True 6

@@ -1,0 +1,25 @@
+# Size 16: which twin is more mixed, by the order q of the entropy?  Agent-written, 2026-12-26.  Eight words only.
+# real: 0 the bit version, 1 the real spaces.  g2, g3, g4: is q above 2, 3, 4?
+# INPUT, from bits16.py, Size16.lean and wide16.py: above every tie the answer is e8 e8 (0), and it switches at each tie.
+# The ties above 1 are 2 and 3 for bits (three words are needed), and 2, 3 and 4 for the real spaces (four vectors are needed).
+# d = 1 means d16.  It is the parity of the ties that lie above q.
+model Switch { case [c0000, c0001, c0010, c0011, c0100, c0101, c0110, c0111, c1000, c1001, c1010, c1011, c1100, c1101, c1110, c1111] }
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read real = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read g2 = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read g3 = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read g4 = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+# below 2, where Shannon entropy lives: bits say e8 e8, real space says d16
+prove force(change(change(other(one,change(g3,other(one,g2))),other(one,change(g4,other(one,g3)))),change(other(one,g2),other(one,real))),1,other(other(one,g2),other(other(one,g3),change(real,other(one,g4)))),0)
+prove force(change(change(other(one,change(g3,other(one,g2))),other(one,change(g4,other(one,g3)))),change(other(one,g2),real)),1,other(other(one,g2),other(other(one,g3),change(real,other(one,g4)))),1)
+# so the answer there is exactly the bit "real"
+prove force(change(change(other(one,change(g3,other(one,g2))),other(one,change(g4,other(one,g3)))),other(one,g2)),1,other(other(other(one,g2),other(other(one,g3),change(real,other(one,g4)))),real),0)
+# above all ties: e8 e8 in both
+prove force(change(change(other(one,change(g3,other(one,g2))),other(one,change(g4,other(one,g3)))),g4),1,other(other(one,g2),other(other(one,g3),change(real,other(one,g4)))),0)
+# with bits, d16 is chosen only between 2 and 3
+prove force(change(change(other(one,change(g3,other(one,g2))),other(one,change(g4,other(one,g3)))),change(other(one,real),other(other(one,g2),other(other(one,g3),change(real,other(one,g4)))))),1,g2,1)
+prove force(change(change(other(one,change(g3,other(one,g2))),other(one,change(g4,other(one,g3)))),change(other(one,real),other(other(one,g2),other(other(one,g3),change(real,other(one,g4)))))),1,g3,0)
+# in real space, knowing "d16" does not tell on which side of 2 the order lies
+prove force(change(change(other(one,change(g3,other(one,g2))),other(one,change(g4,other(one,g3)))),change(real,other(other(one,g2),other(other(one,g3),change(real,other(one,g4)))))),1,g2,"free")
+# control: without the tie at 4 the two versions would agree below 2
+prove force(change(change(other(one,change(g3,other(one,g2))),other(one,change(g4,other(one,g3)))),other(one,g2)),1,other(other(one,g2),other(one,g3)),0)

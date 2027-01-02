@@ -1,0 +1,6 @@
+Free     holds  refute covers([split], interior)                           collision (up, down)
+Free     holds  prove covers([split,up], interior)                         determined
+Free     holds  prove force(up,1,exterior,1)                               Is
+Free     holds  prove force(split,0,interior,0)                            Isn't
+all hold: True 4
+controls: a wrong verdict in one case is caught in 3 of 3

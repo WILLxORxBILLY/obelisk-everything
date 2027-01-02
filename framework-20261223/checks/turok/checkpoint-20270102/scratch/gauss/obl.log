@@ -1,0 +1,9 @@
+Weights  holds  prove force(shannon,1,tie3,1)                              Is
+Weights  holds  prove force(collision,1,tie3,0)                            Isn't
+Weights  holds  prove force(change(renyi,tie3),1,shannon,1)                Is
+Weights  holds  prove force(change(renyi,other(one,shannon)),1,tie3,0)     Isn't
+Weights  holds  prove force(tie3,1,length,1)                               Is
+Weights  holds  prove force(length,1,shannon,1)                            Is
+Weights  holds  prove force(shannon,1,length,1)                            Is
+Weights  holds  refute covers([one], tie3)                                 collision (gauss, r08)
+all hold: True 8

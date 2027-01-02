@@ -1,0 +1,16 @@
+Forced   holds  prove force(agree, 1, endc, 1)                             Is
+Forced   holds  prove force(agree, 1, endj, 1)                             Is
+Forced   holds  prove force(agree, 1, refd, 0)                             Isn't
+Forced   holds  refute force(agree, 1, firstc, 1)                          Both (r65535_15_1: no, r65535_15_0: yes)
+Forced   holds  refute force(agree, 1, firstc, 0)                          Both (r65535_15_1: no, r65535_15_0: yes)
+Forced   holds  prove force(change(rt, other(agree, one)), 1, endc, 1)     Is
+Forced   holds  refute force(change(rt, other(agree, one)), 1, firstc, 1)  Both (r255_768_1: no, r255_768_0: yes)
+Forced   holds  prove force(change(rt, other(agree, one)), 1, refd, 1)     Is
+Forced   holds  refute force(rt, 0, endc, 1)                               Both (g1_6_1: no, g1_6_0: yes)
+Forced   holds  refute force(rt, 0, endc, 0)                               Both (g1_6_1: no, g1_6_0: yes)
+Forced   holds  prove force(rt, 0, refd, 1)                                Is
+Forced   holds  prove force(rt, 0, agree, 0)                               Isn't
+Forced   holds  refute force(lean, 1, endc, 1)                             Both (l1_6_1: no, l1_6_0: yes)
+Forced   holds  refute force(lean, 1, endc, 0)                             Both (l1_6_1: no, l1_6_0: yes)
+Forced   holds  prove force(lean, 1, len2, 0)                              Isn't
+all hold: True 15

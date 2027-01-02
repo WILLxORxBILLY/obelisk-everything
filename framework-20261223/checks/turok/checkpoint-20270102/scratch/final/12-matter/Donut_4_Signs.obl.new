@@ -1,0 +1,7 @@
+Signs    holds  prove force(change(other(one,other(s3,other(s4,e))),change(other(one,other(s4,s2)),other(one,s3))),1,other(s2,e),0) Isn't
+Signs    holds  prove force(change(change(other(one,other(s3,other(s4,e))),change(other(one,other(s4,s2)),other(one,s3))),e),1,s2,1) Is
+Signs    holds  prove force(change(change(other(one,other(s3,other(s4,e))),change(other(one,other(s4,s2)),other(one,s3))),other(one,e)),1,s2,0) Isn't
+Signs    holds  prove force(change(other(one,s3),e),1,s2,"free")           Both (c1000: no, c1001: yes)
+Signs    holds  refute covers([e], s2)                                     collision (c0000, c0001)
+Signs    holds  prove force(other(one,s3),1,s2,"free")                     Both (c0000: no, c0001: yes)
+all hold: True 6

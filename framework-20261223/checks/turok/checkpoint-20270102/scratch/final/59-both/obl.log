@@ -1,0 +1,25 @@
+Both     holds  prove covers([p1, p2, q1, q2, r], end1)                    determined
+Both     holds  prove covers([p1, p2, q1, q2, r], end2)                    determined
+Both     holds  prove covers([p1, p2, q1, q2, r], end3)                    determined
+Both     holds  prove covers([p1, p2, q1, q2, r], end4)                    determined
+Both     holds  refute covers([end1, end2, end3, end4], bill_par)          collision (i00000, i10101)
+Both     holds  prove force(at_x, 1, bill_par, "free")                     Both (i10100: no, i00001: yes)
+Both     holds  prove covers([r, p1, q1], moved_c1)                        determined
+Both     holds  refute covers([r, p1], moved_c1)                           collision (i10001, i10101)
+Both     holds  refute covers([r, q1], moved_c1)                           collision (i00001, i10001)
+Both     holds  refute covers([p1, p2], cmp0)                              collision (i00000, i00001)
+Both     holds  prove force(other(other(p1, p2), moved_c1), 1, cmp0, 1)    Is
+Both     holds  prove force(other(one, other(other(p1, p2), moved_c1)), 1, cmp0, 0) Isn't
+Both     holds  prove force(change(r, other(one, p1)), 1, r_not_p1, 1)     Is
+Both     holds  prove force(other(one, change(r, other(one, p1))), 1, r_not_p1, 0) Isn't
+Both     holds  refute covers([prod1, prod2], cmp)                         collision (i00000, i00001)
+Both     holds  prove covers([prod1, prod2, r_not_p1], cmp)                determined
+Both     holds  prove force(other(other(prod1, prod2), r_not_p1), 1, cmp, 1) Is
+Both     holds  prove force(other(one, other(other(prod1, prod2), r_not_p1)), 1, cmp, 0) Isn't
+Both     holds  refute force(other(cmp0, cmp), 1, bill_par, 1)             Both (i01001: no, i01000: yes)
+Both     holds  prove force(other(cmp0, other(prod1, prod2)), 1, bill_par, 1) Is
+Both     holds  prove force(other(one, other(cmp0, other(prod1, prod2))), 1, bill_par, 0) Isn't
+Both     holds  prove force(other(other(cmp0, cmp), r_not_p1), 1, bill_par, 1) Is
+Both     holds  prove force(other(one, other(other(cmp0, cmp), r_not_p1)), 1, bill_par, 0) Isn't
+Both     holds  refute covers([cmp0, cmp], bill_par)                       collision (i00000, i01011)
+all hold: True 24

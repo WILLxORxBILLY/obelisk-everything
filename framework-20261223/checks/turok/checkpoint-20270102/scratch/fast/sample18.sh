@@ -1,0 +1,1 @@
+for p in d4+d6+d6+d6+d6+e7+e7 d4+d4+d4+d4+d4+d8+d8+d10; do for s in $(seq 1 60); do echo "$p $s"; done; done | xargs -P 4 -n 2 sh -c 'r=$(timeout 30 ./enum3s $0.bin - -1 $1 1 | grep -o "\"A8\": {[^}]*}"); echo "$0 $1 $r" >> sample18.log'

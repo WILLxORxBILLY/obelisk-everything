@@ -1,0 +1,29 @@
+=== four.py
+E8+E8: quadruples counted 53084160000 = 480^4: True
+D16+: quadruples counted 53084160000 = 480^4: True
+
+by the number of carry roots k in the quadruple:
+   k=0: kinds of table  945, kinds where the counts differ: 393
+   k=1: kinds of table  901, kinds where the counts differ: 393
+   k=2: kinds of table  881, kinds where the counts differ: 0
+   k=3: kinds of table  321, kinds where the counts differ: 0
+   k=4: kinds of table   49, kinds where the counts differ: 0
+   total: kinds 945, kinds where the counts differ: 393
+   the k=0 part differs exactly where the total differs: True, and by the same amount: False
+
+cross-check: code-coordinate total equals the standard-coordinate table, cell by cell: E8+E8 True, D16+ True
+=== why4.py
+E8+E8: recomputed from bit data equals the direct count, cell by cell, for k = 0..4: [np.True_, np.True_, np.True_, np.True_, np.True_]
+   number of overlap classes used for k = 0..4: [140, 17, 3, 1, 1]
+D16+: recomputed from bit data equals the direct count, cell by cell, for k = 0..4: [np.True_, np.True_, np.True_, np.True_, np.True_]
+   number of overlap classes used for k = 0..4: [139, 16, 3, 1, 1]
+ordered triples of weight-4 words by overlap class: 17 classes, 9 differ
+   places in only 3=0, 2=2, 23=2, 1=2, 13=2, 12=0, 123=0: E8+E8 336, D16+ 1680
+   places in only 3=1, 2=1, 23=1, 1=1, 13=1, 12=1, 123=1: E8+E8 2688, D16+ 0
+   places in only 3=2, 2=0, 23=2, 1=2, 13=0, 12=2, 123=0: E8+E8 336, D16+ 1680
+   places in only 3=2, 2=2, 23=0, 1=0, 13=2, 12=2, 123=0: E8+E8 336, D16+ 1680
+   places in only 3=2, 2=2, 23=0, 1=2, 13=0, 12=0, 123=2: E8+E8 336, D16+ 1680
+   places in only 3=2, 2=2, 23=2, 1=4, 13=0, 12=0, 123=0: E8+E8 4704, D16+ 3360
+   places in only 3=2, 2=4, 23=0, 1=2, 13=2, 12=0, 123=0: E8+E8 4704, D16+ 3360
+   places in only 3=4, 2=2, 23=0, 1=2, 13=0, 12=2, 123=0: E8+E8 4704, D16+ 3360
+   places in only 3=4, 2=4, 23=0, 1=4, 13=0, 12=0, 123=0: E8+E8 1176, D16+ 2520

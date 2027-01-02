@@ -1,0 +1,18 @@
+E8+E8 {'T1 weight-12 words': 114688, 'T2 weight-8 word and one 2': 811008, 'T3 weight-4 word and two 2s': 118272, 'T4 weight-4 word with one 3': 1792, 'T5 three 2s': 4480} all length^2 6: 1050240
+D16+ {'T1 weight-12 words': 114688, 'T2 weight-8 word and one 2': 811008, 'T3 weight-4 word and two 2s': 118272, 'T4 weight-4 word with one 3': 1792, 'T5 three 2s': 4480} all length^2 6: 1050240
+done
+totals: full [True, True]  cut [True, True]
+full (carry digit up to 3)   kinds 125, kinds where the counts differ: 0
+cut (carry digit up to 2)    kinds 125, kinds where the counts differ: 59
+      inner products (half of x.y) -1, -2, 0:  E8+E8 179214336, D16+ 178870272
+      inner products (half of x.y) -1, -2, 1:  E8+E8 528837120, D16+ 529525248
+      inner products (half of x.y) -1, -2, 2:  E8+E8 179214336, D16+ 178870272
+      inner products (half of x.y) -1, -1, -1:  E8+E8 528837120, D16+ 529525248
+pairs, full: counts by inner product E8+E8 [26880, 15914880, 125141760, 221948160, 125141760, 15914880, 26880] | D16+ [26880, 15914880, 125141760, 221948160, 125141760, 15914880, 26880]  same: True
+pairs, cut : counts by inner product E8+E8 [23296, 15866496, 125044992, 221385472, 125044992, 15866496, 23296] | D16+ [23296, 15866496, 125044992, 221385472, 125044992, 15866496, 23296]  same: True
+sizes: E8+E8 roots 480, length^2 6: 1050240;  D16+ roots 480, length^2 6: 1050240
+E8+E8: two different first roots give the same table: True
+D16+: two different first roots give the same table: True
+E8+E8: standard-coordinate table equals the code-coordinate table, cell by cell: True
+D16+: standard-coordinate table equals the code-coordinate table, cell by cell: True
+E8+E8 and D16+ equal in standard coordinates too: True

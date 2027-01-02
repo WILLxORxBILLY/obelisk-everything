@@ -1,0 +1,7 @@
+Match48  holds  prove force(change(roots,other(one,n4)),1,tie,1)           Is
+Match48  holds  prove force(change(roots,n4),1,tie,0)                      Isn't
+Match48  holds  prove force(change(n3,other(one,signed)),1,tie,0)          Isn't
+Match48  holds  prove force(change(n3,change(signed,other(one,n4))),1,tie,1) Is
+Match48  holds  prove covers([n3,n4,signed], tie)                          determined
+Match48  holds  refute covers([roots], tie)                                collision (one_word, three_words)
+all hold: True 6

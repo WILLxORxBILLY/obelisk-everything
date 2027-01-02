@@ -1,0 +1,7 @@
+Place    holds  prove force(one,1,other(other(b1,b2),other(other(b1,b3),other(b2,b3))),0) Isn't
+Place    holds  refute covers([other(b1,b2), other(b1,b3), other(b2,b3)], b1) collision (c0000, c1110)
+Place    holds  refute covers([other(b1,b2), other(b1,b3), other(b2,b3)], other(s,b1)) collision (c0000, c0001)
+Place    holds  prove covers([other(s,b1), other(s,b2), other(s,b3)], other(b1,b2)) determined
+Place    holds  prove covers([other(s,b1), other(s,b2), other(s,b3)], other(b2,b3)) determined
+Place    holds  prove covers([s, other(s,b1)], b1)                         determined
+all hold: True 6

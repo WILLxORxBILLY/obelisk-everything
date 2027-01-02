@@ -1,0 +1,24 @@
+theorem GhostParity.no_negative_probability_iff_ghost_parity.{u} :
+  forall {n : Type u} [inst._@.GhostParity.1326932714._hygCtx._hyg.3 : Fintype n]
+    [inst._@.GhostParity.1326932714._hygCtx._hyg.6 : DecidableEq n] {G : Matrix n n Complex},
+  Matrix.IsHermitian G → IsUnit G → (forall (S : Subalgebra Complex (Matrix n n Complex)),
+  (forall (A : Matrix n n Complex), Membership.mem S A → Membership.mem S (GhostParity.dag G A)) → Iff
+    (forall (A : Matrix n n Complex), Membership.mem S A → LE.le (OfNat.ofNat 0) (GhostParity.Prob G A))
+    (Exists
+      (fun (κ : Matrix n n Complex) =>
+      And (GhostParity.IsGhostParity G κ)
+        (forall (A : Matrix n n Complex), Membership.mem S A → GhostParity.WeaklyGhostSymmetric G κ A)))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 56158 declarations with no errors
+
+real	0m14.149s
+user	0m41.763s
+sys	0m0.204s
+nanoda exit 0

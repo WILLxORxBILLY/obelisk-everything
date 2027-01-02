@@ -1,0 +1,13 @@
+Closed   holds  refute covers([two], three)                                collision (string, changed_up)
+Closed   holds  prove force(two,1,three,"free")                            Both (changed_up: no, string: yes)
+Closed   holds  prove force(more,1,three,"free")                           Both (changed_up: no, hidden_direction: yes)
+Closed   holds  prove force(more,0,three,1)                                Is
+Closed   holds  prove force(change(more,three),1,space,1)                  Is
+Closed   holds  prove force(change(three,other(space,three)),1,same,1)     Is
+Closed   holds  prove covers([more,space], three)                          determined
+Closed   holds  prove covers([three,space], same)                          determined
+Closed   holds  refute covers([three], same)                               collision (string, hidden_direction)
+Closed   holds  prove force(space,1,three,1)                               Is
+Closed   holds  prove force(change(more,other(more,space)),1,three,0)      Isn't
+all hold: True 11
+controls: a wrong verdict in one case is caught in 8 of 8

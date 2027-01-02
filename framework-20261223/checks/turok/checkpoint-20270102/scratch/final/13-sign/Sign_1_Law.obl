@@ -1,0 +1,14 @@
+# 1. The phase of one odd loop.  Agent-written, 2026-12-26.  Eight words only.
+# A phase is i^p with p = lo + 2 hi, mod 4.  The dictionary composes signed words by p' = p + q + 2<z,u> mod 4.
+# For one loop bit: p(a+b) = p(a) + p(b) + 2ab.  Two odd loops together are even, so 0 = p(1) + p(1) + 2.
+# 2 p(1) + 2 mod 4 has low bit 0 and high bit other(lo,one).  allowed = that high bit is 0.
+model Law { case [c00, c01, c10, c11] }
+read one = [1,1,1,1]
+read lo = [0,0,1,1]
+read hi = [0,1,0,1]
+# the phase is i or -i: forced to be a quarter turn, with the direction left free
+prove force(other(one,other(lo,one)),1,lo,1)
+prove force(other(one,other(lo,one)),1,hi,"free")
+# two such phases together: 2 p(1), high bit lo: a minus, whichever direction was chosen
+prove force(other(one,other(lo,one)),1,change(lo,one),1)
+refute covers([one], lo)

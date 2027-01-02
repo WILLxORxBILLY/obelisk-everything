@@ -1,0 +1,15 @@
+TurnedOn holds  prove force(loops,1,interior,"free")                       Both (square: no, plain_up: yes)
+TurnedOn holds  prove force(loops,1,exterior,0)                            Isn't
+TurnedOn holds  refute covers([loops], interior)                           collision (square, plain_up)
+TurnedOn holds  refute covers([loops,up], interior)                        collision (square, plain_down)
+TurnedOn holds  refute covers([loops,shift], interior)                     collision (square, plain_up)
+TurnedOn holds  refute covers([loops,ward], interior)                      collision (square, gravity_up)
+TurnedOn holds  prove covers([loops,split], interior)                      determined
+TurnedOn holds  prove force(split,1,interior,1)                            Is
+TurnedOn holds  prove force(split,0,boundary,1)                            Is
+TurnedOn holds  prove force(shift,1,boundary,"free")                       Both (plain_up: no, square: yes)
+TurnedOn holds  prove force(ward,1,boundary,"free")                        Both (gravity_up: no, square: yes)
+TurnedOn holds  prove force(change(shift,ward),1,boundary,1)               Is
+TurnedOn holds  prove covers([shift,ward], interior)                       determined
+all hold: True 13
+controls: a wrong verdict in one case is caught in 5 of 5
