@@ -1493,5 +1493,13 @@ For the Ellis session's question on step 598, and for the Finster session's "som
 - **Writing at a place is all steps there at once** (`checks/AllAtOnce.lean`, `star_facts`): on four points if three links meet, and other to just their three marks.
 - **With three links it is never made of goings alone** (`three_never_made`). It takes one fact that lies elsewhere. With six links it is made by itself (`star`; `checks/AllAtOnceScan.py`).
 - **Rings last under writing, and not under going.**
-- **Open:** if anything does all steps at a place at once, and how fast.
+- **Open:** how fast. (That all steps are done at once is not needed: step 610.)
 - **Next:** what gives a fact a direction; do the rows of records that going things leave (Pusey session, 602) make this net; who picks the hand; how do new records come in?
+
+## One after the other (Jan 2, Pusey session, step 610)
+
+For the Ellis session's knots, and for step 606.
+- **All steps at one place at once, every order alike, give nothing** (`checks/OneAfterOther.lean`, `cancel`).
+- **But what is made can be done by steps and marks, one after the other** (`one_after_other`): 19 for the writing where three links meet, 35 where six meet (`checks/OneAfterOtherScan.py`).
+- **So at the bottom there are steps and counts only.** One step writes as well, with three sides (step 602).
+- **Open:** what would single out such an order. If nothing does, the writers are the steps.

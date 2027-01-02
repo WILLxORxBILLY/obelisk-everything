@@ -3,7 +3,8 @@ The light of one angle with a count k on each link, as in steps 586 and 590, and
 Lots: light gets a push drawn by lot, goes on by its cost and that of the things for a while, and the new state is taken or not by its weight. That is a way to count and says nothing about time.
 For each k with no things, with two alike and with four alike: the mean of one square, and what one link more costs at 2 links. Where light is held the mean is low and the cost high. Between k = 1 and 1.02 with no things it changes at once (step 590).
 The lots are fixed, but a processor of another kind may round otherwise and then draw others. The numbers then differ by about what is given as stray."""
-import math, sys
+import math, os, sys
+for x in ('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS'): os.environ[x]='1' # four workers run side by side; with more threads for each they stand in each other's way
 from multiprocessing import Pool
 import numpy as np
 class Net:
