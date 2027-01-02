@@ -1,0 +1,18 @@
+model Tick { case 4 }
+read zero = [0, 0, 0, 0]
+read goal = [4, 10, 4, 4]
+read x17 = [1, 0, 0, 0]
+read x23 = [0, 0, 1, 1]
+prove covers([x17,x23],goal)
+refute covers([x23],goal)
+refute covers([x17],goal)
+read b0 = [0, 0, 0, 0]
+prove derive([x17,x23],b0)
+read b1 = [0, 1, 0, 0]
+prove derive([x17,x23],b1)
+read b2 = [1, 0, 1, 1]
+prove derive([x17,x23],b2)
+read b3 = [0, 1, 0, 0]
+prove derive([x17,x23],b3)
+read b4 = [0, 0, 0, 0]
+prove derive([x17,x23],b4)

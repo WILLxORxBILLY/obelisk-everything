@@ -1,0 +1,22 @@
+model Tick { case 6 }
+read zero = [0, 0, 0, 0, 0, 0]
+read goal = [9, 4, 2, 9, 3, 10]
+read x15 = [0, 0, 0, 0, 0, 1]
+read x16 = [0, 0, 0, 0, 1, 0]
+read x18 = [0, 1, 1, 0, 0, 0]
+read x22 = [0, 1, 0, 0, 0, 0]
+prove covers([x15,x16,x18,x22],goal)
+refute covers([x16,x18,x22],goal)
+refute covers([x15,x18,x22],goal)
+refute covers([x15,x16,x22],goal)
+refute covers([x15,x16,x18],goal)
+read b0 = [1, 0, 0, 1, 1, 0]
+prove derive([x15,x16,x18,x22],b0)
+read b1 = [0, 0, 1, 0, 1, 1]
+prove derive([x15,x16,x18,x22],b1)
+read b2 = [0, 1, 0, 0, 0, 0]
+prove derive([x15,x16,x18,x22],b2)
+read b3 = [1, 0, 0, 1, 0, 1]
+prove derive([x15,x16,x18,x22],b3)
+read b4 = [0, 0, 0, 0, 0, 0]
+prove derive([x15,x16,x18,x22],b4)

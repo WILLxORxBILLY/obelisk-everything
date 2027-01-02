@@ -1,0 +1,9 @@
+model Last { case 2 }
+read old = [0,0]
+read bitlast = [0, 1]
+read target = [0, 1]
+prove force(old,0,target,"free")
+refute derive([old],target)
+refute covers(old,target)
+prove derive([old,bitlast],target)
+prove covers([old,bitlast],target)
