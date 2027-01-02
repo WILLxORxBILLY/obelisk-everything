@@ -958,6 +958,14 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   at 0, lies left of every measured point and under both phase lines if they go on as drawn, that is in the phase that
   collapses in time; nobody measured there. Not tried in those papers: four directions without slices, and no bare space at
   all but only things, which is the Obelisk case.
+- *Pusey, step 382 on the strength (reported, not pushed; waits for Billy):* `Strength.lean`, 8 results: on a closed surface of
+  flat triangles of any lengths all bends together are 2 turns for a ball and 0 for a ring, so in a plane and time the
+  strength is 2 turns over the number of things at rest; in space at a moment of rest it is length times bend over all
+  links, over the number of things, a length for each thing (size over count): 5.18, 4.08 and 0.77 links for worlds of 5, 8
+  and 120 points with one thing each. So a closed world has one number less to put in; it does not say our world is
+  closed. Pusey's own attack points: the time part of Regge's law at rest taken as standard, not derived from 366 or 370;
+  things at rest only; the energy per thing in the rough estimate is a choice. Known for smooth space: Gauss-Bonnet,
+  Staruszkiewicz, Deser, Jackiw and 't Hooft, Sciama.
 **Who is on what (as last reported), to keep the sessions from doing the same work twice:** Ellis, what makes the first pair silent (after run 90 on the start; Billy: "Force the start"; my note to Ellis: a start whose symmetries are transitive on pairs must have all pairs other or none, so it is complete; transitive on things alone decides nothing, a closed grid of places passes);
 Pusey, the strength, after step 374 on mass (first try on mass, in Pusey's words: the law as the log of the number of ways that go with given lengths, a
 mass as whatever loses ways when its line gets longer; the strength may come with it); Maldacena, the bill beyond six answers; Lincoln, who acts and
