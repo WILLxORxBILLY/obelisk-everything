@@ -1,0 +1,185 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>The second look · Obelisk 34</title>
+<style>
+:root{--ink:#102e41;--mut:#496371;--sea:#066957;--edge:#b6c8c1;--clay:#a33720;--aqua:#80ebc5}
+*{box-sizing:border-box}
+body{margin:auto;color:var(--ink);font:16px/1.55 system-ui,sans-serif;background:#f7f6f0;max-width:1120px;padding:clamp(13px,4vw,46px)}
+small{font:bold 12px/1.6 monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--sea);display:block}
+h1,h2{font:normal clamp(37px,6.7vw,76px)/1.1 Georgia,serif;margin:.22em 0;text-wrap:balance}h2{font-size:clamp(26px,4.3vw,38px)}p{margin:.75em 0;max-width:76ch}b{font-weight:640}code{font-family:monospace;color:var(--sea)}
+header,.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+header{justify-content:space-between;padding:6px 0 19px;border-bottom:1px solid var(--edge)}
+section{border-top:1px solid var(--edge);margin-top:32px;padding-top:23px}
+button,select{font:inherit;color:inherit;background:white;border:1px solid #a6bbb7;border-radius:6px;padding:8px 11px;cursor:pointer}button:hover,button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}button:focus-visible,select:focus-visible{outline:3px solid #d58421;outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+.cols,.forms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:10px;margin:16px 0}
+.forms label{color:var(--mut);font-size:14px;font-weight:600}.forms select{display:block;margin-top:5px;width:100%;font-weight:500;color:var(--ink);font-size:16px}
+article{border-radius:9px;background:white;padding:14px 16px;min-width:0;overflow-wrap:anywhere}
+strong{display:block;font:600 clamp(20px,2.8vw,25px)/1.25 monospace;margin:.3em 0}
+#outer{background:var(--ink);color:white;border-radius:12px;padding:clamp(12px,3vw,26px);margin:18px 0}
+#outer small,#outer b{color:var(--aqua)}#outer .cols{grid-template-columns:repeat(3,1fr)}
+#outer article{background:transparent;border-left:2px solid #4b7080;border-radius:0;padding:4px 12px}
+#outer article strong{font-size:clamp(31px,4vw,40px);letter-spacing:.12em}
+#outer article:nth-child(2){border-left-color:var(--aqua)}
+#outer p{margin:0}#outer button{margin-top:14px;color:var(--ink);background:var(--aqua);border-color:transparent}
+#outer button:not(:disabled):hover{background:white}
+#answers{display:grid;grid-template-columns:repeat(14,1fr);gap:5px;margin:14px 0}
+#answers button{display:grid;gap:6px;justify-items:center;padding:7px 0 9px;border-top:4px solid var(--sea);background:#e4f0eb;font:600 22px monospace}
+#answers button:nth-child(-n+6){border-top-color:#315a9a;background:#e5eaf5}
+#answers button[aria-pressed=true]{background:var(--clay);border-color:var(--clay);color:white}
+#answers button:hover{outline:2px solid var(--ink);color:var(--ink);background:white}
+i{font:13px monospace;opacity:.86}
+#answers span{font:12px/1 monospace}
+#warn{color:var(--clay);font-weight:600}
+#world button{flex:auto;font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;vertical-align:top;padding:10px 7px;border-bottom:1px solid var(--edge)}td:nth-child(2){font:600 17px monospace;color:var(--sea);white-space:nowrap}th{font-weight:600}tr.active{background:#dceee6}
+.foot{font-size:14px;color:var(--mut)}
+@media(max-width:700px){#answers{grid-template-columns:repeat(7,1fr)}#outer .cols{grid-template-columns:1fr}#outer article{display:flex;justify-content:space-between;align-items:center;gap:10px}#outer article strong{font-size:27px;margin:0}.forms{grid-template-columns:repeat(2,1fr)}.forms label{font-size:13px}table,tr,td{display:block}thead{display:none}td{border:0;padding:2px 8px}tr{padding:10px 0;border-bottom:1px solid var(--edge)}select{padding:9px 6px}}
+@media print{article,section{break-inside:avoid}body{font-size:13px}button,#outer{print-color-adjust:exact}}
+</style>
+<header><small>Obelisk &nbsp;/&nbsp; Blueprint 34 &nbsp;·&nbsp; Offline experiment</small><button id=reset>Reset example</button></header>
+<main>
+<h1>The second look</h1>
+<p>Reader A watches three bits. Reader B toggles a local bit in an unknown frame. Can A tell whether the two act on a shared record, recover the old record and survive a wrong answer?</p>
+<section>
+<small>01 &nbsp; / &nbsp; Two handoffs</small>
+<h2>Build one of 620,928 histories</h2>
+<p>The 231 occupied labels, eight requests and two earlier fault positions define the incoming 20 bits. Both old errors belong to the history A must recover.</p>
+<div class=forms><label>Live label<select id=key></select></label><label>Return request<select id=req></select></label><label>First flip<select id=e1></select></label><label>Second flip<select id=e2></select></label></div>
+<div class=cols id=history></div></section>
+<section><small>02 &nbsp; / &nbsp; Intervention</small>
+<h2>Move one local coordinate</h2>
+<p>A change of frame makes B’s toggle any one of seven nonzero displacements in A’s coordinates. Only the experimenter sees this setting. The decoder receives the 28 answers alone.</p>
+<div class=row id=world></div>
+<div style="margin-top:15px" class=row><label>Frame image <select id=vector></select></label><label>Bank <select id=bank><option>E</option><option>U</option></select></label></div>
+<div id=outer><small id=phase></small><div class=cols id=motion></div><p id=trace></p><div class=row><button id=undo>Undo intervention</button><button id=again>Act again</button></div></div>
+<p id=limit></p></section>
+<section><small>03 &nbsp; / &nbsp; Correction</small>
+<h2>Toggle any received answer</h2>
+<p>The first six readings precede the intervention. The remaining 22 follow it. Each tile gives the position, received bit and parity-check column as a decimal. The syndrome is the XOR of the columns with a received one.</p>
+<div class=row><b style="color:#315a9a">01–06 &nbsp; Before</b> &nbsp;<b style="color:var(--sea)">07–28 &nbsp; After</b> &nbsp;<b style="color:var(--clay)">Flipped</b></div>
+<div id=answers></div><div class=row><button id=clear>Clear new faults</button><button id=bad>Try a two-flip collision</button></div>
+<div id=result aria-live=polite></div>
+<p class=foot>Positions start at one. The receiver circuit spends 23 Boolean products on correction. This browser evaluates the syndrome directly. Undo restores the live intervention’s input. The captured answers remain visible for inspection. A full installation must pay for storing, moving and clearing these records.</p></section>
+<section><small>04 &nbsp; / &nbsp; Why 28</small>
+<h2>Equality forces a larger record</h2>
+<p>Fix the unchanged part. All eight starting triples remain possible because varying the old request leaves the other 17 coordinates invariant. If two after-values produced confusable readings, choose the first as the before-value. One case stays still and the other moves, yet the reader could not tell them apart. Recovering the input also separates every different before-value.</p>
+<div class=cols><article><small>Cases</small><strong>4,967,424</strong>620,928 histories × 8 after-values</article><article><small>27 readings</small><strong>139,087,872</strong>required transcripts exceed 134,217,728 possible</article><article><small>28 readings</small><strong>144,055,296</strong>required transcripts fit 268,435,456 possible</article></div>
+<p>Each allowed transcript includes either no flip or exactly one flip. The fixed two-time construction attains the limit with six readings before contact, the shortest possible first block.</p>
+<table><thead><tr><th>Task</th><th>Bits or answers</th><th>Access</th></tr></thead><tbody>
+<tr><td>First handoff</td><td>15</td><td>Packet and first fault</td></tr><tr><td>Second handoff</td><td>20</td><td>Previous receipt and second fault</td></tr><tr><td>Third handoff</td><td>24–25</td><td>Fixed, unrestricted binary encoding</td></tr><tr><td>Third handoff</td><td>24</td><td>Adaptive affine reads after paid ranking</td></tr><tr class=active><td>Shared versus split</td><td>28</td><td>Fixed two-time reads with hidden frame and exact input return</td></tr>
+</tbody></table>
+<p class=foot>Reliability covers one answer flip in the current experiment. The challenge, routing and inverse are supplied operations. If a clone can copy every change, the readings establish only a compatible response.</p>
+</section>
+<section><small>05 &nbsp; / &nbsp; More windows</small>
+<h2>When local access sets the price</h2>
+<p>Keep the same 17 coordinates. Give each window a separate three-bit request. Recover the first input and test each later request for equality with the first. Each window reads only its own request and the common coordinates. Allow one wrong answer across all windows.</p>
+<div class=row><label>Windows <select id=nwin></select></label></div>
+<div style="display:flex;height:32px;gap:3px;margin:16px 0" id=blocks></div>
+<div id=cost class=cols aria-live=polite></div>
+<p id=law></p>
+<p class=foot>Every window must separate eight local requests. Five readings leave 32 transcripts for 8 × 6 = 48 possibilities. Six suffice locally. At eight windows the common data fit within those local budgets, and each extra window adds six readings. Fixed affine optima apply across the chart. The bounds also cover arbitrary fixed binary reads at two, three and at least eight windows.</p>
+</section></main>
+
+<script>
+const D={"live":[217,184,97,185,88,129,89,224,56,225,219,186,99,187,90,131,91,226,58,227,221,188,101,189,92,133,93,228,60,229,223,190,103,191,94,135,95,230,62,231,209,176,105,177,80,137,81,232,48,233,211,178,107,179,82,139,83,234,50,235,213,180,109,181,84,141,85,236,52,237,215,182,111,183,86,143,87,238,54,239,153,120,161,24,25,32,33,155,122,163,26,27,34,35,157,124,165,28,29,36,37,159,126,167,30,31,38,39,145,112,169,16,17,40,41,147,114,171,18,19,42,43,149,116,173,20,21,44,45,151,118,175,22,23,46,47,201,168,113,72,73,240,241,203,170,115,74,75,242,243,205,172,117,76,77,244,245,174,79,247,160,65,249,162,67,251,164,69,253,166,71,255,104,9,49,106,11,51,108,13,53,110,15,55,96,1,57,98,3,59,100,5,61,102,7,63,152,121,193,154,123,195,156,125,197,158,127,199,144,146,148,150,216,218,220,222,208,210,212,214,136,138,140,142,128,130,132,134,200,202,204],"H1":[3,5,6,7,9,10,11,12,13,14,15,1,2,4,8],"H2":[3,5,6,7,9,10,11,12,13,14,15,17,18,19,20,1,2,4,8,16],"H":[3,5,6,1,2,4,8,9,10,12,16,7,11,13,14,15,17,18,19,20,21,22,23,24,25,26,27,28],"fromRaw":[1,2,4,8,16,32,64,128,3328,5632,9984,18176,34560,67328,131072,263936,525056,256,512,1024],"toRaw":[1,2,4,8,16,32,64,128,131072,262144,524288,655616,786944,918528,919552,921600,925696,16384,950272,458752],"send":[131072,262144,524288,393217,655362,786436,2149247,2184633,3172058,4225260,7470848,8,16,32,64,128,256,512,1024,2048,4096,8192,16384,32768,65536,1048576,2097152,4194304],"recv":[11,21,38,2048,4096,8192,16384,32768,65536,131072,262144,524288,1048576,2097152,4194304,8388608,16777216,1,2,4,33554432,67108864,134217728],"B":[22,41,73,134,97,146,148,104],"E":{"roots":[1,2,4,8,16,32,64,128],"gate":[[1,0],[4,1],[32,0],[0,0],[2,0],[32,0],[0,1],[4,0],[1,0]]},"U":{"roots":[14,13,11,7,16,32,64,128],"gate":[[14,0],[11,0],[32,0],[128,0],[32,0],[0,0],[13,1],[32,0],[128,0],[32,0],[0,1],[11,0],[14,0]]}},$=id=>document.getElementById(id),seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)),bit=(x,i)=>x>>i&1,par=x=>{let p=0;while(x){x&=x-1;p^=1}return p},apply=(m,x)=>m.reduce((s,a,i)=>s|(par(a&x)<<i),0),card=(t,n,s='')=>'<article><small>'+t+'</small><strong>'+n+'</strong>'+s+'</article>',b3=x=>x.toString(2).padStart(3,'0'),flip=i=>i?1<<(i-1):0,fmt=x=>x.toLocaleString('en-US'),err=i=>(i?'flip '+i:'no flip')
+const syn=(H,x)=>H.reduce((s,h,i)=>s^h*bit(x,i),0),D15=x=>x|syn(D.H1,x)<<11,D20=x=>x|syn(D.H2,x)<<15
+for(let l=2;l<=16;l++)$('nwin').add(new Option(l,l))
+function chart(){
+ const l=+$('nwin').value,local=6*l
+ let m=17+3*l
+ while(2**(m-17-3*l)<m+1)m++
+ const n=Math.max(local,m)
+ $('blocks').innerHTML=seq(l,i=>'<div style="background:var(--sea);flex:6;color:white;text-align:center">6</div>').join('')+(n>local?'<div style="background:var(--clay);color:white;flex:'+(n-local)+';text-align:center">'+(n-local)+'</div>':'')
+ $('cost').innerHTML=card('Local minimum',local,'Six per window')+card('Affine packing',m,'Full linear span')+card('Optimal affine',n,'Fixed local answers')+card('Excess',n-local,'Above local minimum')
+ $('law').textContent=n===local?'All the common information fits in the six readings per window.':'The extra '+(n-local)+' answers in orange can all be placed in the last window.'
+}
+$('nwin').onchange=chart
+const labels=['Shared','Split','Synchronized clone','Omitted']
+const explanations=['B acts on A’s record. A sees a change, and the inverse restores every observed coordinate.','B acts on an independent copy. A’s record stays still. This result requires that the other copy cannot update A’s record.','Two distinct records receive matching changes. A’s transcript agrees exactly with the shared case. A responsive clone defeats literal identity testing.','B never acts. The same transcript appears when B acts on an independent copy. Guaranteed delivery is a separate condition.']
+for(let k of D.live.slice().sort((a,b)=>a-b))$('key').add(new Option(k,k))
+for(let j=0;j<8;j++){
+ $('req').add(new Option(j+' · '+('ABCDE'[j]||(j===5?'pop':'reserved')),j))
+ if(j)$('vector').add(new Option(b3(j),j))
+}
+for(let i=0;i<=20;i++)for(let j of [1,2])if(i<=(j===1?15:20))$('e'+j).add(new Option(i?'Bit '+i:'None',i))
+let world=0,fault=0,back=false
+function require(ok){if(!ok)throw Error('Unexpected mismatch')}
+function intervene(tag,x,v){
+ const r=D[tag],a=seq(3,i=>r.roots[bit(x,i)]),i=31-Math.clz32(v&-v)
+ let turn=[]
+ for(let j=0;j<3;j++)if(j!==i&&bit(v,j))for(let [g,rev] of r.gate)turn.push([g===0?i:-g,j,rev])
+ const inv=l=>l.slice().reverse().map(([u,t,b])=>[u,t,b^1])
+ const word=[...turn,[-3,i,0],...inv(turn)]
+ const run=l=>{for(let [u,t,b] of l){
+   const g=u<0?-u:a[u],h=a[t]
+   let hit=0,s=b^(g>>8)
+   for(let j=0;j<8;j++)if(bit(g,j)){
+      hit^=par(D.B[j]&h)
+      s^=par(h&((1<<j)|(D.B[j]&((1<<j)-1))))
+   }
+   if(hit)a[t]^=(g&255)|(s<<8)
+ }}
+ const get=()=>a.reduce((n,c,j)=>n|(+((c&255)===r.roots[1])<<j),0)
+ run(word)
+ const post=get(),signed=a.map(c=>(c>255?'−':'+')+(c&255)).reverse().join(' · ')
+ require(post===(x^v))
+ run(inv(word))
+ require(a.every((h,j)=>h===r.roots[bit(x,j)]))
+ return {post,signed,L:word.length,i}
+}
+function input(){
+ let label=+$('key').value,r=+$('req').value,e=+$('e1').value,f=+$('e2').value,v=+$('vector').value,bank=$('bank').value
+ const a=D15(label|(r<<8))^flip(e),y=D20(a)^flip(f),u=apply(D.fromRaw,y),x=u>>17,k=u&131071
+ require(apply(D.toRaw,u)===y)
+ const act=intervene(bank,x,v),z=world%2?x:act.post,post=apply(D.toRaw,k|(z<<17))
+ const clean=apply(D.send,k|(x<<17)|(z<<20))
+ require(!syn(D.H,clean))
+ return {label,r,e,f,v,bank,a,y,x,k,act,z,post,clean}
+}
+function decode(w){
+ let s=syn(D.H,w),j=s?D.H.indexOf(s)+1:0
+ if(s&&!j)return {s,missing:true}
+ let k=apply(D.recv,w^flip(j)),y=apply(D.toRaw,k&1048575),x=(k>>17)&7,z=k>>20
+ let f=syn(D.H2,y),b=f?D.H2.indexOf(f)+1:0
+ let a=(y^flip(b))&32767,e=syn(D.H1,a),l=e?D.H1.indexOf(e)+1:0,q=(a^flip(l))&2047
+ return {x,z,y,b,l,q,s,j,valid:(!f||b)&&D.live.includes(q&255)}
+}
+
+function draw(){
+ const {label,r,e,f,v,bank,a,y,x,k,act,z,post,clean}=input()
+ $('history').innerHTML=card('15 bits',fmt(a),err(e))+card('20 bits',fmt(y),err(f))+card('Invariant k',fmt(k),'17 retained coordinates')+card('Movable x',b3(x),'Incoming rails 8–10')
+ $('phase').textContent='A’s coordinates · '+(back?'after inverse':'after intervention')+' · '+bank
+ $('motion').innerHTML=card('Before',b3(x))+card('At second read',b3(z))+card('Current',b3(back?x:z))
+ let note=world===3?'No operation issued.':bank+' routes the toggle through rail '+act.i+'. Signed labels for one moving triple in order 2,1,0 are '+act.signed+'. The route takes '+act.L+' turns each way.'
+ if(world===1)note+=' The moving triple belongs to B.'
+ if(world===2)note+=' Both copies receive this route.'
+ $('trace').textContent=note+' A’s 20-bit word is now '+fmt(back?y:post)+'.'
+ $('undo').disabled=back;$('again').disabled=!back
+ $('limit').textContent=explanations[world]
+ Array.from($('world').children).forEach((btn,i)=>btn.setAttribute('aria-pressed',world===i))
+ let w=clean^fault,d=decode(w),multi=!!(fault&(fault-1))
+ Array.from($('answers').children).forEach((b,i)=>{
+   b.innerHTML='<i>'+String(i+1).padStart(2,'0')+'</i>'+bit(w,i)+'<span>'+D.H[i]+'</span>'
+   b.setAttribute('aria-pressed',!!bit(fault,i))
+   b.setAttribute('aria-label','Toggle answer '+(i+1)+' now '+bit(w,i)+', check column '+D.H[i])
+ })
+ let status=multi?'Outside the one-flip guarantee.':(fault?'Corrected one answer.':'No new error.')
+ if(!multi)require(d.valid&&d.x===x&&d.z===z&&d.y===y&&d.b===f&&d.l===e&&d.q===(label|(r<<8))&&fault===flip(d.j))
+ if(multi&&!d.missing&&d.valid)status+=' The reported history or response may be wrong.'
+ if(!d.missing&&d.valid&&((x===z)!=(d.x===d.z)))status+=' The response verdict has reversed.'
+ $('result').innerHTML='<div class=cols>'+card('Witness',fmt(w),'28 received bits')+card('Syndrome',d.s,d.missing?'Outside the code':d.j?'Correct position '+d.j:'No correction')+(!d.missing&&d.valid?card('Recovered input',fmt(d.y),'Old flips '+(d.l||'none')+' / '+(d.b||'none'))+card('Displacement',b3(d.x^d.z),d.x===d.z?'Still':'Moved'):card('Decoder','Refuse','No admitted receipt'))+'</div><p id=warn>'+status+'</p>'
+}
+labels.forEach((label,i)=>{let b=document.createElement('button');b.textContent=label;b.onclick=()=>{world=i;back=false;draw()};$('world').append(b)})
+for(let i=0;i<28;i++){let b=document.createElement('button');b.onclick=()=>{fault^=1<<i;draw()};$('answers').append(b)}
+for(let id of ['key','req','e1','e2','vector','bank'])$(id).onchange=()=>{back=false;draw()}
+$('bad').onclick=()=>{
+ // Toggle positions 1 and 4. Their XOR syndrome is the fifth column.
+ $('vector').value=1;world=0;back=false;fault=(1<<0)|(1<<3)
+ draw()
+}
+$('clear').onclick=()=>{fault=0;draw()}
+$('undo').onclick=()=>{back=true;draw()}
+$('again').onclick=()=>{back=false;draw()}
+$('reset').onclick=()=>{$('nwin').value=5;chart();$('key').value=184;$('req').value=5;$('e1').value=1;$('e2').value=10;$('vector').value=5;$('bank').value='E';world=0;fault=flip(16);back=false;draw()}
+$('reset').click()
+</script></html>

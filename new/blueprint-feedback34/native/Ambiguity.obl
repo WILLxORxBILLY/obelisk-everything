@@ -1,0 +1,7 @@
+model Generate {
+ port [p0,p1,p2,p3,p4,p5,p6,p7]
+ compare = [22,41,73,134,97,146,148,104]
+}
+read identical = [13294219,13294219]
+refute covers(identical,[0,1])
+prove force(identical,13294219,[0,1],"free")

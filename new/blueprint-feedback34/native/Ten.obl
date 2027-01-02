@@ -1,0 +1,40 @@
+model Ten { case 10 }
+read e0 = [0,1,0,0,0,0,0,0,0,1]
+read e1 = [0,0,1,0,0,0,0,0,0,1]
+read e2 = [0,1,0,1,0,0,0,0,0,0]
+read e3 = [1,1,0,0,0,0,1,1,1,1]
+read e4 = [1,0,1,0,0,1,0,1,1,1]
+read e5 = [0,0,1,0,1,0,0,0,0,0]
+read e6 = [0,1,1,0,1,0,1,1,0,1]
+read e7 = [0,1,1,1,0,1,0,0,1,1]
+prove cancel([e0,e1,e2,e3,e4,e5,e6,e7],[0,1,2,3,4,5,6,7,8,9])
+read p0_1 = change(e0,e1)
+read p0_2 = change(e0,e2)
+read p0_3 = change(e0,e3)
+read p0_4 = change(e0,e4)
+read p0_5 = change(e0,e5)
+read p0_6 = change(e0,e6)
+read p0_7 = change(e0,e7)
+read p1_2 = change(e1,e2)
+read p1_3 = change(e1,e3)
+read p1_4 = change(e1,e4)
+read p1_5 = change(e1,e5)
+read p1_6 = change(e1,e6)
+read p1_7 = change(e1,e7)
+read p2_3 = change(e2,e3)
+read p2_4 = change(e2,e4)
+read p2_5 = change(e2,e5)
+read p2_6 = change(e2,e6)
+read p2_7 = change(e2,e7)
+read p3_4 = change(e3,e4)
+read p3_5 = change(e3,e5)
+read p3_6 = change(e3,e6)
+read p3_7 = change(e3,e7)
+read p4_5 = change(e4,e5)
+read p4_6 = change(e4,e6)
+read p4_7 = change(e4,e7)
+read p5_6 = change(e5,e6)
+read p5_7 = change(e5,e7)
+read p6_7 = change(e6,e7)
+refute cancel([p0_1],[0,1,2,3,4,5,6,7,8,9])
+prove force(e0,1,e1,"free")
