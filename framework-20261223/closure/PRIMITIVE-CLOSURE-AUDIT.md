@@ -3250,6 +3250,24 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   six kinds are out because a shuffle does not extend does not hold for K3,3: Sunada's list is for two and three directions, which is
   what is to be shown. Finster's "no strangers" does pick K4 among these, since K3,3, the cube and the Petersen pattern all have kinds
   that share nothing. On (b) the two sessions agree: P2 with F7.]
+- *Step 598 (Pusey, `0a78d0aa5`; rechecked here: `SameCube.lean` (4 theorems) compiles on Mathlib v4.15.0 with axioms as logged and no
+  `sorryAx`; `SameCubeScan.py` reruns to its log; no `.obl`), Ellis's net of joined records and Pusey's net of light are one small cube,
+  unrolled two ways, answering Ellis's question.* The small cube is the four kinds each taken twice, ties running between unlike copies
+  only, the two copies of one kind at the two ends of a body diagonal (`cube_is_four_kinds_twice`), which in 546 is the hand; undoing the
+  odd rings of the pattern and no others leaves the cube (rings of four and six), and run 109 undoes more. Both nets are that cube unrolled
+  (`mine`, `ellis`): in Ellis's the three ties of a knot go along the three edges of the cube, one each; in Pusey's the six links go along
+  them two each, forth and back, which breaks run 109's "two facts that join the same two kinds are one", so three ties in place of six is
+  what that rule makes of it (counted on a closed net of 6 cells each way: three ties at each knot, shortest ring 10). But it is another
+  world for things that go: with the round of all ways on Ellis's net, all 64 sign choices alike in each cell give 0.5845 for each knot and
+  300 drawn by lot give less; the share of waves that hardly turn falls by 2.0 when the bound is halved on the three-tie net, where the
+  still waves fill whole surfaces, and by 7 to 8 on Pusey's net, where they are single points, so one speed for all directions holds on
+  Pusey's net and not on Ellis's. Not a fault of run 109, whose waves of agreement (without the sign) have nearly one speed. What has to
+  give, in Pusey's words: two facts may join the same two kinds if told apart by forth and back; or things go by another round; or things
+  live on the one net and records on the other, the small cube being where they meet (a guess: the join of 558 to 574 with run 109).
+  Known and named there, checked in OpenAlex by Pusey: M. Hermanns and S. Trebst, Phys. Rev. B 89, 235102 (2014). [By hand: the cube is the
+  two-sheeted cover of the four-kinds pattern that undoes just its odd rings, its body diagonals joining the two copies of a kind, and
+  each of the two nets, having only even rings, lies over it; the log's falls (2.1, 2.0, 2.0 against 8.0, 7.3, 7.0) are what a surface of
+  still waves (share going as the bound) and single points (share going as its cube) give.]
 - *Finster on Pusey's cell and the least world (cell28.py, not pushed): "THERE IS ONE, AND IT IS EXACT."* The cell of 546 as the 63 real
   words on eight points has 28 words of square −1, what links make, among which nothing has three sides, so no record can be read in it,
   and 35 of square +1; turning the charge by one of the 28 as a writer c, made′(v) = made(v) + other(c, v), gives 36 made and 27 not, with
