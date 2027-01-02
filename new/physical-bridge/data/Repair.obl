@@ -1,0 +1,6 @@
+model Repair { case 2 }
+read same = [0,0]
+read label = [0,1]
+read extra = [1,0]
+refute covers([same],label)
+prove derive([same,extra],label)

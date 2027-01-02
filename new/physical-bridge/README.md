@@ -1,6 +1,6 @@
 # Does a return carry evidence of an act?
 
-**First checkpoint.** Use the fixed ten-case witness from [Core concordance](https://github.com/WILLxORxBILLY/obelisk-everything/blob/1f86809486d83a35fc0c2828353fcb285ba6edd9/new/joint-acquisition-frontier/core-concordance-v1/STATE-GEOMETRY-THEOREM.md). Interpret its signed grades as operations on sixteen real wave amplitudes. There is a sharp change from two equal-strength banks to three. The same eight actors can be completely silent on an input in one device and leave an unambiguous trace in another.
+[Read the lap and source theorem](CLOCK.md). Use the fixed ten-case witness from [Core concordance](https://github.com/WILLxORxBILLY/obelisk-everything/blob/1f86809486d83a35fc0c2828353fcb285ba6edd9/new/joint-acquisition-frontier/core-concordance-v1/STATE-GEOMETRY-THEOREM.md). Interpret its signed grades as operations on sixteen real wave amplitudes. There is a sharp change from two equal-strength banks to three. The same eight actors can be completely silent on an input in one device and leave an unambiguous trace in another.
 
 ## Exact result
 
