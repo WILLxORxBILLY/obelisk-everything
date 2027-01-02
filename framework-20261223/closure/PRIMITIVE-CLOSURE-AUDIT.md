@@ -2632,6 +2632,19 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   on the torus gives 2L − 1 or 2L for L = 3 to 12 (at L = 2 the torus is worn, each place having two neighbours, and round 60's table
   starts at 3). By hand: the table of links is Nᵀ N mod 2 with N the incidence of points and links, whose kernel has dimension
   E − (V − 1) + [V even], since the image of N and the kernel of Nᵀ meet in the all-ones set just when V is even.]
+- *Step 518 (Pusey, `d3ba01b1d`; rechecked here: `Fall.lean` (5 theorems) compiles on Mathlib v4.15.0 with axioms as logged and no
+  `sorryAx`; `FallScan.py` reruns to its log; no `.obl`, as the step says, since a number that a link counts is no part of that language).*
+  On hard problem 3, the measure. What one link counts when it acts, beside 1 for when it does not, is the one free number of the round
+  of all ways (474), g; since steps in different directions are other, squares add with their numbers, E² = Σ g² p² + m², which is
+  Pythagoras for links 1/g long (`weights`): "What is a length? One over what a link counts"; the law's free numbers for links and places
+  are the lengths of space and the beat of time (Pusey's reading). If all that is at a place counts N there, E = N √(p² + m²)
+  (`energy_falls`, `speed`), and all fall alike (`all_alike`): what goes square to the slope of N, or stands still, is pulled along it by
+  N N′, whatever its mass and speed, light included (counted in the round with N = 1 − 0.0004 x: masses 0.1 and 0.2 fall 27.8 and 28.4
+  links in 100 rounds; 0.4 falls 23.4 against 23.8 from the formula with its beat in it); and light falls twice as far if lengths are
+  stretched as much as clocks are slowed (`twice`; counted 1.88 times as far), which meets step 362's law of lengths. Pusey's own guess
+  that a link acting in a share of the rounds goes as a longer one is counted and found wrong (it scatters). Put in: what 490 and 502 put
+  in, and that the numbers differ from place to place; not said: what makes them differ, or why N is as it is at a mass. Known and named
+  there: A. Einstein (1911, 1915), from memory.
 - *Lincoln: the next act fixes which of the three is time (by hand, not audited).* The turns keeping a record line act on its three
   points as all six permutations, so for a meaning-reading law which is time is a name of log₂ 3 bits per record; but every act is
   other to none or exactly two of h, r, h + r (ω(v, h) + ω(v, r) + ω(v, h + r) is even) [checked here by hand], so the first act that
