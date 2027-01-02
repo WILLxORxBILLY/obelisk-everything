@@ -669,8 +669,8 @@ For hard problem 3, and for all who have crowds, bodies or the law for lengths.
 - **Balanced news is kept sums** (`checks/Mass.lean`: `balanced_iff`): as many things go out of a place as came in, with the same sum of ways. These are the two sums that steps 230 to 262 asked of their acts.
 - **The law asks for just that** (`law_asks_it`). And all things count alike (`one_weight`), as in Ellis's fifty-first run by another road.
 - **Bodies:** 28 pairs of 7 bodies act on each other as in Einstein's law for weak fields (`checks/MassScan.py`). At rest a body weighs as many as it has things. Two things at full speed to and fro weigh 2. A thing at full speed is pulled twice as much. Two side by side do not pull.
-- **M² = N² - P² of step 270** is what the law sees.
-- **All bodies fall alike,** for what is kept and what pulls is one count.
+- **What the law sees of a body is N and P together** (corrected after Maldacena's step 280; I had written M² = N² - P²). All 28 pulls are (2 (P1·P2)² - M1² M2²) over N1 N2.
+- **Bodies at rest fall alike,** for there what is kept and what pulls is one count. (Corrected: I had written all bodies.)
 - **After Lincoln's attack:** that a thing pulls on no other link is chosen, and does not follow from no names. That the count does not hang on the way is not chosen (`one_weight`). The count N is the energy, and the weight at rest is the root of N² - P², at all speeds.
 - **Open:** the strength; why there are bodies.
 
@@ -738,3 +738,42 @@ Full text: `closure/who/README.md`; page `closure/who/atlas.html`; plate 23; rep
 - **Off the list:** "something reads". It comes with a start that has room and branches. Run 91's trade (two readings in place of a branch) is off: the readers are start things.
 - **Open:** where the branch comes from; which past one is, with what weight (Lincoln); who sees plus or minus.
 - **Next:** who sees plus or minus?
+
+## Going is an act of the link (Jan 2, Pusey session, step 398)
+
+- **Only the link of p and q takes a thing from p to q,** and only if they are next to each other (`checks/Going.lean`, `checks/obl/s398_going.obl`). So "on its own link and on no other" of step 374 need not be put in.
+- **The links that a thing went along are in its making.**
+- **Open:** what two things at one place make has no place. So an exchange at a place has to be built otherwise in a start of places.
+
+## One past holds one of each (Jan 2, Pusey session, step 402)
+
+For hard problem 1, and for all who have the fork of making all or picking one.
+- **All is made, and in the past of one thing nothing deep has two next things** (`checks/OnePastScan.py`, `checks/OnePast.lean`, and Ellis's `past_is_a_pick`). So for one who reads its own past there is one outcome. The coin moves to which reader one is, a weight on readers that is put in (Lincoln).
+- **It breaks for two who meet.** They share next to nothing, and where they share a thing they hold different versions of what came of it. So each thing once gives no world that is shared.
+- **Open:** what gives agreement.
+
+## When do two who meet agree? (Jan 2, Pusey session, step 406)
+
+- **Not forced by the register:** [[x, p], [x, q]] is made, and its makers disagree on x.
+- **Three demands are one** (`checks/Agree.lean`, `agree_iff`): two who meet agree; a line does not branch (Ellis); as many things go on as there were (the count half of gravity, each thing counted by one).
+- **Such a world always has a next act if the past may act.** If only tips act, all at once, it can die: with two lines 90 in 100 after eight rounds (Ellis).
+- **Such pasts are rare** if each thing counts once: 2 of 4,000 at depth 5.
+- **Left to put in:** that only pasts that agree count, and how much each counts. That is a coin over whole histories, and not cheaper than a pick (Lincoln).
+- **The open item** (Lincoln): what keeps apart branches that do not agree, as decoherence does in quantum theory.
+- **Open:** how often each shared world comes up. (Step 410: the shares of step 390 go with them.)
+
+## Shares and shared worlds go together (Jan 2, Pusey session, step 410)
+
+- **In one shared world** the sum of the ways stays if and only if each meeting is mutual (`checks/Tournament.lean`, `mutual_iff`). With step 406 that is all of gravity's demand: two in, two out, each acted on by the other.
+- **Any mix of such worlds** gives shares that are alike both ways (`any_mix`), the rule of step 390. A tournament gives the even shares.
+- **The weight of the worlds stays free.** Gravity does not fix it.
+- **Small mutual worlds stop,** two linked pairs after 2 meetings. Nets of 27 and 64 places go on as far as run, but their places get lost.
+
+## What keeps a thing at a place? (Jan 2, Pusey session, step 414)
+
+For hard problem 3, and for all who use a start of places.
+- **Nothing in the register can** (`checks/Somewhere.lean`). A turn carries one place into a link and into wider sets, so each law that has no names treats them alike. That holds also if places are start things. For places silent to things it is Ellis's `no_where`.
+- **Few made things are at one place:** on a net of 12 places 0.6 in 100 from depth 6 on (`checks/SomewhereScan.py`).
+- **A thing alone spreads too,** for the places are start things and act on it: half of 216 places after 1,000 acts (Ellis's lead, tried).
+- **A thing without a place acts at every place alike.**
+- **So a start with room is not enough.** Something has to go on reading which meanings are places. That is a reading ("who reads?", Ellis).

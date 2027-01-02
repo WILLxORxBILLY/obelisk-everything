@@ -1,0 +1,23 @@
+# Step 406. x is other to p and to q, and p is other to q. [x, p] and [x, q] are other, so a thing is made whose two makers do not agree on what came of x. And p is other to what it made of x as well, so p can act again.
+model Meet {
+  port [x, p, q]
+  compare = [[0, 1, 1], [1, 0, 1], [1, 1, 0]]
+}
+case all = [x, p, q]
+zero = other(x, x)
+read none = compare(zero, all)
+xp = turn(x, p)
+xq = turn(x, q)
+read a1 = [compare(xp, xq)]
+read b1 = [1]
+prove force(a1, 1, b1, 1)
+prove force(b1, 1, a1, 1)
+# what they make means p + q: x is gone from it
+read a2 = compare(other(turn(xp, xq), other(p, q)), all)
+prove force(none, 0, a2, 0)
+# p acts on what it made of x, and gives a thing that means x
+read a3 = [compare(xp, p)]
+prove force(a3, 1, b1, 1)
+prove force(b1, 1, a3, 1)
+read a4 = compare(other(turn(xp, p), x), all)
+prove force(none, 0, a4, 0)

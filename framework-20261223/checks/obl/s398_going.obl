@@ -1,0 +1,39 @@
+# Step 398. Going is an act of the link. Places p, q, r in a row: p is next to q, q to r. Two kinds k and l, other to each other and silent to places. A thing at p of the kind k means p + k.
+model Row {
+  port [p, q, r, k, l]
+  compare = [[0, 1, 0, 0, 0], [1, 0, 1, 0, 0], [0, 1, 0, 0, 0], [0, 0, 0, 0, 1], [0, 0, 0, 1, 0]]
+}
+case all = [p, q, r, k, l]
+case places = [p, q, r]
+zero = other(p, p)
+read none = compare(zero, all)
+read nowhere = compare(zero, places)
+pk = other(p, k)
+qk = other(q, k)
+rk = other(r, k)
+ql = other(q, l)
+pq = other(p, q)
+qr = other(q, r)
+pr = other(p, r)
+# the link of p and q takes it from p to q, and then the link of q and r takes it on to r
+read a1 = compare(other(turn(pk, pq), qk), all)
+prove force(none, 0, a1, 0)
+read a2 = compare(other(turn(turn(pk, pq), qr), rk), all)
+prove force(none, 0, a2, 0)
+# p and r are not next to each other: p + r is silent to the thing at p, so nothing goes from p to r in one act
+read a3 = [compare(pk, pr), compare(pk, pq)]
+read b3 = [0, 1]
+prove force(a3, 1, b3, 1)
+prove force(b3, 1, a3, 1)
+# the place q itself acts on it as well, but what it makes is not the thing at q
+read a4 = compare(other(turn(pk, q), other(pq, k)), all)
+prove force(none, 0, a4, 0)
+# two things at q act on each other, for k and l are other; what they make is k + l, and no place tells it
+read a5 = [compare(qk, ql)]
+read b5 = [1]
+prove force(a5, 1, b5, 1)
+prove force(b5, 1, a5, 1)
+read a6 = compare(other(turn(qk, ql), other(k, l)), all)
+prove force(none, 0, a6, 0)
+read a7 = compare(turn(qk, ql), places)
+prove force(nowhere, 0, a7, 0)
