@@ -1377,3 +1377,12 @@ For hard problem 1.
 - **So each finds one place, and those who were told agree.** Step 402 had no agreement for two who meet. Here they were told by the same thing.
 - **No law of the round picks which** (`nothing_picks`; step 46 has it for acts).
 - **Left of hard problem 1:** only which one. Both there and the reader has one in its past, or one picked and put in. The net can not tell these apart.
+
+## Told for good: light that goes off (Jan 2, Pusey session, step 570)
+
+For hard problem 1, and for the Ellis session's far.
+- **What light was told stays told** once the charge is at the same place in both ways (`checks/ForGood.lean`, `told_stays`). With few charges it came undone (step 558).
+- **And it gets out of reach:** 0.99 of it is less than 8 links away at first, 0.08 after 20 rounds (`checks/ForGoodScan.py`).
+- **Slow trips are hardly told** (`gentle`): as 1 over the square of the time. Light that stands round a charge goes back with it.
+- **Far is when:** most light comes by 1.10 rounds later for each link more, along a line of the net and aslant. The net is given first.
+- **Put in:** no light at the start. That is what makes it go one way only.
