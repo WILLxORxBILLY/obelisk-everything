@@ -1,0 +1,17 @@
+model Toll { case 12 }
+read goal = [0, 0, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2]
+read zero = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read c0 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1]
+read c1 = [0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read c2 = [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1]
+read c3 = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read c4 = [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read c5 = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1]
+prove covers([c1,c5],goal)
+refute covers([c5],goal)
+refute covers([c1],goal)
+read patch0 = [0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+prove derive([c1,c5],patch0)
+read patch1 = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1]
+prove derive([c1,c5],patch1)
+prove force(zero,0,other(patch1,change(patch0,patch1)),0)
