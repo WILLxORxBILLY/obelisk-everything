@@ -1190,6 +1190,7 @@ Full text: `closure/once/README.md`; page `closure/once/atlas.html`; plate 37; r
 - **If nothing picks out the steps, what moves is one cell** with three steps (`nothing_picks_the_steps`). A mass picks them (Pusey session).
 - **Once round is a minus** (`once_round_is_a_minus`).
 - **Read into it:** that it shows in what things mean that a step was taken, and not only in a place given beforehand (attack this first). Nets of four directions run. The Pusey session has taken back "three at the most" for nets.
+- **Places are settled by run 107,** near is not.
 - **Next:** where do places come from; why do new things come in?
 ## A force is what is left over when squares do not quite add (Jan 2, Pusey session, step 510)
 
@@ -1224,3 +1225,17 @@ For hard problem 3, and for all who have lengths, clocks or bodies.
 - **Light falls twice as far if lengths are stretched as much as clocks are slowed** (`twice`). Step 362 has from the law of lengths that they are.
 - **Wrong guess, counted:** a link that acts by chance in a share of the rounds is not a longer one. The wave is scattered.
 - **Open:** what makes the numbers differ from place to place, out of this same round.
+
+## Places come out of the core (Jan 2, Ellis session, run 107; hard problem 3)
+
+Full text: `closure/where/README.md`; page `closure/where/atlas.html`; plate 38; replay `closure/where/replay.sh`. With the Finster session's attack taken in as section 6.
+- **If going moves nobody else, every two places are other,** also the farthest (`Where.all_places_are_other`). And then links do move only who is at their ends (`a_link_moves`).
+- **Every finite world has places:** things, each two other, such that every thing is the sum of those it is other to (`every_world_has_places`). Two things are other just if they share an odd number (`other_is_shared_places`).
+- **Two counts:** 2k + 1 things seen from one place, 2k + 2 places with the one from which one looks. In the second a place is no thing but what links share.
+- **Choice:** none for two cells (six places, `six_places`), 36 for three. What picks is which things are links (`four_links_meet`; Whitney).
+- **A new cell opens a place into three** (`a_place_opens`). So the room of run 104 is places.
+- **Who surely takes a link stays,** and each way once carries over (`carried_over`).
+- **Going and writing are two kinds of acts** (Finster session): links alone make no record (`no_record_from_links`), and an act of four places takes who is at a place to no place (`who_writes_goes_to_no_place`).
+- **The same step at another place** only with four places, one cell, three directions (`the_same_step_elsewhere`). So the three lives in the cell of who moves, not in the net.
+- **Read into it:** a place is what one can go to by one act without moving others (attack this first).
+- **Next:** what makes places near; why do new things come in?
