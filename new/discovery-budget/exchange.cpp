@@ -144,4 +144,5 @@ int main(int argc,char**argv){
         if(f==r)emit(full,zero,f,limit+(f==0),24+(f==0));
         cout<<"\n";
     }
+    return 0;
 }
