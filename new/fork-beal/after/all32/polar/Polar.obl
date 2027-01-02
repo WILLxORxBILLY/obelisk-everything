@@ -1,0 +1,27 @@
+model Polar { case 36 }
+read unit = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read left0 = [0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read left1 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1]
+read left2 = [0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0]
+read left3 = [0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read right0 = [0,1,1,0,0,0,0,1,1,0,0,0,0,1,1,0,0,0,0,1,1,0,0,0,0,1,1,0,0,0,0,1,1,0,0,0]
+read right1 = [0,0,0,0,1,1,0,0,0,0,1,1,0,0,0,0,1,1,0,0,0,0,1,1,0,0,0,0,1,1,0,0,0,0,1,1]
+read right2 = [0,1,1,1,1,0,0,1,1,1,1,0,0,1,1,1,1,0,0,1,1,1,1,0,0,1,1,1,1,0,0,1,1,1,1,0]
+read right3 = [0,0,1,1,1,1,0,0,1,1,1,1,0,0,1,1,1,1,0,0,1,1,1,1,0,0,1,1,1,1,0,0,1,1,1,1]
+read e0 = other(unit,other(left2,other(left3,other(right2,right3))))
+read e1 = other(unit,other(left0,other(left2,other(left3,other(right0,other(right2,right3))))))
+read e2 = other(unit,other(left0,other(left1,other(left2,other(right0,other(right1,right2))))))
+read e3 = other(unit,other(left1,right1))
+read u = change(e0,e1)
+read v = change(e2,e3)
+read answer = change(u,v)
+read goal = [1,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,1]
+prove force(unit,1,other(answer,goal),0)
+prove force(unit,0,answer,"infeasible")
+prove force(u,1,answer,"free")
+prove force(v,1,answer,"free")
+prove force(u,0,answer,0)
+refute derive([u],goal)
+refute derive([v],goal)
+prove derive([u,v],goal)
+prove derive([answer],goal)
