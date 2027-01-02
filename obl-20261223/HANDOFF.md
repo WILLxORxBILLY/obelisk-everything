@@ -14,6 +14,19 @@ Two independent review agents of round 10, on f7b964e3, were running and had not
 - Reviewer A: claims and wording in the files above. Scratch: /tmp/claude-0/s/302178909889/scratchpad/review46a/.
 - Reviewer B: fuzzing `contact/realify.py` against the compiler's lexer, and mutating `checks/realify_checks.py`. Scratch: /tmp/claude-0/s/302178909889/scratchpad/review46b/.
 
+## Round-10 review A (arrived after the checkpoint; not yet verified or fixed)
+
+Reviewer A's findings on f7b964e3, as reported (scratch: /tmp/claude-0/s/302178909889/scratchpad/review46a/):
+1. READING.md's sign statement holds only one word at a time: swapping i1 and mi1 (i -> -i throughout) satisfies all 469 claims of 57, so 57 fixes only their relative sign, not which way i points; the root words xr and zr are also sign-free.
+2. "The lift ... squares to 2" (DERIVATION 39, SPAREPAIR, REALTURNS, START 57) uses the bare sum a + J a b; step 35 defines the lift as (x + y)/sqrt 2, which is then an involution. Suggested: "the sum squares to 2, so the lift (a + J a b)/sqrt 2 is an involution, as with the phase i".
+3. Review bookkeeping: SPAREPAIR says four rounds (five); READING says seven (eight); SQUARE's header lost "DERIVATION step 36. Language lane, ..." and its sixth-to-eighth section holds ninth-round edits; REALTURNS' sentence was reworded in round nine; CONCORDANCE logs the fifth round twice under two names.
+4. "11 signed programs" is not yet scoped to exclude 58 in DERIVATION 39, START 57, SPAREPAIR's first status row and line 22, and realify_checks.py's header and line 1 text.
+5. "About 80 of the 123" should be "at least 84" (the i1 claims on t32, u, y and w are forced too).
+6. CONCORDANCE's dictionary sentence: say the checker takes at most three arguments.
+7. realify_checks.py line 169's vertical-tab refusal is a one-line fragment judged by exit code (redundant with the message-checked list).
+8. contact/square_replay.json lacks 58's receipt and certificate.
+Reviewer A found all counts correct (2,714; 2,455; 55; 192/148; 62/48; 129; 447 others; 3,748). Reviewer B (realify fuzzing) had not reported at this update.
+
 ## Next steps
 
 1. Read the round-10 reviews if they arrive; verify each finding; fix what holds; run the full check; commit with [skip ci]; push; verify remote bytes.
