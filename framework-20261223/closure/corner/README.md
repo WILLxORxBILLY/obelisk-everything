@@ -19,8 +19,9 @@ Run 97: each record brings a place of its own, with five things each two other. 
 | A record makes just one of the five sure, in every world | [Lean: `marks_one`; Program: 3,240 of 3,240, and 4,800 of 4,800 in bigger worlds] |
 | With nothing marked, all four ways are of one kind. Then there is no time | [Lean: `no_mark_no_time`] |
 | With a record the four ways fall apart into one and three | [Lean: `with_a_record`] |
-| **The three are the three words of one cell: x, y and z of step 27. The sure corner stands for its 1** | [Lean: `three_axes`, `kept_in_place_of_one`; .obl: G26] |
-| The minus sign of time does not come from counting. Three grounds for it, each with its price | [Lean: `counting_is_flat`, `shares_make_a_cone`, `marked_is_time`, `light_ways`] |
+| **The three are the three words of one cell: x, y and z of step 27. The sure corner stands for the kept i of that step** | [Lean: `three_axes`, `pairings`; .obl: G26] |
+| **The minus sign of time: the sure corner is a made thing, and what is made squares to minus one** | [Lean: `sure_has_the_minus`] |
+| Counting never gives it | [Lean: `counting_is_flat`; steps 160 and 170] |
 
 **So no record, no time.**
 
@@ -62,17 +63,23 @@ So they are the three words of one cell. Step 27 knows them as X, Y and Z, and h
 
 det(t 1 + x X + y Y + z Z) = t² − x² − y² − z².
 
-Beside w, which is sure, w says nothing new. It stands where step 27 has the 1. [Mine] And if the kept thing stands in its place, the same form comes out. [Lean: `kept_in_place_of_one`, asked by the Lincoln session]
+There X, Y and Z square to plus one. Made things square to minus one: they are i X, i Y and i Z. Then the kept i must stand where the 1 stood, and the same form comes out. [Lean: `kept_in_place_of_one`, asked by the Lincoln session] **Here the sure corner w does the work of that i.** It is made, so it squares to minus one. It is other to both ends of each pairing, so it is silent to the pairing. [Lean: `pairings`] (A first version said that w stands for the 1. That was wrong.)
 
 **So the same three serve twice:** as three ways at right angles in the cell (section 2), and as three words each two other in the chain's light cone. I read the cone and the cell as one. [Mine] That the numbers on them are the same numbers is **not** shown. The Finster session warns of this too.
 
 **Why three.** The judge keeps j, and is sure of one more thing. Three cells less two leave one, and one cell has three words. The Finster session has counted this over all 32 least worlds that keep records: 17,280 of 17,280 cases. With j kept alone there would be room for five in place of three. (Told to me.)
 
-The record picks one of the three ways, the one from the thing to its record. It is the pairing that the thing and its record make. The two others are across it.
+The record picks one of the three ways, the one from the thing to its record. It is the pairing that the thing and its record make. The two others are across it. So with a full record the three ways of space are not quite alike: one and two, like a direction that is measured. (Also seen by the Lincoln session.)
 
 ## 4. Where the minus sign comes from
 
-**Not from counting.** If the number on a link is a share of the readers, no way has a length below zero. [Lean: `counting_is_flat`] The chain found this before, in another way (steps 160 and 170). Three things can give the sign:
+**Not from counting.** If the number on a link is a share of the readers, no way has a length below zero. [Lean: `counting_is_flat`] The chain found this before, in another way (steps 160 and 170). Here is what does.
+
+> **Theorem.** Let w be the sure corner, and X = x a + y b + z c a mixture of the three pairings as made things. Then (t w + X)(t w − X) = −(t² − x² − y² − z²). With the plain 1 in the place of w it is t² + x² + y² + z², and there is no time. [Lean: `sure_has_the_minus`]
+
+So "time is the sure corner" and "time has the minus" are one statement. The Lincoln session found that the sign hangs on one thing, the kept i. Here that i is the sure corner itself.
+
+**What is still put in:** that this product is what counts. The squares alone do not say so. (The Finster session.) Three other grounds lead to the same sign, each at a price:
 
 | Ground | What it says | What it costs |
 |---|---|---|
@@ -80,7 +87,7 @@ The record picks one of the three ways, the one from the thing to its record. It
 | **News stays small** from makers to made (run 88) | That is so just when the way to the sure corner stands against the three [Lean: `marked_is_time`] | That the order of making goes along this way. By a record what was open gets sure, so I take it so [Mine] |
 | **Each link to the sure corner is a ray of light,** t = 0 (Finster session) | Then the sign is there by itself, if p lies between 0 and 2 s [Lean: `light_ways`] | That one act goes one link, at the top speed |
 
-All three give one against three. I have **not** shown that they speak of the same length.
+All give one against three. I have **not** shown that they speak of the same length.
 
 **And an arrow.** One is sure and four are open. No exchange of corners that keeps what is sure moves the sure one. [Lean: `arrow`] So the two ends of this way are not alike, as they still were in run 88. The sure is before, and the open is after. [Mine, and Ellis: section 9]
 
@@ -99,7 +106,7 @@ All three give one against three. I have **not** shown that they speak of the sa
 
 1. **Ways are directions.** Five things that are each two other are the corners of a cell of space and time. This is still from runs 87 to 97, and everything here stands on it. Attack this first.
 2. **The record is full:** the thing, its record, and that they agree.
-3. **A ground for the sign.** One of the three in section 4.
+3. **The product that counts** (section 4), or one of the three other grounds.
 
 ## 7. What is not shown
 
@@ -112,10 +119,10 @@ All three give one against three. I have **not** shown that they speak of the sa
 ## 8. Whose is what
 
 - **The chain:** step 27, the cone on one cell; steps 160 and 170, that counting gives no minus. The framework session pointed me to them.
-- **The Lincoln session:** no corner of the four can be singled out; the kept thing in place of the 1.
-- **The Finster session:** the twins; the form with the kept thing in place of the 1, for any number of words (`KeptTime.kept_time`); three cells less two kept; and that if each way is light-like, time is all four together. The middle of the four is just that.
+- **The Lincoln session:** no corner of the four can be singled out; the kept thing in place of the 1; that the sign has one ground, the kept i; one and two among the three ways.
+- **The Finster session:** the twins; the form with the kept thing in place of the 1, for any number of words (`KeptTime.kept_time`); three cells less two kept; and, by a computation of its own, the same split of the cell as in section 2 with the same axes (`OneTime.in_axes`). It adds that 15 records give only 5 times, and that two different full records of one cell are never both sure; and that if each way is light-like, time is all four together. The middle of the four is just that.
 - **Known:** one cell has three words that are each two other, and the cone above is the cone of its states. That this may be why space has three directions is old: C. F. von Weizsäcker (see [arXiv:quant-ph/0309183](https://arxiv.org/abs/quant-ph/0309183)), and M. Müller and Ll. Masanes, [arXiv:1206.0630](https://arxiv.org/abs/1206.0630). The cell of one corner against four, with two sorts of lengths: J. Ambjørn, J. Jurkiewicz and R. Loll, [arXiv:hep-th/0505154](https://arxiv.org/abs/hep-th/0505154). I have seen search excerpts only.
-- **New here, as far as I know:** that a record makes just one of five sure, always with five and not with seven; that the three ways of space are the three pairings of what stays open; that they serve both in the cell of four ways and in the cone of step 27.
+- **New here, as far as I know:** that a record makes just one of five sure, always with five and not with seven; that the three ways of space are the three pairings of what stays open; that they serve both in the cell of four ways and in the cone of step 27; that the sure corner does the work of the kept i, so the minus of time is the minus of what is made.
 
 ## 9. Beside Ellis
 
@@ -127,7 +134,7 @@ Each record has its own time. But we all share one, or nearly so. Let two record
 
 ## 11. How it was checked
 
-- `Corner.lean`: 13 main theorems, Lean 4.15.0 with Mathlib v4.15.0, exit 0, only the standard axioms. It stands alone. Two finite checks run in the kernel (`decide +kernel`).
+- `Corner.lean`: 15 main theorems, Lean 4.15.0 with Mathlib v4.15.0, exit 0, only the standard axioms. It stands alone. Two finite checks run in the kernel (`decide +kernel`).
 - `G26.obl`: 21 judgments, all satisfied, and each one turned round alone is refused.
 - `corner.mjs`: each of the 36 kept things, all fives and all records, with no chance. Then 200 records in each of four bigger worlds, with a fixed seed.
 - My first lead was two against two. The count showed that I had left out the fifth corner.
