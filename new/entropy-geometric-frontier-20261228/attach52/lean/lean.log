@@ -26,4 +26,20 @@ lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o R
 'Retry52.size' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Retry52.infiniteUpper' depends on axioms: [propext, Quot.sound]
 11 theorems in Retry
+c27bbd77d5661d834fde8493ee5f8e2b3db172e682b9082ef96fbbcd375a7ab3  Flux.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Flux.olean Flux.lean
+'Flux52.port' depends on axioms: [propext, Quot.sound]
+'Flux52.commit' depends on axioms: [propext, Quot.sound]
+'Flux52.conservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flux52.fromZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flux52.annihilator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flux52.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flux52.threeIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flux52.exactOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flux52.twoAlias' depends on axioms: [propext]
+'Flux52.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flux52.minimalWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flux52.oneStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flux52.binaryAlias' depends on axioms: [propext, Classical.choice, Quot.sound]
+13 theorems in Flux
 exit 0
