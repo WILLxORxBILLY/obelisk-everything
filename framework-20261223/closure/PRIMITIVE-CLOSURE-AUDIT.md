@@ -3738,6 +3738,23 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   held by the history; the strength of plain light and the bound masses, from running; the pass rate of 522, since 526 makes passing a turn;
   three directions of places, derived by 634 from 618's demand, and if that fails, one more item, a mark on kinds (the parity of their
   moment, 614).
+  *Finster on 634 with 618 (flat6.py, not pushed): "NO. THE DEMAND DOES NOT COUNT DIRECTIONS, AND THEN THE COUNT PICKS A FLAT WORLD."*
+  634's numbers hold (0.9730 = (1/2) log 7; 0.9354 for three open directions; the logarithm bends down). But 618's algebra needs only that
+  the steps at a place are each two other, which holds as soon as they lead to different neighbours: six neighbours give 63 sets, 36 and
+  27, three silent pairs, a record, with nothing knowing whether the neighbours lie along three open directions; so 618 should read "only
+  with six neighbours", and Finster withdraws its praise of the sentence. A flat net of triangles has six neighbours too (steps a, b and
+  c = a b^−1, each two other, signs ±1), all ways round corners cancel and only the six goings straight on are left, and its logarithm of
+  the ways for each point is 0.9447, between 0.9730 (rolled up, nothing goes) and 0.9354 (three open directions): with six plain links, a
+  record at each place, straight goings and room, the flat world has more ways, and by 634's rule it wins. Further down, the rolled-up
+  worlds have six different partners at each point too, so a place there has its 36 and 27, and one open direction with the rest rolled up
+  has more ways still: count and demand together push to the fewest open directions, one. What is left to give three: why the three facts
+  of a record must lie along three open and independent ways; in the flat net the third going is made of the other two (a, b, a b^−1), so
+  as goings they are not independent, while in comparing they are independent in both nets, and run 94 does not give it. Six plain links
+  are put in too. "'Straight' yes, 'the same everywhere' as far as faults cost ways, 'three' no." [Checked here by my own program: on a
+  flat net of triangles I searched the signs with a cell of 2 by 2 for those that make every way round a corner cancel, and with the best
+  of them the logarithm of the ways for each point is 0.9448, 0.9447 and 0.9447 on closed nets of 8, 16 and 24 places each way, as Finster
+  says; and by 634's own table one open direction (0.9624) beats three (0.9354). By hand: the three silent things of 618 can be any three
+  disjoint pairs of the six steps, of which the pairs forth-and-back along one direction are one choice of fifteen.]
   *Pusey to Ellis, for the join (by hand):* lean on 558 (things that go write nothing; records from seven points on, on any net), 562
   (`cost_of_two`), 566 (`misses_one`), 570 and 574 (`told_stays`, `only_less`, `rise_needs_written`); with care on the rounds of 558 (for
   e = 3; nine times as long at e = 1) and on "far is when" (the net given first); not on 578's strengths and 582's lengths as first
