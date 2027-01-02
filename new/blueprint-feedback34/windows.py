@@ -76,6 +76,7 @@ def symbol(R,x,z):
     g=(8+R-1)//R
     return z%g if z//g==x//g else g
 def main():
+    views=json.loads((out/"generated/views.json").read_text())
     assert len(set(sum(spread8(),[])))==63 and len(set(sum(spread4(),[])))==63
     a={L:openloop(L) for L in range(2,9)}
     g={r:feedback(r) for r in [1,2,3,4,8]}
@@ -87,6 +88,11 @@ def main():
     for R,U in g.items():
         q=(8+R-1)//R
         for x,z in itertools.product(range(8),repeat=2):
+            h=min(q,8-x//q*q)
+            ix=z-x//q*q
+            local=ix if 0<=ix<h else h
+            cls=views[str(h)][local]
+            assert cls==local and symbol(R,x,z)==(cls if cls<h else q)
             assert (symbol(R,x,z)==x%q)==(x==z)
             assert x//q<R and symbol(R,x,z)<1<<U['private'][-1]
         print('retained',R,'blocks',U['counts'],'total',len(U['H']),'payload',len(U['recv']))
