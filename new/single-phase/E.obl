@@ -1,0 +1,13 @@
+model SingletonE8 { port [p0,p1,p2,p3,p4,p5,p6,p7] compare = [22, 41, 73, 134, 97, 146, 148, 104] }
+read va = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+read vb = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read vc = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read vd = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read one = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read someab = other(one,change(other(one,va),other(one,vb)))
+read somecd = other(one,change(other(one,vc),other(one,vd)))
+read cross = change(someab,somecd)
+read inside = other(change(va,vb),change(vc,vd))
+read enough = other(one,change(other(one,cross),other(one,inside)))
+read hit = other(one,change(other(one,someab),other(one,vc)))
+prove force(enough,1,hit,1)
