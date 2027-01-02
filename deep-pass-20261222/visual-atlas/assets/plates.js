@@ -132,7 +132,7 @@
     /* every small world: all of them as graphs in groups by where they end, and three of them run */
     worlds: () => {
       const X = D.worlds, L = A.worlds, W = 1760, pad = 44, S = [], body = (t, x, y, w, k, size, c) => { const l = A.wrap(t, `400 ${size}px 'Inter Atlas'`, w, k); l.forEach((q, i) => S.push(T(x, y + i * (size + 2.8), q, size, { c: c || 'ink-2' }))); return y + l.length * (size + 2.8); };
-      const whole = X.ends.filter((e) => e.parts.length === 1), loose = L.filter((w) => !w.fate.startsWith('all')).length, title = `All ${L.length} worlds with up to six things, and where each one ends`, sub = `A world is a few things, and which two of them are other. Two that are other can act: they make one new thing, and its meaning is their sum. Nothing forces them to. If every pair acts once, in rounds, ${L.length - loose} worlds end in one of five families of meanings, and ${loose} fall into parts that no comparison joins.`;
+      const whole = X.ends.filter((e) => e.parts.length === 1), loose = L.filter((w) => !w.fate.startsWith('all')).length, title = `All ${L.length} worlds with up to six things, and where each one ends`, sub = `A world is a few things, and which two of them are other. Two that are other can act: they make one new thing, and its meaning is their sum. Nothing forces them to. If they go on acting, ${L.length - loose} worlds fill one of five families of meanings, and ${loose} fall into parts that no comparison joins.`;
       S.push(T(pad, 46, title, 30, { w: 660 }), ...A.wrap(sub, "400 15px 'Inter Atlas'", W - 2 * pad, 2).map((t, i) => T(pad, 70 + i * 19, t, 15, { c: 'ink-2' })));
       /* left: the groups. Each picture has the number that the page shows */
       const lw = 1090, tx = pad + 262, pitch = 34.4, per = Math.floor((lw - 262) / pitch); let y = 128;
@@ -143,26 +143,26 @@
         mine.forEach((w, i) => { const x = tx + 13 + (i % per) * pitch, v = y + 29 + Math.floor(i / per) * 40; S.push(`<g data-world="${w.id}">${A.worldGraph(w, x, v, 11.4, col, 2.1)}</g>`, T(x, v + 20.5, String(w.i + 1), 7, { a: 'middle', c: 'ink-3' })); });
         y += tall + 22;
       });
-      const low = y;
+      S.push(`<path d="M${pad} ${f(y - 14)}h${lw}" stroke="${col('line-2')}" stroke-width=".8"/>`, T(pad, y + 5, 'The five families in numbers', 14, { w: 660 }), T(tx, 107, 'What the shares do if each pair acts once, in rounds:', 10.4, { c: 'ink-2' }));
+      body('Every meaning is other to the same number of the rest. Any two that are other have the same number of partners in common, and so have any two that are silent. Such a graph is called strongly regular. The last column says what one round does to a small gap between the shares.', pad, y + 21, 205, 9, 9.6);
+      const cx5 = [70, 190, 380, 575, 790], line5 = (l, o) => l.forEach((t, i) => S.push(T(tx + cx5[i], y, t, 10.8, { a: 'end', c: 'ink-2', ...o }))); y += 5;
+      line5(['Meanings', 'Each is other to', 'Partners in common, if other', 'Partners in common, if silent', 'The gap after one more round'], { w: 600, c: 'ink' }); S.push(`<path d="M${f(tx)} ${f(y + 6)}h${f(cx5[4] + 2)}" stroke="${col('ink-3')}" stroke-width="0.7"/>`); y += 21;
+      for (const e of whole) { const [n, k, l, m] = e.regular[0], [a, b] = e.shrink[0]; line5([String(n), String(k), String(l), n === 3 ? 'no two are silent' : String(m), a === b ? 'as before' : `${a}/${b} of before`]); y += 15.5; }
+      const low = y + 12;
       /* right: three worlds in rounds */
-      const rx = pad + lw + 42, rw = W - pad - rx, RUN = [['6-4153', [0, 2, 3, 4, 5, 8], 15, 3.2], ['2-1', [0, 1, 2, 3, 4, 5], 19, 2], ['6-4147', [0, 1, 2, 3, 4, 6], 14, 3.2]], step = rw / 6; let v = 128;
-      S.push(T(rx, v + 5, 'Three worlds, in rounds', 14, { w: 660 })); v = body('In a round every pair that is other, and has not acted yet, acts once. Volume of a ball and height of a bar: the share of a meaning. Dark: it was there at the start. Dashed line: the equal share.', rx, v + 21, rw - 10, 3, 10.4) + 10;
-      for (const [id, at, d, top] of RUN) {
+      const rx = pad + lw + 42, rw = W - pad - rx, RUN = [['6-4153', 'once', [0, 2, 3, 4, 5, 8], 15, 3.2], ['6-4153', 'meanings', [0, 1, 2, 3, 4, 5], 15, 3.2], ['2-1', 'once', [0, 1, 2, 3, 4, 5], 19, 2], ['2-1', 'again', [0, 1, 2, 3, 4, 5], 19, 2]], step = rw / 6; let v = 128;
+      S.push(T(rx, v + 5, 'Two worlds, and two laws for each', 14, { w: 660 })); v = body('The register gives no law of acts. So each law here is supplied, and the same world does other things under another law. Volume of a ball and height of a bar: the share of a meaning. Dark: it was there at the start. Dashed line: the equal share.', rx, v + 21, rw - 10, 3, 10.4) + 10;
+      for (const [id, lw, at, d, top] of RUN) {
         const w = L.find((q) => q.id === id); if (!w) continue;
-        let s = A.worldStart(w); const list = []; for (let r = 0; r <= Math.max(...at); r++) { if (at.includes(r)) list.push([r, s]); s = A.worldRound(s); }
-        S.push(T(rx, v + 8, `World ${w.i + 1}`, 12, { w: 640 })); body(`${w.n} things, ${w.pairs.length} ${w.pairs.length === 1 ? 'pair' : 'pairs'} that ${w.pairs.length === 1 ? 'is' : 'are'} other. ${X.fates[w.fate]}`, rx + 72, v + 8, rw - 80, 2, 10.4);
-        const ph = A.worldSize(w.end, d)[1], mid = v + 42 + ph / 2, by = v + 42 + ph + 50;
-        list.forEach(([r, t], i) => { const x = rx + i * step; S.push(`<g data-run="${id}/${r}">${A.worldCube(t, w.end, x + step / 2 - 4, mid, d, col)}${A.worldBars(t, w.end, x, by, step - 9, 34, col, top)}</g>`, T(x + (step - 9) / 2, by + 13, r ? `round ${r}` : 'start', 9.6, { a: 'middle', c: 'ink-2' }), T(x + (step - 9) / 2, by + 24.5, `${A.big(A.worldTotal(t))} things`, 8.8, { a: 'middle', c: 'ink-3' })); });
-        v = by + 48;
+        const rule = X.laws.find((l) => l.id === lw); let s = A.worldStart(w, lw); const list = []; for (let r = 0; r <= Math.max(...at); r++) { if (at.includes(r)) list.push([r, s]); s = A.worldRound(s); }
+        S.push(T(rx, v + 8, `World ${w.i + 1}`, 12, { w: 640 })); S.push(T(rx + 72, v + 8, rule.name, 11.4, { w: 600 })); body(lw === 'meanings' ? 'It ends. Of each meaning came ten things, in whatever order one acts.' : X.fates[lw === 'again' ? w.again : w.fate], rx + 72, v + 21, rw - 80, 2, 10.2);
+        const ph = A.worldSize(w.end, d)[1], mid = v + 44 + ph / 2, by = v + 44 + ph + 46;
+        list.forEach(([r, t], i) => { const x = rx + i * step; S.push(`<g data-run="${id}/${lw}/${r}">${A.worldCube(t, w.end, x + step / 2 - 4, mid, d, col)}${A.worldBars(t, w.end, x, by, step - 9, 34, col, top)}</g>`, T(x + (step - 9) / 2, by + 13, r ? `round ${r}` : 'start', 9.6, { a: 'middle', c: 'ink-2' }), T(x + (step - 9) / 2, by + 24.5, `${A.big(A.worldTotal(t))} things`, 8.8, { a: 'middle', c: 'ink-3' })); });
+        v = by + 44;
       }
       /* questions with their numbers, and the second count */
-      S.push(T(rx, v + 4, 'How many worlds?', 13, { w: 640 })); v += 22;
+      S.push(T(rx, v + 4, 'How many worlds, if each pair acts once?', 13, { w: 640 })); v += 22;
       for (const a of X.asks) { S.push(T(rx + 26, v, String(a.worlds), 13, { a: 'end', w: 660 }), T(rx + 38, v, a.name, 11.4, { w: 600 })); v = body(a.say, rx + 38, v + 13.5, rw - 44, 3, 10) + 6; }
-      S.push(T(rx, v + 10, 'The five families in numbers', 13, { w: 640 })); v += 28;
-      const cx5 = [64, 138, 246, 366, rw - 6], line5 = (l, o) => l.forEach((t, i) => S.push(T(rx + cx5[i], v, t, 10.4, { a: 'end', c: 'ink-2', ...o })));
-      line5(['Meanings', 'Other to', 'Both, if other', 'Both, if silent', 'The gap after a round'], { w: 600, c: 'ink' }); S.push(`<path d="M${f(rx)} ${f(v + 5)}h${f(rw - 6)}" stroke="${col('ink-3')}" stroke-width="0.7"/>`); v += 19;
-      for (const e of whole) { const [n, k, l, m] = e.regular[0], [a, b] = e.shrink[0]; line5([String(n), String(k), String(l), n === 3 ? '\u2013' : String(m), a === b ? 'stays as it is' : `${a}/${b} of before`]); v += 14.5; }
-      v = body('Both: the partners that two meanings share. The last column holds near equal shares.', rx, v + 3, rw - 10, 2, 9.6);
       const end = Math.max(low, v) + 12, kw = (W - 2 * pad - 470) / 3, R = D.encodings.views.worlds.filter((r) => !/^(Light|Faded|Small ball|Stick|Number)/.test(r.look)), half = Math.ceil(R.length / 2); let kb = end;
       S.push(`<path d="M${pad} ${f(end - 20)}H${W - pad}" stroke="${col('line-2')}" stroke-width=".8"/>`, T(pad, end, 'What each mark stands for', 13, { w: 640 }));
       for (let c = 0; c < 2; c++) { let q = end + 20; for (const r of R.slice(c * half, (c + 1) * half)) { const x = pad + c * kw, l = A.wrap(r.look, "600 10.4px 'Inter Atlas'", 118, 3); l.forEach((t, i) => S.push(T(x, q + i * 12.6, t, 10.4, { w: 600 }))); q = Math.max(q + l.length * 12.6, body(r.fact, x + 126, q, kw - 150, 6, 10)) + 5; } kb = Math.max(kb, q); }

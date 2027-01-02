@@ -725,19 +725,37 @@ def worlds_checks():
     same('worlds: pairs that every symmetry leaves in place', [w[5] for w in W], fixed)
     same('worlds: the log on single acts (sequential_forcing_check.log): one act only, symmetry leaves none, exactly one, several', [sum(len(q) == 1 for q in pairs), sum(k == 0 for k in fixed), sum(k == 1 for k in fixed), sum(k > 1 for k in fixed)], [int(one), int(no), int(step) + int(go), int(several)])
     # the law, thing by thing: every pair of things acts once, in two rounds. And the long run, from exact fractions
-    def by_things(codes, many):
-        things, done, out = list(codes), set(), []
+    def by_things(codes, many, law='once'):
+        things, done, out, n0 = list(codes), set(), [], len(codes)
         for _ in range(many):
-            new = [(i, j) for i in range(len(things)) for j in range(i) if form(things[i], things[j]) and (i, j) not in done]
+            new = [(i, j) for i in range(len(things)) for j in range(i) if form(things[i], things[j])]
+            if law == 'once': new = [e for e in new if e not in done]
+            if law == 'first': new = [e for e in new if e not in done and max(e) < n0]
+            if law == 'meanings': new = [e for e in {tuple(sorted((things[i], things[j]))): (i, j) for i, j in new}.values() if tuple(sorted((things[e[0]], things[e[1]]))) not in {tuple(sorted((things[a], things[b]))) for a, b in done}]
             done |= set(new)
             things += [things[i] ^ things[j] for i, j in new]
             out.append(Counter(things))
         return out
     import worlds as wo
-    off = [i for i, w in enumerate(W) if w[0] < 6 and [Counter(x) for x in wo.rounds(w[3], 3)[1:]] != by_things(w[3], 3)]
-    same('worlds: the numbers of things after three rounds, against a count of single things (all worlds with up to five things)', off, [])
-    def long_run(w):                                     # how far apart are the largest and the smallest share of a leading part? After four more rounds the gap is less than half, or it is the same
-        e, run = ends[w[2]], wo.rounds(w[3], 13)
+    off = [(i, law) for i, w in enumerate(W) for law in ('once', 'again', 'meanings', 'first') if w[0] < 6 and [Counter(x) for x in wo.rounds(w[3], 3 if law != 'again' else 2, law)[1:]] != by_things(w[3], 3 if law != 'again' else 2, law)]
+    same('worlds: the numbers of things after three rounds (two if all pairs act in every round), against a count of single things, for the four laws (all worlds with up to five things)', off, [])
+    def ended(w):                                        # each pair of meanings once: where it ends, whatever the order, is the start and one thing for each pair that makes the meaning
+        e = ends[w[2]]['places']
+        made = Counter(a ^ b for a, b in itertools.combinations(e, 2) if form(a, b))
+        run = wo.rounds(w[3], 12, 'meanings')
+        for seed in range(3 if w[0] < 6 else 0):         # and one act at a time, in an order drawn by lot
+            lot, got, done = random.Random(seed), Counter(w[3]), set()
+            while left := [e for e in itertools.combinations(sorted(got), 2) if form(*e) and e not in done]:
+                e = lot.choice(left)
+                done.add(e)
+                got[e[0] ^ e[1]] += 1
+            if dict(got) != run[-1]:
+                return False
+        return run[-1] == run[-2] == dict(Counter(w[3]) + made) and all(len({made[c] for c in p}) == 1 for p in ends[w[2]]['parts'])
+    four = re.search(r'witnesses\): equal on every meaning of each piece of the closure in (\d+) of (\d+) starts', read(os.path.join(DEEP, 'tools', 'contract_check.log'))).groups()
+    same('worlds: each pair of meanings once: it ends with the number that the deep pass gives (contract_check.log), and what comes is even in each part', [all(ended(w) for w in W), sum(ended(w) for w in W if w[0] < 6), sum(w[0] < 6 for w in W)], [True, int(four[0]), int(four[1])])
+    def long_run(w, law='once'):                                     # how far apart are the largest and the smallest share of a leading part? After four more rounds the gap is less than half, or it is the same
+        e, run = ends[w[2]], wo.rounds(w[3], 13, law)
         new = [{c: run[r][c] - run[r - 1].get(c, 0) for c in e['places']} for r in (9, 13)]
         size = [sum(new[1][c] for c in p) for p in e['parts']]
         top = [p for p, z in zip(e['parts'], size) if z == max(size)]
@@ -747,6 +765,19 @@ def worlds_checks():
             return 'neither: %s' % gap
         return ('all' if len(e['parts']) == 1 else 'tie' if len(top) > 1 else 'one') + ('/equal' if flat else '/swing')
     same('worlds: what the shares do, from the exact numbers of rounds nine and thirteen', [i for i, w in enumerate(W) if long_run(w) != w[4]], [])
+    same('worlds: what they do if all pairs act in every round, from the same rounds', [i for i, w in enumerate(W) if long_run(w, 'again') != w[7]], [])
+    def one_piece(w, q):
+        seen, go = set(), [0]
+        while go:
+            a = go.pop()
+            if a not in seen:
+                seen.add(a)
+                go += [b for e in q if a in e for b in e]
+        return len(seen) == w[0]
+    log = re.search(r'3-meaning connected starts: (\d+) reach exactly 1/3 \(their counts become equal\), (\d+) swing; connected starts with more than 3 meanings: (\d+) reach equal weight', read(os.path.join(DEEP, 'tools', 'enlistment_check.log'))).groups()
+    whole = [(w[2], w[7]) for w, q in zip(W, pairs) if one_piece(w, q)]
+    same('worlds: the same, for the worlds that hang together at the start, against the log on repeat rounds (enlistment_check.log)', [whole.count((0, 'all/equal')), whole.count((0, 'all/swing')), sum(e > 0 and f == 'all/equal' for e, f in whole), len(whole)], [*map(int, log), sum(map(int, log))])
+    same('worlds: how many of each group do what if all pairs act in every round', [e['again'] for e in ends], [dict(sorted(Counter(w[7] for w in W if w[2] == k).items())) for k, e in enumerate(ends)])
     same('worlds: how many of each group do what', [e['fates'] for e in ends], [dict(sorted(Counter(w[4] for w in W if w[2] == k).items())) for k, e in enumerate(ends)])
     asks = dict(one=sum(len(q) == 1 for q in pairs), alone=sum(k == 1 for k in fixed), equal=sum(good(e) for e in ends), swing=sum(w[4].endswith('swing') for w in W), parts=sum(len(ends[w[2]]['parts']) > 1 for w in W))
     same('worlds: the numbers beside the questions', {a['id']: a['worlds'] for a in X['asks']}, asks)
@@ -760,9 +791,9 @@ def worlds_checks():
     drawn = [(w, g) for w, g in re.findall(r'<g data-world="([\d-]+)">(.*?)</g>', t)]
     same('worlds.svg: every world once, in the order of its number, with its things and pairs', [[w, g.count('<circle'), g.count('M')] for w, g in drawn], [['%d-%d' % (w[0], w[1]), w[0], len(q)] for w, q in zip(W, pairs)])
     same('worlds.svg: the places of each group', [[i, sorted(map(int, re.findall(r'data-place="(\d+)"', g)))] for i, g in re.findall(r'<g data-end="([^"]+)">(.*?)</g>', t)], [[e['id'], e['places']] for e in ends])
-    runs = re.findall(r'<g data-run="(\d-\d+)/(\d+)">(.*?)</g>', t)
+    runs = re.findall(r'<g data-run="(\d-\d+)/(\w+)/(\d+)">(.*?)</g>', t)
     codes = {'%d-%d' % (w[0], w[1]): w[3] for w in W}
-    same('worlds.svg: the balls of the worlds that run', [sorted(map(int, re.findall(r'data-ball="(\d+)"', g))) for _, _, g in runs], [sorted(wo.rounds(codes[i], int(r))[-1]) for i, r, _ in runs])
+    same('worlds.svg: the balls of the worlds that run', [[i, law, sorted(map(int, re.findall(r'data-ball="(\d+)"', g)))] for i, law, _, g in runs], [[i, law, sorted(wo.rounds(codes[i], int(r), law)[-1])] for i, law, r, _ in runs])
 
 
 def ledger_checks():
@@ -1927,13 +1958,17 @@ def worlds_page(p):
     links = [sum(wo.OTHER[a][b] for a, b in itertools.combinations(sorted(m), 2)) for m in meanings]
     same('worlds: each world at its start: balls, dots for what it can still reach, sticks, bars', q['starts'], [[i, len(set(w[3])), len(ends[w[2]]['places']) - len(m), n, len(m)] for i, w, m, n in zip(ids, W, meanings, links)])
     want = {}
-    for i, r, _ in q['runs']:
-        want[i] = ' '.join('%d:%d' % kv for kv in sorted(wo.rounds(W[ids.index(i)][3], r)[-1].items()))
-    same('worlds: the exact numbers after some rounds, as the page counts them', {i: t for i, _, t in q['runs']}, want)
+    for i, law, r, _ in q['runs']:
+        want[i + ' ' + law] = ' '.join('%d:%d' % kv for kv in sorted(wo.rounds(W[ids.index(i)][3], r, law)[-1].items()))
+    same('worlds: the exact numbers after some rounds, as the page counts them, for each of the four laws', {i + ' ' + law: t for i, law, _, t in q['runs']}, want)
+    ok('worlds: all four laws run on the page, each in at least twenty worlds', all(sum(x[1] == l['id'] for x in q['runs']) >= 20 for l in X['laws']) and len(X['laws']) == 4, len(q['runs']))
     ok('worlds: the volumes of the balls add up to the same total at every step, and each is the share', q['volume'] < 1e-5, 'largest difference %.0e' % q['volume'])
     ok('worlds: each ball stands at its own place, and two are other exactly if an odd number of axes has two that are awake and differ', q['places'] == [64, 0], q['places'])
     same('worlds: by hand: two that are other make a third, two that are silent do nothing, and a pair acts once', q['hand'], [3, 3, 3, 2])
     same('worlds: the worlds that a question lights up', q['asks'], {a['id']: a['worlds'] for a in X['asks']})
+    even = sum(w[7] in ('all/equal', 'tie/equal') for w in W)
+    same('worlds: under the other laws the two questions on the long run change, or are not there', q['others'], {'again': [5, 66, even, sum(w[7].endswith('swing') for w in W), 17], 'meanings': [5, 66, 17], 'first': [5, 66, 17]})
+    same('worlds: a law that ends says so, and its buttons rest', q['ended'], [True, True, 'The law owes nothing any more, so here it ends.'])
     ok('worlds: nothing moves before someone acts', q['still'] == [True, 'Nothing has happened. '], q['still'])
     loose = sum(not w[4].startswith('all') for w in W)
     ok('worlds: the sentences of the page have the right numbers', 'there are %d.' % len(W) in q['sub'] and 'one of five families' in q['sub'] and '%d of them reach one of five families, of 3, 10, 15, 21 or 36 meanings. The other %d fall into parts' % (len(W) - loose, loose) in q['panel'] and sum(len(e['parts']) == 1 for e in ends) == 5, q['sub'][:200])

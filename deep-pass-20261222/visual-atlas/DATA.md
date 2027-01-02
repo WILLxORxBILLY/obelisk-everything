@@ -35,9 +35,10 @@ Every world with up to six things, and where each of them ends.
 |---|---|---|
 | `ends` | list, 8 entries | The eight sets of meanings in which the worlds end: the places in the cube, their parts, how many worlds end there and what their shares do, and for each part the numbers of the strongly regular graph and how much a round shrinks the gap to equal shares |
 | `fates` | map, 6 entries | What the shares do in the long run, in words |
-| `worlds` | list, 202 entries | Each world: the number of things, the pairs that are other as bits, the set in which it ends, the place of the meaning of each thing, what its shares do, how many pairs every symmetry leaves in place, and how many renamings change nothing |
+| `worlds` | list, 202 entries | Each world: the number of things, the pairs that are other as bits, the set in which it ends, the place of the meaning of each thing, what its shares do, how many pairs every symmetry leaves in place, how many renamings change nothing, and what its shares do if all pairs act in every round |
 | `asks` | list, 5 entries | Five questions, with the number of worlds of which each is true |
 | `refs` | list, 6 entries | The works that the page names, each with its DOI |
+| `laws` | list, 4 entries | The four laws of acts that the reader can supply, what each says, and where the deep pass states it |
 
 ## `data/claims.js`
 

@@ -2,6 +2,12 @@
 
 Agent-written. Newest first.
 
+## 29. Four laws for the same worlds
+- **Choose the law of acts.** The register gives none, so the page of [all small worlds](worlds.html) now lets you supply one of four, as the deep pass wrote them down. Each pair once: it goes on for ever. All pairs in every round: it goes on for ever too, and the smallest world has equal shares from its first round. Each pair of meanings once: it ends, and of each meaning came the same number of things, in whatever order one acts. Only the first things: it ends after one round.
+- So one sees with one click that the same world does other things under another law. Whether it goes on, and how much there is of each, is decided by what is supplied.
+- The groups and the questions follow the law. The second count covers all four laws, and agrees with three more logs of the deep pass: 47 of 47 worlds, and 6, 10 and 126 of 142.
+- The poster shows two worlds under two laws each.
+
 ## 28. Every world with up to six things
 - **A new view: [worlds.html](worlds.html).** A world is a few things, and which two of them are other. With two to six things, and at least one pair that is other, there are exactly 202. They all stand on one page, each as a small picture, in groups by where they end. It is the place to begin: here one can work the two primitives by hand.
 - **The cube of meanings.** Each meaning has its place in a cube of 4 × 4 × 4. On each axis it is silent, or one of three that are other to each other. Two meanings are other if that holds on an odd number of axes. So the picture is no arrangement by taste: the places carry the whole comparison. The volume of a ball is its share of all things.

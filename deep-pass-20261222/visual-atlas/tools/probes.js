@@ -205,7 +205,11 @@ window.PROBES = {
     for (const w of W) { V.choose(w.id, true); const c = atlasCounts(); out.starts.push([w.id, c.balls, c.dots, c.sticks, c.bars]); }
     const text = (s) => [...s.cnt.entries()].sort((a, b) => a[0] - b[0]).map(([c, n]) => `${c}:${n}`).join(' ');
     const sound = () => { const sum = A.worldTotal(V.S.s); let v = 0; for (let c = 0; c < 64; c++) { const r = V.goal[c] / 24.5; v += r ** 3; out.volume = Math.max(out.volume, Math.abs(r ** 3 - (V.S.s.cnt.has(c) ? Number((V.S.s.cnt.get(c) * 10n ** 15n) / sum) / 1e15 : 0))); } out.volume = Math.max(out.volume, Math.abs(v - 1)); };
-    for (let k = 0; k < W.length; k += 9) { const r = 3 + ((k / 9) % 5); V.choose(W[k].id, true); sound(); V.until(r); sound(); out.runs.push([W[k].id, r, text(V.S.s)]); }
+    for (const [j, law] of ['once', 'again', 'meanings', 'first'].entries()) { V.setLaw(law); for (let k = j; k < W.length; k += 9) { const r = 3 + (((k - j) / 9) % 5); V.choose(W[k].id, true); sound(); V.until(r); sound(); out.runs.push([W[k].id, law, r, text(V.S.s)]); } }
+    /* the other laws: their questions, and what a law says that ends */
+    out.others = {}; for (const law of ['again', 'meanings', 'first']) { V.setLaw(law); out.others[law] = all('[data-ask] b').map((b) => +b.textContent); }
+    V.setLaw('meanings'); V.choose('6-4153', true); V.until(12); out.ended = [q('#round').disabled, A.worldEnded(V.S.s), (/The law owes nothing any more, so here it ends\./.exec(q('.now').textContent) || [''])[0]];
+    V.setLaw('once');
     /* where the balls are drawn. The comparison is read from the places alone */
     V.choose('6-4153', true); V.until(10); V.settle();
     const at = X.ends[V.S.w.end].places.map((c) => { const p = V.at(c); return [c, [p.x, p.y, p.z].map((v) => Math.round(v / 50 + 1.5))]; }).map(([c, [x, y, z]]) => [c, [x, y, 3 - z]]), every = new Set();

@@ -104,16 +104,23 @@ def place(w):
     raise SystemExit('a world that ends in none of the sets: %s' % w)
 
 
-def rounds(codes, many):
-    """each pair that is other acts once, all at once in rounds (premises S0 to S5). Exact numbers of things for each meaning, after each round"""
+def rounds(codes, many, law='once'):
+    """exact numbers of things for each meaning, after each round. In a round all acts that the law owes are done at once. Four laws, each of them supplied:
+    once: every pair of things that is other acts once, new things too (premises S0 to S5 of the ledger; contract K3). again: every such pair acts in every round (the repeat
+    rounds of ENLISTMENT.md). meanings: every pair of meanings that is other acts once (contract K4). first: only the pairs of the things of the start, once (contract K2)"""
     now = Counter(codes)
-    was, out = Counter(), [dict(now)]
-    for _ in range(many):
+    was, seen, out = Counter(), set(), [dict(now)]
+    for r in range(many):
         new = Counter(now)
         for u, v in itertools.combinations(sorted(now), 2):
             if OTHER[u][v]:
-                new[u ^ v] += now[u] * now[v] - was[u] * was[v]
-        was, now = now, new
+                if law == 'meanings':
+                    n = (u, v) not in seen
+                    seen.add((u, v))
+                else:
+                    n = now[u] * now[v] - was[u] * was[v] if law == 'once' else now[u] * now[v] if law == 'again' or r == 0 else 0
+                new[u ^ v] += int(n)
+        was, now = now, Counter({c: n for c, n in new.items() if n})
         out.append(dict(now))
     return out
 
@@ -137,12 +144,12 @@ def even(x, part):
     return True
 
 
-def fate(w, end):
+def fate(w, end, law='once'):
     """what the shares do in the long run when every pair acts once, in rounds. From exact numbers of the things that came in the last rounds, which soon are nearly all.
     Gives a word, and the widest gap that is left: the largest share divided by the smallest, in the part or the parts that lead"""
-    run = rounds(w['codes'], 9)
+    run = rounds(w['codes'], 9, law)
     while set(run[-1]) - {0} != end['places'] or set(run[-2]) - {0} != end['places']:
-        run = rounds(w['codes'], len(run) + 1)
+        run = rounds(w['codes'], len(run) + 1, law)
     new, before = ({c: run[k][c] - run[k - 1].get(c, 0) for c in end['places']} for k in (-1, -2))
     parts = pieces(end['places'])
     size = [sum(new[c] for c in p) for p in parts]
@@ -195,7 +202,7 @@ def main():
     W = [w for n in range(2, 7) for w in graphs(n)]
     for w in W:
         w['end'], w['codes'] = place(w)
-        w['fate'] = fate(w, ENDS[w['end']])
+        w['fate'], w['again'] = fate(w, ENDS[w['end']]), fate(w, ENDS[w['end']], 'again')
         w['alone'], same = alone(w)
         if same != w['same']:
             raise SystemExit('two counts of the renamings differ: %s' % w)
@@ -207,9 +214,9 @@ def main():
         if closure(e['places']) != e['places'] or sorted(len(p) for p in parts) != [int(x) for x in e['id'][1:].split('+')]:
             raise SystemExit('the set %s is not closed or has other parts' % e['id'])
         regular = [graph(p) for p in parts]
-        ends.append(dict(id=e['id'], axes=e['axes'], places=sorted(e['places']), parts=[sorted(p) for p in parts], worlds=len(mine), fates={f: sum(w['fate'] == f for w in mine) for f in sorted({w['fate'] for w in mine})}, regular=[r[0] for r in regular], shrink=[r[1] for r in regular], **N['ends'][e['id']]))
-    worlds = [[w['n'], w['mask'], w['end'], w['codes'], w['fate'], w['alone'], w['same']] for w in W]
-    write_js('worlds.js', 'worlds', dict(ends=ends, fates=N['fates'], worlds=worlds, asks=[dict(a, worlds=sum(map(ASK[a['id']], W))) for a in N['asks']], refs=N['refs']), 'Every world with up to six things and where it ends, computed by tools/worlds.py with exact integers.')
+        ends.append(dict(id=e['id'], axes=e['axes'], places=sorted(e['places']), parts=[sorted(p) for p in parts], worlds=len(mine), fates={f: sum(w['fate'] == f for w in mine) for f in sorted({w['fate'] for w in mine})}, again={f: sum(w['again'] == f for w in mine) for f in sorted({w['again'] for w in mine})}, regular=[r[0] for r in regular], shrink=[r[1] for r in regular], **N['ends'][e['id']]))
+    worlds = [[w['n'], w['mask'], w['end'], w['codes'], w['fate'], w['alone'], w['same'], w['again']] for w in W]
+    write_js('worlds.js', 'worlds', dict(ends=ends, fates=N['fates'], worlds=worlds, asks=[dict(a, worlds=sum(map(ASK[a['id']], W))) for a in N['asks']], refs=N['refs'], laws=N['laws']), 'Every world with up to six things and where it ends, computed by tools/worlds.py with exact integers.')
     print('worlds: %d (%s); ends: %s; fates: %s; one act only: %d; pairs that no renaming moves, none, one, more: %s' % (len(W), ' '.join('%d:%d' % kv for kv in sorted(Counter(w['n'] for w in W).items())), ' '.join('%s:%d' % (e['id'][1:], e['worlds']) for e in ends), dict(Counter(w['fate'] for w in W)), sum(len(w['pairs']) == 1 for w in W), [sum(min(w['alone'], 2) == k for w in W) for k in range(3)]))
 
 

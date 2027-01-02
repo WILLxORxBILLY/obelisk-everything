@@ -101,6 +101,7 @@ FAULTS = [
     ('a small world is left out', edit('worlds.js', lambda o: o['worlds'].pop(60)), 'by the formula of Burnside'),
     ('a thing of a small world is put at another place', edit('worlds.js', lambda o: o['worlds'][100][3].__setitem__(0, o['worlds'][100][3][0] ^ 1)), 'have the comparisons of the table'),
     ('a world whose shares swing is said to even out', edit('worlds.js', lambda o: o['worlds'][0].__setitem__(4, 'all/equal')), 'from the exact numbers of rounds nine and thirteen'),
+    ('a world is said to even out if all pairs act in every round, and it swings', edit('worlds.js', lambda o: next(w for w in o['worlds'] if w[7] == 'all/swing').__setitem__(7, 'all/equal')), 'if all pairs act in every round, from the same rounds'),
     ('a world is missing on the poster', text('plates/worlds.svg', 'data-world="5-', 'data-gone="5-'), 'worlds.svg: every world once'),
     ('a premise is taken from under a result', edit('ledger.js', lambda o: next(r for r in o['results'] if r['id'] == 'step')['needs'].remove('P2')), 'name other premises than the tower has'),
     ('a premise is given other words than the ledger has', edit('ledger.js', lambda o: o['premises'][3].update(text='No pair has priority')), 'as the two tables of PREMISE-LEDGER.md have them'),
