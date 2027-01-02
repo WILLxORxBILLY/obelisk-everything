@@ -1,5 +1,10 @@
 # Obelisk master unification
 
+**[XIV · When records return](later/README.md)** · [Interactive atlas](later/atlas.html) · [Five plates](later/plates.pdf) · [995 statements and 1,147 links](later/graph.json) · [Handoff](later/HANDOFF.md)
+
+* [Third-share test and sharp informative curve](later/SHARE.md) · [Critical divisibility and two-slot obstruction](later/COMPOSE.md) · [Retry horizon and F09](later/RETRY.md)
+* [Companion rank and exact imitation](later/TAG.md) · [108 closing pins](later/closing.tsv) · [Peer connections](later/PEERS.md) · [Replay](later/logs/replay.log)
+
 **[XIII · Which records can meet?](joint/README.md)** · [Interactive atlas](joint/atlas.html) · [Eight plates](joint/plates.pdf) · [960 statements and 1,107 links](joint/graph.json) · [Handoff](joint/HANDOFF.md)
 
 * [Binary rigidity and the third returned share](joint/BINARY.md) connect joint occurrence error to conditional reset. [Nine-frame readout](joint/ACCESS.md) and [minimum private audits](joint/AUDIT.md) give distinct tests. [Bell selection](joint/operator/README.md) · [C76](joint/intake/FOUR.md)

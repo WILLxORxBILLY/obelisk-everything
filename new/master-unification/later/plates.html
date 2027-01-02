@@ -1,0 +1,58 @@
+<style>.hero{font:normal 32px Georgia;color:var(--a)}.stat{font-size:22px}svg{max-height:310px}select{padding:6px}hr{margin:15px 0} .chart{margin:8px auto} @media(max-width:550px){.stat{font-size:18px}} </style>
+<section><h1>What survives another turn?</h1><p class=lead>Each tile is one of the 256 translations. A rust tile can change the decoder after some allowed word. A teal tile preserves the answer for every word through this depth.</p>
+<div class=cols><div class=box><small>01 / Eight original axes • row-major grades</small><div id=bank class=chart></div><div class=mini>Top left is zero. The outlined tile follows the selected grade.</div></div><div class=box><label>Chart <select id=chart><option>E</option><option>U</option></select></label>
+<label>Maximum turns <output id=lv></output><input id=l type=range min=0 max=4 value=1></label>
+<label>Selected grade <output id=gv></output><input id=g type=range min=1 max=255 value=6></label><div class=facts id=orbit></div><hr><div class=mini id=possible></div></div></div>
+<aside>The native decoder uses grades 2 and 1. A redesigned minority of size 64 works against the selected direction exactly when its critical predictive width divides 64.</aside></section>
+<section hidden><h1>From a signed plane to delivered bias</h1><p class=lead>At half acceptance the geometric compression defect gives the exact sharp bias on a full crossing. The dashed comparison caps a selector with only two shares on the native eight groups.</p>
+<div class=cols><div class=box><small>02 / Conditional bias V versus joint error R</small><div id=curve></div></div><div class=box><label>Minority labels <output id=ev></output><input type=range id=minor min=1 max=128 value=64></label>
+<label>Rational direction (100, n) <output id=nv></output><input type=range id=n min=0 max=100 value=10></label><div class=facts id=sharp></div><hr><p class=mini>Teal shows full third-share access. Rust shows the linear cap. The two readings are alternative experiments on one preparation.</p></div></div>
+<aside>The construction pairs each minority label with a distinct majority label. The ratio V²/ε² on this curve equals the F09 compression defect.</aside></section>
+<section hidden><h1>When a retry reveals the whole sign</h1><p class=lead>Compare two uses of a stored sign. Parity fragments give no information until the last delivery. A stationary weak read repeats the sign occasionally, leaving a blank otherwise.</p>
+<div class=cols><div class=box><small>03 / Trace distance by completed step</small><div id=retry></div></div><div class=box><label>Final parity fragment <output id=hv></output><input type=range id=h min=2 max=24 value=12></label><label>Chance of revealing the sign <output id=zv></output><input type=range id=z min=0 max=100 value=6></label><label>Observed steps <output id=bv></output><input type=range id=b min=0 max=24 value=11></label><div class=facts id=signals></div></div></div>
+<aside>The teal curve is the parity construction. The rust curve is the two-state source. For exact tests of stationary m-level memory the sharp universal horizon is m²−1. Small finite errors require a separate tail bound.</aside></section>
+<section hidden><h1>Which companion can still protect the meter?</h1><p class=lead>Seven counts, three protected levels, one missed-registration budget. Compare a visible release flag with a small amount of depolarizing noise on the transmitted companion.</p>
+<div class=cols><div class=box><small>04 / Maximum exact imitation mass</small><div id=tag></div><p class=mini>Horizontal axis is transmission t. The isolated dot at t=1 is the noisy channel’s jump.</p></div><div class=box><label>Transmission t <output id=tv></output><input type=range id=t min=0 max=100 value=90></label><label>Missed fraction <output id=mv></output><input type=range id=m min=0 max=80 value=10></label><div class=facts id=rank></div><hr><div class=mini>Rust releases the full tag with a flag at rate t. Teal sends tρ+(1−t)I/3. Rank is measured on the actual output support.</div></div></div>
+<aside>Even near complete transmission the depolarized return can exclude exact imitation from positive counts. This gives no uniform lower bound on how often a nearly perfect imitation will be rejected.</aside></section>
+<section hidden><h1>Two late slots expose a forced decision</h1><p class=lead>Under the perfect-sender assumptions of Integration 40, at least 864 response units lie on double-skew words. A selector may choose which slot’s meter to test.</p>
+<div class=cols><div class=box><small>05 / 120 × 120 double-skew labels</small><div id=pairs></div><p class=mini>Sorted by survival. The dark corner contains the pairs that can escape every test. A small corner is identified by a callout.</p></div><div class=box><label>Allowed depth <select id=pairdepth><option>0</option><option selected>1</option><option>2</option></select></label><label>Chart <select id=pairchart><option>E</option><option>U</option></select></label>
+<div class=facts id=floor></div><hr><div class=mini>Each escaping pair holds at most 32 response units. The remaining mass forces a lower bound on signed distinguishability δ. One such comparison gives V ≥ δ√(R(1/2−R)) at half acceptance.</div></div></div>
+<aside>The selector needs access to the actual joint remainder. A zero lower bound from this counting test leaves the true value open.</aside></section>
+<!--script-->
+;['Reuse','Sharp curve','Retries','Companion','Two slots','Proof map'].forEach((n,i)=>{let b=document.createElement('button');b.textContent=n;b.onclick=()=>tab(i);document.querySelector('nav').appendChild(b)})
+const rect=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>',pct=x=>fmt(100*x,2)+'%',N=n=>Array.from({length:n},(_,i)=>i)
+function reuse(){
+let d=schedule[$('chart').value],h=v('l'),a=v('g'),F=d.levels[Math.min(h,d.levels.length-1)],M=2**d.ranks[h][a],s=''
+for(let i of N(256)){let x=99+18*(i%16),y=8+18*Math.floor(i/16);if(i===a)s+=rect(x-2,y-2,20,20,ink)+rect(x,y,16,16,'white')
+s+=rect(x+(i===a?2:0),y+(i===a?2:0),i===a?12:16,i===a?12:16,F[i]?'#cc7454':i?green:ink)}
+put('bank',svg(s,303));put('gv',a);put('lv',h);put('orbit',fact('Safe incl. zero',F.filter(x=>!x).length)+fact('Crossing',F.filter(x=>x).length,'coral')+fact('Selected width',M)+fact('Native future rows',d.depths[Math.min(h,d.depths.length-1)][0]))
+put('possible',M<=64?'A decoder exists for this direction. The native decoder '+(F[a]?'already fails.':'also works.'):'No 64-label decoder survives this direction.')}
+function chartPlot(id,ymax,xmax,series,p,isTime=false){
+const X=x=>56+402*x/xmax,Y=y=>255-224*y/ymax;let s=''
+for(let i of N(5)){let y=ymax*i/4,x=xmax*i/4;s+=line(56,Y(y),458,Y(y))+label(24,Y(y)+4,fmt(y,3))+label(X(x),279,isTime?x:fmt(x,3))}
+s+=line(X(p),22,X(p),256,gray,2)
+for(let [f,c,mode] of series){
+if(mode==='step'){for(let i=0;i<xmax;i++)s+=line(X(i),Y(f(i)),X(i+1),Y(f(i)),c,3)+line(X(i+1),Y(f(i)),X(i+1),Y(f(i+1)),c,3)}
+else s+=plot(X,x=>Y(f(x)),0,xmax,c,3)
+if(mode==='dash')s=s.replace(/\/>$/,' stroke-dasharray="6 4"/>')
+if(id!=='tag'||p!==1||c!==green)s+=dot(X(p),Y(f(p)),c,6)}
+put(id,svg(s,296))}
+function curveView(){
+let n=v('n'),e=v('minor')/256,C=(1e4-n*n)/(1e4+n*n),R=e*(1-C),f=x=>Math.sqrt(x*(2*e-x))
+put('ev',v('minor'));put('nv',n);put('sharp',fact('Meter error ε',pct(e))+fact('Joint error R',pct(R))+fact('Sharp bias V',pct(f(R)))+fact('F09 defect',pct(1-C*C)))
+chartPlot('curve',e,e,[[x=>Math.min(e,1.75*x),rust,'dash'],[f,green]],R)}
+function retryView(){let h=v('h'),z=v('z')/100,b=v('b'),f=x=>+(x>=h),a=x=>1-(1-z)**x
+put('hv',h);put('zv',pct(z));put('bv',b);put('signals',fact('Parity',pct(f(b)))+fact('Weak read',pct(a(b)),'coral'));chartPlot('retry',1,24,[[a,rust,'step'],[f,green,'step']],b,true)}
+function tagView(){let t=v('t')/100,m=v('m')/100,f=x=>m+(1-m)*x*2/9
+put('mv',pct(m));put('tv',pct(t));put('rank',fact('Flagged',pct(f(t)),'coral')+fact('Depolarized',pct(t===1?f(1):m))+fact('Flagged rank',t===0?'3 / 3':t===1?'1 / 9':'4 / 12')+fact('Noisy rank',t===1?'1 / 9':'9 / 9'))
+chartPlot('tag',1,1,[[f,rust],[x=>m,green]],t)
+
+let e=document.querySelector('#tag svg');e.innerHTML+=dot(458,255-224*m,'white',5)+dot(458,255-224*f(1),green,5)}
+function joint(){let a=schedule[$('pairchart').value].skew[v('pairdepth')],b=a*a,m=Math.max(0,864-b*32),h=a*2.3
+let s=rect(102,7,276,276,'#e9b096')
+for(let j=0;j<=10;j++)s+=line(102+j*27.6,7,102+j*27.6,283,'white')+line(102,7+j*27.6,378,7+j*27.6,'white')
+if(h)s+=rect(102,7,h,h,ink)
+if(a===3)s+=line(110,14,172,62,ink)+label(178,68,'3 × 3','start')
+put('pairs',svg(s,293));put('floor',fact('Surviving pairs',b)+fact('Exposed mass ≥',m)+fact('δ lower bound',pct(Math.sqrt(2*m/14400/256)))+fact('Per slot',a+' / 120'))}
+for(let [keys,fn] of [[['chart','g','l'],reuse],[['minor','n'],curveView],[['h','z','b'],retryView],[['t','m'],tagView],[['pairchart','pairdepth'],joint]]){for(let k of keys)$(k).oninput=fn;fn()}
+filter();focusNode('xiv-channel');tab(0)
