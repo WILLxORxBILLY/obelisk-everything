@@ -13,7 +13,7 @@ test "$(git -C "$MATHLIB_DIR" rev-parse HEAD)" = "$pin"
 test -z "$(git -C "$MATHLIB_DIR" status --porcelain --untracked-files=no)"
 echo "Mathlib $pin"
 if [ "${MATHLIB_OFFLINE:-0}" != 1 ]; then
-  (cd "$MATHLIB_DIR" && lake exe cache get Mathlib/Analysis/InnerProductSpace/Basic.lean \
+  (cd "$MATHLIB_DIR" && lake exe cache get Mathlib/Analysis/InnerProductSpace/Basic.lean Mathlib/Analysis/InnerProductSpace/Projection/FiniteDimensional.lean \
    Mathlib/Topology/Connected/Clopen.lean Mathlib/Topology/Order/IntermediateValue.lean \
    Mathlib/Tactic/Linarith.lean Mathlib/Tactic/Ring.lean Mathlib/LinearAlgebra/Eigenspace/Basic.lean \
    Mathlib/RingTheory/RootsOfUnity/PrimitiveRoots.lean \
@@ -35,6 +35,6 @@ for file in Components Path Nine Audit Grading Analytic Support; do
   lean -DwarningAsError=true -o "$obj/$file.olean" "$file.lean"
 done
 lp=$(cd "$MATHLIB_DIR" && lake env printenv LEAN_PATH)
-for file in Root Degree Geometry Blocks Index Connect Hodge Skein Curvature Maximum Chern Flow Transport Realization Assembly NineLink Charts Cluster Fibers Horizon Global Skeleton Removable Bundles Kummer Compact Atlas Incidence Plumbing PairChart Triple Polar Cyclic Germ Defect MetricExtension; do
+for file in Root Degree Geometry Blocks Index Connect Hodge Skein Curvature Maximum Chern Flow Transport Realization Assembly NineLink Charts Cluster Fibers Horizon Global Skeleton Removable Bundles Kummer Compact Atlas Incidence Plumbing PairChart Triple Polar Cyclic Germ Defect Recover Seams MetricExtension; do
   LEAN_PATH="$obj:$lp" lean -DwarningAsError=true -o "$obj/$file.olean" "$file.lean"
 done
