@@ -1,0 +1,306 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Obelisk 32 · The directed receiver</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef2ef;color:#142f41;font:16px/1.5 system-ui,sans-serif}main{width:min(1180px,96%);margin:auto}header{background:#102d40;color:white;padding:30px 4%;border-radius:0 0 18px 18px}h1{font-size:clamp(27px,4vw,48px);line-height:1.13;margin:9px 0}header p{color:#deebe8;max-width:850px;margin:10px 0}.cap{color:#81e2ce;font-size:13px;font-weight:700;letter-spacing:.13em}.panel,article{border-radius:14px;background:white;padding:18px;margin:14px 0}button,select{background:#f3f6f5;color:#183c50;border:1px solid #becdc9;border-radius:7px;font:inherit;padding:7px;cursor:pointer}button.primary{background:#00796a;color:white}button:hover,select:hover{border-color:#00796a}label{display:grid;gap:4px;font-size:14px;color:#465c68}section{display:flex;align-items:end;gap:10px;flex-wrap:wrap}input{width:100%;accent-color:#00796a}#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}article{margin:0;border:2px solid transparent}article.active{border-color:#008873}h2,h3{margin:0 0 8px}small{color:#526879}table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;border-bottom:1px solid #e2e7e5;padding:7px 3px}tr.selected{background:#d2f0e8}.on{color:#007363;font-weight:700}#msg{min-height:60px;margin:12px 0;padding:10px 13px;background:#e6f3ef;border-left:4px solid #008875}#binding{padding:16px 20px;border-radius:10px;background:#17394a;color:#f0fffa}#binding.spare{background:#843f1b}svg{width:100%;height:auto;display:block}#timeline{height:25px;display:flex;gap:1px}#timeline i{flex:1}#timeline i.past{opacity:1}i{opacity:.22}code{font-size:15px}summary{cursor:pointer;font-size:19px;font-weight:600}.scroll{overflow-x:auto}.scroll svg{min-width:740px}p{max-width:930px}a{color:#006457}
+@media(max-width:880px){#grid{grid-template-columns:1fr}.panel,article{padding:11px}#timeline{gap:0}}
+</style>
+<main><header><div class="cap">OBELISK  /  32     •     INTERACTIVE PROOF</div><h1>Who commands the next contact?</h1><p>Replay one productive write at a time. A circulating permission starts each station. The first successful probe is held for four comparisons and reused on the next lap.</p></header>
+<div class="panel"><section><label>Hidden frame<select id="frame"></select></label><label>Interleaving<select id="mode"><option>Drain every contender</option><option>Postpone losers</option></select></label><label>Winning index<select id="winner"><option>Lowest hot</option><option>Highest hot</option></select></label><label>Material during load<select id="body"><option>Original</option><option>Equivalent spare</option></select></label></section>
+<div id="msg" aria-live="polite"></div><div id="timeline"></div><input id="slider" type="range" min="0" value="0" aria-label="Committed write"><section><button id="start">Restart</button><button id="back">−1</button><button id="step">+1</button><button class="primary" id="play">Play</button><button id="sample">Next read</button><button id="publish">Next publication</button><b id="bill"></b></section>
+<small>Each block is a write. Purple marks gates, green marks source turns, orange marks flags and navy marks station logic. The slider is an observer's replay control.</small></div>
+<div id="grid"></div>
+<div class="panel"><h2 id="result"></h2><p id="binding"></p><small>Profile numbers and hidden identities are laboratory annotations. The controller sees only installed comparison bits. No elapsed time, failed attempts or physical energy are inferred.</small></div>
+<details class="panel" open><summary>Why the bare turn gets stuck</summary><p>Leave one positive source turn enabled. Repeating the same edge is legal forever. The first turn loads the probe. The next undoes it. Adding an independently tested comparison blocks the reverse while the reader works.</p><section><button id="bounce">Repeat bare turn</button><code id="repeat"></code></section><p>Even the guarded machine cannot exclude a world that never starts. Maximal productive execution is a premise. The material selector above changes the hidden cause and leaves the observed trajectory unchanged.</p></details>
+<div class="panel"><h2>Timing plate · fixed frame 22</h2><div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 815" font-family="DejaVu Sans,Arial,sans-serif" role="img" aria-label="132-write maximal first lap, captured dual rail observations and work per output">
+<rect x="0" y="0" width="1200" height="815" rx="0" fill="#f6f6f0"/>
+<rect x="0" y="0" width="1200" height="134" rx="0" fill="#102d40"/>
+<text x="44" y="38" font-size="16" font-weight="600" fill="#98e1d0" text-anchor="start">OBELISK   /   CORRESPONDENCES 32                                        DIRECTED CAPTURE     •     FRAME 22</text>
+<text x="44" y="82" font-size="39" font-weight="600" fill="#ffffff" text-anchor="start">One load, four reads, one release</text>
+<text x="44" y="111" font-size="18" font-weight="400" fill="#e2ebed" text-anchor="start">A worst first lap  ·  132 productive writes  ·  3 ports  ·  9 receiving lanes  ·  no fair edge selection</text>
+<text x="44" y="174" font-size="21" font-weight="600" fill="#19354c" text-anchor="start">01    Every mark represents a committed write</text>
+<text x="45" y="238" font-size="15" font-weight="400" fill="#19354c" text-anchor="start">P1   /   0</text>
+<path d="M146 233L1146 233" stroke="#ced6d5" stroke-width="1"/>
+<text x="45" y="273" font-size="15" font-weight="400" fill="#19354c" text-anchor="start">P1   /   1</text>
+<path d="M146 268L1146 268" stroke="#ced6d5" stroke-width="1"/>
+<text x="45" y="308" font-size="15" font-weight="400" fill="#19354c" text-anchor="start">P1   /   2</text>
+<path d="M146 303L1146 303" stroke="#ced6d5" stroke-width="1"/>
+<text x="45" y="350" font-size="15" font-weight="400" fill="#19354c" text-anchor="start">P2   /   0</text>
+<path d="M146 345L1146 345" stroke="#ced6d5" stroke-width="1"/>
+<text x="45" y="385" font-size="15" font-weight="400" fill="#19354c" text-anchor="start">P2   /   1</text>
+<path d="M146 380L1146 380" stroke="#ced6d5" stroke-width="1"/>
+<text x="45" y="420" font-size="15" font-weight="400" fill="#19354c" text-anchor="start">P2   /   2</text>
+<path d="M146 415L1146 415" stroke="#ced6d5" stroke-width="1"/>
+<text x="45" y="462" font-size="15" font-weight="400" fill="#19354c" text-anchor="start">P3   /   0</text>
+<path d="M146 457L1146 457" stroke="#ced6d5" stroke-width="1"/>
+<text x="45" y="497" font-size="15" font-weight="400" fill="#19354c" text-anchor="start">P3   /   1</text>
+<path d="M146 492L1146 492" stroke="#ced6d5" stroke-width="1"/>
+<text x="45" y="532" font-size="15" font-weight="400" fill="#19354c" text-anchor="start">P3   /   2</text>
+<path d="M146 527L1146 527" stroke="#ced6d5" stroke-width="1"/>
+<text x="44" y="204" font-size="15" font-weight="400" fill="#19354c" text-anchor="start">Station</text>
+<text x="160.0" y="561" font-size="13" font-weight="400" fill="#526879" text-anchor="middle">0</text>
+<path d="M160.0 216L160.0 538" stroke="#e0e4df" stroke-width="1"/>
+<text x="249.64" y="561" font-size="13" font-weight="400" fill="#526879" text-anchor="middle">12</text>
+<path d="M249.64 216L249.64 538" stroke="#e0e4df" stroke-width="1"/>
+<text x="339.28" y="561" font-size="13" font-weight="400" fill="#526879" text-anchor="middle">24</text>
+<path d="M339.28 216L339.28 538" stroke="#e0e4df" stroke-width="1"/>
+<text x="428.92" y="561" font-size="13" font-weight="400" fill="#526879" text-anchor="middle">36</text>
+<path d="M428.92 216L428.92 538" stroke="#e0e4df" stroke-width="1"/>
+<text x="518.56" y="561" font-size="13" font-weight="400" fill="#526879" text-anchor="middle">48</text>
+<path d="M518.56 216L518.56 538" stroke="#e0e4df" stroke-width="1"/>
+<text x="608.2" y="561" font-size="13" font-weight="400" fill="#526879" text-anchor="middle">60</text>
+<path d="M608.2 216L608.2 538" stroke="#e0e4df" stroke-width="1"/>
+<text x="697.84" y="561" font-size="13" font-weight="400" fill="#526879" text-anchor="middle">72</text>
+<path d="M697.84 216L697.84 538" stroke="#e0e4df" stroke-width="1"/>
+<text x="787.48" y="561" font-size="13" font-weight="400" fill="#526879" text-anchor="middle">84</text>
+<path d="M787.48 216L787.48 538" stroke="#e0e4df" stroke-width="1"/>
+<text x="877.12" y="561" font-size="13" font-weight="400" fill="#526879" text-anchor="middle">96</text>
+<path d="M877.12 216L877.12 538" stroke="#e0e4df" stroke-width="1"/>
+<text x="966.76" y="561" font-size="13" font-weight="400" fill="#526879" text-anchor="middle">108</text>
+<path d="M966.76 216L966.76 538" stroke="#e0e4df" stroke-width="1"/>
+<text x="1056.4" y="561" font-size="13" font-weight="400" fill="#526879" text-anchor="middle">120</text>
+<path d="M1056.4 216L1056.4 538" stroke="#e0e4df" stroke-width="1"/>
+<text x="1146.04" y="561" font-size="13" font-weight="400" fill="#526879" text-anchor="middle">132</text>
+<path d="M1146.04 216L1146.04 538" stroke="#e0e4df" stroke-width="1"/>
+<rect x="161.0" y="191" width="5" height="14" rx="1" fill="#19354c"/>
+<rect x="168.47" y="191" width="5" height="14" rx="1" fill="#19354c"/>
+<rect x="175.94" y="226" width="5" height="14" rx="2" fill="#5c57ab"/>
+<rect x="183.41" y="226" width="5" height="14" rx="2" fill="#5c57ab"/>
+<rect x="190.88" y="226" width="5" height="14" rx="2" fill="#00796a"/>
+<rect x="198.35" y="226" width="5" height="14" rx="2" fill="#bc5619"/>
+<rect x="205.82" y="226" width="5" height="14" rx="2" fill="#bc5619"/>
+<rect x="213.29" y="261" width="5" height="14" rx="2" fill="#5c57ab"/>
+<rect x="220.76" y="261" width="5" height="14" rx="2" fill="#5c57ab"/>
+<rect x="228.23000000000002" y="261" width="5" height="14" rx="2" fill="#00796a"/>
+<rect x="235.7" y="261" width="5" height="14" rx="2" fill="#bc5619"/>
+<rect x="243.17000000000002" y="261" width="5" height="14" rx="2" fill="#bc5619"/>
+<rect x="250.64" y="296" width="5" height="14" rx="2" fill="#5c57ab"/>
+<rect x="258.11" y="296" width="5" height="14" rx="2" fill="#5c57ab"/>
+<rect x="265.58" y="191" width="5" height="14" rx="1" fill="#19354c"/>
+<rect x="273.05" y="191" width="5" height="14" rx="1" fill="#19354c"/>
+<rect x="280.52" y="191" width="5" height="14" rx="1" fill="#19354c"/>
+<path d="M282.52 207L282.52 223" stroke="#00796a" stroke-width="1"/>
+<text x="283.52" y="187" font-size="13" font-weight="700" fill="#00796a" text-anchor="middle">0</text>
+<rect x="287.99" y="191" width="5" height="14" rx="1" fill="#19354c"/>
+<rect x="295.46000000000004" y="191" width="5" height="14" rx="1" fill="#19354c"/>
+<path d="M297.46000000000004 207L297.46000000000004 223" stroke="#00796a" stroke-width="1"/>
+<text x="298.46000000000004" y="187" font-size="13" font-weight="700" fill="#00796a" text-anchor="middle">1</text>
+<rect x="302.93" y="191" width="5" height="14" rx="1" fill="#19354c"/>
+<rect x="310.4" y="191" width="5" height="14" rx="1" fill="#19354c"/>
+<path d="M312.4 207L312.4 223" stroke="#00796a" stroke-width="1"/>
+<text x="313.4" y="187" font-size="13" font-weight="700" fill="#00796a" text-anchor="middle">1</text>
+<rect x="317.87" y="191" width="5" height="14" rx="1" fill="#19354c"/>
+<rect x="325.34000000000003" y="191" width="5" height="14" rx="1" fill="#19354c"/>
+<path d="M327.34000000000003 207L327.34000000000003 223" stroke="#00796a" stroke-width="1"/>
+<text x="328.34000000000003" y="187" font-size="13" font-weight="700" fill="#00796a" text-anchor="middle">0</text>
+<rect x="332.81" y="191" width="5" height="14" rx="1" fill="#19354c"/>
+<rect x="340.28" y="226" width="5" height="14" rx="2" fill="#5c57ab"/>
+<rect x="195.88" y="223" width="150.87" height="20" rx="0" fill="#b9e7d6"/>
+<rect x="347.75" y="226" width="5" height="14" rx="2" fill="#00796a"/>
+<rect x="355.22" y="226" width="5" height="14" rx="2" fill="#bc5619"/>
+<rect x="362.69" y="226" width="5" height="14" rx="2" fill="#bc5619"/>
+<rect x="370.15999999999997" y="226" width="5" height="14" rx="2" fill="#5c57ab"/>
+<rect x="377.63" y="261" width="5" height="14" rx="2" fill="#5c57ab"/>
+<rect x="233.23000000000002" y="258" width="150.87" height="20" rx="0" fill="#e1e8e2"/>
+<rect x="385.1" y="261" width="5" height="14" rx="2" fill="#00796a"/>
+<rect x="392.57" y="261" width="5" height="14" rx="2" fill="#bc5619"/>
+<rect x="400.03999999999996" y="261" width="5" height="14" rx="2" fill="#bc5619"/>
+<rect x="407.51" y="261" width="5" height="14" rx="2" fill="#5c57ab"/>
+<rect x="414.98" y="296" width="5" height="14" rx="2" fill="#5c57ab"/>
+<rect x="422.45" y="296" width="5" height="14" rx="2" fill="#5c57ab"/>
+<rect x="429.92" y="191" width="5" height="14" rx="1" fill="#19354c"/>
+<rect x="437.39" y="191" width="5" height="14" rx="1" fill="#19354c"/>
+<path d="M443.86 190L443.86 542" stroke="#102d40" stroke-width="1.6"/>
+<rect x="444.86" y="191" width="5" height="14" rx="1" fill="#19354c"/>
+<rect x="452.33" y="191" width="5" height="14" rx="1" fill="#19354c"/>
+<rect x="459.8" y="191" width="5" height="14" rx="1" fill="#19354c"/>
+<rect x="467.27" y="191" width="5" height="14" rx="1" fill="#19354c"/>
+<rect x="474.74" y="191" width="5" height="14" rx="1" fill="#19354c"/>
+<rect x="482.21" y="191" width="5" height="14" rx="1" fill="#19354c"/>
+<rect x="489.68" y="191" width="5" height="14" rx="1" fill="#19354c"/>
+<rect x="497.15" y="191" width="5" height="14" rx="1" fill="#19354c"/>
+<rect x="504.62" y="338" width="5" height="14" rx="2" fill="#5c57ab"/>
+<rect x="512.0899999999999" y="338" width="5" height="14" rx="2" fill="#5c57ab"/>
+<rect x="519.56" y="338" width="5" height="14" rx="2" fill="#00796a"/>
+<rect x="527.03" y="338" width="5" height="14" rx="2" fill="#bc5619"/>
+<rect x="534.5" y="338" width="5" height="14" rx="2" fill="#bc5619"/>
+<rect x="541.97" y="373" width="5" height="14" rx="2" fill="#5c57ab"/>
+<rect x="549.44" y="373" width="5" height="14" rx="2" fill="#5c57ab"/>
+<rect x="556.91" y="408" width="5" height="14" rx="2" fill="#5c57ab"/>
+<rect x="564.38" y="408" width="5" height="14" rx="2" fill="#5c57ab"/>
+<rect x="571.8499999999999" y="408" width="5" height="14" rx="2" fill="#00796a"/>
+<rect x="579.3199999999999" y="408" width="5" height="14" rx="2" fill="#bc5619"/>
+<rect x="586.79" y="408" width="5" height="14" rx="2" fill="#bc5619"/>
+<rect x="594.26" y="191" width="5" height="14" rx="1" fill="#19354c"/>
+<rect x="601.73" y="191" width="5" height="14" rx="1" fill="#19354c"/>
+<rect x="609.2" y="191" width="5" height="14" rx="1" fill="#19354c"/>
+<path d="M611.2 207L611.2 335" stroke="#00796a" stroke-width="1"/>
+<text x="612.2" y="187" font-size="13" font-weight="700" fill="#00796a" text-anchor="middle">1</text>
+<rect x="616.67" y="191" width="5" height="14" rx="1" fill="#19354c"/>
+<rect x="624.14" y="191" width="5" height="14" rx="1" fill="#19354c"/>
+<path d="M626.14 207L626.14 335" stroke="#00796a" stroke-width="1"/>
+<text x="627.14" y="187" font-size="13" font-weight="700" fill="#00796a" text-anchor="middle">0</text>
+<rect x="631.6099999999999" y="191" width="5" height="14" rx="1" fill="#19354c"/>
+<rect x="639.0799999999999" y="191" width="5" height="14" rx="1" fill="#19354c"/>
+<path d="M641.0799999999999 207L641.0799999999999 335" stroke="#00796a" stroke-width="1"/>
+<text x="642.0799999999999" y="187" font-size="13" font-weight="700" fill="#00796a" text-anchor="middle">0</text>
+<rect x="646.55" y="191" width="5" height="14" rx="1" fill="#19354c"/>
+<rect x="654.02" y="191" width="5" height="14" rx="1" fill="#19354c"/>
+<path d="M656.02 207L656.02 335" stroke="#00796a" stroke-width="1"/>
+<text x="657.02" y="187" font-size="13" font-weight="700" fill="#00796a" text-anchor="middle">1</text>
+<rect x="661.49" y="191" width="5" height="14" rx="1" fill="#19354c"/>
+<rect x="668.96" y="338" width="5" height="14" rx="2" fill="#5c57ab"/>
+<rect x="524.56" y="335" width="150.87" height="20" rx="0" fill="#b9e7d6"/>
+<rect x="676.43" y="338" width="5" height="14" rx="2" fill="#00796a"/>
+<rect x="683.9" y="338" width="5" height="14" rx="2" fill="#bc5619"/>
+<rect x="691.37" y="338" width="5" height="14" rx="2" fill="#bc5619"/>
+<rect x="698.84" y="338" width="5" height="14" rx="2" fill="#5c57ab"/>
+<rect x="706.31" y="373" width="5" height="14" rx="2" fill="#5c57ab"/>
+<rect x="713.78" y="373" width="5" height="14" rx="2" fill="#5c57ab"/>
+<rect x="721.25" y="408" width="5" height="14" rx="2" fill="#5c57ab"/>
+<rect x="576.8499999999999" y="405" width="150.87000000000012" height="20" rx="0" fill="#e1e8e2"/>
+<rect x="728.72" y="408" width="5" height="14" rx="2" fill="#00796a"/>
+<rect x="736.1899999999999" y="408" width="5" height="14" rx="2" fill="#bc5619"/>
+<rect x="743.66" y="408" width="5" height="14" rx="2" fill="#bc5619"/>
+<rect x="751.13" y="408" width="5" height="14" rx="2" fill="#5c57ab"/>
+<rect x="758.6" y="191" width="5" height="14" rx="1" fill="#19354c"/>
+<rect x="766.0699999999999" y="191" width="5" height="14" rx="1" fill="#19354c"/>
+<path d="M772.54 190L772.54 542" stroke="#102d40" stroke-width="1.6"/>
+<rect x="773.54" y="191" width="5" height="14" rx="1" fill="#19354c"/>
+<rect x="781.01" y="191" width="5" height="14" rx="1" fill="#19354c"/>
+<rect x="788.48" y="191" width="5" height="14" rx="1" fill="#19354c"/>
+<rect x="795.9499999999999" y="191" width="5" height="14" rx="1" fill="#19354c"/>
+<rect x="803.42" y="191" width="5" height="14" rx="1" fill="#19354c"/>
+<rect x="810.89" y="191" width="5" height="14" rx="1" fill="#19354c"/>
+<rect x="818.36" y="191" width="5" height="14" rx="1" fill="#19354c"/>
+<rect x="825.8299999999999" y="191" width="5" height="14" rx="1" fill="#19354c"/>
+<rect x="833.3" y="450" width="5" height="14" rx="2" fill="#5c57ab"/>
+<rect x="840.77" y="450" width="5" height="14" rx="2" fill="#5c57ab"/>
+<rect x="848.24" y="450" width="5" height="14" rx="2" fill="#00796a"/>
+<rect x="855.7099999999999" y="450" width="5" height="14" rx="2" fill="#bc5619"/>
+<rect x="863.18" y="450" width="5" height="14" rx="2" fill="#bc5619"/>
+<rect x="870.65" y="485" width="5" height="14" rx="2" fill="#5c57ab"/>
+<rect x="878.12" y="485" width="5" height="14" rx="2" fill="#5c57ab"/>
+<rect x="885.59" y="485" width="5" height="14" rx="2" fill="#00796a"/>
+<rect x="893.06" y="485" width="5" height="14" rx="2" fill="#bc5619"/>
+<rect x="900.53" y="485" width="5" height="14" rx="2" fill="#bc5619"/>
+<rect x="908.0" y="520" width="5" height="14" rx="2" fill="#5c57ab"/>
+<rect x="915.47" y="520" width="5" height="14" rx="2" fill="#5c57ab"/>
+<rect x="922.9399999999999" y="520" width="5" height="14" rx="2" fill="#00796a"/>
+<rect x="930.41" y="520" width="5" height="14" rx="2" fill="#bc5619"/>
+<rect x="937.88" y="520" width="5" height="14" rx="2" fill="#bc5619"/>
+<rect x="945.35" y="191" width="5" height="14" rx="1" fill="#19354c"/>
+<rect x="952.8199999999999" y="191" width="5" height="14" rx="1" fill="#19354c"/>
+<rect x="960.29" y="191" width="5" height="14" rx="1" fill="#19354c"/>
+<path d="M962.29 207L962.29 447" stroke="#00796a" stroke-width="1"/>
+<text x="963.29" y="187" font-size="13" font-weight="700" fill="#00796a" text-anchor="middle">0</text>
+<rect x="967.76" y="191" width="5" height="14" rx="1" fill="#19354c"/>
+<rect x="975.23" y="191" width="5" height="14" rx="1" fill="#19354c"/>
+<path d="M977.23 207L977.23 447" stroke="#00796a" stroke-width="1"/>
+<text x="978.23" y="187" font-size="13" font-weight="700" fill="#00796a" text-anchor="middle">1</text>
+<rect x="982.6999999999999" y="191" width="5" height="14" rx="1" fill="#19354c"/>
+<rect x="990.17" y="191" width="5" height="14" rx="1" fill="#19354c"/>
+<path d="M992.17 207L992.17 447" stroke="#00796a" stroke-width="1"/>
+<text x="993.17" y="187" font-size="13" font-weight="700" fill="#00796a" text-anchor="middle">1</text>
+<rect x="997.64" y="191" width="5" height="14" rx="1" fill="#19354c"/>
+<rect x="1005.11" y="191" width="5" height="14" rx="1" fill="#19354c"/>
+<path d="M1007.11 207L1007.11 447" stroke="#00796a" stroke-width="1"/>
+<text x="1008.11" y="187" font-size="13" font-weight="700" fill="#00796a" text-anchor="middle">0</text>
+<rect x="1012.5799999999999" y="191" width="5" height="14" rx="1" fill="#19354c"/>
+<rect x="1020.05" y="450" width="5" height="14" rx="2" fill="#5c57ab"/>
+<rect x="853.24" y="447" width="173.27999999999997" height="20" rx="0" fill="#b9e7d6"/>
+<rect x="1027.52" y="450" width="5" height="14" rx="2" fill="#00796a"/>
+<rect x="1034.99" y="450" width="5" height="14" rx="2" fill="#bc5619"/>
+<rect x="1042.46" y="450" width="5" height="14" rx="2" fill="#bc5619"/>
+<rect x="1049.9299999999998" y="450" width="5" height="14" rx="2" fill="#5c57ab"/>
+<rect x="1057.4" y="485" width="5" height="14" rx="2" fill="#5c57ab"/>
+<rect x="890.59" y="482" width="173.27999999999986" height="20" rx="0" fill="#e1e8e2"/>
+<rect x="1064.87" y="485" width="5" height="14" rx="2" fill="#00796a"/>
+<rect x="1072.34" y="485" width="5" height="14" rx="2" fill="#bc5619"/>
+<rect x="1079.81" y="485" width="5" height="14" rx="2" fill="#bc5619"/>
+<rect x="1087.28" y="485" width="5" height="14" rx="2" fill="#5c57ab"/>
+<rect x="1094.75" y="520" width="5" height="14" rx="2" fill="#5c57ab"/>
+<rect x="927.9399999999999" y="517" width="173.27999999999986" height="20" rx="0" fill="#e1e8e2"/>
+<rect x="1102.2199999999998" y="520" width="5" height="14" rx="2" fill="#00796a"/>
+<rect x="1109.69" y="520" width="5" height="14" rx="2" fill="#bc5619"/>
+<rect x="1117.1599999999999" y="520" width="5" height="14" rx="2" fill="#bc5619"/>
+<rect x="1124.63" y="520" width="5" height="14" rx="2" fill="#5c57ab"/>
+<rect x="1132.1" y="191" width="5" height="14" rx="1" fill="#19354c"/>
+<rect x="1139.57" y="191" width="5" height="14" rx="1" fill="#19354c"/>
+<path d="M1146.04 190L1146.04 542" stroke="#102d40" stroke-width="1.6"/>
+<rect x="280.52" y="229" width="5" height="8" rx="1" fill="#102d40"/>
+<rect x="295.46000000000004" y="229" width="5" height="8" rx="1" fill="#102d40"/>
+<rect x="310.4" y="229" width="5" height="8" rx="1" fill="#102d40"/>
+<rect x="325.34000000000003" y="229" width="5" height="8" rx="1" fill="#102d40"/>
+<rect x="609.2" y="341" width="5" height="8" rx="1" fill="#102d40"/>
+<rect x="624.14" y="341" width="5" height="8" rx="1" fill="#102d40"/>
+<rect x="639.0799999999999" y="341" width="5" height="8" rx="1" fill="#102d40"/>
+<rect x="654.02" y="341" width="5" height="8" rx="1" fill="#102d40"/>
+<rect x="960.29" y="453" width="5" height="8" rx="1" fill="#102d40"/>
+<rect x="975.23" y="453" width="5" height="8" rx="1" fill="#102d40"/>
+<rect x="990.17" y="453" width="5" height="8" rx="1" fill="#102d40"/>
+<rect x="1005.11" y="453" width="5" height="8" rx="1" fill="#102d40"/>
+<rect x="48" y="582" width="16" height="16" rx="3" fill="#5c57ab"/>
+<text x="72" y="596" font-size="16" font-weight="400" fill="#19354c" text-anchor="start">Gate</text>
+<rect x="170" y="582" width="16" height="16" rx="3" fill="#00796a"/>
+<text x="194" y="596" font-size="16" font-weight="400" fill="#19354c" text-anchor="start">Source turn</text>
+<rect x="360" y="582" width="16" height="16" rx="3" fill="#bc5619"/>
+<text x="384" y="596" font-size="16" font-weight="400" fill="#19354c" text-anchor="start">Flag</text>
+<rect x="480" y="582" width="16" height="16" rx="3" fill="#19354c"/>
+<text x="504" y="596" font-size="16" font-weight="400" fill="#19354c" text-anchor="start">Controller</text>
+<rect x="675" y="582" width="16" height="16" rx="3" fill="#b9e7d6"/>
+<text x="699" y="596" font-size="16" font-weight="400" fill="#19354c" text-anchor="start">Selected hold</text>
+<rect x="905" y="582" width="16" height="16" rx="3" fill="#e1e8e2"/>
+<text x="929" y="596" font-size="16" font-weight="400" fill="#19354c" text-anchor="start">Discarded hold</text>
+<rect x="34" y="625" width="1132" height="158" rx="12" fill="#ffffff"/>
+<text x="54" y="658" font-size="20" font-weight="600" fill="#19354c" text-anchor="start">02    Cumulative writes to publication k</text>
+<text x="54" y="696" font-size="15" font-weight="400" fill="#526879" text-anchor="start">Minimum</text>
+<text x="54" y="737" font-size="26" font-weight="600" fill="#00796a" text-anchor="start">84k − 3</text>
+<text x="266" y="696" font-size="15" font-weight="400" fill="#526879" text-anchor="start">Cleared laps</text>
+<text x="266" y="737" font-size="26" font-weight="600" fill="#5c57ab" text-anchor="start">84k</text>
+<text x="478" y="696" font-size="15" font-weight="400" fill="#526879" text-anchor="start">Maximum</text>
+<text x="478" y="737" font-size="26" font-weight="600" fill="#bc5619" text-anchor="start">84k + 48</text>
+<path d="M690 649L690 759" stroke="#c9d2d7" stroke-width="1"/>
+<text x="716" y="665" font-size="19" font-weight="600" fill="#19354c" text-anchor="start">The binding boundary</text>
+<text x="716" y="698" font-size="16" font-weight="400" fill="#19354c" text-anchor="start">One stable grade feeds both rail pairs.</text>
+<text x="716" y="724" font-size="16" font-weight="400" fill="#19354c" text-anchor="start">A spare with the same action produces</text>
+<text x="716" y="750" font-size="16" font-weight="400" fill="#19354c" text-anchor="start">the identical record.</text>
+</svg>
+</div><small>Reference trace independent of the live controls. The thin green lines join each committed test to the interval during which its selected register is full.</small></div>
+</main><script>
+const data=[[[9,18,36],1,"I.aabccddgg0.H.L.L.H.abccaddggDEI.Q.P.P.jjmmnoopp1.L.H.L.H.jjmnoomppDEI.Q.P.Q.ssvvyyz!!2.H.L.H.L.ssvvyz!!yDEI.aabcc0.H.L.L.H.abccaDEI.Q.P.P.mmnoo1.L.H.L.H.mnoomDEI.Q.P.Q.yyz!!2.H.L.H.L.yz!!yDE","I.aabccddgg0.H.L.L.H.abccaddggDEI.Q.P.P.jjmmnoopp1.L.H.L.H.jjmnoomppDEI.Q.P.Q.ssvvyyz!!2.H.L.H.L.ssvvyz!!yDEI.aabcc0.H.L.L.H.abccaDEI.Q.P.P.mmnoo1.L.H.L.H.mnoomDEI.Q.P.Q.yyz!!2.H.L.H.L.yz!!yDE","I.aabcc0.H.L.L.H.abccDEI.Q.P.P.mmnoo1.L.H.L.H.mnooDEI.Q.P.Q.yyz!!2.H.L.H.L.yz!!DEI.aaabcc0.H.L.L.H.abccDEI.Q.P.P.mmmnoo1.L.H.L.H.mnooDEI.Q.P.Q.yyyz!!2.H.L.H.L.yz!!DE","I.aabcc0.H.L.L.H.abccDEI.Q.P.P.mmnoo1.L.H.L.H.mnooDEI.Q.P.Q.yyz!!2.H.L.H.L.yz!!DEI.aaabcc0.H.L.L.H.abccDEI.Q.P.P.mmmnoo1.L.H.L.H.mnooDEI.Q.P.Q.yyyz!!2.H.L.H.L.yz!!DE"],[[41,18,37],1,"I.aabccddgg0.H.L.H.L.abccaddggDEI.P.Q.P.jjmmnoopp1.L.H.L.H.jjmnoomppDEI.P.Q.Q.sstuuvvyyz!!0.H.L.L.H.stuusvvyz!!yDEI.aabcc0.H.L.H.L.abccaDEI.P.Q.P.mmnoo1.L.H.L.H.mnoomDEI.P.Q.Q.sstuu0.H.L.L.H.stuusDE","I.aabccddgg0.H.L.H.L.abccaddggDEI.P.Q.P.jjmmnoopp1.L.H.L.H.jjmnoomppDEI.P.Q.Q.sstuuvvyyz!!2.H.L.L.H.stuusvvyz!!yDEI.aabcc0.H.L.H.L.abccaDEI.P.Q.P.mmnoo1.L.H.L.H.mnoomDEI.P.Q.Q.yyz!!2.H.L.L.H.yz!!yDE","I.aabcc0.H.L.H.L.abccDEI.P.Q.P.mmnoo1.L.H.L.H.mnooDEI.P.Q.Q.sstuu0.H.L.L.H.stuuDEI.aaabcc0.H.L.H.L.abccDEI.P.Q.P.mmmnoo1.L.H.L.H.mnooDEI.P.Q.Q.ssstuu0.H.L.L.H.stuuDE","I.aabcc0.H.L.H.L.abccDEI.P.Q.P.mmnoo1.L.H.L.H.mnooDEI.P.Q.Q.yyz!!2.H.L.L.H.yz!!DEI.aaabcc0.H.L.H.L.abccDEI.P.Q.P.mmmnoo1.L.H.L.H.mnooDEI.P.Q.Q.yyyz!!2.H.L.L.H.yz!!DE"],[[9,50,38],0,"I.aabccddgg0.H.L.L.H.abccaddggDEI.Q.P.P.jjmmnoopp1.L.H.H.L.jjmnoomppDEI.Q.P.Q.ssvvwxxyyz!!1.L.H.H.L.ssvwxxvyz!!yDEI.aabcc0.H.L.L.H.abccaDEI.Q.P.P.mmnoo1.L.H.H.L.mnoomDEI.Q.P.Q.vvwxx1.L.H.H.L.vwxxvDE","I.aabccddgg0.H.L.L.H.abccaddggDEI.Q.P.P.jjmmnoopp1.L.H.H.L.jjmnoomppDEI.Q.P.Q.ssvvwxxyyz!!2.L.H.H.L.ssvwxxvyz!!yDEI.aabcc0.H.L.L.H.abccaDEI.Q.P.P.mmnoo1.L.H.H.L.mnoomDEI.Q.P.Q.yyz!!2.L.H.H.L.yz!!yDE","I.aabcc0.H.L.L.H.abccDEI.Q.P.P.mmnoo1.L.H.H.L.mnooDEI.Q.P.Q.vvwxx1.L.H.H.L.vwxxDEI.aaabcc0.H.L.L.H.abccDEI.Q.P.P.mmmnoo1.L.H.H.L.mnooDEI.Q.P.Q.vvvwxx1.L.H.H.L.vwxxDE","I.aabcc0.H.L.L.H.abccDEI.Q.P.P.mmnoo1.L.H.H.L.mnooDEI.Q.P.Q.yyz!!2.L.H.H.L.yz!!DEI.aaabcc0.H.L.L.H.abccDEI.Q.P.P.mmmnoo1.L.H.H.L.mnooDEI.Q.P.Q.yyyz!!2.L.H.H.L.yz!!DE"],[[41,50,39],0,"I.aabccddgg0.H.L.H.L.abccaddggDEI.P.Q.P.jjmmnoopp1.L.H.H.L.jjmnoomppDEI.P.Q.Q.sstuuvvwxxyyz!!0.L.H.L.H.stuusvwxxvyz!!yDEI.aabcc0.H.L.H.L.abccaDEI.P.Q.P.mmnoo1.L.H.H.L.mnoomDEI.P.Q.Q.sstuu0.L.H.L.H.stuusDE","I.aabccddgg0.H.L.H.L.abccaddggDEI.P.Q.P.jjmmnoopp1.L.H.H.L.jjmnoomppDEI.P.Q.Q.sstuuvvwxxyyz!!2.L.H.L.H.stuusvwxxvyz!!yDEI.aabcc0.H.L.H.L.abccaDEI.P.Q.P.mmnoo1.L.H.H.L.mnoomDEI.P.Q.Q.yyz!!2.L.H.L.H.yz!!yDE","I.aabcc0.H.L.H.L.abccDEI.P.Q.P.mmnoo1.L.H.H.L.mnooDEI.P.Q.Q.sstuu0.L.H.L.H.stuuDEI.aaabcc0.H.L.H.L.abccDEI.P.Q.P.mmmnoo1.L.H.H.L.mnooDEI.P.Q.Q.ssstuu0.L.H.L.H.stuuDE","I.aabcc0.H.L.H.L.abccDEI.P.Q.P.mmnoo1.L.H.H.L.mnooDEI.P.Q.Q.yyz!!2.L.H.L.H.yz!!DEI.aaabcc0.H.L.H.L.abccDEI.P.Q.P.mmmnoo1.L.H.H.L.mnooDEI.P.Q.Q.yyyz!!2.L.H.L.H.yz!!DE"],[[25,19,36],0,"I.aabccddgg0.L.H.L.H.abccaddggDEI.P.P.Q.jjkllmmnoopp0.L.H.H.L.jklljmnoomppDEI.P.P.Q.ssvvyyz!!2.H.L.H.L.ssvvyz!!yDEI.aabcc0.L.H.L.H.abccaDEI.P.P.Q.jjkll0.L.H.H.L.jklljDEI.P.P.Q.yyz!!2.H.L.H.L.yz!!yDE","I.aabccddgg0.L.H.L.H.abccaddggDEI.P.P.Q.jjkllmmnoopp1.L.H.H.L.jklljmnoomppDEI.P.P.Q.ssvvyyz!!2.H.L.H.L.ssvvyz!!yDEI.aabcc0.L.H.L.H.abccaDEI.P.P.Q.mmnoo1.L.H.H.L.mnoomDEI.P.P.Q.yyz!!2.H.L.H.L.yz!!yDE","I.aabcc0.L.H.L.H.abccDEI.P.P.Q.jjkll0.L.H.H.L.jkllDEI.P.P.Q.yyz!!2.H.L.H.L.yz!!DEI.aaabcc0.L.H.L.H.abccDEI.P.P.Q.jjjkll0.L.H.H.L.jkllDEI.P.P.Q.yyyz!!2.H.L.H.L.yz!!DE","I.aabcc0.L.H.L.H.abccDEI.P.P.Q.mmnoo1.L.H.H.L.mnooDEI.P.P.Q.yyz!!2.H.L.H.L.yz!!DEI.aaabcc0.L.H.L.H.abccDEI.P.P.Q.mmmnoo1.L.H.H.L.mnooDEI.P.P.Q.yyyz!!2.H.L.H.L.yz!!DE"],[[57,19,37],0,"I.aabccddgg0.L.H.H.L.abccaddggDEI.P.P.Q.jjkllmmnoopp0.L.H.H.L.jklljmnoomppDEI.P.P.Q.sstuuvvyyz!!0.H.L.L.H.stuusvvyz!!yDEI.aabcc0.L.H.H.L.abccaDEI.P.P.Q.jjkll0.L.H.H.L.jklljDEI.P.P.Q.sstuu0.H.L.L.H.stuusDE","I.aabccddgg0.L.H.H.L.abccaddggDEI.P.P.Q.jjkllmmnoopp1.L.H.H.L.jklljmnoomppDEI.P.P.Q.sstuuvvyyz!!2.H.L.L.H.stuusvvyz!!yDEI.aabcc0.L.H.H.L.abccaDEI.P.P.Q.mmnoo1.L.H.H.L.mnoomDEI.P.P.Q.yyz!!2.H.L.L.H.yz!!yDE","I.aabcc0.L.H.H.L.abccDEI.P.P.Q.jjkll0.L.H.H.L.jkllDEI.P.P.Q.sstuu0.H.L.L.H.stuuDEI.aaabcc0.L.H.H.L.abccDEI.P.P.Q.jjjkll0.L.H.H.L.jkllDEI.P.P.Q.ssstuu0.H.L.L.H.stuuDE","I.aabcc0.L.H.H.L.abccDEI.P.P.Q.mmnoo1.L.H.H.L.mnooDEI.P.P.Q.yyz!!2.H.L.L.H.yz!!DEI.aaabcc0.L.H.H.L.abccDEI.P.P.Q.mmmnoo1.L.H.H.L.mnooDEI.P.P.Q.yyyz!!2.H.L.L.H.yz!!DE"],[[57,51,38],0,"I.aabccddgg0.L.H.H.L.abccaddggDEI.P.P.Q.jjkllmmnoopp0.L.H.L.H.jklljmnoomppDEI.P.P.Q.ssvvwxxyyz!!1.L.H.H.L.ssvwxxvyz!!yDEI.aabcc0.L.H.H.L.abccaDEI.P.P.Q.jjkll0.L.H.L.H.jklljDEI.P.P.Q.vvwxx1.L.H.H.L.vwxxvDE","I.aabccddgg0.L.H.H.L.abccaddggDEI.P.P.Q.jjkllmmnoopp1.L.H.L.H.jklljmnoomppDEI.P.P.Q.ssvvwxxyyz!!2.L.H.H.L.ssvwxxvyz!!yDEI.aabcc0.L.H.H.L.abccaDEI.P.P.Q.mmnoo1.L.H.L.H.mnoomDEI.P.P.Q.yyz!!2.L.H.H.L.yz!!yDE","I.aabcc0.L.H.H.L.abccDEI.P.P.Q.jjkll0.L.H.L.H.jkllDEI.P.P.Q.vvwxx1.L.H.H.L.vwxxDEI.aaabcc0.L.H.H.L.abccDEI.P.P.Q.jjjkll0.L.H.L.H.jkllDEI.P.P.Q.vvvwxx1.L.H.H.L.vwxxDE","I.aabcc0.L.H.H.L.abccDEI.P.P.Q.mmnoo1.L.H.L.H.mnooDEI.P.P.Q.yyz!!2.L.H.H.L.yz!!DEI.aaabcc0.L.H.H.L.abccDEI.P.P.Q.mmmnoo1.L.H.L.H.mnooDEI.P.P.Q.yyyz!!2.L.H.H.L.yz!!DE"],[[25,51,39],0,"I.aabccddgg0.L.H.L.H.abccaddggDEI.P.P.Q.jjkllmmnoopp0.L.H.L.H.jklljmnoomppDEI.P.P.Q.sstuuvvwxxyyz!!0.L.H.L.H.stuusvwxxvyz!!yDEI.aabcc0.L.H.L.H.abccaDEI.P.P.Q.jjkll0.L.H.L.H.jklljDEI.P.P.Q.sstuu0.L.H.L.H.stuusDE","I.aabccddgg0.L.H.L.H.abccaddggDEI.P.P.Q.jjkllmmnoopp1.L.H.L.H.jklljmnoomppDEI.P.P.Q.sstuuvvwxxyyz!!2.L.H.L.H.stuusvwxxvyz!!yDEI.aabcc0.L.H.L.H.abccaDEI.P.P.Q.mmnoo1.L.H.L.H.mnoomDEI.P.P.Q.yyz!!2.L.H.L.H.yz!!yDE","I.aabcc0.L.H.L.H.abccDEI.P.P.Q.jjkll0.L.H.L.H.jkllDEI.P.P.Q.sstuu0.L.H.L.H.stuuDEI.aaabcc0.L.H.L.H.abccDEI.P.P.Q.jjjkll0.L.H.L.H.jkllDEI.P.P.Q.ssstuu0.L.H.L.H.stuuDE","I.aabcc0.L.H.L.H.abccDEI.P.P.Q.mmnoo1.L.H.L.H.mnooDEI.P.P.Q.yyz!!2.L.H.L.H.yz!!DEI.aaabcc0.L.H.L.H.abccDEI.P.P.Q.mmmnoo1.L.H.L.H.mnooDEI.P.P.Q.yyyz!!2.L.H.L.H.yz!!DE"],[[9,52,22],0,"I.aabccddgg0.H.L.L.H.abccaddggDEI.Q.P.P.jjmmppqrr2.L.H.H.L.jjmmpqrrpDEI.Q.P.Q.ssvvwxxyyz!!1.H.L.L.H.ssvwxxvyz!!yDEI.aabcc0.H.L.L.H.abccaDEI.Q.P.P.ppqrr2.L.H.H.L.pqrrpDEI.Q.P.Q.vvwxx1.H.L.L.H.vwxxvDE","I.aabccddgg0.H.L.L.H.abccaddggDEI.Q.P.P.jjmmppqrr2.L.H.H.L.jjmmpqrrpDEI.Q.P.Q.ssvvwxxyyz!!2.H.L.L.H.ssvwxxvyz!!yDEI.aabcc0.H.L.L.H.abccaDEI.Q.P.P.ppqrr2.L.H.H.L.pqrrpDEI.Q.P.Q.yyz!!2.H.L.L.H.yz!!yDE","I.aabcc0.H.L.L.H.abccDEI.Q.P.P.ppqrr2.L.H.H.L.pqrrDEI.Q.P.Q.vvwxx1.H.L.L.H.vwxxDEI.aaabcc0.H.L.L.H.abccDEI.Q.P.P.pppqrr2.L.H.H.L.pqrrDEI.Q.P.Q.vvvwxx1.H.L.L.H.vwxxDE","I.aabcc0.H.L.L.H.abccDEI.Q.P.P.ppqrr2.L.H.H.L.pqrrDEI.Q.P.Q.yyz!!2.H.L.L.H.yz!!DEI.aaabcc0.H.L.L.H.abccDEI.Q.P.P.pppqrr2.L.H.H.L.pqrrDEI.Q.P.Q.yyyz!!2.H.L.L.H.yz!!DE"],[[25,52,23],0,"I.aabccddgg0.L.H.L.H.abccaddggDEI.P.P.Q.jjmmppqrr2.L.H.H.L.jjmmpqrrpDEI.P.P.Q.sstuuvvwxxyyz!!0.H.L.H.L.stuusvwxxvyz!!yDEI.aabcc0.L.H.L.H.abccaDEI.P.P.Q.ppqrr2.L.H.H.L.pqrrpDEI.P.P.Q.sstuu0.H.L.H.L.stuusDE","I.aabccddgg0.L.H.L.H.abccaddggDEI.P.P.Q.jjmmppqrr2.L.H.H.L.jjmmpqrrpDEI.P.P.Q.sstuuvvwxxyyz!!2.H.L.H.L.stuusvwxxvyz!!yDEI.aabcc0.L.H.L.H.abccaDEI.P.P.Q.ppqrr2.L.H.H.L.pqrrpDEI.P.P.Q.yyz!!2.H.L.H.L.yz!!yDE","I.aabcc0.L.H.L.H.abccDEI.P.P.Q.ppqrr2.L.H.H.L.pqrrDEI.P.P.Q.sstuu0.H.L.H.L.stuuDEI.aaabcc0.L.H.L.H.abccDEI.P.P.Q.pppqrr2.L.H.H.L.pqrrDEI.P.P.Q.ssstuu0.H.L.H.L.stuuDE","I.aabcc0.L.H.L.H.abccDEI.P.P.Q.ppqrr2.L.H.H.L.pqrrDEI.P.P.Q.yyz!!2.H.L.H.L.yz!!DEI.aaabcc0.L.H.L.H.abccDEI.P.P.Q.pppqrr2.L.H.H.L.pqrrDEI.P.P.Q.yyyz!!2.H.L.H.L.yz!!DE"],[[57,53,22],0,"I.aabccddgg0.L.H.H.L.abccaddggDEI.P.P.Q.jjkllmmppqrr0.L.H.L.H.jklljmmpqrrpDEI.P.P.Q.ssvvwxxyyz!!1.H.L.L.H.ssvwxxvyz!!yDEI.aabcc0.L.H.H.L.abccaDEI.P.P.Q.jjkll0.L.H.L.H.jklljDEI.P.P.Q.vvwxx1.H.L.L.H.vwxxvDE","I.aabccddgg0.L.H.H.L.abccaddggDEI.P.P.Q.jjkllmmppqrr2.L.H.L.H.jklljmmpqrrpDEI.P.P.Q.ssvvwxxyyz!!2.H.L.L.H.ssvwxxvyz!!yDEI.aabcc0.L.H.H.L.abccaDEI.P.P.Q.ppqrr2.L.H.L.H.pqrrpDEI.P.P.Q.yyz!!2.H.L.L.H.yz!!yDE","I.aabcc0.L.H.H.L.abccDEI.P.P.Q.jjkll0.L.H.L.H.jkllDEI.P.P.Q.vvwxx1.H.L.L.H.vwxxDEI.aaabcc0.L.H.H.L.abccDEI.P.P.Q.jjjkll0.L.H.L.H.jkllDEI.P.P.Q.vvvwxx1.H.L.L.H.vwxxDE","I.aabcc0.L.H.H.L.abccDEI.P.P.Q.ppqrr2.L.H.L.H.pqrrDEI.P.P.Q.yyz!!2.H.L.L.H.yz!!DEI.aaabcc0.L.H.H.L.abccDEI.P.P.Q.pppqrr2.L.H.L.H.pqrrDEI.P.P.Q.yyyz!!2.H.L.L.H.yz!!DE"],[[41,53,23],0,"I.aabccddgg0.H.L.H.L.abccaddggDEI.P.Q.P.jjkllmmppqrr0.L.H.L.H.jklljmmpqrrpDEI.P.Q.Q.sstuuvvwxxyyz!!0.H.L.H.L.stuusvwxxvyz!!yDEI.aabcc0.H.L.H.L.abccaDEI.P.Q.P.jjkll0.L.H.L.H.jklljDEI.P.Q.Q.sstuu0.H.L.H.L.stuusDE","I.aabccddgg0.H.L.H.L.abccaddggDEI.P.Q.P.jjkllmmppqrr2.L.H.L.H.jklljmmpqrrpDEI.P.Q.Q.sstuuvvwxxyyz!!2.H.L.H.L.stuusvwxxvyz!!yDEI.aabcc0.H.L.H.L.abccaDEI.P.Q.P.ppqrr2.L.H.L.H.pqrrpDEI.P.Q.Q.yyz!!2.H.L.H.L.yz!!yDE","I.aabcc0.H.L.H.L.abccDEI.P.Q.P.jjkll0.L.H.L.H.jkllDEI.P.Q.Q.sstuu0.H.L.H.L.stuuDEI.aaabcc0.H.L.H.L.abccDEI.P.Q.P.jjjkll0.L.H.L.H.jkllDEI.P.Q.Q.ssstuu0.H.L.H.L.stuuDE","I.aabcc0.H.L.H.L.abccDEI.P.Q.P.ppqrr2.L.H.L.H.pqrrDEI.P.Q.Q.yyz!!2.H.L.H.L.yz!!DEI.aaabcc0.H.L.H.L.abccDEI.P.Q.P.pppqrr2.L.H.L.H.pqrrDEI.P.Q.Q.yyyz!!2.H.L.H.L.yz!!DE"],[[26,11,36],0,"I.aaddeffgg1.H.L.H.L.aadeffdggDEI.P.Q.P.jjkllmmnoopp0.L.H.L.H.jklljmnoomppDEI.P.Q.Q.ssvvyyz!!2.H.L.H.L.ssvvyz!!yDEI.ddeff1.H.L.H.L.deffdDEI.P.Q.P.jjkll0.L.H.L.H.jklljDEI.P.Q.Q.yyz!!2.H.L.H.L.yz!!yDE","I.aaddeffgg1.H.L.H.L.aadeffdggDEI.P.Q.P.jjkllmmnoopp1.L.H.L.H.jklljmnoomppDEI.P.Q.Q.ssvvyyz!!2.H.L.H.L.ssvvyz!!yDEI.ddeff1.H.L.H.L.deffdDEI.P.Q.P.mmnoo1.L.H.L.H.mnoomDEI.P.Q.Q.yyz!!2.H.L.H.L.yz!!yDE","I.ddeff1.H.L.H.L.deffDEI.P.Q.P.jjkll0.L.H.L.H.jkllDEI.P.Q.Q.yyz!!2.H.L.H.L.yz!!DEI.dddeff1.H.L.H.L.deffDEI.P.Q.P.jjjkll0.L.H.L.H.jkllDEI.P.Q.Q.yyyz!!2.H.L.H.L.yz!!DE","I.ddeff1.H.L.H.L.deffDEI.P.Q.P.mmnoo1.L.H.L.H.mnooDEI.P.Q.Q.yyz!!2.H.L.H.L.yz!!DEI.dddeff1.H.L.H.L.deffDEI.P.Q.P.mmmnoo1.L.H.L.H.mnooDEI.P.Q.Q.yyyz!!2.H.L.H.L.yz!!DE"],[[58,43,37],0,"I.aaddeffgg1.H.L.L.H.aadeffdggDEI.Q.P.P.jjkllmmnoopp0.L.H.H.L.jklljmnoomppDEI.Q.P.Q.sstuuvvyyz!!0.H.L.L.H.stuusvvyz!!yDEI.ddeff1.H.L.L.H.deffdDEI.Q.P.P.jjkll0.L.H.H.L.jklljDEI.Q.P.Q.sstuu0.H.L.L.H.stuusDE","I.aaddeffgg1.H.L.L.H.aadeffdggDEI.Q.P.P.jjkllmmnoopp1.L.H.H.L.jklljmnoomppDEI.Q.P.Q.sstuuvvyyz!!2.H.L.L.H.stuusvvyz!!yDEI.ddeff1.H.L.L.H.deffdDEI.Q.P.P.mmnoo1.L.H.H.L.mnoomDEI.Q.P.Q.yyz!!2.H.L.L.H.yz!!yDE","I.ddeff1.H.L.L.H.deffDEI.Q.P.P.jjkll0.L.H.H.L.jkllDEI.Q.P.Q.sstuu0.H.L.L.H.stuuDEI.dddeff1.H.L.L.H.deffDEI.Q.P.P.jjjkll0.L.H.H.L.jkllDEI.Q.P.Q.ssstuu0.H.L.L.H.stuuDE","I.ddeff1.H.L.L.H.deffDEI.Q.P.P.mmnoo1.L.H.H.L.mnooDEI.Q.P.Q.yyz!!2.H.L.L.H.yz!!DEI.dddeff1.H.L.L.H.deffDEI.Q.P.P.mmmnoo1.L.H.H.L.mnooDEI.Q.P.Q.yyyz!!2.H.L.L.H.yz!!DE"],[[58,11,38],0,"I.aaddeffgg1.H.L.L.H.aadeffdggDEI.Q.P.P.jjkllmmnoopp0.L.H.L.H.jklljmnoomppDEI.Q.P.Q.ssvvwxxyyz!!1.L.H.H.L.ssvwxxvyz!!yDEI.ddeff1.H.L.L.H.deffdDEI.Q.P.P.jjkll0.L.H.L.H.jklljDEI.Q.P.Q.vvwxx1.L.H.H.L.vwxxvDE","I.aaddeffgg1.H.L.L.H.aadeffdggDEI.Q.P.P.jjkllmmnoopp1.L.H.L.H.jklljmnoomppDEI.Q.P.Q.ssvvwxxyyz!!2.L.H.H.L.ssvwxxvyz!!yDEI.ddeff1.H.L.L.H.deffdDEI.Q.P.P.mmnoo1.L.H.L.H.mnoomDEI.Q.P.Q.yyz!!2.L.H.H.L.yz!!yDE","I.ddeff1.H.L.L.H.deffDEI.Q.P.P.jjkll0.L.H.L.H.jkllDEI.Q.P.Q.vvwxx1.L.H.H.L.vwxxDEI.dddeff1.H.L.L.H.deffDEI.Q.P.P.jjjkll0.L.H.L.H.jkllDEI.Q.P.Q.vvvwxx1.L.H.H.L.vwxxDE","I.ddeff1.H.L.L.H.deffDEI.Q.P.P.mmnoo1.L.H.L.H.mnooDEI.Q.P.Q.yyz!!2.L.H.H.L.yz!!DEI.dddeff1.H.L.L.H.deffDEI.Q.P.P.mmmnoo1.L.H.L.H.mnooDEI.Q.P.Q.yyyz!!2.L.H.H.L.yz!!DE"],[[26,43,39],0,"I.aaddeffgg1.H.L.H.L.aadeffdggDEI.P.Q.P.jjkllmmnoopp0.L.H.H.L.jklljmnoomppDEI.P.Q.Q.sstuuvvwxxyyz!!0.L.H.L.H.stuusvwxxvyz!!yDEI.ddeff1.H.L.H.L.deffdDEI.P.Q.P.jjkll0.L.H.H.L.jklljDEI.P.Q.Q.sstuu0.L.H.L.H.stuusDE","I.aaddeffgg1.H.L.H.L.aadeffdggDEI.P.Q.P.jjkllmmnoopp1.L.H.H.L.jklljmnoomppDEI.P.Q.Q.sstuuvvwxxyyz!!2.L.H.L.H.stuusvwxxvyz!!yDEI.ddeff1.H.L.H.L.deffdDEI.P.Q.P.mmnoo1.L.H.H.L.mnoomDEI.P.Q.Q.yyz!!2.L.H.L.H.yz!!yDE","I.ddeff1.H.L.H.L.deffDEI.P.Q.P.jjkll0.L.H.H.L.jkllDEI.P.Q.Q.sstuu0.L.H.L.H.stuuDEI.dddeff1.H.L.H.L.deffDEI.P.Q.P.jjjkll0.L.H.H.L.jkllDEI.P.Q.Q.ssstuu0.L.H.L.H.stuuDE","I.ddeff1.H.L.H.L.deffDEI.P.Q.P.mmnoo1.L.H.H.L.mnooDEI.P.Q.Q.yyz!!2.L.H.L.H.yz!!DEI.dddeff1.H.L.H.L.deffDEI.P.Q.P.mmmnoo1.L.H.H.L.mnooDEI.P.Q.Q.yyyz!!2.L.H.L.H.yz!!DE"],[[18,44,13],0,"I.aaddeffgg1.L.H.L.H.aadeffdggDEI.P.P.Q.jjmmppqrr2.L.H.L.H.jjmmpqrrpDEI.P.P.Q.sstuuvvyyz!!0.L.H.L.H.stuusvvyz!!yDEI.ddeff1.L.H.L.H.deffdDEI.P.P.Q.ppqrr2.L.H.L.H.pqrrpDEI.P.P.Q.sstuu0.L.H.L.H.stuusDE","I.aaddeffgg1.L.H.L.H.aadeffdggDEI.P.P.Q.jjmmppqrr2.L.H.L.H.jjmmpqrrpDEI.P.P.Q.sstuuvvyyz!!2.L.H.L.H.stuusvvyz!!yDEI.ddeff1.L.H.L.H.deffdDEI.P.P.Q.ppqrr2.L.H.L.H.pqrrpDEI.P.P.Q.yyz!!2.L.H.L.H.yz!!yDE","I.ddeff1.L.H.L.H.deffDEI.P.P.Q.ppqrr2.L.H.L.H.pqrrDEI.P.P.Q.sstuu0.L.H.L.H.stuuDEI.dddeff1.L.H.L.H.deffDEI.P.P.Q.pppqrr2.L.H.L.H.pqrrDEI.P.P.Q.ssstuu0.L.H.L.H.stuuDE","I.ddeff1.L.H.L.H.deffDEI.P.P.Q.ppqrr2.L.H.L.H.pqrrDEI.P.P.Q.yyz!!2.L.H.L.H.yz!!DEI.dddeff1.L.H.L.H.deffDEI.P.P.Q.pppqrr2.L.H.L.H.pqrrDEI.P.P.Q.yyyz!!2.L.H.L.H.yz!!DE"],[[26,44,15],1,"I.aaddeffgg1.H.L.H.L.aadeffdggDEI.P.Q.P.jjmmppqrr2.L.H.L.H.jjmmpqrrpDEI.P.Q.Q.sstuuvvwxxyyz!!0.H.L.L.H.stuusvwxxvyz!!yDEI.ddeff1.H.L.H.L.deffdDEI.P.Q.P.ppqrr2.L.H.L.H.pqrrpDEI.P.Q.Q.sstuu0.H.L.L.H.stuusDE","I.aaddeffgg1.H.L.H.L.aadeffdggDEI.P.Q.P.jjmmppqrr2.L.H.L.H.jjmmpqrrpDEI.P.Q.Q.sstuuvvwxxyyz!!2.H.L.L.H.stuusvwxxvyz!!yDEI.ddeff1.H.L.H.L.deffdDEI.P.Q.P.ppqrr2.L.H.L.H.pqrrpDEI.P.Q.Q.yyz!!2.H.L.L.H.yz!!yDE","I.ddeff1.H.L.H.L.deffDEI.P.Q.P.ppqrr2.L.H.L.H.pqrrDEI.P.Q.Q.sstuu0.H.L.L.H.stuuDEI.dddeff1.H.L.H.L.deffDEI.P.Q.P.pppqrr2.L.H.L.H.pqrrDEI.P.Q.Q.ssstuu0.H.L.L.H.stuuDE","I.ddeff1.H.L.H.L.deffDEI.P.Q.P.ppqrr2.L.H.L.H.pqrrDEI.P.Q.Q.yyz!!2.H.L.L.H.yz!!DEI.dddeff1.H.L.H.L.deffDEI.P.Q.P.pppqrr2.L.H.L.H.pqrrDEI.P.Q.Q.yyyz!!2.H.L.L.H.yz!!DE"],[[58,13,46],0,"I.aaddeffgg1.H.L.L.H.aadeffdggDEI.Q.P.P.jjkllmmppqrr0.L.H.L.H.jklljmmpqrrpDEI.Q.P.Q.ssvvwxxyyz!!1.H.L.L.H.ssvwxxvyz!!yDEI.ddeff1.H.L.L.H.deffdDEI.Q.P.P.jjkll0.L.H.L.H.jklljDEI.Q.P.Q.vvwxx1.H.L.L.H.vwxxvDE","I.aaddeffgg1.H.L.L.H.aadeffdggDEI.Q.P.P.jjkllmmppqrr2.L.H.L.H.jklljmmpqrrpDEI.Q.P.Q.ssvvwxxyyz!!2.H.L.L.H.ssvwxxvyz!!yDEI.ddeff1.H.L.L.H.deffdDEI.Q.P.P.ppqrr2.L.H.L.H.pqrrpDEI.Q.P.Q.yyz!!2.H.L.L.H.yz!!yDE","I.ddeff1.H.L.L.H.deffDEI.Q.P.P.jjkll0.L.H.L.H.jkllDEI.Q.P.Q.vvwxx1.H.L.L.H.vwxxDEI.dddeff1.H.L.L.H.deffDEI.Q.P.P.jjjkll0.L.H.L.H.jkllDEI.Q.P.Q.vvvwxx1.H.L.L.H.vwxxDE","I.ddeff1.H.L.L.H.deffDEI.Q.P.P.ppqrr2.L.H.L.H.pqrrDEI.Q.P.Q.yyz!!2.H.L.L.H.yz!!DEI.dddeff1.H.L.L.H.deffDEI.Q.P.P.pppqrr2.L.H.L.H.pqrrDEI.Q.P.Q.yyyz!!2.H.L.L.H.yz!!DE"],[[50,46,15],0,"I.aaddeffgg1.L.H.H.L.aadeffdggDEI.P.P.Q.jjmmnooppqrr1.H.L.L.H.jjmnoompqrrpDEI.Q.P.Q.sstuuvvwxxyyz!!0.H.L.L.H.stuusvwxxvyz!!yDEI.ddeff1.L.H.H.L.deffdDEI.P.P.Q.mmnoo1.H.L.L.H.mnoomDEI.Q.P.Q.sstuu0.H.L.L.H.stuusDE","I.aaddeffgg1.L.H.H.L.aadeffdggDEI.P.P.Q.jjmmnooppqrr2.H.L.L.H.jjmnoompqrrpDEI.Q.P.Q.sstuuvvwxxyyz!!2.H.L.L.H.stuusvwxxvyz!!yDEI.ddeff1.L.H.H.L.deffdDEI.P.P.Q.ppqrr2.H.L.L.H.pqrrpDEI.Q.P.Q.yyz!!2.H.L.L.H.yz!!yDE","I.ddeff1.L.H.H.L.deffDEI.P.P.Q.mmnoo1.H.L.L.H.mnooDEI.Q.P.Q.sstuu0.H.L.L.H.stuuDEI.dddeff1.L.H.H.L.deffDEI.P.P.Q.mmmnoo1.H.L.L.H.mnooDEI.Q.P.Q.ssstuu0.H.L.L.H.stuuDE","I.ddeff1.L.H.H.L.deffDEI.P.P.Q.ppqrr2.H.L.L.H.pqrrDEI.Q.P.Q.yyz!!2.H.L.L.H.yz!!DEI.dddeff1.L.H.H.L.deffDEI.P.P.Q.pppqrr2.H.L.L.H.pqrrDEI.Q.P.Q.yyyz!!2.H.L.L.H.yz!!DE"],[[19,60,29],0,"I.aabccddeffgg0.L.H.H.L.abccadeffdggDEI.P.P.Q.jjmmppqrr2.H.L.L.H.jjmmpqrrpDEI.Q.P.Q.sstuuvvyyz!!0.H.L.L.H.stuusvvyz!!yDEI.aabcc0.L.H.H.L.abccaDEI.P.P.Q.ppqrr2.H.L.L.H.pqrrpDEI.Q.P.Q.sstuu0.H.L.L.H.stuusDE","I.aabccddeffgg1.L.H.H.L.abccadeffdggDEI.P.P.Q.jjmmppqrr2.H.L.L.H.jjmmpqrrpDEI.Q.P.Q.sstuuvvyyz!!2.H.L.L.H.stuusvvyz!!yDEI.ddeff1.L.H.H.L.deffdDEI.P.P.Q.ppqrr2.H.L.L.H.pqrrpDEI.Q.P.Q.yyz!!2.H.L.L.H.yz!!yDE","I.aabcc0.L.H.H.L.abccDEI.P.P.Q.ppqrr2.H.L.L.H.pqrrDEI.Q.P.Q.sstuu0.H.L.L.H.stuuDEI.aaabcc0.L.H.H.L.abccDEI.P.P.Q.pppqrr2.H.L.L.H.pqrrDEI.Q.P.Q.ssstuu0.H.L.L.H.stuuDE","I.ddeff1.L.H.H.L.deffDEI.P.P.Q.ppqrr2.H.L.L.H.pqrrDEI.Q.P.Q.yyz!!2.H.L.L.H.yz!!DEI.dddeff1.L.H.H.L.deffDEI.P.P.Q.pppqrr2.H.L.L.H.pqrrDEI.Q.P.Q.yyyz!!2.H.L.L.H.yz!!DE"],[[11,60,30],0,"I.aabccddeffgg0.L.H.L.H.abccadeffdggDEI.P.P.Q.jjmmppqrr2.H.L.L.H.jjmmpqrrpDEI.Q.P.Q.ssvvwxxyyz!!1.L.H.H.L.ssvwxxvyz!!yDEI.aabcc0.L.H.L.H.abccaDEI.P.P.Q.ppqrr2.H.L.L.H.pqrrpDEI.Q.P.Q.vvwxx1.L.H.H.L.vwxxvDE","I.aabccddeffgg1.L.H.L.H.abccadeffdggDEI.P.P.Q.jjmmppqrr2.H.L.L.H.jjmmpqrrpDEI.Q.P.Q.ssvvwxxyyz!!2.L.H.H.L.ssvwxxvyz!!yDEI.ddeff1.L.H.L.H.deffdDEI.P.P.Q.ppqrr2.H.L.L.H.pqrrpDEI.Q.P.Q.yyz!!2.L.H.H.L.yz!!yDE","I.aabcc0.L.H.L.H.abccDEI.P.P.Q.ppqrr2.H.L.L.H.pqrrDEI.Q.P.Q.vvwxx1.L.H.H.L.vwxxDEI.aaabcc0.L.H.L.H.abccDEI.P.P.Q.pppqrr2.H.L.L.H.pqrrDEI.Q.P.Q.vvvwxx1.L.H.H.L.vwxxDE","I.ddeff1.L.H.L.H.deffDEI.P.P.Q.ppqrr2.H.L.L.H.pqrrDEI.Q.P.Q.yyz!!2.L.H.H.L.yz!!DEI.dddeff1.L.H.L.H.deffDEI.P.P.Q.pppqrr2.H.L.L.H.pqrrDEI.Q.P.Q.yyyz!!2.L.H.H.L.yz!!DE"],[[43,29,63],0,"I.aabccddeffgg0.L.H.H.L.abccadeffdggDEI.P.P.Q.jjkllmmppqrr0.H.L.L.H.jklljmmpqrrpDEI.Q.P.Q.sstuuvvwxxyyz!!0.L.H.H.L.stuusvwxxvyz!!yDEI.aabcc0.L.H.H.L.abccaDEI.P.P.Q.jjkll0.H.L.L.H.jklljDEI.Q.P.Q.sstuu0.L.H.H.L.stuusDE","I.aabccddeffgg1.L.H.H.L.abccadeffdggDEI.P.P.Q.jjkllmmppqrr2.H.L.L.H.jklljmmpqrrpDEI.Q.P.Q.sstuuvvwxxyyz!!2.L.H.H.L.stuusvwxxvyz!!yDEI.ddeff1.L.H.H.L.deffdDEI.P.P.Q.ppqrr2.H.L.L.H.pqrrpDEI.Q.P.Q.yyz!!2.L.H.H.L.yz!!yDE","I.aabcc0.L.H.H.L.abccDEI.P.P.Q.jjkll0.H.L.L.H.jkllDEI.Q.P.Q.sstuu0.L.H.H.L.stuuDEI.aaabcc0.L.H.H.L.abccDEI.P.P.Q.jjjkll0.H.L.L.H.jkllDEI.Q.P.Q.ssstuu0.L.H.H.L.stuuDE","I.ddeff1.L.H.H.L.deffDEI.P.P.Q.ppqrr2.H.L.L.H.pqrrDEI.Q.P.Q.yyz!!2.L.H.H.L.yz!!DEI.dddeff1.L.H.H.L.deffDEI.P.P.Q.pppqrr2.H.L.L.H.pqrrDEI.Q.P.Q.yyyz!!2.L.H.H.L.yz!!DE"],[[51,30,63],0,"I.aabccddeffgg0.L.H.L.H.abccadeffdggDEI.P.P.Q.jjmmnooppqrr1.L.H.H.L.jjmnoompqrrpDEI.P.P.Q.sstuuvvwxxyyz!!0.L.H.H.L.stuusvwxxvyz!!yDEI.aabcc0.L.H.L.H.abccaDEI.P.P.Q.mmnoo1.L.H.H.L.mnoomDEI.P.P.Q.sstuu0.L.H.H.L.stuusDE","I.aabccddeffgg1.L.H.L.H.abccadeffdggDEI.P.P.Q.jjmmnooppqrr2.L.H.H.L.jjmnoompqrrpDEI.P.P.Q.sstuuvvwxxyyz!!2.L.H.H.L.stuusvwxxvyz!!yDEI.ddeff1.L.H.L.H.deffdDEI.P.P.Q.ppqrr2.L.H.H.L.pqrrpDEI.P.P.Q.yyz!!2.L.H.H.L.yz!!yDE","I.aabcc0.L.H.L.H.abccDEI.P.P.Q.mmnoo1.L.H.H.L.mnooDEI.P.P.Q.sstuu0.L.H.H.L.stuuDEI.aaabcc0.L.H.L.H.abccDEI.P.P.Q.mmmnoo1.L.H.H.L.mnooDEI.P.P.Q.ssstuu0.L.H.H.L.stuuDE","I.ddeff1.L.H.L.H.deffDEI.P.P.Q.ppqrr2.L.H.H.L.pqrrDEI.P.P.Q.yyz!!2.L.H.H.L.yz!!DEI.dddeff1.L.H.L.H.deffDEI.P.P.Q.pppqrr2.L.H.H.L.pqrrDEI.P.P.Q.yyyz!!2.L.H.H.L.yz!!DE"],[[60,13,22],0,"I.aaddgghii2.H.L.L.H.aaddghiigDEI.Q.P.P.jjkllmmppqrr0.L.H.L.H.jklljmmpqrrpDEI.Q.P.Q.ssvvwxxyyz!!1.H.L.L.H.ssvwxxvyz!!yDEI.gghii2.H.L.L.H.ghiigDEI.Q.P.P.jjkll0.L.H.L.H.jklljDEI.Q.P.Q.vvwxx1.H.L.L.H.vwxxvDE","I.aaddgghii2.H.L.L.H.aaddghiigDEI.Q.P.P.jjkllmmppqrr2.L.H.L.H.jklljmmpqrrpDEI.Q.P.Q.ssvvwxxyyz!!2.H.L.L.H.ssvwxxvyz!!yDEI.gghii2.H.L.L.H.ghiigDEI.Q.P.P.ppqrr2.L.H.L.H.pqrrpDEI.Q.P.Q.yyz!!2.H.L.L.H.yz!!yDE","I.gghii2.H.L.L.H.ghiiDEI.Q.P.P.jjkll0.L.H.L.H.jkllDEI.Q.P.Q.vvwxx1.H.L.L.H.vwxxDEI.ggghii2.H.L.L.H.ghiiDEI.Q.P.P.jjjkll0.L.H.L.H.jkllDEI.Q.P.Q.vvvwxx1.H.L.L.H.vwxxDE","I.gghii2.H.L.L.H.ghiiDEI.Q.P.P.ppqrr2.L.H.L.H.pqrrDEI.Q.P.Q.yyz!!2.H.L.L.H.yz!!DEI.ggghii2.H.L.L.H.ghiiDEI.Q.P.P.pppqrr2.L.H.L.H.pqrrDEI.Q.P.Q.yyyz!!2.H.L.L.H.yz!!DE"],[[44,29,23],1,"I.aaddgghii2.L.H.L.H.aaddghiigDEI.P.P.Q.jjkllmmppqrr0.H.L.L.H.jklljmmpqrrpDEI.Q.P.Q.sstuuvvwxxyyz!!0.H.L.H.L.stuusvwxxvyz!!yDEI.gghii2.L.H.L.H.ghiigDEI.P.P.Q.jjkll0.H.L.L.H.jklljDEI.Q.P.Q.sstuu0.H.L.H.L.stuusDE","I.aaddgghii2.L.H.L.H.aaddghiigDEI.P.P.Q.jjkllmmppqrr2.H.L.L.H.jklljmmpqrrpDEI.Q.P.Q.sstuuvvwxxyyz!!2.H.L.H.L.stuusvwxxvyz!!yDEI.gghii2.L.H.L.H.ghiigDEI.P.P.Q.ppqrr2.H.L.L.H.pqrrpDEI.Q.P.Q.yyz!!2.H.L.H.L.yz!!yDE","I.gghii2.L.H.L.H.ghiiDEI.P.P.Q.jjkll0.H.L.L.H.jkllDEI.Q.P.Q.sstuu0.H.L.H.L.stuuDEI.ggghii2.L.H.L.H.ghiiDEI.P.P.Q.jjjkll0.H.L.L.H.jkllDEI.Q.P.Q.ssstuu0.H.L.H.L.stuuDE","I.gghii2.L.H.L.H.ghiiDEI.P.P.Q.ppqrr2.H.L.L.H.pqrrDEI.Q.P.Q.yyz!!2.H.L.H.L.yz!!DEI.ggghii2.L.H.L.H.ghiiDEI.P.P.Q.pppqrr2.H.L.L.H.pqrrDEI.Q.P.Q.yyyz!!2.H.L.H.L.yz!!DE"],[[52,30,15],0,"I.aaddgghii2.L.H.H.L.aaddghiigDEI.P.P.Q.jjmmnooppqrr1.L.H.H.L.jjmnoompqrrpDEI.P.P.Q.sstuuvvwxxyyz!!0.H.L.L.H.stuusvwxxvyz!!yDEI.gghii2.L.H.H.L.ghiigDEI.P.P.Q.mmnoo1.L.H.H.L.mnoomDEI.P.P.Q.sstuu0.H.L.L.H.stuusDE","I.aaddgghii2.L.H.H.L.aaddghiigDEI.P.P.Q.jjmmnooppqrr2.L.H.H.L.jjmnoompqrrpDEI.P.P.Q.sstuuvvwxxyyz!!2.H.L.L.H.stuusvwxxvyz!!yDEI.gghii2.L.H.H.L.ghiigDEI.P.P.Q.ppqrr2.L.H.H.L.pqrrpDEI.P.P.Q.yyz!!2.H.L.L.H.yz!!yDE","I.gghii2.L.H.H.L.ghiiDEI.P.P.Q.mmnoo1.L.H.H.L.mnooDEI.P.P.Q.sstuu0.H.L.L.H.stuuDEI.ggghii2.L.H.H.L.ghiiDEI.P.P.Q.mmmnoo1.L.H.H.L.mnooDEI.P.P.Q.ssstuu0.H.L.L.H.stuuDE","I.gghii2.L.H.H.L.ghiiDEI.P.P.Q.ppqrr2.L.H.H.L.pqrrDEI.P.P.Q.yyz!!2.H.L.L.H.yz!!DEI.ggghii2.L.H.H.L.ghiiDEI.P.P.Q.pppqrr2.L.H.H.L.pqrrDEI.P.P.Q.yyyz!!2.H.L.L.H.yz!!DE"],[[53,46,63],0,"I.aabccddgghii0.L.H.L.H.abccaddghiigDEI.P.P.Q.jjmmnooppqrr1.H.L.L.H.jjmnoompqrrpDEI.Q.P.Q.sstuuvvwxxyyz!!0.L.H.H.L.stuusvwxxvyz!!yDEI.aabcc0.L.H.L.H.abccaDEI.P.P.Q.mmnoo1.H.L.L.H.mnoomDEI.Q.P.Q.sstuu0.L.H.H.L.stuusDE","I.aabccddgghii2.L.H.L.H.abccaddghiigDEI.P.P.Q.jjmmnooppqrr2.H.L.L.H.jjmnoompqrrpDEI.Q.P.Q.sstuuvvwxxyyz!!2.L.H.H.L.stuusvwxxvyz!!yDEI.gghii2.L.H.L.H.ghiigDEI.P.P.Q.ppqrr2.H.L.L.H.pqrrpDEI.Q.P.Q.yyz!!2.L.H.H.L.yz!!yDE","I.aabcc0.L.H.L.H.abccDEI.P.P.Q.mmnoo1.H.L.L.H.mnooDEI.Q.P.Q.sstuu0.L.H.H.L.stuuDEI.aaabcc0.L.H.L.H.abccDEI.P.P.Q.mmmnoo1.H.L.L.H.mnooDEI.Q.P.Q.ssstuu0.L.H.H.L.stuuDE","I.gghii2.L.H.L.H.ghiiDEI.P.P.Q.ppqrr2.H.L.L.H.pqrrDEI.Q.P.Q.yyz!!2.L.H.H.L.yz!!DEI.ggghii2.L.H.L.H.ghiiDEI.P.P.Q.pppqrr2.H.L.L.H.pqrrDEI.Q.P.Q.yyyz!!2.L.H.H.L.yz!!DE"]], $=x=>document.getElementById(x), alphabet="abcdefghijklmnopqrstuvwxyz!";
+data.forEach((r,i)=>$('frame').add(new Option(i+'   ·   '+r[0].join(' / '),i)));$('frame').value=22;
+let timer,seq,n=0,count=0;
+function decode(str,limit){
+let A=Array.from({length:9},()=>[0,0,0]),read=['','',''],pin=[-1,-1,-1],out=[],msg='Clean seed',i=0,lap=1,mask=0,ne=0;
+for(let t=0;t<limit;t++){
+ const c=str[t],k=alphabet.indexOf(c);
+ if(k>=0){let u=Math.floor(k/3),v=k%3;A[u][v]=(A[u][v]+1)%(v==1?2:4);
+ msg='Port '+(1+Math.floor(u/3))+' · lane '+(u%3)+' · '+['advance gate',A[u][1]?'load by source turn':'unload by source turn','advance flag'][v];continue}
+ if(c=='I'){read[i]='';if(!i)mask=0;msg='Receive permission at port '+(i+1)}
+ if('PQ'.includes(c))msg='Copy predecessor mask bit '+Number(c=='Q');
+ if('012'.includes(c)){pin[i]=Number(c);msg='Lock port '+(i+1)+' to lane '+c}
+ if('LH'.includes(c)){read[i]+=Number(c=='H');msg='Port '+(i+1)+' · read rail '+read[i].length+' of 4 from one loaded probe'}
+ if(c=='.')msg='Station '+(i+1)+' · local relay write';
+ if(c=='D'){msg='Port '+(i+1)+' · selected flag is empty'}
+ if(c=='E'){let x=read[i];mask|=1<<(x[0]=='0'?2:Number(x[2]));msg='Pass permission to port '+((i+1)%3+1);i=(i+1)%3;ne++;
+ if(!i){out.push(Number(mask==7));msg='Publish lap '+lap+' · mask '+mask.toString(2).padStart(3,'0');lap++}}
+}
+return {A,read,pin,out,msg,i,ne}}
+function render(){
+let d=decode(seq,n),r=data[+$('frame').value];$('slider').value=n;$('bill').textContent=n+' / '+seq.length+' writes';
+$('msg').textContent=d.msg;$('grid').innerHTML=r[0].map((p,i)=>'<article class="'+(d.i==i?'active':'')+'"><h3>Port '+(i+1)+'   <small>· profile '+p+'</small></h3><table><tr><th>Lane</th><th>Gate</th><th>Probe</th><th>Flag</th></tr>'+d.A.slice(3*i,3*i+3).map(([g,z,f],j)=>'<tr class="'+(j==d.pin[i]?'selected':'')+'"><td>'+j+(j==d.pin[i]?' ✓':'')+'</td><td>'+['park','opening','open','closing'][g]+'</td><td class="'+(z?'on':'')+'">'+(z?'full':'empty')+'</td><td>'+['idle','rising','ready','falling'][f]+'</td></tr>').join('')+'</table><p>Rails &nbsp; <code>'+d.read[i].padEnd(4,'·').split('').join('  ')+'</code></p></article>').join('');
+$('timeline').innerHTML=Array.from(seq,(c,t)=>'<i class="'+(t<n?'past':'')+'" style="background:'+(['#5c57ab','#008476','#bc5619'][alphabet.indexOf(c)%3]||'#102d40')+'"></i>').join('');
+$('result').textContent='Published bits   '+(d.out.join('  ·  ')||'—')+'     /     expected '+r[1];$('binding').className=$('body').selectedIndex?'spare':'';
+$('binding').textContent=$('body').selectedIndex?'Substitution experiment. A spare performs each load. Every grade and published bit agrees. Original material causation is false.':'Faithful wiring experiment. Each accepted rail pair comes from one loaded register. Original occupancy is supplied by this experiment.';
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+function seek(v){stop();n=Math.max(0,Math.min(seq.length,v));render()}
+function load(){seq=data[+$('frame').value][2+2*$('mode').selectedIndex+$('winner').selectedIndex];$('slider').max=seq.length;seek(seq.indexOf('L')>=0?seq.search(/[LH]/)+1:0)}
+for(let id of ['frame','mode','winner'])$(id).onchange=load;
+$('body').onchange=render;$('slider').oninput=e=>seek(+e.target.value);
+$('start').onclick=()=>seek(0);$('step').onclick=()=>seek(n+1);$('back').onclick=()=>seek(n-1);
+$('sample').onclick=()=>{let k=seq.slice(n).search(/[LH]/);seek(k<0?seq.length:n+k+1)};
+$('publish').onclick=()=>{let j=decode(seq,n).ne;let k=n;while(k<seq.length&&j<3*(Math.floor(decode(seq,n).ne/3)+1)){if(seq[k++]=='E')j++}seek(k)};
+$('play').onclick=()=>{if(timer)return stop();if(n==seq.length)n=0;$('play').textContent='Pause';timer=setInterval(()=>{n++;render();if(n==seq.length)stop()},160)};
+function bounce(){$('repeat').textContent=count+' turns · '+(count%2?'full':'empty')+' · other ports visited 0'}
+$('bounce').onclick=()=>{count++;bounce()};bounce();load();
+</script></html>

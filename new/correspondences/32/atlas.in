@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Obelisk 32 · The directed receiver</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef2ef;color:#142f41;font:16px/1.5 system-ui,sans-serif}main{width:min(1180px,96%);margin:auto}header{background:#102d40;color:white;padding:30px 4%;border-radius:0 0 18px 18px}h1{font-size:clamp(27px,4vw,48px);line-height:1.13;margin:9px 0}header p{color:#deebe8;max-width:850px;margin:10px 0}.cap{color:#81e2ce;font-size:13px;font-weight:700;letter-spacing:.13em}.panel,article{border-radius:14px;background:white;padding:18px;margin:14px 0}button,select{background:#f3f6f5;color:#183c50;border:1px solid #becdc9;border-radius:7px;font:inherit;padding:7px;cursor:pointer}button.primary{background:#00796a;color:white}button:hover,select:hover{border-color:#00796a}label{display:grid;gap:4px;font-size:14px;color:#465c68}section{display:flex;align-items:end;gap:10px;flex-wrap:wrap}input{width:100%;accent-color:#00796a}#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}article{margin:0;border:2px solid transparent}article.active{border-color:#008873}h2,h3{margin:0 0 8px}small{color:#526879}table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;border-bottom:1px solid #e2e7e5;padding:7px 3px}tr.selected{background:#d2f0e8}.on{color:#007363;font-weight:700}#msg{min-height:60px;margin:12px 0;padding:10px 13px;background:#e6f3ef;border-left:4px solid #008875}#binding{padding:16px 20px;border-radius:10px;background:#17394a;color:#f0fffa}#binding.spare{background:#843f1b}svg{width:100%;height:auto;display:block}#timeline{height:25px;display:flex;gap:1px}#timeline i{flex:1}#timeline i.past{opacity:1}i{opacity:.22}code{font-size:15px}summary{cursor:pointer;font-size:19px;font-weight:600}.scroll{overflow-x:auto}.scroll svg{min-width:740px}p{max-width:930px}a{color:#006457}
+@media(max-width:880px){#grid{grid-template-columns:1fr}.panel,article{padding:11px}#timeline{gap:0}}
+</style>
+<main><header><div class="cap">OBELISK  /  32     •     INTERACTIVE PROOF</div><h1>Who commands the next contact?</h1><p>Replay one productive write at a time. A circulating permission starts each station. The first successful probe is held for four comparisons and reused on the next lap.</p></header>
+<div class="panel"><section><label>Hidden frame<select id="frame"></select></label><label>Interleaving<select id="mode"><option>Drain every contender</option><option>Postpone losers</option></select></label><label>Winning index<select id="winner"><option>Lowest hot</option><option>Highest hot</option></select></label><label>Material during load<select id="body"><option>Original</option><option>Equivalent spare</option></select></label></section>
+<div id="msg" aria-live="polite"></div><div id="timeline"></div><input id="slider" type="range" min="0" value="0" aria-label="Committed write"><section><button id="start">Restart</button><button id="back">−1</button><button id="step">+1</button><button class="primary" id="play">Play</button><button id="sample">Next read</button><button id="publish">Next publication</button><b id="bill"></b></section>
+<small>Each block is a write. Purple marks gates, green marks source turns, orange marks flags and navy marks station logic. The slider is an observer's replay control.</small></div>
+<div id="grid"></div>
+<div class="panel"><h2 id="result"></h2><p id="binding"></p><small>Profile numbers and hidden identities are laboratory annotations. The controller sees only installed comparison bits. No elapsed time, failed attempts or physical energy are inferred.</small></div>
+<details class="panel" open><summary>Why the bare turn gets stuck</summary><p>Leave one positive source turn enabled. Repeating the same edge is legal forever. The first turn loads the probe. The next undoes it. Adding an independently tested comparison blocks the reverse while the reader works.</p><section><button id="bounce">Repeat bare turn</button><code id="repeat"></code></section><p>Even the guarded machine cannot exclude a world that never starts. Maximal productive execution is a premise. The material selector above changes the hidden cause and leaves the observed trajectory unchanged.</p></details>
+<div class="panel"><h2>Timing plate · fixed frame 22</h2><div class="scroll">__PLATE__</div><small>Reference trace independent of the live controls. The thin green lines join each committed test to the interval during which its selected register is full.</small></div>
+</main><script>
+const data=__DATA__, $=x=>document.getElementById(x), alphabet="abcdefghijklmnopqrstuvwxyz!";
+data.forEach((r,i)=>$('frame').add(new Option(i+'   ·   '+r[0].join(' / '),i)));$('frame').value=22;
+let timer,seq,n=0,count=0;
+function decode(str,limit){
+let A=Array.from({length:9},()=>[0,0,0]),read=['','',''],pin=[-1,-1,-1],out=[],msg='Clean seed',i=0,lap=1,mask=0,ne=0;
+for(let t=0;t<limit;t++){
+ const c=str[t],k=alphabet.indexOf(c);
+ if(k>=0){let u=Math.floor(k/3),v=k%3;A[u][v]=(A[u][v]+1)%(v==1?2:4);
+ msg='Port '+(1+Math.floor(u/3))+' · lane '+(u%3)+' · '+['advance gate',A[u][1]?'load by source turn':'unload by source turn','advance flag'][v];continue}
+ if(c=='I'){read[i]='';if(!i)mask=0;msg='Receive permission at port '+(i+1)}
+ if('PQ'.includes(c))msg='Copy predecessor mask bit '+Number(c=='Q');
+ if('012'.includes(c)){pin[i]=Number(c);msg='Lock port '+(i+1)+' to lane '+c}
+ if('LH'.includes(c)){read[i]+=Number(c=='H');msg='Port '+(i+1)+' · read rail '+read[i].length+' of 4 from one loaded probe'}
+ if(c=='.')msg='Station '+(i+1)+' · local relay write';
+ if(c=='D'){msg='Port '+(i+1)+' · selected flag is empty'}
+ if(c=='E'){let x=read[i];mask|=1<<(x[0]=='0'?2:Number(x[2]));msg='Pass permission to port '+((i+1)%3+1);i=(i+1)%3;ne++;
+ if(!i){out.push(Number(mask==7));msg='Publish lap '+lap+' · mask '+mask.toString(2).padStart(3,'0');lap++}}
+}
+return {A,read,pin,out,msg,i,ne}}
+function render(){
+let d=decode(seq,n),r=data[+$('frame').value];$('slider').value=n;$('bill').textContent=n+' / '+seq.length+' writes';
+$('msg').textContent=d.msg;$('grid').innerHTML=r[0].map((p,i)=>'<article class="'+(d.i==i?'active':'')+'"><h3>Port '+(i+1)+'   <small>· profile '+p+'</small></h3><table><tr><th>Lane</th><th>Gate</th><th>Probe</th><th>Flag</th></tr>'+d.A.slice(3*i,3*i+3).map(([g,z,f],j)=>'<tr class="'+(j==d.pin[i]?'selected':'')+'"><td>'+j+(j==d.pin[i]?' ✓':'')+'</td><td>'+['park','opening','open','closing'][g]+'</td><td class="'+(z?'on':'')+'">'+(z?'full':'empty')+'</td><td>'+['idle','rising','ready','falling'][f]+'</td></tr>').join('')+'</table><p>Rails &nbsp; <code>'+d.read[i].padEnd(4,'·').split('').join('  ')+'</code></p></article>').join('');
+$('timeline').innerHTML=Array.from(seq,(c,t)=>'<i class="'+(t<n?'past':'')+'" style="background:'+(['#5c57ab','#008476','#bc5619'][alphabet.indexOf(c)%3]||'#102d40')+'"></i>').join('');
+$('result').textContent='Published bits   '+(d.out.join('  ·  ')||'—')+'     /     expected '+r[1];$('binding').className=$('body').selectedIndex?'spare':'';
+$('binding').textContent=$('body').selectedIndex?'Substitution experiment. A spare performs each load. Every grade and published bit agrees. Original material causation is false.':'Faithful wiring experiment. Each accepted rail pair comes from one loaded register. Original occupancy is supplied by this experiment.';
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+function seek(v){stop();n=Math.max(0,Math.min(seq.length,v));render()}
+function load(){seq=data[+$('frame').value][2+2*$('mode').selectedIndex+$('winner').selectedIndex];$('slider').max=seq.length;seek(seq.indexOf('L')>=0?seq.search(/[LH]/)+1:0)}
+for(let id of ['frame','mode','winner'])$(id).onchange=load;
+$('body').onchange=render;$('slider').oninput=e=>seek(+e.target.value);
+$('start').onclick=()=>seek(0);$('step').onclick=()=>seek(n+1);$('back').onclick=()=>seek(n-1);
+$('sample').onclick=()=>{let k=seq.slice(n).search(/[LH]/);seek(k<0?seq.length:n+k+1)};
+$('publish').onclick=()=>{let j=decode(seq,n).ne;let k=n;while(k<seq.length&&j<3*(Math.floor(decode(seq,n).ne/3)+1)){if(seq[k++]=='E')j++}seek(k)};
+$('play').onclick=()=>{if(timer)return stop();if(n==seq.length)n=0;$('play').textContent='Pause';timer=setInterval(()=>{n++;render();if(n==seq.length)stop()},160)};
+function bounce(){$('repeat').textContent=count+' turns · '+(count%2?'full':'empty')+' · other ports visited 0'}
+$('bounce').onclick=()=>{count++;bounce()};bounce();load();
+</script></html>
