@@ -72,5 +72,9 @@ run('AllPositive',E,w)
 for l in reversed(Path('silence.txt').read_text().splitlines()):
     k,i,j=l.split();w.insert(int(k),i+j)
 run('WithSilence',E,w)
+from relay import cases,installed
+for name,seq in cases():
+    if name.endswith(("Minimum","Loop","Palindrome")) or name in ("Exchange","Hidden"):
+        run(name,installed(name),seq)
 print(len(stats),'native programs',sum(i['verdicts']for i in stats.values()),'verdicts',sum(i['negative'] for i in stats.values()),'reversed')
 record('evidence/native.json',json.dumps(stats,sort_keys=True,separators=(',',':'))+'\n')

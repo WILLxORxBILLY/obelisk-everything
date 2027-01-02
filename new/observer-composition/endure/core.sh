@@ -15,12 +15,14 @@ check(){ local src=$1;shift; "$@"|cmp - "$src"; echo "$src verified"; }
 lean --version
 python3 --version
 g++ --version |head -1
-for t in formal/Endure orbit/Unordered; do
+for t in formal/Endure formal/Relay orbit/Unordered; do
   if grep -Eq 'sorry|admit|native_decide|^axiom |^unsafe |implemented_by' "$t.lean";then exit 1;fi
 done
 check formal/endure.log lean -j2 -DwarningAsError=true formal/Endure.lean
+check formal/relay.log lean -j2 -DwarningAsError=true formal/Relay.lean
+check evidence/relay.log python3 -B relay.py
 check orbit/lean.log lean -j2 -DwarningAsError=true orbit/Unordered.lean
-test "$(cat formal/endure.log orbit/lean.log|grep -c "^'")" = 18
+test "$(cat formal/endure.log formal/relay.log orbit/lean.log|grep -c "^'")" = 23
 d=$(mktemp -d)
 for f in all solve;do g++ -std=c++17 -O3 -Wall -Wextra -Werror "$f.cpp" -o "$d/$f";done
 "$d/all"|check evidence/all.log python3 -B complete.py
@@ -31,4 +33,4 @@ check evidence/silence.log python3 -B silence.py
 (cd local;check checks.log python3 -B check.py)
 (cd orbit;check checks.log python3 -B check.py)
 check evidence/native.log python3 -B native54.py
-echo '18 Lean declarations, 268435456 charts, 4 rigidity witnesses, 19 native programs, 2586 verdicts and 194 reversals verified.'
+echo '23 Lean declarations, 268435456 charts, 4 rigidity witnesses, 27 native programs, 2650 verdicts and 258 reversals verified.'

@@ -1,3 +1,7 @@
+# What must survive?
+
+[54 · Separation through an encounter](REPORT-54.md) · [Cycle theorem](endure/formal/Relay.lean) · [Rigidity](endure/Rigidity.md) · [Silence](endure/Quotients.md) · [Laboratory](endure/index.html) · [Nine plates](endure/evidence/plates.pdf) · [Evidence map](endure/ATLAS.md) · [Releases](releases/README.md)
+
 # Which encounters remain possible?
 
 [53 · Opening and continuation](REPORT-53.md) · [Extra hit](reach/Slack.md) · [Separation](reach/Route.md) · [Forests](reach/Forests.md) · [Laboratory](reach/index.html) · [Ten plates](reach/evidence/plates.pdf) · [Proof atlas](reach/ATLAS.md) · [Releases](releases/README.md)
