@@ -3,7 +3,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f3ec;color:#15343e;font:16px/1.5 system-ui}main{margin:auto;max-width:1060px;padding:30px 16px}header{border-top:4px solid #006961;padding:18px 0 12px}small{letter-spacing:2px;font-weight:700;color:#006961}h1,h2{line-height:1.1;font-family:Georgia,serif;margin:.5em 0;font-weight:500}h1{font-size:clamp(36px,6vw,60px)}h2{font-size:30px}article{padding:22px;background:white;border:1px solid #d5d9d5;border-radius:8px}section{display:grid;grid-template-columns:1fr 1fr;gap:18px}p{max-width:70ch}label{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:9px 0}select,button{font:inherit;background:#ecf7f4;color:#005950;border:1px solid #8bbab4;padding:6px 12px;border-radius:5px;cursor:pointer}button[aria-pressed=true]{background:#006961;color:white}button{margin:3px 2px}select:focus-visible,button:focus-visible{outline:3px solid #a3391b}svg{display:block;width:100%}svg text{font:600 16px system-ui;fill:#15343e;text-anchor:middle}.read{background:#f4f6f6;font:16px/1.7 ui-monospace,monospace;padding:12px;border-left:3px solid #006961}b{color:#923719}table{border-collapse:collapse;width:100%;text-align:center}th,td{border-bottom:1px solid #ddd;padding:5px}th{font-size:14px}a{color:#006961}@media(max-width:780px){section{grid-template-columns:1fr}article{padding:15px}}
 </style><main><header><small>OBELISK &nbsp; / &nbsp; GEOMETRY</small>
-<h1>Fifth roots, one edge at a time</h1><p>Explore the boundary calculation in Q, the obstruction in R and period jets in S and T. All arithmetic runs locally.</p></header>
+<h1>Fifth roots, one edge at a time</h1><p>Explore the boundary calculation in Q, the obstruction in R and period jets in S and T, and the five local comparisons in U. All arithmetic runs locally.</p></header>
 <section><article><small>01 &nbsp; NAMED ROTATIONS</small><h2>Which pair sees the parent?</h2>
 <p>The outer cluster has no uncovered leaf. Each pair in a single child sees the sum of two rotations. A pair across the children sees the parent alone.</p>
 <svg viewBox="0 0 400 200" role="img" aria-label="Parent cluster 1234 has two children 12 and 34. The bridge between 2 and 3 reads only the parent. Leaf 5 is outside.">
@@ -45,6 +45,22 @@
 <svg role="img" id="hist" aria-label="Derivative and corrected dimensions by order" viewBox="0 0 400 220"></svg>
 <p>All sectors combined. <strong style="color:#006961">Green gives raw jets</strong> and <b>orange gives Hodge grades</b>. Each all-vacuum component moves its sector one order earlier.</p>
 <p id="shapeCount"></p>
+</div></section></article>
+<article id="force" style="margin-top:18px"><small>05 &nbsp; FIVE LOCAL COMPARISONS</small>
+<h2>Which reading forces the fifths?</h2>
+<p>Switch off any comparison. The second law will agree on everything still visible. Each row gives a rational witness from the same 32 cases checked by the interpreter.</p>
+<section><div>
+<div id="switches" style="display:flex;flex-wrap:wrap"></div>
+<button id="allFive">Restore all</button><button id="noFive">Hide all</button>
+<p id="lawStatus" class="read" aria-live="polite"></p>
+<table><thead><tr><th>Parameter</th><th>Forced law</th><th>Second law</th></tr></thead><tbody id="compareLaw"></tbody></table>
+<p>The local powers are x and rx. The two derivative coefficients are b and c. The scalar coefficient is xu. Restoring a test rules out the current witness.</p>
+</div><div>
+<label for="ratio" style="flex-wrap:wrap">Proposed ratio r <output id="ratioVal"></output></label>
+<input type="range" value="300" min="101" max="500" id="ratio" style="accent-color:#006961;width:100%">
+<svg role="img" id="deltaGraph" viewBox="0 0 410 238" aria-label="Least possible normalized residual at fixed ratio, approaching zero at one and vanishing at two"></svg>
+<div id="deltaValue" class="read" aria-live="polite"></div>
+<p>The curve minimizes the largest of the five absolute errors. A small error can also mean two nearly coincident exponents. The open circle at one marks an excluded case.</p>
 </div></section></article>
 <footer><p><a href="nine.pdf">Read the proof</a> &nbsp;·&nbsp; <a href="nine.html">Explore the nine-strand test</a></p></footer></main>
 <script>
@@ -169,4 +185,41 @@ examples.forEach(([name],i)=>$('shape').add(new Option(name,i)));
 $('shape').onchange=$('every').onclick=()=>renderTree((1<<(examples[val('shape')][1].length-1))-1);
 $('clearEdge').onclick=()=>renderTree(0);
 $('shape').onchange();
+const laws=[["2","1/5","2/5","0","-2/5"],["3","1/7","3/7","0","-3/7"],["3","1/5","2/5","1/5","-3/5"],["3","6/35","29/70","1/10","-18/35"],["3","3/17","6/17","1/17","-9/17"],["3","19/119","93/238","1/34","-57/119"],["3","16/85","32/85","11/85","-48/85"],["3","103/595","703/1785","22/255","-309/595"],["3","1/4","3/8","3/16","-9/16"],["3","11/56","45/112","3/32","-111/224"],["3","9/40","31/80","31/160","-93/160"],["3","83/420","337/840","31/240","-297/560"],["3","29/136","99/272","67/544","-297/544"],["3","271/1428","367/952","67/816","-965/1904"],["3","71/340","767/2040","607/4080","-767/1360"],["3","1831/9520","7409/19040","607/5440","-20187/38080"],["3","1/5","3/10","1/20","-9/20"],["3","6/35","51/140","1/40","-123/280"],["3","1/5","7/20","1/8","-21/40"],["3","19/105","79/210","1/12","-69/140"],["3","16/85","111/340","37/680","-333/680"],["3","103/595","429/1190","37/1020","-1117/2380"],["3","49/255","179/510","7/68","-179/340"],["3","107/595","1763/4760","21/272","-4779/9520"],["3","9/40","27/80","19/160","-81/160"],["3","83/420","103/280","19/240","-269/560"],["3","13/60","43/120","7/48","-43/80"],["3","111/560","421/1120","7/64","-1143/2240"],["3","71/340","233/680","403/4080","-699/1360"],["3","1831/9520","6933/19040","403/5440","-18759/38080"],["3","281/1360","971/2720","135/1088","-2913/5440"],["3","2307/11900","8837/23800","27/272","-24471/47600"]];
+const criteria=['P','Q','L','M','V'];
+function setLaw(n){
+ const row=laws[n];
+ const fail=criteria.filter((_,i)=>n&(16>>i));
+ Array.from($('switches').children).forEach((el,i)=>{
+    const on=!(n&(16>>i));el.setAttribute('aria-pressed',on);el.textContent=criteria[i]+(on?' ✓':' –');
+    el.onclick=()=>setLaw(n^(16>>i));
+ });
+ $('lawStatus').textContent=n?'Collision · only '+fail.join(', ')+' fail. '+(2**fail.length)+' records agree on all visible tests.':'Unique · both powers forced. All five tests are visible.';
+ $('compareLaw').innerHTML=['r','x','b','c','u'].map((v,i)=>'<tr><td>'+v+'</td><td>'+laws[0][i]+'</td><td>'+(n?'<b>'+row[i]+'</b>':'—')+'</td></tr>').join('');
+ return row;
+}
+for(let s of criteria){const e=document.createElement('button');e.setAttribute('aria-label','Toggle test '+s);$('switches').append(e)}
+$('allFive').onclick=()=>setLaw(0);$('noFive').onclick=()=>setLaw(31);setLaw(1);
+function delta(r){return Math.abs(r*(r-1)*(r-2))/(3*r**3+4*r*r+14*r-3)}
+function showBound(){
+ const x=r=>54+82*(r-1),y=r=>190-1620*delta(r);
+ const v=val('ratio'),r=v/100;
+ let fig='';
+ for(let i=0;i<=4;i++){
+    let h=190-i*40.5;
+    fig+='<path stroke="#d5d9d5" d="M54 '+h+'H392"/><text x="23" y="'+(h+5)+'" style="font-size:13px">'+(i*.025).toFixed(3)+'</text>';
+ }
+ let points=[];
+ for(let i=100;i<=500;i++)points.push(x(i/100)+','+y(i/100));
+ for(let i=1;i<=5;i++)fig+='<text x="'+x(i)+'" y="217">'+i+'</text>';
+ fig+='<polyline fill="none" stroke="#006961" stroke-width="3" points="'+points.join(' ')+'"/><circle cx="54" cy="190" r="5" fill="white" stroke="#006961" stroke-width="2"/>';
+ fig+='<path stroke="#a3391b" stroke-dasharray="4 3" d="M'+x(r)+' 15V190"/><circle fill="#a3391b" cx="'+x(r)+'" cy="'+y(r)+'" r="6"/>';
+ $('deltaGraph').innerHTML=fig;$('ratioVal').textContent=r.toFixed(2);
+ const p=Math.abs(v*(v-100)*(v-200)),q=3*v**3+400*v*v+140000*v-3000000;
+ function gcdInt(a,b){return b?gcdInt(b,a%b):a}
+ const g=gcdInt(p,q);
+ $('deltaValue').textContent='Minimum error · '+(p/g)+'/'+(q/g)+' ≈ '+delta(r).toFixed(6);
+ return [p/g,q/g];
+}
+$('ratio').oninput=showBound;showBound();
 </script></html>

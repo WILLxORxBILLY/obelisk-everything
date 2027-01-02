@@ -78,6 +78,10 @@ Scalar recursion vs Gram, total order <=4: 4410 coefficients and 61740 PDE tests
 Peak tests: 42 more coefficients, 588 equations
 Nine peeled all-active order 4 at t=1/10000: 4274743482045245038051/4275000000000000000000 tail <= 25336076739497503692787621368113/4784958060665642693231445000000000000000
 All 21 OPE-normalized ratios at s=1/10 positive. Maximum interval width < 1e-13.
+Normal symbols, sites 2 two brackets exact, perturbed potential fails both.
+Normal symbols, sites 3 two brackets exact, perturbed potential fails both.
+Indicial law: 32 rational models and distinct translates, minimax at r=3 is 1/26
+Nine comb: kets, flips, diamonds, independent parity checks (21, 38, 22, 18)
 4 labels. Rooted shapes 2 named trees by codimension [(0, 1), (1, 3)]
 5 labels. Rooted shapes 5 named trees by codimension [(0, 1), (1, 10), (2, 15)]
 6 labels. Rooted shapes 12 named trees by codimension [(0, 1), (1, 25), (2, 105), (3, 105)]
@@ -105,6 +109,7 @@ Boundary native judgments and individual flips checked: 11
 Cluster native judgments and individual flips checked: 10
 Jet native judgments and individual flips checked: 10
 Primary native judgments and individual flips checked: 11
+Indicial native judgments and individual flips checked: 12
 Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
 'Fusion.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Fusion.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -552,6 +557,27 @@ Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
 'Polar.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Polar.crosses' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Polar.irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hecke.farRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hecke.slide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hecke.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hecke.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hecke.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hecke.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hecke.factorial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hecke.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hecke.detects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hecke.constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hecke.amplify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hecke.conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hecke.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hecke.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hecke.ninetyTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Corner.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Corner.reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Corner.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Corner.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Corner.unwrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Corner.signedStep' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Osculating.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Osculating.cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Osculating.fills' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -600,6 +626,26 @@ Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
 'Pivot.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Pivot.majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Pivot.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Indicial.image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Indicial.elim' depends on axioms: [propext, Quot.sound]
+'Indicial.force' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Indicial.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Indicial.attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weyl.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weyl.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weyl.distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weyl.spectator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weyl.brackets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Closure.System.minors' depends on axioms: [propext, Quot.sound]
+'Closure.System.repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Closure.System.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Closure.System.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Radial.backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Radial.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Radial.smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Radial.tri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Radial.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Radial.consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Recover.equations' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Recover.convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Recover.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -629,7 +675,7 @@ Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
 Atlas passes at 375 and 1280 px, including exact comparisons up to 128 letters.
 Paths explorer: desktop and phone, all 32 masks, flexible, forced, empty, free outputs and all 120 turns passed.
 Nine-strand browser verification at 375 and 1280 px: inclusion, endpoint, 16 boundary masks, exact weights and input guards passed.
-Root explorer passed at 375 and 1280 px, all 125 rotation triples, all 28 moving edges, six modular orbit tests and 261 stable shapes.
+Root explorer passed at 375 and 1280 px, all 125 rotation triples, all 28 moving edges, six modular orbit tests 261 stable shapes, 32 laws and 400 exact error bounds.
 Nine-strand typeset proof matches.
 Plate files match.
 Normal characters: 15625 vectors. One specified coordinate leaves 3125 choices.

@@ -2,6 +2,20 @@
 
 [All-length braid argument](BRAIDS.md) · [Shared charges and joint preparation](DESCENT.md) · [Signed reference](REFERENCE.md) · [Claim ledger](SOURCES.md) · [Exact checks](replay.log) · [Offline explorer](atlas.html) · [Vector plate](plate.pdf) · [Reproducible ZIP](fusion.zip)
 
+## Five comparisons and one comb for Master
+
+**[Theorem U](FORCE.md)** derives the pair powers $1/5,2/5$ and the level-two differential law from five local leading-term comparisons. It assumes a homogeneous pairwise monic second-order scalar law, the Fibonacci alternatives and deletion of vacuum. Every proper subset of the comparisons misses a rational counterexample. At fixed real ratio $r>1$ the least possible maximum normalized error is
+$$
+ \frac{|r(r-1)(r-2)|}{3r^3+4r^2+14r-3}.
+$$
+Over complex coefficients a single affine equation describes the closed residual image. This gives a sharp test for five unequal tolerances and a quantitative inverse bound given relative separation. This is a comparison bound. It does not measure gate leakage. [Try the omissions](roots.html#force) or see the sixth plate in [the paper](nine.pdf). The [native program](Indicial.obl) operates on the five exact verdicts. The [rational witnesses](law.py) supply them externally.
+
+**[Closure](Closure.lean) and [Radial](Radial.lean)** prove unique simultaneous repair at every order given the triangular bracket, and vanishing of the missing shifted solutions. [Weyl](Weyl.lean) checks the two expanded normal-symbol identities for any finite number of spectators. The paper links them to the coefficient bracket. A reverse pivot recovers the level-three relation. [Direct continuation](EXCHANGE.md) obtains the braid matrices of the conjugate Fibonacci block in a single gauge, including changes of output, proves nonvanishing and computes the raw boundary jets through eleven marks. The earlier Yang–Lee construction remains an independent route.
+
+**[One comb](HARMONIC.md)** determines the full input braid representation from joint prefix inertia and the first half-turn. On the compact cover one harmonic rotation of order 22 then suffices at rank 21. The resulting polarization uses general compact Kähler harmonic theory. This gives a second route to the individual Hodge input of O. The original global comparison of S and correction of T apply at nine. The 21 comb lines have 38 admissible flips. Exactly 18 independent parity comparisons repair the partial sign record before imposing distant commutation.
+
+The all-length index in N under the represented common inclusion remains **six**. The new work removes two specialized existence inputs from a paper route to that calculation. The coefficient-to-operator identification, analytic continuation, compact geometry, harmonic metrics and parts of N still require mathematical arguments outside Lean. See [the exact proof boundary](REFEREE.md). No native braid gate or physical realization follows.
+
 ## Global period construction for Master
 
 **[Theorem S](YANG-AUDIT.md)** constructs the line from the primary column of the Virasoro model $M(2,5)$. With the output fixed, the pure continuation, root extension and exact jet counts use analytic conformal blocks independently of Hodge existence. The moving-sphere comparison identifies the result with the polarized highest line using O's external geometric input. At every smooth nine-point configuration the cumulative derivative ranks are **1, 7, 17, 21**. The formal proof of the symbol bound starts at the two linear and two quadratic families of principal equations in [Ward](Ward.lean).
@@ -102,7 +116,7 @@ sh replay.sh > /path/to/fresh.log
 cmp /path/to/fresh.log replay.log
 ```
 
-Use a real writable path. Tested with Linux x86-64, Python 3.12.14, SymPy 1.14.0, NumPy 2.3.5, Matplotlib 3.10.8, Playwright 1.62.0 with Chromium at /usr/bin/chromium, Rust/Cargo 1.101.0 (locked crates), Lean 4.36.0. Byte comparison of graphics depends on the rendering stack. The script prints its scratch directory on stderr. No private v6 checkout is needed for the new checks. Run `python3 replay.py` for standard-library arithmetic alone. Use Python without -O. The 53 Lean files include 520 printed axiom checks, with no sorry or custom axioms. See [the proof map](REFEREE.md) for the assumptions of each component. First run fetches pinned Mathlib v4.36.0 and its required compiled imports. Set `MATHLIB_DIR` to an existing checkout and `MATHLIB_OFFLINE=1` for a populated local cache.
+Use a real writable path. Tested with Linux x86-64, Python 3.12.14, SymPy 1.14.0, NumPy 2.3.5, Matplotlib 3.10.8, Playwright 1.62.0 with Chromium at /usr/bin/chromium, Rust/Cargo 1.101.0 (locked crates), Lean 4.36.0. Byte comparison of graphics depends on the rendering stack. The script prints its scratch directory on stderr. No private v6 checkout is needed for the new checks. Run `python3 replay.py` for standard-library arithmetic alone. Use Python without -O. The 59 Lean files include 561 printed axiom checks, with no sorry or custom axioms. See [the proof map](REFEREE.md) for the assumptions of each component. First run fetches pinned Mathlib v4.36.0 and its required compiled imports. Set `MATHLIB_DIR` to an existing checkout and `MATHLIB_OFFLINE=1` for a populated local cache.
 
 To verify the typeset proof, the full replay uses Pandoc 3.1.11.1, pdfTeX 1.40.26 (TeX Live 2025/dev/Debian) and TikZ. To run only the nine-strand matrices use `python3 -B nine.py` with the Python standard library. The interactive verifier accepts up to 96 signed elementary generators, with the cell and row frames standard. Its limit is independent of the proof.
 

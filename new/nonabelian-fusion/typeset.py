@@ -214,10 +214,66 @@ jetplate=r"""
 \end{center}
 """
 
+def loss_points():
+    def pt(i):
+        r = 1+i/100
+        v = abs(r*(r-1)*(r-2))/(3*r**3+4*r**2+14*r-3)
+        return f'({1.4+.031*i:.5f},{-15.7+44*v:.6f})'
+    return ' '.join(map(pt,range(401)))
+
+lawplate=r"""
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,text=ink,draw=ink,font=\sffamily]
+\draw[sea,line width=1.4pt] (0,0)--(14.4,0);
+\node[anchor=west,text=sea,font=\sffamily\bfseries] at (0,-.48)
+  {06\quad FIVE LOCAL COMPARISONS};
+\node[anchor=west,font=\LARGE] at (0,-1.4) {Each comparison rules out a different law};
+\node[anchor=west] at (0,-2.13) {Each row proposes a ratio of three. Only the orange reading rejects it.};
+\fill[sea!7] (0,-2.65) rectangle (14.4,-3.45);
+\foreach \i/\k in {0/P,1/Q,2/L,3/M,4/V}{
+  \node[text=sea] at (.74+1.24*\i,-3.05) {\bfseries \k};
+  \foreach \j in {0,1,2,3,4}{
+   \ifnum\i=\j
+     \fill[rust] (.74+1.24*\i,-3.98-.81*\j) circle(.127);
+   \else
+     \draw[sea,line width=.8pt] (.74+1.24*\i,-3.98-.81*\j) circle(.081);
+   \fi
+  }
+}
+\draw[ink!35] (6.3,-2.65)--(6.3,-7.66);
+\foreach \i/\k in {0/x,1/b,2/c,3/u}
+  \node at (7.32+2*\i,-3.05) {$\k$};
+\foreach \j/\a/\b/\c/\d in {0/{1/5}/{3/10}/{1/20}/{-9/20},1/{1/4}/{3/8}/{3/16}/{-9/16},2/{3/17}/{6/17}/{1/17}/{-9/17},3/{1/5}/{2/5}/{1/5}/{-3/5},4/{1/7}/{3/7}/{0}/{-3/7}}{
+  \node at (7.32,-3.98-.81*\j) {$\a$}; \node at (9.32,-3.98-.81*\j) {$\b$};
+  \node at (11.32,-3.98-.81*\j) {$\c$}; \node at (13.32,-3.98-.81*\j) {$\d$};
+}
+\draw[ink!35] (0,-7.66)--(14.4,-7.66);
+\node[anchor=west] at (0,-8.2) {Averaging any subset realizes its failure pattern. All five pass at $r=2$.};
+\node[anchor=west,font=\Large] at (0,-9.2) {Least possible maximum error};
+\node[anchor=west] at (0,-9.92) {Normalized residuals at fixed exponent ratio $r>1$};
+\foreach \v/\k in {0/0,1/0.025,2/0.050,3/0.075,4/0.100}{
+  \draw[ink!22] (1.4,-15.7+1.1*\v)--(13.8,-15.7+1.1*\v);
+  \node[anchor=east,font=\sffamily\small] at (1.28,-15.7+1.1*\v){\k};
+}
+\foreach \i in {1,2,3,4,5}
+  \node at (-1.7+3.1*\i,-16.12) {\i};
+\draw[sea,line width=1.7pt,line join=round] plot coordinates {""" + loss_points() + r"""};
+\draw[sea,fill=white,line width=1pt] (1.4,-15.7) circle(.105);
+\fill[sea] (4.5,-15.7) circle(.105);
+\draw[rust,dashed] (7.6,-15.7)--(7.6,-14.00769)--(5.9,-14.00769);
+\fill[rust] (7.6,-14.00769) circle(.115);
+\node[anchor=east,text=rust] at (5.84,-14.00769) {$\delta(3)=1/26$};
+\node[anchor=west] at (0,-17.03) {The excluded ratio one also has limiting error zero. Precision alone can mislead.};
+\draw[sea,line width=1.4pt] (0,-17.65)--(14.4,-17.65);
+\end{tikzpicture}
+\end{center}
+"""
+
+
 def build(folder):
     note='# The nine-strand obstruction\n\nArbitrary constituent braids on the three-column Fibonacci grid at fixed vacuum. Under the represented cell inclusion the complete index is **six at every word length**.\n\n'+raw(plate)
     note+='The index follows on the three-pair fixed locus. A separate transport proof identifies the whole algebra diagram. The audit includes the classification of finite subgroups, an independent residue argument and tests of the sharp curvature bound.\n'
-    for name in ['NINE','THICKENING','GLOBAL','SCREENS','BLOWUP','COVER-TREES','VARIATION','METRIC','POLAR','PERIOD','YANG-AUDIT','SEWING','PIVOT','AUDIT','NINE-CHECKS','REFEREE']:note+=raw(r'\clearpage' if name!='NINE-CHECKS' else r'\medskip')+(raw(orbitplate+r'\clearpage') if name=='PERIOD' else raw(jetplate+r'\clearpage') if name=='SEWING' else '')+read(name)
+    for name in ['NINE','THICKENING','GLOBAL','SCREENS','BLOWUP','COVER-TREES','VARIATION','METRIC','POLAR','PERIOD','YANG-AUDIT','SEWING','PIVOT','FORCE','EXCHANGE','HARMONIC','AUDIT','NINE-CHECKS','REFEREE']:note+=raw(r'\clearpage' if name!='NINE-CHECKS' else r'\medskip')+(raw(orbitplate+r'\clearpage') if name=='PERIOD' else raw(jetplate+r'\clearpage') if name=='SEWING' else raw(lawplate+r'\clearpage') if name=='FORCE' else '')+read(name)
     note=note.replace('## Reproduction\n',raw(r'\clearpage')+'## Reproduction\n')+raw(closing)
     (folder/'header.tex').write_text(header)
     cmd=['pandoc','--from=markdown+tex_math_dollars','--to=latex','--standalone','-H','header.tex','-V','geometry:margin=23mm','-V','fontsize=11pt','-V','papersize=a4','-o','proof.tex']

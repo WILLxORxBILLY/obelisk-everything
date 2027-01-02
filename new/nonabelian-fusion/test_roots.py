@@ -45,7 +45,19 @@ with sync_playwright() as pw:
         for a,(u,v) in zip(inputs,outputs):
             j,h=series(a)
             assert u==list(j)+[0]*(6-len(j)) and v==list(h)+[0,0]
+        from law import cases,optimal,residual,F
+        assert p.evaluate('laws')==[[str(t) for t in r] for _,r in cases()]
+        p.click('#allFive')
+        assert 'Unique' in p.inner_text('#lawStatus')
+        p.click('#noFive')
+        assert '32 records' in p.inner_text('#lawStatus')
+        for n in range(32):
+            p.evaluate('n=>setLaw(n)',n)
+            assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        vals=p.evaluate('Array.from({length:400},(_,i)=>{$("ratio").value=i+101;return showBound()})')
+        for i,(a,b) in enumerate(vals,101):
+            assert F(a,b)==max(map(abs,residual(*optimal(F(i,100)))))
         assert not errors,errors
         p.close()
     browser.close()
-print('Root explorer passed at 375 and 1280 px, all 125 rotation triples, all 28 moving edges, six modular orbit tests and 261 stable shapes.')
+print('Root explorer passed at 375 and 1280 px, all 125 rotation triples, all 28 moving edges, six modular orbit tests 261 stable shapes, 32 laws and 400 exact error bounds.')

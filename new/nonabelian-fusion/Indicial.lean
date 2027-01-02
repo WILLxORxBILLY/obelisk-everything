@@ -38,6 +38,39 @@ theorem force {r x b c u : K} (nz : r ≠ 0) (ne : r ≠ 1)
   unfold m at M
   refine ⟨rfl,?_,?_,?_,?_⟩ <;> grind
 
+
+/-- At any nontrivial ratio the weighted relation is the *only*
+restriction on the normalized quintuple, allowing x=0 algebraically. -/
+theorem image (r P Q L M V : K) (nz : r ≠ 0) (ne : r ≠ 1) :
+    (∃ x b c u : K, p x b c u = P ∧ q r x b c u = Q ∧ l x c u = L ∧
+      m r x b c u = M ∧ v r b u = V) ↔
+    2*r*(r^2+1)*P - 2*(3*r-1)*Q - r*(r^2+2*r+2)*L + 5*r*M +
+      (r-1)*(2*r+1)*V = -defect r := by
+  constructor
+  · rintro ⟨x,b,c,u,rfl,rfl,rfl,rfl,rfl⟩
+    exact elim _ _ _ _ _
+  intro e
+  let d := (2*Q-2*r^2*(1+L)+2*r-(3-r)*r*(P-L)+(r-1)*V)/(5*r*(r-1))
+  let x := 1+L+2*d
+  let b := P-L-d
+  let u := (-V-r*b)/2
+  let c := d-u
+  have hp : p x b c u = P := by unfold p x b c; ring
+  have hq : q r x b c u = Q := by
+    have hn := sub_ne_zero.mpr ne
+    unfold q x c u b d
+    field_simp
+    ring
+  have hl : l x c u = L := by unfold l x c; ring
+  have hv : v r b u = V := by unfold v u; ring
+  refine ⟨x,b,c,u,hp,hq,hl,?_,hv⟩
+  have h := elim r x b c u
+  rw [hp,hq,hl,hv] at h
+  apply mul_left_cancel₀ (show 5*r ≠ 0 by exact mul_ne_zero (by norm_num) nz)
+  linear_combination h - e
+
+#print axioms image
+
 def mass (r : ℝ) := 3*r^3+4*r^2+14*r-3
 theorem pos {r : ℝ} (h : 1 < r) : 0 < mass r := by
   unfold mass

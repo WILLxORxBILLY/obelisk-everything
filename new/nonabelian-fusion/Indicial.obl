@@ -1,0 +1,63 @@
+# Toggle the failure verdicts of P,Q,L,M,V. Each of the 32 masks
+# indexes one rational law in law.py. The chosen turns act on masks.
+model Indicial {
+ port [A,B,C,D,E,F,G,H,I,J]
+ compare = [[0,1,0,0,0,0,0,0,0,0],[1,0,0,0,0,0,0,0,0,0],[0,0,0,1,0,0,0,0,0,0],[0,0,1,0,0,0,0,0,0,0],[0,0,0,0,0,1,0,0,0,0],[0,0,0,0,1,0,0,0,0,0],[0,0,0,0,0,0,0,1,0,0],[0,0,0,0,0,0,1,0,0,0],[0,0,0,0,0,0,0,0,0,1],[0,0,0,0,0,0,0,0,1,0]]
+}
+base = other(B,other(D,other(F,other(H,J))))
+m0 = base
+m1 = other(base,I)
+m2 = other(base,G)
+m3 = other(base,other(G,I))
+m4 = other(base,E)
+m5 = other(base,other(E,I))
+m6 = other(base,other(E,G))
+m7 = other(base,other(E,other(G,I)))
+m8 = other(base,C)
+m9 = other(base,other(C,I))
+m10 = other(base,other(C,G))
+m11 = other(base,other(C,other(G,I)))
+m12 = other(base,other(C,E))
+m13 = other(base,other(C,other(E,I)))
+m14 = other(base,other(C,other(E,G)))
+m15 = other(base,other(C,other(E,other(G,I))))
+m16 = other(base,A)
+m17 = other(base,other(A,I))
+m18 = other(base,other(A,G))
+m19 = other(base,other(A,other(G,I)))
+m20 = other(base,other(A,E))
+m21 = other(base,other(A,other(E,I)))
+m22 = other(base,other(A,other(E,G)))
+m23 = other(base,other(A,other(E,other(G,I))))
+m24 = other(base,other(A,C))
+m25 = other(base,other(A,other(C,I)))
+m26 = other(base,other(A,other(C,G)))
+m27 = other(base,other(A,other(C,other(G,I))))
+m28 = other(base,other(A,other(C,E)))
+m29 = other(base,other(A,other(C,other(E,I))))
+m30 = other(base,other(A,other(C,other(E,G))))
+m31 = other(base,other(A,other(C,other(E,other(G,I)))))
+case laws = [m0,m1,m2,m3,m4,m5,m6,m7,m8,m9,m10,m11,m12,m13,m14,m15,m16,m17,m18,m19,m20,m21,m22,m23,m24,m25,m26,m27,m28,m29,m30,m31]
+read p = compare(B,laws)
+read q = compare(D,laws)
+read l = compare(F,laws)
+read m = compare(H,laws)
+read v = compare(J,laws)
+read record = [p,q,l,m,v]
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read pq = change(other(one,p),other(one,q))
+read lm = change(other(one,l),other(one,m))
+read test = change(change(pq,lm),other(one,v))
+read hit = [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+refute derive([p,q,l,m],hit)
+refute derive([p,q,l,v],hit)
+refute derive([p,q,m,v],hit)
+refute derive([p,l,m,v],hit)
+refute derive([q,l,m,v],hit)
+prove derive([p,q,l,m,v],hit)
+prove covers(hit,test)
+prove covers(test,hit)
+refute reuse(laws,hit,[turn(A),turn(C),turn(E),turn(G),turn(I)])
+prove reuse(laws,record,[turn(A),turn(C),turn(E),turn(G),turn(I)])
+prove compile(laws,hit,[turn(A),turn(C),turn(E),turn(G),turn(I)],32)
+refute compile(laws,hit,[turn(A),turn(C),turn(E),turn(G),turn(I)],31)

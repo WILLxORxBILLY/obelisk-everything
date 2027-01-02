@@ -34,7 +34,7 @@ assert n==14
 assert Path('Reference.receipt.json').read_bytes()==r.stdout
 print('Native: 14 judgments, 14 individual sign reversals refused. Receipt and fusion support agree.')
 
-for name,count in [('Diagonals',4),('Path',11),('Fields',8),('Nine',17),('Boundary',11),('Cluster',10),('Jet',10),('Primary',11)]:
+for name,count in [('Diagonals',4),('Path',11),('Fields',8),('Nine',17),('Boundary',11),('Cluster',10),('Jet',10),('Primary',11),('Indicial',12)]:
     source=Path(name+'.obl')
     r=run(source)
     assert r.returncode==0 and source.with_suffix('.receipt.json').read_bytes()==r.stdout
@@ -51,6 +51,13 @@ for name,count in [('Diagonals',4),('Path',11),('Fields',8),('Nine',17),('Bounda
         for (a,b,c,e),tot in zip(cases,zip(*v['totals'])):
             # With precisely two active leaves, the double must itself fuse to tau.
             assert tot==(a or b,c or e,a or c,b or e)
+    elif name=='Indicial':
+        from law import cases,residual
+        data=list(cases())
+        assert list(zip(*v['record']))==[bits for bits,_ in data]
+        assert v['hit']==v['test']==[int(not any(residual(*m))) for _,m in data]
+        assert [j['evidence']['least_twin'] for j in js[:5]]==[[0,1<<i] for i in range(5)]
+        assert len({tuple(v['hit'][i^j] for j in range(32)) for i in range(32)})==32
     elif name=='Primary':
         from primary import minor
         assert minor(frozenset(),0,3,(0,1,1,0,0,0))*20==-1

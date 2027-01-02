@@ -2,6 +2,8 @@
 
 This is a paper comparison, conditional on the compact polarized variation and the oriented four-point and trivalent conclusions in [O](THICKENING.md) and [Q](GLOBAL.md). It uses additional published Virasoro theory. It does not construct that polarization from Virasoro theory. The root calculation below gives a way to check a delicate specialization step using ordinary coherent sheaves on a singular coarse family.
 
+**Independent construction at nine.** [Five comparisons](FORCE.md) and [Exchange](EXCHANGE.md) now supply a column with the required braid continuation, exponents and smooth and boundary ranks directly. In that route the signed moving-sphere argument below still identifies the highest line. The comparison with Virasoro primary vectors specifically uses the theory cited here.
+
 **Theorem S.** Fix the output at infinity. In the convention of [Polar](POLAR.md), one constant diagonal change of comb coordinates identifies the column of chiral Yang–Lee sphere blocks evaluated on all primary vectors with a generator of the highest line at every smooth configuration, projectively. Its projective continuation extends over all the named fifth-root boundary charts. [R](PERIOD.md) therefore recovers the flag on the entire smooth configuration locus. This comparison uses no positivity inference from the conformal weights.
 
 ## A specialization test without choosing sections of gerbes

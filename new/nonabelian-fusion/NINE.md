@@ -6,7 +6,7 @@ Then the diagram of the three algebras is unitarily equivalent to one produced b
 $$\boxed{I_c=6}.$$
 There is **no** such braid giving 11. This is an assertion about the represented diagram. A given sorting braid need not itself preserve the intermediate pairs or be a geometric cable. If the inclusion fails, this index for that refinement is undefined. See [the explicit failure](BRAIDS.md).
 
-The proof uses the published mathematical framework of polarizable complex variations of Hodge structure and the individual-block existence input from Godfard listed in [the geometric proof](THICKENING.md). It is a research proof, pending independent expert review. The argument uses no bound on word length, numerical tolerance, assumed algebraic density, or new operation in the native language.
+The proof uses the published mathematical framework of polarizable complex variations of Hodge structure and either the individual-block existence input from Godfard listed in [the geometric proof](THICKENING.md) or the [single-comb construction](HARMONIC.md) using ordinary compact Kähler harmonic metrics. It is a research proof, pending independent expert review. The argument uses no bound on word length, numerical tolerance, assumed algebraic density, or new operation in the native language.
 
 ## 1. What must be transported
 

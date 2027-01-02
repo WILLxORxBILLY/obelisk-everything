@@ -1,0 +1,121 @@
+# From the comb recurrence to full braid continuation
+
+**Claim.** Suppose the normalized comb series in [Pivot](PIVOT.md) solve the finite-site level-two equations, including the site at the origin. Then their analytic continuations close under the full input braid group, with the exact conjugate Fibonacci matrices of [Polar](POLAR.md) in one diagonal gauge. It suffices to verify the additional level-three equation of [S](YANG-AUDIT.md) at the origin. The other sites then follow by continuation. These conclusions and the smooth jet ranks use no Virasoro module construction. The hypotheses on the equations are essential to the argument. Agreement of a finite table of coefficients cannot supply them.
+
+Use $N=d+1$ and sites $z_0,\ldots,z_N$ with the output at infinity. Set $x_j=z_j-z_0$ for $1\le j\le N$, $X=x_N$, $t_j=x_j/x_{j+1}$ for $1\le j<N$. Begin on the chamber $0<x_1<\cdots<x_N$ near its comb limit, with real logarithms. Put $h=-1/5$, $\epsilon_0=\epsilon_N=0$ and take all separated vacuum indicators $\epsilon_1,\ldots,\epsilon_{N-1}$. Define
+$$
+ A_j=(j+\epsilon_j)/5,\qquad
+ f_\epsilon=X^{A_N}\prod_{j<N,\ j>0}t_j^{A_j}
+           \sum_{m\ge0} C_\epsilon(m)t^m,\qquad C_\epsilon(0)=1.
+$$
+The bound in Pivot supplies convergence on a common open polydisk after stripping the powers. The initial germ is translation invariant and homogeneous. We use the unstripped functions until passing to a projective line. For each exchange, continue from the chamber to its permuted copy, then identify the endpoint variables with the original ones by that permutation. An increasing argument of the difference through $\pi$ is positive.
+
+## 1. Continuation without assuming flatness of an enlarged system
+
+Write $E_i=x_i\partial_{x_i}$ and $r_{ij}=x_i/(x_i-x_j)$. The level-two equations for the nonzero sites give
+$$
+ \tfrac52 E_i^2 f=\left(\tfrac32 E_i+h+
+                    \sum_{j\ne i,\ j>0}(h r_{ij}^2+r_{ij} E_j)\right) f.
+$$
+Form a vector Y of all squarefree products of the commuting Euler derivatives applied to one solution, including the empty product. Every $E_iY$ is $M_i(t)Y$ for some matrix of rational functions. Indeed replace a repeated derivative using the displayed rule, then use the product rule. Each resulting derivative on f has strictly smaller total order. Choose one reduction whenever several are available. All coefficients are holomorphic wherever no nonempty consecutive product of the ratios is one, **including individual zero ratios**. This holds because each $r_{ij}$ is $1/(1-T)$ or $-T/(1-T)$ for such a product T, and the Euler derivatives are differences of logarithmic coordinate derivatives.
+
+On the smooth configuration space these equations specify all first partial derivatives of Y. To continue a genuine germ through a convex coordinate ball avoiding the poles, solve the linear system along the straight segment from a point of the germ to the variable endpoint in the ball. The linear ODE exists up to the endpoint, with holomorphic dependence on it, for example by the locally uniformly convergent Picard series. For nearby endpoints it agrees with the original germ. The identity theorem on the ball therefore recovers every partial equation, the interpretation of Y as derivatives, and every additional analytic identity already satisfied. This argument requires no flatness claim for arbitrary initial data in the enlarged system. A finite chain of balls continues the germ along any compact path, with homotopy invariance by the monodromy theorem.
+
+We will also continue in just one ratio $x=t_k$. With $X$ and the remaining ratios held fixed, $x\partial_x=\sum_{i\le k} E_i$. The corresponding ODE is regular at all the other ratios equal to zero as long as $x\ne0,1$. Divide Y by the common spectator powers $X^{A_N}\prod_{i\ne k}t_i^{A_i}$, where products of ratios always run from 1 to $N-1$. At the starting value of x the quotient is jointly analytic through the spectator zeros. Along a compact x-path avoiding zero and one it stays analytic there by the ODE with parameters, shrinking their common polydisk if needed. Thus one may continue the lowest spectator coefficient itself. An arbitrary differential reduction in the ordinary partial derivatives could introduce spurious poles in this step.
+
+## 2. One face determines the whole exchange
+
+Exchange $z_k,z_{k+1}$ for $1\le k<N$. After continuing, the pullback under transposition replaces $x=t_k$ by $1/x$, multiplies the neighboring ratios by x where present, and replaces $X$ by $xX$ if $k+1=N$. Hence the spectator exponents remain unchanged. Take a small positive starting ratio, approach one on the real interval, pass below one in a small semicircle, then continue to the reciprocal on the positive axis. The difference $x_{k+1}-x_k$ turns positively. The endpoint's other parameters have the transposed positive values. They can be varied on the positive side before or after the x-path. Equivalently, vary the two points keeping their midpoint fixed during a small positive half-turn after approaching each other, then undo the approach on the permuted chamber. The x-path has the same relative homotopy class, with no winding of the outer scale. Other sites can be kept separated by choosing sufficiently small spectator ratios. Holomorphic parameter dependence from §1 implements the same path germ. This represents the ordinary adjacent generator. Different choices of small basepoint are connected by the positive chamber, where continuation is single-valued.
+
+Two such solutions with the same spectator powers, total homogeneity and lowest spectator coefficient agree. To prove this, take a nonzero difference and a first nonzero term of least total spectator degree, with exponents $m_i$ on the spectator ratios. Coefficients here are functions of x on an open disk away from zero and one. Put $m_0=m_N=0$. If a positive index occurs on the left, take the first such $i<k$ and apply site i's equation. Otherwise take the last positive $i>k$ and apply site $i+1$. In either equation every nonconstant term in the rational coefficients contains a positive spectator power. Indeed the product to any other site crosses an edge other than k. At the chosen degree only the diagonal terms remain. For site j the sum of earlier Euler derivatives telescopes to $t_{j-1}\partial_{t_{j-1}}$, interpreted as zero for $j=1$. Neither this operator nor $E_j$ differentiates the unknown function of x for the chosen site. In the notation of Pivot the two possible diagonals, multiplied by two, are
+$$
+ m_i(5m_i+2e_i-3),\qquad
+ m_i(5m_i+1-2e_{i+1}),\qquad e_j=1+\epsilon_j-\epsilon_{j-1}.
+$$
+Both are positive for $m_i\ge1$ and $0\le e_j\le2$. The contradiction proves uniqueness. In particular, a relation computed on this one face lifts to an identity of germs. The right-hand test uses the site **one past** the last positive edge.
+
+## 3. Exact scalar exchange on each face
+
+Write $a=\epsilon_{k-1}, b=\epsilon_{k+1}$, $\nu=A_{k+1}-A_{k-1}=(2+b-a)/5$. After stripping the spectator powers the lowest coefficient is $x^{A_{k-1}}y(x)$ with
+$$
+ y(x)=x^{(1+\epsilon_k-a)/5}(1+O(x)).
+$$
+At that face $E_k$ acts on y by $\theta=x\partial_x$ and $E_{k+1}$ by $\nu-\theta$. The k-th equation reduces exactly to
+$$
+ \left(\tfrac52\theta^2-\tfrac32\theta+\tfrac{1-a}{5}\right)y
+       =\left(h r^2+r(\nu-\theta)\right)y,\qquad r=x/(x-1).
+$$
+Under the exchange the effect on y is $y(x)\mapsto x^\nu y^{\rm cont}(1/x)$. This includes the factors from both adjacent ratios and, at the last edge, the outer scale. The two-site symmetry is also seen by using the $(k+1)$-st equation of the transposed solution.
+
+If $(a,b)\ne(0,0)$, the middle bit is forced to zero. The normalized solution is
+$$
+                   y=x^{(1-a)/5}(1-x)^{(1+ab)/5}.
+$$
+For substitution set $p=\theta y/y=(1-a)/5+(1+ab)r/5$ and use $\theta r=r-r^2$. The equation holds for all three possibilities. The first exponent and its coefficient determine the solution by the forward pivot, even if the equation has another local solution. Since $\nu=2(1-a)/5+(1+ab)/5$ in these three cases, the exchange gives precisely the phase $\exp(\pi i(1+ab)/5)$. Two vacuum neighbors therefore force the vacuum phase. Reading only the old middle bit would misidentify it.
+
+For $(a,b)=(0,0)$ the equation is the four-point equation of [T](SEWING.md). In the order $(\tau,1)$ write $Y=(y_\tau,y_1)^{\mathsf t}$ for its two normalized Frobenius solutions there. Let $A=(1+\sqrt5)/2$ and $B=i\sqrt A$. The connection formula and reflection give
+$$
+ Y(1-x)=C Y(x),\qquad
+ C_{11}=A,\qquad C_{12}=D=
+ \frac{\Gamma(4/5)\Gamma(-1/5)}{\Gamma(1/5)\Gamma(2/5)},\qquad C^2=I .
+$$
+In particular $C_{22}=-A$ and $C_{21}=(1-A^2)/D$. The reflected solutions are pure powers $1/5,2/5$ times analytic units in $1-x$. Under the half-turn pullback each remains a solution, with just the same exponent times an analytic unit. The local Frobenius spaces of these two distinct residues modulo one are one-dimensional. The leading factors are therefore exactly $R_\tau=\exp(\pi i/5)$ and $R_1=\exp(2\pi i/5)$, since $x^\nu$ tends to one at the collision. In the original pair basis the action on the value column is $C\operatorname{diag}(R_\tau,R_1)C$.
+
+Use the same multiplier $g=D/B$ at every vacuum bit of a comb entry. On any paired face the relative rescaling is $\operatorname{diag}(1,g)$ and sends C to
+$$
+ F=\begin{pmatrix} A&B\\ B&-A\end{pmatrix}.
+$$
+This proves the claimed inner matrices on full germs by §2. The connection calculation uses the ordinary [Gauss formula](https://dlmf.nist.gov/15.8.E4), with parameters and primary powers as in T.
+
+## 4. The origin, all sites and the smooth line
+
+For exchange of $z_0,z_1$ the differences at the endpoint are $x'_1=-x_1$ and $x'_j=x_j-x_1$ for $j>1$. A positive half-turn about the midpoint stays in the convergence region if the initial ratios are sufficiently small. Every $x'_j/x_j$ for $j>1$ is an analytic unit with constant one in the ratios. The only argument change of a leading monomial comes from $x_1$ and gives $\exp(\pi i A_1)$. The transformed solution again satisfies all the equations by translation and the finite-site symmetry, which uses the equation at zero. Its remaining series has the original powers and constant term after division by this phase. Full pivot uniqueness gives the left diagonal exchange. In the two-input case the single monomial gives the same conclusion directly.
+
+Thus the normalized column has the disk braid action of Polar, including inverses by reversing paths. The distinct joint rotation characters at the comb make the entries linearly independent. Equivalently continue each $t_i$ around zero separately. Its scalar on a channel is $\exp(2\pi i A_i)$, so the common phase drops out and leaves exactly $U_i$ of Polar. These are pure motions of the inner cluster. Projectivization removes the common affine scaling, and the solution line is equivariant upstairs wherever the column is nonzero.
+
+Suppose the origin's level-three null equation has also been established for the original column. Continue it along a braid carrying the origin label to any chosen finite label. In endpoint coordinates it applies at that label to a constant invertible matrix times the original column. The matrix cancels. Consequently both families of null equations hold at all sites. The symbol proof in S now applies with precisely its four principal relations. At any smooth point the full derivative span is the entire fiber. Otherwise a fixed linear functional annihilates the analytic germ and hence its continuation to the comb, contradicting the distinct characters and nonzero leading coefficients. The separated grade bounds add up to this dimension. Each is sharp and the column is nowhere zero. This obtains the cumulative smooth ranks $1,7,17,21$ at nine without using a compact polarization.
+
+## 5. Replacing the radial input to the moving-sphere comparison
+
+The exponents at a finite pair collision can be read at the first edge after relabeling and translating. At infinity take the moving input outermost. In $w=1/x_N$ its powers are $A_{N-1}-A_N+m_{N-1}$, hence $-1/5$ or zero followed by nonnegative integers. These assertions at the comb persist for arbitrary distinct spectators. For a finite collision, the system of §1 is regular in all tangential directions at $t_1=0$ when the other ratios are nonzero and no other consecutive product is one. Divide by the indicated $t_1$ power and continue in the other coordinates with $t_1$ as an analytic parameter, exactly as in §1. At infinity use $x_{N-1}$ as the finite spectator scale, $t_{N-1}=w x_{N-1}$ and the other ratios as coordinates. The derivative at fixed $w$ in this spectator scale is a sum of Euler derivatives. Again the system in the tangential variables stays regular through $w=0$ after stripping its stated power. The spectator spaces are connected. Any alternative continuation to the same local chart changes the basis by a constant braid matrix and transports the character projectors along with it.
+
+Therefore the holomorphic map from the signed source line in S is obtained directly from the recurrence. Under the geometric hypotheses of S, its one-section comparison and the identity theorem identify this primary line with the polarized highest line and give extension on every root chart. Independently of that comparison, the same argument works on any one boundary divisor by making the cluster a prefix and varying its single ratio. Use an affine normalization with the cluster containing the origin, a nonzero inner anchor and a nonzero outer anchor. A normalized power of the cluster scale differs from the corresponding ratio power by a local analytic unit. The resulting single-node extensions of the normalized column extend across multiple intersections by Hartogs on the root polydisk. This last holomorphy statement alone would still allow simultaneous zeros. The moving-sphere identification uses the compact Hodge input, and the detailed all-strata claim about descendants in S needs a separate justification.
+
+## 6. Direct boundary factorization, including vacuum outputs
+
+The preceding argument can be strengthened. The following proof uses the equations for all shorter lengths. Single active input with active output and the empty vacuum configuration are assigned the constant one. A vacuum input is deleted. We derive the consistency of deletion for a collapsed cluster from the equations.
+
+First allow $\epsilon_N=1$ with $\epsilon_{N-1}=0$, corresponding to vacuum output. For the $N+1$ finite points with $t=z_N$, set $w_i=1/(t-z_i)$ for $i<N$. From the active-output column f for the first N inputs form
+$$
+ G(z)=\prod_{i<N} w_i^{2h} f(w_0,\ldots,w_{N-1}).
+$$
+Near the positive comb this has precisely the normalized expansion with final bit one. Indeed $w_i-w_0=x_i/[X(X-x_i)]$, so the earlier ratios differ from their former values by analytic units with constant one. For $N>1$ the last finite scale of f is $t_{N-1}/[X(1-t_{N-1})]$. Multiplying powers gives $X^{(N+1)/5}$ and the forced exponent $(N-1)/5$ on the final ratio. The case $N=1$ is the two-point power.
+
+Write $D_i=\frac52\partial_i^2-B_i(z_i)$ with B as in S. At each $i<N$ direct differentiation gives
+$$
+ D_i^{z}G=\left(\prod_{j<N} w_j^{2h}\right)w_i^4 D_i^{w} f .
+$$
+For example after dividing by the prefactor the derivative terms at a finite input use $w_i^2\partial_{w_i}+2h w_i$, and differentiation at t gives the negative sum of these operators. Subtracting $w_i^4 B_i^w f$ from the transformed B side leaves $3 w_i^3\partial_{w_i} f+3h w_i^2 f$ by translation and homogeneity $-(N-1)h$. These terms agree with the extra second-derivative terms because $5(2h+1)=3$.
+
+At the last site write $L=D_N G$. Its expansion has the same ratio powers and total degree lowered by two, by the Euler equation. The constant series coefficient vanishes by the indicial identity at site N, using the legal pair $(0,1)$. The elementary commutator
+$$
+ [D_i,D_N]=-2(z_i-z_N)^{-2}(D_i-D_N)
+$$
+gives $D_i L=2(z_i-z_N)^{-2} L$ for $i<N$. At each site $0<i<N$ this additional term after Euler scaling has strictly positive ratio order. The change in the power of X also enters only at positive order in those equations, since the coefficient of $E_N$ has positive order. A first nonzero ratio term would therefore contradict the same first pivot. This proves $L=0$. The continuation and exchange calculation of §§1–4 now applies verbatim with the terminal bit one. At $k=N-1$ only singleton faces occur. At $N=1$ direct continuation of the two-point power gives the vacuum phase. The ranks for G follow directly by inversion with t fixed. The other points are independent local coordinates under this inversion, and varying t adds only changes of those coordinates and of the scalar. Thus all finite inputs can be reordered even in the vacuum-output construction.
+
+**The output can move too.** Use this G with all n original marks finite, so here $N=n-1$, $\epsilon_N=1$ and $\epsilon_{N-1}=0$. Its free comb bits are exactly the $n-3$ bits of the former active-output column. On the last exchange the singleton rule has $b=1$ and $a=\epsilon_{N-2}$. The action is the right diagonal of Polar, including the vacuum phase when $a=1$. Earlier exchanges retain the old matrices. At the level of lines, sending $z_N$ to infinity by the displayed inversion gives the original column because the prefactor is scalar. This identification is independent of the map sending that mark to infinity, since any two choices differ by a common affine change. Consequently arbitrary exchanges of the n labels, including moving the distinguished output, are identified projectively by this construction. More explicitly, the adjacent exchanges are the $n-1$ generators of the input disk action with all n finite, descending projectively to sphere motions. Indeed the line is constant under small changes along a Möbius orbit in this identification. A closed orbit path acts by a constant matrix fixing the line on every nearby germ, so its action is scalar by independence of the coordinate functions and connectedness of the germ. Here one uses that the projective fixed locus of a matrix is a finite union of disjoint projective eigenspaces. There is also no extra projective singularity when one input crosses the auxiliary infinity. By reordering, take it to be t. Then $w_i=t^{-1}+t^{-2}z_i/(1-z_i/t)$. Translation and homogeneity exhibit G as $t^{2/5}$ times a column holomorphic in $1/t$ with nonzero leading value, since the other marks remain distinct. These local extensions agree projectively on overlaps by the identity theorem. Changing which mark goes to infinity is now covered by the finite label permutations.
+
+Now fix a proper prefix $z_0,\ldots,z_k$, $1\le k<N$, and examine its leading coefficient at $t_k=0$ for a prescribed bit $c=\epsilon_k$. In physical affine coordinates it is the product of two columns, subject to the same leading normalization.
+
+* The inner column has these $k+1$ inputs and output c, on the normalized cluster. Its power of the cluster scale is $(k+c)/5$.
+* The outer column has the remaining inputs and an input at the cluster anchor if $c=0$. If $c=1$ that input disappears. The outgoing type stays unchanged.
+
+To see this in the power series, set $m_k=0$. Site equations for $i<k$ reduce to the inner equations, since all entries from sites beyond k vanish at this order. For $i>k$ the sum of the interior Euler derivatives is $A_k$. The constant double-pole terms and this sum combine to $(k+1)h+A_k=(c-1)/5$, exactly the effective weight at the anchor. For a deleted anchor the term $-E_i$ in the right side of the Euler equation is still correct. Translation of the remaining points alone gives $\sum_{j>k}\partial_{x_j} f=0$, which produces this same term when rewriting the ordinary equation with the modified coefficients $r_{ij}$. The proposed product therefore solves the required equations. If the anchor is deleted, translate the remaining inputs by $-x_{k+1}$ in the outer solution. The leading exponent of $x_{k+1}$ is zero by $\epsilon_{k+1}=0$ and $\epsilon_k=1$, and the other differences have their prescribed powers times units with constant one. The two-point and constant cases obey the same convention. Thus the product and actual coefficient have the same leading term. Every nonconstant monomial with $m_k=0$ has a first positive entry at a site other than k. That site's pivot forces equality. Relating $x_k$ to $t_k$ multiplies the normalized coefficient by the expected power of $x_{k+1}$, since $x_k=t_k x_{k+1}$.
+
+This identity holds along the entire open single-node stratum in appropriate parallel bases, by the tangential continuation above. The grouping into the two factors is exact on the channel indices. Reorder inside either factor by its constant braid matrices. To extract several disjoint or nested clusters, first take an outermost cluster, then extract the next required cluster on the corresponding factor. Use the affine screens of S, with anchor following a leaf in each cluster. At every step the pending cluster still contains all its original inputs. Previously contracted vacuum inputs can be omitted. If the pending cluster now contains every remaining active input, its output is forced to equal the parent's output. The outer factor is then one-dimensional and the extraction is just homogeneity, with the same stated scale power. This covers, in particular, a component with all incident flags vacuum. The trivial vacuum coefficient there is nonzero. The successive lowest extractions agree with the joint coefficient by the holomorphic extension after stripping the normal powers. A change of the chosen normal scale by a unit contributes a common nonvanishing scalar on each sector.
+
+This construction respects the named sector projectors. At one extraction the bit c is detected by the two distinct powers modulo integers, so a positive cluster rotation acts by the corresponding scalar. In the coefficient tensor the next extraction again has distinct relative characters wherever two choices occur. Transport along either factor is the continuation of that coefficient tensor. Equivalently choose coordinates for the remaining subtree in an adapted comb of that factor. The lowest coefficient tensor spans the whole indicated factor space as the component configurations vary, by the smooth rank theorem and the inversion formula. Hence the actions of the remaining rotations on that tensor determine their action on the whole sector. This argument also excludes a hidden summand with vanishing lowest coefficient. For a forced whole-cluster extraction there is only the single scaling character.
+
+In particular, the all-active leading tensor is nonzero at every boundary point. The direct normalized extension in §5 is a genuine equivariant projective line on the compact root charts, independently of polarization. For each admissible sector S the lowest coefficient is the tensor of component columns. Taking one normal derivative at each edge of S isolates this coefficient, then tangential derivatives attain the tensor filtration by total order. A possible hazard is that higher powers on another character might reach this sector earlier. The independent normal characters preclude this. All other terms in the sector contain at least five additional normal powers.
+
+**Sufficiency at nine marks.** For $n\le 11$ these facts already give the entire jet count of S. At a vertex with m active flags the tensor filtration ends by order $\lfloor(m-2)/2\rfloor$ for $m\ge2$, and order zero for $m=0$. If the vertex has r flags in all, this is at most $\lfloor(r-2)/2\rfloor$. Since $\sum_v(r_v-2)=n-2$, the full tensor sector is reached within $\lfloor(n-2)/2\rfloor\le4$ tangential orders for $n\le11$. The first higher normal term costs at least five beyond the lowest derivative. It cannot enlarge the span at any order. This proves the raw all-strata jet formula at the requested arity without an analytic sewing theorem or descendant estimates. For larger n where this inequality fails, the general descendant bound in S remains a separate route. Comparison with the polarized filtration and the shift in T still require their geometric inputs.

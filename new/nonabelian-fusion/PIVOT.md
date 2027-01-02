@@ -28,7 +28,7 @@ $$
  \sum_{j<k,p}\big(b_j(m')-(p+1)/5\big)C(m')
  +\sum_{j>k,p}\big((1-p)/5-b_j(m')\big)C(m').
 $$
-Every predecessor has lower total order. At the first nonzero entry k one has $m_{k-1}=0$, $u_k\ge1$, $e_k\ge0$, hence $D_k\ge2$. This proves uniqueness. Existence satisfying all equations follows from S. The recurrence alone does not imply consistency of the unused equations.
+Every predecessor has lower total order. At the first nonzero entry k one has $m_{k-1}=0$, $u_k\ge1$, $e_k\ge0$, hence $D_k\ge2$. This proves uniqueness. Existence follows directly from the commutator and reverse pivot in [U](FORCE.md). The earlier proof via S is independent.
 
 ## A quantitative choice of equation
 
