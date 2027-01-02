@@ -3097,7 +3097,9 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   round the squares, against 2 ln 2/(6π²) = 0.0234 by hand, and stops at the length 1/M. So the strength from very far comes out of M and
   of how many things have a charge: for M = 10^−22, e² = 0.58 with no count of light's own and 0.37 with each link at 1, "Two numbers on
   the list are one"; nature's 137 does not come out (4π/e² = 22 and 34; with nature's charged things, roughly and by hand, about 100; "no
-  prediction"). To Lincoln: a small number need not be an orbit where "each way counts once" fails; the strength stays 1 on each link and
+  prediction") [Corrected by Pusey in step 590: with no count of light's own, its charges would never come free on this net, so the
+  0.58 case is out; with a count of 1 the light is just at the edge, and the count seen near the edge is smaller, so 4π/e² is about 28 to
+  29, not 34]. To Lincoln: a small number need not be an orbit where "each way counts once" fails; the strength stays 1 on each link and
   is seen smaller; does the symmetry law say whether light's own count is 0 or 1? The mass stays on the list (554). Where to press, in
   Pusey's words: "nothing there" taken as the state in which each wave that turns back is held, put in; rounds taken short; only the first
   correction counted; the bend proved for a push, only counted for what goes round squares. [Checked here by hand: 2 ln 2/(6π²) = 0.02341;
@@ -3165,6 +3167,22 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   k = 5.5 (10^23.1), so "about 300" and "about 5" stand. My reading of the log at k = 0.95 for one angle: the costs at 2 and 3 links stay
   near 0.5 (0.561, 0.503) where at 1.1 they fall off (0.106, 0.036), but at 4 links the noise is as large as the value, and what stays is
   0.026 give or take 0.179 in the long run, so the string there rests on the 2- and 3-link costs only.]
+- *Step 590 (Pusey, `73184597f`; rechecked here: `OwnCountScan.py` reruns to its log in 34 seconds; no Lean, no `.obl`), light's own count
+  is not 0; it corrects 578.* The full run of 586 for the light of one angle on a closed net of 8 places each way: at k = 0.8, 0.9 and 0.96
+  one link more costs nearly the same at 3 links as at 2 (0.92, 0.93, 0.89 of it), so charges are held; at k = 1.02, 1.05, 1.1 and 1.2 it
+  is 0.35, 0.34, 0.33, 0.32, as for free light; at k = 1 it is 0.70, still held; the edge lies between 1 and 1.02 (1.01 in the literature,
+  from memory: Creutz, Jacobs and Rebbi, 1979). Two alike add 0.038 to 0.053 by a push and 0.025 to 0.039 round the squares at 2 to 6
+  links. So 0 is out: with a count of 0.05 light is far on the held side, and to come to 1.01 with no count of its own would take at least
+  20 places of eight points, all with light charges; a count of 1 alone is still held, and with one place of eight it is 1.03 to 1.05, on
+  the free side, "So in this net light is free because there are things" (Pusey's reading; the margin is small and hangs on the cost of a
+  square going as 1 less the cosine). Near the edge light weakens its own count (seen 0.51, 0.60, 0.70, 0.85 at k = 1.02, 1.05, 1.1, 1.2),
+  so from very far with M = 10^−22, 4π/e² is about 28 to 29, not 34. The count of 5 of 586 does not come from things: two alike add a
+  quarter of the above to the light of names, so some 380 places of eight points, and by 582 more than 22 of them stop that light growing
+  with the distance. Nature has the same open question: at the shortest length of physics 1/g² of its three forces are about 3 to 4
+  (Pusey, by hand, from memory). Not said: a run with light and things together; why light has a count of 1 (Lincoln: the start's kind);
+  why 3 to 5 for the light of names. [Checked here by hand: 1.01/0.053 = 19.1, so at least 20; 5/(0.053/4) = 377, so 378; 4π(0.51 +
+  1.7341) = 28.2 and 4π(0.60 + 1.7341) = 29.3. From memory, the three forces at the Planck length have 1/α of about 34 to 49 in the usual
+  normalization, which is 1/g² of about 2.7 to 3.9, so "about 3 to 4" is fair.]
 - *Finster on Pusey's cell and the least world (cell28.py, not pushed): "THERE IS ONE, AND IT IS EXACT."* The cell of 546 as the 63 real
   words on eight points has 28 words of square −1, what links make, among which nothing has three sides, so no record can be read in it,
   and 35 of square +1; turning the charge by one of the 28 as a writer c, made′(v) = made(v) + other(c, v), gives 36 made and 27 not, with
