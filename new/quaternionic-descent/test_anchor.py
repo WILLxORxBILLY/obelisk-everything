@@ -46,6 +46,15 @@ with sync_playwright() as api:
             assert result['top']==min(256,2**c)
             expected=z==1 if c==0 else z<=2**c
             assert result['ok']==expected and (result['req']<=c)==expected
+    for echo,threshold,first in [(False,F(15,16),47),(True,F(211,256),16)]:
+        assert threshold**first<F(1,20)<threshold**(first-1)
+        for cap in (16,17):
+            ceiling=threshold if cap==16 else F(1)
+            out=page.evaluate('([c,e])=>range(4097).map(z=>couplingScore(z,c,e))',[cap,echo])
+            for z,data in enumerate(out):
+                forced=F(z,4096)>ceiling
+                assert data==dict(top=4096*ceiling,first=first if cap==16 else None,
+                                  forced=forced,error=F(4096-z,256) if forced and not echo else None)
     for width in (1260,375):
         page.set_viewport_size({'width':width,'height':900})
         def fit():
@@ -76,6 +85,28 @@ with sync_playwright() as api:
         page.fill('#score','1')
         assert 'bypass can' in page.inner_text('#result')
         fit()
+        page.click('[data-page=coupling]')
+        for mode,cut,first in [('reset','15/16',47),('echo','211/256',16)]:
+            page.select_option('#protocol',mode)
+            page.select_option('#widthCap','16')
+            page.click('#limitProb')
+            assert page.inner_text('#sectorTop')==cut
+            assert page.inner_text('#force')=='Open'
+            assert page.is_visible('#refresh')==(mode=='reset')
+            page.click('#overProb')
+            assert page.inner_text('#force')=='Forced'
+            if mode=='reset':assert '255/256' in page.inner_text('#consequence')
+            fit()
+            page.fill('#runs',str(first-1))
+            assert 'falls short' in page.inner_text('#forecast')
+            page.fill('#runs',str(first))
+            assert 'clears' in page.inner_text('#forecast')
+            page.click('#maxProb')
+            assert ('need not force' if mode=='reset' else 'T²') in page.inner_text('#consequence')
+            page.select_option('#widthCap','17')
+            assert page.inner_text('#force')=='Open' and page.is_disabled('#overProb')
+            assert 'No trial count' in page.inner_text('#forecast')
+            fit()
     assert not errors,errors
     browser.close()
-print('7967 erasure limits, 12880 retained-correlation budgets, 2570 bypass scores, two widths passed')
+print('7967 erasure limits, 12880 retained-correlation budgets, 2570 bypass scores, 16388 coupling settings, two widths passed')

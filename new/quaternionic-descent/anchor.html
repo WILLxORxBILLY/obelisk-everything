@@ -18,8 +18,9 @@ header p{max-width:730px;color:#dce8e6;margin:14px 0 24px}
 .eyebrow,small,.tag{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
 .eyebrow{display:flex;align-items:center;gap:10px;color:#9edfc8;margin-bottom:15px}
 .eyebrow:before{content:"";border:2px solid #9edfc8;border-radius:50%;width:8px;height:8px;box-shadow:7px 0 #9edfc8;margin-right:8px}
-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
 button,select{cursor:pointer;font:inherit;font-weight:600;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:9px 13px}
+button:disabled{opacity:.5;cursor:default}
 button:hover{border-color:var(--t)}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d47e30;outline-offset:2px}
 nav button{border-radius:10px 10px 0 0;background:#28434e;color:#e1ebe4;border:none;font-weight:500;display:flex;gap:12px;align-items:center;padding:15px 18px;text-align:left}
@@ -63,7 +64,7 @@ footer strong{margin-right:auto}
 @media(max-width:760px){
 .grid{grid-template-columns:1fr}
 nav button{padding:12px 9px;font-size:14px;display:grid;gap:3px}
-nav{gap:4px}.bench{gap:14px}
+nav{grid-template-columns:repeat(2,1fr);gap:4px}nav button{border-radius:8px;display:flex;align-items:baseline;gap:9px}.bench{gap:14px}
 .chart text,.chart .tick{font-size:17px}
 .summary>div+div{padding-left:12px}
 small{font-size:11px}
@@ -77,6 +78,7 @@ small{font-size:11px}
 <button data-page="erase" aria-pressed="true"><small>01</small>Erase twice</button>
 <button data-page="retain" aria-pressed="false"><small>02</small>Keep a token</button>
 <button data-page="region" aria-pressed="false"><small>03</small>Remove a region</button>
+<button data-page="coupling" aria-pressed="false"><small>04</small>Test the coupling</button>
 </nav></div></header>
 <main>
 <section id="erase">
@@ -149,7 +151,39 @@ small{font-size:11px}
 <details><summary>What does the regional result force?</summary><p>Teleportation with the available comparisons realizes min(1, 2<sup>C</sup>/256). A forced region may carry only a classical correction. No endpoint statistic identifies which physical body crossed the region or where the operation ran.</p>
 <p><a href="CAUSAL.md">Regional capacity proof</a></p></details>
 </article></div></section>
-<footer><strong>Exact models and numerical illustrations · No physical measurements</strong><a href="WORDS-ANCHOR.md">Original words</a><a href="ERASE.md">Erasures</a><a href="TOKEN.md">Token</a><a href="CAUSAL.md">Region</a></footer>
+<section id="coupling" hidden>
+<h2>Can one unknown interaction reveal a hidden carrier?</h2>
+<p class="lede">A unitary T couples the 16 visible levels S to hidden memory E. Use one private random grade from the 256 native choices on S. Count every unobserved memory in E. Neither test requires direct access to E.</p>
+<div class="grid">
+<article class="bench">
+<label><span>Experiment</span><select id="protocol"><option value="reset">One call · Reset</option><option value="echo">Two calls · Bell echo</option></select></label>
+<p class="help" id="instructions"></p>
+<label><span>Hidden dimension cap</span><select id="widthCap"><option value="16">16 levels</option><option value="17">17 levels · extra sector</option></select></label>
+<label><span id="probLabel">True pass probability</span><output id="probOut"></output><input id="prob" type="range" min="0" max="4096" value="4080"></label>
+<div class="presets"><button id="limitProb">At ceiling</button><button id="overProb">One step above</button><button id="maxProb">Perfect return</button></div>
+<p class="help">The slider sets a population probability in steps of 1/4096. A string of successes cannot certify probability one. Changing the cap changes the hypotheses.</p>
+</article>
+<article class="card">
+<div class="summary" aria-live="polite">
+<div><small>Sector ceiling</small><strong id="sectorTop" class="value"></strong><div class="help">Maximum with fewer than 16 levels or a sealed sector</div></div>
+<div><small>Independence</small><strong id="force" class="value"></strong><div class="help">T and the visible bank generate the full specimen algebra</div></div>
+</div>
+<div id="coupled" class="call"></div>
+<div id="consequence" class="math"></div>
+<figure>
+<h3>Plan an all-pass test at 5%</h3>
+<p class="help">Choose the trial count in advance. The curve bounds the chance of passing every trial if the sector ceiling holds after each previous outcome. It is independent of the population slider.</p>
+<svg class="chart" id="pgraph" role="img" aria-label="Chance of all passes under the sector ceiling by trial count"></svg>
+<label><span>Planned trials <output id="runsOut"></output></span><input id="runs" type="range" min="1" max="64" value="47"></label>
+<figcaption id="forecast"></figcaption>
+</figure>
+<p class="help" id="refresh">Reset consumes purity. Without refresh on a closed specimen, n straight passes have probability at most m/16ⁿ. For repeatable high scores on SWAP, prepare visible |0⟩ and call T once more before each scored trial.</p>
+<details><summary>What survives the test?</summary>
+<p>A sealed sector is a proper nonzero subspace of E preserved by T for every visible input. With 17 levels, T can swap S with 16 active levels and leave one hidden level untouched. Starting in the active part can give perfect scores on both tests.</p>
+<p>The caps presume exact uniform masking, fixed dynamics, calibrated readings, no losses hidden by postselection and no uncounted leaks. A relabeling of the entire experiment remains indistinguishable.</p>
+<p><a href="RESET.md">Reset proof</a> · <a href="EMERGENT.md">Echo proof</a></p></details>
+</article></div></section>
+<footer><strong>Exact models and numerical illustrations · No physical measurements</strong><a href="WORDS-ANCHOR.md">Original words</a><a href="ERASE.md">Erasures</a><a href="TOKEN.md">Token</a><a href="CAUSAL.md">Region</a><a href="RESET.md">Reset</a><a href="EMERGENT.md">Echo</a></footer>
 </main>
 <script>
 'use strict';
@@ -258,7 +292,46 @@ function region(){
  set('count',top+' of 256 grades corrected exactly. For each prefix of '+Math.min(c,8)+' native comparison bits the receiver inverts the first compatible grade. The green tiles are those representatives.');
  plot('cgraph',9,1,range(10).map(i=>[i,i]),qTicks,v=>Math.min(1,2**(v-8)),c,z/256,true);
 }
-const update={erase,retain,region};
+function couplingScore(z,cap,echo){
+ const top=cap===17?4096:echo?3376:3840;
+ const forced=z>top;
+ const error=forced&&!echo?(4096-z)/256:null;
+ const first=top===4096?null:Math.ceil(Math.log(.05)/Math.log(top/4096));
+ return {top,forced,error,first};
+}
+function coupling(){
+ const echo=el('protocol').value==='echo',z=n('prob'),runs=n('runs');
+ const {top,forced,error,first}=couplingScore(z,n('widthCap'),echo);
+ const beta=top/4096;
+ el('refresh').hidden=echo;
+ set('instructions',echo?
+ 'Prepare a fresh Bell pair on S and an isolated reference. Run T, mask S uniformly, then run the same T again. Test the pair for Bell return.':
+ 'Begin with arbitrary S and E. Mask S uniformly, then run T once. Test S for one fixed pure state using a rank-one projection. No Bell reference is needed.');
+ set('probLabel',echo?'Bell return probability g':'Reset probability h');
+ set('probOut',frac(z,4096)+' · '+percent(z/4096));
+ set('sectorTop',frac(top,4096));set('force',forced?'Forced':'Open');
+ el('overProb').disabled=top===4096;
+ alertBox('coupled',forced?'The score forces exactly 16 hidden levels. No nontrivial sector of E can remain sealed from the rest under T.':
+ top===4096?'A completely inactive extra level can escape even a perfect test. The whole hidden space cannot be certified by this score.':
+ 'The score does not exceed the sharp ceiling. A partial exchange of 15 levels reaches the ceiling exactly.',!forced);
+ set('consequence',!forced?'A strict excess over '+frac(top,4096)+' is required.':
+ error!==null?'For this hidden marginal, S → E is within half diamond distance 16(1−h) = '+frac(4096-z,256)+' of some unitary. Even h = 1 need not force a swap.':
+ z===4096?'Perfect echo forces a swap up to local unitaries. T² is a scalar times identity.':
+ 'The exact swap conclusion needs g = 1. This test uses two forward calls without a trusted inverse.');
+ set('runsOut',runs+' of '+runs+' passes');
+ plot('pgraph',64,1,[0,16,32,48,64].map(j=>[j,j]),qTicks,v=>beta**v,runs,.05);
+ set('forecast','At '+runs+' trials the all-pass ceiling is '+percent(beta**runs)+'. The dashed line marks 5%. '+
+ (first===null?'No trial count suffices with the extra level.':
+ 'The first count below 5% is '+first+' of '+first+'. '+(runs>=first?'This plan clears the threshold.':'This plan falls short.')));
+}
+function moveToLimit(offset){
+ const {top}=couplingScore(0,n('widthCap'),el('protocol').value==='echo');
+ el('prob').value=Math.min(4096,top+offset);
+ coupling();
+}
+el('limitProb').addEventListener('click',()=>moveToLimit(0));
+el('overProb').addEventListener('click',()=>moveToLimit(1));
+const update={erase,retain,region,coupling};
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{
  document.querySelectorAll('nav button').forEach(a=>a.setAttribute('aria-pressed',a===b?'true':'false'));
  document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==b.dataset.page);
@@ -281,6 +354,7 @@ preset('leak',{b:8});
 preset('gone',{cap:0,score:256});
 preset('missing',{cap:7,score:256});
 preset('enough',{cap:8,score:256});
-erase();retain();region();
+preset('maxProb',{prob:4096});
+erase();retain();region();coupling();
 </script>
 </body></html>

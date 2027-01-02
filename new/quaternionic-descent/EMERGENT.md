@@ -1,28 +1,32 @@
 # Can one unknown interaction become the independent anchor?
 
-**Yes, relative to the original handle.** There are three distinct operational answers below. A reversible interaction can be calibrated by a return experiment without touching any hidden register. For a general interaction, the exact obstruction to using it as a universal reference is one nontrivial invariant hidden projection. With only forward access, even the absence of such a projection can be witnessed, under a size cap. At hidden dimension 16 the first possible conclusive event of that last kind needs **30 calls**.
+**Yes, relative to the original handle.** There are three distinct operational answers below. Two forward calls can certify a full exchange and its inverse without touching any hidden register. [One call](RESET.md) already suffices for a sharp guarantee of storage. For a general interaction, the exact obstruction to using it as a universal reference is one nontrivial invariant hidden projection. With only forward access, even the absence of such a projection can be witnessed, under a size cap. At hidden dimension 16 the first possible conclusive event with exactly zero false probability needs **30 calls**.
 
 [Native coefficient test](emergent.obl) · [Exact finite checks](emergent.py) · [Erasing two handles](ERASE.md) · [Signed word obstruction](WORDS-ANCHOR.md)
 
-## 1. Make the anchor using a single reversible interaction
+## 1. Make the anchor with two forward calls
 
-Use [the algorithm](../../algorithm-20261223/ALGORITHM.md#41-the-protocol) at enactment. The cases are fixed unitaries T on S⊗E, dim S=d=16. We have one installed bank A on S and an initially uncharacterized coupling T. E need not be readable, writable, independently refreshable or in a known state. Include **all** unobserved through-call memory in E. The target here is whether a second bank D=T A T† made from the first one acts on the full complementary matrix algebra. We are **not** given a second independent operation. In this section charge a forward and an inverse call and supply a trusted bound dim E≤16. The inverse promise concerns the whole T, including its hidden state.
+Use [the algorithm](../../algorithm-20261223/ALGORITHM.md#41-the-protocol) at enactment. The cases are fixed unitaries T on S⊗E, dim S=d=16. We have one installed bank A on S and an initially uncharacterized coupling T. E need not be readable, writable, independently refreshable or in a known state. Include **all** unobserved through-call memory in E. The target here is whether a second bank D=T A T† made from the first one acts on the full complementary matrix algebra. We are **not** given a second independent operation. In this section charge two calls to the same T and supply a trusted bound dim E≤16. No inverse service is assumed.
 
-Prepare a fresh private Bell pair RS, replacing the old S while leaving an arbitrary E state σ. Apply T. Issue one uniform A grade privately, using the [actual charged synthesis](ERASE.md#2-execute-the-erasures-on-the-original-bank). Apply T† and project RS onto the original Bell pair. Write g for the true return probability. This requires no control of T by an ancillary qubit. It does require an isolated reference, an actual local input and readout, and a stationary specimen and reversal.
+Prepare a fresh private Bell pair RS, replacing the old S while leaving an arbitrary E state σ. Apply T. Issue one uniform A grade privately, using the [actual charged synthesis](ERASE.md#2-execute-the-erasures-on-the-original-bank). Apply **T again** and project RS onto the original Bell pair. Write g for the true return probability. This requires no control of T by an ancillary qubit. It does require an isolated reference, an actual local input and readout, and a stationary specimen. For the alternative protocol with a promised inverse, apply T† second.
 
-**Exact calibration.** With m=dim E, g≤m²/d² by the one-erasure factorization and cyclic trace of [Erase §3](ERASE.md#3-a-sharp-bound-from-one-binary-population-statistic). At m=d,
+**Exact calibration.** With m=dim E, g≤m²/d² by the one-erasure factorization and cyclic trace of [Erase §3](ERASE.md#3-a-sharp-bound-from-one-binary-population-statistic). At m=d, writing D_L=L† A L for the algebra pulled back through the second call L,
 
-    Tr(P_D P_{A′})/d² ≥ g².
+    Tr(P_{D_L} P_{A′})/d² ≥ g².
 
-Here P denotes the operator-space orthogonal projection and A′ the full commutant of A. In particular a perfect return under the cap forces m=d and D=A′. The same physical interaction now supplies a complete independently acting bank. To apply a word on that bank, conjugate the corresponding original word. For a controlled word, put the original control between T† and T. The two unconditioned calls cancel on the inactive branch.
+For two forward calls D_L=T† A T. In the inverse variant D_L=D. At perfect return either conclusion gives D=A′.
 
-**Proof.** Let P=(I_R⊗T)(Φ_RS⊗I_E)(I_R⊗T†), with Φ the normalized Bell projector. The return effect at the erasure is P. Let ρ be the state of RE just after the first T. Averaging A makes the input to the return test I_S/d tensored with ρ. Thus
+Here P denotes the operator-space orthogonal projection and A′ the full commutant of A. In particular a perfect return under the cap forces m=d and D=A′. The same physical interaction now supplies a complete independently acting bank. To apply a word on that bank, conjugate the corresponding original word. For a controlled word, put the original control between two forward T calls. As proved below these calls cancel up to a *common* phase on the inactive branch. In the promised inverse version put the original control between T† and T.
+
+**Proof.** Denote the second call by L, either T or T†. Write D_L=L† A L. Let P=(I_R⊗L†)(Φ_RS⊗I_E)(I_R⊗L), with Φ the normalized Bell projector. The return effect at the erasure is P. Let ρ be the state of RE just after the first T. Averaging A makes the input to the return test I_S/d tensored with ρ. Thus
 
     g = tr(ρ Q),         Q=tr_S(P)/d.
 
-At m=d, Q is exactly the normalized Choi state for the transfer of S into E through T with *hypothetical* tracial initial E. The actual preparation can use any σ. Cauchy gives g²≤tr Q² since tr ρ²≤1. Expanding in the two orthonormal grade bases identifies tr Q² with the projection overlap displayed above, just as in [Handles §4](HANDLES.md#4-a-sharp-joint-test-for-approximate-signs-and-approximate-common-support). Equality of the two algebras implies T is a swap up to product unitaries by the commutant argument there. Conversely such a T returns perfectly for every σ.
+At m=d, Q is exactly the normalized Choi state for the transfer of S into E through L† with *hypothetical* tracial initial E. The actual preparation can use any σ. Cauchy gives g²≤tr Q² since tr ρ²≤1. Expanding in the two orthonormal grade bases identifies tr Q² with the projection overlap displayed above, just as in [Handles §4](HANDLES.md#4-a-sharp-joint-test-for-approximate-signs-and-approximate-common-support). Thus perfect return forces L† A L=A′. The commutant argument there gives T=(U⊗V)SWAP. With an inverse this is sufficient for every σ. With the **same forward call** second, the output is UV applied to the initial S, regardless of the mask or σ. Hence g=|tr(UV)/d|². It equals one exactly for UV scalar. Then VU is the same scalar, T² is scalar, and both forward calls suffice for conjugation. This derives the inverse as a channel. The phase of a controlled T has not been identified.
 
-The same experiment with a private B grade instead gives g_B²≤Tr(P_D P_{B′})/d². The chord distance of equal-rank projections and the commutant identity in Erase imply
+If the second box could be a different stationary L, even T=(J₁⊗I)SWAP followed by its inverse passes perfectly, while using this T twice gives zero because J₁ is traceless. This is why perfect transmission by a pair of services cannot by itself grant a reusable self-inverse implementation.
+
+The same experiment with a private B grade instead gives g_B²≤Tr(P_{D_L} P_{B′})/d². The chord distance of equal-rank projections and the commutant identity in Erase imply
 
     √(1−p(A,B)) ≤ √(1−g_A²) + √(1−g_B²).
 
@@ -36,7 +40,7 @@ Even well below perfect calibration the same protocol establishes a strong fact.
 
 For a reducing projection, A, T, T† and the readout preserve the two summands. Off-diagonal initial coherences drop out on tracing E. It is enough to bound the return on each summand of dimension at most 15. The dimension bound g≤m²/256 handles m≤14. The key is the remaining size m=15. In the following argument set d=16.
 
-Let ρ be as above and let ω be the corresponding state for tracial initial E. Then Q=(m/d)ω and
+Let ρ be as above and let ω be the state constructed using L† on a fresh Bell input with tracial initial E. It can differ from the state prepared with the first T even at tracial input. Then Q=(m/d)ω and
 
     g=(m/d) tr(ρω),    ρ_R=ω_R=I/d,    ω_E=I/m.
 
@@ -50,7 +54,7 @@ Choose an m-dimensional R subspace containing the support on R of a first eigenv
 
 **Attainment.** Exchange the first 15 S levels with a 15-level E by SWAP on that summand, acting identically on the last S level. Initialize E at a basis state. The encoder transfers the 15-dimensional input subspace perfectly, replacing the last level by the prepared state. On return, the tracial S control routes the 15-dimensional channel with probability 15/16 and supplies constant output on the last level otherwise. Its Bell pass is (15/16)(225/256)+(1/16)(1/256)=211/256. An inert extra hidden level gives the reducible example at m=16. The signed simulation below checks the result on the entire hidden space including possible superpositions.
 
-At zero allowance and a preselected all-pass rule, 16 out of 16 passes exclude this ceiling at level 1/20. Fifteen do not. This is conditional on fresh isolated Bell inputs, uniform masks, exact inversion and the size bound. The initial hidden state may vary arbitrarily, because the bound holds conditional on each earlier history. Independent variation of the interaction itself changes which persistence claim can be made. These are prospective thresholds.
+At zero allowance and a preselected all-pass rule, 16 out of 16 passes exclude this ceiling at level 1/20. Fifteen do not. This is conditional on fresh isolated Bell inputs, uniform masks, the same T twice (or its exact inverse second) and the size bound. The initial hidden state may vary arbitrarily, because the bound holds conditional on each earlier history. Independent variation of the interaction itself changes which persistence claim can be made. These are prospective thresholds.
 
 ## 2. One blind interaction, with no swap or reversal promise
 
@@ -128,7 +132,7 @@ This is a single-specimen theorem with no free independent resets, classical sid
 
 Take any N-call conclusive experiment of §3 having probability a on T. For every nontrivial hidden projection P let u=‖[T,I⊗P]‖_op. Dropping the off-diagonal blocks costs u in operator norm. The diagonal blocks have least singular value at least √(1−u²), so polar completion gives a block diagonal unitary within u+1−√(1−u²)≤2u of T. Telescoping purified calls bounds the norm difference of the accepting amplitudes by 2Nu. Since one is zero, u≥√a/(2N).
 
-There is a more usable replacement for this small margin. At m=16, if the return test in §1 has probability g>211/256, comparing it to the same block approximation costs at most 4u in probability by telescoping the two unitary calls, including the inverse. Thus u≥(g−211/256)/4, without any rare alternating outcome.
+There is a more usable replacement for this small margin. At m=16, if the return test in §1 has probability g>211/256, comparing it to the same block approximation costs at most 4u in probability by telescoping the two unitary calls, whether the second is forward or inverse. Thus u≥(g−211/256)/4, without any rare alternating outcome.
 
 For a Hermitian F on E write v=τ(F²)−τ(F)². The spectral diameter is ≥2√v by the variance bound. Some neighboring eigenvalue gap is ≥2√v/(m−1). Cut there to get P. In the eigenbasis the entries across the cut in the commutator with F are weighted by at least that gap. Consequently, for the normalized Hilbert–Schmidt norm on S⊗E,
 
