@@ -3,7 +3,7 @@
 *{box-sizing:border-box}body{margin:0;background:#eff3f2;color:#162f42;font:16px/1.45 system-ui}main{margin:auto;max-width:1220px;padding:2.5vw}h1{font:500 clamp(30px,4.6vw,58px)/1.07 Georgia;margin:16px 0}header,nav,.controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px}header{justify-content:space-between;color:#08776e;letter-spacing:2px;font:bold 13px monospace}nav{margin:22px 0}label{font-size:14px}button,select,input{border:1px solid #aec2c4;border-radius:5px;padding:9px;font:inherit;background:white;color:inherit;max-width:100%}button,select{cursor:pointer}button:hover,button.active{color:white;background:#15475b}section{padding:2%;background:white;border:1px solid #d5e1df;border-radius:9px}svg{display:block;width:100%;height:auto}svg [data-k]{cursor:pointer}svg [data-k]:hover{stroke:#ac451f;stroke-width:2px}.plate{overflow:auto;margin:14px 0}.plate svg{min-width:760px}p{max-width:87ch}#info{padding:14px;border-left:4px solid #09857e;background:#edf6f5;min-height:3em}footer{font-size:14px;color:#466372;margin:15px 0}summary{cursor:pointer}#audit{font:14px monospace}table{border-collapse:collapse}td,th{padding:5px;border-bottom:1px solid #ddd;text-align:left}a{color:#007069}
 </style><main><header>OBELISK &nbsp; / &nbsp; PAPER FRONTIER 18 <span>RANK 8 &nbsp; · &nbsp; EXACT DISCRETE DATA</span></header>
 <h1>How rigid is a real four-dimensional controller?</h1><p>Every ordinary edge carries enough comparisons to fix its transport up to sign. Explore why the local answer still leaves a global question.</p>
-<nav><button>01 · Local rank</button><button>02 · Angle gap</button><button>03 · Cube parity</button></nav>
+<nav><button>01 · Local rank</button><button>02 · Angle gap</button><button>03 · Cube parity</button><button>04 · Product</button></nav>
 <section><div class=controls id=tools></div><div class=plate id=plate></div><div id=info aria-live=polite></div><p id=guide></p>
 <div class=controls><button id=save>Download SVG</button><button id=csv>Export data</button><button id=run>Check every coloring</button><span id=audit></span></div></section>
 <footer>Exact finite data and an illustrative rotation bound. Dimension four remains open for unrestricted real actions. No physical observation is inferred.</footer>
@@ -19,7 +19,7 @@ function line(x,y,u,v,c=thin,w=1){html+='<line x1="'+x+'" y1="'+y+'" x2="'+u+'" 
 function sel(id,title,choices,i){return '<label>'+title+' <select id="'+id+'">'+choices.map((x,l)=>'<option value="'+l+'" '+(i===l?'selected':'')+'>'+x+'</option>').join('')+'</select></label>'}
 function bind(id,fn){$(id).onchange=e=>{fn(+e.target.value);draw()}}
 function start(n,title,tag){html='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 610" role="img" aria-label="'+title+'">';box(0,0,1100,610,'white');text(20,29,'OBELISK   /   18.'+n,14,sea,700);text(1080,29,tag,14,muted,600,'end');text(20,73,title,30,ink,700);line(20,94,1080,94)}
-function save(v,type,ext){let link=document.createElement('a'),u=URL.createObjectURL(new Blob([v],{type}));link.href=u;link.download=['Frames','Rotation','Cubes'][m]+ext;link.click();setTimeout(()=>URL.revokeObjectURL(u),1200)}
+function save(v,type,ext){let link=document.createElement('a'),u=URL.createObjectURL(new Blob([v],{type}));link.href=u;link.download=['Frames','Rotation','Cubes','Product'][m]+ext;link.click();setTimeout(()=>URL.revokeObjectURL(u),1200)}
 $('save').onclick=()=>save(html+'</svg>','image/svg+xml','.svg')
 $('csv').onclick=()=>save(data.map(x=>x.join(',')).join('\n'),'text/csv','.csv')
 let adj=d.triangles.map(()=>new Set)
@@ -116,9 +116,62 @@ function cubes(){
  $('guide').textContent='Select any cube or remove it. Each face uses its lowest grade as its reference corner. The parity counts the required changes of orientation relative to that convention.'
  $('plate').onclick=e=>{if(e.target.dataset.k!==undefined){wi=+e.target.dataset.k;draw()}}
 }
+let family=3,offset=0
+const types=['0 / 1','1 / 0','1 / 1','1 / 2','2 / 1'],sets=types.map(()=>[])
+function makeSets(){
+ const L=126
+ for(let k=0;k<3;k++){
+  let p=k>>1,q=k&1
+  sets[0].push([0,0,1-p,1-q,0]);sets[1].push([L,L,p,q,0])
+ }
+ for(let a=2;a<=L;a+=2)for(let b=2;b<=L;b+=2){
+  if(a===L&&b===L)continue
+  if(a===L||b===L){
+   sets[2].push([a,b,1,0,0],[a,b,0,1,0])
+  }else{
+   let p=dot(a,L),q=dot(b,L)
+   if(p||q){sets[3].push([a,b,1-p,1-q,0]);sets[4].push([a,b,p,q,1])}
+  }
+ }
+}
+makeSets()
+function productView(){
+ const group=sets[family],L=126
+ $('tools').innerHTML=sel('ranks','Ordered ranks',types.map((x,k)=>x+'   ·   '+sets[k].length+' cases'),family)+sel('which','Signature',group.map((_,j)=>j+1+' / '+group.length),offset)
+ bind('ranks',v=>{family=v;offset=0});bind('which',v=>offset=v)
+ const [a,b,p,q,flip]=group[offset]
+ start(4,'Two projections of the same square signs','100 GRADES    /    6,142 SIGNATURES')
+ const pair=types[family].split(' / ')
+ data=[['row','column','left','right','required','surfaceA_left','surfaceB_left']]
+ function bit(x,i){return x>>i&1}
+ function cell(i,j,k){return (bit(a,i)&bit(b,j))^((k^flip)&bit(L,i)&bit(L,j))}
+ for(let k=0;k<3;k++){
+  let x=52+359*k,c=[sea,blue,rust][k]
+  text(x,142,k===2?'Total  ·  length parity':(k?'Right':'Left')+'  ·  rank '+pair[k],20,ink,700)
+  for(let i=0;i<7;i++){
+   let mark=i||'z'
+   text(x+18+40*i,183,mark,14,muted,600,'middle')
+   text(x-16,221+40*i,mark,14,muted,600,'middle')
+   for(let j=0;j<7;j++){
+    let u=cell(i,j,0),v=cell(i,j,1),demand=bit(L,i)&bit(L,j)
+    if(!k)data.push([i,j,u,v,demand,p,q])
+    let val=[u,v,demand][k]
+    box(x+40*j,196+i*40,37,37,val?c:!i||!j?'#f6ead3':'#e7eff1')
+    if(val)text(x+18+40*j,221+40*i,1,15,'white',700,'middle')
+   }
+  }
+  text(x,514,'Surface bits    '+(k===2?'1    1':(p^k)+'    '+(q^k)),17,c,700)
+ }
+ line(20,540,1080,540)
+ text(30,582,'Gold  ·  forced zeros along z',17,ink,600)
+ text(525,582,'Left XOR right equals the required sign in every cell.',16,muted)
+ $('info').textContent='Ranks '+types[family]+'   ·   '+group.length+' signatures. The grids show the cross commutator signs of two independent cycle bases. Blank cells are zero.'
+ $('guide').textContent='Rows use the core family and columns use the residual family. Each starts at the half boundary z. The other six cycles follow the order in product.log. The two bits below each matrix are its signs summed over each 15-face surface. Every displayed case is realizable on the product. None is certified on the full arena.'
+}
+
 function draw(){
  document.querySelectorAll('nav button').forEach((b,j)=>{b.classList.toggle('active',j===m);b.onclick=()=>{m=j;draw()}})
- $('plate').onclick=null;[local,rot,cubes][m]();$('plate').innerHTML=html+'</svg>'
+ $('plate').onclick=null;[local,rot,cubes,productView][m]();$('plate').innerHTML=html+'</svg>'
 }
 draw()
 </script></html>

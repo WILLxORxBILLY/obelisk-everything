@@ -21,14 +21,14 @@ with sync_playwright()as w:
  p=b.new_page(viewport={'width':1160,'height':900});p.set_default_timeout(6000);err=[]
  p.on('pageerror',lambda e:err.append(str(e)));p.set_content(html)
  assert p.evaluate('test()')==0,err
- for i,name in enumerate(['Frames','Rotation','Cubes']):
+ for i,name in enumerate(['Frames','Rotation','Cubes','Product']):
     p.locator('nav button').nth(i).click()
     Path(name+'.svg').write_text(p.locator('svg').evaluate('e=>e.outerHTML'))
     p.locator('svg').screenshot(path=out/(name+'.png'))
     for k in ['save','csv']:
         with p.expect_download()as z:p.locator('#'+k).click()
         if k=='save':assert z.value.path().read_text().startswith('<svg')
-        else:assert len(z.value.path().read_text().splitlines())==[125,6,461][i]
+        else:assert len(z.value.path().read_text().splitlines())==[125,6,461,50][i]
     if i==0:
         for j in [0,200,2519,min(J),min(J-dead)]:p.select_option('#pick',str(j))
     if i==1:p.select_option('#angle','0')
@@ -36,6 +36,21 @@ with sync_playwright()as w:
         p.select_option('#off','1')
         assert '6 odd'in p.text_content('svg')
         p.select_option('#pick','459')
+    if i==3:
+        assert p.evaluate('sets.map(a=>a.length)')==[3,3,248,2944,2944]
+        assert p.evaluate('''() => {
+          const keys=new Set()
+          for(let group of sets)for(let [a,b,p,q,f] of group){
+            const g=[p,q]
+            for(let x=0;x<7;x++)for(let y=0;y<7;y++)
+              g.push(((a>>x)&(b>>y)&1)^(f&(126>>x)&(126>>y)))
+            keys.add(g.join(''))
+          }
+          return keys.size
+        }''')==6142
+        for k,n in enumerate([3,3,248,2944,2944]):
+            p.select_option('#ranks',str(k));p.select_option('#which',str(n-1))
+            assert p.evaluate('data.slice(1).every(v=>(v[2]^v[3])===v[4])')
     p.set_viewport_size({'width':380,'height':820})
     assert p.evaluate('document.body.scrollWidth<=380')
     p.set_viewport_size({'width':1160,'height':900})

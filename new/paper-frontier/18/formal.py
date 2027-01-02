@@ -37,4 +37,7 @@ for n in range(0,len(cnt),36):
  lemma('faces'+str(n),'('+str(list(cnt.values())[n:n+36])+' : List Nat).all (fun x => x % 2 == 0) = true')
 for n in range(0,len(wt),20):lemma('part'+str(n),'('+str(wt[n:n+20])+' : List Nat).sum = '+str(sum(wt[n:n+20])))
 lemma('corner','('+str([sum(wt[n:n+20])for n in range(0,len(wt),20)])+' : List Nat).sum % 2 = 1')
+lemma('pairedRanks','2 * (3 + (62^2 - 30^2)) + 2 * 62 * 2 = (6142 : Nat)')
+lemma('surfaceRank','600 - 99 - 14 = (487 : Nat)')
+lemma('signatureRank','7 * 7 + 2 - 12 = (39 : Nat)')
 print('end FrameTest')

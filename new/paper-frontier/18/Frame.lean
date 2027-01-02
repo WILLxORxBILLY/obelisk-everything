@@ -134,4 +134,10 @@ theorem part440 : ([1, 1, 0, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1] 
 #print axioms part440
 theorem corner : ([7, 5, 6, 8, 12, 4, 7, 12, 12, 6, 12, 11, 10, 4, 9, 3, 10, 8, 9, 8, 10, 12, 8] : List Nat).sum % 2 = 1 := by decide
 #print axioms corner
+theorem pairedRanks : 2 * (3 + (62^2 - 30^2)) + 2 * 62 * 2 = (6142 : Nat) := by decide
+#print axioms pairedRanks
+theorem surfaceRank : 600 - 99 - 14 = (487 : Nat) := by decide
+#print axioms surfaceRank
+theorem signatureRank : 7 * 7 + 2 - 12 = (39 : Nat) := by decide
+#print axioms signatureRank
 end FrameTest
