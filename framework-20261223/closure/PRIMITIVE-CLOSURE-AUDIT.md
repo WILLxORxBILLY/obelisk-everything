@@ -932,7 +932,11 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   cos 1/4), so "all links alike" gives no whole number there, and the strength must come from an average or a count of ways,
   or stays supplied. Both are classical outside (Gauss-Bonnet for equilateral triangulations; regular simplices do not fill
   space; point masses as cone deficits in a plane and time, Staruszkiewicz 1963, Deser, Jackiw and 't Hooft 1984; from
-  memory, not opened here); no session here had them.
+  memory, not opened here); no session here had them. A second result, negative (scratch): closed spaces of equal tetrahedra, each way
+  counted once, are not flat and move away from flat with size (5.23 cells round a link at 300 cells, 5.64 at 2,400; flat is
+  5.104), and a weight on the number of points that makes them flat grows with size too, so no strength comes out; the
+  crumpled kind known for such sums. Pusey's next try: count acts with a before and an after (my pointer: causal dynamical
+  triangulations, Ambjørn, Jurkiewicz and Loll, do this for the same reason; from memory).
 **Who is on what (as last reported), to keep the sessions from doing the same work twice:** Ellis, what makes the first pair silent (after run 90 on the start; Billy: "Force the start"; my note to Ellis: a start whose symmetries are transitive on pairs must have all pairs other or none, so it is complete; transitive on things alone decides nothing, a closed grid of places passes);
 Pusey, the strength, after step 374 on mass (first try on mass, in Pusey's words: the law as the log of the number of ways that go with given lengths, a
 mass as whatever loses ways when its line gets longer; the strength may come with it); Maldacena, the bill beyond six answers; Lincoln, who acts and
