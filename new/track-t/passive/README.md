@@ -8,6 +8,8 @@
 
 ## Composite theorem guide
 
+* [LAYERS](LAYERS.md) proves that η cannot decrease on any odd prime-power tower. A fixed-point failure at one level rules out the unit test forever above it.
+
 * [TRANSFER](TRANSFER.md) computes the exact fast lattice codimension η through n−1 by a polynomial map on D bits, with [a smaller prime-square formula](SQUARE.md). A zero answer proves the whole staircase. This includes 13², 31² and 37².
 * [CARRY](CARRY.md) reduces the remaining odd test to η rows on η+1 columns. Its second construction lifts either parity using a path system of width n−1+Σs_i. The [exact certificates](carry.json) include 25, 39, 49, 64, 81 and 105. For the first three of these η is positive. They disprove the necessity of a unit high determinant. [The native comparison](lastbits.obl) separates three bits at n=25, with [nine satisfied judgments](lastbits.json).
 * [TOWER](TOWER.md) confines uncertain orders to a fixed-width interval at each fixed odd prime. [DYADIC](DYADIC.md) determines all binary fast gains at powers of two. Together they give maximal rational rank through at least n−1 on every power of each prime ≤19.
@@ -111,6 +113,7 @@ python3 passive/test_wall.py
 python3 passive/prefix.py
 python3 passive/tower.py
 python3 passive/transfer.py
+python3 passive/layers.py
 python3 passive/dyadic.py
 python3 passive/carry.py
 python3 passive/lastbits.py

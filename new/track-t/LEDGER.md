@@ -67,3 +67,7 @@ Rust src/lib.rs compile_and_run invokes parser, checker and engine. dictionary.r
 ## Local comparison, finite windows and slow cuts
 
 On the existing host, [REPAIR](passive/REPAIR.md) works out the leading wall correction from UNIT, PRECISION and SHARP. It compares all possible binary repairs after the first two digits of a collision. [EVEN](passive/EVEN.md) proves the even version and a sharp power-of-two witness in residue. [CUTS](passive/CUTS.md) uses the endpoint expansion to identify the slow exterior sensor's elementary divisors. The rank conclusions for the full grid combine these results with JOINT and, for the odd constant, PERIOD. [repair.py](passive/repair.py) checks host windows, ordinary path witnesses and the scaled cut formulas independently of the hand proofs. These are mathematical calculations with passive transport. They do not identify the fast or slow coordinates as physically available controls.
+
+## Prime-power restriction
+
+[LAYERS](passive/LAYERS.md) derives the center map from the paired terms of TRANSFER and proves restriction by a geometric sum on odd roots. [layers.py](passive/layers.py) compares both expressions on basis polynomials, including shared roots. The infinite persistence statement is about a sufficient binary test. Rational observability and the physical calibration contract are unchanged.
