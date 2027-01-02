@@ -1,0 +1,14 @@
+E omit 0 launch <=4, signed marker tests [(2, [1], 'direct'), (2, [1, 1, 1], 'direct'), (1, [1, 1, 2], 'global conflict'), (3, [1, 3, 2], 'global conflict'), (1, [2], 'global conflict')]
+E omit 2 launch <=4, signed marker tests [(6, [4, 4, 5], 'global conflict'), (5, [4, 4, 6], 'direct'), (4, [4, 6, 5], 'pass'), (6, [5], 'global conflict'), (5, [6], 'direct')]
+E omit 3 launch <=4, signed marker tests [(3, [1, 2], 'global conflict'), (2, [1, 3], 'direct'), (1, [3, 2], 'global conflict')]
+E omit 6 launch <=4, signed marker tests [(6, [4, 5], 'global conflict'), (5, [4, 6], 'direct'), (4, [6, 5], 'pass')]
+U omit 0 launch <=4, signed marker tests [(2, [1], 'direct'), (2, [1, 1, 1], 'direct'), (1, [1, 1, 2], 'global conflict'), (3, [1, 3, 2], 'global conflict'), (1, [2], 'global conflict')]
+U omit 2 launch <=4, signed marker tests [(6, [4, 4, 5], 'global conflict'), (5, [4, 4, 6], 'direct'), (4, [4, 6, 5], 'pass'), (6, [5], 'global conflict'), (5, [6], 'direct')]
+U omit 3 launch <=4, signed marker tests [(3, [1, 2], 'global conflict'), (2, [1, 3], 'direct'), (1, [3, 2], 'global conflict')]
+U omit 6 launch <=4, signed marker tests [(6, [4, 5], 'global conflict'), (5, [4, 6], 'direct'), (4, [6, 5], 'pass')]
+after first hit the only short survivors collide [(((20, 136, 97, 290, 449, 396, 404, 370, 248), False), {(1, 7)}), (((20, 136, 97, 290, 449, 396, 404, 370, 248), False), {(2, 6)})]
+E 91 transitions, signed return and inverse, arities [(4, 28), (5, 38), (6, 17), (7, 7), (8, 1)] internal bare conflicts 1
+U 91 transitions, signed return and inverse, arities [(4, 28), (5, 38), (6, 17), (7, 7), (8, 1)] internal bare conflicts 1
+E 93 transitions, signed return and inverse, arities [(4, 28), (5, 39), (6, 18), (7, 7), (8, 1)] internal bare conflicts 2
+U 93 transitions, signed return and inverse, arities [(4, 28), (5, 39), (6, 18), (7, 7), (8, 1)] internal bare conflicts 1
+untyped signed decision classes 98
