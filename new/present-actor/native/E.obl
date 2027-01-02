@@ -76,3 +76,24 @@ prove force([0,0],0,other(v1p4,v4p4),0)
 prove force([0,0],0,other(v1p5,v4p5),0)
 prove force([0,0],0,other(v1p6,v4p6),0)
 prove force([0,0],0,other(v1p7,v4p7),0)
+t = turn(g0,g2)
+u = turn(t,g0)
+v = turn(u,t)
+one = turn(g0,g2)
+two = turn(g1,one)
+first = turn(u,v)
+last = turn(g1,first)
+read prepSwap = [compare(g0,g2),compare(t,g0),compare(u,t)]
+prove force([0,0,0],0,prepSwap,1)
+read hits = [compare(g0,g2),compare(g1,one),compare(u,v),compare(g1,first)]
+prove force([0,0,0,0],0,hits,1)
+read earlier = [compare(g0,two),compare(u,last)]
+read now0 = [compare(g0,two),compare(g0,last)]
+read now1 = [compare(g1,two),compare(g1,last)]
+read now2 = [compare(g2,two),compare(g2,last)]
+read now3 = [compare(g3,two),compare(g3,last)]
+read now4 = [compare(g4,two),compare(g4,last)]
+read now5 = [compare(g5,two),compare(g5,last)]
+read now6 = [compare(g6,two),compare(g6,last)]
+read now7 = [compare(g7,two),compare(g7,last)]
+refute covers([now0,now1,now2,now3,now4,now5,now6,now7],earlier)

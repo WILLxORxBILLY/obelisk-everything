@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Obelisk · The present grade</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e8efec;color:#12364a;font:16px/1.55 system-ui,sans-serif}main{margin:auto;max-width:1220px;padding:24px 14px}h1{font:clamp(32px,4vw,52px)/1.15 Georgia,serif;letter-spacing:-.03em;margin:8px 0}p{margin:7px 0 15px}strong,small{color:#006d64}small{font:700 12px monospace;letter-spacing:.1em}nav,section{display:flex;align-items:center;flex-wrap:wrap;gap:8px}button,select{border-radius:6px;font:600 14px system-ui;background:white;color:#143646;border:1px solid #99b6b4;padding:10px 12px;cursor:pointer}button:hover{border-color:#006c63}button[aria-pressed=true]{background:#153749;color:white}:focus-visible{outline:3px solid #b74722;outline-offset:2px}#screen{background:#fffefa;overflow:auto;margin-top:12px;border:1px solid #b6cac7}svg{min-width:820px;width:100%;display:block}section{padding:10px;background:white;border:1px solid #b6cac7;border-top:0}#save{margin-left:auto}#test{color:#ac421c}article{background:white;padding:15px 18px;margin-top:13px;border-radius:9px}article p{margin:5px 0}#note{font-size:14px;margin-top:12px}label{font-size:14px;font-weight:600}#seen{color:#007467;font-weight:600}#more{color:#993816}footer{font:13px monospace;color:#446376;margin-top:18px}
+</style><main><small>OBELISK &nbsp; / &nbsp; ACTOR AND RECEIVER &nbsp; / &nbsp; F7 · F8 · F15 · F18</small>
+<h1>What does the present grade remember?</h1>
+<p>Two histories can agree on the entire present grade. Change the output, inspect the possible inputs and see what one more observation tells you.</p>
+<nav id="tabs" aria-label="Experiment"></nav><div id="screen"></div>
+<section><label id="choose" for="grade">Present grade</label><select id="grade"></select><button id="back">←</button><button id="next">Next pair →</button><button id="test">Add one actor probe</button><button id="save">Export SVG</button></section>
+<article><small>READING THE RECORD</small><p id="story"></p><p id="seen"></p><p id="more" aria-live="polite"></p></article>
+<p id="note">The diagrams show both hidden inputs for analysis. The receiver has only the result, together with the promise of a positive turn. All numbers name binary grade masks. Addition is exclusive-or. On a small screen, scroll sideways to see the plate.</p><footer>Review Codex Sessions &nbsp; · &nbsp; Mathematical cases &nbsp; · &nbsp; No external observation inferred</footer></main>
+<script>
+const D=DATA_HERE, $=s=>document.getElementById(s),ink='#123649',green='#00746a',rust='#af421c',gray='#486275',paper='#fffefa',pale='#edf3f0',cream='#f9ede2';
+const tabs=['01    Minimal plane','02    Fixed roles','03    Charged actors'];
+let mode=0,idx=0,extra=false;
+function B(a,b){if(mode===0)return ((a&1)*(b>>1))^((a>>1)*(b&1));let s=0;for(let i=0;i<8;i++)if((a>>i)&1)s^=D.rows[i];s&=b;let k=0;while(s){k^=s&1;s>>=1}return k}
+function draw(){
+ let y=+$('grade').value,A=[],C=[],H=[],test,count=2;
+ const titles=['Opposite directions leave the same grade','Two different input pairs leave one result','One charged output allows 56 actors'];
+ const deck=['The four-grade plane. Both turns are positive and the unordered pair is forced.','One hit prepares the roster. Slot 1 then acts on slot 2 in both histories.','Each line joins two possible inputs. The present grade exchanges the ends of every line.'];
+ let svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 638" role="img" aria-label="'+titles[mode]+'"><title>'+titles[mode]+'</title>';
+ function box(x,y,w,h,c,r=7){svg+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>'}
+ function txt(x,y,s,z=18,c=ink,a='start',f=500,t='Arial, sans-serif'){svg+='<text x="'+x+'" y="'+y+'" text-anchor="'+a+'" font-family="'+t+'" font-size="'+z+'" fill="'+c+'" font-weight="'+f+'">'+s+'</text>'}
+ function small(x,y,s,c=gray){txt(x,y,s,15,c,'start',700,'monospace')}
+ function line(x,y,u,v,c,d=2){svg+='<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+d+'"/>'}
+ function node(x,y,a,c,r=33){svg+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';txt(x,y+8,a,23,'white','middle',700)}
+ box(0,0,1200,638,paper);small(29,31,'OBELISK   /   '+tabs[mode].toUpperCase(),green);txt(29,78,titles[mode],38,ink,'start',400,'Georgia, serif');txt(29,113,deck[mode],19,gray);
+ if(mode!==2){
+   if(!mode){H=[1,2,3].filter(a=>a!==y);A=[H[0],H[1]];C=[H[1],H[0]]}
+   else{let [h,a,x]=y===7?[1,2,4]:[14,13,11];A=[h^a,x];C=[a,h^x];H=[A[0],C[0]]}
+   box(28,143,785,356,pale);box(829,143,342,356,ink);
+   small(54,179,'HIDDEN HISTORY');small(338,179,'ACTOR',rust);small(541,179,'OLD RECEIVER');small(706,179,'HIT');
+   for(let k=0;k<2;k++){
+     let [a,x]=[A,C][k],row=265+140*k;
+     txt(54,row-5,k?'Case B':'Case A',25,ink,'start',700);
+     txt(54,row+25,mode?('First hit   0 → '+(k+1)):'One positive hit',17,gray);
+     node(363,row,a,rust);txt(478,row+8,'+',26,gray,'middle');node(599,row,x,ink);
+     line(663,row,695,row,green);node(724,row,B(a,x),green,23);line(758,row,795,row,green);
+     line(787,row-7,795,row,green);line(787,row+7,795,row,green);
+   }
+   line(48,335,793,335,'#c3d4d1',1);small(853,179,'SHARED PRESENT','#b0e2d8');
+   txt(1000,288,y,84,'white','middle',600);txt(1000,329,'One full grade',21,'white','middle');
+   line(857,364,1143,364,'#557481',1);
+   const profile=Array.from({length:mode?8:2},(_,i)=>B(1<<i,y)).join(' ');
+   txt(1000,403,'Comparison profile',16,'#a8d6d2','middle');txt(1000,446,profile,24,'white','middle',600,'monospace');
+   test=Array.from({length:mode?8:2},(_,i)=>1<<i).find(p=>B(A[0],p)!==B(C[0],p));
+ }else{
+   H=D.charged.filter(a=>B(a,y));const pairs=H.filter(a=>a<(a^y)).map(a=>[a,a^y]);
+   A=pairs[idx];C=[A[1],A[0]];
+   box(28,143,786,356,pale);box(830,143,341,356,ink);
+   for(let i=0;i<28;i++){
+     let x=44+189*(i%4),t=155+48*Math.floor(i/4),[a,b]=pairs[i];
+     box(x,t,181,42,i===idx?green:'white',5);
+     txt(x+31,t+28,a,19,i===idx?'white':ink,'middle',600);
+     txt(x+150,t+28,b,19,i===idx?'white':ink,'middle',600);
+     let color=i===idx?'white':green;line(x+60,t+21,x+121,t+21,color);for(let s of [-1,1]){line(x+66,t+21+s*5,x+60,t+21,color);line(x+115,t+21+s*5,x+121,t+21,color)}
+   }
+   small(855,179,'PRESENT GRADE   '+y,'#a9e6d5');
+   txt(855,243,'28 possible pairs',30,'white','start',500,'Georgia, serif');
+   txt(855,288,'Selected pair   '+(idx+1)+' / 28',18,'#b1e7dd');
+   txt(855,341,A[0]+' + '+A[1]+' = '+y,28,'white','start',700);
+   txt(855,388,A[1]+' + '+A[0]+' = '+y,28,'white','start',700);
+   txt(855,456,'Both directions are positive.',18,'white');
+   test=D.charged.find(p=>B(A[0],p)!==B(C[0],p));
+ }
+ const hot=H.filter(a=>B(a,test)===B(A[0],test)).length;
+ const conclusion=['The result determines the two ends. It cannot assign their roles.','The final direction is fixed. The two input pairs are disjoint.','Every listed actor has a compatible old receiver. The grade selects no pair.'];
+ box(28,517,1143,98,extra?cream:'#e0efe9');
+ small(49,548,extra?'ADDITIONAL ACCESS   /   ACTOR PROBE '+test:'WHAT SURVIVES',extra?rust:green);
+ txt(49,586,extra?'Actor '+A[0]+' answers '+B(A[0],test)+'.    Actor '+C[0]+' answers '+B(C[0],test)+'.    This probe requires access beyond the present grade.':conclusion[mode],21,ink);
+ $('screen').innerHTML=svg+'</svg>';
+ $('story').textContent=['Start with two grades that compare positively. Reversing the encounter changes who acted while leaving every answer of the present grade the same.','The two cases use one common starting basis and a common final instruction. Slot 0 first acts on slot 1 or slot 2. After the final turn, only slot 1 differs.','These 28 pairs are all possible positive decompositions of the selected grade on the historical charged bank. Either member may be the actor. Use the arrows to inspect each pair.'][mode];
+ $('seen').textContent='The turn by '+y+' sends '+A[0]+' to '+A[1]+' and '+A[1]+' to '+A[0]+'.';
+ $('more').textContent=extra?'If the actor returns the first indicated answer, '+hot+' of the '+H.length+' shown actor candidates remain.':'';
+ $('test').textContent=extra?'Remove actor probe':'Add one actor probe';
+ $('back').hidden=$('next').hidden=mode!==2;
+ document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',mode===i));
+ if(A[0]!== (A[1]^y)||C[0]!== (C[1]^y)||!B(A[0],A[1])||!B(C[0],C[1])||B(A[0],test)===B(C[0],test))throw Error('bad pair');
+}
+function choose(k){mode=k;idx=0;extra=false;let ids=[ [1,2,3],[7,8],D.charged ][mode];$('grade').innerHTML=ids.map(n=>'<option value="'+n+'">'+(mode===1?(n===7?'E · 7':'U · 8'):n)+'</option>').join('');$('grade').value=mode===1?7:3;draw()}
+tabs.forEach((s,k)=>{let b=document.createElement('button');b.textContent=s;b.onclick=()=>choose(k);$('tabs').append(b)});
+$('next').onclick=()=>{idx=(idx+1)%28;draw()};$('back').onclick=()=>{idx=(idx+27)%28;draw()};$('test').onclick=()=>{extra=!extra;draw()};$('grade').onchange=()=>{idx=0;extra=false;draw()};
+$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('screen').innerHTML],{type:'image/svg+xml'}));a.download='Present-'+mode+'-'+$('grade').value+'-'+idx+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1800)};
+choose(0)
+</script></html>

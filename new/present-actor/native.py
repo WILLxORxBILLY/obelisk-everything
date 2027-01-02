@@ -59,6 +59,20 @@ def fork(name,g,X):
         'prove covers('+array(post+['v2p1'])+',v1p1)']
     for u,v in [(2,3),(1,4)]:
         for k in range(n):L.append(f'prove force([0,0],0,other(v{u}p{k},v{v}p{k}),0)')
+    # Keep the submitted two incoming names fixed. Exchange the center and one leaf by live hits.
+    L+=['t = turn(g0,g2)','u = turn(t,g0)','v = turn(u,t)',
+        'one = turn(g0,g2)','two = turn(g1,one)',
+        'first = turn(u,v)','last = turn(g1,first)',
+        'read prepSwap = [compare(g0,g2),compare(t,g0),compare(u,t)]',
+        'prove force([0,0,0],0,prepSwap,1)',
+        'read hits = [compare(g0,g2),compare(g1,one),compare(u,v),compare(g1,first)]',
+        'prove force([0,0,0,0],0,hits,1)',
+        'read earlier = [compare(g0,two),compare(u,last)]']
+    checks.update(prepSwap=[1,1,1],hits=[1,1,1,1],earlier=[0,1])
+    for i,p in enumerate(X):
+        L.append(f'read now{i} = [compare(g{i},two),compare(g{i},last)]')
+        checks['now'+str(i)]=[T[p][Y]]*2
+    L.append('refute covers('+array('now'+str(i)for i in range(n))+',earlier)')
     result=verify(save(name,L))['values']
     for s,v in checks.items():assert vals(result,s)==v,(s,v)
     print('Fork',name,'preimages',(a^h,x),(a,x^h),'present',Y)
