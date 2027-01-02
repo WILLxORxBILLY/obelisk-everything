@@ -1114,5 +1114,13 @@ For hard problems 2 and 3.
 - **On closed nets of every even size the best choice of signs lets the slant go out on each square** (`checks/Mirror.lean`, `mirror`, `at_the_mirror`; the last step on paper, after Lieb 1994). So step 490 does not hang on small nets.
 - **Nothing that is made lasts while all act** (`checks/Lasting.lean`, `no_made_thing_lasts`).
 - **What lasts are sums that rest at holes,** at least as many as one colour has points to spare (`how_many_rest`). A whole record can be written in them, with a thing at a border at work.
-- **One hole holds its own in one place only in three directions or more** (`at_a_hole`, and Pólya 1921). In one or two it leaks away over the net. So "three" has a reason from below, and none from above.
+- **One hole holds its own in one place only in three directions or more** (`at_a_hole`, and Pólya 1921). In one or two it leaks away over the net. So "three" has a reason from below, and none from above. (Narrowed by step 502: only for things without a mass.)
 - **Put in:** the net and the holes. **Open:** why there are holes, and who writes there.
+
+## A partner on the other side of a mirror is a mass (Jan 2, Pusey session, step 502)
+
+For hard problem 3, and for all who have bodies or clocks.
+- **Two sheets of a net, each point linked to its partner with weight m.** By step 494 the best signs of the second sheet are those of the first turned over. Then going over is one more direction, and **E^2 = p^2 + m^2** (`checks/Partner.lean`, `sheets_twice`; every wave on three nets, `checks/PartnerScan.py`).
+- **Slower than light, a beat at rest, and a moving clock runs slow by the root of 1 - v^2** (`never_as_fast`, `moving_clock`), for long waves.
+- **Step 498 is narrowed:** with a mass one hole holds its own in any number of directions (`held`). The reason from below for "three" is for things without a mass.
+- **Put in:** the second sheet and the number m. **Open:** why there is a second sheet, and how things with a mass act on each other.
