@@ -58,7 +58,7 @@ def generate():
     lines.append('Bpow0 pow0 0 V=(6/0.83)*((v(pickx)-0.83*v(probe))^2+v(picky)^2)')
     lines.append('Bpow1 pow1 0 V=(6/0.83)*0.0315*v(probe)^2')
     lines.extend(['Bdelta delta 0 V=v(pow0)-v(pow1)', '.control','set noaskquit','set numdgt=13',
-                  'set wr_singlescale','tran 0.005 36 0 0.01 uic',
+                  'set wr_singlescale','tran 0.001 36 0 0.001 uic',
                   'wrdata transient.dat v(z0) v(z1) v(z2) v(pow0) v(pow1) v(delta)',
                   'quit','.endc','.end'])
     Path('Memory.cir').write_text('\n'.join(lines)+'\n')

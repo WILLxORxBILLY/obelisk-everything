@@ -802,7 +802,7 @@ Bdelta delta 0 V=v(pow0)-v(pow1)
 set noaskquit
 set numdgt=13
 set wr_singlescale
-tran 0.005 36 0 0.01 uic
+tran 0.001 36 0 0.001 uic
 wrdata transient.dat v(z0) v(z1) v(z2) v(pow0) v(pow1) v(delta)
 quit
 .endc
