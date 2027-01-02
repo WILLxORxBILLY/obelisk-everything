@@ -1573,4 +1573,16 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   "not all things", not "not all start things". Ellis: 454 is attacked enough and should be rechecked as it stands. Pusey put
   it in Lean (`Asking.the_writer_is_left_out`, every world, nothing said of the start), with `nothing_written` beside it as "no
   writing without a bridge"; 454 is staged (43 files) and is to be rechecked here when it lands.
+- *Finster, a better demand for "why four" (reported Jan 2, 05:13 UTC; not pushed, not rechecked here).* "Each question about a place
+  is carried by a thing of that place", the way back of F3 (a thing a gives the question D(a, −)), with questions added as in F4 and
+  F7. In the plainest start, m things each two other, with only what they make (a thing, or an act on two), it holds for m = 2, 3
+  and 5 and no other m ≥ 2 (`Ways.carried_iff`), so 1, 2 or 4 ways, and 4 with a law of lengths (`Ways.four_from_carried`; carry.obl,
+  9 judgments). It needs neither of the Ellis session's two limits. [My check by hand of the key case: for two silent acts [a, b] and
+  [c, d] the question that tells them apart is carried by a + b + c + d up to what is silent to all; with five things that is e,
+  since the sum of all five is silent to all; with four or with six or more it is no thing and no act on two.] Forced? No, and it
+  can not be from the core: seven things each two other meet F2 and F3 to F8, and the line fails there (`Ways.core_allows_seven`),
+  so every "why four" from the core needs at least one supplied line. Finster's reading: the two older limits come from D2, D3 and
+  F7 if "told" means "asked" in D3's sense. Finster's attack points: a place with a branch among its own things can pass for another
+  m; m − 1 as the number of ways; whether "carried by a thing" is too close to the result; and "no law in one direction" as a
+  reading of the Ellis session's count.
 
