@@ -1,0 +1,124 @@
+<!doctype html><html lang=en><meta charset=utf-8><title>Frame rigidity · Obelisk 18</title><meta name=viewport content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff3f2;color:#162f42;font:16px/1.45 system-ui}main{margin:auto;max-width:1220px;padding:2.5vw}h1{font:500 clamp(30px,4.6vw,58px)/1.07 Georgia;margin:16px 0}header,nav,.controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px}header{justify-content:space-between;color:#08776e;letter-spacing:2px;font:bold 13px monospace}nav{margin:22px 0}label{font-size:14px}button,select,input{border:1px solid #aec2c4;border-radius:5px;padding:9px;font:inherit;background:white;color:inherit;max-width:100%}button,select{cursor:pointer}button:hover,button.active{color:white;background:#15475b}section{padding:2%;background:white;border:1px solid #d5e1df;border-radius:9px}svg{display:block;width:100%;height:auto}svg [data-k]{cursor:pointer}svg [data-k]:hover{stroke:#ac451f;stroke-width:2px}.plate{overflow:auto;margin:14px 0}.plate svg{min-width:760px}p{max-width:87ch}#info{padding:14px;border-left:4px solid #09857e;background:#edf6f5;min-height:3em}footer{font-size:14px;color:#466372;margin:15px 0}summary{cursor:pointer}#audit{font:14px monospace}table{border-collapse:collapse}td,th{padding:5px;border-bottom:1px solid #ddd;text-align:left}a{color:#007069}
+</style><main><header>OBELISK &nbsp; / &nbsp; PAPER FRONTIER 18 <span>RANK 8 &nbsp; · &nbsp; EXACT DISCRETE DATA</span></header>
+<h1>How rigid is a real four-dimensional controller?</h1><p>Every ordinary edge carries enough comparisons to fix its transport up to sign. Explore why the local answer still leaves a global question.</p>
+<nav><button>01 · Local rank</button><button>02 · Angle gap</button><button>03 · Cube parity</button></nav>
+<section><div class=controls id=tools></div><div class=plate id=plate></div><div id=info aria-live=polite></div><p id=guide></p>
+<div class=controls><button id=save>Download SVG</button><button id=csv>Export data</button><button id=run>Check every coloring</button><span id=audit></span></div></section>
+<footer>Exact finite data and an illustrative rotation bound. Dimension four remains open for unrestricted real actions. No physical observation is inferred.</footer>
+<script>
+const $=id=>document.getElementById(id),d=DATASET,W=CUBEDATA
+let html="",m=0,data=[],i=0,deg=22.5,yaw=30,wi=0,drop=0
+const ink='#152f42',sea='#00776e',rust='#bc4824',muted='#4e6876',blue='#345daa',thin='#d8e4e6'
+const dot=(x,y)=>{let v=x&y;v^=v>>4;v^=v>>2;return (v^(v>>1))&1}
+const range=n=>Array.from({length:n},(_,i)=>i),bits=(v,n=3)=>v.toString(2).padStart(n,'0')
+function text(x,y,v,n=18,c=ink,w=400,a='start',font='DejaVu Sans'){html+='<text x="'+x+'" y="'+y+'" fill="'+c+'" font-family="'+font+'" font-size="'+n+'" font-weight="'+w+'" text-anchor="'+a+'">'+v+'</text>'}
+function box(x,y,w,h,fill,id='',r=2){html+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'" '+(id===''?'':'data-k="'+id+'"')+'/>'}
+function line(x,y,u,v,c=thin,w=1){html+='<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'"/>'}
+function sel(id,title,choices,i){return '<label>'+title+' <select id="'+id+'">'+choices.map((x,l)=>'<option value="'+l+'" '+(i===l?'selected':'')+'>'+x+'</option>').join('')+'</select></label>'}
+function bind(id,fn){$(id).onchange=e=>{fn(+e.target.value);draw()}}
+function start(n,title,tag){html='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 610" role="img" aria-label="'+title+'">';box(0,0,1100,610,'white');text(20,29,'OBELISK   /   18.'+n,14,sea,700);text(1080,29,tag,14,muted,600,'end');text(20,73,title,30,ink,700);line(20,94,1080,94)}
+function save(v,type,ext){let link=document.createElement('a'),u=URL.createObjectURL(new Blob([v],{type}));link.href=u;link.download=['Frames','Rotation','Cubes'][m]+ext;link.click();setTimeout(()=>URL.revokeObjectURL(u),1200)}
+$('save').onclick=()=>save(html+'</svg>','image/svg+xml','.svg')
+$('csv').onclick=()=>save(data.map(x=>x.join(',')).join('\n'),'text/csv','.csv')
+let adj=d.triangles.map(()=>new Set)
+for(let [a,b] of d.pairs){adj[a].add(b);adj[b].add(a)}
+const palette=[sea,blue,rust,'#8066ae']
+function test(){
+ let n=0
+ d.carry.forEach((u,i)=>{let c=d.colors[i];if(c.length!==u.length)n++
+ u.forEach((x,j)=>{for(let l=0;l<j;l++)if(c[j]===c[l]&&adj[x].has(u[l]))n++})})
+ for(let [a,b] of d.pairs)if(d.globalColor[a]===d.globalColor[b])n++
+ $('audit').textContent='2,520 edge lists + 4,170 pairs · '+n+' conflicts'
+ return n
+}
+$('run').onclick=test
+function local(){
+ $('tools').innerHTML=sel('pick','Transition',d.edges.map(([x,y,n],j)=>j+'   ·   '+x+' → '+y+'   ('+n+' loops)'),i)
+ bind('pick',v=>i=v)
+ let [x,y,n,p,h]=d.edges[i],c=d.colors[i],u=d.carry[i]
+ start(1,'Transport from '+x+' to '+y,'ACTOR '+(x^y)+'    /    EDGE '+i+' OF 0–2519')
+ let order=range(n).sort((a,b)=>c[a]-c[b]),step=413/(n||1)
+ text(36,130,'Linked loop pairs',18,ink,700)
+ box(36,157,413,413,'#eef3f5')
+ data=[['loop','actor1','actor2','actor3','color']]
+ order.forEach((j,l)=>{
+    data.push([u[j],...d.triangles[u[j]],c[j]])
+    box(36+l*step,144,step,10,palette[c[j]],'',0)
+    box(23,157+l*step,10,step,palette[c[j]],'',0)
+    order.forEach((k,r)=>{if(adj[u[j]].has(u[k]))box(36+step*r,157+step*l,step,step,palette[c[j]],l,0)})
+ })
+ text(36,598,'Sorted by color. Diagonal blocks are empty.',14,muted)
+ text(512,133,h?'Exactly four dimensions':n?'Recovered by a square':'Unconstrained by squares',24,h?sea:rust,700)
+ text(512,172,n+' carried loops     ·     '+p+' linked pairs',19)
+ text(512,202,h?h+' nodes exclude three-dimensional lines':'This edge is excluded from the frame test.',16,muted)
+ text(512,252,'Population of all 2,520 edges',18,ink,700)
+ let counts=range(140).map(k=>d.edges.filter(e=>e[2]===k).length)
+ for(let k of range(140))if(counts[k])box(522+3.82*k,496-counts[k]*.32,3.6,counts[k]*.32,k===n?rust:sea,'',0)
+ for(let k of [0,200,400,600]){line(515,496-.32*k,1060,496-.32*k);text(510,500-.32*k,k,12,muted,500,'end')}
+ for(let k of [0,30,60,90,120])text(524+3.82*k,516,k,13,muted,500,'middle')
+ text(790,549,'Carried loops per edge',15,muted,500,'middle')
+ text(512,586,'Selected count occurs on '+counts[n]+' edges.',16,rust,600)
+ $('info').textContent=h?'The matrix is an exact four-color certificate. Select a colored cell to inspect a row.':'The ten edges between residual grades have separate rules.'
+ $('guide').textContent='A linked pair demands anticommuting loop actions. The coloring solves those local tests. A controller must also transport the same actions consistently across grades.'
+ $('plate').onclick=e=>{let v=e.target.dataset.k;if(v!==undefined){let l=order[v];$('info').textContent='Triangle '+u[l]+' uses actors '+d.triangles[u[l]].join(', ')+' and color '+c[l]+'.'}}
+}
+function rot(){
+ $('tools').innerHTML=sel('angle','Error per side',range(61).map(v=>v/2+'°'),2*deg)+sel('yaw','View',range(72).map(v=>5*v+'°'),Math.floor(yaw/5))
+ bind('angle',v=>deg=v/2);bind('yaw',v=>yaw=5*v)
+ start(2,'When rounding can change a square','SO(3)    /    FOUR SIDES   ×   '+deg+'°')
+ const rad=Math.PI/180
+ let point=([x,y,z])=>[266+203*(x*Math.cos(yaw*rad)-y*Math.sin(yaw*rad)),370+93*(x*Math.sin(yaw*rad)+y*Math.cos(yaw*rad))-178*z]
+ function frame(a,c,w){
+    for(let b of [a,a+90]){let v=point([Math.cos(rad*b),Math.sin(rad*b),0]);line(266,370,...v,c,w)}
+ }
+ html+='<ellipse cx="266" cy="370" rx="203" ry="93" fill="#eff4f6" stroke="'+thin+'"/>'
+ line(266,502,266,192,ink,3)
+ for(let j of [1,2,3])frame(j*deg,'#9fb0bc',3)
+ frame(0,sea,7);frame(4*deg,rust,4)
+ text(38,141,'Rotation about one axis',19,ink,700)
+ text(38,533,'Initial frame',17,sea,700);text(214,533,'After four errors',17,rust,700)
+ text(38,573,'A quarter turn exchanges two axis lines.',15,muted)
+ let x=n=>587+n*14,y=n=>485-n*2.5
+ for(let n of [0,30,60,90,120]){line(x(0),y(n),x(30),y(n));text(572,y(n)+5,n+'°',14,muted,500,'end')}
+ for(let n of [0,10,20,30])text(x(n),511,n+'°',14,muted,500,'middle')
+ line(x(0),y(0),x(30),y(120),sea,4);line(x(0),y(90),x(30),y(90),rust,2)
+ line(x(deg),y(0),x(deg),y(4*deg),ink,2);box(x(deg)-6,y(4*deg)-6,12,12,ink,'',6)
+ text(535,141,'Total angular error ≤ '+4*deg+'°',20,ink,700)
+ text(1010,y(90)-9,'90°',14,rust,600,'end');text(800,546,'Maximum error on one side',15,muted,500,'middle')
+ text(535,585,deg<22.5?'A change of permutation is excluded.':'The strict rounding guarantee has ended.',17,deg<22.5?sea:rust,700)
+ $('info').textContent='Four equal errors about a common axis attain the sum bound. At 22.5° each, their product is exactly a quarter turn.'
+ $('guide').textContent='This is the sharp threshold for rounding a square in isolation. Whether any full four-dimensional solution attains it remains open.'
+ data=[['step','angle_degrees'],...range(5).map(j=>[j,j*deg])]
+}
+function cubes(){
+ $('tools').innerHTML=sel('pick','Cube',W.map(([t,a,b,c],i)=>i+' · '+t+' / '+[a,b,c].join(', ')),wi)+sel('off','Certificate',['Keep all','Drop selected'],drop)
+ bind('pick',v=>wi=v);bind('off',v=>drop=v)
+ let [t,a,b,c,z,F]=W[wi],totals={},par=0
+ start(3,'A parity contradiction in 460 cubes','GRADE '+t+'    /    ACTORS '+[a,b,c].join(' · '))
+ data=[['cube','origin','a','b','c','transport_parity','included']]
+ W.forEach(([v,i,j,k,r,f],l)=>{
+    let keep=l!==wi||!drop
+    if(keep){par^=r;f.forEach(q=>totals[q]=1^(totals[q]||0))}
+    data.push([l,v,i,j,k,r,+keep])
+    box(25+20*(l%23),158+20*Math.floor(l/23),18,18,l===wi?'#ecab38':r?sea:thin,l)
+ })
+ text(25,134,'One cell per cube',19,ink,700)
+ text(25,586,'Teal  1      Gray  0      Gold  selected',15,muted)
+ let v=range(8).map(j=>[636+219*(j&1)+114*(j>>2),286+189*(j>>1&1)-91*(j>>2)])
+ v.forEach(([x,y],j)=>{for(let k of [1,2,4])if(!(j&k))line(x,y,...v[j^k],k===1?sea:k===2?blue:rust,4)})
+ v.forEach(([x,y],j)=>{box(x-27,y-16,54,32,ink,'',5);text(x,y+6,t^(j&1?a:0)^(j&2?b:0)^(j&4?c:0),16,'white',600,'middle')})
+ text(560,134,'Eight grades in cube '+wi,19,ink,700)
+ text(560,545,Object.values(totals).reduce((a,b)=>a+b,0)+' odd face counts     /     right side '+par,20,drop?rust:sea,700)
+ text(560,581,'Selected cube contributes '+z+' to the parity.',15,muted)
+ $('info').textContent=drop?'The six faces of the missing cube are exposed.':'All 1,296 face variables cancel. The nonzero orientation character requires 0 = 1.'
+ $('guide').textContent='Select any cube or remove it. Each face uses its lowest grade as its reference corner. The parity counts the required changes of orientation relative to that convention.'
+ $('plate').onclick=e=>{if(e.target.dataset.k!==undefined){wi=+e.target.dataset.k;draw()}}
+}
+function draw(){
+ document.querySelectorAll('nav button').forEach((b,j)=>{b.classList.toggle('active',j===m);b.onclick=()=>{m=j;draw()}})
+ $('plate').onclick=null;[local,rot,cubes][m]();$('plate').innerHTML=html+'</svg>'
+}
+draw()
+</script></html>
