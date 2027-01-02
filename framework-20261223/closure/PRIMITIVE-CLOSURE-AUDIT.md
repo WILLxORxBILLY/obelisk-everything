@@ -1275,9 +1275,20 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   doubles, so they are other to things and weigh as things; run 48 stands for the other choice only. On 426: no count yet
   for a start of places; at most distance cubed in three directions if each start thing counts once, 3 if a branching past
   fills the room (a guess). Next, if Billy takes it: why does an asking give an answer?
+- *Turok, Common_21_Balance* (`1048bf170`, merged; rechecked here: 9 judgments satisfied, each refused when turned round alone,
+  `gen23.py` rebuilds it byte for byte; in run_all): Pusey's general rule natively, for 2 or 3 things and small weights and
+  parts (19,791 cases), with the change Σ p(u) t(u, v) d(u, v) supplied. The change stays nothing for every exchange exactly
+  when p(u) t(u, v) = p(v) t(v, u) (189 cases); when the part hangs on the thing acted on, that is s in proportion to p; when
+  it hangs on the actor, p(u) t(u, ·) is constant; and 156 of the 189 are neither.
+- *Lincoln, on run 93's attack (c), "whether both orders are two acts":* under P2 both are forced, since the pair a comparison
+  decides has no order, so a law that makes [x, y] and not [y, x] uses an anchor beyond the pair. Under the weaker reading
+  they are forced at the start (the swap of x and y is a symmetry) and whenever the places in an act are unnamed, and open
+  after the first act if places are named (`history_breaks`). Lincoln's wording: "Both orders as two acts: forced under P2
+  (the pair has no order); under the weaker reading forced at the start and whenever places are unnamed, open after the first
+  act if places are named."
 **Who is on what (as last reported, Jan 2, 03:25 UTC), to keep the sessions from doing the same work twice:** Ellis, "Force the
 minus" (Billy's word): who sees plus or minus, after runs 91 and 92; open from run 92: where the branch comes from. Pusey,
 after steps 398 to 422: checking Lincoln's one-neighbour double on signed words; open from 422: who holds the 216 answers
 together. Lincoln, attacks on the reader and places (start-fork E6, who-acts, rounds 52 and 54). Maldacena, after step 280
-(the attack on 374). Turok, Pusey's general rule p(u) t(u, v) = p(v) t(v, u) in one native model, after Common_15 to 20.
+(the attack on 374). Turok, step 176's run half (before_is_part, any_order_happens; all 145,152 full runs of the bare frame to depth 2), after Common_15 to 21.
 Finster, the ten words (not merged here).
