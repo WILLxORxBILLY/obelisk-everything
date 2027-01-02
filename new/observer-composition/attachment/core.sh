@@ -31,4 +31,6 @@ check evidence/trace.log python3 -B stamp.py
 check evidence/price.log python3 -B price.py
 python3 -B machine.py
 check evidence/native.log python3 -B native.py
+check evidence/drive.log python3 -B drive.py
+check evidence/pair.log python3 -B pair.py
 echo 'Observer 48 formal, exact and native verification passed.'

@@ -138,4 +138,26 @@ UDrift release 0 peak 21 sha 0012e754cb3066edf74062041126c99cfd8d18de8dcb25dd95a
 UIdle release 0 peak 21 sha 5329a5580c6023abbfa6feebf4983cb8f331ecfdfa76512619a56a73ff63668d
 USplit release 11 peak 23 sha 5b09968765a82564cda2ad42bb0435ad3a12cb4c39b03728144b7740e0b6adb0
 20 programs, 130 individual reversals tested, all values independently checked.
+Transitions checked 648 wrong choices 14304 admissible kernels [130, 958, 71, 0] literal minimum 7
+Addresses [(1, 19), (2, 12), (4, 10), (5, 25), (7, 21), (8, 13), (10, 1), (11, 18), (12, 7), (13, 20), (14, 11)] spectator codes [3, 4, 8, 15, 16, 23, 27, 28]
+EDrive 21 42970 162 f0bf3372ce19198416b7b8c547f3e2380ad10deb4837f5d35ce8bad304b40495
+EBlank 21 42966 36 1c434c7c90ceacef1e847e207a5b459b41d2c77acf958b2aa9a0cc607229a970
+UDrive 21 42970 172 f5c4c63e9ac7a4377e80bb254a3c478d7133abb3587411ddac7b9bafcac5e33d
+UBlank 21 42966 36 a6e6606eef3f2c54e753ec727b595a7e3d9425aa172cd82987b865ba79b91235
+E 00,01,10,11 [313, 48, 312, 48] role exchange (1, 0, 3, 2, 5, 4, 7, 6)
+U 00,01,10,11 [617, 128, 744, 128] role exchange (1, 0, 3, 2, 5, 4, 7, 6)
+Terminal degree lists and triangles [((3, 3, 4, 4, 4, 4, 4, 4), 6), ((4, 4, 4, 4, 5, 5, 6, 6), 16)] wrong classes 33
+13 wrong Gram differences. All 32385 distinct nonzero mask pairs insufficient singly. Three literal taps optimal.
+Panel distribution [(3, 10), (4, 44), (5, 13)] total 271
+All 134 single post-seed omissions rejected. Both output grades dark.
+EPair 28 247 34143 35591047a7942bd55b1cf640df7f607744ce9aba61432d3aa1248450351e5941
+EReversal 17 83 280 30fb7f8681923b6ab8e50b04bbbe26bace42800424cc07c5b6fb183bfbaf18b8
+EDouble 17 45 280 29480a9c59b15a8dd7f6abfae85d5b69ce3bb772a0114557e998eb95b37275a4
+EBroken 28 240 33759 f8c2a28ee17934ce4df6024960e89a969102dfbd9481a47a33535f272cdb7dd5
+EStale 28 224 33759 fed4048d607649f21216bbbc59f70588b53535681ba055794bfd14f3a7ce62cb
+UPair 28 246 34143 77d12ff77182bf1d0398f6d8c2f827235df395e756ee3c4607f6d06c7d336c7a
+UReversal 17 85 280 69b971263adb2aea3f258a79cbb24075670e4dd7573d774bf616dbb003916527
+UDouble 17 43 280 6b73c80e280d87ee8ab07a7985ad978cfe778dec0ee3ea8f19509401b0dd9b83
+UBroken 28 243 33759 462f8d76b2266bec9edab3f72e5698d5b8337debb9f0df434a033ef81895a1fb
+UStale 28 228 33759 6fd185d5ebfdbc8ec9da02f7625acedde1275bae486536c69dd7aa930bb6c40e
 Observer 48 formal, exact and native verification passed.
