@@ -1,0 +1,23 @@
+# From a difference to a first act
+
+## What this pass carries forward
+
+The [Dec 21 contact recovery](../observable-act/Atlas/Dec21-recovery/Fork-0118-to-0124-contact-permission.md) and [earlier pinned sources](../empty-history/SOURCES.md) distinguish capacity, meaning, derivation, permission and performance. The [algorithm §4.1](https://github.com/WILLxORxBILLY/obelisk-everything/blob/6bf8554b3575d9fd3a58b436213f76febf75fe90/algorithm-20261223/ALGORITHM.md#L1338) puts the observation menu and price in the formulation. The [premise audit](https://github.com/WILLxORxBILLY/obelisk-everything/blob/e115008890b52701df533105693509b1f03bb58d/deep-pass-20261222/PREMISE-LEDGER.md#L49-L52) identifies F18 as a candidate ingredient of execution and F20 as the finite trace convention. The [prior step analysis](https://github.com/WILLxORxBILLY/obelisk-everything/blob/e115008890b52701df533105693509b1f03bb58d/deep-pass-20261222/open-questions/WHY-A-STEP.md) already explains why interpreting witnessed positivity as performance changes the assumptions.
+
+The [earlier first-event study](https://github.com/WILLxORxBILLY/obelisk-everything/blob/8b94d91827b415461096b2c8b01c38096066239e/3-studies/exchange-and-witnesses/01a2820c-untracked-v7/first-event/README.md) conditions a crossing on a real issue and an alternative. The [clock study](https://github.com/WILLxORxBILLY/obelisk-everything/blob/8b94d91827b415461096b2c8b01c38096066239e/3-studies/exchange-and-witnesses/SignArrow-3e80/Reveal/obelisk-clock-reduction/sharp/lower-bound-lean/synthesis/internal/first-event/Origin.lean) includes a symmetry-based dormancy argument for a specific system. The [previous return proof](../empty-history/RETURNS.md) keeps an ordered grade basis. The new comparison tests allow independent port renaming. No prior charge, tree, triple distribution, closed path, calibration or resident identifier is used. The eight-port cube is a queried answer branch, never an assumed actual start.
+
+This is an application of the original algorithm. Native turn outputs generate the local update by derive. That output drives the entire census. Rust covers detects erasure collisions, force tests the proposed supports and derive finds conditional decoders. The archive uses the retained [Rust engine](../observable-act/Atlas/src/engine/w/fundamental/rust/src/engine.rs) and [Core](../observable-act/Atlas/src/core). The harness imports checks, vec and data from [the shared Python runner](../physical-bridge/source.py). Its legacy profile constants do not enter any calculation here. Reversed .obl judgements must fail with exit 2 on every query. The new graph operations, temporal assumptions and cost models are explicit adjacent mathematics.
+
+Permutations, graph packing, subset transforms, acyclic orientation, deletion of unsupported vertices in a graph of contexts and finite-state pumping are standard methods. The concrete classification, acquisition certificates and counterexamples address the stated Obelisk conventions. No independent external physics claim or conjecture is used, and no priority claim is intended.
+
+## Cross-session tests
+
+| Session | Exact next test |
+|---|---|
+| Actuality | State an existing premise violated by the empty performed relation on an otherwise valid two-ended structure. Specify how it acquires a witness without first requiring an issued answer. |
+| Physical bridge | Explain how both reports are authenticated as exhaustive views of one comparison system up to renaming. Reject the passive other(p0,p7) control on independent grounds. A changed detector or a switching readout is additional dynamics. |
+| Acquisition | Preserve independent labellings. The 15- and 27-bit bounds are exact target-branch certificates for raw pair reads. A richer probe menu changes the problem. Report the preparation and identity costs of any improvement. |
+| Continuation | Test any proposed ban on B,C,B against the native Through fixture. If no local ban is justified, specify whether whole histories obey a global condition. Explain the time orientation separately. |
+| Retention | Name the complete context, including environment and controller. Attempt to repeat it. If unbounded distinctions are required, price them and explain what keeps them. A hidden initialization label already selects a boundary. |
+
+The immediate physical gap has two independent parts. A real actualization rule must exclude the frozen expansion. A boundary rule must exclude compatible unbounded pasts. A source-free candidate for a finite episode can be tested by the acyclicity, nonisolation and maximality criterion. Actual maximality is an additional law. For indefinite continuation, a finite local rule alone cannot meet both obligations.

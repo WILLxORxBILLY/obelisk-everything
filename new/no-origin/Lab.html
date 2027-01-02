@@ -1,0 +1,103 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk | Can the first act be seen?</title><style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1080px;padding:30px;color:#e2eae7;background:#091820;font:15px/1.5 system-ui,sans-serif}
+h1{font-size:clamp(30px,4.3vw,52px);line-height:1.06;font-weight:500;letter-spacing:-.045em;margin:19px 0 12px}
+h2{font-size:19px;font-weight:550;margin:4px 0 10px}p{color:#afc8d3;margin:4px 0 14px}header,.bar{display:flex;gap:9px;align-items:center;flex-wrap:wrap}header{padding-bottom:11px;border-bottom:1px solid #374955;justify-content:space-between}
+small,.k{font:12px/1.55 ui-monospace,monospace;letter-spacing:.04em;color:#90aeba}.k,b{color:#79e3ca}em{font-style:normal;color:#ffc386}
+section,article{background:#102532;border:1px solid #334f5d;border-radius:13px;padding:16px;min-width:0}
+section,.grid{margin:14px 0}.grid{display:grid;grid-template-columns:1fr 1fr .9fr;gap:12px}
+button,select{background:#19394a;color:#ecf4f4;border:1px solid #456170;padding:9px;border-radius:6px;cursor:pointer;font:14px system-ui;max-width:100%}
+button:hover,button:focus-visible,select:focus-visible{outline:2px solid #99efe4}
+button[aria-pressed=true]{background:#97e3d6;color:#132931;border-color:transparent}button:disabled{opacity:.45}
+.matrix{display:grid;grid-template-columns:repeat(9,1fr);gap:3px;margin:8px auto;max-width:305px;align-items:center;text-align:center}
+.matrix button,.matrix span{font:13px monospace;padding:0;border:0;aspect-ratio:1;display:grid;place-items:center;border-radius:4px}
+.matrix span{color:#9bbbc7}.matrix button.zero{background:#68d1bb;color:#123137}.matrix button.one{background:#ffbd79;color:#402712}.matrix button{background:#1d3b4a;color:#638390}
+.num{font:500 33px ui-monospace,monospace;display:block;margin:4px 0 12px;color:#ffc586}
+#why{font-size:14px}#pattern{overflow-wrap:anywhere;color:#92e5ce}
+.bottom{display:grid;grid-template-columns:1fr 1.6fr;align-items:center;gap:20px}
+svg{display:block;margin:auto;width:100%;max-width:285px}input{accent-color:#77dfc7;min-width:80px;flex:1}#trace{font:14px/2 monospace;overflow-wrap:anywhere;margin:11px 0;color:#a1c0ce}mark{color:#18343a;background:#ffc586;border-radius:4px;padding:3px}
+@media(max-width:820px){body{padding:14px}.grid{grid-template-columns:1fr 1fr}article:last-child{grid-column:1/-1}.bottom{grid-template-columns:1fr}article{padding:10px}.matrix{gap:2px}.matrix button,.matrix span{font-size:11px}small,.k{letter-spacing:0}}@media(max-width:500px){.grid{grid-template-columns:1fr}.matrix{max-width:280px}button{font-size:13px}}
+</style>
+<header><span class="k">OBELISK &nbsp; / &nbsp; OBSERVABLE ACT</span><small>EXACT REPLAY &nbsp; 01 – 08 PORTS</small></header>
+<h1>Can the first act be seen?</h1>
+<p>Two comparison tables. No matching names. Choose what to read, then test every possible alignment of their eight ports.</p>
+<div class="bar" id="menu"></div>
+<div class="grid">
+<article><span class="k">01 &nbsp; EARLIER CHART</span><div class="matrix" id="left"></div><small id="n0"></small></article>
+<article><span class="k">02 &nbsp; LATER CHART</span><div class="matrix" id="right"></div><small id="n1"></small></article>
+<article><span class="k">03 &nbsp; FROZEN TEST</span><div class="num" id="score"></div><small>COMPATIBLE ALIGNMENTS / 40,320</small><h2 id="verdict" aria-live="polite"></h2><p id="why"></p><small id="pattern"></small></article>
+</div>
+<p>Click a cell to toggle a pair. <b>0</b> means no contact, <em>1</em> means contact, and · hides a reading. Diagonal entries are silent. Each symmetric pair costs one bit.</p>
+<section>
+<div class="bar"><label for="model">Readout contract</label><select id="model"><option value="same">Whole table up to renaming</option><option value="passive">Derived profiles allowed</option></select></div>
+<p id="meaning"></p><small>Only the alignment count is recomputed for custom panels. The two 27-bit presets also have exhaustive single-hit certificates. Both require separate chronology evidence to infer firstness.</small>
+</section>
+<section><div class="bottom"><div><span class="k">04 &nbsp; ANONYMOUS PAST</span><svg viewBox="0 0 280 280" id="chart" role="img" aria-label="Graph at selected cut"></svg><small id="desc"></small></div>
+<div><h2>One permitted return changes the answer</h2>
+<p>Assume an actual outgoing cube hit. All 24 choices lead to the same shape B. Every possible arrival also comes from B.</p>
+<div class="bar"><button id="permit">Allow B → C → B</button><button id="forbid">Forbid that triple</button></div>
+<div id="trace"></div><div class="bar"><button id="back">Earlier</button><input type="range" id="cut" min="0" value="1" max="26" aria-label="Distance backward from B"><button id="fwd">Later</button></div>
+<p id="result"></p><small>Chart names are local. Edges show positive comparisons. Positions are diagram coordinates. Earlier cuts follow the checked cycle indefinitely, with 26 steps shown.</small></div></div></section>
+<small>Finite proof data • 12,346 shapes • 345,688 directed hits • 57 components • no physical initialization supplied</small>
+<script>
+const d={"slot_count":8,"cube":10022,"neighbor":10024,"rows":[224,208,176,112,14,13,11,7],"neighbor_rows":[230,209,177,112,14,13,11,7],"shape_count":1242,"reverse":[10022,10024,6078,5574,3286,3290,1746,1748,1627,1606,1612,1581,1590,1616,1581,1590],"repeat_from":11,"history":{"5574":[224,188,106,22,10,7,5,3],"10022":[224,208,176,112,14,13,11,7],"10024":[230,209,177,112,14,13,11,7],"1606":[146,73,40,22,9,4,2,1],"1612":[154,73,40,23,9,4,2,1],"1581":[142,69,35,17,8,4,2,1],"1616":[158,77,43,23,9,4,2,1],"1746":[178,85,42,20,11,5,2,1],"1748":[182,85,43,20,11,5,2,1],"3286":[140,112,81,49,14,10,6,1],"1590":[158,69,35,17,9,4,2,1],"3290":[140,116,83,49,14,10,6,1],"1627":[154,85,42,21,11,4,2,1],"6078":[216,184,112,51,15,14,5,3]},"panels":[[27,2022000,266548684],[27,4185720,266482112]]},get=id=>document.getElementById(id),G=[d.rows,d.neighbor_rows],V=G[0].map((_,i)=>i),E=V.flatMap(i=>V.filter(j=>j>i).map(j=>[i,j])),N=(1<<28)-1,
+mask=fun=>E.reduce((m,[i,j],k)=>fun(i,j)?m|(1<<k):m,0), bit=(r,i,j)=>r[i]>>j&1, pop=x=>{let c=0;while(x){x&=x-1;c++}return c}
+const presets=[['Change · 15',mask((i,j)=>(i<4)==(j<4)),mask((i,j)=>[0,1,6].includes(i)&&[0,1,6].includes(j))],...d.panels.map(([c,x,y],i)=>['Departure '+(i?'B':'A')+' · 27',N^x,N^y]),['Full · 56',N,N],['Clear',0,0]]
+const index=V.map(i=>V.map(j=>E.findIndex(([x,y])=>x==Math.min(i,j)&&y==Math.max(i,j))))
+let obs=[],chosen=0
+presets.forEach(([title,x,y],k)=>{let b=document.createElement('button');b.textContent=title;b.onclick=()=>{obs=[x,y];refresh()};get('menu').append(b)})
+function refresh(){
+ chosen=presets.findIndex(([t,x,y])=>x==obs[0]&&y==obs[1])
+ Array.from(get('menu').children).forEach((b,i)=>b.setAttribute('aria-pressed',i==chosen))
+ for(let s=0;s<2;s++){
+  const el=get(s?'right':'left');el.replaceChildren()
+  for(let i=-1;i<8;i++)for(let j=-1;j<8;j++){
+   const active=i>=0&&j>=0&&i!=j,z=document.createElement(active?'button':'span')
+   if(active){
+    const k=index[i][j],on=obs[s]>>k&1,b=bit(G[s],i,j)
+    z.textContent=on?b:'·';z.className=on?(b?'one':'zero'):''
+    z.setAttribute('aria-label',(s?'Later':'Earlier')+' '+i+' and '+j+(on?' read '+b:' hidden'))
+    z.onclick=()=>{obs[s]^=1<<k;refresh();el.children[(i+1)*9+j+1].focus({preventScroll:true})}
+   } else z.textContent=i==j?(i<0?'':'–'):Math.max(i,j)
+   el.append(z)
+  }
+  get('n'+s).textContent=pop(obs[s])+' / 28 pairs read'
+ }
+ let count=0,w=null,p=[]
+ function test(i,used){
+  if(i==8){count++;if(!w)w=p.slice();return}
+  for(let a=0;a<8;a++)if(!(used>>a&1)){
+   let ok=true
+   for(let b=0;b<i;b++)if((obs[1]>>index[i][b]&1)&&(obs[0]>>index[a][p[b]]&1)&&bit(G[1],i,b)!=bit(G[0],a,p[b])){ok=false;break}
+   if(ok){p[i]=a;test(i+1,used|1<<a)}
+  }
+ }
+ test(0,0)
+ get('score').textContent=count.toLocaleString('en-US')
+ get('verdict').textContent=count?'One table still fits':'No common table'
+ get('why').textContent=count?'An unchanged table can contain both partial readings.':chosen>=0&&chosen<=2?'The earlier table is bipartite. The later one contains a triangle.':'All possible renamings conflict on a measured pair.'
+ get('pattern').textContent=w?'Later 0–7 map to earlier '+w.join(' '):obs.map(pop).reduce((a,b)=>a+b)+' raw readings'
+ get('meaning').textContent=get('model').value=='passive'?'Static explanation survives. Substituting other(p0,p7) for p0 reproduces the entire second chart without any resident turn.':count?'These observations leave the frozen explanation open.':'If both charts are actual exhaustive observations up to renaming, their underlying comparison structure changed. A first act still requires a boundary argument.'
+}
+get('model').onchange=refresh
+let allow=true
+function shape(k){if(!k)return d.neighbor;let i=k-1,r=d.repeat_from;return d.reverse[i<r?i:r+(i-r)%(d.reverse.length-2-r)]}
+function draw(){
+ const max=allow?26:1;get('cut').max=max
+ const k=+get('cut').value,t=shape(k),rows=d.history[t]
+ get('back').disabled=k==max;get('fwd').disabled=k==0
+ get('permit').setAttribute('aria-pressed',allow);get('forbid').setAttribute('aria-pressed',!allow)
+ const pos=V.map(i=>[140+110*Math.cos(i*Math.PI/4),140+110*Math.sin(i*Math.PI/4)])
+ let s=''
+ E.forEach(([i,j])=>{if(bit(rows,i,j))s+='<line x1="'+pos[i][0]+'" y1="'+pos[i][1]+'" x2="'+pos[j][0]+'" y2="'+pos[j][1]+'" stroke="#739bae" stroke-width="2"/>'})
+ pos.forEach(([x,y],i)=>s+='<circle cx="'+x+'" cy="'+y+'" r="13" fill="#102532" stroke="#72ddc3" stroke-width="2"/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" fill="#f4f9f8" font-family="monospace">'+i+'</text>')
+ get('chart').innerHTML=s;get('desc').textContent='Shape '+t+' · '+rows.reduce((a,x)=>a+pop(x),0)/2+' hot pairs'
+ let tags=[],hi=Math.min(max,Math.max(k+2,5)),lo=Math.max(0,hi-5)
+ for(let i=hi;i>=lo;i--){let n=shape(i),z=n==d.cube?'C':n==d.neighbor?'B':n;tags.push(i==k?'<mark>'+z+'</mark>':z)}
+ get('trace').innerHTML=(allow?'… → ':'')+tags.join(' → ')+(lo?' → …':'')
+ get('result').textContent=allow?'Beginningless extension exists. The earlier three-shape cycle can repeat without a first hit.':'The given departure has no possible earlier hit. This extra ban is sufficient and is absent from native turn.'
+}
+get('cut').oninput=draw;get('back').onclick=()=>{get('cut').stepUp();draw()};get('fwd').onclick=()=>{get('cut').stepDown();draw()}
+get('permit').onclick=()=>{allow=true;draw()};get('forbid').onclick=()=>{allow=false;get('cut').value=1;draw()}
+get('menu').firstChild.click();draw()
+</script></html>
