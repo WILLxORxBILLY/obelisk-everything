@@ -1,0 +1,16 @@
+model Phase { case [start,once,done] }
+read equalgrade = [0,0,0]
+read refuse = [0,0,1]
+read later = [0,1,1]
+read stage = [later,refuse]
+read last = other(later,refuse)
+read exhausted = change(refuse,later)
+refute covers(equalgrade,refuse)
+refute covers(refuse,later)
+refute covers(later,refuse)
+prove covers([refuse,later],stage)
+prove derive([refuse,later],last)
+prove force(refuse,0,later,"free")
+prove force(refuse,1,last,0)
+prove force(refuse,1,exhausted,1)
+prove force(refuse,2,last,"infeasible")
