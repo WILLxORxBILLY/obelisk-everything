@@ -1,3 +1,9 @@
+# Report 51 · When a return changes the next encounter
+
+[Theorem](../REPORT-51.md) · [First activation](../encounter/First.md) · [Illustrated edition](Obelisk-51.pdf) · [Interactive lab](../encounter/index.html) · [Replay ZIP](obelisk-51-22a68a58.zip) · [Receipt](Receipt-22a68a58.md)
+
+Extract with hidden files and run **bash REPLAY.sh**. See the [evidence map](../encounter/ATLAS.md), [transcript](offline-22a68a58.log) and [print script](Edition-22a68a58.py).
+
 # Report 50 · The sign of an encounter
 
 [Theorem](../REPORT-50.md) · [Joint register](../compulsion/Frames.md) · [Proof edition](Obelisk-50.pdf) · [Lab](../compulsion/index.html) · [Offline ZIP](obelisk-50-c45a7298.zip) · [Receipt](Receipt-c45a7298.md)
