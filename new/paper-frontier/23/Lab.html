@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reversible geometry · Obelisk 23</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142d40;background:#edf2f2;font:16px/1.5 system-ui,sans-serif}main{max-width:1230px;margin:auto;padding:23px 20px}
+header,nav,.row,#tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{justify-content:space-between}b{font:700 12px monospace;letter-spacing:1.5px;color:#07665f}h1{margin:4px 0;font: 500 clamp(30px,4vw,46px)/1.1 Georgia}p{margin:8px 0 16px;max-width:970px}button,select{font:inherit;border:1px solid #b8caca;color:#12354b;background:white;padding:7px 12px;border-radius:5px;cursor:pointer}button[aria-pressed=true]{color:white;background:#16344a;border-color:#16344a}button:hover,select:hover{border-color:#007773}input{accent-color:#056761;width:114px;max-width:100%}label{display:flex;align-items:center;gap:6px}#tools{margin:14px 0;font-size:14px;gap:14px}#plate{background:white;overflow-x:auto;border:1px solid #ccdada;border-radius:8px}svg{display:block;width:100%;min-width:775px;touch-action:pan-x pan-y}#note{border-left:3px solid #008278;padding:2px 12px;margin-top:14px;font-size:15px}summary{cursor:pointer;font-weight:600}footer{margin:24px 0;font-size:13px;color:#496172}a{color:#006365}#mobile{display:none}@media(max-width:790px){main{padding:16px 12px}#mobile{display:block;font-size:13px}nav{display:grid;grid-template-columns:1fr 1fr}button{padding:6px}label{flex-wrap:wrap}#tools{gap:6px}}
+</style>
+<main><header><div><b>OBELISK &nbsp; / &nbsp; PAPER FRONTIER &nbsp; 23</b><h1>Four dimensions under reversal</h1></div><button id="export">Download SVG ↓</button></header>
+<p>Rotate a square fan, try to evade the linked returns and replay the reconstruction from 64 maps.</p>
+<nav></nav><div id="tools"></div><div id="mobile">Swipe across the plate for detail.</div><div id="plate"></div><p id="note"></p>
+<details><summary>Read the experiment contract</summary><p>Every admissible transition must have an inverse. Each commissioned square returns minus the identity on every input. The lower test uses only charge zero. A common eight-dimensional signed action exists on both charges. The tests constrain four-dimensional solutions. Unrestricted existence remains open.</p></details>
+<footer>Offline edition · No network requests · <a href="Symplectic.md">Proof</a> · <a href="Atlas.md">Atlas proof</a> · <a href="README.md">Replay</a></footer>
+</main><script>const D={"pen":[[124,185,197],[84,176,228],[91,134,221],[84,177,229],[62,157,163]],"fans":[[[102,6,33,38,65,70],[9,11,15,19],0],[[6,130,33,70,165,194],[1,2,7,8],0],[[6,133,38,65,165,194],[3,4,6,8],0],[[33,65,6,38,102,70],[0,1,9,11],1],[[33,133,38,102,130,194],[9,10,13,14],0],[[33,165,6,70,130,194],[1,2,12,14],0],[[38,70,6,33,102,65],[0,3,9,15],1],[[38,130,33,102,133,194],[9,10,17,18],0],[[38,165,6,65,133,194],[3,4,16,18],0],[[65,130,70,102,133,165],[19,20,21,22],0],[[65,194,6,38,133,165],[3,6,16,22],0],[[70,133,65,102,130,165],[19,20,23,24],0],[[70,194,6,33,130,165],[1,7,12,24],0],[[102,165,65,70,130,133],[19,21,23,25],0],[[102,194,33,38,133,130],[9,13,17,25],1]],"cs":[{"n":2,"r":[[0,1],[0,3],[2,0]],"hist":[2,1,1],"w":[2,3,1],"L":[[[7,227,228],[103,155,252]],[[32,196,228],[64,188,252]],[[39,155,188],[71,163,228]]],"b":[18,6,6]},{"n":17,"r":[[8,1],[4096,0],[128,0],[2,641],[16,2560],[0,40],[4,16416],[22560,1538],[256,64],[32768,0],[16128,0],[73728,0],[18432,49808],[88096,13826],[896,32262],[49792,12352],[0,16389],[71680,1600],[65536,32266],[49152,12],[63568,0],[49168,1536],[15362,257]],"hist":[32768,49152,24576,6144,4608,6912,1728,1312,968,1452,726,363,69,49,58,52,53,16,16,13,21,8,8],"w":[105206,118490,121143,122776,120231,122773,105177,122805,121525,87781,122314,130778,121271,122778,105203,120565,122777,120311,65242,122781,120247,121319,122807],"L":[[[5,185,188],[42,208,250]],[[29,39,58],[94,142,208]],[[39,91,124],[63,142,177]],[[83,177,226],[124,134,250]],[[34,142,172],[58,91,97]],[[8,208,216],[39,155,188]],[[5,216,221],[42,155,177]],[[29,134,155],[50,208,226]],[[42,94,116],[50,139,185]],[[5,34,39],[97,177,208]],[[39,83,116],[63,134,185]],[[21,39,50],[94,134,216]],[[5,58,63],[124,172,208]],[[21,142,155],[58,216,226]],[[8,116,124],[63,221,226]],[[34,94,124],[58,139,177]],[[8,177,185],[39,221,250]],[[21,42,63],[83,139,216]],[[8,21,29],[94,188,226]],[[8,34,42],[97,188,221]],[[39,139,172],[63,94,97]],[[42,134,172],[50,83,97]],[[91,185,226],[116,142,250]]],"b":[6,6,6,9,6,6,6,9,6,6,6,6,6,9,9,6,6,6,9,6,6,6,9]}],"dims":[[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,2,2,2,2,2,2,2,2,2,2],[2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,2,2,2,2,2,2,2,2,2,2],[2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,2,2,2,2,2,2,2,2,2,2]],"actors":[[96,[55,86],1,[[24,25],[30,31],[56,57],[88,89],[120,121],[126,127],[158,159],[150,151],[152,153],[144,145],[190,191],[182,183],[222,223],[214,215],[254,255],[246,247],[248,249],[240,241]]],[96,[55,239],184,[[6,190],[38,158],[33,153],[57,129],[70,254],[65,249],[15,183],[102,222],[25,161],[47,151],[30,166],[40,144],[121,193],[126,198],[89,225],[79,247],[72,240],[111,215]]],[96,[55,105],62,[[6,56],[24,38],[31,33],[70,120],[65,127],[137,183],[129,191],[88,102],[151,169],[159,161],[144,174],[152,166],[201,247],[193,255],[206,240],[198,248],[215,233],[223,225]]],[96,[55,231],176,[[6,182],[38,150],[33,145],[57,137],[70,246],[65,241],[15,191],[25,169],[102,214],[47,159],[30,174],[40,152],[121,201],[126,206],[79,255],[72,248],[89,233],[111,223]]],[96,[86,239],217,[[6,223],[38,255],[33,248],[70,159],[65,152],[88,129],[102,191],[15,214],[120,161],[47,246],[127,166],[40,241],[24,193],[79,150],[31,198],[72,145],[56,225],[111,182]]],[96,[86,105],95,[[6,89],[38,121],[33,126],[25,70],[30,65],[137,214],[129,222],[57,102],[169,246],[161,254],[174,241],[166,249],[150,201],[158,193],[145,206],[153,198],[182,233],[190,225]]],[96,[86,231],209,[[6,215],[38,247],[33,240],[70,151],[65,144],[88,137],[15,222],[102,183],[120,169],[47,254],[127,174],[40,249],[24,201],[79,158],[31,206],[72,153],[56,233],[111,190]]],[96,[239,105],230,[[15,233],[47,201],[40,206],[79,169],[72,174],[88,190],[57,223],[111,137],[120,158],[25,255],[127,153],[30,248],[24,254],[121,159],[31,249],[126,152],[56,222],[89,191]]],[96,[239,231],104,[[129,233],[161,201],[166,206],[190,214],[169,193],[174,198],[183,223],[158,246],[137,225],[151,255],[153,241],[144,248],[150,254],[145,249],[159,247],[152,240],[182,222],[191,215]]],[96,[105,231],238,[[15,225],[47,193],[40,198],[79,161],[72,166],[88,182],[57,215],[111,129],[120,150],[25,247],[127,145],[30,240],[24,246],[121,151],[31,241],[126,144],[56,214],[89,183]]],[132,[55,86],229,[[18,247],[26,255],[82,183],[115,150],[117,144],[121,156],[51,214],[20,241],[90,191],[123,158],[125,152],[59,222],[28,249],[57,220],[24,253],[30,251],[88,189],[127,154]]],[132,[55,239],92,[[6,90],[33,125],[57,101],[26,70],[165,249],[183,235],[158,194],[130,222],[30,66],[144,204],[37,121],[154,198],[161,253],[189,225],[171,247],[20,72],[47,115],[51,111]]],[132,[55,105],218,[[6,220],[33,251],[70,156],[127,165],[109,183],[101,191],[24,194],[88,130],[74,144],[66,152],[45,247],[37,255],[20,206],[28,198],[115,169],[123,161],[51,233],[59,225]]],[132,[55,231],84,[[6,82],[33,117],[57,109],[18,70],[165,241],[191,235],[150,194],[30,74],[130,214],[152,204],[45,121],[154,206],[169,253],[171,255],[28,72],[47,123],[189,233],[59,111]]],[132,[86,239],61,[[6,59],[28,33],[70,123],[88,101],[152,165],[130,191],[194,255],[214,235],[66,127],[204,241],[24,37],[150,171],[198,251],[220,225],[156,161],[72,117],[82,111],[18,47]]],[132,[86,105],187,[[6,189],[33,154],[70,253],[30,165],[121,194],[109,214],[101,222],[57,130],[74,241],[66,249],[45,150],[37,158],[117,206],[125,198],[18,169],[26,161],[82,233],[90,225]]],[132,[86,231],53,[[6,51],[20,33],[70,115],[88,109],[144,165],[194,247],[222,235],[74,127],[130,183],[204,249],[24,45],[158,171],[206,251],[156,169],[72,125],[26,47],[220,233],[90,111]]],[132,[239,105],2,[[24,26],[88,90],[121,123],[125,127],[169,171],[220,222],[249,251],[57,59],[233,235],[156,158],[28,30],[189,191],[152,154],[204,206],[109,111],[72,74],[253,255],[45,47]]],[132,[239,231],140,[[18,158],[45,161],[82,222],[115,255],[117,249],[90,214],[125,241],[109,225],[74,198],[101,233],[66,206],[51,191],[26,150],[20,152],[59,183],[28,144],[37,169],[123,247]]],[132,[105,231],10,[[18,24],[82,88],[115,121],[117,127],[161,171],[214,220],[241,251],[51,57],[225,235],[150,156],[20,30],[183,189],[144,154],[198,204],[101,111],[66,72],[247,253],[37,47]]],[164,[55,86],197,[[18,215],[26,223],[82,151],[85,144],[115,182],[89,156],[52,241],[51,246],[90,159],[93,152],[123,190],[60,249],[59,254],[25,220],[30,219],[56,253],[127,186],[120,189]]],[164,[55,239],124,[[15,115],[51,79],[52,72],[129,253],[190,194],[171,215],[144,236],[151,235],[189,193],[130,254],[186,198],[133,249],[37,89],[30,98],[25,101],[26,102],[33,93],[38,90]]],[164,[55,105],250,[[33,219],[38,220],[102,156],[120,130],[106,144],[98,152],[56,194],[127,133],[109,151],[101,159],[45,215],[37,223],[51,201],[59,193],[115,137],[123,129],[52,206],[60,198]]],[164,[55,231],116,[[15,123],[59,79],[60,72],[137,253],[182,194],[152,236],[159,235],[189,201],[130,246],[171,223],[186,206],[133,241],[30,106],[25,109],[33,85],[38,82],[45,89],[18,102]]],[164,[86,239],29,[[15,18],[79,82],[72,85],[129,156],[171,182],[194,223],[236,241],[235,246],[193,220],[130,159],[198,219],[133,152],[37,56],[98,127],[101,120],[102,123],[33,60],[38,59]]],[164,[86,105],155,[[18,137],[26,129],[82,201],[85,206],[89,194],[106,241],[109,246],[90,193],[93,198],[98,249],[101,254],[25,130],[45,182],[30,133],[33,186],[38,189],[37,190],[102,253]]],[164,[86,231],21,[[15,26],[79,90],[72,93],[137,156],[194,215],[236,249],[235,254],[201,220],[130,151],[171,190],[206,219],[133,144],[106,127],[109,120],[33,52],[38,51],[45,56],[102,115]]],[164,[239,105],34,[[15,45],[79,109],[72,106],[156,190],[223,253],[206,236],[201,235],[220,254],[159,189],[137,171],[219,249],[152,186],[93,127],[90,120],[30,60],[25,59],[26,56],[89,123]]],[164,[239,231],172,[[18,190],[45,129],[82,254],[85,249],[115,223],[93,241],[90,246],[109,193],[106,198],[98,206],[101,201],[51,159],[26,182],[52,152],[60,144],[59,151],[37,137],[123,215]]],[164,[105,231],42,[[15,37],[79,101],[72,98],[156,182],[215,253],[198,236],[193,235],[220,246],[151,189],[129,171],[219,241],[144,186],[85,127],[82,120],[30,52],[25,51],[18,56],[89,115]]],[131,[55,86],226,[[18,240],[26,248],[85,183],[115,145],[117,151],[126,156],[52,214],[20,246],[93,191],[123,153],[125,159],[60,222],[28,254],[57,219],[31,253],[25,251],[88,186],[120,154]]],[131,[55,239],91,[[6,93],[38,125],[57,98],[26,65],[165,254],[183,236],[153,194],[133,222],[25,66],[151,204],[37,126],[154,193],[166,253],[186,225],[171,240],[20,79],[40,115],[52,111]]],[131,[55,105],221,[[6,219],[38,251],[65,156],[120,165],[106,183],[98,191],[31,194],[88,133],[74,151],[66,159],[45,240],[37,248],[20,201],[28,193],[115,174],[123,166],[52,233],[60,225]]],[131,[55,231],83,[[6,85],[38,117],[57,106],[18,65],[165,246],[191,236],[145,194],[25,74],[133,214],[159,204],[45,126],[154,201],[174,253],[171,248],[28,79],[40,123],[186,233],[60,111]]],[131,[86,239],58,[[6,60],[28,38],[65,123],[88,98],[159,165],[133,191],[194,248],[214,236],[66,120],[204,246],[31,37],[145,171],[193,251],[219,225],[156,166],[79,117],[85,111],[18,40]]],[131,[86,105],188,[[6,186],[38,154],[65,253],[25,165],[126,194],[106,214],[98,222],[57,133],[74,246],[66,254],[45,145],[37,153],[117,201],[125,193],[18,174],[26,166],[85,233],[93,225]]],[131,[86,231],50,[[6,52],[20,38],[65,115],[88,106],[151,165],[194,240],[222,236],[74,120],[133,183],[204,254],[31,45],[153,171],[201,251],[156,174],[79,125],[26,40],[219,233],[93,111]]],[131,[239,105],5,[[25,28],[57,60],[120,125],[123,126],[186,191],[201,204],[248,253],[88,93],[154,159],[233,236],[26,31],[219,222],[153,156],[171,174],[106,111],[40,45],[251,254],[74,79]]],[131,[239,231],139,[[18,153],[45,166],[85,222],[115,248],[117,254],[93,214],[125,246],[106,225],[74,193],[98,233],[66,201],[52,191],[26,145],[20,159],[60,183],[28,151],[37,174],[123,240]]],[131,[105,231],13,[[18,31],[85,88],[115,126],[117,120],[166,171],[214,219],[246,251],[52,57],[225,236],[145,156],[20,25],[183,186],[151,154],[193,204],[98,111],[66,79],[240,253],[37,40]]],[195,[55,86],162,[[20,182],[28,190],[52,150],[51,145],[117,215],[56,154],[85,247],[82,240],[60,158],[59,153],[125,223],[93,255],[90,248],[24,186],[31,189],[89,251],[121,219],[126,220]]],[195,[55,239],27,[[15,20],[47,52],[40,51],[129,154],[165,190],[204,215],[236,247],[235,240],[161,186],[133,158],[166,189],[130,153],[66,89],[98,121],[101,126],[102,125],[70,93],[65,90]]],[195,[55,105],157,[[20,137],[28,129],[52,169],[51,174],[56,165],[106,247],[109,240],[60,161],[59,166],[98,255],[101,248],[24,133],[74,215],[31,130],[70,219],[65,220],[66,223],[102,251]]],[195,[55,231],19,[[15,28],[47,60],[40,59],[137,154],[165,182],[236,255],[235,248],[169,186],[133,150],[204,223],[174,189],[130,145],[106,121],[109,126],[70,85],[65,82],[74,89],[102,117]]],[195,[86,239],122,[[15,117],[47,85],[40,82],[129,251],[182,204],[165,223],[150,236],[145,235],[161,219],[133,255],[166,220],[130,248],[56,66],[24,98],[31,101],[28,102],[60,70],[59,65]]],[195,[86,105],252,[[65,189],[70,186],[102,154],[121,133],[109,145],[101,153],[89,165],[126,130],[106,150],[98,158],[74,182],[66,190],[85,169],[93,161],[117,137],[125,129],[82,174],[90,166]]],[195,[86,231],114,[[15,125],[47,93],[40,90],[137,251],[165,215],[158,236],[153,235],[169,219],[133,247],[190,204],[174,220],[130,240],[24,106],[31,109],[52,70],[51,65],[56,74],[20,102]]],[195,[239,105],69,[[15,74],[47,106],[40,109],[190,251],[154,223],[169,236],[174,235],[158,219],[186,255],[137,204],[153,220],[189,248],[24,93],[31,90],[60,121],[59,126],[56,125],[28,89]]],[195,[239,231],203,[[20,223],[52,255],[51,248],[74,129],[117,190],[60,247],[59,240],[106,161],[85,158],[28,215],[109,166],[82,153],[98,169],[101,174],[93,150],[90,145],[66,137],[125,182]]],[195,[105,231],77,[[15,66],[47,98],[40,101],[182,251],[154,215],[161,236],[166,235],[150,219],[186,247],[129,204],[145,220],[189,240],[24,85],[31,82],[52,121],[51,126],[56,117],[20,89]]]],"waves":[[139,154,97,49,36,12],[315,465,70],[323,467,182,6]]};
+const $=x=>document.querySelector(x),ink='#142f45',sub='#496475',teal='#00776a',amber='#b94821',ice='#e8f1f2',navy='#2d558e',light='#bbcbd1'
+function rect(x,y,w,h,c,r=0){svg+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>'}
+function line(x,y,u,v,c=light,w=1,d=''){svg+='<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>'}
+function dot(x,y,r,c){svg+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
+function txt(x,y,s,n=16,c=ink,b=400,a='start',font='Arial,sans-serif'){svg+='<text x="'+x+'" y="'+y+'" font-family="'+font+'" font-size="'+n+'" font-weight="'+b+'" fill="'+c+'" text-anchor="'+a+'">'+s+'</text>'}
+function label(x,y,s,c=sub){txt(x,y,s,14,c,700)}
+function head(title,caption){txt(35,31,'OBELISK    /    23      +      '+names[mode].toUpperCase(),14,teal,700);txt(35,74,title,35,ink,500,'start','Georgia,serif');txt(35,105,caption,17,sub);line(35,125,1125,125)}
+function note(s){$('#note').textContent=s}
+function select(s,list,n,f){controls+='<label>'+s+'<select onchange="'+f+';draw()">'+list.map((x,i)=>'<option value="'+i+'" '+(i===n?'selected':'')+'>'+x+'</option>').join('')+'</select></label>'}
+function slider(s,k,v,min,max){controls+='<label>'+s+' <input type="range" min="'+min+'" max="'+max+'" value="'+v+'" oninput="'+k+'=+this.value;draw(false)" onchange="draw()"></label>'}
+const names=['01  Square fans','02  Period cuts','03  Mixed bridges','04  Recovery','05  Reuse']
+let mask=0
+function pentagon(){
+ controls+='<label>Flip a reflection '+[0,1,2,3,4].map(i=>'<button aria-pressed="'+!!(mask>>i&1)+'" onclick="mask^=1<<'+i+';draw()">'+String.fromCharCode(65+i)+'</button>').join('')+'</label>'
+ head('Five returns expose a reuse failure','At grade 6 each negative-determinant block is nonscalar. The four commutations force the last two blocks to commute too.')
+ label(35,167,'A     /     TRY TWO REFLECTIONS ON EACH VERTEX')
+ let pts=[0,1,2,3,4].map(i=>[305+198*Math.sin(2*Math.PI*i/5),393-198*Math.cos(2*Math.PI*i/5)])
+ let n=0
+ pts.forEach(([x,y],i)=>{
+ let j=(i+1)%5,[u,v]=pts[j],bad=((mask>>i^mask>>j)&1)!==+(i===4)
+ line(x,y,u,v,bad?amber:teal,4,i===4?'8 5':'')
+ dot((x+u)/2,(y+v)/2,17,bad?amber:teal)
+ mid((x+u)/2,(y+v)/2,bad?'×':'✓',20,'white',700)
+ n+=+bad
+ })
+ pts.forEach(([x,y],i)=>{dot(x,y,29,ink);mid(x,y+6,String.fromCharCode(65+i)+' • '+(mask>>i&1?'Z':'X'),16,'white',600)})
+ label(608,167,'B     /     TRIANGLE ACTORS');label(901,167,'INDEX');label(1025,167,'BLOCK')
+ D.pen.forEach((a,i)=>{
+ rect(598,193+i*54,523,49,ice)
+ txt(620,224+i*54,String.fromCharCode(65+i),17,sub,700)
+ txt(663,224+i*54,a.join('   ⊕   '),18)
+ mid(923,224+i*54,i%2?'X':'Z',18,navy,700)
+ mid(1050,224+i*54,mask>>i&1?'Z':'X',18,teal,700)
+ })
+ txt(610,516,n+' violated relation'+(n===1?'':'s'),24,amber,700)
+ txt(610,566,'Solid edges require commutation.',17)
+ txt(610,595,'The dashed edge requires anticommutation.',17)
+ txt(35,652,'A specific tensor assignment passes every test on four names. Each nonzero charge-zero grade has a five-name obstruction.',15,sub)
+ note('Flip any reflection to move the failure. Even allowing arbitrary negative-determinant real two-by-two blocks cannot repair this assignment. Other assignments are not excluded.')
+ return n
+}
+let svg,controls,mode=0,fid=2,fault=0,yaw=27,tilt=29,kind=1,test=7,val=D.cs[1].w[7],rank=2,pick=12,wave=13
+function mid(x,y,s,n=15,c=ink,b=500){txt(x,y,s,n,c,b,'middle')}
+function fan(){
+ select('Fan',D.fans.map(([v],j)=>(j+1)+' · pole '+v[0]),fid,'fid=+this.value')
+ slider('Turn','yaw',yaw,0,360);slider('Pitch','tilt',tilt,-75,75)
+ select('Test',['All 15','Remove selected'],fault,'fault=+this.value')
+ head('The triangle signs cancel in pairs','Each row uses four triangles around an equator. The last column includes the orientation correction.')
+ label(35,163,'A     /     FAN '+(fid+1)+'   •   GRADE IDs')
+ let [v,idx,r]=D.fans[fid],a=yaw*Math.PI/180,b=tilt*Math.PI/180
+ let p=[[0,0,1],[0,0,-1],...[0,1,2,3].map(j=>[Math.cos(a+j*Math.PI/2),Math.sin(a+j*Math.PI/2),0])].map(([x,y,z])=>[239+185*x,374-185*(z*Math.cos(b)-y*Math.sin(b)),y*Math.cos(b)+z*Math.sin(b)])
+ for(let j=2;j<6;j++){
+ let h=j===5?2:j+1
+ line(...p[1].slice(0,2),...p[j].slice(0,2),light,2,'5 5')
+ svg+='<polygon points="'+[0,j,h].map(q=>p[q].slice(0,2).join(',')).join(' ')+'" fill="'+teal+'" opacity=".10"/>'
+ }
+ for(let j=2;j<6;j++){
+ let h=j===5?2:j+1
+ line(...p[0].slice(0,2),...p[j].slice(0,2),teal,2)
+ line(...p[j].slice(0,2),...p[h].slice(0,2),amber,4)
+ }
+ ;[0,1,2,3,4,5].sort((i,j)=>p[i][2]-p[j][2]).forEach(j=>{let [x,y]=p[j];dot(x,y,19,j===0?teal:j===1?sub:ink);mid(x,y+5,v[j],14,'white',700)})
+ mid(235,604,'Equator   '+[...v.slice(2),v[2]].join(' → '),16,amber,600)
+ label(486,163,'B     /     TRIANGLE   1 – 30');label(1090,163,'RHS')
+ let xor=Array(31).fill(0)
+ D.fans.forEach((f,i)=>{
+ let y=190+23*i
+ if(i===fid)rect(455,y-12,668,23,ice)
+ mid(474,y+5,i+1,13,i===fid?teal:sub)
+ for(let j=0;j<31;j++){
+ let x=499+19.4*j+(j===30?21:0),z=j===30?f[2]:+f[1].includes(j),off=i===fid&&fault
+ if(!off)xor[j]^=z
+ if(j===30)mid(x,y+5,z,15,off?light:amber,700)
+ else rect(x-7,y-7,14,14,z?(off?light:i===fid?teal:navy):'#eff3f5',2)
+ }
+ })
+ line(458,537,1123,537);mid(474,563,'Σ',17)
+ xor.forEach((z,j)=>mid(499+j*19.4+(j===30?21:0),563,z,14,z?amber:sub,700))
+ let n=xor.slice(0,30).reduce((a,b)=>a+b)
+ txt(475,611,n?n+' triangle signs left unpaired':'Contradiction     0 = 1   mod 2',22,n?sub:amber,700)
+ txt(35,652,'Octahedral incidence only. The coordinates used for drawing provide no metric on the controller.',15,sub)
+ note('Turn the octahedron to see the opposite pole. Removing any selected row breaks this dependence. The orientation argument uses real determinant-one transport on the plane.')
+ return n
+}
+function parity(x){let n=0;while(x){x&=x-1;n^=1}return n}
+function links(){
+ let d=D.cs[kind]
+ select('Vanishing periods',['Core','Residual'],kind,'kind=+this.value;test=0;val=D.cs[kind].w[0]')
+ select('Single failure',d.w.map((x,i)=>'Link '+(i+1)),test,'test=+this.value;val=D.cs[kind].w[test]')
+ controls+='<label>Flip bit '+Array.from({length:d.n},(_,i)=>'<button aria-label="bit '+i+'" aria-pressed="'+!!(val>>i&1)+'" onclick="val^=1<<'+i+';draw()">'+(val>>i&1)+'</button>').join('')+'</label>'
+ head('A pair of zero periods is unavoidable','Bars count assignments by their first failed link, in list order. The dots evaluate your current assignment.')
+ label(36,164,'A     /     ALL '+(1<<d.n).toLocaleString('en-US')+' ASSIGNMENTS   •   LOG₂ (1 + COUNT)')
+ let n=0,bad=[]
+ d.r.forEach(([a,b],i)=>{
+ let x=59+i*(kind?29:152),h=300*Math.log2(1+d.hist[i])/d.n,u=parity(a&val),v=parity(b&val)
+ if(!(u||v)){bad.push(i+1);n++}
+ if(i===test)rect(x-13,181,26,403,ice)
+ rect(x-9,492-h,18,h,i===test?teal:navy,2);mid(x,511,i+1,12)
+ dot(x,538,8,u?teal:light);dot(x,562,8,v?teal:light)
+ if(!u&&!v)rect(x-10,579,20,5,amber)
+ })
+ label(35,622,'LINK INDEX     /     UPPER AND LOWER PERIODS     •     GREEN = ONE')
+ let j=test
+ rect(756,154,367,465,'#f1f6f7',6)
+ label(781,191,'B     /     LINK '+(j+1)+'   •   GRADE '+d.b[j])
+ d.L[j].forEach((a,i)=>{txt(781,237+42*i,a.join('    ⊕    '),21,ink);mid(1078,237+42*i,parity(d.r[j][i]&val),22,teal,700)})
+ txt(781,334,d.hist[j]+' first failures',19,navy,600)
+ txt(781,373,'Witness integer   '+d.w[j],16,sub)
+ txt(781,403,'Current integer    '+val,16,sub)
+ line(781,429,1095,429)
+ txt(781,474,n+' failed link'+(n===1?'':'s'),27,amber,700)
+ for(let k=0;k<n;k+=9)txt(781,510+k*3,bad.slice(k,k+9).join('   '),15,amber)
+ note('Choose a link to load an assignment failing only that clause. The independent bits run from low to high. Flipping them tests the obstruction in the reduced system. These assignments need not extend to controllers.')
+ return n
+}
+function bridges(){
+ let choices=['0, 1','1, 0','1, 1','1, 2','2, 1']
+ select('Product ranks',choices,rank,'rank=+this.value')
+ select('Mixed actor',D.actors.map(a=>a[2]),pick,'pick=+this.value')
+ head('Fifty linear tests before nonlinear gluing','Each cell is a real kernel dimension for one specific product. A zero rules out every invertible extension of that product.')
+ label(35,167,'A     /     CORE LETTER  ×  RESIDUAL PAIR     •     RANKS  ('+choices[rank]+')')
+ let dims=D.dims[rank]
+ dims.forEach((n,j)=>{
+ let x=91+(j%10)*59,y=229+Math.floor(j/10)*58
+ if(j<10)mid(x+25,212,D.actors[j][1].join('/'),12,sub)
+ if(j%10===0)mid(54,y+33,D.actors[j][0],16)
+ if(j===pick)rect(x-4,y-4,58,58,ink,5)
+ rect(x,y,50,50,n===0?amber:n===2?teal:navy,4)
+ mid(x+25,y+32,n,20,'white',700)
+ })
+ ;[0,2,4].forEach((n,i)=>{dot(57+208*i,562,7,[amber,teal,navy][i]);txt(73+208*i,568,dims.filter(x=>x===n).length+' of dimension '+n,16)})
+ let [i,p,x,edges]=D.actors[pick]
+ label(732,167,'B     /     ACTOR   '+x+'   •   18 GRADE PAIRS')
+ txt(732,213,[i,...p].join(' ⊕ ')+' = '+x,23,ink,600)
+ edges.forEach(([a,b],j)=>{let X=732+191*(j%2),Y=245+35*Math.floor(j/2);rect(X,Y,173,31,j?ice:ink,3);mid(X+86,Y+21,a+'   ↔   '+b,16,j?ink:'white')})
+ txt(35,633,dims.includes(0)?'This product fails before the sign test.':'An invertible choice reached the sign test and failed. Other choices remain open.',19,amber,600)
+ note('The first pair is the seed. Square relations carry it to the other seventeen. The displayed rank pair identifies an example from checkpoint 18. It does not fix the matrices uniquely.')
+ return dims[pick]
+}
+function recovery(){
+ slider('Completed waves','wave',wave,0,13)
+ let a=D.waves.flat(),n=198
+ head('Recovering the active maps','Tree frames and seeds are counted from the start. Each wave uses only earlier data and one signed square per new edge.')
+ label(36,171,'A     /     NEW EDGES PER WAVE');label(790,171,'B     /     MAPS KNOWN')
+ let color=i=>i<6?teal:i<9?navy:amber
+ a.forEach((z,i)=>{
+ let x=46+54*i,h=.7*z
+ rect(x,542-h,44,h,i<wave?color(i):ice,2)
+ mid(x+22,531-h,z,14,i<wave?color(i):sub,700)
+ mid(x+22,565,i+1,13)
+ if(i<wave)n+=z
+ })
+ line(35,543,753,543)
+ ;[[0,'Pure product'],[6,'Mixed'],[9,'Exterior']].forEach(([i,s])=>label(46+54*i,604,s,color(i)))
+ txt(790,264,n+' / 2513',47,ink,600)
+ rect(790,293,321,11,ice);rect(790,293,n*321/2513,11,teal)
+ ;['134   frame edges','  14   pure chords','  50   mixed seeds',(n-198)+'   forced maps'].forEach((s,i)=>txt(790,365+42*i,s,20,ink))
+ txt(790,586,'9,635 further square tests',19,amber,600)
+ txt(35,652,'Replayed exactly on the eight-dimensional signed table. The fourteen returns use three tree-based locations.',15,sub)
+ note('This schedule exposes the linear bridge kernels. The optimal single-station acquisition of checkpoint 22 uses 62 whole maps and 187 transitions under its own access assumptions.')
+ return n
+}
+function draw(reset=true){
+ svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 680" role="img" aria-label="'+names[mode]+'"><title>'+names[mode]+'</title>';rect(0,0,1160,680,'white')
+ controls='';[fan,links,bridges,recovery,pentagon][mode]()
+ $('#plate').innerHTML=svg+'</svg>'
+ if(reset)$('#tools').innerHTML=controls
+ document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',i===mode))
+}
+$('nav').innerHTML=names.map((s,i)=>'<button onclick="mode='+i+';draw()">'+s+'</button>').join('')
+$('#export').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('svg').outerHTML],{type:'image/svg+xml'}));a.download=names[mode]+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+draw()
+
+</script></html>

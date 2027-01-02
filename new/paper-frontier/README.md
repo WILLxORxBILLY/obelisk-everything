@@ -1,6 +1,8 @@
 # Obelisk • paper frontier
 
-**Latest · [22, unrestricted reversible actions](22/README.md)** · [Sheet obstruction](22/Sheets.md) · [Complex orthogonal exclusion](22/Complex.md) · [Optimal reads](22/Station.md) · [Laboratory](22/Lab.html) · [Handoff](22/Handoff.md)
+**Latest · [23, symplectic exclusion](23/README.md)** · [Proof](23/Symplectic.md) · [Real atlas](23/Atlas.md) · [Pentagon](23/Reuse.md) · [Laboratory](23/Lab.html) · [Handoff](23/Handoff.md)
+
+**[22, unrestricted reversible actions](22/README.md)** · [Sheet obstruction](22/Sheets.md) · [Complex orthogonal exclusion](22/Complex.md) · [Optimal reads](22/Station.md) · [Laboratory](22/Lab.html) · [Handoff](22/Handoff.md)
 
 **[21, the real minimum is eight](21/README.md)** · [Proof](21/Eight.md) · [Reuse stability](21/Stability.md) · [Integer reduction](21/Rounding.md) · [Interactive laboratory](21/Lab.html) · [Peer handoff](21/Handoff.md)
 
