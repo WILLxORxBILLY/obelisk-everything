@@ -4,7 +4,7 @@
 
 [Passive interactive atlas](passive/atlas.html) · [Horizon plate](passive/horizon.pdf) · [Sharp fast precision](passive/SHARP.md) · [Publication plate](passive/passive.pdf) · [Staircase bounds](passive/STAIRS.md) · [Complementary path inverse](passive/LIFT.md) · [Sibling handoff](HANDOFF.md)
 
-The sharp rank formula is proved through order n on every odd prime grid, with an arithmetic prefix for odd composites. The [linear horizon theorem](passive/LINEAR.md) proves saturation by order 4n for every size. The complete all-size staircase is open. The new finite certificates establish the whole formula at every odd prime through 53 and at 97, 257 and the nine-ring composite. See [the order n+1 bound and quotient test](passive/PERIOD.md), [binary first loss](passive/BINARY.md) and [rational recovery](passive/RECOVERY.md).
+**Every prime size has the full staircase.** [The computer-assisted proof](passive/PRIMES.md) gives rank min(n+k(n−1), n(n+1)) through every order k. The order-(n+1) kernel is a line. The same slow comparison and [fast repair theorem](passive/REPAIR.md) give recovery by n+3 at every proper odd prime power. General composite timing is open. See [even sizes](passive/EVEN.md), [cut factors](passive/CUTS.md) and [the earlier composite prefix](passive/RECOVERY.md).
 
 ## Earlier work with exchange
 

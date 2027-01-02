@@ -17,13 +17,12 @@ def params(n):
         j=max(parts)//2
         prime=sum(s)==n//2
         r=0 if prime else 1 if j==0 else j+2
-        loss=0 if n==7 else (n+1)//8
-        order=n+2+r+loss
+        order=n+2+r
         assert j<=(isqrt(n)-1)//2
     else:
         j=max(min(s[i^1],s[(i+1)^1]) for i in range(n-1))
         r=min(2+(odd//2)*((a+5)//3),max(8,j+4))
-        order=2*n-1+r+h
+        order=n+2+r if a==1 else 2*n-1+r+h
         assert j<=isqrt(3*n)//2
     return dict(fast=n-1+r,extra=r,h=h,short=order,pair=j)
 

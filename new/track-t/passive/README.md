@@ -4,7 +4,7 @@
 
 **For the actual Cone3D(n), every n≥2, g fixed at zero, the fine pooled time record determines the entire initial state.** The result concerns the exact mathematical model. It allows coincident sheet eigenvalues. It uses the odd-ring and average-face arithmetic in the original host. No extra readings, exchange changes or resets enter the proof.
 
-**The maximal staircase remains partly open.** We prove it through order n for every odd prime, and through n−(n/p−1)/2+1 for every odd composite n with smallest prime factor p. For every even n≥4 with odd part b the proof reaches n−max(2,(b−1)/2). See [the exact binary threshold](BINARY.md) and [the extra rational rung](RECOVERY.md). The [linear horizon theorem](LINEAR.md) gives full recovery by order 4n for all n, improving the older divisor bound. We also reduce the unsolved timing condition to an explicit small residual rank. No actual-grid counterexample was found. Numerical precision still matters, as shown in [the earlier conditioning report](../STABILITY.md).
+**[Full staircase at every prime](PRIMES.md).** Rank equals min(n+k(n−1), n(n+1)) for all k. The order-(n+1) kernel is a line. For proper odd prime powers full recovery takes at most n+3. See [the fast comparison](REPAIR.md), [even grids](EVEN.md) and [slow cut factors](CUTS.md). For general composites the maximal staircase remains open. We prove it through n−(n/p−1)/2+1 for every odd composite n with smallest prime factor p. For every even n≥4 with odd part b the proof reaches n−max(2,(b−1)/2). See [the exact binary threshold](BINARY.md) and [the extra rational rung](RECOVERY.md). The [linear horizon theorem](LINEAR.md) gives full recovery by order 4n for all n, improving the older divisor bound. We also reduce the unsolved timing condition to an explicit small residual rank. No actual-grid counterexample was found. Numerical precision still matters, as shown in [the earlier conditioning report](../STABILITY.md).
 
 ![Support obstruction, nine-ring rank and arithmetic prefix](passive.png)
 
@@ -32,7 +32,7 @@ The [irregular ascending counterexamples](../COUNTEREXAMPLE.md) survive. The arg
 
 ## What the staircase still needs
 
-Since an incomplete stall is now impossible, the proposed staircase holds exactly when the order-(n+1) kernel has dimension one. In particular the last step from one dimension to zero is forced. For odd prime n the rows of orders 2 through n+1 already determine every off-diagonal coordinate once the 2n diagonal coordinates are given. [LIFT](LIFT.md) constructs the inverse using reflected depth paths and reduces the final question to a (2n−1) by 2n matrix. Its nonvanishing for all primes is unproved. For general n see [STAIRS §4](STAIRS.md).
+Since an incomplete stall is now impossible, the proposed staircase holds exactly when the order-(n+1) kernel has dimension one. In particular the last step from one dimension to zero is forced. For odd prime n the rows of orders 2 through n+1 already determine every off-diagonal coordinate once the 2n diagonal coordinates are given. [LIFT](LIFT.md) constructs the inverse using reflected depth paths and reduces the final question to a (2n−1) by 2n matrix. The new checkerboard basis proves the required rank for all odd primes. For general n see [STAIRS §4](STAIRS.md).
 
 ## Checks and scope
 

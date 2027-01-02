@@ -27,6 +27,7 @@ python3 passive/residue.py "$@"
 python3 passive/recovery.py "$@"
 python3 passive/period.py "$@"
 python3 passive/repair.py "$@"
+python3 passive/slowbasis.py "$@"
 python3 passive/precision.py "$@"
 python3 passive/check_sharp.py "$@"
 python3 passive/reveal.py "$@"
@@ -37,6 +38,7 @@ python3 passive/lift.py "$@"
 python3 passive/line.py "$@"
 lean passive/Passive.lean
 lean passive/Loop.lean
+lean passive/Prime.lean
 python3 passive/plate.py
 python3 passive/test_atlas.py
 sh native.sh "$repo" "$(mktemp -d "$PWD/.runtime.XXXXXXXX")"
