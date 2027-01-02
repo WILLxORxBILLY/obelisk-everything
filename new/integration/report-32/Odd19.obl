@@ -1,0 +1,24 @@
+model Odd19 { case 4 }
+read demand = [1,1,1,0]
+read a0 = [1,1,1,0]
+read b0 = [0,0,0,0]
+read a1 = [0,0,0,0]
+read b1 = [0,0,0,0]
+read a2 = [0,0,0,0]
+read b2 = [0,0,0,0]
+read a3 = [0,0,0,0]
+read b3 = [1,0,1,0]
+read a4 = [0,0,0,0]
+read b4 = [0,1,1,0]
+read p01 = other(change(a0,b1),change(a1,b0))
+read p02 = other(change(a0,b2),change(a2,b0))
+read p03 = other(change(a0,b3),change(a3,b0))
+read p04 = other(change(a0,b4),change(a4,b0))
+read p12 = other(change(a1,b2),change(a2,b1))
+read p13 = other(change(a1,b3),change(a3,b1))
+read p14 = other(change(a1,b4),change(a4,b1))
+read p23 = other(change(a2,b3),change(a3,b2))
+read p24 = other(change(a2,b4),change(a4,b2))
+read p34 = other(change(a3,b4),change(a4,b3))
+prove cancel([p01,p02,p03,p04,p12,p13,p14,p23,p24,p34],[0,1,2,3])
+refute cancel([demand],[0,1,2,3])
