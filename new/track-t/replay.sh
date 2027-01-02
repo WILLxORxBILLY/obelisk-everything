@@ -21,4 +21,10 @@ python3 exchange/native.py "$@"
 python3 exchange/plate.py "$@"
 python3 exchange/test_atlas.py
 lean exchange/Exchange.lean
+python3 passive/test_wall.py "$@"
+python3 passive/residue.py "$@"
+python3 passive/line.py "$@"
+lean passive/Passive.lean
+python3 passive/plate.py
+python3 passive/test_atlas.py
 sh native.sh "$repo" "$(mktemp -d "$PWD/.runtime.XXXXXXXX")"

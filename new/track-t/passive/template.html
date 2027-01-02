@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passive observability · odd rings</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f6f5;color:#142d42;font:16px/1.48 system-ui,sans-serif;margin:0}
+main{max-width:1120px;margin:auto;padding:36px 20px}h1{font:normal clamp(36px,5vw,63px)/1 Georgia,serif;letter-spacing:-.02em;margin:14px 0 20px}p{color:#3e596b;max-width:820px;margin:10px 0 18px}small{font-weight:bold;color:#007469;letter-spacing:.14em}section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+article{background:white;border:1px solid #cddadb;border-radius:10px;padding:22px;min-width:0}h2{font-size:1.28em;margin:6px 0 15px}article p{font-size:.92em}label{font-weight:600;display:block}output{float:right;color:#00685d}input{width:100%;margin:12px 0;accent-color:#007469}
+button,select{font:inherit;border:1px solid #b7cacc;border-radius:5px;background:white;color:#193748;margin:3px;padding:6px 10px;cursor:pointer}
+button:hover,button[aria-pressed=true]{color:white;background:#125c59}.summary{font-size:1.02em;color:#0c5752;background:#edf6f3;padding:12px 15px;border-left:3px solid #007469;margin:12px 0}
+svg{width:100%;display:block;font:14px system-ui;overflow:visible}svg text{fill:#486173}.key{font-weight:bold;font-size:.86em;display:flex;gap:18px;flex-wrap:wrap;margin:10px 0}
+#support{display:grid;gap:4px;margin-top:15px}.supportRow{display:grid;grid-template-columns:70px 1fr;align-items:center;font-size:.84em}.dots{display:flex;gap:1px;height:19px}.dots i{flex:1;background:#e2e9ed}
+#cases{display:grid;grid-template-columns:repeat(4,1fr)}#cases button{font:18px monospace;padding:9px 0}#cases .same{color:#a34216;background:#fff0e7;border-color:#b8541d}
+details,footer{font-size:.87em;color:#486173;margin:20px 0}summary{font-weight:bold;cursor:pointer}
+@media(max-width:800px){section{grid-template-columns:1fr}main{padding:26px 10px;max-width:560px}article{padding:17px}}
+</style>
+<main>
+<small>OBELISK &nbsp; / &nbsp; TRACK T &nbsp; / &nbsp; g = 0</small>
+<h1>How soon can the bins see it?</h1>
+<p>All odd-ring grids are observable in the passive model. The number of derivatives needed is a separate question. Explore what the proof guarantees, how binary arithmetic loses information, and the last detectable difference at nine rings.</p>
+<section>
+<article>
+<small>01 &nbsp; / &nbsp; CUMULATIVE RANK</small>
+<h2>What is known at each order?</h2>
+<label for="rings">Ring count <output id="nr"></output></label>
+<input id="rings" type="range" min="3" max="129" value="9">
+<div><button data-n="9">9</button><button data-n="15">15</button><button data-n="31">31</button><button data-n="64">64</button><button data-n="105">105</button></div>
+<svg id="plot" viewBox="0 0 450 218" role="img" aria-label="Rank envelope from the passive theorems"></svg>
+<div class="key"><span style="color:#007469">Proved lower bound</span><span style="color:#b14a20">Conservation ceiling</span></div>
+<label for="order">Derivative order <output id="ko"></output></label><input id="order" type="range" min="0" max="11" value="10">
+<div class="summary" id="rank" aria-live="polite"></div>
+<p id="scope"></p>
+</article>
+<article>
+<small>02 &nbsp; / &nbsp; ARITHMETIC</small>
+<h2>When two paths agree</h2>
+<p>Row i contains two paths of lengths i and n−1−i. Their reduced eigenvalues overlap in (gcd(2i+1,n)−1)/2 places. The chart counts those coincidences row by row at the selected size.</p>
+<svg id="bars" viewBox="0 0 450 218" role="img" aria-label="Number of overlapping path eigenvalues per radial row"></svg>
+<label for="row">Radial index <output id="ri"></output></label><input id="row" type="range" min="0" max="8" value="4">
+<div class="summary" id="overlap"></div>
+<p id="binary"></p>
+</article>
+<article>
+<small>03 &nbsp; / &nbsp; UNIT CASE</small>
+<h2>One partner cannot fill the gaps</h2>
+<p>Choose an odd divisor d of n. The upper row marks every position where a putative cancelling eigenvector can survive reduction. Each can reach only one mate outside that set. The boundary equation requires every outside position.</p>
+<label for="divisor">Root order d <select id="divisor"></select></label>
+<div id="support"></div>
+<div class="summary" id="contradiction"></div>
+<details><summary>Which part of the proof?</summary>Only rates that are units at a place over two appear here. The remaining rates require the separate checkerboard and outer-wall calculation. The dots show possible residue support, not measured intensity.</details>
+</article>
+<article>
+<small>04 &nbsp; / &nbsp; EXACT n = 9 FIXTURE</small>
+<h2>Eight preparations, three arrivals</h2>
+<p>This panel stays at nine rings. Choose one preparation, then advance the derivative order. Orange cases still share its entire pooled record through that order.</p>
+<div id="cases"></div>
+<label for="arrival">Last available order <output id="ao"></output></label><input id="arrival" type="range" min="8" max="11" value="10">
+<div class="summary" id="seen" aria-live="polite"></div>
+<p>All three differences are initially hidden. After a known baseline is subtracted, the bin-zero derivatives at orders 9, 10 and 11 give the successive bits up to a common scale. The exact preparation and scale are in line_data.json.</p>
+</article>
+</section>
+<footer>All calculations local · exact counts, no floating-point rank threshold · arena generator units · no change to the sensor or transport</footer>
+</main>
+<script>
+const rows=/*DATA*/, $=id=>document.getElementById(id), green='#00786f', rust='#b94b21',blue='#4868a6';
+let d,selected=0;
+const label=(x,y,t,a='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'">'+t+'</text>';
+function bounds(k){
+ const {n,N,prefix,latest,deficit}=d,top=Math.min(N,n+k*(n-1));
+ const lower=Math.max(n+Math.min(k,prefix)*(n-1)+Math.max(0,k-prefix),
+   n*n-deficit+(k>=n?k-n:(k-n)*(n-1)));
+ return [n===9?top:Math.min(top,lower),top];
+}
+function rank(){
+ const {n,N,prefix}=d,stop=+$('order').max,k=+$('order').value,[lo,hi]=bounds(k);
+ $('ko').value=k;
+ $('rank').textContent=(lo===hi?'Rank '+lo:'Rank between '+lo+' and '+hi)+' of '+N;
+ const X=x=>53+374*x/stop,Y=y=>179-157*y/N;
+ let s=label(45,25,N,'end')+label(45,182,0,'end')+label(53,199,0)+label(426,199,stop)+label(240,209,'Derivative order');
+ for(let i of [1,0]){
+  let pts=Array.from({length:stop+1},(_,j)=>X(j)+','+Y(bounds(j)[i])).join(' ');
+  s+='<polyline fill="none" stroke="'+(i?rust:green)+'" stroke-width="'+(i?4:2.5)+'" points="'+pts+'"/>';
+ }
+ s+='<path stroke="#94a7ae" stroke-dasharray="4 3" d="M'+X(k)+' 10 V180"/><circle cx="'+X(k)+'" cy="'+Y(lo)+'" r="5" fill="'+green+'"/>';
+ $('plot').innerHTML=s;
+ $('scope').textContent=n===9?'Exact rational example. At orders 9, 10 and 11 the ranks are 81, 89 and 90.':'Maximal growth proved through order '+prefix+'. Full recovery by order '+stop+'. A gap between the curves indicates an unresolved bound.';
+}
+function bars(){
+ const i=+$('row').value,{n,overlaps}=d,m=Math.max(1,...overlaps),w=373/n;
+ $('ri').value=i;
+ $('bars').innerHTML=label(43,24,m,'end')+label(43,181,0,'end')+label(55,198,0)+label(420,198,n-1)+label(240,209,'Radial index i')+overlaps.map((u,j)=>'<rect x="'+(52+w*j)+'" y="'+(177-155*u/m)+'" width="'+w*.86+'" height="'+(2+155*u/m)+'" fill="'+(i===j?rust:blue)+'"/>').join('');
+ $('overlap').textContent='Lengths '+i+' and '+(n-1-i)+' · '+overlaps[i]+' shared nodes';
+ $('binary').textContent=n%2?'At order n, binary rank falls short of n² by exactly '+d.d+'. Rational rank can be higher.':'At order n, the proof bounds the rational shortfall from n² by '+d.deficit+'. The odd-size equality for binary rank does not apply.';
+}
+function support(){
+ const q=+$('divisor').value,n=d.n;
+ $('support').innerHTML='';
+ if(!q){$('contradiction').textContent='No odd divisor above one. The unit case is excluded before the support comparison.';return}
+ const hit=i=>i>=0&&i<n&&(2*i+1)%q===0;
+ for(const [name,col,fn] of [['Allowed',blue,hit],['Mates',rust,i=>hit(i^1)],['Required',green,i=>!hit(i)]]){
+  $('support').innerHTML+='<div class="supportRow"><span>'+name+'</span><div class="dots">'+Array.from({length:n},(_,i)=>'<i title="Index '+i+'" style="'+(fn(i)?'background:'+col:'')+'"></i>').join('')+'</div></div>';
+ }
+ $('contradiction').textContent='At most '+n/q+' outside positions reached · '+(n-n/q)+' required';
+}
+function setup(){
+ d=rows[+$('rings').value-3];const n=d.n;
+ $('nr').value=n;$('order').max=n===9?11:d.latest;$('order').value=n+1;
+ $('row').max=n-1;$('row').value=Math.floor(n/2);
+ $('divisor').innerHTML=Array.from({length:n+1},(_,i)=>i).filter(x=>x>1&&x%2&&n%x===0).map(x=>'<option>'+x+'</option>').join('')||'<option value="0">None</option>';
+ rank();bars();support();
+}
+function fixture(){
+ const k=+$('arrival').value,num=2**(11-k),group=i=>Math.floor(i/num);
+ $('ao').value=k;
+ Array.from($('cases').children).forEach((b,i)=>{b.setAttribute('aria-pressed',i===selected);b.classList.toggle('same',i!==selected&&group(i)===group(selected))});
+ $('seen').textContent='Observed '+selected.toString(2).padStart(3,'0').slice(0,k-8)+'·'.repeat(11-k)+'   /   '+num+' possible preparation'+(num===1?'':'s');
+}
+for(let i=0;i<8;i++){const b=document.createElement('button');b.textContent=i.toString(2).padStart(3,'0');b.onclick=()=>{selected=i;fixture()};$('cases').append(b)}
+for(let b of document.querySelectorAll('[data-n]'))b.onclick=()=>{$('rings').value=b.dataset.n;setup()};
+$('rings').oninput=setup;$('order').oninput=rank;$('row').oninput=bars;$('divisor').onchange=support;$('arrival').oninput=fixture;setup();fixture();
+</script></html>

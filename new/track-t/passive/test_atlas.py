@@ -1,0 +1,32 @@
+from pathlib import Path
+from shutil import which
+from playwright.sync_api import sync_playwright
+with sync_playwright() as pw:
+    b=pw.chromium.launch(executable_path=which('chromium'))
+    p=b.new_page()
+    errors=[]
+    p.on('pageerror',lambda e:errors.append(str(e)))
+    p.set_content(Path(__file__).with_name('atlas.html').read_text())
+    assert 'Rank 89 of 90' in p.inner_text('#rank')
+    assert 'exactly 2' in p.inner_text('#binary')
+    p.click('[data-n="15"]')
+    assert '10 required' in p.inner_text('#contradiction')
+    p.select_option('#divisor','5')
+    assert '12 required' in p.inner_text('#contradiction')
+    p.click('[data-n="31"]')
+    assert 'order 31' in p.inner_text('#scope')
+    p.click('[data-n="64"]')
+    assert 'No odd' in p.inner_text('#contradiction')
+    for el in ['rings','order','row','arrival']:
+        for key in ['Home','End']:
+            p.press('#'+el,key)
+            assert 'NaN' not in p.inner_html('main')
+    for i in range(8):
+        p.locator('#cases button').nth(i).click()
+        assert format(i,'03b') in p.inner_text('#seen')
+    for w in [360,768,1280]:
+        p.set_viewport_size({'width':w,'height':900})
+        assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    assert not errors,errors
+    b.close()
+print('Passive atlas passed prime, composite and power of two, endpoints, 8 cases and three widths')
