@@ -1,0 +1,135 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When a product becomes an argument · Obelisk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#ebf0eb;color:#163447;font:16px/1.42 system-ui,sans-serif}main{max-width:1290px;margin:auto;padding:22px 25px}header,nav,.tools,footer{display:flex;gap:9px;align-items:center;flex-wrap:wrap}header,footer{justify-content:space-between}
+small,.tag{color:#116960;font:bold 12px/1.5 monospace;letter-spacing:.08em}h1{font:normal clamp(32px,4.6vw,58px)/1.1 Georgia,serif;margin:8px 0 18px}button,select{cursor:pointer;appearance:auto;color:#18394c;border:1px solid #bccfc8;border-radius:6px;background:white;padding:8px 12px;font-size:14px}button[aria-pressed=true],button:hover{background:#163447;color:white}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ce642d}input{vertical-align:middle;accent-color:#007669;max-width:135px}nav{margin:8px 0 14px}label{font-size:14px;display:inline-flex;align-items:center;gap:7px}
+article{border-radius:12px;background:#fffefa;border:1px solid #cddbd6;overflow:hidden}.tools{padding:12px 22px;min-height:55px;border-bottom:1px solid #d9e5de;background:#f5f7f2;gap:20px}svg{display:block;width:100%;min-width:760px}#stage{overflow:auto}footer{border-top:1px solid #cddbd6;padding:12px 20px;gap:19px}#caption{max-width:900px;font-size:15px;margin:0}.note{font-size:13px;color:#465b69}a{color:#036963}#save{flex-shrink:0}
+@media(max-width:650px){main{padding:15px 10px}.tools{gap:8px;padding:11px}button{padding:7px}nav{gap:4px}footer{padding:14px}svg{min-width:850px}}
+@media print{@page{size:1250px 885px;margin:0}body{background:white;-webkit-print-color-adjust:exact}main{width:1250px;padding:16px 24px}nav,button,.note,.tools{display:none}article{border:0}h1{font-size:40px;margin-bottom:5px}#stage{overflow:visible}footer{padding:8px 20px}#caption{max-width:1140px;font-size:17px}}
+</style>
+<main><header><small>OBELISK &nbsp; / &nbsp; COMPARISON DYNAMICS</small><small id="ref">9F31BDF3 &nbsp; + &nbsp; RECIPROCAL EXPANSION</small></header>
+<h1>When a product becomes an argument</h1><nav id="nav" aria-label="Figures"></nav>
+<article><div class="tools" id="panel"></div><div id="stage" tabindex="0" aria-label="Scrollable mathematical diagram"></div><footer><p id="caption" aria-live="polite"></p><button id="save">Save SVG</button></footer></article>
+<p class="note">Offline lab · Use the controls to vary assumptions. On narrow screens scroll across each diagram. Each plate is a mathematical model. No physical run is inferred.</p></main>
+<script>
+const data=DATA_HERE, $=id=>document.getElementById(id)
+const names=["The split","Broken turns","Tensor lift","Order test"]
+const ink='#173848',teal='#00786d',rust='#b5461d',slate='#526774',sand='#fffefa',pale='#e2f1eb',rose='#fbe7d8',rule='#c6d7d2',blue='#405e99'
+let art='',page=0
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;')
+function txt(x,y,s,size=19,c=ink,w=400,a='start',font='Arial,sans-serif'){art+='<text x="'+x+'" y="'+y+'" font-size="'+size+'" font-family="'+font+'" fill="'+c+'" font-weight="'+w+'" text-anchor="'+a+'">'+esc(s)+'</text>'}
+const mono=(x,y,s,c=slate,sz=15,a='start')=>txt(x,y,s,sz,c,600,a,'monospace')
+function box(x,y,w,h,c=rule,r=0){art+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>'}
+function line(x,y,a,b,c=rule,w=2){art+='<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+c+'" stroke-width="'+w+'"/>'}
+function dot(x,y,r,c){art+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
+function title(a,b){mono(27,31,'0'+(page+1)+'   /   '+names[page].toUpperCase(),teal);txt(26,77,a,36,ink,400,'start','Georgia,serif');txt(28,110,b,19,slate);line(27,135,1172,135)}
+function banner(a,b){box(26,546,1148,73,ink,8);mono(45,575,a,'#89e6cf',16);txt(45,603,b,19,'white')}
+function range(id,l,min,max,val){return '<label>'+l+' <input type="range" id="'+id+'" min="'+min+'" max="'+max+'" value="'+val+'"><output id="'+id+'out">'+val+'</output></label>'}
+function menu(id,l,list){return '<label>'+l+' <select id="'+id+'">'+list.map((v,i)=>'<option value="'+i+'">'+v+'</option>').join('')+'</select></label>'}
+const get=id=>Number($(id).value)
+function go(p){
+ page=p
+ $('nav').innerHTML=names.map((n,i)=>'<button aria-pressed="'+(p===i)+'" onclick="go('+i+')">'+(i+1)+' &nbsp;'+n+'</button>').join('')
+ $('panel').innerHTML=[
+ range('spin','Azimuth',16,74,37)+range('tilt','Elevation',12,43,26)+menu('read','Available tests',['Old and new','Old only']),
+ menu('bank','Bank rank',[4,8])+menu('case','Reading',['Positive product','Silent product','Exceptional refinement','Linear question'])+range('axis','First axis',1,15,1),
+ menu('r','Bank rank',[2,4,8])+range('x','Grade x',1,255,37)+range('y','Grade y',1,255,82),
+ menu('fork','Bank rank',[4,8])+menu('law','Action',['Shorter','Coherent'])+range('step','Step',0,26,26)
+ ][p]
+ if(p===1){$('bank').value=1;$('axis').max=255}
+ if(p===2)$('r').value=2
+ if(p===3)$('fork').value=1
+ $('panel').oninput=e=>{if(p===3&&e.target.id!=='step')$('step').value=28;draw()}
+ draw();$('stage').scrollLeft=0
+}
+const list=n=>Array.from({length:n},(_,i)=>i),pop=x=>x.toString(2).split('1').length-1
+const bit=(x,i)=>x>>i&1
+function draw(){
+ art='';box(0,0,1200,638,sand)
+ let note=[split,broken,tensor,order][page]()
+ document.querySelectorAll('input').forEach(i=>$(i.id+'out').value=i.value)
+ $('stage').innerHTML='<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+names[page]+'" viewBox="0 0 1200 638"><title>'+names[page]+'</title><desc>'+esc(note)+'</desc>'+art+'</svg>'
+ $('caption').innerText=note
+}
+function split(){
+ let a=get('spin')*Math.PI/180,t=get('tilt')*Math.PI/180,k=get('read')?0:1
+ title('The old sum acquires two representatives','All old comparison answers survive. The reciprocal product sees one additional direction, labeled u.')
+ function pt(i,j,z){
+   i-=.5;j-=.5
+   return [290+248*(i*Math.cos(a)-j*Math.sin(a)),417+210*Math.sin(t)*(i*Math.sin(a)+j*Math.cos(a))-211*Math.cos(t)*z*k]
+ }
+ let P=[pt(0,0,0),pt(1,0,0),pt(0,1,0),pt(1,1,0),pt(1,1,1)]
+ for(let [i,j]of [[0,1],[0,2],[1,3],[2,3]])line(...P[i],...P[j],rule,4)
+ if(k){
+    for(let i of [1,2])line(...P[i],...P[4],teal,2)
+    line(...P[3],...P[4],rust,4)
+    mono(P[3][0]+15,(P[3][1]+P[4][1])/2,'u',rust,18)
+ }
+ P.slice(0,4+k).forEach(([x,y],i)=>{
+    dot(x,y,19,i===4?rust:i===3?teal:ink)
+    mono(x,y+6,['0','A','P',k?'h':'=','H'][i],'white',18,'middle')
+ })
+ box(561,166,608,333,pale,10)
+ mono(594,210,'TWO INPUTS   /   SAME OLD SIGNATURE',teal,17)
+ ;['Input','A','P','Product','Reader c'].forEach((s,i)=>txt([596,731,790,912,1071][i],278,s,18,slate,600,i?'middle':'start'))
+ for(let i=0;i<2;i++){
+   let Y=330+65*i;line(593,Y-31,1138,Y-31)
+   ;[i?'H':'h = A + P',1,1,1,k?i:'–'].forEach((v,j)=>mono([596,731,790,912,1071][j],Y+5,v,j===4&&k?rust:ink,19,j?'middle':'start'))
+ }
+ mono(594,460,k?'c SEPARATES h AND H':'PROJECTION FORGETS u',k?rust:teal,16)
+ banner(k?'RANK 2 → 4   /   H = h + u':'OLD PROBES ALONE   /   h AND H COINCIDE','The product agrees with c on the marked input H. Demanding agreement on the recomputed h too is impossible.')
+ return 'Rotate the three-coordinate drawing of the old marked span. The reader c is the fourth independent direction, outside the drawing. Switching to old tests projects away u.'
+}
+function broken(){
+ let M=data.atlas[1+get('bank')],r=M.r,k=get('case')
+ $('axis').max=2**r-1
+ let a=get('axis'),B=(x,y)=>M.rows.reduce((u,v,i)=>u^(bit(x,i)*(pop(v&y)%2)),0)
+ let b=list(2**r).find(j=>j&&j!==a&&B(a,j)===(k===1?0:1))
+ let f=x=>k===3?B(a,x):k===2?M.exception[x]:B(a,x)*B(b,x)
+ let flags=M.triangles.map(t=>t.reduce((u,x)=>u^f(x),0)),N=flags.reduce((x,y)=>x+y,0),C=r===4?5:85,W=730/C,Y=337/(flags.length/C)
+ title('Which old turns keep their original targets?','One cell represents one positive triangle. A red cell means all six ordered active turns on that triangle lose literal agreement.')
+ flags.forEach((f,i)=>box(30+(i%C)*W,166+Math.floor(i/C)*Y,W-(r===4?4:.65),Y-(r===4?4:.55),f?rust:'#74b9ae',r===4?5:0))
+ box(785,165,383,340,pale,10)
+ mono(815,205,'RANK '+r+'   /   '+(k<2?'AXES '+a+' AND '+b:k===2?'Q + NONZERO':'LINEAR'),teal,16)
+ txt(810,309,N,73,rust,600);mono(816,346,'BROKEN OF '+flags.length,slate,17)
+ mono(816,402,'PRESERVED',teal,16);txt(815,467,flags.length-N,45,ink,500)
+ banner('FUSION DEFECT   /   f(x) + f(y) + f(x + y)',k===2?'The nonlinear exception keeps every positive triangle. It still breaks silent independent sums.':'Cells follow lexicographic grade order. Only their counts and incidence have algebraic meaning.')
+ return 'The bank contains every active triangle exactly once. Switch between two independent product types and the exceptional and linear controls. This tests literal F18 axes before any replacement.'
+}
+function matrix(x,y,r,fn,col,s=28){
+ for(let i=0;i<r;i++)for(let j=0;j<r;j++)box(x+j*s,y+i*s,s-2,s-2,fn(i,j)?col:'#e5eae7',2)
+}
+function tensor(){
+ let r=[2,4,8][get('r')];$('x').max=$('y').max=2**r-1
+ let x=get('x'),y=get('y'),z=x^y,c=x!==y
+ title('The missing fusion is a tensor','Each grid shows binary coordinates of a grade in the enlarged bank. Filled squares are ones. The grid is a coordinate chart.')
+ const q=(x,i,j)=>bit(x,i)*bit(x,j)
+ ;['s(x) + s(y)','s(x + y)','Difference'].forEach((v,k)=>{
+   let X=67+393*k
+   mono(X,193,v,k===2?rust:teal,19)
+   matrix(X,222,r,(i,j)=>[q(x,i,j)^q(y,i,j),q(z,i,j),bit(x,i)*bit(y,j)^bit(y,i)*bit(x,j)][k],k===2?rust:teal,240/r)
+ })
+ mono(381,353,'⊕',ink,29);mono(775,353,'=',ink,32)
+ mono(67,506,'OLD RANK  '+r,ink);mono(460,506,'ONE PRODUCT  '+(r+2),ink);mono(853,506,'POSITIVE ORBIT  '+r*r,ink)
+ banner('CROSS TERMS   /   x ⊗ y + y ⊗ x',c?'Old readers miss all the highlighted bits. An ordered product reader detects a selected matrix coordinate in the dual basis.':'Equal inputs make the difference vanish. Select two distinct nonzero grades to expose it.')
+ return 'The lift is s(x) = x ⊗ x. The two cost figures concern one independent product and the full orbit of a positive product. The x,y controls vary inputs to the lifted fusion.'
+}
+function order(){
+ let i=get('fork'),r=i?8:4,M=data.atlas[1+i],short=1-get('law'),G=data.traces[i][short],F=M.fork
+ let n=G[0].seq.length-1;$('step').max=n
+ let k=get('step'),done=k===n
+ title('Two commuting turns, two orders','The old axes '+F.h+' and '+F.z+' commute. The test starts on a new basis input in the enlarged space. Inspect the words one step at a time.')
+ G.forEach((p,j)=>{
+   let X=45+417*j,z=BigInt(p.seq[k])
+   mono(X,188,j?'SECOND THEN FIRST':'FIRST THEN SECOND',teal,17)
+   matrix(X,214,r,(a,b)=>Number(z>>BigInt(a*r+b)&1n),j?blue:teal,242/r)
+   mono(X,499,'FINAL READER    '+(done?p.answer:'…'),ink,17)
+ })
+ box(830,169,334,335,pale,10);mono(862,212,'STEPS PER TURN',teal,16);txt(852,299,n/2,70,ink,600)
+ mono(862,359,'BINARY WORD LENGTH',slate,15);mono(862,405,'STEP   '+k+' OF '+n,ink,18);mono(862,457,short?'LABEL AGREEMENT':'GROUP AGREEMENT',teal)
+ banner(!done?'IN PROGRESS   /   COMPARE AT COMPLETION':short?'ORDER FAILURE   /   DISTINCT ANSWERS':'COHERENT   /   SAME FINAL GRADE',done&&short?'Both words agree on all old marked inputs. Their answers differ here on the new input.':'The full lifts preserve the old group law on every input. The intermediate grades may differ.')
+ return 'The displayed paths use exact binary arithmetic. The final answers were checked by the native ForkFour or ForkEight model. Basis input and reader are held fixed within each rank.'
+}
+$('save').onclick=()=>{let a=document.createElement('a'),url=URL.createObjectURL(new Blob([document.querySelector('svg').outerHTML],{type:'image/svg+xml'}));a.href=url;a.download='Obelisk-'+(page+1)+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+go(0)
+</script></html>
