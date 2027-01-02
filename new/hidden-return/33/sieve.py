@@ -14,7 +14,7 @@ def piv(X):
             z[j]=z[j]*pow(int(z[j,i]),-1,p)%p
             z[j+1:]=(z[j+1:]-z[j+1:,i,None]*z[j])%p
     return out
-def run():
+def run(loose):
     cols=piv(R)
     assert len(cols)==50
     D=R[:,cols]
@@ -28,7 +28,7 @@ def run():
                     for s in product([-1,1],repeat=len(fixed)):
                         sg=dict(zip(fixed,s))
                         if len({sg[i] for i in active})>1:continue
-                        if any(B(i,j) and sg[i]!=sg[j]for i,j in combinations(fixed,2)):continue
+                        if any((not loose or (i not in active and j not in active)) and B(i,j) and sg[i]!=sg[j]for i,j in combinations(fixed,2)):continue
                         diff={i:sg[i]*D-D[per[i]] for i in fixed}
                         mats=[diff[i]for i in fixed if i not in active]
                         mats+=[diff[i][per[j]]+sg[i]*diff[i] for i in active for j in moving]
@@ -40,5 +40,6 @@ def run():
                             assert DomainMatrix.from_list((T.T@T).tolist(),ZZ).rank()==r
                         out.append([active,moving,sg,50-r])
     print('Local signs',len(out),'patterns; residual nullities',sorted(Counter(z[3]for z in out).items()))
-    Path('data/sieve.json').write_text(json.dumps(out,separators=(',',':'))+'\n')
-if __name__=='__main__':run()
+    assert len(out)==(400 if loose else 216)
+    Path('data/local.json' if loose else 'data/sieve.json').write_text(json.dumps(out,separators=(',',':'))+'\n')
+if __name__=='__main__':run(False);run(True)

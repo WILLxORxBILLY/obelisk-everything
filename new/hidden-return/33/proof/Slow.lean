@@ -37,7 +37,7 @@ theorem braidSign (a b : Bool)
 theorem survives (r tested stronger : Nat)
     (lo : r ≤ tested) (inc : tested ≤ stronger) (hi : stronger ≤ r) : tested = stronger := by omega
 
-theorem cut (n k : Nat) (rank : 50 ≤ n + k) (rel : k ≤ 6) : 44 ≤ n := by omega
+theorem cut (n k : Nat) (rank : 50 ≤ n + k) (rel : k ≤ 3) : 47 ≤ n := by omega
 
 variable {S V : Type}
 theorem propagate (act : S → S) (u : V → S) (x y : V)
