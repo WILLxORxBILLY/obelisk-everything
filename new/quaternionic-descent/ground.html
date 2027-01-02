@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hidden clocks · Obelisk</title>
+<style>
+:root{color-scheme:light;--night:#182844;--ink:#162640;--purple:#513e91;--light:#e6e1fa;--sub:#4a5970;--line:#d9dfea;--hot:#b23b12;--ok:#126159;--orange:#ff9560;--mint:#61d5be}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#f3f5f9;color:var(--ink)}
+.wrap,main{max-width:1130px;margin:auto;padding:26px clamp(14px,3vw,40px)}
+header{background:var(--night);color:white}
+header .wrap{padding-bottom:0}
+.strip,footer,.spread,.chips,.keys{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
+.strip,footer,.spread{justify-content:space-between}
+.strip,small,.eyebrow{font:600 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.09em}
+.strip{color:#93e6d8}
+.strip span:last-child{outline:1px solid #6a819d;border-radius:20px;padding:3px 10px;color:white}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{font:normal clamp(2.2rem,5vw,3.7rem)/1.09 Georgia,serif;letter-spacing:-.03em}
+h1{margin:22px 0 12px}
+h2{font-size:clamp(1.72rem,3vw,2.25rem)}
+h3{font-size:17px;line-height:1.35}
+p{max-width:80ch}
+header p{color:#dae1f2;margin-bottom:25px}
+nav{display:flex;gap:6px}
+button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);border-radius:7px;background:white;padding:8px 13px}
+button{font-weight:600;font-size:14px}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+button:hover{border-color:var(--purple)}
+nav button{flex:1;padding:14px;background:#2a3c5a;border:none;color:white;border-radius:10px 10px 0 0;font-size:16px;display:flex;gap:10px;align-items:center;text-align:left}
+nav button:hover{background:#354d73}
+nav button[aria-pressed=true]{background:#f3f5f9;color:var(--ink)}
+nav small{color:#88e8d8}
+nav button[aria-pressed=true] small{color:var(--purple)}
+a{color:var(--purple);text-underline-offset:3px}
+.intro{margin:8px 0 20px;color:var(--sub);max-width:88ch}
+.grid,.card,.stack,.summary,.matrix{display:grid;gap:18px;min-width:0}
+.grid{grid-template-columns:minmax(0,1fr) minmax(0,1.72fr);align-items:start}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:clamp(15px,2vw,25px);align-content:start}
+.stack{align-content:start}
+.summary{grid-template-columns:1fr 1fr;gap:14px}
+.summary>div{min-width:0}
+.summary>div+div{border-left:1px solid var(--line);padding-left:16px}
+small,.help,figcaption,footer{color:var(--sub)}
+.help,figcaption,footer{font-size:14px}
+.help+.help{margin-top:9px}
+.value{display:block;font-size:clamp(22px,3vw,32px);font-variant-numeric:tabular-nums;line-height:1.25;letter-spacing:-.025em;margin:5px 0;overflow-wrap:anywhere}
+label{display:block;font-weight:600}
+output{color:var(--purple);font-variant-numeric:tabular-nums}
+input[type=range],select{display:block;width:100%;accent-color:var(--purple);margin:9px 0 0;cursor:pointer}
+select{font-size:15px}
+.chips{gap:7px}
+.chips button{padding:6px 10px}
+.dark{background:var(--night);color:white;border:0;gap:9px}
+.dark .help,.dark figcaption{color:#d1ddf0}
+.dark .eyebrow{color:#91e6d9}
+.diagram{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:13px}
+svg{display:block;width:100%;height:auto;font-family:system-ui,sans-serif}
+svg text{font-variant-numeric:tabular-nums}
+#dial{max-width:265px;margin:auto}
+.chart{margin:5px 0}
+.call{background:#e3f4f0;border-left:4px solid var(--ok);padding:13px 14px;border-radius:0 9px 9px 0;color:#144742}
+.call.bad{background:#fff0e6;border-color:var(--hot);color:#722e11}
+.mono,.badge{font:500 14px/1.55 ui-monospace,monospace;overflow-wrap:anywhere}
+.badge{font-weight:600;color:var(--purple);background:var(--light);padding:4px 11px;border-radius:7px}
+.keys{font-size:13px}
+.keys i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+details{border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;color:var(--purple);font-weight:650}
+details p{margin-top:8px}
+.matrix{grid-template-columns:repeat(16,minmax(0,1fr));gap:3px;max-width:440px;margin:12px auto}
+.matrix i{aspect-ratio:1;border-radius:3px;background:#dddaee}
+.matrix .neg{background:#50408d}
+.matrix .focus{outline:2px solid var(--hot);outline-offset:1px}
+.matrix .off{background:#eef0f4}
+.matrix .live{background:var(--mint)}
+.matrix .root{background:var(--orange)}
+.matrix .sel{outline:2px solid var(--night);outline-offset:1px}
+.row{border-top:1px solid var(--line);padding-top:12px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.track{background:#e5e9f0;height:16px;border-radius:15px;position:relative;margin:34px 0 15px}
+#fill{height:100%;background:var(--purple);border-radius:inherit}
+.marker{position:absolute;top:-6px;height:28px;width:2px;background:var(--hot);left:70.710678%}
+.marker span{position:absolute;white-space:nowrap;bottom:100%;left:50%;transform:translateX(-50%);color:var(--hot);font-weight:600}
+footer{border-top:1px solid var(--line);margin-top:23px;padding-top:14px}
+[hidden]{display:none!important}
+@media(max-width:780px){.grid{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1fr}.controls>p,.controls>.chips,.controls>details{grid-column:1/-1}nav button{font-size:15px;padding:12px}}
+@media(max-width:560px){.controls{grid-template-columns:1fr}nav button{font-size:14px;padding:10px 7px;display:block}nav small{display:block;margin-bottom:2px}.diagram{grid-template-columns:1fr}.chart text{font-size:18px}.strip{font-size:10px}.wrap,main{padding-top:19px}.summary>div+div{padding-left:10px}.summary{gap:8px}.grid,.card,.stack{gap:15px}.dark{gap:6px}.matrix{gap:2px}.value{font-size:21px}.help,figcaption{font-size:13px}}
+</style></head>
+<body>
+<header><div class="wrap">
+<div class="strip"><span>Obelisk &nbsp; / &nbsp; Physical occurrence</span><span>Model only</span></div>
+<h1>How long can a fault hide?</h1>
+<p>A silent clock can pass every short test and fail later. Compare fixed and randomly chosen depths, then inspect the original eight profiles behind each mask.</p>
+<nav aria-label="Experiments"><button data-tab="clock" aria-pressed="true"><small>01</small>Hidden clock</button><button data-tab="mask" aria-pressed="false"><small>02</small>Native mask</button><button data-tab="pair" aria-pressed="false"><small>03</small>Two labs</button></nav>
+</div></header>
+<main>
+<section id="clock">
+<h2>Move the fault beyond the test</h2>
+<p class="intro">The visible port and a hidden slot each have 16 levels. One fixed interaction T exchanges them and advances a hidden clock. At its last position T skips the exchange but still advances. The clock begins at zero.</p>
+<div class="grid"><div class="stack">
+<article class="card controls">
+<label><span class="spread">Clock positions L <output id="lengthOut"></output></span><input type="range" id="length" min="2" max="64" value="12"></label>
+<label><span class="spread">Inspect prefix N <output id="depthOut"></output></span><input type="range" id="depth" min="0" max="127" value="6"></label>
+<div class="chips"><button id="start">Start</button><button id="hit">First fault</button><button id="step">Next step →</button></div>
+<label>Sampling law<select id="law"><option value="geo">Geometric · all depths</option><option value="flat">Uniform · fixed cutoff</option><option value="tail">Heavy tail · all depths</option></select></label>
+<label id="geoOpt"><span class="spread">Continue chance r <output id="ratioOut"></output></span><input type="range" id="ratio" min="5" max="99" value="50"></label>
+<label id="flatOpt" hidden><span class="spread">Last depth K <output id="limitOut"></output></span><input type="range" id="limit" min="0" max="127" value="8"></label>
+<p class="help" id="rule"></p>
+<div class="chips"><button id="blind">Hide the fault</button><button id="more">Give it a tail</button><button id="slow">Slow decay</button></div>
+</article>
+<article class="card"><h3>What perfect return would imply</h3>
+<p class="help">Assume a fixed finite specimen, a genuine local bank, fresh private masks and an isolated Bell reference. Positive weight at every finite depth reaches the entire accessible support. Exact population return of one then forces exchange with a 16-level subsystem there, allowing independent residual motion.</p>
+<p class="help">Sealed levels remain invisible. No finite run proves an exact population probability. A clock as large as needed can make the detectable discrepancy arbitrarily small.</p>
+</article>
+</div>
+<div class="stack">
+<article class="card dark">
+<div class="spread"><span class="eyebrow">A single depth</span><span id="hiddenSize" class="help"></span></div>
+<div class="diagram">
+<svg id="dial" viewBox="0 0 266 266" role="img" aria-label="Clock phase of each call"></svg>
+<div><h3 id="now"></h3><p id="action" style="margin-top:9px" class="help"></p>
+<p id="prob" class="mono" style="color:#95f0da;margin-top:13px"></p></div></div>
+<p class="keys"><span><i style="background:#61d5be"></i>First T</span><span><i style="background:#c4b3ff"></i>Second T</span><span><i style="background:#ff9560"></i>Skipped exchange</span></p>
+<figcaption>Run N steps of a private uniform visible mask followed by T. Install a fresh Bell pair on the visible port and reference. Call T, mask the visible port again, call T again and test Bell return.</figcaption>
+</article>
+<article class="card" aria-live="polite">
+<div class="summary"><div><small>Mean rejection</small><strong class="value" id="miss"></strong><div class="help">Across all sampled depths</div></div>
+<div><small>Mean calls to T</small><strong class="value" id="calls"></strong><div class="help">Prefix plus two echo calls</div></div></div>
+<div class="call" id="conclusion"></div>
+<figure><h3>Where the echo starts</h3>
+<svg id="dist" class="chart" viewBox="0 0 592 213" role="img" aria-label="Start probabilities by clock position"></svg>
+<figcaption>Bars combine all depths with the same start position. Orange marks the two positions where a skipped exchange affects the echo. A dark tick below the axis marks the inspected depth. Heights use a linear scale.</figcaption>
+</figure>
+<details open><summary>From a skipped exchange to rejection</summary><p class="help">If both calls exchange, the original visible state returns exactly. With one skipped exchange, the visible output is independent of the Bell reference. It passes with probability 1/256.</p><p class="mono" id="calc"></p><p class="help" id="lawCalc"></p><p class="help" id="repeat"></p></details>
+</article></div></div>
+</section>
+<section id="mask" hidden>
+<h2>Erase one port with two charged words</h2>
+<p class="intro">Begin with the original eight one-bit addresses. Retain the XOR of the two profiles whenever comparison is positive. The browser repeats this procedure until no new actor appears.</p>
+<div class="grid"><article class="card">
+<p class="eyebrow">Cumulative bank size</p><h2 id="sizes"></h2>
+<label><span class="spread">Mask grade x <output id="maskOut"></output></span><input type="range" min="0" max="255" value="91" id="grade"></label>
+<label><span class="spread">Operator grade z <output id="opOut"></output></span><input type="range" min="0" max="255" value="13" id="op"></label>
+<div class="chips"><button id="identity">Identity mask</button><button id="constant">Scalar operator</button><button id="first">First hot pair</button></div>
+<p class="help">Original profile rows, in decimal</p><div class="mono" id="raw"></div>
+<p class="help">A profile is the XOR of the rows selected by the address bits. Comparison B(a,b) is the parity of the overlap of profile(a) with b. The same row convention is used by <a href="bank.py">bank.py</a>.</p>
+</article>
+<article class="card" aria-live="polite">
+<div class="spread"><h3>Signed product in the original section</h3><span class="badge" id="maskSign"></span></div>
+<p class="mono" id="product"></p><p class="help" id="pairRule"></p>
+<div class="row"><h3>Action of all masks on the selected operator</h3><p class="help">Read left to right from 0 through 255. The outlined tile is the current mask.</p>
+<div class="matrix" id="signs" aria-hidden="true"></div>
+<div class="keys"><span><i style="background:#dddaee"></i>+1</span><span><i style="background:#50408d"></i>−1</span><span><i style="outline:2px solid #b23b12"></i>Selected</span></div>
+</div>
+<p id="effect" class="mono"></p><div id="erased" class="call"></div>
+<p class="help">The overall multiplication sign cancels in conjugation. Uniform private choice over x keeps only the scalar component on the visible port. Computing a table supplies neither physical action nor secrecy.</p>
+</article></div></section>
+<section id="pair" hidden>
+<h2>Can two separated labs share a hot pair?</h2>
+<p class="intro">Select one of the ordered charged pairs with comparison one. For a fixed signed representation, Jₐ and Jᵦ anticommute and square to −I. In this example use the Hermitian observables A₀ = iJₐ and A₁ = iJᵦ on a complex Bell pair of dimension 16.</p>
+<div class="grid"><article class="card">
+<div class="pair"><label>First actor<select id="actor"></select></label><label>Second actor<select id="mate"></select></label></div>
+<label><span class="spread">Visibility v <output id="visOut"></output></span><input type="range" min="0" max="100" value="90" id="vis"></label>
+<div class="chips"><button id="local">70%</button><button id="cross">71%</button><button id="ideal">Ideal pair</button></div>
+<p class="help">Mix the ideal Bell state with completely mixed noise in proportions v and 1−v. The second lab measures (A₀ᵀ ± A₁ᵀ)/√2. Assume independent setting choices and no communication during a trial.</p>
+<p class="help">The CHSH comparison is a model calculation. A single maximal pair can be realized with just one Bell qubit per lab. It cannot by itself identify this entire bank or certify a material owner.</p>
+</article><article class="card" aria-live="polite">
+<div class="summary"><div><small>Hot ordered pairs</small><strong class="value" id="count"></strong></div><div><small>CHSH score</small><strong class="value" id="chsh"></strong></div></div>
+<div><div class="track"><div id="fill"></div><div class="marker"><span>Local 2</span></div></div><div class="spread help"><span>0</span><span>2√2</span></div></div>
+<p class="mono" id="corr"></p>
+<div class="call" id="violation"></div>
+<div class="row"><h3>Partners of the first actor</h3><div class="matrix" id="friends" aria-hidden="true"></div>
+<p class="keys"><span><i style="background:#ff9560"></i>First actor</span><span><i style="background:#61d5be"></i>Hot partner</span><span><i style="outline:2px solid #182844"></i>Selected partner</span></p></div>
+<p class="help" id="triple"></p>
+</article></div></section>
+<footer><a href="GROUND.md">Proof and assumptions ↗</a><a href="EMERGENT.md">Earlier echo theorem ↗</a><span>Offline calculations · No hardware data</span></footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id),num=id=>Number(el(id).value),show=(id,s)=>el(id).textContent=s;
+const seq=n=>Array.from({length:n},(_,i)=>i),V=seq(256),rows=[22,41,73,134,97,146,148,104],axes=seq(8).map(i=>1<<i);
+const pct=x=>x===0?'0%':x===1?'100%':(x<.0001?(x*100).toExponential(2):Number((x*100).toPrecision(5)))+'%';
+function statusBox(id,s,fault){show(id,s);el(id).classList.toggle('bad',fault)}
+// Compute P(N mod L = j), aggregating the entire tail.
+function residues(L,law,r,K){
+ const js=seq(L);
+ if(law==='geo')return js.map(j=>(1-r)*r**j/(1-r**L));
+ if(law==='flat')return js.map(j=>Math.floor((K+L-j)/L)/(K+1));
+ // p(0)=3/7 and p(n)=(3/7)8^-k on [2^k,2^(k+1)). Discarded mass < 2^-60.
+ const p=js.map(j=>j===0?3/7:0);
+ for(let k=0;k<30;k++){
+  const a=2**k,b=2*a;
+  for(let j=0;j<L;j++)p[j]+=3/7*8**(-k)*(Math.floor((b-1-j)/L)-Math.floor((a-1-j)/L));
+ }
+ return p;
+}
+function stats(L,law,r,K){
+ const p=residues(L,law,r,K),hit=p[L-2]+p[L-1];
+ return {p,hit,reject:hit*255/256,mean:2+(law==='geo'?r/(1-r):law==='flat'?K/2:1)};
+}
+const pt=(j,L,d)=>[133+d*Math.sin(j*2*Math.PI/L),133-d*Math.cos(j*2*Math.PI/L)];
+function dial(L,j){
+ const k=(j+1)%L,skips=[j,k].includes(L-1),a=[];
+ const dot=(i,dist,r,fill,stroke,w)=>{
+  const [x,y]=pt(i,L,dist);
+  a.push('<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'"/>');
+ };
+ a.push('<circle cx="133" cy="133" r="103" fill="#203657" stroke="#425777" stroke-width="1.5"/>');
+ for(const i of seq(L)){
+  const c=i===j?'#61d5be':i===k?'#c4b3ff':'#879cb8';
+  if(i===j||i===k)dot(i,103,Math.min(15,284/L),c,'none',0);
+  dot(i,103,Math.min(9,171/L),i===L-1?'#ff9560':'#263f62',c,1.8);
+  if(i===0||i===L-1||L<=12){
+   const [x,y]=pt(i,L,124);
+   a.push('<text x="'+x+'" y="'+(y+4)+'" font-size="12" text-anchor="middle" fill="'+(i===L-1?'#ffad86':'#d6e5ff')+'">'+i+'</text>');
+  }
+ }
+ a.push('<g text-anchor="middle"><text x="133" y="108" font-size="12" letter-spacing="2" fill="#bdd1eb">BELL PASS</text><text x="133" y="151" font-weight="630" font-size="36" fill="'+(skips?'#ffab82':'#8ef3e0')+'">'+(skips?'1/256':'1')+'</text><text x="133" y="174" font-size="13" fill="#e4ebff">at this depth</text></g>');
+ el('dial').innerHTML=a.join('');
+ el('dial').setAttribute('aria-label','Echo starts at '+j+' then moves to '+k+'. Conditional pass '+(skips?'1/256':'1')+'.');
+}
+function plot(p,j){
+ const y=174,dx=500/p.length,top=Math.max(...p),x=i=>80+i*dx;
+ const a=[];
+ for(const t of [0,.5,1]){
+  const py=y-t*146;
+  a.push('<path d="M80 '+py+'h500" stroke="#d9dfea"/><text x="72" y="'+(py+5)+'" fill="#4a5970" text-anchor="end">'+Number((top*t*100).toPrecision(3))+'%</text>');
+ }
+ p.forEach((w,i)=>{
+  const h=w/top*146,mid=x(i+.5);
+  a.push('<rect x="'+x(i+.08)+'" y="'+(y-h)+'" width="'+(.84*dx)+'" height="'+h+'" fill="'+(i>=p.length-2?'#d75b24':'#6151a5')+'"><title>Position '+i+' · '+pct(w)+'</title></rect>');
+  if(p.length<15||i===0||i===p.length-1||i%Math.ceil(p.length/10)===0&&i<p.length-4)
+   a.push('<text text-anchor="middle" x="'+mid+'" y="205" fill="#4a5970">'+i+'</text>');
+  if(i===j)a.push('<path d="M'+mid+' 177l-5 8h10Z" fill="#162640"/>');
+ });
+ el('dist').innerHTML=a.join('');
+}
+function clock(){
+ const L=num('length'),N=num('depth'),K=num('limit'),r=num('ratio')/100,law=el('law').value;
+ const j=N%L,k=(j+1)%L,skip=j>=L-2;
+ const {p,hit,reject,mean}=stats(L,law,r,K);
+ show('lengthOut',L);show('depthOut',N);show('ratioOut',num('ratio')+'%');show('limitOut',K);
+ show('hiddenSize','E has '+(16*L)+' levels');
+ show('now','Position '+j+' → '+k);
+ show('action',skip?'The '+(j===L-1?'first':'second')+' call skips exchange. The Bell reference loses its partner.':'Both calls exchange. The first parks the input in the slot. The second returns it.');
+ const w=law==='geo'?(1-r)*r**N:law==='flat'?(N>K?0:1/(K+1)):N===0?3/7:3/7*8**(-Math.floor(Math.log2(N)));
+ show('prob','P(N = '+N+') = '+pct(w));
+ el('geoOpt').hidden=law!=='geo';el('flatOpt').hidden=law!=='flat';
+ show('rule',law==='geo'?'Choose N = n with probability (1−r)rⁿ. Every finite depth has positive weight.':
+ law==='flat'?'Sample N uniformly from 0 through K. No trial probes a longer prefix.':
+ 'Give depth 0 weight 3/7. Give each depth from 2ᵏ to 2ᵏ⁺¹−1 weight (3/7)8⁻ᵏ for k ≥ 0. The mean depth is one, as at r = 50%.');
+ show('miss',pct(reject));show('calls',Number(mean.toPrecision(5)));
+ statusBox('conclusion',reject===0?'Blind spot. The largest prefix is '+K+'. This clock passes every available echo.':
+ law==='flat'?'This clock can be exposed, but any L greater than '+(K+2)+' would still pass for every allowed depth.':
+ 'This law can expose every finite clock in this family. The first affected prefix here is '+(L-2)+'.',law==='flat');
+ show('calc','P(skip) = '+pct(hit)+'   ·   P(reject) = P(skip) × 255/256');
+ show('lawCalc',law==='geo'?'P(skip) = (rᴸ⁻² + rᴸ⁻¹)(1−r)/(1−rᴸ). The two terms sum the affected positions over all clock cycles.':
+ law==='flat'?'Count prefixes through K that start the echo at either position '+(L-2)+' or '+(L-1)+', then divide by K+1.':
+ 'Dyadic blocks have total mass (3/7)4⁻ᵏ. Their first moments sum to one. The plot sums 30 blocks, leaving less than 2⁻⁶⁰ mass before rounding.');
+ const n=reject===0?Infinity:Math.ceil(Math.log(.05)/Math.log1p(-reject));
+ show('repeat',Number.isFinite(n)?'At least 95% chance of one rejection in '+(n<1e8?n.toLocaleString('en-US'):('about '+n.toExponential(3)))+' independent trials with the clock restarted each time. This is a planning estimate for the model shown.':'Repeating this cutoff test cannot expose this clock.');
+ dial(L,j);plot(p,j);
+}
+// The section uses the lower triangle of B and a negative square on each axis.
+function parity(x){let s=0;while(x){s^=1;x&=x-1}return s}
+const profiles=V.map(x=>rows.reduce((a,b,i)=>x&axes[i]?a^b:a,0));
+const B=(x,y)=>parity(profiles[x]&y);
+const eta=(x,y)=>axes.reduce((s,a,i)=>x&a?s^parity(y&(a|(rows[i]&(a-1)))):s,0);
+const present=new Set(axes),sizes=[8],decode=new Map(profiles.map((p,i)=>[p,i]));
+for(;;){
+ const prev=[...present];
+ prev.forEach((a,i)=>prev.slice(i+1).forEach(b=>{if(B(a,b))present.add(decode.get(profiles[a]^profiles[b]))}));
+ if(present.size===prev.length)break;
+ sizes.push(present.size);
+}
+const actors=[...present].sort((a,b)=>a-b);
+const pairs=V.map(x=>{const a=actors.find(i=>present.has(x^i));return [a,a^x]});
+const signs=V.map(z=>pairs.map(([a,b])=>1-2*(B(a,z)^B(b,z))));
+const partners=V.map(a=>present.has(a)?actors.filter(b=>B(a,b)):[]);
+function paint(id,f){el(id).innerHTML=V.map(i=>'<i class="'+f(i)+'" title="Grade '+i+'"></i>').join('')}
+function mask(){
+ const x=num('grade'),z=num('op'),[a,b]=pairs[x],s=eta(a,b),minus=signs[z].filter(v=>v<0).length;
+ show('sizes',sizes.join(' → '));show('raw',rows.join('  ·  '));show('maskOut',x);show('opOut',z);
+ show('maskSign',s?'Negative':'Positive');
+ show('product','J['+a+'] J['+b+'] = '+(s?'−':'')+'J['+x+']');
+ show('pairRule','Take the least charged a for which b = a XOR x is also charged. Here B(a,b) = '+B(a,b)+'. The ordered multiplication sign comes from the triangular section.');
+ paint('signs',i=>(signs[z][i]<0?'neg ':'')+(i===x?'focus':''));
+ show('effect','B('+a+', '+z+') XOR B('+b+', '+z+') = '+B(x,z)+'   ·   sign '+(signs[z][x]<0?'−1':'+1'));
+ show('erased',(256-minus)+' positive and '+minus+' negative signs. '+(z?'The selected component averages to zero.':'The scalar component survives with weight one.'));
+}
+function options(xs){return xs.map(i=>'<option value="'+i+'">'+i+'</option>').join('')}
+function pair(){
+ const a=num('actor');
+ if(el('mate').dataset.a!==String(a)){el('mate').innerHTML=options(partners[a]);el('mate').dataset.a=String(a)}
+ const b=num('mate'),v=num('vis')/100,r=v/Math.SQRT2;
+ show('count',partners.flat().length.toLocaleString('en-US'));show('visOut',num('vis')+'%');show('chsh',(4*r).toFixed(4));
+ el('fill').style.width=num('vis')+'%';
+ show('corr','E₀₀ = E₀₁ = E₁₀ = −E₁₁ = '+r.toFixed(5));
+ statusBox('violation',4*r>2?'The score exceeds the classical local ceiling. The transition is at v = 1/√2.':'The score is compatible with the local bound of two.',4*r<=2);
+ paint('friends',i=>i===a?'root':i===b?'live sel':partners[a].includes(i)?'live':'off');
+ show('triple','Grade '+a+' has '+partners[a].length+' hot partners among the '+actors.length+' actors. Together with '+b+' it produces '+(a^b)+'. Each of the 1,120 planes contributes six ordered pairs.');
+}
+const handlers={clock,mask,pair};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('nav button').forEach(c=>c.setAttribute('aria-pressed',String(c===b)));
+ document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==b.dataset.tab);
+});
+document.querySelectorAll('input,select').forEach(c=>c.oninput=()=>handlers[c.closest('section').id]());
+function preset(id,vals){el(id).onclick=()=>{Object.entries(typeof vals==='function'?vals():vals).forEach(([k,v])=>el(k).value=v);handlers[el(id).closest('section').id]()}}
+preset('start',{depth:0});preset('hit',()=>({depth:num('length')-2}));preset('step',()=>({depth:(num('depth')+1)%128}));
+preset('blind',{length:32,limit:29,law:'flat',depth:29});preset('more',{law:'geo',ratio:50});preset('slow',{law:'tail'});
+preset('identity',{grade:0});preset('constant',{op:0});preset('first',{grade:1,op:2});
+preset('local',{vis:70});preset('cross',{vis:71});preset('ideal',{vis:100});
+el('actor').innerHTML=options(actors);clock();mask();pair();
+</script>
+</body></html>
