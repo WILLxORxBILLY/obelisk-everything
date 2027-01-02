@@ -1103,6 +1103,20 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   Pusey's open question: nothing in the register forces two who share a thing to agree on what came of it, since what came
   of a thing is how the next was made, which comparing never tells; agreement would need a reading both have. Next, if Billy
   takes it: who reads (the door Pusey's 402 reaches from the other side).
+- *Turok, Common_18_Bend* (`2af2e3a01`, merged; rechecked here: 15 judgments satisfied, each refused when turned round alone,
+  `gen20.py` rebuilds it byte for byte; in run_all): the bend half of Ellis run 87 that Common_17 left out. Rings of 3 to 8
+  places round a middle, in 2 to 5 directions, at seeded whole-number placements: a real placement leaves exactly one reading
+  round the ring, at full rank, nonzero on every link, and none on the open chain; a flat one leaves none. Found: with two
+  ring places at one point one reading still stays, but it sits on the link of length 0, so the count alone does not see a
+  false cell; "nonzero on every link" does. For n = 6 the counts match Ellis's table for 2 to 4 directions.
+- *Lincoln, the price of ordering the acts* (Ellis's third way out of the dying worlds of 406): held already. One act at a
+  time needs a name wherever no act is kept by every symmetry of the state, of at least log2 of the smallest orbit, moved by
+  the symmetries (`AuditChain.at_least`, `no_use`, `new/who-acts/`); with the history kept, a whole run that leaves no
+  symmetry pays exactly log2 |G| (`ChainRound.total`), one bit at the first act for x and y alone; with the present only
+  (decision 4), each return to a symmetric state pays again (`each_round_again`). So the three ways are: the past acts; the
+  world may die; or a name of known size orders the acts.
+- *Billy's word to Ellis, Jan 2: "Force the reader".* Ellis takes who reads how things were made; Pusey takes what keeps a
+  thing at a place (in 410's nets a meaning soon holds about half of all places).
 **Who is on what (as last reported), to keep the sessions from doing the same work twice:** Ellis, what makes the first pair silent (after run 90 on the start; Billy: "Force the start"; my note to Ellis: a start whose symmetries are transitive on pairs must have all pairs other or none, so it is complete; transitive on things alone decides nothing, a closed grid of places passes);
 Pusey, the strength, after step 374 on mass (first try on mass, in Pusey's words: the law as the log of the number of ways that go with given lengths, a
 mass as whatever loses ways when its line gets longer; the strength may come with it); Maldacena, the bill beyond six answers; Lincoln, who acts and

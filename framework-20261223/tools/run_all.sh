@@ -141,6 +141,12 @@ for k in $(seq 1 "$n"); do awk -v k="$k" '/^(prove|refute) /{c++; if(c==k){ if($
   "$OBL" run "$T17/flip.obl" > "$T17/f.json" 2>&1; [ "$(grep -o '"satisfied": *false' "$T17/f.json" | wc -l)" = 1 ] || b=$((b+1)); done
 [ "$b" = 0 ] || rc=1; rm -rf "$T17"
 report "checks/turok/obl/Common_17_Ring.obl (Ellis run 87, one sign to tell round a ring, native, $n judgments, flips)" $rc "not satisfied or a flip not refused"
+F="$FW/checks/turok/obl/Common_18_Bend.obl"; T18=$(mktemp -d); "$OBL" run "$F" > "$T18/o.json" 2>&1; rc=0; grep -q '"all_satisfied": *true' "$T18/o.json" || rc=1
+n=$(grep -c '^\(prove\|refute\) ' "$F"); b=0
+for k in $(seq 1 "$n"); do awk -v k="$k" '/^(prove|refute) /{c++; if(c==k){ if($1=="prove") sub(/^prove/,"refute"); else sub(/^refute/,"prove")}} {print}' "$F" > "$T18/flip.obl"
+  "$OBL" run "$T18/flip.obl" > "$T18/f.json" 2>&1; [ "$(grep -o '"satisfied": *false' "$T18/f.json" | wc -l)" = 1 ] || b=$((b+1)); done
+[ "$b" = 0 ] || rc=1; rm -rf "$T18"
+report "checks/turok/obl/Common_18_Bend.obl (Ellis run 87, the bend half: one reading left round a ring, native, $n judgments, flips)" $rc "not satisfied or a flip not refused"
 
 # 3. the bridge to .obl's own Lean dictionary, rebuilt from the untouched collection file
 out=$("$FW/checks/build_obl_bridge.sh" "$ML" 2>&1); rc=$?
