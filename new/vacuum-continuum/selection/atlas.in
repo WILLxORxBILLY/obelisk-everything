@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Charge and the sea · Obelisk N3</title>
+<style>
+*{box-sizing:border-box}body{background:#f1f3ef;color:#15384c;font:16px/1.52 system-ui,sans-serif;margin:0}
+main{margin:auto;padding:2rem;max-width:1220px}header{border-top:5px solid #15384c;padding-top:1rem}
+small{color:#006d62;font-weight:bold;letter-spacing:.12em;font-size:.75em;text-transform:uppercase}
+h1{font:clamp(2.25rem,5vw,4.4rem)/1.07 Georgia,serif;margin:.2em 0;letter-spacing:-.03em}p{max-width:77ch;color:#455f6e;margin:.6em 0}
+h2{margin:0 0 .45em;font-size:1.3em}article{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.4em 0}
+section{min-width:0;background:white;border:1px solid #d2dcdf;border-radius:10px;padding:1.35em}
+nav,label{display:flex;gap:.55em;align-items:center;flex-wrap:wrap}nav{min-height:46px}
+button,select{color:inherit;background:#fff;border:1px solid #92acae;border-radius:5px;font:inherit;padding:.42em .7em;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:#006f66;color:white}input{accent-color:#007769;max-width:100%}
+output{display:block;background:#eaf5f2;padding:.68em;border-left:3px solid #00796f;font:600 .92rem/1.5 ui-monospace,monospace;min-height:4.4em;overflow-wrap:anywhere}
+svg{display:block;width:100%;margin:.6em 0}svg text{font:14px system-ui;fill:#25485c}
+footer{font-size:.92rem;color:#455f6e}a{color:#006d62}
+@media(max-width:850px){article{grid-template-columns:1fr}main,section{padding:1rem}svg text{font-size:16px}}
+</style>
+<main><header><small>Obelisk &nbsp; / &nbsp; N3 &nbsp; · &nbsp; interactive atlas 03</small>
+<h1>One bit of order, a sea of words</h1>
+<p>Exchange two charges. A branch lets them trade places and return to the same occupied set. Follow the sign, then count which histories survive when every permitted move has to preserve it.</p>
+<nav><button id="play" aria-pressed="false">Play exchange</button><button id="refine" aria-pressed="false">Play depth</button><button id="reset">Reset</button></nav></header>
+<article><section><small>01 / Transport</small><h2>Can a return hide an exchange?</h2>
+<nav><select id="graph" aria-label="Network"><option value="star">Branch</option><option value="ring">Cycle</option><option value="path">Path</option></select><label><input type="checkbox" id="bit" checked>Read order</label>
+<label>Step <input type="range" min="0" max="6" id="step" value="6"></label></nav>
+<svg id="net" viewBox="0 0 460 210" role="img" aria-label="Animated motion of two labeled particles"></svg>
+<output id="sign"></output><p>The letters track identity for the audit. The occupied subset forgets them. On a path two particles cannot pass. An opposite sign on a closed walk survives every local relabeling.</p></section>
+<section><small>02 / Historical J8 bank</small><h2>All sectors compete</h2>
+<nav><label>Depth index <input type="range" min="0" max="8" id="depth" value="8"></label><label><input type="checkbox" id="miss">Count misses</label></nav>
+<svg id="mass" viewBox="0 0 460 210" role="img" aria-label="Word shares by occupation number"></svg>
+<output id="score"></output><p>Hit mode counts length 2m from the actual turn table, with one empty step. Counting misses as separate letters displays its deep limit. Each size then has its own leading state.</p></section>
+<section><small>03 / Finite spectra</small><h2>Full-state crossover</h2>
+<nav><label>Sites <select id="n"><option>4</option><option>8</option><option>12</option><option>16</option></select></label>
+<label>m / n² <input type="range" id="alpha" min="1" max="62" value="15"></label></nav>
+<svg id="profile" viewBox="0 0 460 210" role="img" aria-label="Distance to selected state against scaled depth"></svg>
+<output id="dist"></output><p>Teal traces finite spectral counts. Orange is the infinite-product limit. A fixed ratio leaves a residual error even as all bounded windows approach the sea.</p></section>
+<section><small>04 / Integer edit test</small><h2>Which modes should receive charge?</h2>
+<nav><label>Precision r <input type="range" min="1" max="7" id="precision" value="1"></label><label><input type="checkbox" id="reverse">Removal</label></nav>
+<svg id="filter" viewBox="0 0 460 210" role="img" aria-label="Integer filter response by one-particle score"></svg>
+<output id="bound"></output><p>Dots are the selected bank’s modes. The rational filter uses only integer path powers before normalization. The bound assumes every packet passes with zero tolerance.</p></section></article>
+<footer>Scores are dimensionless. The binary transport, counted moves and edit stability have separate premises. <a href="CHARGE.md">Charge</a> · <a href="VACUUM.md">Census</a> · <a href="PASSIVITY.md">Integer tests</a> · <a href="READOUT.md">Countermodels</a></footer></main>
+<script>
+const data=COUNTDATA,curves=CURVES,$=s=>document.getElementById(s),num=s=>Number($(s).value),
+teal='#00796f',ink='#173b52',red='#c44c29',grey='#dae5e5',
+dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>',
+line=(x,y,u,v,c=grey,w=1)=>'<path stroke-width="'+w+'" stroke="'+c+'" d="M'+x+' '+y+'L'+u+' '+v+'"/>',
+word=(x,y,t,c=ink)=>'<text style="fill:'+c+'" text-anchor="middle" x="'+x+'" y="'+y+'">'+t+'</text>',
+path=(a,c)=>'<polyline stroke-width="2.4" stroke="'+c+'" fill="none" points="'+a.join(' ')+'"/>';
+function net(){
+ let name=$('graph').value, [points,edges,route]={
+ star:[[[85,46],[365,46],[230,96],[230,180]],[[0,2],[1,2],[2,3]],[[0,1],[2,1],[3,1],[3,2],[3,0],[2,0],[1,0]]],
+ ring:[[[90,45],[370,45],[370,165],[90,165]],[[0,1],[1,2],[2,3],[0,3]],[[0,1],[0,2],[0,3],[1,3],[1,0]]],
+ path:[[[55,100],[170,100],[285,100],[400,100]],[[0,1],[1,2],[2,3]],[[0,1],[0,2],[0,3],[1,3],[0,3],[0,2],[0,1]]]
+ }[name];
+ $('step').max=route.length-1;let k=num('step'),[a,b]=route[k],s='';
+ for(let [i,j] of edges)s+=line(...points[i],...points[j],grey,7);
+ points.forEach(([x,y],i)=>{s+=dot(x,y,23,i===a?teal:i===b?red:grey)+word(x,y+5,i===a?'A':i===b?'B':i,(i===a||i===b)?'white':ink)});
+ $('net').innerHTML=s;
+ $('sign').textContent='Step '+k+' / '+(route.length-1)+' · set {'+[a,b].sort().join(', ')+'} · sign '+($('bit').checked&&a>b?'−1':'+1')+' · '+(k===route.length-1?(a>b?'exchanged':'same order'):'in transit')
+}
+function axes(left=45){
+ let s='';for(let v of [0,.5,1])s+=line(left,175-150*v,440,175-150*v)+word(20,180-150*v,v);
+ return s
+}
+function mass(){
+ let r=data[num('depth')],miss=$('miss').checked,s=axes(),p=miss?Array(9).fill(1/9):r.sector;
+ p.forEach((v,j)=>{let x=66+j*44;s+='<rect x="'+(x-15)+'" y="'+(175-v*150)+'" width="30" height="'+(150*v)+'" fill="'+(j===4?teal:ink)+'"/>'+word(x,197,j)});
+ $('mass').innerHTML=s;
+ $('score').textContent=miss?'All attempts · limit · 1/9 per sector · degenerate':('m = '+r.m+' · sector 4 = '+(100*p[4]).toFixed(2)+'% · closed words '+r.Z)
+}
+function limit(x){let v=0;for(let j=1;j<800;j+=2)v+=Math.log1p(Math.exp(-(Math.PI**2)*x*j));return 1-Math.exp(-2*v)}
+function charts(){
+ let n=num('n'),u=num('alpha')/100,rows=curves[n],m=Math.round(u*n*n),[a,t]=rows[m],s=axes(),map=(x,v)=>[45+600*x,175-v*150];
+ for(let z=0;z<=6;z++)s+=word(45+60*z,197,(z/10).toFixed(1));
+ s+=path(Array.from({length:131},(_,i)=>map(i/200,limit(i/200))),red)+path(rows.map(([x,y])=>map(x,y)),teal)+dot(...map(a,t),6,ink)
+ $('profile').innerHTML=s;$('dist').textContent='n = '+n+' · m = '+m+' · distance '+t.toFixed(5)+' · limit at '+a.toFixed(3)+' = '+limit(a).toFixed(5);
+ let r=num('precision'),sg=$('reverse').checked?-1:1,K=Math.ceil(Math.log2(n+1)),L=1/Math.sin(Math.PI/(2*(n+1)))-1,gap=2*Math.sin(Math.PI/(2*(n+1)));
+ function f(x){let p=1,q=1;for(let j=0;j<=K;j++){p*=(1+sg*x*2**j)**(2*r);q*=(1-sg*x*2**j)**(2*r)}return p/(p+q)}
+ let point=x=>[242+98*x,175-150*f(x)];
+ s=axes()+line(242,22,242,175,ink);
+ for(let j=-2;j<=2;j++)s+=word(242+98*j,197,j);
+ s+=path(Array.from({length:401},(_,i)=>point(i/100-2)),teal);
+ for(let j=1;j<=n;j++)s+=dot(...point(2*Math.cos(Math.PI*j/(n+1))),4,red);
+ $('filter').innerHTML=s;
+ $('bound').textContent='n = '+n+' · r = '+r+' · '+(sg===1?'insert':'remove')+' · distance ≤ '+Math.min(1,Math.sqrt(2*L/gap)/(9**r-1)).toExponential(3)
+}
+let timer,playing;
+function stop(){clearInterval(timer);if(playing)$(playing).setAttribute('aria-pressed','false');playing=null}
+function refresh(){net();mass();charts()}
+function play(id,key){let old=playing;stop();if(id===old)return;playing=id;$(id).setAttribute('aria-pressed','true');
+ if(key==='depth')$('miss').checked=false;
+ timer=setInterval(()=>{$(key).value=(num(key)+1)%(Number($(key).max)+1);refresh()},690)}
+$('play').onclick=()=>play('play','step');$('refine').onclick=()=>play('refine','depth');
+document.querySelectorAll('select,input').forEach(x=>x.oninput=()=>{stop();if(x.id==='graph'){$('step').max=6;$('step').value=6}refresh()});
+$('reset').onclick=()=>{stop();$('step').max=6;for(let [key,v] of Object.entries({graph:'star',step:6,depth:8,n:8,alpha:15,precision:1}))$(key).value=v;
+ $('bit').checked=true;$('miss').checked=false;$('reverse').checked=false;refresh()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});$('reset').click()
+</script></html>

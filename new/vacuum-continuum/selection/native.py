@@ -80,6 +80,29 @@ for i in sites[1:]:
     base+=[f's{i} = other(s{i^(1<<j)},p{frame[j]})']
 assert len(set(x))==256
 base+=['case all = '+arr(f's{i}' for i in sites)]
+# Independently implement the transported sheet as F8 comparisons on all 256 subsets.
+# The probe for a parity is mask transformed by the inverse frame pairing.
+def toggles(drop):
+    code=base+[f'read zeros = {arr([0]*256)}']
+    for i,g in enumerate(frame):
+        code+=[f'case moved{i} = '+arr(f'other(p{g},s{j})' for j in sites)]
+    for i in range(8):
+        mask=(2<<i)-1
+        if drop and i==7:mask^=1
+        probe=mask^(255 if mask.bit_count()%2 else 0)
+        code+=[f'read f{i} = compare(s{probe},all)']
+        for j in range(8):
+            code+=[f'read f{i}on{j} = compare(s{probe},moved{j})']
+        code+=[f'prove force(zeros,0,other(f{i},f{i}on{i}),1)']
+    for i,j in combinations(range(8),2):
+        code+=[f'read d{i}b{j} = other(other(f{i},f{j}on{i}),other(f{j},f{i}on{j}))',
+               f'prove force(zeros,0,d{i}b{j},1)']
+    return code
+sheet=run('Diamond',toggles(False),save=True)
+for i,j in combinations(range(8),2):assert sheet[f'd{i}b{j}']==[1]*256
+wrong=run('MissingBit',toggles(True),[14])
+assert wrong['d0b7']==[0]*256
+print('Diamond 8 squares and 28 order tests at 256 roots. Dropped spectator wire rejects only index 14.')
 T=[]
 for i in range(7):
     actor=frame[i]^frame[i+1]

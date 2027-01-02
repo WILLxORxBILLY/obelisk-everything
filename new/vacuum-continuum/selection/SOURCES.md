@@ -17,3 +17,9 @@ This is the third pass of Vacuum, Thermodynamics and Continuum, following [the m
 * [Peschel, 2003](https://arxiv.org/abs/cond-mat/0212631) for free-fermion reduced states. The proof of the single-orbital distance uses the determinant moments directly.
 
 These are comparisons of mathematical assumptions and conclusions. No external priority or hardware claim is made.
+
+## Integer edits and certification
+
+[PASSIVITY.md](PASSIVITY.md) specializes the ground-state commutator inequality to integer linear creation and removal packets. The product at dyadic scales is a variant of the rational approximation method of [Newman (1964)](https://doi.org/10.1307/mmj/1028999029) and subsequent work on rational sign approximation, including [Sherstov](https://arxiv.org/abs/0910.1862). The finite sign-transcript obstruction uses ordinary conjugation of eigenfrequencies in the path's real cyclotomic field. The claim is about certifying a state by measured edit signs. It does not claim a new sign approximation theorem.
+
+The native [Diamond](data/Diamond.obl) program computes the extra sheet rule from actual comparisons, independently of [Witness](data/Witness.obl) on signed words. Every pair result is asserted over the 256 profiles. The injected omission at site eight removes dependence on site one and breaks exactly that pair. These are two implemented tests. Their agreement does not enact any physical command. The Lean file checks finite algebraic components. The representation classification, asymptotics and bit bounds are written proofs with computational controls.
