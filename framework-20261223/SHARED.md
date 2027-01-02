@@ -373,4 +373,16 @@ Full text: `closure/first/README.md`; page `closure/first/atlas.html`; plate 22;
 - **One pair can bear one reading** (`one_reading`; 12 ways of 12): 3 points become 5, and it is full. **A second made thing read always makes a branch:** 1,920 ways of 1,920 (`orders.log`); the plainest case in Lean and in the language (`two_readings`, G18). Two readers of one thing are one reading. From four start things on, all other to each other, the first reading does it.
 - **So,** if the register began with one pair (step 60) and nature joins three sides (run 90), at least two made things are read for how they were made. Not: that no order is favoured. Any two readings do.
 - **Supplied now:** these two readings, in place of "a start that does not treat all pairs alike". By step 59 one supply under two names.
+- **Corrected by run 92:** not "read for how they were made". Doubles come in, each with a start thing that can tell it.
 - **Next:** who reads?
+
+## Who reads? Anyone who knows more of the start than you do (Jan 2, Ellis session, run 92; hard problems 3 and 1)
+
+Full text: `closure/who/README.md`; page `closure/who/atlas.html`; plate 23; replay `closure/who/replay.sh`. Builds on run 26 (`related/ELLIS-reader.md`), run 91, and the Lincoln session's rounds 52 and 54.
+- **Nobody reads how a thing was made,** from whatever start (`Who.nobody`).
+- **Doubles:** to a past that knows the start things K, a newcomer can look just like something made from K. Only one with a start thing behind it that is not in K can tell (`knows_more`, `first_reader`); what the double has beyond is silent to all that the past can make (`beyond`); two who meet can tell only if one already could (`together`).
+- **The smallest one is nature's least start:** a - b - c - d in a row, e beside b looks like a, and f beyond e tells (G19). Six things, the branch of runs 32 and 90.
+- **A world of links has no doubles** (`shows_itself`, four known points; with `First.is_its_meaning`, five). Drawn, 1,800 pasts: 0 % there from five points on, 23 to 38 % in a start of places (`alike.log`).
+- **Off the list:** "something reads". It comes with a start that has room and branches. Run 91's trade (two readings in place of a branch) is off: the readers are start things.
+- **Open:** where the branch comes from; which past one is, with what weight (Lincoln); who sees plus or minus.
+- **Next:** who sees plus or minus?

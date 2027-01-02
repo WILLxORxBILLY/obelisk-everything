@@ -12,6 +12,8 @@ Run 90 found: our world is not made of links. Something in it joins three sides.
 
 ## The answer
 
+> **Run 92 (`../who/README.md`) corrects a word.** Nothing here is read for how it was made: nobody can do that. What comes in is a *double*, a thing that looks like a made one to those who know no more than the pair, together with a start thing that can tell the two apart. Counts and proofs stand. But the trade in section 6 is off: the readers are start things.
+
 | Question | Answer | How |
 |---|---|---|
 | What makes the first two silent? | **Nothing has to.** The act of x and y goes both ways round. Both results mean the same, and nothing is other to itself | [Lean: `twins`; .obl: G18, 1 and 2] |
