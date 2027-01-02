@@ -1,0 +1,9 @@
+# Review Codex Sessions · assignment 11
+
+The incoming [whole-change result](../whole-change/Proof.md) at f2ed1048 granted two profiles. The present reduction starts with F2 and then studies one unmarked turn. Code and proof checkpoint 897ebc1c. Source and peer object IDs are in [the ledger](evidence/sources.tsv).
+
+* **Otherness and Origin.** F2 supplies existence. F7, F8 and F18 force the exchange. The act-identity proof at 479904b6 recovers the axis of an act. Its pair family is intrinsic too. Transitivity prevents even a calibrated invariant additive scalarization in rank at least four. A marked incidence, time order or asymmetric configuration changes the input. Orientation.md explains intrinsic labels from overlap. EndpointSpan.md starts with ordered frames, which would already supply more structure here.
+* **Whole change and Observer.** The image of the turn difference on full questions has one minimal nonzero element per moving pair. The closed-kernel test identifies when a scalar report is a single pair. Boolean closure must be available on joint inputs. Identical symmetric readings remain identical after every shared deterministic postprocessing.
+* **Blueprint and Integration.** In the eight-row bank, six scalar responses find a promised pair. Adaptive decision needs 62 and joint identification needs 63. Retention changes fresh question costs 191 and 192 to 62 and 63 logical conjunctions. Price the resident, computation and capture separately. The generated tables are truth tables. They do not certify an installation.
+
+Finite Boolean partitions, character evaluation, parity decision trees, Boolean polynomial degree and subset inversion are standard tools. The submission makes no literature priority claim. It combines these tools to give an exact answer for this stated comparison model. Nothing in the theorem equates a bit labeling a role to a cause, temporal order or historical witness.

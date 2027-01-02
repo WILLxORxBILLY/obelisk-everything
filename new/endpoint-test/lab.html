@@ -1,0 +1,135 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can a change identify its two ends? · Obelisk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#ebf0eb;color:#163447;font:16px/1.42 system-ui,sans-serif}main{max-width:1290px;margin:auto;padding:22px 25px}header,nav,.tools,footer{display:flex;gap:9px;align-items:center;flex-wrap:wrap}header,footer{justify-content:space-between}
+small,.tag{color:#116960;font:bold 12px/1.5 monospace;letter-spacing:.08em}h1{font:normal clamp(32px,4.6vw,58px)/1.1 Georgia,serif;margin:8px 0 18px}button,select{cursor:pointer;appearance:auto;color:#18394c;border:1px solid #bccfc8;border-radius:6px;background:white;padding:8px 12px;font-size:14px}button[aria-pressed=true],button:hover{background:#163447;color:white}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ce642d}input{vertical-align:middle;accent-color:#007669;max-width:135px}nav{margin:8px 0 14px}label{font-size:14px;display:inline-flex;align-items:center;gap:7px}
+article{border-radius:12px;background:#fffefa;border:1px solid #cddbd6;overflow:hidden}.tools{padding:12px 22px;min-height:55px;border-bottom:1px solid #d9e5de;background:#f5f7f2;gap:20px}svg{display:block;width:100%;min-width:760px}#stage{overflow:auto}footer{border-top:1px solid #cddbd6;padding:12px 20px;gap:19px}#caption{max-width:900px;font-size:15px;margin:0}.note{font-size:13px;color:#465b69}a{color:#036963}#save{flex-shrink:0}
+@media(max-width:650px){main{padding:15px 10px}.tools{gap:8px;padding:11px}button{padding:7px}nav{gap:4px}footer{padding:14px}svg{min-width:850px}}
+@media print{@page{size:1250px 885px;margin:0}body{background:white;-webkit-print-color-adjust:exact}main{width:1250px;padding:16px 24px}nav,button,.note,.tools{display:none}article{border:0}h1{font-size:40px;margin-bottom:5px}#stage{overflow:visible}footer{padding:8px 20px}#caption{max-width:1140px;font-size:17px}}
+</style>
+<main><header><small>OBELISK &nbsp; / &nbsp; COMPARISON DYNAMICS</small><small id="ref">F2ED1048 &nbsp; + &nbsp; ENDPOINTS</small></header>
+<h1>Can a change identify its two ends?</h1><nav id="nav" aria-label="Figures"></nav>
+<article><div class="tools" id="panel"></div><div id="stage" tabindex="0" aria-label="Scrollable mathematical diagram"></div><footer><p id="caption" aria-live="polite"></p><button id="save">Save SVG</button></footer></article>
+<p class="note">Offline lab · Use the controls to vary assumptions. On narrow screens scroll across each diagram. Each plate is a mathematical model. No physical run is inferred.</p></main>
+<script>
+const data=DATA_HERE, $=id=>document.getElementById(id)
+const names=["Exchange","Turn atlas","Alias test","Exact cost"]
+const ink='#173848',teal='#00786d',rust='#b5461d',slate='#526774',sand='#fffefa',pale='#e2f1eb',rose='#fbe7d8',rule='#c6d7d2',blue='#405e99'
+let art='',page=0
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;')
+function txt(x,y,s,size=19,c=ink,w=400,a='start',font='Arial,sans-serif'){art+='<text x="'+x+'" y="'+y+'" font-size="'+size+'" font-family="'+font+'" fill="'+c+'" font-weight="'+w+'" text-anchor="'+a+'">'+esc(s)+'</text>'}
+const mono=(x,y,s,c=slate,sz=15,a='start')=>txt(x,y,s,sz,c,600,a,'monospace')
+function box(x,y,w,h,c=rule,r=0){art+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>'}
+function line(x,y,a,b,c=rule,w=2){art+='<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+c+'" stroke-width="'+w+'"/>'}
+function dot(x,y,r,c){art+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
+function title(a,b){mono(27,31,'0'+(page+1)+'   /   '+names[page].toUpperCase(),teal);txt(26,77,a,36,ink,400,'start','Georgia,serif');txt(28,110,b,19,slate);line(27,135,1172,135)}
+function banner(a,b){box(26,546,1148,73,ink,8);mono(45,575,a,'#89e6cf',16);txt(45,603,b,19,'white')}
+function range(id,l,min,max,val){return '<label>'+l+' <input type="range" id="'+id+'" min="'+min+'" max="'+max+'" value="'+val+'"><output id="'+id+'out">'+val+'</output></label>'}
+function menu(id,l,list){return '<label>'+l+' <select id="'+id+'">'+list.map((v,i)=>'<option value="'+i+'">'+v+'</option>').join('')+'</select></label>'}
+const get=id=>Number($(id).value)
+function go(p){
+ page=p
+ $('nav').innerHTML=names.map((n,i)=>'<button aria-pressed="'+(p===i)+'" onclick="go('+i+')">'+(i+1)+' &nbsp;'+n+'</button>').join('')
+ $('panel').innerHTML=[
+ range('yaw','Rotate',-80,80,-22)+range('elev','Tilt',-55,55,19)+menu('end','Display convention',['Original labels','Exchange labels']),
+ range('h','Turn',1,255,32)+range('label','Pair label',0,63,28)+range('n','Answers',0,6,3),
+ menu('pair','Single pair',data.banks[1].actors[0].pairs.map(t=>t.join(' ↔ ')))+menu('deg','Degree limit',['Linear','Quadratic','Cubic']),
+ menu('rank','Rank',[4,6,8,10])+menu('kind','Cost unit',['Scalar answers','Fresh ANDs','Shared ANDs'])
+ ][p]
+ if(p===2){$('pair').value=3;$('deg').value=2}
+ if(p===3)$('rank').value=2
+ $('panel').oninput=()=>draw()
+ draw();$('stage').scrollLeft=0
+}
+const list=n=>Array.from({length:n},(_,i)=>i)
+const bits=(x,n)=>x.toString(2).padStart(n,'0')
+function draw(){
+ art='';box(0,0,1200,638,sand)
+ let note=[plane,turn,alias,cost][page]()
+ document.querySelectorAll('input').forEach(i=>$(i.id+'out').value=i.value)
+ $('stage').innerHTML='<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+names[page]+'" viewBox="0 0 1200 638"><title>'+names[page]+'</title><desc>'+esc(note)+'</desc>'+art+'</svg>'
+ $('caption').innerText=note
+}
+function plane(){
+ title('An exchange with no preferred first member','The three positive grades form a triangle. Their complete linear signatures with zero form a regular tetrahedron.')
+ const A=get('yaw')*Math.PI/180,E=get('elev')*Math.PI/180,D=get('end')
+ const P=[[1,1,1],[-1,-1,1],[1,-1,-1],[-1,1,-1]].map(([x,y,z],i)=>{
+   let X=x*Math.cos(A)-z*Math.sin(A),Z=x*Math.sin(A)+z*Math.cos(A)
+   return {x:296+100*X,y:342-100*(y*Math.cos(E)-Z*Math.sin(E)),z:Z*Math.cos(E)+y*Math.sin(E),i}
+ })
+ const tags=D?['0','b','a','h']:['0','a','b','h']
+ for(let a of P)for(let b of P)if(a.i<b.i)line(a.x,a.y,b.x,b.y,rule,3)
+ let x=P[1],y=P[2];line(x.x,x.y,y.x,y.y,teal,8)
+ for(let a of P.sort((a,b)=>a.z-b.z)){
+  dot(a.x,a.y,25,sand);dot(a.x,a.y,21,[1,2].includes(a.i)?teal:ink)
+  txt(a.x,a.y+7,tags[a.i],21,'white',700,'middle')
+ }
+ box(566,165,594,332,pale,10);mono(598,201,'B(a, –)    /    TWO REVERSED HISTORIES',teal,17)
+ const X=[630,788,937,1083]
+ ;['Route','Start','Finish','XOR'].forEach((a,i)=>txt(X[i],255,a,18,slate,600,'middle'))
+ for(let j=0;j<2;j++){
+  let i=D^j,Y=307+70*j
+  line(590,Y-34,1136,Y-34)
+  ;[i?'b → a':'a → b',i,1-i,1].forEach((a,k)=>txt(X[k],Y+7,a,25,k===3?teal:ink,600,'middle'))
+ }
+ mono(598,454,'Tₕ(0) = 0      Tₕ(h) = h      h = a + b',ink,17)
+ banner('FIXED   /   0 AND h                            EXCHANGED   /   a AND b','Both directions register the same difference, even if every question is available.')
+ return 'Rotate the signature tetrahedron or exchange the labels. The solid green edge joins the only moving pair. Spatial positions encode comparison bits and carry no temporal meaning.'
+}
+function turn(){
+ const C=data.banks[2].actors[get('h')-1],a=get('label'),n=get('n'),P=C.pairs
+ title('Sixty-four pairs can share one turn','Each cell gives two grade numbers. The first n answers filter the cells under the promise of one pair.')
+ for(let i=0;i<64;i++){
+  let x=29+(i%8)*104,y=163+Math.floor(i/8)*45,fit=(i^a)%(2**n)===0
+  box(x,y,99,40,i===a?ink:fit?pale:'#eef1ef',5)
+  mono(x+49,y+25,P[i].join('·'),i===a?'white':fit?teal:'#65737a',15,'middle')
+ }
+ box(879,162,292,354,pale,12)
+ mono(904,195,'TURN   /   '+C.h,teal,16)
+ txt(903,250,P[a].join(' ↔ '),31,ink,600)
+ mono(904,283,'LABEL   '+bits(a,6).split('').reverse().join(''),ink,17)
+ mono(904,314,'SEEN    '+bits(a,6).split('').reverse().join('').slice(0,n)+'·'.repeat(6-n),teal,17)
+ txt(899,416,64>>n,74,teal,600);mono(906,456,'POSSIBLE PAIRS',slate,17)
+ banner('PROBES   /   p = '+C.p+'     q = '+C.q.join(', '),'The label records L(p qᵢ) in probe order. The last surviving cell still admits two opposite directions.')
+ return 'Dark marks the demonstration pair. Pale green cells also fit. Change the turn to inspect all 255 native bank axes. The grade numbers label derived probes in the supplied pairing.'
+}
+function alias(){
+ const a=get('pair'),k=get('deg'),P=data.banks[1].actors[0].pairs
+ title('One pair or the other three?','Both reports agree on all linear and quadratic questions. A cubic question reveals the difference.')
+ let tests=[1,2,2,3],A=[1,a&1,a>>1,+(a===3)],B=A.map((v,i)=>v^+(i===3))
+ for(let i=0;i<4;i++){
+  let y=198+i*84
+  mono(45,y+7,'Q'+i,slate,16)
+  for(let [x,t] of [[140,i===a],[350,i!==a]]){
+   box(x-35,y-25,160,50,t?(x===140?pale:rose):'#eff1ed',9)
+   mono(x+45,y+6,P[i].join(' ↔ '),t?(x===140?teal:rust):'#829391',18,'middle')
+  }
+ }
+ mono(115,156,'SINGLE PAIR',teal);mono(325,156,'COMPLEMENT',rust)
+ line(515,155,515,518)
+ ;['Question','Single','Triple','Agree?'].forEach((s,i)=>txt([582,834,954,1097][i],182,s,18,slate,600,i?'middle':'start'))
+ for(let i=0;i<4;i++){
+  let y=233+74*i,v=tests[i]<=k+1
+  if(i===3)box(545,y-34,620,61,v?rose:'#eff1ed',6)
+  txt(579,y+5,['p','p q₁','p q₂','p q₁ q₂'][i],23,ink)
+  ;[A[i],B[i],i===3?'NO':'YES'].forEach((s,j)=>mono([834,954,1097][j],y+5,v?s:'–',v?[teal,rust,i===3?rust:teal][j]:slate,21,'middle'))
+ }
+ banner(k===2?'SEPARATED   /   DEGREE 3':'INDISTINGUISHABLE   /   DEGREE ≤ '+(k+1),'The triple response is the XOR of the three orange pair responses. Only highlighted pairs contribute.')
+ return 'In the native two-plane model, p changes on each pair and q₁, q₂ stay constant. The four displayed masks span all pair questions. Vary the degree to see where the ambiguity breaks.'
+}
+function cost(){
+ let d=2+get('rank')*2,m=2**d,K=get('kind'),s=K===1?m*d/2:m-1,vals=[d,s-1,s,s]
+ title('A promise changes the price of a proof','Exact worst-case totals for a known turn and a stable, compatible, odd response. Rank '+(d+2)+' gives '+m+' possible pairs.')
+ mono(42,182,['SCALAR ANSWERS','AND GATES   /   FRESH PREPARATION','AND GATES   /   SHARED PREPARATION'][K],slate,16)
+ for(let i=0;i<4;i++){
+  let y=220+76*i
+  txt(42,y+20,['Identify a promised pair','Decide, adaptive','Decide, fixed menu','Certify and identify'][i],21,ink,500)
+  box(336,y-6,727,34,'#e9eeeb',4);box(336,y-6,727*vals[i]/s,34,i===0?teal:i===1?blue:rust,3)
+  mono(1154,y+19,vals[i],ink,23,'end')
+ }
+ banner('SHARP DEGREE THRESHOLD   /   '+(d+1)+'      ·      PAIR LABEL BITS   /   '+d,'Every lower-degree question gives the same answer on a singleton and its complement.')
+ return 'The scales are linear within each view. Gate counts charge Boolean conjunctions for question preparation. Hardware access, preparation of comparisons, result retention and physical occurrence are separate obligations.'
+}
+$('save').onclick=()=>{let a=document.createElement('a'),url=URL.createObjectURL(new Blob([document.querySelector('svg').outerHTML],{type:'image/svg+xml'}));a.href=url;a.download='Obelisk-'+(page+1)+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+go(0)
+</script></html>

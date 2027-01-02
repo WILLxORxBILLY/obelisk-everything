@@ -78,6 +78,7 @@ def runChart(M,h,name,mix):
     L+=['refute covers([d0,d1,d2],single)','prove covers([d1,d2,d3],single)',
         'prove force(d0,1,single,"free")','read joint = change(d1,d2)',
         'refute covers([joint],d3)','prove covers([other(joint,d3)],single)']
+    L+=["read alternate = other(d3,d2)","read adapt = other(d3,change(d1,d2))","prove force(adapt,0,single,1)","prove force(adapt,1,single,0)"]
     # d3 = L(p q1 q2), joint = L(p q1) L(p q2)
     assert [1^x^y*z for x,y,z in zip(tests[3],tests[1],tests[2])]==single
  else:
@@ -85,6 +86,8 @@ def runChart(M,h,name,mix):
     L+=['prove covers('+vec(bits)+',d'+str(m-1)+')','refute covers('+vec(bits[:-1])+',d'+str(m-1)+')']
  v=verify(save(name,L))['values']
  for k,z in tests.items():assert vals(v,'d'+str(k))==z
+ if mix:
+    assert [1^vals(v,'alternate' if a else 'd3')[i]for i,a in enumerate(vals(v,'d1'))]==single
  print(name,len(masks),'cases. Exact comparison and change columns reproduced.')
 cert={}
 with tempfile.TemporaryDirectory()as d:
