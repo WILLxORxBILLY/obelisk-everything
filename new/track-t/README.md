@@ -2,7 +2,7 @@
 
 **Passive result, g=0.** On the actual odd-ring grid with mean faces the pooled sensor is jointly observable for every n≥2. See the [all-size hand proof](passive/JOINT.md) and [evidence ledger](passive/README.md). It needs no spectral separation, new meter or exchange change.
 
-[Passive interactive atlas](passive/atlas.html) · [Horizon plate](passive/horizon.pdf) · [Sharp fast precision](passive/SHARP.md) · [Publication plate](passive/passive.pdf) · [Staircase bounds](passive/STAIRS.md) · [Complementary path inverse](passive/LIFT.md) · [Sibling handoff](HANDOFF.md)
+[Prime theorem plate](passive/primes.pdf) · [Passive interactive atlas](passive/atlas.html) · [Horizon plate](passive/horizon.pdf) · [Sharp fast precision](passive/SHARP.md) · [Publication plate](passive/passive.pdf) · [Staircase bounds](passive/STAIRS.md) · [Complementary path inverse](passive/LIFT.md) · [Sibling handoff](HANDOFF.md)
 
 **Every prime size has the full staircase.** [The computer-assisted proof](passive/PRIMES.md) gives rank min(n+k(n−1), n(n+1)) through every order k. The order-(n+1) kernel is a line. The same slow comparison and [fast repair theorem](passive/REPAIR.md) give recovery by n+3 at every proper odd prime power. For every size the [uniform saturation bound](passive/MIRROR.md) is n+O(√n), so the ratio of the last order to n tends to one. General composite timing is open. See [even sizes](passive/EVEN.md), [cut factors](passive/CUTS.md) and [the earlier composite prefix](passive/RECOVERY.md).
 

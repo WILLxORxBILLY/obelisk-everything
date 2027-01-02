@@ -18,14 +18,14 @@ details,footer{font-size:.87em;color:#486173;margin:20px 0}summary{font-weight:b
 <main>
 <small>OBELISK &nbsp; / &nbsp; TRACK T &nbsp; / &nbsp; g = 0</small>
 <h1>How soon can the bins see it?</h1>
-<p>All odd-ring grids are observable in the passive model. The number of derivatives needed is a separate question. Explore what the proof guarantees, how binary arithmetic loses information, and the last detectable difference at nine rings.</p>
+<p>All odd-ring grids are observable in the passive model. At every prime size the last direction appears at order n + 2. Across all sizes the required order divided by n tends to one. Explore what the proof guarantees, how binary arithmetic loses information, and the last detectable difference at nine rings.</p>
 <section>
 <article>
 <small>01 &nbsp; / &nbsp; CUMULATIVE RANK</small>
 <h2>What is known at each order?</h2>
 <label for="rings">Ring count <output id="nr"></output></label>
 <input id="rings" type="range" min="3" max="129" value="9">
-<div><button data-n="9">9</button><button data-n="15">15</button><button data-n="31">31</button><button data-n="64">64</button><button data-n="105">105</button></div>
+<div><button data-n="9">9</button><button data-n="11">11</button><button data-n="15">15</button><button data-n="31">31</button><button data-n="64">64</button><button data-n="105">105</button></div>
 <svg id="plot" viewBox="0 0 450 218" role="img" aria-label="Rank envelope from the passive theorems"></svg>
 <div class="key"><span style="color:#007469">Proved lower bound</span><span style="color:#b14a20">Conservation ceiling</span></div>
 <label for="order">Derivative order <output id="ko"></output></label><input id="order" type="range" min="0" max="11" value="10">
@@ -74,11 +74,31 @@ details,footer{font-size:.87em;color:#486173;margin:20px 0}summary{font-weight:b
 </article>
 <article>
 <small>06 &nbsp; / &nbsp; GUARANTEED HORIZON</small>
-<h2>Linear growth across all sizes</h2>
-<p>Each dot shows an upper bound on the last derivative needed. Green marks odd sizes, blue marks even sizes. The orange line is the minimum allowed by conservation.</p>
+<h2>How much is still unresolved?</h2>
+<p>Each dot shows the upper bound minus n + 2, the earliest possible saturation order. Green marks odd sizes, blue marks even sizes. The orange line marks zero excess.</p>
 <svg id="limits" viewBox="0 0 450 235" role="img" aria-label="Upper and lower bounds for the saturation order"></svg>
 <div class="summary" id="hbound"></div>
-<p>The linear proof separates the fast and slow components by shifting the derivative window. The chart also uses the sharper order n+1 bound when available. Choose the size in panel 01.</p>
+<p>The proof shifts the fast observations by two and compares the two slow readings. The excess is a guarantee. It can exceed the true delay. Choose the size in panel 01.</p>
+</article>
+<article>
+<small>07 &nbsp; / &nbsp; ELEVEN RINGS</small>
+<h2>Ten directions, then one</h2>
+<p>Choose a subset of the eleven exact preparation directions. Each bit adds one direction to the same background. The selected readings show the scaled differences after baseline subtraction.</p>
+<div id="eleven"></div>
+<label for="time11">Read through order <output id="to11"></output></label>
+<input type="range" id="time11" min="11" max="13" value="12">
+<svg id="read11" viewBox="0 0 440 82" role="img" aria-label="Bins zero through nine at order twelve and bin zero at order thirteen"></svg>
+<div class="summary" id="fibres" aria-live="polite"></div>
+<p>The last bit can flip without changing any reading through order 12. At order 13 bin zero separates the two cases.</p>
+</article>
+<article>
+<small>08 &nbsp; / &nbsp; PROOF MECHANISM</small>
+<h2>Why a prime reaches the limit</h2>
+<p>At prime n the fast part has n(n−1) independent rows between orders 2 and n+1. Subtract these rows from the two low orders to cancel the fast contributions. The surviving slow readings have 2n−1 independent rows.</p>
+<label for="primeN">Prime ring count <select id="primeN"></select></label>
+<svg id="partition" viewBox="0 0 440 134" role="img" aria-label="Fast, slow and final contributions to the rank"></svg>
+<div class="summary" id="total" aria-live="polite"></div>
+<p>The split is a change of proof coordinates. The pooled sensor remains fixed. At composite sizes the same high orders can lose independence in the arithmetic test.</p>
 </article>
 </section>
 <footer>All calculations local · exact counts, no floating-point rank threshold · arena generator units · no change to the sensor or transport</footer>
@@ -86,7 +106,25 @@ details,footer{font-size:.87em;color:#486173;margin:20px 0}summary{font-weight:b
 <script>
 const rows=/*DATA*/, $=id=>document.getElementById(id), green='#00786f', rust='#b94b21',blue='#4868a6';
 let d,selected=0;
+const columns=/*PRIME*/, word11=Array.from('10101101001',Number);
 const label=(x,y,t,a='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'">'+t+'</text>';
+function show11(){
+ const t=+$('time11').value;$('to11').value=t;
+ Array.from($('eleven').children).forEach((b,i)=>{b.textContent=word11[i];b.setAttribute('aria-pressed',!!word11[i])});
+ $('read11').innerHTML=columns.map((r,i)=>{
+ const v=t>=(i===10?13:12)?r.reduce((a,b,j)=>a+b*word11[j],0):'·';
+ return '<rect x="'+(i*40+2)+'" y="9" width="36" height="33" rx="3" fill="'+(v==='·'?'#e3e9ed':'#c6eee1')+'"/>'+label(20+i*40,31,v)
+ }).join('')+label(190,66,'Order 12  /  bins 0 to 9')+label(410,66,'13');
+ $('fibres').textContent=(t===11?'2048 possibilities':t===12?'2 possibilities':'1 possibility')+' for this record';
+}
+for(let j=0;j<11;j++){const b=document.createElement('button');b.setAttribute('aria-label','Direction '+(j+1));b.onclick=()=>{word11[j]^=1;show11()};$('eleven').append(b)}
+$('time11').oninput=show11;show11();
+function split(){
+ const n=+$('primeN').value,N=n*(n+1),f=n*(n-1),s=2*n-1;
+ $('partition').innerHTML=[['Fast',f,green],['Slow',s,blue],['Final',1,rust]].map(([name,a,c],i)=>label(54,30+40*i,name,'end')+'<rect x="68" y="'+(15+40*i)+'" width="'+Math.max(1,290*a/N)+'" height="19" fill="'+c+'"/>'+label(430,30+40*i,a,'end')).join('');
+ $('total').textContent='Rank '+(N-1)+' at order '+(n+1)+'  /  rank '+N+' at order '+(n+2);
+}
+$('primeN').innerHTML=rows.filter(r=>r.prime).map(r=>'<option>'+r.n+'</option>').join('');$('primeN').value=11;$('primeN').onchange=split;split();
 function bounds(k){
  const {n,N,prefix,latest,deficit}=d,top=Math.min(N,n+k*(n-1));
  const lower=Math.max(N-latest+k,n+Math.min(k,prefix)*(n-1)+Math.max(0,k-prefix),
@@ -106,7 +144,7 @@ function rank(){
  }
  s+='<path stroke="#94a7ae" stroke-dasharray="4 3" d="M'+X(k)+' 10 V180"/><circle cx="'+X(k)+'" cy="'+Y(lo)+'" r="5" fill="'+green+'"/>';
  $('plot').innerHTML=s;
- $('scope').textContent=n===9?'Exact rational example. At orders 9, 10 and 11 the ranks are 81, 89 and 90.':'Maximal growth proved through order '+prefix+'. Binary independence ends at order '+d.binary+'. Full recovery by order '+stop+'. A gap between the curves indicates an unresolved bound.';
+ $('scope').textContent=d.prime?'Prime theorem. Maximal growth through order '+(n+1)+'. The last direction appears at order '+(n+2)+'.':n===9?'Exact rational example. At orders 9, 10 and 11 the ranks are 81, 89 and 90.':'Maximal growth proved through order '+prefix+'. Binary independence ends at order '+d.binary+'. Full recovery by order '+stop+'. A gap between the curves indicates an unresolved bound.';
 }
 function bars(){
  const i=+$('row').value,{n,overlaps}=d,m=Math.max(1,...overlaps),w=373/n;
@@ -143,8 +181,8 @@ function reveal(){
  $('classSize').textContent=h===22&&m===64?'1 possible preparation · all six bits determined':'64 possible preparations · all readings coincide';
 }
 function limits(){
- const X=x=>42+390*x/130,Y=y=>200-182*y/520;
- $('limits').innerHTML=[0,130,260,390,520].map(y=>label(35,Y(y)+4,y,'end')+'<path stroke="#e1e8e9" d="M42 '+Y(y)+' H432"/>').join('')+[3,32,64,96,129].map(x=>label(X(x),219,x)).join('')+'<path stroke="'+rust+'" stroke-width="2" d="M'+X(3)+' '+Y(5)+' L'+X(129)+' '+Y(131)+'"/>'+rows.map(r=>'<circle cx="'+X(r.n)+'" cy="'+Y(r.latest)+'" r="2.6" fill="'+(r.n%2?green:blue)+'"/>').join('')+'<circle cx="'+X(d.n)+'" cy="'+Y(d.latest)+'" r="6" fill="none" stroke="#142d42" stroke-width="2"/>';
+ const X=x=>42+390*x/130,Y=y=>200-182*y/12;
+ $('limits').innerHTML=[0,3,6,9,12].map(y=>label(35,Y(y)+4,y,'end')+'<path stroke="#e1e8e9" d="M42 '+Y(y)+' H432"/>').join('')+[3,32,64,96,129].map(x=>label(X(x),219,x)).join('')+'<path stroke="'+rust+'" stroke-width="2" d="M'+X(3)+' '+Y(0)+' L'+X(129)+' '+Y(0)+'"/>'+rows.map(r=>'<circle cx="'+X(r.n)+'" cy="'+Y(r.latest-r.n-2)+'" r="2.6" fill="'+(r.n%2?green:blue)+'"/>').join('')+'<circle cx="'+X(d.n)+'" cy="'+Y(d.latest-d.n-2)+'" r="6" fill="none" stroke="#142d42" stroke-width="2"/>';
  $('hbound').textContent='n = '+d.n+'   /   saturation order from '+(d.n+2)+' to '+d.latest+' by the general bounds';
 }
 $('prep').oninput=reveal;$('horizon').oninput=reveal;$('precision').onchange=reveal;reveal();

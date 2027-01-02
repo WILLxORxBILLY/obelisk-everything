@@ -6,6 +6,10 @@
 
 **[Full staircase at every prime](PRIMES.md).** Rank equals min(n+k(n−1), n(n+1)) for all k. The order-(n+1) kernel is a line. For proper odd prime powers full recovery takes at most n+3. See [the fast comparison](REPAIR.md), [even grids](EVEN.md) and [slow cut factors](CUTS.md). For general composites the maximal staircase remains open. We prove it through n−(n/p−1)/2+1 for every odd composite n with smallest prime factor p. For every even n≥4 with odd part b the proof reaches n−max(2,(b−1)/2). See [the exact binary threshold](BINARY.md) and [the extra rational rung](RECOVERY.md). The [depth continuation theorem](MIRROR.md) gives full recovery by n+O(√n) for all n, improving the [older linear horizon](LINEAR.md). We also reduce the unsolved timing condition to an explicit small residual rank. No actual-grid counterexample was found. Numerical precision still matters, as shown in [the earlier conditioning report](../STABILITY.md).
 
+![Prime rank and excess orders](primes.png)
+
+[Print plate](primes.pdf) · [Interactive rank and eleven-ring fixture](atlas.html)
+
 ![Support obstruction, nine-ring rank and arithmetic prefix](passive.png)
 
 ## The binary precision limit
