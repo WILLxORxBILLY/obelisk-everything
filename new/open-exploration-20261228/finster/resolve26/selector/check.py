@@ -16,7 +16,7 @@ assert F(200,N0**2)+F(500*1120,N0)<8*F(1,1000)**2
 assert (F(101,100)**4)*(F(67,150)+F(2,5))<1
 assert (F(100,99)**2 < 2 and F(5,2)*2-1<=4)
 # H= kx²+hy²+2oxy-hk+o² with h=k ≤5/2. Bound of derivative of H/(x²y²).
-assert F(43)*(F(100,99)**5)<100
+assert F(45)*(F(100,99)**5)<100
 for k,h,o,m,t in [(10,F(2),0,8,F(17,40)),(16,F(5,2),F(1,2),10,F(67,150))]:
     assert -2*F(7,50)*h*(h-1)-4*h/k+2*(h+o)*m*t/k==0
     assert F(2,5)*2*(h+o)*F(98,100)**2*F(2,3)*m/k>F(1,2)
