@@ -1834,5 +1834,19 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   opposite, n name) and an answer that is a fact is always found so, then m = −p (`SureIsSure.minus_one`), n = 0 (`name_nothing`),
   for every list of ways where t is sure (`sure_stays`); of 81 rules on 561 lists only m = −1, n = 0 passes. Pusey's own press: "never"
   as share 0 uses "how often is a share".
+- *Run 97 mended (Ellis, `02ae5b282`, merged; rechecked here: `closure/keep/replay.sh` 10 ok lines, `Keep.lean` now 9 main theorems
+  on standard axioms, `G25.obl` 24 judgments with flips; `closure/attacks/replay.sh` 7 ok lines, run with its sibling folders).*
+  Pusey's gap is closed with a proof (`Keep.can_take_one`): with S all that is sure, of any sort, either something odd is silent to
+  all of S and can be taken on as an i without giving anything up, or all that is silent to S is silent to each other, so nothing
+  more can be asked; counted over every all-even S (`agreements.log`), E6 and E7 never have the second case, E8 has it just at four
+  sure agreements (270 of 270), and rows of 6 and 8 links have it too. So the one without an i is the one who is sure of all that
+  can be sure, in a world of the real kind. Credit to the algorithm session's M17 and M18, and to Pusey, is in. `closure/attacks`
+  holds the six small programs behind the Ellis session's attacks on steps 406 and 450, on `closure/weight` and on "why four", and
+  `energy.mjs` for the attack on "1 + A".
+- *A form of rounds with no n put in (Ellis, by hand, not counted; Pusey's lane):* for each thing u list two ways, x left alone by u
+  or u acting in both orders with their signs; silent u cancel but for "left alone", so a round is N x + c[x, A] with N the number of
+  things, n = N counted, not chosen, and no coin; for a row of N links the loss after T·N rounds is at most exp(2T/N) − 1, going to
+  nothing as the world grows; the unit of time is N rounds. Weak spots named by Ellis: "left alone by u" counted once per u is a
+  reading that P2 may refuse for a u other to x; no bound for worlds that branch.
 - *The repository is public on purpose* (Billy, Jan 2, in answer to the question raised by the Ellis session).
 

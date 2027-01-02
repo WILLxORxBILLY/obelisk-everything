@@ -285,6 +285,8 @@ out=$(OBL="$OBL" LEAN_BIN="$WORK/lean-4.15.0-linux/bin" MATHPROJ="$ML" bash "$FW
 report "closure/onei/replay.sh (Ellis run 96: one i for all places; a third place decides; completeness is one bit)" $rc "$(echo "$out" | grep -c '^ok') ok lines"
 out=$(OBL="$OBL" LEAN_BIN="$WORK/lean-4.15.0-linux/bin" MATHPROJ="$ML" bash "$FW/closure/keep/replay.sh" 2>&1); rc=$?
 report "closure/keep/replay.sh (Ellis run 97: whoever keeps a record has an i; every record has three cells of its own)" $rc "$(echo "$out" | grep -c '^ok') ok lines"
+out=$(bash "$FW/closure/attacks/replay.sh" 2>&1); rc=$?
+report "closure/attacks/replay.sh (Ellis: the small programs behind the attacks on steps 406 and 450, closure/weight, why four, and 1 + A)" $rc "$(echo "$out" | grep -c '^ok') ok lines"
 out=$(LEAN="$(command -v lean)" OBL="$OBL" bash "$FW/coherent-source/replay.sh" 2>&1); rc=$?
 report "coherent-source/replay.sh (step 232, Maldacena session)" $rc "$(echo "$out" | tail -1)"
 out=$(OBL="$OBL" bash "$FW/../new/primitive-closure/replay.sh" --no-browser 2>&1); rc=$?
