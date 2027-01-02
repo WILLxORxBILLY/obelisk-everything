@@ -127,3 +127,19 @@ for abc in [(1,1,1),(1,1,3),(2,2,2)]:
         M2,_=adaptive(F,*abc)
         assert abs((M2-M)/(J*B.real)-mu)<m.mpf('1e-35')
 print('Direct matrix-log perturbations and exact-form five-site inversion passed')
+# Check (10)'s exterior decomposition with deliberately non-Gaussian interior.
+p=[Q(1,3),Q(2,5),Q(1,7)]
+q=[Q(3,8),Q(5,12),Q(5,36)]
+def productlaw(ps):
+    from math import prod
+    return [prod(x if k else 1-x for k,x in zip(bits,ps)) for bits in product((0,1),repeat=len(ps))]
+for u in [Q(0),Q(1,13),Q(2,3)]:
+    d=sum(abs(a-b) for a,b in zip(productlaw(p+[u]),productlaw(q+[0])))/2
+    assert d==sum(max(0,b-(1-u)*a) for a,b in zip(productlaw(p),productlaw(q)))
+for power in (2,4):
+    root=m.findroot(lambda x:x*m.ncdf(x)-power*m.npdf(x),1)
+    G=lambda x:m.npdf(x)+x*m.ncdf(x)
+    loss=lambda r:r**(-power)*G(root*r**(power+1))
+    assert abs(m.diff(loss,1))<m.mpf('1e-45')
+    assert all(loss(m.mpf(k)/100)>loss(1) for k in range(1,301) if k!=100)
+    print('Refinement optimum',power,m.nstr(root,14))
