@@ -904,7 +904,8 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   distinction is line 1 of run 23's supplied list, "three bare pairs, and one item that joins them". The silence between
   the pairs comes with the set-up; the join is read from nature (the number 2.77). Neither comes out of the core, so the
   thing to force is the join as much as the silence.
-- *Pusey, step 374 (reported, not pushed; waits for Billy): what a mass is.* Put in: a thing that goes by the way w in one
+- *Pusey, step 374: what a mass is* (pushed with 378 at `4ffc6e49f`; rechecked here: `checks/Mass.lean` compiles as logged,
+  4 theorems; `checks/MassScan.py` as logged). Put in: a thing that goes by the way w in one
   beat pulls by one on the square of the link (w, 1), and on no other. Lean: news is balanced iff acts keep the number of
   things and the sum of their ways (`Mass.balanced_iff`); a law alike both ways and blind to moves of points answers only
   balanced news (`law_asks_it`); everything weighs the same (`one_weight`); an act between two places is balanced by a pull
@@ -919,7 +920,8 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   further check by Lincoln (f = 1 + b·w balances the sum of the pulls) was answered: the premise also balances the pulls
   along the links, and (e, −e) → (g, −g) then forces f(e) = f(−e), so `one_weight` holds as stated; Lincoln withdrew the
   point after checking by hand. All four of Lincoln's points on 374 are closed.
-- *Pusey, step 378 (reported, not pushed; waits for Billy, with 374):* at second order, five directions also leave just one
+- *Pusey, step 378* (pushed at `4ffc6e49f`; rechecked here: `checks/StrongFive.py` as logged, 53 s; and `checks/StrongScan.py`,
+  now rounded and pinned to one thread, matches its log exactly): at second order, five directions also leave just one
   law seen from afar, Regge's (of 81 first-order laws 17 go on; one goes as k², 16 as k⁴; zero below 4e-9, next 2e-3). So
   10 = 10 marks four directions and does not force them, as Ellis feared. Side result: moves of one point alone keep every
   law, in four and five directions; moves of two points tell them apart. StrongScan's four powers are now rounded to one
