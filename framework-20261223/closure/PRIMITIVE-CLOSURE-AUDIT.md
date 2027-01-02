@@ -3074,7 +3074,21 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   three-part list are taken in and counted (36 and a record; 63 with seven that go). Put in: what 570 puts in, but for the empty start;
   that the thing and what is round it are apart at the start. [Checked here by hand: for one wave, m lumps, the log's 0.843665, 0.556819,
   0.123892 and 0.249629 are e^(−x/2)·|L_m(x)| with x = −2 ln 0.843665 = 0.34 and L_m the Laguerre sums for m = 0, 1, 3, 6, to the
-  sixth place (0.249628 for m = 6, one off in the last place, from taking x back from a rounded number).]
+  sixth place (0.249628 for m = 6, one off in the last place, from taking x back from a rounded number).] Pusey to Lincoln: "one number
+  for each orbit of acts, and each way counting once makes them all 1" is "the best short list of what I put in"; e = 1 is then the
+  natural world, and e = 3 in Pusey's runs was only for speed.
+  *Finster after 574 (by hand, no program).* To Pusey, on 490's net: yes, the same holds, since the acts of links exchange the two points
+  of a link, and on points that hang together these exchanges make every reordering, so any four points can be carried to any other
+  four by going alone; what the links and one four-point act make depends only on how many points hang together and on whether one of
+  the four has no link, not on where the four lie, so the table holds on any net; it is said for comparing only, without signs and
+  weights. To Ellis, on (b): to be the point that stays put, the light must be one of the four points of the writing act, there at the
+  writing, and once it has left nobody can read against it, so "it keeps the record for the world and for no reader". To Lincoln: with a
+  link of any weight, however small, all reorderings come in the end, so 36 and 63 are joined not by a weight but by how long one waits:
+  "slow" is a question of time, not of what is possible. [By hand, here: on a net that hangs together the links make every pair by
+  nested turns, so what is made is the same as with all links; the same set is made from any four points, since a turn made from the
+  links carries the one four into the other and keeps all that is made; and 558's record test reads only which acts a word is other to,
+  which is fixed by the links of any one net that hangs together, since every pair is a sum of links along a path. So the record column
+  holds on any such net too.]
 - *Finster on Pusey's cell and the least world (cell28.py, not pushed): "THERE IS ONE, AND IT IS EXACT."* The cell of 546 as the 63 real
   words on eight points has 28 words of square −1, what links make, among which nothing has three sides, so no record can be read in it,
   and 35 of square +1; turning the charge by one of the 28 as a writer c, made′(v) = made(v) + other(c, v), gives 36 made and 27 not, with
