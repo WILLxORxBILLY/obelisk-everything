@@ -11,7 +11,7 @@ theorem three {a g : ℝ} (ha : 0 < a) (hg : 0 < g) : ∃ s, 0 < s ∧ a / s ^ 2
   refine ⟨2 * a / g, by positivity, ?_⟩
   have : a / (2 * a / g) ^ 2 - g / (2 * a / g) = -(g ^ 2 / (4 * a)) := by field_simp; ring
   rw [this]; exact neg_neg_of_pos (by positivity)
-theorem size {a g s : ℝ} (ha : 0 < a) (hg : g ≠ 0) (hs : 0 < s) : a / (2 * a / g) ^ 2 - g / (2 * a / g) ≤ a / s ^ 2 - g / s := by
+theorem size {a g s : ℝ} (ha : 0 < a) (hs : 0 < s) : a / (2 * a / g) ^ 2 - g / (2 * a / g) ≤ a / s ^ 2 - g / s := by
   have e : a / s ^ 2 - g / s - (a / (2 * a / g) ^ 2 - g / (2 * a / g)) = (2 * a - g * s) ^ 2 / (4 * a * s ^ 2) := by field_simp; ring
   have : 0 ≤ (2 * a - g * s) ^ 2 / (4 * a * s ^ 2) := by positivity
   linarith
