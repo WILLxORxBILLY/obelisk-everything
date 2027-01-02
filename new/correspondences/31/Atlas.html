@@ -1,0 +1,173 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Obelisk 31 · Recurrent visits</title>
+<style>body{max-width:1100px;margin:20px auto;padding:12px;color:#fcfbf6;background:#102f42;font:17px/1.45 system-ui}svg{display:block;width:100%}button,select{font:inherit;padding:5px 9px;border:none;border-radius:4px;background:#f7e1b9;color:#102f42;cursor:pointer}button:hover{background:white}button:disabled{opacity:.5}nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}main{display:grid;grid-template-columns:1fr 1fr;gap:24px}h2{font-size:21px;margin-bottom:8px}output{display:block;color:#9ce9cc;font-weight:650;margin:.7em 0}#pool{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}#pool span{color:#102f42;text-align:center;padding:.25em;border-radius:4px}#pair{background:#204258;padding:14px 22px;margin:18px 0}#log{color:#fae1b2}small{color:#afced6}@media(max-width:760px){section{overflow:auto}svg{min-width:835px}main{display:block}button{font-size:15px}}</style>
+<nav><label>Hidden frame <select id="frame"></select></label><button id="clear">Start over</button><button id="worst">Nine-visit trace</button><button id="twin">Shared actor trap</button></nav>
+<section><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 718" role="img" aria-label="Five-state controller with a hostile recurrent visit trace and the two exact timing bounds"><rect width="1100" height="718" fill="#fcfbf6"/>
+<text x="40" y="41" font-family="Arial,sans-serif" font-size="15" fill="#087968" text-anchor="start" id="txt1">OBELISK    /    CORRESPONDENCES 31      •      ACQUISITION</text>
+<text x="40" y="88" font-family="Arial,sans-serif" font-size="40" fill="#102f42" text-anchor="start" id="txt2">A decision without a visit schedule</text>
+<text x="40" y="123" font-family="Arial,sans-serif" font-size="19" fill="#446073" text-anchor="start" id="txt3">Each returning actor turns one probe. The receiver sees a miss (M) or a positive hit (L or H).</text>
+<path d="M40 145 L1060 145" stroke="#c1cfcf" stroke-width="1"/>
+<text x="40" y="182" font-family="Arial,sans-serif" font-size="16" fill="#087968" text-anchor="start" id="txt5">01    CONTROLLER</text>
+<text x="615" y="182" font-family="Arial,sans-serif" font-size="16" fill="#087968" text-anchor="start" id="txt6">02    EXACT WORST DELAY</text>
+<text x="90" y="216" font-family="Arial,sans-serif" font-size="16" fill="#446073" text-anchor="middle" id="txt7">State</text>
+<text x="204" y="216" font-family="Arial,sans-serif" font-size="16" fill="#446073" text-anchor="middle" id="txt8">Probes</text>
+<text x="330" y="216" font-family="Arial,sans-serif" font-size="16" fill="#446073" text-anchor="middle" id="txt9">L</text>
+<text x="415" y="216" font-family="Arial,sans-serif" font-size="16" fill="#446073" text-anchor="middle" id="txt10">H</text>
+<text x="500" y="216" font-family="Arial,sans-serif" font-size="16" fill="#446073" text-anchor="middle" id="txt11">M</text>
+<rect x="40" y="229" width="520" height="40" rx="5" fill="#dfeae7" id="row0"/>
+<text x="90" y="255" font-family="Arial,sans-serif" font-size="18" fill="#102f42" text-anchor="middle" id="txt13">0</text>
+<text x="204" y="255" font-family="Arial,sans-serif" font-size="17" fill="#102f42" text-anchor="middle" id="txt14">54 , 5</text>
+<text x="330" y="255" font-family="Arial,sans-serif" font-size="17" fill="#102f42" text-anchor="middle" id="txt15">→ 1</text>
+<text x="415" y="255" font-family="Arial,sans-serif" font-size="17" fill="#087968" text-anchor="middle" id="txt16">bit 0</text>
+<text x="500" y="255" font-family="Arial,sans-serif" font-size="17" fill="#102f42" text-anchor="middle" id="txt17">→ 2</text>
+<rect x="40" y="275" width="520" height="40" rx="5" fill="#edf1ef" id="row1"/>
+<text x="90" y="301" font-family="Arial,sans-serif" font-size="18" fill="#102f42" text-anchor="middle" id="txt19">1</text>
+<text x="204" y="301" font-family="Arial,sans-serif" font-size="17" fill="#102f42" text-anchor="middle" id="txt20">5 , 51</text>
+<text x="330" y="301" font-family="Arial,sans-serif" font-size="17" fill="#087968" text-anchor="middle" id="txt21">bit 0</text>
+<text x="415" y="301" font-family="Arial,sans-serif" font-size="17" fill="#102f42" text-anchor="middle" id="txt22">→ 3</text>
+<text x="500" y="301" font-family="Arial,sans-serif" font-size="17" fill="#a43c23" text-anchor="middle" id="txt23">wait</text>
+<rect x="40" y="321" width="520" height="40" rx="5" fill="#dfeae7" id="row2"/>
+<text x="90" y="347" font-family="Arial,sans-serif" font-size="18" fill="#102f42" text-anchor="middle" id="txt25">2</text>
+<text x="204" y="347" font-family="Arial,sans-serif" font-size="17" fill="#102f42" text-anchor="middle" id="txt26">62 , 5</text>
+<text x="330" y="347" font-family="Arial,sans-serif" font-size="17" fill="#087968" text-anchor="middle" id="txt27">bit 0</text>
+<text x="415" y="347" font-family="Arial,sans-serif" font-size="17" fill="#102f42" text-anchor="middle" id="txt28">→ 3</text>
+<text x="500" y="347" font-family="Arial,sans-serif" font-size="17" fill="#102f42" text-anchor="middle" id="txt29">→ 4</text>
+<rect x="40" y="367" width="520" height="40" rx="5" fill="#edf1ef" id="row3"/>
+<text x="90" y="393" font-family="Arial,sans-serif" font-size="18" fill="#102f42" text-anchor="middle" id="txt31">3</text>
+<text x="204" y="393" font-family="Arial,sans-serif" font-size="17" fill="#102f42" text-anchor="middle" id="txt32">13 , 51</text>
+<text x="330" y="393" font-family="Arial,sans-serif" font-size="17" fill="#087968" text-anchor="middle" id="txt33">bit 0</text>
+<text x="415" y="393" font-family="Arial,sans-serif" font-size="17" fill="#087968" text-anchor="middle" id="txt34">bit 1</text>
+<text x="500" y="393" font-family="Arial,sans-serif" font-size="17" fill="#a43c23" text-anchor="middle" id="txt35">wait</text>
+<rect x="40" y="413" width="520" height="40" rx="5" fill="#dfeae7" id="row4"/>
+<text x="90" y="439" font-family="Arial,sans-serif" font-size="18" fill="#102f42" text-anchor="middle" id="txt37">4</text>
+<text x="204" y="439" font-family="Arial,sans-serif" font-size="17" fill="#102f42" text-anchor="middle" id="txt38">8 , 51</text>
+<text x="330" y="439" font-family="Arial,sans-serif" font-size="17" fill="#087968" text-anchor="middle" id="txt39">bit 0</text>
+<text x="415" y="439" font-family="Arial,sans-serif" font-size="17" fill="#087968" text-anchor="middle" id="txt40">bit 1</text>
+<text x="500" y="439" font-family="Arial,sans-serif" font-size="17" fill="#a43c23" text-anchor="middle" id="txt41">wait</text>
+<path d="M656 432.0 L1050 432.0" stroke="#d4dddd" stroke-width="1"/>
+<text x="640" y="437.0" font-family="Arial,sans-serif" font-size="14" fill="#446073" text-anchor="end" id="txt43">0</text>
+<path d="M656 379.0 L1050 379.0" stroke="#d4dddd" stroke-width="1"/>
+<text x="640" y="384.0" font-family="Arial,sans-serif" font-size="14" fill="#446073" text-anchor="end" id="txt45">5</text>
+<path d="M656 326.0 L1050 326.0" stroke="#d4dddd" stroke-width="1"/>
+<text x="640" y="331.0" font-family="Arial,sans-serif" font-size="14" fill="#446073" text-anchor="end" id="txt47">10</text>
+<path d="M656 273.0 L1050 273.0" stroke="#d4dddd" stroke-width="1"/>
+<text x="640" y="278.0" font-family="Arial,sans-serif" font-size="14" fill="#446073" text-anchor="end" id="txt49">15</text>
+<path d="M656 220.0 L1050 220.0" stroke="#d4dddd" stroke-width="1"/>
+<text x="640" y="225.0" font-family="Arial,sans-serif" font-size="14" fill="#446073" text-anchor="end" id="txt51">20</text>
+<text x="664" y="455" font-family="Arial,sans-serif" font-size="14" fill="#446073" text-anchor="middle" id="txt52">3</text>
+<circle cx="664" cy="400.2" r="4" fill="#087968"/>
+<circle cx="664" cy="379.0" r="4" fill="#a43c23"/>
+<text x="718" y="455" font-family="Arial,sans-serif" font-size="14" fill="#446073" text-anchor="middle" id="txt55">4</text>
+<path d="M664 400.20000000000005 L718 389.6" stroke="#087968" stroke-width="2.5"/>
+<circle cx="718" cy="389.6" r="4" fill="#087968"/>
+<path d="M664 379.0 L718 357.8" stroke="#a43c23" stroke-width="2.5"/>
+<circle cx="718" cy="357.8" r="4" fill="#a43c23"/>
+<text x="772" y="455" font-family="Arial,sans-serif" font-size="14" fill="#446073" text-anchor="middle" id="txt60">5</text>
+<path d="M718 389.6 L772 379.0" stroke="#087968" stroke-width="2.5"/>
+<circle cx="772" cy="379.0" r="4" fill="#087968"/>
+<path d="M718 357.8 L772 336.6" stroke="#a43c23" stroke-width="2.5"/>
+<circle cx="772" cy="336.6" r="4" fill="#a43c23"/>
+<text x="826" y="455" font-family="Arial,sans-serif" font-size="14" fill="#446073" text-anchor="middle" id="txt65">6</text>
+<path d="M772 379.0 L826 368.4" stroke="#087968" stroke-width="2.5"/>
+<circle cx="826" cy="368.4" r="4" fill="#087968"/>
+<path d="M772 336.59999999999997 L826 315.4" stroke="#a43c23" stroke-width="2.5"/>
+<circle cx="826" cy="315.4" r="4" fill="#a43c23"/>
+<text x="880" y="455" font-family="Arial,sans-serif" font-size="14" fill="#446073" text-anchor="middle" id="txt70">7</text>
+<path d="M826 368.40000000000003 L880 357.8" stroke="#087968" stroke-width="2.5"/>
+<circle cx="880" cy="357.8" r="4" fill="#087968"/>
+<path d="M826 315.40000000000003 L880 294.20000000000005" stroke="#a43c23" stroke-width="2.5"/>
+<circle cx="880" cy="294.20000000000005" r="4" fill="#a43c23"/>
+<text x="934" y="455" font-family="Arial,sans-serif" font-size="14" fill="#446073" text-anchor="middle" id="txt75">8</text>
+<path d="M880 357.8 L934 347.2" stroke="#087968" stroke-width="2.5"/>
+<circle cx="934" cy="347.2" r="4" fill="#087968"/>
+<path d="M880 294.2 L934 273.0" stroke="#a43c23" stroke-width="2.5"/>
+<circle cx="934" cy="273.0" r="4" fill="#a43c23"/>
+<text x="988" y="455" font-family="Arial,sans-serif" font-size="14" fill="#446073" text-anchor="middle" id="txt80">9</text>
+<path d="M934 347.20000000000005 L988 336.6" stroke="#087968" stroke-width="2.5"/>
+<circle cx="988" cy="336.6" r="4" fill="#087968"/>
+<path d="M934 273.0 L988 251.8" stroke="#a43c23" stroke-width="2.5"/>
+<circle cx="988" cy="251.8" r="4" fill="#a43c23"/>
+<text x="1042" y="455" font-family="Arial,sans-serif" font-size="14" fill="#446073" text-anchor="middle" id="txt85">10</text>
+<path d="M988 336.6 L1042 326.0" stroke="#087968" stroke-width="2.5"/>
+<circle cx="1042" cy="326.0" r="4" fill="#087968"/>
+<path d="M988 251.79999999999998 L1042 230.6" stroke="#a43c23" stroke-width="2.5"/>
+<circle cx="1042" cy="230.6" r="4" fill="#a43c23"/>
+<text x="748" y="247" font-family="Arial,sans-serif" font-size="17" fill="#a43c23" text-anchor="start" id="txt90">Untimed   2W − 1</text>
+<text x="870" y="374" font-family="Arial,sans-serif" font-size="17" fill="#087968" text-anchor="start" id="txt91">Timed   W</text>
+<text x="654" y="483" font-family="Arial,sans-serif" font-size="15" fill="#446073" text-anchor="start" id="txt92">W  /  sliding window containing every actor</text>
+<path d="M40 504 L1060 504" stroke="#c1cfcf" stroke-width="1"/>
+<text x="40" y="539" font-family="Arial,sans-serif" font-size="16" fill="#087968" text-anchor="start" id="traceTitle">03    A TIGHT TRACE    /    FRAME 13    •    W = 5</text>
+<rect x="40" y="557" width="104" height="83" rx="6" fill="#087968" id="cell0"/>
+<text x="92" y="588" font-family="Arial,sans-serif" font-size="19" fill="white" text-anchor="middle" id="p0">58   L</text>
+<text x="92" y="620" font-family="Arial,sans-serif" font-size="15" fill="#fae3ae" text-anchor="middle" id="s0">0 → 1</text>
+<rect x="154" y="557" width="104" height="83" rx="6" fill="#102f42" id="cell1"/>
+<text x="206" y="588" font-family="Arial,sans-serif" font-size="19" fill="white" text-anchor="middle" id="p1">58   M</text>
+<text x="206" y="620" font-family="Arial,sans-serif" font-size="15" fill="#fae3ae" text-anchor="middle" id="s1">1 → 1</text>
+<rect x="268" y="557" width="104" height="83" rx="6" fill="#102f42" id="cell2"/>
+<text x="320" y="588" font-family="Arial,sans-serif" font-size="19" fill="white" text-anchor="middle" id="p2">58   M</text>
+<text x="320" y="620" font-family="Arial,sans-serif" font-size="15" fill="#fae3ae" text-anchor="middle" id="s2">1 → 1</text>
+<rect x="382" y="557" width="104" height="83" rx="6" fill="#102f42" id="cell3"/>
+<text x="434" y="588" font-family="Arial,sans-serif" font-size="19" fill="white" text-anchor="middle" id="p3">43   M</text>
+<text x="434" y="620" font-family="Arial,sans-serif" font-size="15" fill="#fae3ae" text-anchor="middle" id="s3">1 → 1</text>
+<rect x="496" y="557" width="104" height="83" rx="6" fill="#087968" id="cell4"/>
+<text x="548" y="588" font-family="Arial,sans-serif" font-size="19" fill="white" text-anchor="middle" id="p4">37   H</text>
+<text x="548" y="620" font-family="Arial,sans-serif" font-size="15" fill="#fae3ae" text-anchor="middle" id="s4">1 → 3</text>
+<rect x="610" y="557" width="104" height="83" rx="6" fill="#102f42" id="cell5"/>
+<text x="662" y="588" font-family="Arial,sans-serif" font-size="19" fill="white" text-anchor="middle" id="p5">58   M</text>
+<text x="662" y="620" font-family="Arial,sans-serif" font-size="15" fill="#fae3ae" text-anchor="middle" id="s5">3 → 3</text>
+<rect x="724" y="557" width="104" height="83" rx="6" fill="#102f42" id="cell6"/>
+<text x="776" y="588" font-family="Arial,sans-serif" font-size="19" fill="white" text-anchor="middle" id="p6">58   M</text>
+<text x="776" y="620" font-family="Arial,sans-serif" font-size="15" fill="#fae3ae" text-anchor="middle" id="s6">3 → 3</text>
+<rect x="838" y="557" width="104" height="83" rx="6" fill="#102f42" id="cell7"/>
+<text x="890" y="588" font-family="Arial,sans-serif" font-size="19" fill="white" text-anchor="middle" id="p7">58   M</text>
+<text x="890" y="620" font-family="Arial,sans-serif" font-size="15" fill="#fae3ae" text-anchor="middle" id="s7">3 → 3</text>
+<rect x="952" y="557" width="104" height="83" rx="6" fill="#087968" id="cell8"/>
+<text x="1004" y="588" font-family="Arial,sans-serif" font-size="19" fill="white" text-anchor="middle" id="p8">43   L</text>
+<text x="1004" y="620" font-family="Arial,sans-serif" font-size="15" fill="#fae3ae" text-anchor="middle" id="s8">3 → bit 0</text>
+<text x="40" y="674" font-family="Arial,sans-serif" font-size="17" fill="#102f42" text-anchor="start" id="note">Actor numbers are hidden. Only the three highlighted transitions reduce the live set.</text>
+<text x="40" y="699" font-family="Arial,sans-serif" font-size="15" fill="#446073" text-anchor="start" id="txt123">The deterministic upper bound needs recurrence. It cannot authenticate the physical carrier.</text>
+</svg></section>
+<main><article><h2>Choose which actor visits next</h2>
+<small>The controller sees only L, H or M. The displayed actor numbers are for the experimenter.</small><nav id="actions"></nav><output id="state"></output><div id="log"></div>
+<p>Try the same actor repeatedly. The live set can stop shrinking. Restoring recurrence lets the controller finish. The chart shows the delay of this particular untimed controller, and the optimum when the coverage window is known.</p>
+</article><article><h2>Frames still compatible</h2>
+<div id="pool"></div><output id="live"></output><small>Gold frames require 1, pale green frames require 0. Dimmed frames have been eliminated. The bit is forced when only one answer remains.</small></article></main>
+<div id="pair"><h2>Can a saved visitor recover the missing corner?</h2>
+<p>Here the produced actors are always 32 and 64. The initial references alone cannot distinguish Star from Silence. Try a visiting parent from each pair.</p>
+<nav><select id="chart" aria-label="Parent chart"></select><button id="star">Star</button><button id="stripe">Stripe</button><button id="silence">Silence</button><button id="again">Reset register</button></nav>
+<nav id="parents"></nav><output id="saved"></output><p id="history"></p><small>One visitor-dependent profile is kept. The lengths 2 and 4 count calls per alternative under the signed model of Correspondences 11.</small></div>
+<script>
+const [F,P,T,S,D]=[[[9,18,36],[41,18,37],[9,50,38],[41,50,39],[25,19,36],[57,19,37],[57,51,38],[25,51,39],[9,52,22],[25,52,23],[57,53,22],[41,53,23],[26,11,36],[58,43,37],[58,11,38],[26,43,39],[18,44,13],[26,44,15],[58,13,46],[50,46,15],[19,60,29],[11,60,30],[43,29,63],[51,30,63],[60,13,22],[44,29,23],[52,30,15],[53,46,63]],[[54,5,[1,5,2]],[5,51,[5,3,1]],[62,5,[5,3,4]],[13,51,[5,6,3]],[8,51,[5,6,4]]],[1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0],[[3,35,4,68],[3,35,7,71],[3,35,36,100],[3,35,39,103],[7,39,4,68],[7,39,36,100],[67,99,4,68],[67,99,7,71],[67,99,36,100],[67,99,39,103],[71,103,4,68],[71,103,36,100]],[22,41,73,134,97,146,148,104]];
+const el=id=>document.getElementById(id),set=(id,v)=>el(id).textContent=v,pop=x=>x===0?0:(x&1)^pop(x>>1),B=(p,x)=>pop(((p>>3)^(p<<3))&x),R=(p,x)=>D.reduce((s,d,i)=>s^((p>>i&1)*pop(d&x)),0);
+function obs(s,p){let [a,b]=P[s],z=a^(B(a,p)?p:0);return B(a,z)?B(b,z)^B(b,a):2}
+function buttons(id,ps,fn){el(id).replaceChildren();ps.forEach(p=>{let b=document.createElement('button');b.textContent='Visit '+p;b.onclick=()=>fn(p);el(id).append(b)})}
+let j,st,C,trace;
+function show(){
+ set('state',st<5?'State '+st+' · probes '+P[st].slice(0,2).join(', '):'Returned bit '+(st-5)+' after '+trace.length+' visits');
+ set('log','Record  '+trace.map(x=>'LHM'[x[1]]).join(' '));
+ set('live',C.length+' live · '+(new Set(C.map(k=>T[k])).size===1?'forced '+T[C[0]]:'both answers possible'));
+ el('pool').innerHTML=T.map((v,k)=>'<span style="background:'+(v?'#f7dfb4':'#a6e9cd')+';opacity:'+(C.includes(k)?1:.18)+'">'+k+'</span>').join('');
+ for(let i=0;i<5;i++)el('row'+i).setAttribute('fill',st===i?'#f9daa2':i%2?'#edf1ef':'#dfeae7');
+ set('traceTitle','03    VISIT TRACE    /    FRAME '+j+'   •   '+trace.length+' visits');
+ let last=trace.slice(-9);
+ for(let i=0;i<9;i++){const r=last[i];el('cell'+i).setAttribute('fill',!r?'#dce6e4':r[2]===r[3]?'#102f42':'#087968');set('p'+i,r?r[0]+'   '+'LHM'[r[1]]:'');set('s'+i,r?r[2]+' → '+(r[3]>=5?'bit '+(r[3]-5):r[3]):'')}
+ set('note',trace.length>9?'Most recent nine visits shown.':'Teal marks a state change. Navy marks a wait.');
+ document.querySelectorAll('#actions button').forEach(b=>b.disabled=st>=5)
+}
+function step(p){if(st>=5)return;let y=obs(st,p),v=P[st][2][y];C=C.filter(k=>F[k].some(x=>obs(st,x)===y));trace.push([p,y,st,v]);st=v;if(!C.includes(j)||(st>=5&&T[j]!==st-5))throw Error('invalid');show()}
+function reset(k){j=k;st=0;C=F.map((_,i)=>i);trace=[];el('frame').value=j;buttons('actions',F[j],step);show()}
+F.forEach((_,i)=>el('frame').add(new Option(i,i)));el('frame').onchange=()=>reset(+el('frame').value);el('clear').onclick=()=>reset(j);
+function worst(){reset(13);[58,58,58,43,37,58,58,58,43].forEach(step);set('traceTitle','03    TIGHT TRACE    /    FRAME 13    •    W = 5')}
+el('worst').onclick=worst;el('twin').onclick=()=>{reset(0);step(18);set('note','Frames 0 and 16 share actor 18. Repeat it and observe the unresolved alternatives.')};
+let held,res,seen;
+function visit(p){
+ if(res)return;let z=96^(R(p,96)?p:0);seen.push(''+R(32,p)+R(64,p));
+ if(!R(96,z))res='Stripe · 4 calls';
+ else if(held===null)held=z^96;
+ else if(R(32,held)!==R(32,z^96))res=R(held,z^96)?'Star · 2 calls':'Silence · no opposite orders';
+ set('history','Visitor comparisons  '+seen.join(' / '));set('saved',res||'Saved profile '+held+' · waiting for the other pair');
+}
+function square(k){el('chart').value=k;held=res=null;seen=[];set('saved','No retained visitor yet');set('history','');buttons('parents',S[k],visit)}
+S.forEach((p,i)=>el('chart').add(new Option(p.join(' · '),i)));el('chart').onchange=el('again').onclick=()=>square(+el('chart').value);
+for(let [k,r] of [['star',4],['stripe',39],['silence',36]])el(k).onclick=()=>square(S.findIndex(x=>x[0]===3&&x[2]===r));
+worst();el('star').click()
+</script></html>

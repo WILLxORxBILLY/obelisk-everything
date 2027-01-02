@@ -4,6 +4,8 @@
 
 We keep the 28 frames, 84 incidences, literal bit and split six-generator F8 pairing of [30](../30/Acquisition.md). In particular the bit is 1 exactly on frames 0,1,17,25. All frame numbers in the proofs index test worlds. They never enter the receiver.
 
+To reproduce the indexing, take every lexicographically increasing triple of nonzero three-bit integers with nonzero XOR. Sorted in lexicographic order and numbered from zero these are exactly the unordered primal bases. For each primal column x attach its dual f in that basis and pack the actor as x+8f using the binary coordinate integers. The pairing on packed profiles is $B((x,f),(y,g))=f(y)+g(x)$ over the binary field. Each actor preserves its own profile and sends the probe a to $T_p a=a+B(p,a)p$. Every two actors in one frame pair to zero by duality. Thus the calibrated comparison planes are doing real work. Starting from the actors alone, sums stay in a totally silent space and neither turns nor crossings reveal the bit.
+
 Replace the old sweep with a visit. An adversarial selector chooses one of the three actors p from the fixed frame on every visit. Repetition and arbitrary permutations are legal. The actor can depend on the current command. No label, position, visit counter or private clock is returned. Each visit is a single F18 turn on a prepared profile a. The actor stays unchanged. Two fixed comparisons of that **same returned probe** are available locally, and only the following three-valued result survives the visit:
 
 $$z=T_p a,\qquad h=B(a,z),\quad g=B(b,z)\oplus B(b,a).$$

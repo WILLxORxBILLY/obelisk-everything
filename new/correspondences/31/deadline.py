@@ -1,4 +1,4 @@
-"""Width-three sensor deadline certificate. Factor the two-visit game into bitsets."""
+"""Three-symbol sensor deadline certificate. Factor the two-visit game into bitsets."""
 import runpy
 from itertools import product
 d=runpy.run_path('protocol.py')
