@@ -21,3 +21,4 @@ Agent-written, 2026-12-31. Each script writes its `.obl` file into the folder it
 | gen17.py | Common_15_Kept.obl (and replay.json); one model; the 5,504 three-bit links whose end depends on the order, with kept ends and completion under four sets of symmetries | 7bp |
 | gen18.py | Common_16_Forced.obl (and replay.json); one model; every run of productive sends on the runtime and on small three-bit pairs, with the Lean Disagree model | 7bq |
 | gen19.py | Common_17_Ring.obl (and replay.json); one model; every ring of 3 to 8 places and every assignment of signs in Z2 and Z3, with orbits under name changes | 7br |
+| gen20.py | Common_18_Bend.obl (and replay.json); one model; rings round a middle in 2 to 5 directions, exact count of the readings that tell something other than positions, with controls | 7bs |
