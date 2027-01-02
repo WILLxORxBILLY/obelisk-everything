@@ -37,7 +37,9 @@ dictionary = src+'/fundamental-9d56c052/DICTIONARY.md'
 files[dictionary] = git('show',base+':'+dictionary)
 collect(base+':'+rust,'native/w/fundamental/rust/')
 collect(base+':'+stand,'native/obelisk-v8/rust/crates/obelisk-core/')
-files['START.md'] = f"""# Obelisk · What makes the next act?
+files['START.md'] = f"""# Obelisk · What survives when rings overlap?
+
+[Reports 87–88 and verification](new/relational-origin/OVERLAP.md) · [Laboratory](new/relational-origin/overlap.html) · [Structural theorem](new/relational-origin/REPORT-87.md) · [Price](new/relational-origin/REPORT-88.md) · [Handoff](new/relational-origin/HANDOFF-88.md)
 
 [Reports 85–86 and verification](new/relational-origin/ONSET.md) · [Offline experiments](new/relational-origin/onset.html) · [Recurrent support](new/relational-origin/REPORT-85.md) · [Selection theorem](new/relational-origin/REPORT-86.md)
 
@@ -85,7 +87,7 @@ files['START.md'] = f"""# Obelisk · What makes the next act?
 
 [Earlier explorer](new/relational-origin/arrow.html) · [Report 15](new/relational-origin/REPORT-15.md) · [Report 16](new/relational-origin/REPORT-16.md) · [Report 17](new/relational-origin/REPORT-17.md)
 
-Extract the archive first. Open `new/relational-origin/onset.html` in a browser. The numbered reports, source specifications, proofs, static plates and tests are included. Relative links to work on other branches require access to those branches.
+Extract the archive first. Open `new/relational-origin/overlap.html` in a browser. The numbered reports, source specifications, proofs, static plates and tests are included. Relative links to work on other branches require access to those branches.
 
 Snapshot `{tip}` of `new/relational-origin` and the F specifications. The collected Rust interpreter and the core stand-in are from `{base}`. The two trees have been laid out for their relative Cargo dependency. To build the native interpreter without Git, start in the extracted folder with Rust and Cargo 1.90, Python 3.12 and **Lean 4.15.0** for the Lincoln imports. Set `LEAN415` to its absolute executable path if needed. Run
 
@@ -93,7 +95,8 @@ Snapshot `{tip}` of `new/relational-origin` and the F specifications. The collec
 (cd native/w/fundamental/rust && cargo build --locked --release)
 export B="$PWD/native/w/fundamental/rust/target/release/obelisk-lang"
 cd new/relational-origin
-bash onset/replay.sh --visual
+bash overlap/replay.sh --visual   # C++17 compiler required
+# For the previous ring tests run bash onset/replay.sh --visual
 # For the previous contact tests run bash contact/replay.sh --visual
 # For the two-factor tests run bash residual/replay.sh --visual
 # For the refusal tests run bash refusal/replay.sh --visual

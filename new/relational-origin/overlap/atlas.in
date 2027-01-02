@@ -1,0 +1,183 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The next contact · Obelisk 87–88</title>
+<style>
+:root{--bg:#f5f4ed;--k:#102c3d;--sub:#526571;--s:#00705c;--v:#584396;--p:#a74618;--cool:#e0f4ed;--warm:#fff0da;--line:#d6dfdd}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--k);margin:0;font:16px/1.48 system-ui,sans-serif}main{max-width:1210px;margin:auto;padding:24px 28px}
+header,.row,nav,.bar,.ctrl{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+header,.bar{justify-content:space-between}header{border-bottom:1px solid var(--k);padding-bottom:14px}
+small,th,.stamp{font-size:12px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:var(--sub)}.stamp{color:var(--s)}
+h1{font:500 clamp(37px,4.4vw,61px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:20px 0 9px}
+h2{font-size:24px;line-height:1.2;letter-spacing:-.035em;margin:8px 0}p{margin:9px 0}p.lead{color:var(--sub);font-size:18px;max-width:87ch}
+nav{margin:18px 0}button,select,input{accent-color:var(--s);max-width:100%;min-width:0;font:600 14px system-ui;cursor:pointer;color:var(--k)}
+button,select{border:1px solid #bccacb;border-radius:7px;padding:9px 12px;background:white}button:hover:not(:disabled){border-color:var(--s)}
+nav button{flex:1 1 auto;padding:13px}button[aria-pressed=true],.solid{background:var(--k);color:white;border-color:var(--k)}
+button:disabled{opacity:.5;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #c66326;outline-offset:2px}
+label{font-size:14px;font-weight:600}.grid{display:grid;grid-template-columns:1.06fr 1fr;gap:16px;margin:15px 0}.card{background:white;border-radius:14px;border:1px solid var(--line);padding:19px;min-width:0}.card p{font-size:15px}
+svg{width:100%;display:block;margin:0 auto}svg text{font-family:system-ui,sans-serif}
+#graph svg,#typesvg svg{max-height:330px}.ctrl input{flex:1 1 65px}
+.status{border-left:3px solid var(--s);background:var(--cool);padding:12px 15px;border-radius:1px 7px 7px 1px;margin:12px 0;font-size:15px}.warn{background:var(--warm);border-color:var(--p)}
+.muted{color:var(--sub)}.hot{color:var(--s);font-weight:650}.act{color:var(--v);font-weight:700}.loss{color:var(--p);font-weight:650}
+table{width:100%;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid var(--line);padding:7px 3px}td{font-size:14px}th{font-size:11px}td:first-child,th:first-child{text-align:left}
+.on{background:var(--cool)}.focus{background:var(--warm)}.edge{box-shadow:inset 0 -3px var(--v)}
+#steps,#bits{margin:14px 0;display:flex;gap:5px;flex-wrap:wrap}#steps button,#bits button{font-family:monospace;font-size:15px;flex:1;padding:8px 4px}
+#graph{margin:6px 0}code,.mono{font-family:ui-monospace,monospace}code{font-size:15px}
+.legend{display:flex;flex-wrap:wrap;gap:13px;font-size:13px;justify-content:center}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.tile{border:1px solid var(--line);border-radius:10px;padding:11px;background:white;min-width:0}
+.tile b{font-family:Georgia,serif;font-size:34px;line-height:1.1;font-weight:500;display:block;color:var(--s)}
+#patterns{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:15px 0}
+#patterns button{padding:6px 4px;font-size:14px}#patterns svg{max-height:118px}
+#typesummary{font-size:15px}.footer{font-size:14px;color:var(--sub);border-top:1px solid #bccacb;margin-top:18px;padding-top:13px}
+#startfill{margin:12px 0}#board{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+#board span{padding:8px 1px;font-size:13px;text-align:center;border-radius:5px;border:1px solid var(--line)}
+[hidden]{display:none!important}
+@media(max-width:820px){main{padding:19px 13px}.grid{grid-template-columns:1fr}.card{padding:14px}.lead{font-size:16px!important}#patterns{grid-template-columns:repeat(3,1fr)}.tile{padding:7px}.tile b{font-size:29px}.tile small{letter-spacing:0;font-size:11px}}
+@media(max-width:480px){#board{grid-template-columns:repeat(4,1fr)}th{letter-spacing:0!important;font-size:10px!important}button,select{padding:8px}.card p,.status{font-size:14px}td,th{font-size:12px}.ctrl{gap:6px}nav button{padding:9px 5px}#graph svg{max-height:240px}.bar{gap:6px}}
+@media print{*{print-color-adjust:exact}.card{break-inside:avoid}main{padding:0}}
+</style>
+<main>
+<header><div class="stamp">OBELISK &nbsp; / &nbsp; RELATIONAL ORIGIN &nbsp; 87–88</div><small>Experiment &nbsp; · &nbsp; 01 / 02 / 03</small></header>
+<h1>When does a relationship choose?</h1>
+<p class="lead">Both starting banks admit a seven-hit return. Follow a signed resident through overlapping cycles, break a guard and inspect the additional readings needed for reuse.</p>
+<nav><button id="t0">01 &nbsp; Service and return</button><button id="t1">02 &nbsp; Collision and repair</button><button id="t2">03 &nbsp; Ten graphs</button></nav>
+<div id="bankline" class="bar"><div class="row"><label>Bank &nbsp;<select id="bank"><option>E</option><option>U</option></select></label><label>Source &nbsp;<select id="source"><option value="E6">E6 · branching</option><option value="A6">A6 · links</option></select></label></div>
+<button id="export">Export data ↓</button></div>
+<section id="a0">
+<div class="grid"><article class="card">
+<div class="bar"><small id="cut"></small><button id="svg">Save graph ↓</button></div>
+<div id="graph"></div>
+<div class="legend"><span class="hot">● Hot actor</span><span class="act">● Next on path</span><span class="loss">◌ Just lost</span><span>◇ Product 6</span></div>
+<div id="steps"></div>
+<div class="ctrl"><button id="prev" aria-label="Previous cut">←</button><button id="play" class="solid">Play</button><button id="next" aria-label="Next cut">→</button><input type="range" min="0" value="0" id="time" aria-label="Cut number"><button id="reset">Start</button></div>
+<div id="detail" class="status" aria-live="polite"></div>
+<p class="muted">A line means two fixed actors compare positively. The moving resident x is shown below the graph. Filled actors can hit x. Indices denote roles after preparation.</p></article>
+<article class="card">
+<small>Experiment 01 · change the contract</small>
+<h2 id="question"></h2>
+<label>Route &nbsp;<select id="mode"></select></label>
+<div id="contract" class="status"></div>
+<table><thead><tr><th>Cut</th><th>Row</th><th>x</th><th>Hot actors</th><th>Next</th></tr></thead><tbody id="track"></tbody></table>
+<p id="foot" class="muted"></p>
+</article></div>
+<div class="grid"><article class="card"><small>Actual prepared bank</small><h2 id="start"></h2><div id="startfill"></div><p id="prices"></p><p>Keeping all eight original positions requires a ninth working incidence for the product. A computed term does not provide it.</p></article>
+<article class="card"><small>Current contact test</small><h2 id="guardtitle"></h2>
+<div id="guards"></div><p id="gd"></p><button id="jump">Try the missing reading →</button></article></div>
+</section>
+<section id="a1" hidden><div class="tiles" id="tiles"></div><div class="grid"><article class="card">
+<small>Experiment 02 · select columns</small><h2>Can the current row be reused?</h2><p>Activate a set of readers. Equal retained bits give the same record. A failed reuse test shows two actual states split by one permitted turn.</p>
+<div id="bits"></div>
+<div class="ctrl"><button id="lap">Lap optimum</button><button id="wide">Full optimum</button><button id="all">All seven</button></div>
+<div id="result" class="status" aria-live="polite"></div><div id="board"></div><p class="muted">Each cell shows full row / retained code. Matching orange cells share the highlighted record. The full domain is closed under all seven actor interventions, including misses.</p>
+</article><article class="card"><small>Counterexample or certificate</small><h2 id="pairtitle"></h2><div id="compare"></div>
+<p id="reason"></p><div id="unfold"></div></article></div>
+<article class="card"><div class="bar"><h2>One owner can poll serially</h2><label>Start from row &nbsp;<select id="ask"></select></label></div>
+<div id="serial" class="status"></div><p id="serialnote"></p></article></section>
+<section id="a2" hidden><article class="card"><small>Experiment 03 · every nondegenerate rank-six charged circuit</small>
+<h2>Which graph can service every actor?</h2><p>Choose a type. One arm may test one other current actor in addition to its own hit. The search allows several such arms per actuator. Every enabled arm must agree on the act.</p><div id="patterns"></div>
+</article><div class="grid"><article class="card"><div class="bar"><small id="typeheader"></small><button id="tsave">Save graph ↓</button></div>
+<div id="typesvg"></div><div id="typesummary"></div></article>
+<article class="card"><small>All nonzero roots · no sign filter</small><h2>Largest service support</h2><div id="hist"></div>
+<p>Each bar counts roots admitting that maximum number of actors on a cycle. A sign check can reduce a particular root's maximum. The displayed best witness admits exact signed return for some lift.</p>
+<div class="status" id="typenote"></div></article></div></section>
+<div class="footer">A simulation of admitted mathematical histories. The stationary permission and any physical commit are separate premises. Select Stop to keep the same established opening without a further act. All computations and exports are local.</div></main>
+<script>
+const db=__DB__, $=k=>document.getElementById(k), R=n=>Array.from({length:n},(_,i)=>i),P=R(7),bits=h=>P.filter(i=>h>>i&1),K='#102c3d',S='#00705c',V='#584396',M='#6d848a',D='#d3dfdf',O='#a74618';
+let panel=0,key,bank,obs,cut=0,route,mask=0,timer=null,typ=1;
+function svg(w,h,label,s){return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}" font-family="system-ui,sans-serif"><title>${label}</title><rect width="100%" height="100%" fill="white"/>${s}</svg>`}
+function ln([x,y],[u,v],k=D,w=3){return `<line x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke-width="${w}" stroke="${k}" stroke-linecap="round"/>`}
+function circ(x,y,r,k,c='white',w=2){return `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${k}" stroke-width="${w}"/>`}
+function tx(x,y,v,k=K,f=17,a='middle'){return `<text x="${x}" y="${y}" text-anchor="${a}" font-size="${f}" fill="${k}" font-weight="650">${v}</text>`}
+const signed=v=>v>0?'+'+v:'−'+(-v);
+function plot(H,h=0,a=-1,lost=0,shape='',value=0){
+ let order=P;
+ if(shape==='A6'){order=[0];while(order.length<7)order.push(bits(H[order.at(-1)]).find(v=>!order.includes(v)))}
+ let pt=P.map(i=>[260+193*Math.sin(order.indexOf(i)*2*Math.PI/7),152-115*Math.cos(order.indexOf(i)*2*Math.PI/7)]);
+ if(shape==='E6')pt=[[348,40],[172,40],[60,158],[260,111],[172,262],[348,262],[460,158]];
+ let b='';
+ for(let i of P)for(let j of bits(H[i]))if(j>i)b+=ln(pt[i],pt[j],shape?'#93a9af':M,shape?3:4)
+ for(let i of P){let [x,y]=pt[i],c=i===a?V:h>>i&1?S:'white',border=c==='white'?M:c;
+ if(lost>>i&1)b+=circ(x,y,33,O,'white',3);
+ if(i===6&&shape)b+=`<rect x="${x-23}" y="${y-23}" width="46" height="46" rx="6" fill="${c}" stroke="${border}" stroke-width="2" transform="rotate(45 ${x} ${y})"/>`;
+ else b+=circ(x,y,shape?24:28,border,c,2.8);
+ b+=tx(x,y+7,i,c==='white'?K:'white',21)
+ }
+ if(shape)b+=tx(260,329,'x  '+signed(value)+'      /      row  '+h,K,21)
+ return svg(520,shape?350:315,'Comparison graph with hot actors '+bits(h).join(' '),b)
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+function load(){
+ stop();key=$('bank').value+$('source').value;bank=db.banks[key];obs=db.reuse[key];mask=bank.main.panel;
+ $('mode').innerHTML=bank.paths.map((p,i)=>`<option value="${i}">${p.label}</option>`).join('');
+ $('start').textContent=key+'   /   '+bank.charge+' generated grades';
+ $('startfill').innerHTML=`<p>Preparation hits &nbsp;<code>${bank.seq.join(' ')}</code></p><p>Six parent positions &nbsp;<code>${bank.order.join(' ')}</code></p><p>Signed actors &nbsp;<code>${bank.actors.map(signed).join(' ')}</code></p><p>x at original position ${bank.target} &nbsp;·&nbsp; idle position ${bank.idle}</p>`;
+ $('prices').textContent=bank.seq.length+' hits to the entrance, 5 positive products to assemble actor 6, then 7 successful writes in a full lap.';
+ $('ask').innerHTML=obs.rows.map(x=>'<option>'+x+'</option>').join('');serial();
+ mode();inspect()
+}
+function mode(){stop();cut=0;route=bank.paths[+$('mode').value];$('time').max=route.word.length;paint()}
+function paint(){
+ let {word,rows,values,kind}=route,x=rows[cut],act=word[cut],n=word.length,old=rows[Math.max(0,cut-1)],f=bank.source==='E6';
+ $('cut').textContent='Cut '+cut+' / '+n+'   ·   '+key;
+ $('graph').innerHTML=plot(bank.H,x,act,old&~x,bank.source,values[cut]);
+ $('time').value=cut;$('prev').disabled=$('reset').disabled=!cut;$('next').disabled=cut===n;$('play').disabled=$('time').disabled=!n;
+ $('steps').innerHTML=rows.map((v,i)=>`<button data-cut="${i}" aria-pressed="${i===cut}">${i===n?'End':word[i]}</button>`).join('');
+ $('track').innerHTML=rows.map((v,i)=>`<tr class="${i===cut?'on':''}"><td>${i}</td><td>${v}</td><td>${signed(values[i])}</td><td>${bits(v).join(' ')}</td><td>${word[i]??'—'}</td></tr>`).join('');
+ let prev=rows.indexOf(x),alias=prev!==cut,diff=alias&&values[cut]!==values[prev];
+ $('detail').className='status'+(diff?' warn':'');
+ $('detail').textContent=!n?'Contacts remain possible. No turn is issued.':alias?'Same row as cut '+prev+'. '+(diff?'The resident changed sign. The one-state condition fails.':'The signed resident is restored.'):(cut?'Newly hot · '+(bits(x&~old).join(' ')||'none')+'    /    lost · '+(bits(old&~x).join(' ')||'none'):'Opening held. The reader sees '+bits(x).length+' hot actors.');
+ $('question').textContent={main:'Stationary guard selection',alt:'Both first moves can continue',reverse:'Grade return, sign defect',stop:'A permitted stop'}[kind];
+ $('contract').className='status'+(['reverse','stop'].includes(kind)?' warn':'');
+ $('contract').textContent={main:f?'One arm needs two existing readings. The other six use one each. The same guard circuit is evaluated at every cut.':'The pure odd ring admits one viable orientation. One extra comparison at each arm implements this orientation.',alt:'A proper four-cycle runs twice. At cut 4 its local hot pair is back, but the exterior comparisons have changed. Both orientations work.',reverse:'Reverse the order but use the actors themselves. True undo requires inverse operands. The final defect is a single sign.',stop:'No comparison, arity condition or permission has changed. The established relationship alone permits this stopped execution.'}[kind];
+ $('foot').textContent='Row numbers encode seven comparison bits. Actor 0 is the low bit. A gray line indicates otherness between actors.';
+ $('guardtitle').textContent=kind==='main'?'The same permission test at every cut':'Compare the installed controller';
+ let m=bank.main;
+ let list=m.guards.map(([g,b],i)=>({i,match:(x&g)===b&&!!(x>>i&1),test:bits(g).map(j=>j+' = '+((b>>j)&1)).join(' and ')}));
+ $('guards').innerHTML='<table><tr><th>Actor</th><th>Hot</th><th>Test on readers</th><th>Grants</th></tr>'+list.map(r=>`<tr class="${r.match?'on':''}"><td>${r.i}</td><td>${x>>r.i&1}</td><td>${r.test}</td><td>${r.match?'Yes':'—'}</td></tr>`).join('')+'</table>';
+ $('gd').textContent=kind==='main'?'The table shows the grant if the instrument is polled now. A grant does not certify firing.':'This is the controller designed for the full lap. The selected counterexample does not follow its grants. Off-lap uniqueness is not required.'
+}
+function inspect(){
+ let main=bank.main,a=obs.rows,b=main.rows, g=mask,f=bank.source==='E6';
+ $('bits').innerHTML=P.map(i=>`<button data-bit="${i}" aria-pressed="${!!(g>>i&1)}">${i}</button>`).join('');
+ let n=new Set(a.map(x=>x&g)).size,l=new Set(b.map(x=>x&g)).size,err=obs.failures.find(r=>r[0]===g);
+ $('tiles').innerHTML=[['Lap records',l+' / 7'],['All records',n+' / '+a.length],['Readers',bits(g).length+' / 7']].map(([s,v])=>`<div class="tile"><small>${s}</small><b>${v}</b></div>`).join('');
+ $('result').className='status'+(n===a.length?'':' warn');
+ $('result').textContent=!g?'No reader. This quotient is stable but answers no informative question.':n===a.length?'Every reachable row is distinct. The full intervention test passes.':(l===7?'Enough for the chosen lap. ':'Some chosen cuts already collide. ')+'One admitted actor splits a retained class.';
+ $('board').innerHTML=a.map(x=>`<span class="${err&&((err[1]^x)&g)===0?'focus':b.includes(x)?'on':''}">${x}/${x&g}</span>`).join('');
+ $('pairtitle').textContent=err?'One turn exposes the collision':'Current information';
+ $('compare').innerHTML=err?'<table><tr><th>Row</th><th>Retained</th><th>Actor</th><th>New row</th><th>Retained</th></tr>'+err.slice(1,3).map(x=>{let i=err[3],v=x^((x>>i&1)?bank.H[i]:0);return `<tr><td>${x}</td><td class="focus">${x&g}</td><td>${i}</td><td>${v}</td><td class="on">${v&g}</td></tr>`}).join('')+'</table>':'<div class="status">'+(g?'This panel distinguishes the entire reachable orbit.':'Every row is merged.')+'</div>';
+ $('reason').textContent=(f?'The 27 rows have all 63 possible nonzero differences. Five linear readings always lose one.':'The seven rows have 21 nonzero differences. Four raw readers suffice, or three compiled parity readings.')+' The least raw panel for the full orbit uses '+bits(obs.opt).join(', ')+'.';
+ let e=main.rep;
+ $('unfold').innerHTML=f?`<hr><h2>Why actor ${e[0]} needs a second test</h2><p>The actor is hot at all four cuts. Each singleton column collides with a wrong case. The shaded pair of columns resolves this local decision.</p><table><tr><th>Row</th>${P.map(i=>'<th>'+i+'</th>').join('')}<th>Grant</th></tr>${[e[1],...e[2]].map(i=>'<tr><td>'+b[i]+'</td>'+P.map(j=>'<td class="'+(main.guards[e[0]][0]>>j&1?'on':'')+'">'+(b[i]>>j&1)+'</td>').join('')+'<td>'+(i===e[1]?'Yes':'No')+'</td></tr>').join('')}</table><p>With permission, idle position ${bank.idle} separates these cases in one read. A charged reader built from the seven actors instead costs ${e[4].length} positive productions on this lap.</p>`:'<p>Each of the seven actuators can use a single other actor as witness. That local decision is cheaper than identifying the whole phase centrally.</p>'
+}
+function serial(){
+ let x=+$('ask').value, target=db.owner[key],t=target.orbit,q=[];
+ while(Array.isArray(t)){
+  let v=x>>t[0]&1;q.push('Reader '+t[0]+' gives '+v);t=t[1+v]
+ }
+ $('serial').textContent=q.join('   →   ')+'   →   row '+t;
+ $('serialnote').textContent='The worst case takes '+target.orbitBound+' adaptive readings on the full orbit. The chosen lap takes at most '+target.lapBound+' per decision and '+target.total+' across a full lap. These bounds require fresh reads of a stable resident. A stale repeat immediately reverses its last grade change.'
+}
+$('ask').onchange=serial;
+function types(){
+ let d=db.types[typ],best=d.rows[d.best],vs=Object.values(d.rows),max=best[3],h=P.map(k=>vs.filter(v=>v[2]===k+1).length);
+ $('patterns').innerHTML=db.types.map((a,i)=>`<button aria-pressed="${typ===i}" data-t="${i}">${plot(a.H)}Type ${i} · ${a.charge}</button>`).join('');
+ $('typeheader').textContent='Type '+typ+'  /  '+d.labels.toLocaleString('en')+' labeled graphs';
+ $('typesvg').innerHTML=plot(d.H,d.best,best[5][0]);
+ $('typesummary').innerHTML=`<p>${d.charge} charged grades. A signed witness for ${max} actors starts at row ${d.best}.</p><p class="mono">${best[5].join(' → ')}</p><p>Enumeration checked ${vs.reduce((a,v)=>a+v[0],0).toLocaleString('en')} search nodes across all 63 possible roots.</p>`;
+ $('hist').innerHTML=svg(460,252,'Counts by support size',h.map((n,i)=>tx(16,25+34*i,i+1)+ln([43,19+i*34],[395,19+i*34],D,13)+(n?ln([43,19+i*34],[43+350*n/63,19+i*34],S,13):'')+tx(441,25+34*i,n)).join(''));
+ $('typenote').textContent=d.charge===36?'Every graph with 36 charged grades falls short of all seven. The sharp maximum across those six types is five.':max===7?'This graph admits full service with a stationary single-reader guard menu.':'A 28-charge space permits full service in some layouts. This graph cannot achieve it.'
+}
+function show(i){stop();panel=i;R(3).forEach(k=>{$('a'+k).hidden=k!==i;$('t'+k).setAttribute('aria-pressed',k===i)});$('bankline').hidden=i===2;if(i===2)types();if(i===1)inspect()}
+function save(name,blob,kind){let a=document.createElement('a'),url=URL.createObjectURL(new Blob([blob],{type:kind}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+R(3).forEach(i=>$('t'+i).onclick=()=>show(i));
+$('patterns').onclick=e=>{let v=e.target.closest('button');if(v){typ=+v.dataset.t;types();$('patterns').children[typ].focus({preventScroll:true})}};
+$('bank').onchange=$('source').onchange=load;$('mode').onchange=mode;
+$('steps').onclick=e=>{if(e.target.dataset.cut!==undefined){stop();cut=+e.target.dataset.cut;paint()}};
+$('prev').onclick=()=>{stop();cut--;paint()};$('next').onclick=()=>{stop();cut++;paint()};$('reset').onclick=mode;$('time').oninput=()=>{stop();cut=+$('time').value;paint()};
+$('play').onclick=()=>{if(timer){stop();return}if(cut===route.word.length){cut=0;paint()}$('play').textContent='Pause';timer=setInterval(()=>{cut++;paint();if(cut===route.word.length)stop()},780)};
+$('jump').onclick=()=>show(1);
+$('bits').onclick=e=>{if(e.target.dataset.bit!==undefined){let i=+e.target.dataset.bit;mask^=1<<i;inspect();$('bits').children[i].focus()}};
+$('all').onclick=()=>{mask=127;inspect()};$('lap').onclick=()=>{mask=bank.main.panel;inspect()};$('wide').onclick=()=>{mask=obs.opt;inspect()};
+$('svg').onclick=()=>save(key+'-cut-'+cut+'.svg',$('graph').innerHTML,'image/svg+xml');$('tsave').onclick=()=>save('graph-'+typ+'.svg',$('typesvg').innerHTML,'image/svg+xml');$('export').onclick=()=>save('Obelisk-87-88.json',JSON.stringify(db),'application/json');
+load();show(0);
+</script></html>
