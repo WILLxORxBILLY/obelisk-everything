@@ -1,0 +1,204 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What a second gate costs · Obelisk 28</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#112f42;background:#f5f4ec;font:15px/1.5 system-ui,sans-serif;--sea:#00695d;--ink:#102f42;--rust:#ae4021;--line:#cbd8d5;--mono:ui-monospace,'DejaVu Sans Mono',monospace}
+main{max-width:1480px;margin:auto;padding:18px 3vw}
+header,nav,.row,.top,.rail,.command,footer{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+header,.top,footer{justify-content:space-between}
+header,.tag,output,footer{font:600 12px/1.5 var(--mono);letter-spacing:.07em;color:var(--sea);text-transform:uppercase}
+header{border-bottom:1px solid var(--line);padding-bottom:13px}
+h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,serif;letter-spacing:-.035em;font-weight:400;line-height:1.08}h1{font-size:clamp(34px,4.7vw,76px);margin:18px 0 6px}h2{font-size:clamp(25px,2.1vw,36px);margin:8px 0 14px}h3{font-size:17px}
+p{color:#425d68;max-width:84ch}b{font-weight:650}
+button,select,input{accent-color:#00746b;color:inherit;cursor:pointer;font:600 14px system-ui;border-radius:6px;min-width:0}
+button,select{padding:8px 13px;background:#fff;border:1px solid #b5c8c8}
+button:hover,select:hover{border-color:#249384;color:var(--sea)}button.on{color:white;background:var(--ink);border-color:var(--ink)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d46922}
+nav{border-bottom:1px solid var(--line);gap:2px;margin:18px 0}
+nav button{border:0;background:none;border-bottom:3px solid transparent;padding:10px 14px;border-radius:0}
+nav button.on{color:var(--sea);background:#e2ede8;border-bottom-color:var(--sea)}
+.rail,.command{padding:11px 14px;background:#e2eae6;border-radius:9px;margin:12px 0}
+.rail input{flex:1}.rail button{min-width:50px}.rail output{min-width:84px;text-align:center}
+.split{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(350px,1fr);gap:16px}
+article,aside{padding:clamp(14px,1.6vw,26px);background:#fffefa;border:1px solid var(--line);border-radius:13px;min-width:0}
+aside{display:flex;flex-direction:column;justify-content:space-between;gap:13px}
+.dark{background:#0c2637;color:#fbfaf3}.dark .tag,.dark p{color:#a2d7d0}.dark button{background:#173a4b;border-color:#567481;color:white}
+.call{border-left:3px solid var(--sea);background:#e8f3eb;padding:12px 14px;color:#164e44;margin-top:10px}.warn{border-color:var(--rust);background:#faece0;color:#833317}
+svg{display:block;width:100%;height:auto;overflow:visible}svg text{font:14px var(--mono)}
+#orb{touch-action:none;cursor:grab}#orb:active{cursor:grabbing}
+.num{font:500 clamp(22px,2.4vw,36px)/1.36 var(--mono);letter-spacing:-.04em;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td{border-bottom:1px solid var(--line);padding:7px 0}td:last-child{text-align:right;font-family:var(--mono)}
+#tape{overflow:auto;padding:3px 2px 8px;display:flex;gap:3px}#tape button,.bit{flex:0 0 auto;border-radius:4px;background:#dcece6;color:#075d54;font:600 14px var(--mono);padding:7px 8px;border:1px solid transparent}
+#tape .b,.bit.b{background:#f6dfce;color:#993612}#tape .past{box-shadow:inset 0 -3px #4c7579}#tape .here{background:#17374e;color:white}#tape button:hover{border-color:#127870}
+details{margin:14px 0 0}summary{cursor:pointer;font-weight:600;color:var(--sea)}details p{margin:6px 0}
+code{font-family:var(--mono);overflow-wrap:anywhere}
+.legend{font-size:13px;color:#4b6270;display:flex;gap:12px;flex-wrap:wrap;margin:8px 0}
+.stack{display:grid;gap:7px}.stage{display:grid;grid-template-columns:48px auto;align-items:center;gap:10px;padding:12px;background:#edf2ee;border-radius:8px}.stage .num{color:var(--sea)}.stage.hot{background:#fbebd9}
+footer{border-top:1px solid var(--line);margin-top:20px;padding:14px 0;font-size:11px}
+#legacy{width:100%;height:86vh;border:0}label{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media(max-width:880px){.split{grid-template-columns:1fr}main{padding:11px 3vw}nav button,button,select{padding:8px 10px;font-size:13px}.rail input{order:5;flex-basis:100%}.rail output{margin-left:auto}.rail,.command{padding:9px}#orb{margin:15px 0}svg text{font-size:17px}.scroll{overflow-x:auto}.scroll svg{min-width:500px}td{font-size:13px}}
+</style>
+<style>
+#bar{min-height:2em}.dark svg text{fill:#d6e9ef} .plot{max-width:800px;margin:auto} h2{font-size:clamp(26px,3vw,36px)}
+.slider{flex:1;min-width:120px} .sq{font:650 12px var(--mono);border-radius:4px;display:grid;place-items:center;height:29px}
+#mini{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:12px 0} #tape:empty{display:none}
+</style><main>
+<header><span>Obelisk &nbsp; / &nbsp; Hidden return &nbsp; 28</span><span>Finite memory &nbsp; · &nbsp; Offline laboratory</span></header>
+<h1>What a second gate costs</h1>
+<p>Start from two occupied grades. Follow the same preparation through the exact target, the best one-gate simulator and a continuing readout. Then inspect what a memory point can hold.</p>
+<nav id="tabs"></nav>
+<div id="tools">
+<div class="command"><span class="tag">Pair</span><select aria-label="First grade" id="u"></select><select aria-label="Second grade" id="v"></select><span id="desc"></span>
+<button onclick="loadZ()">Z peak</button><button onclick="loadX()">X start</button><button onclick="turn()">Turn by 1</button>
+</div>
+<div class="rail"><button id="play" onclick="runClock()">Play</button><button onclick="jump(cut-1)">−</button>
+<input id="scrub" aria-label="History length" type="range" min="0" oninput="jump(+value)"><button onclick="jump(cut+1)">+</button><output id="count"></output>
+<button onclick="add('A')">Add A</button><button onclick="add('B')">Add B</button><button onclick="w=w.split('').reverse().join('');jump(w.length)">Reverse</button><button onclick="w='';jump(0)">Clear</button>
+<button onclick="csv()">Save CSV</button></div>
+<div id="tape"></div></div>
+<div id="out"></div>
+<iframe hidden id="legacy" title="Previous laboratory" sandbox="allow-scripts allow-downloads"></iframe>
+<footer><span>HR 28 &nbsp; · &nbsp; Written proofs 28.5–25</span><span>Display arithmetic rounded &nbsp; / &nbsp; interval certificates in replay</span></footer>
+</main>
+<script>
+const {frame:F,design:D}=/*DATA*/,archive='/*PREV*/',$=id=>document.getElementById(id),pi=Math.PI,
+ink='#163648',green='#00695d',rust='#b64621',pale='#7dded4',gold='#ffbc75',rule='#c7d6d4'
+const [a,b,r,h]=D.point.map(x=>Number(x)/Number(D.scale)),gates=D.transitions.map(t=>t.map(x=>Number(x)/Number(D.scale)))
+const f=(x,n=6)=>Number(x).toFixed(n),B=(i,x)=>{let y=0;for(let j=0;j<8;j++)if((i>>j)&1)y^=F.rows[j]&x;return y.toString(2).split('1').length%2^1}
+let tab=0,w="ABAB",cut=4,pair=0,contrast=.5,K=6,M=10,extra=0,angle=-.53,tilt=.52,timer,read=0,t=120,legacy=false
+const names=['01   Trajectory','02   Charged frame','03   Price','04   Polygon','05   All words','06   Report 27']
+$('tabs').innerHTML=names.map((n,j)=>'<button onclick="go('+j+')">'+n+'</button>').join('')
+for(let id of ['u','v']){
+ $(id).innerHTML=F.odd.map(x=>'<option>'+x+'</option>').join('')
+ $(id).onchange=()=>jump(cut)
+}
+const state=()=>+($('u').value)^+($('v').value)
+function selectGrade(x){let u=F.odd.find(y=>F.odd.includes(y^x));$('u').value=u;$('v').value=u^x}
+function loadZ(){selectGrade(1);w="ABAB";read=0;pair=0;jump(4)}
+function loadX(){selectGrade(0);jump(cut)}
+function turn(){for(let i of ['u','v'])$(i).value=+$(i).value^B(1,+$(i).value);jump(cut)}
+function add(l){w=(w.slice(0,cut)+l).slice(0,32);jump(w.length)}
+function runClock(){
+ if(timer){clearInterval(timer);timer=null;$('play').textContent='Play';return}
+ if(!w.length)w='ABAB';if(cut===w.length)jump(0)
+ $('play').textContent='Pause';timer=setInterval(()=>{jump(cut+1);if(cut>=w.length)runClock()},600)
+}
+function jump(i){cut=Math.max(0,Math.min(w.length,i));draw()}
+function mean(x,z){return [x[0]*z[0]+x[1]*z[2],x[0]*z[1]+x[1]*z[3]]}
+function trajectory(){
+ let c=1-2*B(1,state()),d=1-2*B(2,state()),u=[(c+d)/2,(c-d)/2],v=mean(u,[1+r,h,-r,1+r]),Q=[]
+ for(let j=0;j<=w.length;j++){
+   let o=[v[0],v[1]*(1+read*.001)]
+   Q.push([j,...u.map(x=>x/2),...o.map(x=>x/2),Math.max(...o.map((x,i)=>Math.abs(x-u[i])))/4])
+   let g=w[j]=='A'?0:1;u=mean(u,g?[0,b,b,0]:[a,0,0,-a]);v=mean(v,gates[g])
+ }
+ return Q
+}
+function csv(){
+ let s='step,gate,target_X,target_Z,model_X,model_Z,max_probability_error,grade,scaled_read\n'+trajectory().map(([i,...y])=>[i,w[i-1]||'I',...y,state(),read].join(',')).join('\n')
+ let l=document.createElement('a');l.href=URL.createObjectURL(new Blob([s],{type:'text/csv'}));l.download='HR28-trajectory.csv';l.click();setTimeout(()=>URL.revokeObjectURL(l.href),2000)
+}
+const svg=(s,h=360,id='')=>'<svg class="plot" id="'+id+'" viewBox="0 0 620 '+h+'">'+s+'</svg>',
+line=(x,y,X,Y,c=rule,d=1)=>'<path stroke="'+c+'" stroke-width="'+d+'" d="M'+x+','+y+' L'+X+','+Y+'"/>',
+circle=(x,y,c,r=5)=>'<circle cx="'+x+'" cy="'+y+'" fill="'+c+'" r="'+r+'"/>',
+txt=(x,y,s,c=ink,p='middle')=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" text-anchor="'+p+'">'+s+'</text>',
+path=(v,c,d=2,bg='none')=>'<polyline points="'+v.map(p=>p.join(',')).join(' ')+'" fill="'+bg+'" stroke="'+c+'" stroke-width="'+d+'" stroke-linejoin="round"/>',
+loop=(n,f)=>Array.from({length:n},(_,j)=>f(j)).join(''),seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)),
+table=rows=>'<table>'+rows.map(([s,v])=>'<tr><td>'+s+'</td><td>'+v+'</td></tr>').join('')+'</table>',
+button=(s,a,on)=>'<button class="'+(on?'on':'')+'" onclick="'+a+'">'+s+'</button>',
+call=(s,bad)=>'<div class="call '+(bad?'warn':'')+'">'+s+'</div>',
+range=(s,id,n,m,v,step)=>'<label>'+s+' <input type="range" class="slider" min="'+n+'" max="'+m+'" step="'+step+'" value="'+v+'" aria-label="'+s+'" oninput="'+id+'=+value;rerender()"></label>'
+function layout(title,left,right,dark=false){
+ $('out').innerHTML='<div class="split"><article class="'+(dark?'dark':'')+'"><h2>'+title+'</h2>'+left+'</article><aside>'+right+'</aside></div>'
+}
+function rerender(){let active=document.activeElement,idx=Array.from(document.querySelectorAll('.slider')).indexOf(active);draw();if(idx>=0)document.querySelectorAll('.slider')[idx].focus({preventScroll:true})}
+function space(){
+ let list=trajectory(),n=Math.max(w.length,4),ca=Math.cos(angle),sa=Math.sin(angle),ct=Math.cos(tilt),st=Math.sin(tilt)
+ let project=(x,y,z)=>[310+231*(ca*x-sa*y),270+186*st*(sa*x+ca*y)-175*ct*z/n]
+ let s=''
+ for(let i=-2;i<=2;i++){s+=line(...project(i/4,-.5,0),...project(i/4,.5,0),'#285063')+line(...project(-.5,i/4,0),...project(.5,i/4,0),'#285063')}
+ s+=line(...project(0,0,0),...project(0,0,n),'#7394a4')+txt(...project(.65,0,0),'X')+txt(...project(0,.69,0),'Z')+txt(...project(-.73,0,n-.1),'step')
+ for(let j of [1,3]){
+   let c=j==1?pale:gold,V=list.map(t=>project(t[j],t[j+1],t[0]))
+   s+=path(V,'#577078',1)+path(V.slice(0,cut+1),c,2.6)
+   V.forEach((pt,i)=>{if(i<=cut)s+=circle(...pt,c,i==cut?7:3)})
+   s+=line(...V[cut],...project(list[cut][j],list[cut][j+1],0),c)
+ }
+ return s
+}
+function series(v0,c=green,max=.015){
+ let n=Math.max(1,v0.length-1),pt=(j,x)=>[58+538*j/n,135-112*x/max],s=''
+ for(let k of [0,.5,1])s+=line(...pt(0,max*k),...pt(n,max*k))+txt(52,pt(0,max*k)[1]+4,f(max*k,3),ink,'end')
+ s+=path(v0.map((x,j)=>pt(j,x)),c,2.3)+loop(v0.length,j=>circle(...pt(j,v0[j]),cut==j?rust:c,cut==j?6:3)+(j%Math.ceil(n/12)?'':txt(pt(j,0)[0],157,j)))
+ return svg(s,170)
+}
+function trace(){
+ let Q=trajectory(),p=Q[cut]
+ layout('Two responses, one history','<p>Drag to rotate · X and Z are mean responses, height is issued gate count.</p>'+svg(space(),376,'orb')+'<p>● Mint · target &nbsp; <span style="color:'+gold+'">● Amber · three states</span> &nbsp; Thin lines show the remaining word.</p><div class="row">'+button('Rotate ↶','angle-=.3;draw()')+button('Rotate ↷','angle+=.3;draw()')+button('Reset view','angle=-.53;tilt=.52;draw()')+'</div>',
+ '<div class="row">'+button('BM center','read=0;draw()',!read)+button('Scale Z','read=1;draw()',read)+'</div><div class="tag">Largest probability error at this cut</div><div class="num">'+f(p[5],10)+'</div>'+table([['Target X, Z',f(p[1],5)+' / '+f(p[2],5)],['Model X, Z',f(p[3],5)+' / '+f(p[4],5)]])+series(Q.map(p=>p[5]))+call((p[5]>r/4+1e-12?'Exceeds':'Within')+' the original minimax radius '+f(r/4,8)+'. The certificate covers I, A and B.',p[5]>r/4+1e-12),true)
+ let o=$('orb'),px,py
+ o.onpointerdown=e=>{px=e.clientX;py=e.clientY;o.setPointerCapture(e.pointerId)}
+ o.onpointermove=e=>{if(o.hasPointerCapture(e.pointerId)){angle+=(e.clientX-px)/120;tilt=Math.max(.06,Math.min(.85,tilt+(e.clientY-py)/160));px=e.clientX;py=e.clientY;o.innerHTML=space()}}
+}
+function frame(){
+ let a2=pair?8:2,mx=pair?11/15:7*Math.SQRT2/15,x=state(),v=(1-2*B(1,x)),u=(1-2*B(a2,x))
+ let V=pair?[[7,4],[4,7],[-4,7],[-7,4],[-7,-4],[-4,-7],[4,-7],[7,-4],[7,4]].map(p=>p.map(x=>x/15)):seq(151,i=>[Math.cos(i*pi/75)*7/15,Math.sin(i*pi/75)*7/15])
+ let pt=(x,y)=>[310+360*x,212-360*y],s=path(V.map(p=>pt(...p)),green,2,'#d5ece3')
+ for(let i of [-.4,-.2,0,.2,.4])s+=line(...pt(i,-.5),...pt(i,.5))+line(...pt(-.5,i),...pt(.5,i))+txt(...pt(i,-.56),f(i,1))
+ s+=txt(310,16,'Second coefficient')+txt(310,445,'First coefficient')
+ for(let j of [-1,1])s+=line(...pt(0,0),...pt(.5,j*.5),ink)+circle(...pt(mx/2,j*mx/2),ink)+circle(...pt(contrast/2,j*contrast/2),contrast>mx?rust:green,8)
+ layout('How strong can the read be?',svg(s,453)+'<p>Green region · all feasible two-character means. Dots mark the X and Z probes at identity. This counterfactual read precedes the first BM gate.</p>',
+ '<div class="row">'+button('Pair 1, 2','pair=0;draw()',!pair)+button('Pair 1, 8','pair=1;draw()',pair)+'</div><div class="tag">Identity contrast · '+f(contrast,3)+'</div><input aria-label="Contrast" type="range" min="0" max="1" step=".005" value="'+contrast+'" onchange="contrast=+value;draw()">'+
+ table([['Sharp limit',f(mx,8)],['Requested means',f((v+u)*contrast/2,3)+' / '+f((v-u)*contrast/2,3)],['Grade / charge',x+' / '+(F.odd.includes(x)?1:0)],['Count contrast K',F.K[x]+' / 120']])+call(contrast>mx?'Impossible at minimum panel dimension.':'Feasible at minimum panel dimension.',contrast>mx)+'<div><div class="tag">64 cosets · occupied corners</div><div id="mini">'+F.bins[pair].map(q=>'<span class="sq" title="grades '+q.v.join(' ')+'" style="background:'+['#edf0eb','#c9e5db','#83c5b9','#147363','#133950'][q.v.length]+';color:'+(q.v.length>2?'white':ink)+'">'+q.v.length+'</span>').join('')+'</div><p>'+(pair?'Six full squares and 48 pairs.':'28 three-corner stars and 36 singletons.')+'</p></div>')
+}
+function price(){
+ let c=[120,256,256],z=[120,512,768],s=''
+ for(let j=0;j<3;j++){
+ let y=62+99*j;s+=txt(22,y-18,['Quantum','Mixed classical','Point classical'][j],ink,'start')
+ s+=line(22,y+9,22+.69*z[j],y+9,'#c2e0d8',32)+line(22,y+9,22+.69*c[j],y+9,green,32)+txt(22+.69*c[j]-13,y+14,c[j],'white','end')
+ if(j)s+=txt(33+.69*z[j],y+14,z[j],ink,'start')
+ }
+ let rad=(t*84)%40320
+ layout('The one-write price',svg(s,307)+'<p>Dark · original one-write panel. Pale extension · closed I, A, B menu. Bars use Hilbert dimension or classical points. Current cut '+cut+' is '+(cut<=1?'within':'outside')+' this menu.</p>'+call('If a switch to open channels is allowed, the original dimensions suffice for every word. Unbounded repeated damping fails in finite closed memory.',cut>1),
+ '<h2>Try to fit 511</h2><p>Only two list orbits survive pair counts. Both need nine nonzero even grades, all pairwise positive. Choose the proposed orbit size.</p><div class="row">'+button('120 lists','t=120;draw()',t==120)+button('240 lists','t=240;draw()',t==240)+'</div>'+table([['Pair incidence',t*36+' ÷ 4320 = '+t*36/4320],['Triple incidence',t*84],['Required divisor',40320]])+'<div class="tag">Unmatched triples</div><div class="num">'+rad+'</div>'+call('The remaining mass can hide at most '+f(98/975,6)+'. The A gate requires at least '+f((1-a)/2,6)+'.',true))
+}
+function poly(){
+ let p=pi/K,d=pi/M,g=d/2-(d>p/2?p/2:0),A=Math.cos(p)/Math.cos(Math.max(d,p-d)),z=A+extra,sector=Math.sqrt(Math.cos(p)/Math.cos(2*d-p))
+ const pt=(i,r=1)=>[310+161*r*Math.cos(i),202-161*r*Math.sin(i)],vs=seq(K+1,i=>pt(g+2*i*p))
+ let s=path(vs,ink,2,'#e4eee7')+loop(K,j=>circle(...vs[j],ink,4))
+ for(let t of [0,1]){
+   let color=t?rust:green
+   s+=line(...pt(d*t+pi,1.2),...pt(d*t,1.2),color)+loop(K,j=>circle(...pt(2*d*t-g-2*j*p,z),color,j?4.5:8))
+ }
+ let cv=(x,y)=>[28+x*564,135-114*(y-Math.cos(p))/(1-Math.cos(p))]
+ let extraPlot=path(seq(151,i=>cv(i/150,Math.cos(p)/Math.cos(p*Math.max(i/150,1-i/150)))),green,3)+path(seq(151,i=>cv(i/150,Math.sqrt(Math.cos(p)/Math.cos(p*(2*i/150-1))))),rust,2)+line(...cv(K/M,1),...cv(K/M,Math.cos(p)),ink)+circle(...cv(K/M,A),ink)
+ layout('The two reflections',svg(s,404)+'<p>Green and rust mark all images under A and B respectively. The enlarged markers track vertex zero. These controls specify a separate angle experiment.</p>',
+ '<div class="row"><label>Points k <select aria-label="State count" onchange="K=+value;M=Math.max(M,K);draw()">'+seq(18,i=>'<option '+(i+3==K?'selected':'')+'>'+(i+3)+'</option>').join('')+'</select></label><label>m <input aria-label="Angle denominator" type="number" min="'+K+'" max="500" value="'+M+'" style="width:75px" onchange="M=Math.min(500,Math.max(K,Math.round(+value)));draw()"></label></div><div class="row">'+button('At cutoff','extra=0;draw()',!extra)+button('Add .025','extra=.025;draw()',extra)+'</div>'+
+ table([['Phase',d>p/2?'Index':'Bisector'],['Regular scale',f(A)],['Sector ceiling',f(sector)],['Trial',f(z)]])+call(z>1?'Exceeds unit strength.':z>sector+1e-10?'Excluded by the product eigenvalue.':extra?'Fails this polygon. Global status requires the joint test.':'Every vertex has a stochastic update.',extra)+svg(extraPlot,146)+'<p>Scale versus k/m, from 0 to 1. Green gives the construction, rust the sector ceiling. The endpoint theorem gives no shaded estimate of the neighborhoods.</p>')
+}
+function words(){
+ const y=D.levels.map(u=>Number(u[read][0])/Number(D.scale)/4000)
+ layout('A finite proof for every word','<div class="row" style="margin-top:18px">'+button('Center','read=0;draw()',!read)+button('Scale Z','read=1;draw()',read)+'</div>'+series(y)+'<p>Maximum probability error at each length. The dot follows the issued word length through 13. Select any witness below to load its preparation and history.</p><div class="row" style="margin-top:14px">'+loop(14,i=>button(i+' · '+(D.levels[i][read][1]||'I'),'witness('+i+')',i==cut))+'</div>',
+ '<div class="tag">Current preparation · cut '+cut+'</div><div class="num">'+f(trajectory()[cut][5],10)+'</div>'+table([['Peak length',4],['Peak error',f(Math.max(...y),10)],['Witness','ABAB'],['Compared words','16,383'],['Tail from 14','< .01284']])+call(read?'Scaling Z by 1.001 moves the worst probe to X. The continuing optimum remains open.':'Even at length two the optimal one-gate device more than doubles its error.',!read)+'<p>The original dual reverses each word and swaps preparation and probe. The tab reports the first center.</p>')
+}
+function witness(i){let [y,v,j]=D.levels[i][read];w=v;selectGrade(j>=2?1:0);cut=i;go(0)}
+async function go(i){
+ if(timer)runClock();tab=i;draw()
+ if(i==5&&!legacy){
+ try{let raw=Uint8Array.from(atob(archive),c=>c.charCodeAt(0))
+ $('legacy').srcdoc=await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).text();legacy=true}
+ catch(err){$('legacy').hidden=true;$('out').hidden=false;$('out').textContent='Archive requires browser gzip support. Use the separate Report 27 viewer in the ZIP.'}
+ }
+}
+function draw(){
+ Array.from($('tabs').children).forEach((b,i)=>{b.classList.toggle('on',i==tab);b.setAttribute('aria-pressed',i==tab)})
+ $('legacy').hidden=tab!=5;$('out').hidden=tab==5;$('tools').hidden=tab==5||tab==3
+ if(tab==5)return
+ let p=trajectory()[0]
+ $('desc').textContent='Difference '+state()+'  ·  BM '+(p[1]+p[2]>0?'+':'−')+(p[1]?'X':'Z')
+ $('scrub').max=w.length;$('scrub').value=cut;$('count').textContent=cut+' / '+w.length
+ $('tape').innerHTML=loop(w.length,i=>'<button aria-label="Cut '+(i+1)+'" class="'+(w[i]=='B'?'b ':'')+(cut==i+1?'here':i<cut?'past':'')+'" onclick="jump('+(i+1)+')">'+w[i]+'</button>')
+ ;[trace,frame,price,poly,words][tab]()
+}
+loadZ()
+</script>

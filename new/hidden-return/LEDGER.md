@@ -162,3 +162,7 @@ Fifteen of nineteen masks now forbid a uniform period. Uniform bounds for 36789,
 ## 27 · Rational height and the cost of a peak
 
 [Report](27/Report-27.pdf) · [Proof ledger](27/LEDGER.md) · [Arithmetic](27/CONTACT.md) · [Peak theorem](27/PEAK.md) · [Refresh](27/COMPILER.md) · [3D atlas](27/atlas/index.html). Exact transcendental contact coefficients exclude a closed band of scalar recurrences including every contracting signed reciprocal-integer pair with local memory. In the commuting rational-spectrum fading class, a transcendental maximum at L costs four difference coordinates. Any finite rational optimizer would permit arbitrarily strong common refresh at fixed finite size. Exact rational attainment remains open.
+
+## 28 · Hidden return and two damped ports
+
+[Report](28/Report-28.pdf) · [Evidence](28/LEDGER.md) · [Forced Gram](28/FRAME.md) · [One-write prices](28/PRICE.md) · [Polygon reduction](28/PORTS.md) · [BM-010 and arithmetic](28/DESIGN.md) · [Handoff](28/HANDOFF.md). The actual eight turns force the optimal first-layer Gram. Adding an exclusive one-gate alternative costs 120 quantum, 512 mixed classical or 768 deterministic classical points in the closed one-write game. The regular rule is necessary near both angle endpoints at each fixed state count. A general middle proof and unrestricted arithmetic height remain open.

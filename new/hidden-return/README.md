@@ -1,6 +1,8 @@
-# Hidden history · Obelisk 01–27
+# Hidden history · Obelisk 01–28
 
-**Latest · [Report 27](27/README.md)** · [PDF](27/Report-27.pdf) · [3D atlas](27/atlas/index.html) · [Six plates](27/atlas/Atlas-27.pdf) · [Arithmetic](27/CONTACT.md) · [Sharp peak theorem](27/PEAK.md) · [Refresh](27/COMPILER.md) · [Ledger](27/LEDGER.md)
+**Latest · [Report 28](28/README.md)** · [PDF](28/Report-28.pdf) · [Offline atlas](28/atlas/index.html) · [Sharp joint prices](28/PRICE.md) · [Polygon theorem](28/PORTS.md) · [Handoff](28/HANDOFF.md)
+
+**[Report 27](27/README.md)** · [PDF](27/Report-27.pdf) · [3D atlas](27/atlas/index.html) · [Six plates](27/atlas/Atlas-27.pdf) · [Arithmetic](27/CONTACT.md) · [Sharp peak theorem](27/PEAK.md) · [Refresh](27/COMPILER.md) · [Ledger](27/LEDGER.md)
 
 **[Report 26](26/README.md)** · [PDF](26/Report-26.pdf) · [Interactive atlas](26/atlas/index.html) · [Six plates](26/atlas/Atlas-26.pdf) · [Extraction](26/EXTRACTION.md) · [Synthesis](26/SYNTHESIS.md) · [Obstructions](26/OBSTRUCTIONS.md) · [Ledger](26/LEDGER.md)
 
