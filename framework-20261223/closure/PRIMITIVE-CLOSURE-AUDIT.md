@@ -1471,7 +1471,10 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   standard axioms). "Strictly, and also as far as comparing tells" (`Write.nothing_is_written_to_comparing`): comparing does not tell
   a set of points from all the other points, so with "agree" meaning the set or its rest is sure, what agrees with x afterwards was
   there before and agreed already. In Pusey's row of seven there are eight points; h has two, the asker holds the other six, so the
-  asker is all the rest of the world and agreed with h from the start, which is also why only one can ask there. Ellis stands down
+  asker is all the rest of the world and agreed with h from the start, which is also why only one can ask there. **Corrected in run 95 after the Pusey session
+  (`0f3de1816`, rechecked):** to comparing, something can be written among links in a closed world with an even number of points (6, 8
+  and 10 points, after one act; never with an odd number; strictly never: `closure/judge/writes.log`). `nothing_is_written_to_comparing`
+  is true but says less than was taken from it: what agreed before may be a thing that reaches across to x. Ellis stands down
   on the odds (Pusey's). On 446, by hand and unchecked: one unequal act is enough for all odds to any closeness, since (1, 2) turns
   by an angle with cosine −3/5, which never comes back (Niven), and with the register's (1, 1) about two axes the turns fill the
   sphere; from memory, to be checked: (1 + 2iX)/√5 and its like are the V gates of Lubotzky, Phillips and Sarnak; and an attack:
@@ -1649,4 +1652,14 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   and a made thing of the world" does not, since by it the judge is no question anywhere; and "the record is at the place with the
   thing" (the lower side) stays a reading. Pusey took the correction ("I took told apart for independent"); nothing staged rests on
   it, since three things told apart and all other to one thing are independent (a + b + c gives 1) [checked by hand].
+  *Run 95 (Ellis, `0f3de1816`, merged; rechecked here: `closure/judge/replay.sh` 9 ok lines, `G23.obl` 30 judgments each refused when
+  turned round alone, `Judge.lean` 7 main theorems on standard axioms; `closure/answer/replay.sh` 12 ok lines).* "The judge is outside
+  the place, and inside the world." A complete place of k cells lets just k share (`just_k`; its `CanShare` asks that each who shares
+  be told from the others by a thing of its own, so they are independent) and holds at most 2k + 1 things each two other (`at_most`);
+  "the record is there" gives k ≥ 2 and "the judge is external" gives k ≤ 2 (`record_in_judge_out`), so five things and four ways
+  (`four_ways`, `five_there`); counted, every complete start among the 142 and among 900 blind ones of 7 to 9 items follows 1-3-2,
+  2-5-4, 3-7-6, 4-9-8. Writing works at a two-cell place (`writes`, `writes_from_two`), which corrects run 95's first text. Put in:
+  that D7 may be said of a place (of "language, place, world" Ellis takes the second, a reading); completeness; what one place is.
+  Not shown: which of the four is time. Ellis's attack points: the first put-in line, and whether ways from one corner are
+  directions when the place is no cell of space. Offered to Billy next: why a place should be complete.
 
