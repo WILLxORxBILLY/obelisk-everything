@@ -1,5 +1,10 @@
 # Obelisk master unification
 
+**[IX · When the detector record comes back](returning/README.md)** · [Offline atlas](returning/atlas.html) · [Seven plates](returning/plates.pdf) · [689 statements and 769 links](returning/graph.json)
+
+* [Classical return](returning/KICKS.md), [whole-contact exclusion](returning/CONTACT.md) and [active scoring](returning/LIVE.md) identify three sharp guarantees. [Native private repair](returning/REPAIR.md) and [packet recovery](returning/finite/README.md) give separate implementation costs.
+* [Coherent projection obstruction](returning/COHERENT.md) yields the sharp 7/8 overlap at perfect score. [Calibration](returning/CERTIFY.md), [classical log audit](returning/audit/README.md), [residual memory](returning/intake/RESIDUAL.md) and [handoff](returning/HANDOFF.md) identify the physical obligations.
+
 **[VIII · Reset by actual continuation](reset/README.md)** · [Interactive atlas](reset/atlas.html) · [Seven plates](reset/plates.pdf) · [632 statements and 705 links](reset/graph.json) · [63 branch tips](reset/intake/closing.tsv) · [Replay](reset/replay.sh)
 
 * [One repeated detector](reset/SENSOR.md) gives an exact visible reset and [the sharp private output cost](reset/YIELD.md). [One-score mixing](reset/MIXING.md) certifies hidden contraction from [actual contacts](reset/TRIALS.md), including an [imperfect input extension](reset/FLOOR.md).
