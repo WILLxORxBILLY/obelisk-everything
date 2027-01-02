@@ -2,6 +2,8 @@
 
 ## Passive g=0 update
 
+* **All higher digits in rational coordinates.** [BOUNDARY](passive/BOUNDARY.md) gives a single rational matrix on the η+1 missing inputs, with all Smith valuations, plus a cubic stopping bound for an actual counterexample. Later derivatives give basis coordinates only. The new certificates complete the odd sizes through 129 in combination with earlier results. The uniform line is open. The 33-ring fixture needs three bits of the reduced residual. No inference about physical noise or entropy follows.
+
 * **All odd semiprimes reach the sharp final order n+2.** [SEMIPRIME](passive/SEMIPRIME.md) derives η₁=0 by square-root interpolation and the single mixed pair. The center term from a cancelled double pole is essential. This settles the endpoint and leaves the multiplicity at n+1 open. No controls.
 
 * **Final recovery time closed on all odd prime powers and 3p^a.** [IMPULSE](passive/IMPULSE.md) excludes the last slow direction from the shifted fast image at n+2. This supersedes the earlier n+3 bounds. For the remaining n+1 line use [RESIDUAL](passive/RESIDUAL.md). At 27 the final slow column supplies the first pivot, at 25 it is the fast correction, and at 33 neither first digit suffices. At 243 four fast corrections are independent. The new native pulse at 27 uses ideal modular comparisons under the original clock. No physical identification with entropy or Finster follows.

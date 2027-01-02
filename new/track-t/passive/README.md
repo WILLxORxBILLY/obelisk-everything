@@ -8,6 +8,8 @@
 
 ## Composite theorem guide
 
+* [BOUNDARY](BOUNDARY.md) recovers all digits of the η by η+1 calculation from a single rational matrix and proves a cubic precision cutoff for deciding either outcome. The finite certificates include all odd sizes through 129 together with previous checks. At 33 rings the early record splits sixteen prepared alternatives into 1, 2, 4, 8 and 16 classes as precision rises. [Native comparison](boundary.obl) and [exact checks](check_boundary.py).
+
 * [SEMIPRIME](SEMIPRIME.md) proves optimal final order n+2 on every odd semiprime by comparing the matched pair after interpolation. [Residual plate](residual.pdf) and [interactive atlas](atlas.html) show what the next digit tests.
 * [RESIDUAL](RESIDUAL.md) derives the first digit at every odd n≥9 and computes the remaining matrix to higher precision. [IMPULSE](IMPULSE.md) proves the optimal final recovery order even on all the persistent odd prime-power towers. The number of directions arriving at that order is still open in general.
 * [Residual.lean](Residual.lean) checks the finite jets of TRIPLE by kernel reduction and the resulting arithmetic counts under the stated rank premises. [Axioms](residual-lean.txt). Run the optional larger test with `python3 passive/deep.py` for 243 rings. Allow several minutes and several GB of RAM.

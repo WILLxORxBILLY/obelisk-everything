@@ -1,0 +1,22 @@
+model LateCoordinates { case [c0,c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c12,c13,c14,c15] }
+read lateZero = [0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3]
+read lateOne = [0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3]
+read identity = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+read early3 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read early4 = [0,0,0,0,8,8,8,8,0,0,0,0,8,8,8,8]
+read early5 = [0,0,0,0,24,24,24,24,16,16,16,16,8,8,8,8]
+read early6 = [0,32,0,32,56,24,56,24,48,16,48,16,40,8,40,8]
+read early7 = [0,32,64,96,120,24,56,88,112,16,48,80,104,8,40,72]
+refute covers([early3],early4)
+prove covers([early4],early3)
+refute covers([early4],early5)
+prove covers([early5],early4)
+refute covers([early5],early6)
+prove covers([early6],early5)
+refute covers([early6],early7)
+prove covers([early7],early6)
+refute covers([early4],lateZero)
+prove covers([early5],lateZero)
+refute covers([early6],lateOne)
+prove covers([early7],identity)
+prove covers([lateZero,lateOne],identity)
