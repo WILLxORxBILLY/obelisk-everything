@@ -1,0 +1,45 @@
+<!doctype html><html lang=en><meta charset=utf-8><title>32 · Which controls break the phase?</title>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#152f3f;background:#f8faf8;font:16px/1.48 system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:clamp(12px,4vw,40px)}header{background:#112d3c;color:white;border-radius:14px;padding:clamp(14px,3vw,30px)}
+h1{font-size:clamp(24px,4vw,35px);line-height:1.15;margin:.4em 0}h2{font-size:18px;margin:1.3em 0 .5em}
+small{font-weight:700;letter-spacing:.07em;color:#87e3ce}header p{margin:0;max-width:64ch}
+button{font:inherit;font-weight:620;padding:8px 12px;border:1px solid #90afa8;color:#133940;background:white;cursor:pointer;border-radius:7px}
+button:hover,button[aria-pressed=true]{background:#085b56;color:white}button:focus-visible{outline:3px solid #ea712f}#presets{display:flex;gap:7px;flex-wrap:wrap}
+#pins{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}#pins button{padding:5px 0;display:grid;justify-items:center;font-variant-numeric:tabular-nums}#pins b{font-size:26px}
+#pins span{font-size:13px;font-weight:400}#pins em{font-style:normal;color:#a13c07}#pins button:hover em,#pins button[aria-pressed=true] em{color:#ffcf92}
+#outputs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0 8px}#outputs div{background:#e1f0eb;padding:12px;border-radius:7px;font-size:14px}#outputs b{display:block;font-size:24px;font-variant-numeric:tabular-nums;color:#005c56}
+#picture{display:flex;gap:4px;margin:14px 0}#picture div{display:flex;flex:auto;border-radius:6px;overflow:hidden}
+#picture span{padding:12px 0;text-align:center;flex:1;color:white;font-weight:bold}#formula{font:16px/1.6 monospace;overflow-wrap:anywhere;padding:10px;background:#eef1f5;border-left:4px solid #a13c07}
+#explain{font-size:17px}#hint{color:#4a5d65;margin:6px 0;font-size:14px}
+@media(max-width:620px){#outputs{grid-template-columns:1fr 1fr}#pins{gap:3px}#pins b{font-size:21px}#pins span{font-size:12px}}
+</style>
+<main><header><small>OBELISK &nbsp; / &nbsp; CONTROL LAB &nbsp; 32</small><h1>Which controls break the phase?</h1><p>The machine already has return R and ordinary increment C. Add one permutation of the eight requests. The same map acts at all 231 live keys.</p></header>
+<h2>Choose an extra control</h2><div id=presets></div>
+<h2>Or swap any two outputs</h2>
+<div id=pins></div><p id=hint></p>
+<div aria-live=polite><div id=formula></div><div id=outputs></div><div id=picture></div><p id=explain></p></div>
+<p>Each shared color joins phases inside which all even permutations are possible. The numbers are phase labels. Blocks may rotate together. The static encoder includes a unit and the 13 raw pins. Its product count excludes evaluating a word and generating its readout.</p>
+</main>
+<script>
+const get=s=>document.getElementById(s), seq=Array.from({length:8},(_,i)=>i), gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a)
+const presets=[['No change','01234567'],['Swap 3 and 7','01274563'],['Swap 5 and 7','01234765'],['Controlled XOR','01324576']]
+let g,sel=-1
+const color=['#055e5a','#a4410b','#2e5593','#80548b','#316432','#853b48','#1e4150','#6c4d09']
+function grade(a){let dif=a.map((x,i)=>x-i-a[0]);return dif.reduce(gcd,8)}
+function render(){
+ let d=grade(g), cost=1833-Math.log2(d), t=g.map((x,i)=>(x-i+8)%8)
+ get('pins').innerHTML=seq.map(i=>'<button aria-label="Input '+i+' sends to '+g[i]+'" aria-pressed="'+(sel===i)+'"><span>'+i+'</span><b>'+g[i]+'</b><em>+'+t[i]+'</em></button>').join('')
+ Array.from(get('pins').children).forEach((b,i)=>b.onclick=()=>{if(sel===-1)sel=i;else{[g[i],g[sel]]=[g[sel],g[i]];sel=-1}render();get('pins').children[i].focus()})
+ get('hint').textContent=(sel<0?'Input above · output in bold · displacement below.':'Input '+sel+' selected. Pick the second tile.')
+ get('formula').textContent='gcd(8, '+t.map(x=>(x-t[0]+8)%8).join(', ')+') = '+d
+ get('outputs').innerHTML=[[d,'blocks'],[1848/d,'packets per block'],[1848-d,'future success rank'],[cost,'extra products']].map(([x,y])=>'<div><b>'+x+'</b>'+y+'</div>').join('')
+ get('picture').innerHTML=seq.slice(0,d).map(k=>'<div style="background:'+color[k]+'">'+seq.filter(i=>i%d===k).map(i=>'<span>'+i+'</span>').join('')+'</div>').join('')
+ let fee=g.join('')===presets[3][1]?' This shear costs 9 E turns or 13 U turns.':''
+ get('explain').textContent=(d===1?'Full symmetric control. Every permutation of the live packets is possible.':'Restricted control. Phase modulo '+d+' survives up to a common rotation.')+' All 1,848 states remain distinguishable.'+fee
+ Array.from(get('presets').children).forEach((b,i)=>b.setAttribute('aria-pressed',g.join('')===presets[i][1]))
+}
+for(let [name,p] of presets){let b=document.createElement('button');b.textContent=name;b.onclick=()=>{g=Array.from(p,Number);sel=-1;render()};get('presets').appendChild(b)}
+get('presets').lastChild.click()
+</script></html>

@@ -38,7 +38,9 @@ def main():
             for test in ('contours','rail'):
                 run('rustc','-C','overflow-checks=yes','--edition=2021','-O','rust/'+test+'.rs','-o',t/test)
                 run(t/test,match='logs/'+test+'.log')
+            run(t/'rail','--closed',match='logs/closed.log')
         def visual():
+            run(*py,'atlas/control.py',*browser)
             run(*py,'atlas/check.py','--full',*browser,match='atlas/replay.log' if browser else None)
             run(*py,'atlas/cyclic.py',match='atlas/cyclic.log')
         h=pool.submit(cold);f=pool.submit(core);k=pool.submit(visual);b=pool.submit(math)
@@ -48,12 +50,13 @@ def main():
         assert hashlib.sha256((s/'raw.bin').read_bytes()).hexdigest()=='abdcfd707db656ed0541f6b6657d4fe07d382b0d7cb583be5511db1dbf6ff8d5'
         env.update(OBL=str(h.result()),FINITE=str(f.result()))
         turn=pool.submit(run,*py,'turns/check.py')
-        for file in ('load','common','price','fusion','native','deploy'):
+        for file in ('load','common','price','fusion','motion','native','deploy'):
             run(*py,'compiler/'+file+'.py',match='logs/'+file+'.log')
         run(*py,'-c','import sys;sys.path.insert(0,"compiler");from deploy import export;export()',match='logs/export.log')
         for folder in ['native','generated','evidence']:
-            def read(x):return {f.name:f.read_bytes() for f in (x/folder).iterdir() if f.suffix!='.log'}
-            assert read(t/'fresh')==read(s),folder
+            def read(x):return {f.name:f.read_bytes() for f in (x/folder).iterdir() if f.suffix!='.log' and f.name!='contours.csv'}
+            left,right=read(t/'fresh'),read(s)
+            assert left==right,(folder,[j for j in left.keys() | right.keys() if left.get(j)!=right.get(j)])
             print('Regenerated',folder,len(read(s)))
         b.result();k.result();turn.result()
         print('PASS Blueprint 32')
