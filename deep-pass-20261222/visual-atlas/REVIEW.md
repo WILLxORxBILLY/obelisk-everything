@@ -126,6 +126,37 @@ The referee did not check the proofs of the other theorems, the Lean files, the 
 |---|---|---|
 | G44 | **Credit.** The note said that it had found nothing like Theorem 6 in the literature. The formula for Z in its part (a) is a case of a formula of Gass and Levin of 23 December 2026, for permuted copies in three regions and a fixed number of particles | fixed: in the theorem, in the table and in the references. An exact test compares the two determinants |
 
+### The fifth reading: one identity behind the bounds
+
+An eleventh AI referee read what was new in version 17: Theorem 1 (b) and (c), the new proof of Theorem 2, formula (6), Theorem 5 (c), the numbers in Theorem 8, and Theorem 9. It derived every step again and tested it with its own programs: 4,000 states against the state vector, with up to five modes; every displayed step in exact numbers on six states; 15,949 states for the inequalities; and about 3,700 climbs for the best numbers. **It found no hole in the proofs and no wrong number.** It found a false caption and three sentences that said too much. And it found a shorter form of the theorems.
+
+| No. | What was wrong | What was done |
+|---|---|---|
+| G45 | The first page said that agents had tested the proofs. None had read the new ones. This is G36 again | fixed: the first page says who read what, and what nobody has read |
+| G46 | **A false caption.** Under Figure 1 the steps to the dot were "the correlations of this party with the other two", and all 0 for the state on the left. In that state B and C are maximally entangled. What is 0 are the correlation coefficients of the three random numbers | fixed |
+| G47 | "Correlated only through the third party" is the usual phrase for independence when the third number is known, and that is false. And "it is these" said too much, as in G41 | fixed: the text gives the covariance and no more |
+| G48 | "Three copies of the state are enough for an upper bound" promised too much. The bound is infinite in every state with the largest $GM_2$, and it grows on the critical ring | fixed, with the numbers |
+| G49 | The proof that 9/2 and 9/32 are the best numbers was not finished: a condition was missing, and the states | fixed |
+| G50 | Smaller points: a difference that only almost halves, a limit without a proof, letters with two meanings, four steps without a reason in the proof of Theorem 9 | fixed. The limit of $\Sigma$ for the critical ring is $36\,\zeta(3)/\pi^4$, by a computation of the referee that we did again |
+| G51 | **A shorter form.** The Pauli matrices are not needed. Both quantities come from one determinant of a real matrix, with one row for each Majorana operator | the note now has this form. We found a shorter derivation, and the formulas $Z^2=\det(1-\tfrac12\mathcal S^2)$ and $p_3^4=\det(1-\tfrac34\mathcal S^2)$ |
+| G52 | **A better number** in Theorem 2 (d): 0.3016 in place of 0.3246 | added, with the proof. By a longer way the referee gets 0.2865; that is not in the note |
+| G53 | The last part of Theorem 8 can say more: no number below 2.37 will do in the norm with exponent 4 | added, with the proof |
+
+The referee did not check the outside literature, the Lean files or the programs that draw.
+
+### The sixth reading: one party maximally mixed
+
+A twelfth AI referee read only Proposition 4 (c), which settles a question that the deep pass had left open. It tested every step in exact fractions on 431 states with up to seven modes, the bound against the definition on 46,945 states, and both on 9.5 million random pairs of matrices and in about 5,400 descents. **Its verdict: part (c) is proved, and one quarter is the best number.**
+
+| No. | What was wrong | What was done |
+|---|---|---|
+| G54 | One step had no reason: why a number does not grow when two matrices grow | fixed, and shorter: independent noise never makes a mutual information larger |
+| G55 | **Credit.** "If P and W commute" makes no sense, for they act on different parties: it must be $Y^TY$ and $W$. And the text said of a second lane that it had expected one quarter, without a source | fixed. What we say about those two lanes is from the deep pass, and the text says so |
+| G56 | Letters with two meanings in one proof, inverses that were not shown to exist, a lost file name, and no word on whether we had searched the literature for (c) | fixed |
+| G57 | The referee found more. With $x=P-P^2$ also $GM_2\ge\tfrac12\operatorname{Tr}\log\tfrac{2-x}{2-2x}\ge\tfrac14\operatorname{Tr}x+\tfrac3{16}\operatorname{Tr}x^2$, and both numbers are the best ones | not in the note: the proof is longer, and nobody else has read it. It held in all tests. One short consequence is in section 6: the number 32/3 of another lane becomes 16/3 |
+
+After these two readings the proofs of Theorem 1 (b), Theorem 2, Proposition 4 (c) and Theorem 9 were written again in the shorter form. A new referee has this text now.
+
 ## B. The mathematics of the pictures
 
 | # | Found | Done |

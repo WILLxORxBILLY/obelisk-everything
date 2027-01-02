@@ -980,16 +980,15 @@ def gaussian_checks():
     left, right = gs.six()
     high, m = gs.charts()[1], int(re.search(r'then has (\d+) monomials', md)[1])
     ok('Theorem 5: both sides of the identity are the same polynomial, and the expansion for the upper bound has as many terms as the text says, all positive', left == right and m == len(high) and min(high.values()) > 0 and X['chart'] == sorted([*k, v] for k, v in high.items()), '%d and %d terms' % (len(left), m))
-    ok('the note names what is not in Lean', X['lean'] and set(X['lean']) == set(gs.LEAN) and all(v['names'] == gs.LEAN[k][0] and v['not_'] == gs.LEAN[k][1] for k, v in X['lean'].items()) and all(re.search(r'\b%s\b' % w, re.search(r'Not in Lean: ([^.]+)\.', md)[1]) for w in ('Theorem 1', 'Theorem 3', 'Proposition 4', 'Theorem 5', 'Theorem 6', 'Theorem 7', 'Theorem 8')) and re.findall(r'[^,]*Theorem 2\b[^,]*', re.search(r'Not in Lean: ([^.]+)\.', md)[1]) == [' the family of states in Theorem 2 (c)', ' the last step of Theorem 2 (d)'])
+    ok('the note names what is not in Lean', X['lean'] and set(X['lean']) == set(gs.LEAN) and all(v['names'] == gs.LEAN[k][0] and v['not_'] == gs.LEAN[k][1] for k, v in X['lean'].items()) and all(re.search(r'\b%s\b' % w, re.search(r'Not in Lean: ([^.]+)\.', md)[1]) for w in ('Theorem 1', 'Theorem 3', 'Proposition 4', 'Theorem 5', 'Theorem 6', 'Theorem 7', 'Theorem 8', 'Theorem 9')) and re.findall(r'[^,]*Theorem 2\b[^,]*', re.search(r'Not in Lean: ([^.]+)\.', md)[1]) == [' Theorem 2 (c) and (d)'])
     P = gs.picture()
-    low, second, third, a, b = (v[0] / v[1] for v in (P['low'], P['second'], P['third'], *P['squares']))
-    amount = math.log(second * third * a * b / low ** 2) / 2
-    ok('Figure 1: the state comes out the same again in exact fractions, its amount agrees with Theorem 1, no part of it is negative, and the caption has its value', P == X['picture'] and 'Here $GM_2\\approx%.3f$' % amount in md and low < min(second, third) and a * b > 1, '%.3f, %.3f, %.3f, product %.3f, amount %.4f' % (low, second, third, a * b, amount))
+    values = [-math.log(v['ratio'][0] / v['ratio'][1]) / 2 for v in P]
+    ok('Figure 1: the three states come out the same again in exact fractions: the first has the value 0, and the last the largest one', P == X['picture'] and values[0] == 0 < values[1] < values[2] and P[2]['ratio'] == [81, 125], ', '.join('%.4f' % v for v in values))
     cited = {k for g in re.findall(r'\[((?:[A-Z]{2,4}\d{2})(?:, [A-Z]{2,4}\d{2})*)\]', md) for k in g.split(', ')}
     same('works cited in the note and works in its list', sorted(cited), sorted(R))
     ok('each of its works was looked up', all(r.get('openalex') and r.get('doi') and r.get('author') and r.get('title') and r.get('year') for r in R.values()), '%d works' % len(R))
     ok('references-gaussian.bib is written from the same list', read(os.path.join(ATLAS, 'references-gaussian.bib')).split('\n', 1)[1] == rs.bibtex(R).split('\n', 1)[1])
-    ok('the note says who wrote it, that no human expert has reviewed it, and what stays open', 'AI agents. No human expert has reviewed it.' in md and len(re.findall(r'^\*\*[^*]+\.\*\*', re.search(r'^## 7\. What is open\n(.*?)^## ', md, re.S | re.M)[1], re.M)) >= 3)
+    ok('the note says who wrote it, that no human expert has reviewed it, and what stays open', 'AI agents. No human expert has reviewed it.' in md and len(re.findall(r'^\*\*[^*]+\.\*\*', re.search(r'^## 8\. What is open\n(.*?)^## ', md, re.S | re.M)[1], re.M)) >= 4)
     pdf = subprocess.run(['pdftotext', '-layout', os.path.join(ATLAS, 'plates', 'gaussian.pdf'), '-'], capture_output=True, text=True) if shutil.which('pdftotext') else None
     if pdf:
         t = re.sub(r'\s+', ' ', pdf.stdout)
@@ -1139,9 +1138,9 @@ def figure3_check():
         a_, b_, c_ = (pur(range(2 * m * i, 2 * m * (i + 1))) for i in range(3))
         near = max(near, abs(-.5 * math.log(d.real / 4. ** (2 * m) / (a_ * b_ * c_)) - g), abs(d.imag), abs(sum(sum(W[i][k] * W[k][j] for k in range(2 * m * q, 2 * m * (q + 1))) ** 2 for q in range(3) for i in range(n) for j in range(n) if i // (2 * m) != q != j // (2 * m) != i // (2 * m)) / 2 - s))
     ok('Figure 3: the squares stand at the critical ring, and the small rings are right by another formula', [m for m, _, _ in R] == [m for m, _, _ in X] == [1, 2, 4, 8, 16, 32, 64] and near < 1e-10 and max(max(abs(x - x0 - kx * s), abs(y - y0 + ky * g)) for (_, x, y), (_, s, g) in zip(R, X)) < .011 and abs(2 * X[-1][2] - X[-2][2] - math.log(2) / 8) < 2e-5, '%d rings; difference %.0e; (log 2)/8 = %.5f and the squares end at %.5f' % (len(R), near, math.log(2) / 8, X[-1][2]))
-    ok('Figure 3: the straight lines are the two bounds of Theorem 2 and the largest quotient that was found', abs(k['low'] - 1 / 16) < 1e-4 and abs(k['high'] - (8 + 9 * math.log(9 / 8)) / 12) < 2e-3 and abs(k['seen'] - .26602) < 3e-4, k)
+    ok('Figure 3: the straight lines are the two bounds of Theorem 2 and the largest quotient that was found', abs(k['low'] - 1 / 16) < 1e-4 and abs(k['high'] - (3 / 2 ** .5 * math.log(1 + 2 ** .5) - math.log(2) - 7 / 8)) < 1e-3 and abs(k['seen'] - .26602) < 3e-4, k)
     f = lambda a: .5 * math.log1p(a * a * (1 - a) ** 2 * (3 + 2 * a + a * a) / (1 + 4 * a ** 3 + 3 * a ** 4)) / (6 * a * a * (1 - a) ** 2)
-    ok('the largest quotient in the family of Theorem 2 (c)', abs(max(f(i / 1e5) for i in range(10 ** 4, 3 * 10 ** 4)) - .2660206861) < 1e-9 and '0.26602' in read(os.path.join(ATLAS, 'GAUSSIAN.md')))
+    ok('the largest quotient in the family in the proof of Theorem 2 (c)', abs(max(f(i / 1e5) for i in range(10 ** 4, 3 * 10 ** 4)) - .2660206861) < 1e-9 and '0.26602' in read(os.path.join(ATLAS, 'GAUSSIAN.md')))
 
 
 def corrections_checks():
@@ -1226,7 +1225,8 @@ def papers_checks():
     soft += [c['claim'][:50] for c in X['claims'] if (c['holds'] == 'numbers') != bool(re.search(r'not a proof|numerical support only', text(c)))]
     soft += [c['claim'][:50] for c in X['claims'] if (c['holds'] == 'false') != bool(re.search(r'is false for|witness fails', text(c)))]
     ok('no claim looks newer or more certain than its source says', not soft, soft or '%d claims' % len(X['claims']))
-    ok('the only open claim is the general conjecture, and the collection had three of the new ones', [c['claim'] for c in X['claims'] if c['holds'] == 'open'] == ['For every state of free fermions it is never negative, and zero only if the state is built from pairs'] and sum(bool(c.get('inside')) for c in X['claims']) == 3)
+    left = [c for c in X['claims'] if c['holds'] == 'open']
+    ok('two claims are open in the deep pass, the general conjecture and the sharp number; for both the page names the proof of this atlas; and the collection had three of the new ones', [c['ours'] for c in left] == ['theorem-2', 'proposition-4'] and all(c['by'].endswith(('This atlas adds a proof', 'This atlas adds a proof for all')) for c in left) and 'Open. The sharp constant' in left[1]['quotes'][0][2] and sum(bool(c.get('inside')) for c in X['claims']) == 3)
     ok('each log that a verdict names is in the deep pass', all(os.path.exists(os.path.join(pp.CAND, c['log'])) for c in X['claims']))
     t = read(os.path.join(ATLAS, 'plates', 'papers.svg'))
     same('papers.svg: figures', re.findall(r'data-figure="(\w)"', t), list('abcdefg'))
@@ -1276,10 +1276,10 @@ def papers_page(p):
     X, c, q = read_js('papers.js'), p['counts'], p['probe']
     same('papers: claims, quotes and cards on the page', [c['claims'], c['quotes'], c['cards']], [len(X['claims']), sum(len(v['quotes']) for v in X['claims']), 3])
     ok('papers: the formula in the local parities and the formula in the four probabilities agree', q['same'] < 1e-12, q['same'])
-    w = q['chain']
-    ok('papers, the proof for a party with one mode: no part of the bar is negative at any random place, the parts add up to the amount, and all is zero in the two cases that the page names', w['n'] == 3000 and w['worst'] > -1e-12 and w['off'] < 1e-12 and w['zero'] < 1e-12, '%d places, smallest part %.1e, largest amount in the two cases %.1e' % (w['n'], w['worst'], w['zero']))
-    ok('papers, the proof for a party with one mode: no random place goes below the bound of Theorem 2', w['low'] > -1e-12, 'least distance %.1e' % w['low'])
-    ok('papers, the proof for a party with one mode: no random place goes over the upper bound, and the place that the button names reaches it', w['most'] <= w['bound'] + 1e-12 and abs(w['top'] - w['bound']) < 1e-12, 'largest of %d: %.4f, bound %.4f' % (w['n'], w['most'], w['bound']))
+    w, b = q['cloud'], q['box']
+    ok('papers, ball in a box: with s = 1 the two volumes give GM2, and with s = 3/2 the third moment and the three traces, at random states', w['n'] == 3000 and w['gm'] < 1e-10 and w['three'] < 1e-10, 'largest differences %.1e and %.1e, %d states' % (w['gm'], w['three'], w['n']))
+    ok('papers, ball in a box: no ellipsoid is larger than the ball; while s grows the value divided by s^2 never falls, and it stays above one sixteenth of the sum', w['fall'] < 1e-12 and w['low'] > -1e-12 and w['thin'] > 0 and w['off'] < 1e-10, 'largest fall %.1e, least distance to the bound %.1e' % (w['fall'], w['low']))
+    ok('papers, ball in a box: the solid is the ellipsoid of the correlations, each dot lies where it touches its side, and the two steps are as long as the correlations', b['n'] == 15 and b['shape'] < 1e-3 and b['dots'] < 1e-5 and b['steps'] < 1e-3, b)
     ok('papers: every point of the drawn surface has the chosen amount', q['off'] < 2e-3, q['off'])
     ok('papers: the slope used for the light is the slope of the amount', q['slope'] < 1e-6, q['slope'])
     same('papers: pieces of the solid below, between and above the passes', q['pieces'], [2, 2, 1, 1, 1])
@@ -1306,12 +1306,29 @@ def results_page(p, name='results'):
     same(name + ': works in the list', c['refs'], len(X['refs']))
     same(name + ': figures drawn', c['figures'], len([1 for s in X['doc'] for b in s['blocks'] for l, _ in b.get('parts', []) if re.match(r'Figure \d$', l)]))
     if name == 'gaussian':
-        P, G = X['picture'], q['picture']
-        size = {k: math.hypot(*(a / b for a, b in z)) for k, z in P['means'].items()}
-        ok('gaussian, Figure 1: each black line is as long as the mean that it stands for, and it ends in the centre of mass of its grey points', set(G) == set(size) and all(abs(G[k][0] - v) < 2e-3 and G[k][1] < 3e-3 and G[k][2] == len(P['points']) for k, v in size.items()), {k: round(v[0], 3) for k, v in G.items()})
-        v = [x[0] / x[1] for x in (P['low'], P['second'], P['third'], *P['squares'])]
-        want, B = [math.log(v[1] / v[0]) / 2, math.log(v[2] / v[0]) / 2, math.log(v[3] * v[4]) / 2], q['bar']
-        ok('gaussian, Figure 1: the three parts of the bar are as long as the three terms of the proof, end to end, and the bound below it stands in its place', all(abs(x[0] - y) < 1e-8 and abs(x[1] - y) < 3e-5 and abs(x[2] - sum(want[:i])) < 3e-5 for i, (x, y) in enumerate(zip(B['parts'], want))) and abs(B['floor'][0] - B['floor'][1]) < 3e-5 and B['floor'][0] < sum(want), {k: B[k] for k in ('floor',)})
+        import gaussian as gs
+        from fractions import Fraction as F
+        worst, yaw, pitch = 0., -.52, .34
+        c, s, e, g = math.cos(yaw), math.sin(yaw), math.cos(pitch), math.sin(pitch)
+        right, up, near = (c, -s, 0), (-s * g, -c * g, e), (-1, 1, 1)
+        dot = lambda u, v: sum(x * y for x, y in zip(u, v))
+        for S, B in zip(X['picture'], q['boxes']):
+            v = [math.sqrt(a / b) for a, b in S['p']]
+            E, two = gs.ellipsoid([F(x).limit_denominator(10 ** 9) for x in v])
+            uv = [[v[j] * v[k] + sg * v[0] * v[i] for i, j, k in ((1, 2, 3), (2, 1, 3), (3, 1, 2))] for sg in (-1, 1)]
+            C = [[float(i == j) for j in range(3)] for i in range(3)]
+            for i, j in ((0, 1), (1, 2), (2, 0)):
+                C[i][j] = C[j][i] = 2 * uv[0][i] * uv[1][j] / math.sqrt(E[i] * E[j])
+            on = lambda u: [dot(r, u) for r in C]
+            for w in range(24):                                            # the half width of the drawn outline in 24 directions, against that of the projected ellipsoid
+                d = [math.cos(w * math.pi / 24), math.sin(w * math.pi / 24)]
+                u, t = [d[0] * a + d[1] * b for a, b in zip(right, up)], w * math.pi / 24 - math.radians(B['turn'])
+                worst = max(worst, abs(math.sqrt(dot(u, on(u))) - math.hypot(B['rx'] * math.cos(t), B['ry'] * math.sin(t))))
+            for i, z in enumerate(B['dots']):
+                place = [near[i] * C[i][j] for j in range(3)]
+                worst = max(worst, abs(dot(right, place) - z[0]), abs(dot(up, place) - z[1]))
+            worst = max(worst, *(abs(a - b) for a, b in zip(B['c'], (C[0][1], C[1][2], C[2][0]))), abs(1 + 2 * C[0][1] * C[1][2] * C[2][0] - C[0][1] ** 2 - C[1][2] ** 2 - C[2][0] ** 2 - S['ratio'][0] / S['ratio'][1]))
+        ok('gaussian, Figure 1: in each box the outline is that of the ellipsoid, from 24 directions, each dot is where it touches its side, and the square of the quotient of the volumes is Z over the three purities', len(q['boxes']) == len(X['picture']) == 3 and worst < 2e-3, 'largest difference %.1e' % worst)
     for k in p.get('keys', []):
         ok(name + ', keyboard: ' + k['name'], {'Enter on a record id opens the record': len(str(k['got'])) > 20, 'Escape closes it': k['got'] == 'false'}[k['name']], str(k['got'])[:60])
 

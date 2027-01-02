@@ -47,7 +47,7 @@ The claim graph of the joint audit, with its records, its history and the audits
 | `replies` | list, 115 entries | The replies of other lanes, each with its quote |
 | `history` | map, 4 entries | Every committed edition of dag.json, and what changed from one to the next |
 | `records` | map, 336 entries | The reader records that claims cite, in full |
-| `findings` | map, 11 entries | The audit findings that touch a claim |
+| `findings` | map, 13 entries | The audit findings that touch a claim |
 | `unresolved` | list, 0 entries | Sources of dag.json that no record answers to. It must be empty |
 
 ## `data/claims-layout.js`
@@ -112,8 +112,8 @@ Who read whom, before writing.
 | Field | Shape | Meaning |
 |---|---|---|
 | `lanes` | list, 51 entries | Each lane: branch, writer, number of commits, its pinned commits, its place in the order of reading |
-| `of` | list, 3,639 entries | For each commit, its lane |
-| `ranks` | list, 3,639 entries | For each commit, the most hand-overs from lane to lane before it |
+| `of` | list, 3,641 entries | For each commit, its lane |
+| `ranks` | list, 3,641 entries | For each commit, the most hand-overs from lane to lane before it |
 | `pairs` | list, 1,100 entries | For each two pinned lanes, what the later had of the earlier, and by which place |
 | `via` | list, 770 entries | For each pair, the chain of hand-overs that shows it |
 | `agree` | list, 33 entries | For each relation of the kind "agrees": which side had the other before it wrote |
@@ -202,11 +202,11 @@ Every document of the deep pass through all its editions, passage by passage, an
 | Field | Shape | Meaning |
 |---|---|---|
 | `head` | text | The commit of the deep pass up to which the history was read |
-| `commits` | list, 72 entries | The commits that changed a document: the first twelve digits, and the title |
+| `commits` | list, 74 entries | The commits that changed a document: the first twelve digits, and the title |
 | `docs` | list, 37 entries | The documents with at least one change. `editions`: the commits that changed the document, as places in `commits`. `lines`: one line for each passage in the order of the text: its first and last edition, and its versions as pairs of an edition and a place in `words` |
-| `words` | list, 6,108 entries | Every different passage, word for word as it stood in git |
-| `audits` | list, 49 entries | The names of the audits, in the order in which their files were committed |
-| `findings` | list, 1,297 entries | Every finding: id, audit, grade, file, what the text said, what was wrong, what to do, the line of the file that holds it, and the passages that named it in some edition, as pairs of a document and a line |
+| `words` | list, 6,145 entries | Every different passage, word for word as it stood in git |
+| `audits` | list, 51 entries | The names of the audits, in the order in which their files were committed |
+| `findings` | list, 1,349 entries | Every finding: id, audit, grade, file, what the text said, what was wrong, what to do, the line of the file that holds it, and the passages that named it in some edition, as pairs of a document and a line |
 
 ## `data/algebra.js`
 
@@ -305,7 +305,7 @@ Three manuscripts of December, each claim with two verdicts, and the exact numbe
 | `holds` | map, 7 entries | The words and the evidence role for each answer to "does it hold?" |
 | `known` | map, 4 entries | The same for "was it known?" |
 | `papers` | map, 3 entries | The three papers |
-| `claims` | list, 21 entries | The claims, each with its verdicts and the quotes that carry them, with file and line |
+| `claims` | list, 22 entries | The claims, each with its verdicts and the quotes that carry them, with file and line |
 | `ladder` | list, 4 entries | Four largest visibilities, each with its quote |
 | `lower` | list, 3 entries | The quote that eight hidden states are needed |
 | `critical` | list, 3 entries | The quote that the list of critical points is complete |
@@ -325,13 +325,13 @@ GAUSSIAN.md as data.
 
 | Field | Shape | Meaning |
 |---|---|---|
-| `doc` | list, 11 entries | The text, by section and statement |
-| `tested` | map, 8 entries | For each statement, what its exact test covered |
+| `doc` | list, 12 entries | The text, by section and statement |
+| `tested` | map, 9 entries | For each statement, what its exact test covered |
 | `claim` | map, 0 entries | Empty: no statement is tied to the claim graph |
 | `lean` | map, 5 entries | For each statement, the Lean theorems behind it and what they do not cover |
-| `refs` | map, 18 entries | The works cited |
+| `refs` | map, 22 entries | The works cited |
 | `chart` | list, 81 entries | The expansion behind the upper bound of Theorem 4: exponents and coefficient |
-| `picture` | map, 6 entries | The state of Figure 1 in exact fractions: the eigenvalues and their weights, the three means, the number q, the two quotients that q does not exceed, and the two means of squares |
+| `picture` | list, 3 entries | The three states of Figure 1 in exact fractions: the four probabilities, the square of the quotient of the two volumes, and the three purities |
 
 ## `data/results.js`
 

@@ -2,6 +2,17 @@
 
 Agent-written. Newest first.
 
+## 17. One identity behind the bounds: a ball in a box
+- **New mathematics.** [GAUSSIAN.md](GAUSSIAN.md) has an identity now. Put the correlations between the three parties into one symmetric matrix $\mathcal S$. Then the contraction $Z$ of four copies of the state has $Z^2=\det(1-\tfrac12\mathcal S^2)$. So $GM_2$ is one half of the total correlation of three groups of ordinary Gaussian random numbers (Theorem 1 (b) and (c)). A total correlation is never negative. So $GM_2$ is never negative.
+- **The main proof is half a page.** Both bounds come out of one integral. The number in the upper bound falls from 0.755 to 0.3016, so the quantity is known up to a factor of 4.9 and no longer 12. For weak correlations it is known exactly to leading order: one sixteenth of the sum of the three squares.
+- **An open question of the deep pass is settled.** If one party is maximally mixed, then $GM_2\ge\tfrac14\operatorname{Tr}(P-P^2)$ for every such state, and $\tfrac14$ is the best number (Proposition 4 (c)). Versions 117 to 120 had proved it in several cases and expected it in all. The identity gives it in two steps.
+- **The same determinant belongs to three copies** (Theorem 9). The third moment $p_3$ of the fermionic partial transpose has $p_3^4=\det(1-\tfrac34\mathcal S^2)$. So its square is at most $\operatorname{Tr}\rho_A^3\operatorname{Tr}\rho_B^3\operatorname{Tr}\rho_C^3$, and the two are equal exactly for states that are built from pairs. We found no such inequality in the literature.
+- **The proof as a picture.** For three single modes the identity compares two volumes: a ball, and an ellipsoid that touches all six sides of the same box. No ellipsoid in a box is larger than the ball. This is the new Figure 1, and a new exhibit on the [papers page](papers.html#box). Choose a state, turn the box, and move the number s: at s = 1 it shows $GM_2$, at s = 1.5 the third moment.
+- The old Figure 1 and its sliders showed an older and longer proof, and are gone. That proof stands word for word in `lean/README.md`, because Lean follows it. So the lower bound is proved twice, in two ways, once by machine.
+- In Theorem 8 the number 1.52 becomes 0.61, and 0.89 becomes 1.68, or 2.37 in the norm with exponent 4.
+- **Two hostile AI referees** read the new parts. They found no hole in the proofs, one false caption, and sentences that said too much. One of them found the short form that the note has now. `REVIEW.md`, G45 to G57. The proofs in the new form are tested with exact numbers, and a third referee reads them now. No human expert has read any of it.
+- **Takes in versions 119 and 120 of the deep pass,** with two new audits, N23 and X5. All claims and relations are the same; one claim has new words.
+
 ## 16. Version 118 of the deep pass: the round of 2 January
 - **New data.** 93 claims, 89 relations, 4,494 records of 74 readers, 209 pinned commits. Seven new claims, and none changes the verdict: none of O1 to O4 is forced. Two of them are countermodels, for O2 and for O3.
 - **Two new lanes** in the picture of who read whom, and this atlas itself. Of the other 50 lanes, 21 have a commit of the atlas in their past, directly or through another lane. So their agreement with it is not independent, and the view shows that.

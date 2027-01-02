@@ -1,5 +1,5 @@
 /-
-  The same sum of squares bounds GM₂ of fermionic Gaussian states from above. It is part (d) of Theorem 2 in GAUSSIAN.md, in the form (6a). Agent-written. Lean 4.15.0 with Mathlib v4.15.0.
+  The same sum of squares bounds GM₂ of fermionic Gaussian states from above. It is formula (6a) of the older proof of Theorem 2, in README.md. Part (d) of Theorem 2 in GAUSSIAN.md has a better number. Agent-written. Lean 4.15.0 with Mathlib v4.15.0.
   G is the covariance of a pure state of A, B and C. G_AB is its block between A and B. |M|² is the sum of the squares of the entries of M.
   Proved here: in the inequality of Theorem 2 the right side over the left side is at most e to the power 2(|G_CB G_BA|² + |G_CA G_AB|²) + (9/2) log(9/8) |G_AC G_CB|².
   Not in this file: Theorem 1, which turns the two sides into Z and the purities. With it the bound says 4 GM₂ ≤ 4|G_CB G_BA|² + 4|G_CA G_AB|² + 9 log(9/8) |G_AC G_CB|².

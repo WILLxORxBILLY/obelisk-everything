@@ -21,15 +21,15 @@ Lean checks that a proof is right. It does not check that a formal statement say
 
 Not in Lean: Theorems 4, 6 and 7, Proposition 9, Lemma 3 (b), and of Theorem 5 the rate and the converse for families other than three meanings.
 
-The second paper, [GAUSSIAN.md](../GAUSSIAN.md). The two main bounds are proved for real matrices of every size. They are statements about the determinants in Theorem 1:
+The second paper, [GAUSSIAN.md](../GAUSSIAN.md). The two main bounds are proved for real matrices of every size. They are statements about the determinants in Theorem 1 (a). For Theorem 2 the proof in Lean is an older and longer one than that on the page. It stands below in words, and the numbers (1) to (6a) in this table are its numbers:
 
 | Statement | Theorem | File |
 |---|---|---|
 | Theorem 2 (a), for the blocks on A and B, and for the covariance of the whole state | `gaussian_sharp`, `gaussian_sharp_pure` | `GaussianSharp.lean` |
 | Theorem 2 (b) | `gaussian_sign_zero`, `gaussian_sign_pure` | `GaussianLow.lean` |
-| Theorem 2 (c): 16 is the best number, by another family of states | `gaussian_sharp_best` | `GaussianSharp.lean` |
+| Theorem 2 (c), its last sentence: 16 is the best number, by another family of states | `gaussian_sharp_best` | `GaussianSharp.lean` |
 | $GM_2\ge0$ alone, by the short proof | `gaussian_sign` | `GaussianLow.lean` |
-| Theorem 2 (d), formula (6a), for the blocks on A and B, and for the covariance of the whole state | `gaussian_above`, `gaussian_above_pure` | `GaussianAbove.lean` |
+| Formula (6a) below, a bound from above that is weaker than Theorem 2 (d), for the blocks on A and B, and for the covariance of the whole state | `gaussian_above`, `gaussian_above_pure` | `GaussianAbove.lean` |
 | The inequality of Wielandt, and that of Fischer from above, in the proof of (6a) | `wielandt`, `fischer_above` | `GaussianAbove.lean` |
 | Theorem 3 (a), and its complex form | `gaussian_top`, `sector_top` | `GaussianTop.lean` |
 | Proposition 4, the ratio in (12), from the first formula of Theorem 1 | `ratio_formula` | `Gaussian.lean` |
@@ -39,7 +39,37 @@ The second paper, [GAUSSIAN.md](../GAUSSIAN.md). The two main bounds are proved 
 | Theorem 5 (a), for the polynomials | `tetrahedron_low`, `tetrahedron_zero`, `tetrahedron_high`, `tetrahedron_top` | `Gaussian.lean` |
 | Theorem 6 (d), for one common eigenvector | `gap_identity`, `gap_bounds` | `Gaussian.lean` |
 
-Not in Lean: fermionic states, Theorem 1, the last step of Theorem 2 (d), which is the mean over the three parties, Theorem 3 (b), Proposition 4 (b), Theorem 5 (b), Theorem 6 (a) to (c), Theorem 7, and Theorem 8. So the step from a state to the determinants is a proof on paper.
+Not in Lean: fermionic states, Theorem 1, the bound in Theorem 2 (c), Theorem 2 (d), Theorem 3 (b), Proposition 4 (b) and (c), Theorem 5 (b) and (c), Theorem 6 (a) to (c), Theorem 7, Theorem 8, and Theorem 9. So the step from a state to the determinants is a proof on paper.
+
+## The older proof of Theorem 2 (a), which Lean follows
+
+This text stood in GAUSSIAN.md up to version 16 of the atlas. Here $\Gamma$ is the covariance of $A$ and $B$, with the blocks $X$ and $W$ on its diagonal, $\hat\Gamma$ is that of the whole state, and $\mathcal O=(1+\Gamma)(1-\Gamma)^{-1}$.
+
+**Proof.** *Notation.* Put $y=1-\Gamma$, $N=y^{-1}$ and $J=y^Ty=1+\Gamma^T\Gamma$. Then $\mathcal O=2N-1$. Let $K$ be the block of $\hat\Gamma$ between $A\oplus B$ and $C$, with the parts $K_A=\hat\Gamma_{AC}$ and $K_B=\hat\Gamma_{BC}$. Since $\hat\Gamma$ is orthogonal, $KK^T=1-\Gamma^T\Gamma=2-J$. So $1\preceq J\preceq2$ and $J_{AB}=-K_AK_B^T$.
+*What is to prove.* Put $q=\det\tfrac12(1+\mathcal O_A^T\mathcal O_A)$. By Theorem 1, and since $\det(1+X)=\det(1-X)$, we have $E_A=2^{-n_A}\det y_A$, and so on. So
+$$\frac{E_AE_BE_C}{Z}=\frac{\det y_A\,\det y_B}{q\,\det y},\tag{1}$$
+$$4\,GM_2=\log\frac{(\det y_A)^2}{q\,\det J_A}+\log\frac{(\det y_B)^2}{q\,\det J_B}+\log\frac{\det J_A\,\det J_B}{\det J}.\tag{2}$$
+All determinants here are positive: a real matrix with a positive definite symmetric part has a positive determinant. We bound each of the three terms from below.
+*The first term is about a distance.* Let $u$ be a vector in $A$. Put $w=Nu$, with the parts $w_A$ and $w_B$. Then $u-yw_A=yw_B$. So the distance from $u$ to the space $yA$ is at most $\|yw_B\|$, and
+$$\|yw_B\|^2=\langle w_B,Jw_B\rangle=2\|w_B\|^2-\|K_B^Tw_B\|^2.$$
+Here $2w_B$ is the part of $\mathcal Ou$ in $B$, which is $\mathcal O_{BA}u$. Since $\mathcal O$ is orthogonal, $2\|w_B\|^2=\tfrac12\big(\|u\|^2-\|\mathcal O_Au\|^2\big)=\|u\|^2-\langle u,Qu\rangle$ with $Q=\tfrac12(1+\mathcal O_A^T\mathcal O_A)$. On the other hand, the projection onto $yA$ is $yV_AJ_A^{-1}V_A^*y^T$. So the square of the distance is $\|u\|^2-\langle u,Su\rangle$ with $S=y_AJ_A^{-1}y_A^T$. Together,
+$$1\ \succeq\ S\ \succeq\ Q+\tfrac14\,\mathcal O_{BA}^TK_BK_B^T\,\mathcal O_{BA}.\tag{3}$$
+For $0\prec Q\preceq S\preceq1$ we have $\log\det S-\log\det Q\ge\operatorname{Tr}(S-Q)$: the derivative of $\log\det(Q+t(S-Q))$ is $\operatorname{Tr}\,(Q+t(S-Q))^{-1}(S-Q)$, and the inverse is at least 1. The first term of (2) is $\log\det S-\log\det Q$. So it is at least $\tfrac14\|K_B^T\mathcal O_{BA}\|_2^2$. In the same way the second term is at least $\tfrac14\|K_A^T\mathcal O_{AB}\|_2^2$, for $q$ is also $\det\tfrac12(1+\mathcal O_B^T\mathcal O_B)$ by Theorem 1.
+*The third term.* Here we need Fischer's inequality with a remainder. We have $\det J=\det J_A\,\det J_B\,\det(1-P)$ with $P=J_B^{-1/2}J_{BA}J_A^{-1}J_{AB}J_B^{-1/2}$, and $-\log\det(1-P)\ge\operatorname{Tr}P$. Since $J_A^{-1}\succeq\tfrac12$ and $J_B^{-1}\succeq\tfrac12$,
+$$\log\frac{\det J_A\,\det J_B}{\det J}\ \ge\ \tfrac14\|J_{AB}\|_2^2=\tfrac14\|K_AK_B^T\|_2^2.\tag{4}$$
+*The sum.* So (2) gives
+$$16\,GM_2\ \ge\ \|K_AK_B^T\|_2^2+\|K_B^T\mathcal O_{BA}\|_2^2+\|K_A^T\mathcal O_{AB}\|_2^2.\tag{5}$$
+*From $\mathcal O$ to $\Gamma$.* Put $\sigma=P_A-P_B$. For every matrix $G$, the matrix $\tfrac12[G,\sigma]$ has the blocks $-G_{AB}$ and $G_{BA}$, and zero blocks on the diagonal. So $\|K_B^TG_{BA}\|_2^2+\|K_A^TG_{AB}\|_2^2=\tfrac14\|K^T[G,\sigma]\|_2^2$. Now $[\mathcal O,\sigma]=2[N,\sigma]=2N[\Gamma,\sigma]N$. The matrices $NN^T$ and $N^TN$ are both $J^{-1}\succeq\tfrac12$, and $N$ commutes with $KK^T=2-J$. So
+$$\|K^T[\mathcal O,\sigma]\|_2^2=4\,\|K^TN[\Gamma,\sigma]N\|_2^2\ \ge\ 2\,\|K^TN[\Gamma,\sigma]\|_2^2\ \ge\ \|K^T[\Gamma,\sigma]\|_2^2.\tag{6}$$
+So in (5) we may write $\Gamma$ for $\mathcal O$. Then the three terms are those in (a), because $K_AK_B^T=-\hat\Gamma_{AC}\hat\Gamma_{CB}$, $K_B^T\Gamma_{BA}=-\hat\Gamma_{CB}\hat\Gamma_{BA}$ and $K_A^T\Gamma_{AB}=-\hat\Gamma_{CA}\hat\Gamma_{AB}$. This proves (a).
+
+**From above.** *The first term, exactly.* Let $u$ and $w$ be as in the proof of (3). The distance from $u$ to $yA$ is the distance from $yw_B$ to $yA$. The projection of $yw_B$ onto $yA$ has the squared length $\langle v,J_A^{-1}v\rangle$ with $v=J_{AB}w_B=-K_AK_B^Tw_B$. So
+$$S-Q=\tfrac14\,\mathcal O_{BA}^TK_B\big(1+K_A^TJ_A^{-1}K_A\big)K_B^T\,\mathcal O_{BA}.$$
+Since $J_A=2-K_AK_A^T$, the bracket is $2\,(2-K_A^TK_A)^{-1}\preceq2$. And $Q\succeq\tfrac12$. So the first term of (2) is at most $2\operatorname{Tr}(S-Q)\le\|K_B^T\mathcal O_{BA}\|_2^2$. In the same way the second term is at most $\|K_A^T\mathcal O_{AB}\|_2^2$.
+*The third term.* Let $x$ be in $A$ and $z$ in $B$. Then $x+z$ and $x-z$ have the same length. Since $1\preceq J\preceq2$, we have $\langle x+z,J(x+z)\rangle\le2\,\langle x-z,J(x-z)\rangle$, that is $6\,\langle x,Jz\rangle\le\langle x,Jx\rangle+\langle z,Jz\rangle$. With $z$ scaled and with the right sign this says $9\,\langle x,Jz\rangle^2\le\langle x,Jx\rangle\langle z,Jz\rangle$ (Wielandt's inequality). So $P\preceq\tfrac19$. On $[0,\tfrac19]$ the convex function $-\log(1-t)$ is at most $9\log\tfrac98\;t$. And $\operatorname{Tr}P\le\|J_{AB}\|_2^2$, for $J_A\succeq1$ and $J_B\succeq1$. So the third term is at most $9\log\tfrac98\,\|K_AK_B^T\|_2^2$.
+*Back to $\Gamma$.* In (6) we also have $J^{-1}\preceq1$, so $\|K^T[\mathcal O,\sigma]\|_2^2\le4\,\|K^T[\Gamma,\sigma]\|_2^2$. Together,
+$$4\,GM_2\ \le\ 4\,\|\hat\Gamma_{BC}^T\hat\Gamma_{BA}\|_2^2+4\,\|\hat\Gamma_{AC}^T\hat\Gamma_{AB}\|_2^2+9\log\tfrac98\,\|\hat\Gamma_{AC}\hat\Gamma_{CB}\|_2^2.\tag{6a}$$
+The parties are alike. So (6a) holds with their names exchanged. The mean of the three cases is $GM_2\le\tfrac1{12}\big(8+9\log\tfrac98\big)\,\Sigma$, and this number is about $0.755$. This last step is not in Lean.
 
 ## How the words are written in Lean
 - A comparison is the structure `Comparison V`: a map `V → V → ZMod 2` that is additive in the first argument, symmetric and zero on the diagonal, on an abelian group in which every element is its own opposite.

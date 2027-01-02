@@ -2,10 +2,10 @@
    and the two Bell tables. Vector drawings for the page and for the print plate. Agent-written. Data: data/papers.js from tools/papers.py. */
 (function () {
   'use strict';
-  const A = window.Atlas, X = (window.ATLAS || {}).papers, f = (n) => +n.toFixed(2);
+  const A = window.Atlas, X = (window.ATLAS || {}).papers, X2 = () => window.ATLAS.gaussian, f = (n) => +n.toFixed(2);
   if (!X) return;
   const font = "'Inter Atlas', Inter, system-ui, sans-serif";
-  A.PAPER_PARTS = ['all', 'gauss', 'cell', 'bell'];
+  A.PAPER_PARTS = ['all', 'gauss', 'box', 'cell', 'bell'];
   const T = (x, y, s, size, col, o) => { o = o || {}; return `<text x="${f(x)}" y="${f(y)}" font-size="${size}"${o.w ? ` font-weight="${o.w}"` : ''}${o.a ? ` text-anchor="${o.a}"` : ''}${o.r ? ` transform="rotate(${o.r} ${f(x)} ${f(y)})"` : ''}${o.halo ? ` stroke="${col(o.halo === 1 ? 'surface' : o.halo)}" stroke-width="3.4" stroke-linejoin="round" paint-order="stroke"` : ''} fill="${col(o.c || 'ink-2')}">${A.esc(s)}</text>`; };
 
   /* ---------------------------------------------------------------- three single modes: a state is four probabilities p0..p3 */
@@ -66,44 +66,60 @@
     return S.join('');
   };
 
-  /* Figure 1 of GAUSSIAN.md. For a party with one mode each block is the mean of points, one for each eigenvalue of h. Three panels on one scale, for the three sides of (2).
-     Data: ATLAS.gaussian.picture, exact fractions from tools/gaussian.py */
-  /* the blocks on A for eigenvalues u with weights p: the means of y, of 1/y, of G and of its square, and the three sides of (2) */
-  A.gmChain = (P) => {
-    const sum = (fn) => P.reduce((t, q) => t + q.p * fn(q.u), 0), n = (z) => z[0] * z[0] + z[1] * z[1], d = (u) => 1 + u * u, one = sum((u) => u), two = sum((u) => u * u);
-    const m = { O: [sum((u) => (1 - u * u) / d(u)), sum((u) => (2 * u) / d(u))], y: [1, -one], inverse: [sum((u) => 1 / d(u)), sum((u) => u / d(u))] }, squares = [1 + two, sum((u) => 1 / d(u))];
-    const q = (1 + n(m.O)) / 2, second = n(m.y) / squares[0], third = n(m.inverse) / squares[1], parts = [second / q, third / q, squares[0] * squares[1]].map((v) => Math.log(v) / 2);
-    /* the bound of Theorem 2 (a), one sixteenth of the three squares, for these numbers */
-    const floor = (sum((u) => u ** 4) - two * two + sum((u) => (u - one) ** 2 * (1 - u * u)) + (1 - two) * (two - one * one)) / 8;
-    return { P, m, squares, q, second, third, parts, amount: Math.log(Math.sqrt(n(m.y) * n(m.inverse)) / q), floor };
+  /* ---------------------------------------------------------------- a ball and an ellipsoid in one box: Theorem 5 (c) of GAUSSIAN.md, and Theorem 9 for other numbers s.
+     C holds the correlations of three ordinary random numbers, one for each party, for the state with the probabilities p: the numbers with the covariance 1 - (s / 2) S S, where S holds the
+     correlations between the parties. With s = 1 the quotient of the volumes of ball and ellipsoid is GM2 (four copies of the state), with s = 3/2 it belongs to p3 (three copies).
+     The ellipsoid is the set of all x with <x, C^-1 x> at most 1. Its volume is sqrt(det C) times that of the ball */
+  A.gmCloud = function (p, s) {
+    s = s == null ? 1 : s;
+    const r = p.map(Math.sqrt), [a, b, c] = [[1, 2, 3], [2, 1, 3], [3, 1, 2]].map(([i, j, k]) => ({ u: r[j] * r[k] - r[0] * r[i], v: r[j] * r[k] + r[0] * r[i] })), d = A.gm(p).E.map((e) => 1 - s * (1 - e)), m = (x, y, i, j) => (2 * s * x.u * y.v) / Math.sqrt(d[i] * d[j]);
+    const AB = m(a, b, 0, 1), BC = m(b, c, 1, 2), CA = m(c, a, 2, 0), det = Math.max(0, 1 - AB * AB - BC * BC - CA * CA + 2 * AB * BC * CA);
+    return { AB, BC, CA, det, C: [[1, AB, CA], [AB, 1, BC], [CA, BC, 1]], part: Math.sqrt(det), v: -0.5 * Math.log(det) };
   };
-  A.gmMeans = function (w, col, size, points) {
-    const v = (q) => q[0] / q[1], s = size || 11, pw = w / 3, k = Math.min((pw - 58) / 1.06, 150), top = 34, y0 = top + 1.04 * k, S = [], H = y0 + 1.04 * k + 30, len = (z) => Math.hypot(...z), C = A.gmChain(points || window.ATLAS.gaussian.picture.points.map(([u, p]) => ({ u: v(u), p: v(p) }))), n3 = (x) => x.toFixed(3);
-    const panel = (i, title, pts, name, fn, sum) => {
-      const x0 = i * pw + 24, at = (z) => [x0 + z[0] * k, y0 - z[1] * k], m = at(C.m[name]);
-      S.push(T(i * pw + 8, 13, title, s + 0.6, col, { c: 'ink', w: 640 }), `<path d="M${f(x0)} ${f(y0)}H${f(x0 + 1.06 * k)}" stroke="${col('line-2')}" stroke-width="1"/>`, T(x0 - 9, y0 + 4, '0', s - 0.6, col, { a: 'middle' }), `<path data-place="${i}" d="${line({ pts: pts.map(at) })}" fill="none" stroke="${col('ink-3')}" stroke-width="1.3"/>`);
-      for (const q of C.P) { const z = at(fn(q.u)); S.push(`<circle data-point="${name}" cx="${f(z[0])}" cy="${f(z[1])}" r="${f(11 * Math.sqrt(q.p))}" fill="${col('ink-3')}" stroke="${col('surface')}" stroke-width="1"/>`); }
-      S.push(`<path data-length="${name}" d="M${f(x0)} ${f(y0)}L${f(m[0])} ${f(m[1])}" stroke="${col('ink')}" stroke-width="2"/>`, dot(...m, 4.2, col), T(i * pw + 8, H - 6, sum, s, col, { c: 'ink' }));
-    };
-    const arc = (r, c) => Array.from({ length: 61 }, (_, i) => { const t = (Math.PI / 2) * (i / 30 - 1); return [c + r * Math.cos(t), r * Math.sin(t)]; }), d = (u) => 1 + u * u;
-    panel(0, 'O, on half a circle', arc(1, 0), 'O', (u) => [(1 - u * u) / d(u), (2 * u) / d(u)], `q = \u00bd(1 + ${n3(len(C.m.O))}\u00b2) = ${n3(C.q)}`);
-    panel(1, 'y, on a line', [[1, -1], [1, 1]], 'y', (u) => [1, -u], `q \u2264 ${n3(len(C.m.y))}\u00b2/${n3(C.squares[0])} = ${n3(C.second)}`);
-    panel(2, '1/y, on a circle', arc(0.5, 0.5), 'inverse', (u) => [1 / d(u), u / d(u)], `q \u2264 ${n3(len(C.m.inverse))}\u00b2/${n3(C.squares[1])} = ${n3(C.third)}`);
-    return { svg: S.join(''), w, h: H, amount: C.amount, chain: C };
+  /* eigenvalues and eigenvectors (the columns of V) of a symmetric 3 x 3 matrix, by Jacobi's rotations */
+  A.eig3 = function (M) {
+    const a = M.map((r) => r.slice()), V = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+    for (let n = 0; n < 24; n++) for (const [i, j] of [[0, 1], [0, 2], [1, 2]]) {
+      if (Math.abs(a[i][j]) < 1e-15) continue;
+      const q = (a[j][j] - a[i][i]) / (2 * a[i][j]), t = (q >= 0 ? 1 : -1) / (Math.abs(q) + Math.sqrt(q * q + 1)), c = 1 / Math.sqrt(t * t + 1), e = t * c;
+      for (let k = 0; k < 3; k++) { const x = a[k][i], y = a[k][j]; a[k][i] = c * x - e * y; a[k][j] = e * x + c * y; }
+      for (let k = 0; k < 3; k++) { const x = a[i][k], y = a[j][k]; a[i][k] = c * x - e * y; a[j][k] = e * x + c * y; const z = V[k][i], w = V[k][j]; V[k][i] = c * z - e * w; V[k][j] = e * z + c * w; }
+    }
+    return { l: [0, 1, 2].map((i) => Math.max(0, a[i][i])), V };
   };
-  /* the amount as a bar of three parts, on a line from its least to its largest value, with the bound of Theorem 2 below it */
-  A.gmScale = function (w, C, col, wide) {
-    const l = 14, r = w - 14, at = (v) => l + (Math.max(0, Math.min(A.GM_TOP, v)) / A.GM_TOP) * (r - l), n3 = (x) => Math.abs(x).toFixed(3), S = [`<path d="M${l} 13H${r}M${l} 4V22M${r} 4V22" stroke="${col('ink-3')}" stroke-width="1.3" fill="none"/>`], x = at(C.floor), fill = ['ink', 'ink-3', 'surface'], say = [`\u00bd log(${n3(C.second)}/${n3(C.q)})`, `\u00bd log(${n3(C.third)}/${n3(C.q)})`, `\u00bd log(${n3(C.squares[0])} \u00d7 ${n3(C.squares[1])})`];
-    let sum = 0;
-    C.parts.forEach((v, i) => { const a = at(sum), b = at((sum += Math.max(0, v))); S.push(`<rect data-part="${i}" data-v="${v.toFixed(9)}" x="${f(a)}" y="6" width="${f(b - a)}" height="14" fill="${col(fill[i])}" stroke="${col('ink')}" stroke-width="${b - a > 0.5 ? 1 : 0}"/>`); });
-    if (C.floor > 5e-4) S.push(`<path data-floor="${C.floor.toFixed(9)}" d="M${f(x)} 24V33" stroke="${col('ink')}" stroke-width="1.6"/>`, T(x + (x > w - 190 ? 4 : -4), 46, `at least ${C.floor.toFixed(3)}: Theorem 2`, 11, col, { a: x > w - 190 ? 'end' : 'start' }));
-    S.push(T(l, 64, '0: built from pairs', 11, col), T(r, 64, `at most ${A.GM_TOP.toFixed(4)}: half of log(125/81)`, 11, col, { a: 'end' }));
-    say.forEach((t, i) => { const X0 = wide ? l + i * ((r - l) / 3) : l, Y0 = wide ? 88 : 86 + i * 17; S.push(`<rect x="${f(X0)}" y="${Y0 - 9.5}" width="11" height="11" fill="${col(fill[i])}" stroke="${col('ink')}" stroke-width="1"/>`, T(X0 + 18, Y0, `${n3(C.parts[i])} = ${t}`, 11, col, { c: 'ink' })); });
-    return { svg: S.join(''), w, h: wide ? 96 : 128, label: `GM2 is ${C.amount.toFixed(4)}. The bar has three parts: ${C.parts.map(n3).join(', ')}. Theorem 2 says at least ${C.floor.toFixed(4)}, and the largest value is ${A.GM_TOP.toFixed(4)}.` };
+  /* the box, seen from the left and from above: party A to the right, party B towards the reader, party C up. Hidden edges are thin. On each of the three sides in sight: a ring in its middle, where the ball
+     touches it, and a dot where the ellipsoid touches it. The two steps from the ring to the dot are the correlations with the two other parties */
+  A.gmBox = function (w, col, p, o) {
+    o = o || {};
+    const yaw = -0.52, pitch = 0.34, [c, d, e, g] = [Math.cos(yaw), Math.sin(yaw), Math.cos(pitch), Math.sin(pitch)], near = [d, c, g].map(Math.sign), R = [c, -d, 0], U = [-d * g, -c * g, e], eye = [d * e, c * e, g], dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    const K = A.gmCloud(p, o.s), k = (w - 34) / (2 * (c + Math.abs(d))), H = 2 * k * (e + (c + Math.abs(d)) * g), cx = w / 2, cy = 10 + H / 2, at = (v) => [cx + k * dot3(R, v), cy - k * dot3(U, v)], pt = (v) => at(v).map(f).join(' '), S = [], Q = K.C, on = (v) => Q.map((r) => dot3(r, v)), s = o.size || 11;
+    const edges = (hidden) => { for (let i = 0; i < 3; i++) for (const a of [-1, 1]) for (const b of [-1, 1]) { const u = [0, 0, 0], v = [0, 0, 0], [x, y] = [0, 1, 2].filter((q) => q !== i); if ((a !== near[x] && b !== near[y]) !== hidden) continue; u[i] = -1; v[i] = 1; u[x] = v[x] = a; u[y] = v[y] = b; S.push(`<path data-edge="${hidden ? 'hidden' : 'seen'}" d="M${pt(u)}L${pt(v)}" stroke="${col(hidden ? 'line-2' : 'ink-3')}" stroke-width="${hidden ? 0.9 : 1.3}"/>`); } };
+    edges(true);
+    /* the outline of the ellipsoid is the ellipse of the 2 x 2 matrix that C becomes in this direction */
+    const a = dot3(R, on(R)), b = dot3(U, on(U)), m = dot3(R, on(U)), mid = (a + b) / 2, rad = Math.hypot((a - b) / 2, m), turn = (Math.atan2(2 * m, a - b) / 2) * (180 / Math.PI);
+    S.push(`<ellipse data-solid="${[K.AB, K.BC, K.CA].map((v) => v.toFixed(6)).join(',')}" cx="${f(cx)}" cy="${f(cy)}" rx="${(k * Math.sqrt(mid + rad)).toFixed(4)}" ry="${(k * Math.sqrt(Math.max(0, mid - rad))).toFixed(4)}" transform="rotate(${(-turn).toFixed(4)} ${f(cx)} ${f(cy)})" fill="${col('line-2')}" stroke="${col('ink')}" stroke-width="1.5"/>`);
+    /* its three main sections, as far as they are in sight */
+    const E = A.eig3(Q), ax = (i) => [0, 1, 2].map((q) => E.V[q][i]);
+    for (const [i, j] of [[0, 1], [1, 2], [2, 0]]) { const u = ax(i), v = ax(j), li = Math.sqrt(E.l[i]), lj = Math.sqrt(E.l[j]); if (li * lj < 1e-6) continue; let path = '', pen = false; for (let n = 0; n <= 120; n++) { const t = (n / 120) * 2 * Math.PI, x = [0, 1, 2].map((q) => li * Math.cos(t) * u[q] + lj * Math.sin(t) * v[q]), nrm = [0, 1, 2].map((q) => (Math.cos(t) / li) * u[q] + (Math.sin(t) / lj) * v[q]); if (dot3(nrm, eye) >= 0) { path += (pen ? 'L' : 'M') + pt(x); pen = true; } else pen = false; } S.push(`<path data-section="1" d="${path}" fill="none" stroke="${col('ink-3')}" stroke-width="0.8"/>`); }
+    S.push(`<circle data-ball="1" cx="${f(cx)}" cy="${f(cy)}" r="${f(k)}" fill="none" stroke="${col('ink')}" stroke-width="0.9"/>`);
+    edges(false);
+    for (let i = 0; i < 3; i++) { const [x, y] = [0, 1, 2].filter((q) => q !== i), m0 = [0, 0, 0], m1 = [0, 0, 0], t = [0, 0, 0]; m0[i] = m1[i] = t[i] = near[i]; m1[x] = t[x] = near[i] * Q[i][x]; t[y] = near[i] * Q[i][y]; const z = at(t), r0 = at(m0); S.push(`<path data-steps="${'ABC'[i]}" d="M${pt(m0)}L${pt(m1)}L${pt(t)}" fill="none" stroke="${col('ink')}" stroke-width="1.2"/>`, `<circle cx="${f(r0[0])}" cy="${f(r0[1])}" r="2.6" fill="${col('surface')}" stroke="${col('ink')}" stroke-width="1.1"/>`, `<circle data-touch="${'ABC'[i]}" cx="${z[0].toFixed(3)}" cy="${z[1].toFixed(3)}" r="3.4" fill="${col('ink')}"/>`); }
+    const lA = at([0, 1, -1]), lB = at([-1, 0, -1]), lC = at([1, 1, 0]); S.push(T(lA[0] + 3, lA[1] + 15, 'A', s, col, { a: 'middle', c: 'ink' }), T(lB[0] - 9, lB[1] + 12, 'B', s, col, { a: 'middle', c: 'ink' }), T(lC[0] + 9, lC[1] + 4, 'C', s, col, { a: 'middle', c: 'ink' }));
+    return { svg: S.join(''), w, h: H + 30, K, k };
+  };
+  /* the logarithm of the volume of the ball divided by that of the ellipsoid, over the number s. Below it the bound s * s * (the sum) / 16 */
+  A.gmCurve = function (w, h, col, p, now, size) {
+    const s = size || 11, l = 40, r = 16, t = 14, b = 36, Y0 = 0.6, x = (q) => l + (q / 1.5) * (w - l - r), y = (v) => h - b - (Math.min(v, Y0 * 1.05) / Y0) * (h - t - b), S = [], sum = A.gmSum(p), run = (fn) => { let d = ''; for (let n = 0; n <= 300; n++) { const q = n / 200, v = fn(q); d += (d ? 'L' : 'M') + f(x(q)) + ' ' + f(y(Number.isFinite(v) ? v : 9)); if (v > Y0) break; } return d; };
+    for (const v of [0, 0.2, 0.4, 0.6]) S.push(`<path d="M${l} ${f(y(v))}H${w - r}" stroke="${col('line')}" stroke-width="1"/>`, T(l - 7, y(v) + 4, v.toFixed(1), s, col, { a: 'end' }));
+    for (const q of [0, 0.5, 1, 1.5]) S.push(T(x(q), h - b + 15, String(q), s, col, { a: q === 1.5 ? 'end' : 'middle' }));
+    S.push(`<path d="M${f(x(1))} ${f(y(0))}V${t}" stroke="${col('line-2')}" stroke-width="1"/>`, `<path data-bound="1" d="${run((q) => (q * q * sum) / 16)}" fill="none" stroke="${col('ink')}" stroke-width="1" stroke-dasharray="4 3"/>`, `<path data-curve="1" d="${run((q) => A.gmCloud(p, q).v)}" fill="none" stroke="${col('ink')}" stroke-width="2"/>`, ring(x(1), y(A.gm(p).v), 3.6, col));
+    if (now != null) S.push(`<path data-now="${now}" d="M${f(x(now))} ${f(y(0))}V${t}" stroke="${col('ink')}" stroke-width="1.2" stroke-dasharray="1 4" stroke-linecap="round"/>`);
+    S.push(T(w - r, h - 5, 'the number s', s, col, { a: 'end' }), T(x(1) - 6, t + 8, 'four copies: GM2', s, col, { a: 'end' }), T(x(1.5) - 6, t + 8, 'three', s, col, { a: 'end' }));
+    return { svg: S.join(''), w, h };
   };
   /* the sum of the squares of the three products of correlations, for three single modes: 32 times the sum over the six pairs of (p_i - p_j)^2 p_k p_l */
   A.gmSum = (p) => { let s = 0; for (let i = 0; i < 4; i++) for (let j = 0; j < i; j++) { const [k, l] = [0, 1, 2, 3].filter((q) => q !== i && q !== j); s += (p[i] - p[j]) ** 2 * p[k] * p[l]; } return 32 * s; };
-  A.GM_LINES = { low: 1 / 16, seen: 0.2660206861, high: (8 + 9 * Math.log(9 / 8)) / 12 };
+  A.GM_LINES = { low: 1 / 16, seen: 0.2660206861, high: (3 / Math.SQRT2) * Math.log(1 + Math.SQRT2) - Math.LN2 - 7 / 8 };
   const FAN = 36, fanGrid = []; for (let a = FAN; a >= 0; a--) for (let b = Math.min(a, FAN - a); b >= 0; b--) for (let c = Math.min(b, FAN - a - b); c >= 0; c--) { const d = FAN - a - b - c; if (d >= 0 && d <= c) fanGrid.push([a, b, c, d]); }
   const family = (al) => { const e = (1 - al) / 4; return [1 - 3 * e, e, e, e]; };
   /* the sum across, the amount up. One point for each state of three single modes on a grid, with all orders of the four numbers once. Every state of every size lies between the two straight lines */
@@ -116,12 +132,12 @@
     S.push(`<path data-family="1" d="${line({ pts: Array.from({ length: 241 }, (_, i) => { const p = family(1 - (i / 240) * (4 / 3)); return [x(A.gmSum(p)), y(A.gm(p).v)]; }) })}" fill="none" stroke="${col('ink')}" stroke-width="2.2"/>`);
     /* large systems lie there too: the critical ring, whose limit is known from conformal field theory */
     const R = X.ring, sq = (cx, cy, a) => `<rect ${a}x="${f(cx - 2.7)}" y="${f(cy - 2.7)}" width="5.4" height="5.4" fill="${col('ink')}" stroke="${col(o.page ? 'surface' : 'page')}" stroke-width="0.9"/>`; S.push(...R.map(([m, s, g]) => sq(x(s), y(g), `data-ring="${m}" `)), sq(x(0.4), y(0.0105), ''), T(x(0.4) + 9, y(0.0105) + 4, `critical ring, 3 to ${3 * R[R.length - 1][0]} modes`, s, col, { c: 'ink' }));
-    const u = o.page ? 'the sum' : '\u03a3'; S.push(T(x(1.24), y(K.low * 1.24) + 25, `${u} / 16`, s, col, { a: 'end', c: 'ink' }), T(x(0.32), y(0.222), `0.755 \u00d7 ${u}`, s, col, { c: 'ink' }), T(x(0.905), y(0.222), `0.266 \u00d7 ${u}`, s, col, { c: 'ink' }));
+    const u = o.page ? 'the sum' : '\u03a3'; S.push(T(x(1.24), y(K.low * 1.24) + 25, `${u} / 16`, s, col, { a: 'end', c: 'ink' }), T(x(0.707), y(0.222), `0.302 \u00d7 ${u}`, s, col, { c: 'ink', a: 'end' }), T(x(0.9), y(0.222), `0.266 \u00d7 ${u}`, s, col, { c: 'ink' }));
     if (o.now) S.push(ring(x(o.now[0]), y(o.now[1]), 4.6, col));
     S.push(T(w - r, h - 5, o.page ? 'sum of the squares of three products of correlations' : 'the sum \u03a3', s, col, { a: 'end' }), T(l - 7, 10, 'GM2', s, col, { a: 'end' }));
     return { svg: S.join(''), w, h, n: fanGrid.length, rings: R.length };
   };
-  /* the quotient of the two in the family of part (c): from the middle of a face over the centre to a corner */
+  /* the quotient of the two in the family of states in the proof of part (c): from the middle of a face over the centre to a corner */
   A.gmQuotient = function (w, h, col, size) {
     const s = size || 11, l = 40, r = 14, t = 24, b = 36, Y0 = 0.3, x = (a) => l + ((a + 1 / 3) / (4 / 3)) * (w - l - r), y = (v) => h - b - (v / Y0) * (h - t - b), S = [], K = A.GM_LINES, q = (a) => { const p = family(a); return A.gm(p).v / A.gmSum(p); }, top = 0.16946762;
     for (const v of [0, 0.1, 0.2, 0.3]) S.push(`<path d="M${l} ${f(y(v))}H${w - r}" stroke="${col('line')}" stroke-width="1"/>`, T(l - 7, y(v) + 4, v.toFixed(1), s, col, { a: 'end' }));
@@ -133,7 +149,7 @@
   };
   /* the figures of GAUSSIAN.md, by number: what is drawn, and what it says in words */
   A.gmFigures = {
-    1: (col) => { const d = A.gmMeans(735, col, 11.5), b = A.gmScale(735, d.chain, col, 1); return { w: 735, h: d.h + 14 + b.h, svg: `${d.svg}<g transform="translate(0 ${f(d.h + 14)})">${b.svg}</g>`, label: 'Three panels in the complex plane. In each, three grey points lie on a curve, and a black line runs from 0 to their mean. The first number is 0.785. It is at most 0.858 and at most 0.861. Below: ' + b.label }; },
+    1: (col) => { const P = X2().picture, say = ['built from pairs', 'between the two', 'the largest value'], w = 245, S = [], n = (v) => v.toFixed(4); let H = 0; P.forEach((q, i) => { const p = q.p.map(([a, b]) => a / b), d = A.gmBox(w, col, p, { size: 11.4 }); H = d.h; S.push(`<g data-box="${i}" transform="translate(${i * w} 0)">${d.svg}${T(w / 2, d.h + 12, say[i], 11.8, col, { a: 'middle', c: 'ink', w: 620 })}${T(w / 2, d.h + 28, `GM2 = ${n(d.K.v)}`, 11.4, col, { a: 'middle', c: 'ink' })}${T(w / 2, d.h + 44, i ? `volume: ${(100 * d.K.part).toFixed(1)} % of the ball` : 'the ellipsoid is the ball', 11.4, col, { a: 'middle' })}</g>`); }); return { w: 735, h: H + 50, svg: S.join(''), label: 'Three boxes, each with an ellipsoid that touches all six sides, and the circle of the ball. Left: the ellipsoid is the ball, and GM2 is 0. Middle: it is a little thinner, and GM2 is 0.1039. Right: it is long and thin towards one corner, and GM2 is 0.2169, the largest value.' }; },
     2: (col) => { const a = A.gmFace(228, col, 11.4), b = A.gmSquare(252, col, 11), c = { w: 252, h: 236, svg: A.gmWays({ w: 252, h: 236, col, size: 11, small: 1 }) }, H = 262; return { w: 735, h: H, svg: `<g transform="translate(0 ${f((H - a.h) / 2)})">${a.svg}</g><g transform="translate(226 ${f((H - b.h) / 2)})">${b.svg}</g><g transform="translate(483 ${f((H - c.h) / 2)})">${c.svg}</g>`, label: 'Left: contour lines on a triangle, zero on the sides and largest in the middle. Middle: contour lines on a square, zero in the centre and in the corners. Right: the amount along three straight ways from the centre, two of them over a saddle.' }; },
     3: (col) => { const a = A.gmFan(400, 300, col, { size: 11.4 }), b = A.gmQuotient(310, 300, col, 11.4); return { w: 735, h: 300, svg: `${a.svg}<g transform="translate(425 0)">${b.svg}</g>`, label: `Left: ${a.n} grey points between two straight lines through zero, a thick curve that begins and returns at zero, and ${a.rings} squares for the critical ring that come to rest at 0.087. Right: a curve that rises from 0.183 over 0.25 to 0.266 and falls to one sixteenth.` }; },
   };

@@ -22,6 +22,8 @@
 .even .rng { grid-template-columns: 196px minmax(90px, 1fr) 6.5ch; }
 .rng input { width: 100%; accent-color: var(--ink); }
 .rng output { font-variant-numeric: tabular-nums; text-align: right; font-weight: 600; }
+.bigs { display: grid; gap: 5px; margin: 10px 0 0; } .bigs div { display: flex; justify-content: space-between; gap: 14px; border-bottom: 1px solid var(--line); padding-bottom: 4px; color: var(--ink-2); } .bigs b { color: var(--ink); font-weight: 640; font-variant-numeric: tabular-nums; text-align: right; }
+.console summary { cursor: pointer; color: var(--ink-2); margin-top: 7px; font-size: 13px; }
 .four { display: grid; grid-template-columns: 82px 1fr 42px; gap: 4px 9px; align-items: center; font-size: 12.5px; }
 .four i { display: block; height: 9px; background: var(--ink-2); min-width: 1px; }
 .four b { font-weight: 560; font-variant-numeric: tabular-nums; text-align: right; }
@@ -35,6 +37,7 @@
 .cards3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
 .card { display: flex; flex-direction: column; gap: 7px; text-align: left; font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: 11px; padding: 15px 17px 17px; cursor: pointer; font-size: 13.8px; line-height: 1.47; }
 .card:hover { border-color: var(--line-2); background: var(--surface-2); }
+.card.wide { width: 100%; margin-top: 16px; } .card.wide .fig { width: min(696px, 100%); }
 .card b { font-weight: 640; font-size: 17px; letter-spacing: -.01em; }
 .card .fig { align-self: center; width: 250px; margin: 6px 0; }
 .two2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 30px 44px; max-width: 960px; margin: 0 0 30px; font-size: 14px; line-height: 1.5; }

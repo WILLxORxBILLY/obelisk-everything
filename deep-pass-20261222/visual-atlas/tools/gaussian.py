@@ -14,10 +14,10 @@ import results as rs
 
 # the Lean theorems behind each statement, and what they do not cover. tools/check.py compares the names with lean/LEAN.log
 LEAN = {
-    'theorem-2': (['gaussian_sign', 'gaussian_sharp', 'gaussian_sharp_pure', 'gaussian_sign_zero', 'gaussian_sign_pure', 'gaussian_sharp_best', 'wielandt', 'fischer_above', 'gaussian_above', 'gaussian_above_pure'], 'Parts (a), (b) and (c), and formula (6a) of part (d), for real matrices of every size, as statements about the determinants in (1). Not that these belong to a state: that is Theorem 1. For part (c) Lean uses another family of states. Not the last step of part (d), the mean over the three parties: it needs Theorem 1 too.'),
-    'theorem-3': (['gaussian_top', 'sector_top'], 'Part (a), for real matrices of every size, as a statement about the determinants in (1). Not that these belong to a state, and not part (b).'),
-    'proposition-4': (['ratio_formula', 'sym_dominates', 'det_of_dominated', 'one_party_mixed', 'one_party_mixed_zero'], 'The ratio from the first formula of Theorem 1, the inequality in (12), and (13). Also that the ratio is 1 exactly if YᵀY is a projection and W is 0 on its range. Not part (b).'),
-    'theorem-5': (['tetrahedron_low', 'tetrahedron_zero', 'tetrahedron_high', 'tetrahedron_top'], 'Part (a) for the polynomials. Not that they belong to the states, and not part (b).'),
+    'theorem-2': (['gaussian_sign', 'gaussian_sharp', 'gaussian_sharp_pure', 'gaussian_sign_zero', 'gaussian_sign_pure', 'gaussian_sharp_best', 'wielandt', 'fischer_above', 'gaussian_above', 'gaussian_above_pure'], 'Parts (a) and (b), and that 16 is the best number, for real matrices of every size, as statements about the determinants in (6). Lean follows an older and longer proof, and for the number 16 another family of states. Not that the determinants belong to a state: that is Theorem 1. Not the bound (c). In place of (d) Lean has an older and weaker bound, about 0.755 times the sum for the mean over the three parties.'),
+    'theorem-3': (['gaussian_top', 'sector_top'], 'Part (a), for real matrices of every size, as a statement about the determinants in (6). Not that these belong to a state, and not part (b).'),
+    'proposition-4': (['ratio_formula', 'sym_dominates', 'det_of_dominated', 'one_party_mixed', 'one_party_mixed_zero'], 'The ratio from the first formula of Theorem 1, the inequality in (12), and (13). Also that the ratio is 1 exactly if YᵀY is a projection and W is 0 on its range. Not parts (b) and (c).'),
+    'theorem-5': (['tetrahedron_low', 'tetrahedron_zero', 'tetrahedron_high', 'tetrahedron_top'], 'Part (a) for the polynomials. Not that they belong to the states, and not parts (b) and (c).'),
     'theorem-6': (['gap_identity', 'gap_bounds'], 'Identity (15) and the bounds for one common eigenvector, that is, for numbers. Not parts (a), (b) and (c).')}
 
 
@@ -39,6 +39,29 @@ class G:
     __radd__, __rmul__ = __add__, __mul__
     def __rsub__(self, o): return G.of(o) - self
     def __rtruediv__(self, o): return G.of(o) / self
+
+
+class R3(G):
+    """a number x + y sqrt(3) with rational x and y"""
+    __slots__ = ()
+    D = 3
+    def up(self, o): return o if isinstance(o, R3) else type(self)(o)
+    def __add__(self, o): o = self.up(o); return type(self)(self.x + o.x, self.y + o.y)
+    def __sub__(self, o): o = self.up(o); return type(self)(self.x - o.x, self.y - o.y)
+    def __mul__(self, o): o = self.up(o); return type(self)(self.x * o.x + self.D * self.y * o.y, self.x * o.y + self.y * o.x)
+    def __neg__(self): return type(self)(-self.x, -self.y)
+    def __truediv__(self, o): o = self.up(o); d = o.x * o.x - self.D * o.y * o.y; return self * type(self)(o.x / d, -o.y / d)
+    def __eq__(self, o): o = self.up(o); return self.x == o.x and self.y == o.y
+    def conj(self): return self
+    __radd__, __rmul__ = __add__, __mul__
+    def __rsub__(self, o): return self.up(o) - self
+    def __rtruediv__(self, o): return self.up(o) / self
+
+
+class R2(R3):
+    """a number x + y sqrt(2) with rational x and y"""
+    __slots__ = ()
+    D = 2
 
 
 cj = lambda v: v.conj() if isinstance(v, G) else v
@@ -263,7 +286,11 @@ def theorem_1():
                 M[2 * i][2 * j], M[2 * i][2 * j + 1], M[2 * i + 1][2 * j], M[2 * i + 1][2 * j + 1] = -v.y, -v.x, v.x, -v.y
         assert M == sc(-1, T(M)) and by_states(slater(V, a, b, c), a, b, c) == formula(M, a)
         m += 1
-    return '%d random rational antisymmetric matrices with up to two modes in each of A and B: the three forms of the determinant, and the form of the source, equal the sums over Pfaffians; %d random rational states with up to five modes: equal to the contraction of the state vector' % (k, m)
+    w = 0
+    for (a, b, c), size in [((1, 1, 1), k) for k in (1, 3, 6, 9)] + [((1, 2, 1), 3), ((1, 1, 2), 3), ((2, 1, 1), 3), ((1, 1, 3), 6), ((3, 1, 1), 3), ((1, 2, 2), 1), ((2, 2, 2), 3)]:             # parts (b) and (c)
+        symmetric(pure(a + b + c, size), a, b)
+        w += 1
+    return '%d random rational antisymmetric matrices with up to two modes in each of A and B: the three forms of the determinant, and the form of the source, equal the sums over Pfaffians; %d random rational states with up to five modes: equal to the contraction of the state vector. Parts (b) and (c) on %d random rational pure states with up to six modes: the blocks, the purities and Z from the determinants, the square for two pairs of numbers a and b, (2) at six rational places, and the two determinants with the root of 2 in numbers x + y times that root; and that the matrix is positive definite' % (k, m, w)
 
 
 def contraction(M):
@@ -318,6 +345,62 @@ def psd(M):
     return all(whole(det(block(M, k, k))) >= 0 for k in subsets(range(len(M))) if k)
 
 
+def positive(M, strict=True):
+    """is a symmetric matrix of fractions positive definite? By elimination: exactly if all pivots are. Without strict: positive semidefinite, that is, no pivot is
+    negative, and where a pivot is 0 the rest of its row is 0"""
+    A = [r[:] for r in M]
+    for i in range(len(A)):
+        k = (A[i][i] > 0) - (A[i][i] < 0)
+        if k < 0 or k == 0 and (strict or any(A[i][j] for j in range(i, len(A)))):
+            return False
+        for r in range(i + 1, len(A)) if k else ():
+            if A[r][i]:
+                f = A[r][i] / A[i][i]
+                A[r] = [x - f * y for x, y in zip(A[r], A[i])]
+    return True
+
+
+tr = lambda A: sum((A[i][i] for i in range(len(A))), F(0))
+parts = lambda a, b, n: (range(2 * a), range(2 * a, 2 * (a + b)), range(2 * (a + b), n))
+
+
+def circle(W, a, b):
+    """S, G and L of Theorem 1 (b) for the covariance W of a whole pure state: the blocks between the parties with the signs of the circle A, B, C; the diagonal blocks; and 3 G - W"""
+    q = [0 if i < 2 * a else 1 if i < 2 * (a + b) else 2 for i in range(len(W))]
+    S = [[(0, v, -v)[(q[j] - q[i]) % 3] for j, v in enumerate(r)] for i, r in enumerate(W)]
+    G0 = [[v if q[i] == q[j] else F(0) for j, v in enumerate(r)] for i, r in enumerate(W)]
+    return S, G0, add(sc(3, G0), sc(-1, W))
+
+
+def symmetric(W, a, b):
+    """each step in the proofs of Theorem 1 (b) and (c) for the covariance W of a whole pure state. Returns S^2, and Z, E_A, E_B, E_C"""
+    n, m = len(W), 2 * (a + b)
+    assert mul(W, W) == sc(-1, I(n))
+    g, P = block(W, range(m), range(m)), parts(a, b, n)
+    Z, *E = formula(g, a)
+    S, G0, L = circle(W, a, b)
+    K = mul(S, S)
+    M = add(I(n), sc(F(-1, 2), K))
+    assert S == T(S) and L == sc(-1, T(L)) and det(M) == Z ** 2 and positive(M)
+    square = [mul(T(block(W, x, x)), block(W, x, x)) for x in P]
+    for x, e, q in zip(P, E, square):
+        assert block(M, x, x) == sc(F(1, 2), add(I(len(x)), q)) and det(block(M, x, x)) == e ** 2
+    way = {(i, j): mul(block(W, P[i], P[3 - i - j]), block(W, P[3 - i - j], P[j])) for i, j in itertools.permutations(range(3), 2)}
+    assert all(block(M, P[i], P[j]) == sc(F(-1, 2), v) for (i, j), v in way.items())
+    for u, v in ((F(3), F(1)), (F(2, 3), F(5, 7))):                          # the square with two numbers a and b
+        Q = add(sc(u, G0), sc(-v, W))
+        Q = mul(T(Q), Q)
+        assert all(block(Q, x, x) == add(sc(v * v, I(len(x))), sc(u * u - 2 * u * v, q)) for x, q in zip(P, square)) and all(block(Q, P[i], P[j]) == sc(-u * v, w) for (i, j), w in way.items())
+    assert mul(T(L), L) == add(sc(6, M), sc(-2, I(n))) == add(sc(4, I(n)), sc(-3, K))
+    turned = [[v * (1 if i < 2 * a else -1) * (1 if j < 2 * a else -1) for j, v in enumerate(r)] for i, r in enumerate(g)]
+    right = lambda l: det(add(sc(1 + l * l, I(m)), sc(F(3, 2) * l, add(turned, sc(-1, g))), sc(-3, mul(g, turned))))
+    for l in (F(0), F(1, 3), F(1), F(-2), F(5, 2), F(7)):                     # (2), with the power of 4 + l^2 on the side where it is whole
+        assert det(add(sc(l, I(n)), L)) * (l * l + 4) ** (a + b) == (l * l + 4) ** (n // 2 - a - b) * right(l)
+    r = R2(0, 1)
+    assert det(add(sc(r, I(n)), L)) == 6 ** (n // 2) * Z and det(add(I(m), sc(1 / r, add(g, sc(-1, turned))), sc(-1, mul(g, turned)))) == 2 ** m * Z
+    return K, (Z, *E)
+
+
 def majorana(psi, n):
     """the covariance of a state of n modes from its amplitudes {bits: number}, by the definition -i <c_j c_k>"""
     def act(j, v):                                                        # a + a* for even j and -i (a - a*) for odd j, with the signs of Jordan and Wigner
@@ -330,8 +413,70 @@ def majorana(psi, n):
     return [[F(0) if j == k else whole(G(0, -1) * dot(V[j], V[k])) for k in range(2 * n)] for j in range(2 * n)]
 
 
+def pure(n, size, near=1):
+    """the covariance of a random rational pure state of n modes. A small number near: the modes are almost without correlations"""
+    S = sc(near, antisymmetric(2 * n, size))
+    Q = mul(add(I(2 * n), S), inv(add(I(2 * n), sc(-1, S))))
+    J = [[F((j == i + 1 and i % 2 == 0) - (i == j + 1 and j % 2 == 0)) for j in range(2 * n)] for i in range(2 * n)]
+    return mul(Q, J, T(Q))
+
+
+BEST = 3 / math.sqrt(2) * math.log(1 + math.sqrt(2)) - math.log(2) - 7 / 8     # the number in Theorem 2 (d), 0.3015285...
+UPPER = F(30152, 10 ** 5)                                                   # a little less than it
+assert 0 < BEST - UPPER < 1e-5
+
+
+def integral(W, a, b):
+    """each step in the proof of Theorem 2, for the covariance W of a whole pure state. Returns the square of E_A E_B E_C / Z, and the sum of the three squares"""
+    n = len(W)
+    K, (Z, EA, EB, EC) = symmetric(W, a, b)
+    P, (S, G0, _) = parts(a, b, n), circle(W, a, b)
+    own = {k: i for i, p in enumerate(P) for k in p}
+    M = add(I(n), sc(F(-1, 2), K))
+    D = [[v if own[i] == own[j] else F(0) for j, v in enumerate(r)] for i, r in enumerate(M)]
+    X = add(M, sc(-1, D))
+    squares = crossed(W, a, b)
+    s = sum(squares)
+    assert 2 * fro(X) == s and [4 * fro(block(X, P[i], P[j])) for i, j in ((0, 1), (1, 2), (0, 2))] == squares
+    for u in (F(3, 4), F(1), F(6, 5)):                                       # the places t = u^2 - 1/2, where the numbers a = u and b = t / 2u of part (d) are fractions
+        t = u * u - F(1, 2)
+        v, N = t / (2 * u), add(D, sc(t, X))
+        Q = add(sc(u, G0), sc(-v, W))
+        low = (1 + 2 * t - t * t) / (2 * (1 + 2 * t))
+        assert N == add(sc(F(1, 2) - v * v, I(n)), mul(T(Q), Q)) and F(1, 2) - v * v == low and positive(add(I(n), sc(-1, N)), False)
+        V = mul(inv(N), X)                                                   # the trace under the integral (3) between its bounds
+        assert s / 2 <= tr(mul(V, V)) <= s / 2 / low ** 2
+    assert not tr(mul(inv(D), X))
+    r2 = (EA * EB * EC / Z) ** 2
+    assert r2 >= e_up(s / 4) and r2 <= e_low(4 * UPPER * s)                  # (a) and (d): 4 GM2 is the logarithm of r2
+    # (c): twice the square of the largest norm, a fraction that is a little too large
+    top = max(max(eigen([[float(v) for v in r] for r in mul(B, T(B))])[0]) for B in (block(W, x, y) for x, y in itertools.combinations(P, 2)))
+    h2 = F(math.ceil(top * 10 ** 9) + 1, 10 ** 9)
+    assert all(positive(add(sc(h2, I(len(x))), sc(-1, mul(block(W, x, y), T(block(W, x, y))))), False) for x, y in itertools.combinations(P, 2))
+    assert positive(add(sc(4 * h2, I(n)), sc(-1, K)), False)
+    weak = 2 * h2 < 1
+    assert not weak or r2 <= e_low(s / 4 / (1 - 2 * h2) ** 2)
+    return r2, s, weak
+
+
+def quadrature(W, a, b, steps_=64):
+    """both sides of (3) in double precision: the integral by Simpson's rule"""
+    K, (Z, EA, EB, EC) = symmetric(W, a, b)
+    n = len(W)
+    own = {k: i for i, p in enumerate(parts(a, b, n)) for k in p}
+    M = [[float(v) for v in r] for r in add(I(n), sc(F(-1, 2), K))]
+    X = [[0. if own[i] == own[j] else v for j, v in enumerate(r)] for i, r in enumerate(M)]
+    def under(t):
+        V = mul(inv([[v - (1 - t) * x for v, x in zip(r, q)] for r, q in zip(M, X)]), X)
+        return (1 - t) * sum(V[i][j] * V[j][i] for i in range(n) for j in range(n))
+    simpson = lambda f: sum((1 if k in (0, steps_) else 4 if k % 2 else 2) * f(k / steps_) for k in range(steps_ + 1)) / 3 / steps_
+    assert abs(simpson(lambda t: 4 * (1 - t) * (1 + 2 * t) ** 2 / (1 + 2 * t - t * t) ** 2) / 8 - BEST) < 1e-7                     # the integral in (4)
+    return 2 * math.log(EA * EB * EC / Z), simpson(under)
+
+
 def steps(W, a, b):
-    """each step in the proof of Theorem 2, for the covariance W of a whole pure state. Returns the quotient (1) and the right side of (a)"""
+    """each step in the older proof of Theorem 2 (a) and (b), the one in Lean, with its numbers (1) to (6a): lean/README.md. W: the covariance of a whole pure
+    state. Returns E_A E_B E_C / Z and the right side of (a)"""
     m, n = 2 * (a + b), len(W)
     A, B, R, C = range(2 * a), range(2 * a, m), range(m), range(m, n)
     assert mul(W, W) == sc(-1, I(n))
@@ -368,7 +513,7 @@ def steps(W, a, b):
 
 
 def corner(m):
-    """the state of part (c) with rational amplitudes: x^2 + 3 y^2 = 1 with x = (m^2 - 3) / (m^2 + 3) and y = 2 m / (m^2 + 3)"""
+    """a state in the proof of part (c), with rational amplitudes: x^2 + 3 y^2 = 1 with x = (m^2 - 3) / (m^2 + 3) and y = 2 m / (m^2 + 3)"""
     d = F(m * m + 3)
     return [(m * m - 3) / d] + [2 * m / d] * 3
 
@@ -379,18 +524,25 @@ def closed(p):
 
 
 def theorem_2():
-    p = 0
-    for (a, b, c) in [(1, 1, 1)] * 24 + [(1, 2, 1)] * 5 + [(2, 1, 1)] * 5 + [(1, 1, 2)] * 5 + [(1, 1, 3)] * 3 + [(2, 2, 1)] * 2:
-        n = 2 * (a + b + c)
-        S = antisymmetric(n, rnd.choice((1, 3, 6)))
-        Q = mul(add(I(n), S), inv(add(I(n), sc(-1, S))))
-        J = [[F((j == i + 1 and i % 2 == 0) - (i == j + 1 and j % 2 == 0)) for j in range(n)] for i in range(n)]
-        r, w = steps(mul(Q, J, T(Q)), a, b)
+    p = weak = 0
+    for (a, b, c), size, near in [((1, 1, 1), k, F(1)) for k in (1, 3, 6, 9)] + [((1, 1, 1), 3, F(1, k)) for k in (3, 20, 400)] + [((1, 2, 1), 3, F(1)), ((2, 1, 1), 1, F(1, 9)), ((1, 1, 2), 6, F(1)), ((1, 3, 1), 3, F(1)), ((2, 2, 2), 3, F(1)), ((2, 1, 3), 3, F(1, 5))]:
+        W = pure(a + b + c, size, near)
+        r2, w, k = integral(W, a, b)
+        assert 1 < r2 <= F(125, 81) ** (2 * min(a, b, c)) and w > 0
+        p, weak = p + 1, weak + k
+        if p in (2, 5):
+            x, y = quadrature(W, a, b)
+            assert abs(x - y) < 1e-7 * (1 + x)
+    assert weak > 2
+    old = 0                                                               # the older proof, the one in Lean
+    for (a, b, c) in [(1, 1, 1)] * 12 + [(1, 2, 1)] * 3 + [(2, 1, 1)] * 3 + [(1, 1, 2)] * 3 + [(1, 1, 3)] * 2 + [(2, 2, 1)]:
+        r, w = steps(pure(a + b + c, rnd.choice((1, 3, 6))), a, b)
         assert 1 < r <= F(125, 81) ** min(a, b, c) and w > 0
-        p += 1
+        old += 1
     z = 0
     for (a, b, c), pairs in PAIRS:                                        # part (b): built from pairs
-        assert steps(built(pairs, (a, b, c)), a, b) == (1, 0)
+        M = built(pairs, (a, b, c))
+        assert steps(M, a, b) == (1, 0) and (a + b + c > 4 or integral(M, a, b)[:2] == (1, 0))
         z += 1
     # part (c), and states of three single modes from their amplitudes
     near, t = [], 0
@@ -411,36 +563,20 @@ def theorem_2():
             Z, EA, EB, EC = quantities([F(x * x, k * k) for x in v])
             assert r == EA * EB * EC / Z and (r == 1) == (w == 0) and w == closed([F(x * x, k * k) for x in v])
             t += 1
-    return '%d random rational pure states with up to five modes, and %d states of three single modes from their amplitudes, with the closed form of the sum: formula (1), the order (3) by principal minors, (4), (5), (6), (6a), and the bounds (a) and (d), with fractions above and below the values of the exponential function; %d states that are built from pairs, in random rational frames: the quotient is exactly 1 and the three products are 0; five states of part (c): both closed forms, and for the small weight %s the quotient of the two sides is at most %s. The critical ring: in double precision with up to %d modes, and with three modes in fractions' % (p, t, z, '4/10^8', '1 + 1/10^6', 3 * critical()[-1][0])
+    return 'the proof on the page, on %d random rational pure states with up to six modes, %d of them with weak correlations: the blocks beside the diagonal, the sum as the trace of the square, the matrix on the way as a number plus a square at three places, the trace under the integral there between its bounds, and the bounds (a), (c) and (d), with fractions above and below the values of the exponential function; for two states both sides of (3) in double precision, and the integral in (4). The older proof, the one in Lean: every step, on %d random rational pure states with up to five modes. %d states that are built from pairs, in random rational frames: the quotient is exactly 1 and the three products are 0. %d states of three single modes from their amplitudes, with the closed form of the sum. Five states of part (c): for the small weight %s the quotient of the two sides is at most %s. The critical ring: in double precision with up to %d modes, and with three modes in fractions' % (p, weak, old, z, t, '4/10^8', '1 + 1/10^6', 3 * critical()[-1][0])
 
 
 PAIRS = [((1, 1, 1), [(0, 2), (1, 4), (3, 5)]), ((2, 1, 1), [(0, 4), (1, 6), (2, 7), (3, 5)]), ((2, 2, 1), [(0, 4), (1, 5), (2, 8), (3, 6), (7, 9)]), ((1, 2, 1), [(0, 2), (1, 3), (4, 6), (5, 7)]), ((2, 2, 2), [(0, 4), (1, 5), (2, 8), (3, 9), (6, 10), (7, 11)])]
 
 
 def picture():
-    """the state of Figure 1: one particle-conserving state with one mode in A and two in B. h has three rational eigenvalues u, with weights p in A. The means are
-    the blocks on A. The number q, the two quotients, and the two means of squares are compared with Theorem 1 and with the blocks on B"""
-    R = [[F(2, 3), F(2, 3), F(1, 3)], [F(-2, 3), F(1, 3), F(2, 3)], [F(1, 3), F(-2, 3), F(2, 3)]]
-    U, p = [F(0), F(20, 21), F(5, 12)], [v * v for v in R[0]]
-    assert mul(R, T(R)) == I(3)
-    mean = lambda f: sum((w * G.of(f(u)) for w, u in zip(p, U)), G(0))
-    size = lambda z: (z * z.conj()).x
-    y = lambda u: G(1, -u)
-    m = dict(O=mean(lambda u: y(-u) / y(u)), y=mean(y), inverse=mean(lambda u: 1 / y(u)))
-    sq = [mean(lambda u: size(y(u))).x, mean(lambda u: 1 / size(y(u))).x]
-    low, second, third = (1 + size(m['O'])) / 2, size(m['y']) / sq[0], size(m['inverse']) / sq[1]
-    h = mul(R, [[u if i == j else F(0) for j in range(3)] for i, u in enumerate(U)], T(R))
-    M = [[F(0)] * 6 for _ in range(6)]
-    for i in range(3):
-        for j in range(3):
-            M[2 * i][2 * j + 1], M[2 * i + 1][2 * j] = -h[i][j], h[i][j]
-    Z, EA, EB, EC = formula(M, 1)
-    B = range(2, 6)
-    yB, JB = det(add(I(4), sc(-1, block(M, B, B)))), det(block(add(I(6), mul(T(M), M)), B, B))
-    assert contraction(M) and Z / (EA * EB * EC) == low ** 2 / (size(m['y']) * size(m['inverse'])) and yB ** 2 / JB == third ** 2
-    assert low < min(second, third) and sq[0] * sq[1] > 1
+    """the three states of Figure 1: the four probabilities, the square of the quotient of the two volumes, which is Z / (E_A E_B E_C), and the three purities, in exact fractions"""
     q = lambda v: [v.numerator, v.denominator]
-    return dict(points=[[q(v) for v in t] for t in zip(U, p)], means={k: [q(z.x), q(z.y)] for k, z in m.items()}, low=q(low), second=q(second), third=q(third), squares=[q(v) for v in sq])
+    out = []
+    for p in ([F(1, 2), F(1, 2), F(0), F(0)], [F(1, 2), F(1, 4), F(3, 16), F(1, 16)], [F(0), F(1, 3), F(1, 3), F(1, 3)]):
+        Z, *E = quantities(p)
+        out.append(dict(p=[q(v) for v in p], ratio=q(Z / math.prod(E)), E=[q(e) for e in E]))
+    return out
 
 
 def copies(k, extra):
@@ -565,7 +701,7 @@ def proposition_4():
         sB = sum(x * y for p, q in zip(Y, mul(Y, block(R, B, B))) for x, y in zip(p, q))
         assert sA == t == sB + fro(block(R, A, B))                         # so the sum is 2 Tr (P - P^2)
         if contraction(M):
-            assert 1 / r >= e_up(F(3, 8) * t)                              # the bound of the coordinating lane: 16 GM2 >= 3 Tr (P - P^2)
+            assert 1 / r >= e_up(t / 2)                                    # part (c): 4 GM2 >= Tr (P - P^2), and the quotient is e to the power 2 GM2
             peer += 1
         k += 1
     assert peer > 20
@@ -589,10 +725,61 @@ def proposition_4():
             if noise is None:
                 assert float(r) - (2 / (1 + math.sqrt(2))) ** (2 * a) < 1e-15 and rank(add(I(n), mul(M, M))) == 4 * a        # 1 - Gamma^T Gamma = 1 + Gamma^2, so C needs 2a modes
             near += 1
-    return '%d random rational covariances with A maximally mixed: both parts of (12), the second by principal minors, a ratio below 1 whenever A and B are correlated, the bound of (b), and that the sum of the three squares is 2 Tr(P - P^2). %d more at and near the state that reaches it: none passes the bound, and the four at it come within 1e-15' % (k, near)
+    least = 9.
+    for (a, b, c), size, close in [((1, 1, 1), 3, 1), ((1, 1, 1), 6, 1), ((1, 1, 1), 3, F(1, 50)), ((1, 2, 1), 3, 1), ((1, 1, 2), 6, 1), ((1, 2, 1), 6, F(1, 20)), ((2, 1, 1), 3, 1), ((1, 1, 2), 3, 1), ((2, 2, 2), 3, 1), ((1, 3, 2), 3, F(1, 9))]:             # part (c)
+        W = mixed(a, b, c, size, close)
+        t = sharp(W, a, b)
+        Z, *E = formula(block(W, range(2 * (a + b)), range(2 * (a + b))), a)
+        if t:
+            least = min(least, math.log1p(float(math.prod(E) / Z - 1)) / 2 / float(t))
+    p = F(10 ** 6 - 1, 10 ** 6)                                           # for W = 0 and an eigenvalue p of P near 1 the two sides agree: 1/4 is the best number
+    assert all(min(v, 1 - v) ** 2 <= F(4, 3) * (v ** 2 - v ** 4) for v in (F(i, 60) for i in range(61)))                          # the remark in section 6
+    assert least >= .25 and 1 < math.log1p(float((1 + p) / (1 + p * p) - 1)) / 2 / float((p - p * p) / 4) < 1 + 1e-5
+    return '%d random rational covariances with A maximally mixed: both parts of (12), the second by principal minors, a ratio below 1 whenever A and B are correlated, the bound of (b), and that the sum of the three squares is 2 Tr(P - P^2). %d more at and near the state that reaches it: none passes the bound, and the four at it come within 1e-15. Part (c): the bound for %d of these, and each step of the proof on ten random rational pure states with up to six modes, near and far from a projector P; the least quotient of GM2 and the trace was %.4f' % (k, near, peer, least)
 
 
 # polynomials in four variables: {exponents: coefficient}
+def mixed(a, b, c, size=3, near=1):
+    """the covariance of a random rational pure state in which party A is maximally mixed: pairs that join each operator of A with one of B or C, then a rotation of B and C together"""
+    k, m = 2 * a, 2 * (b + c)
+    order = rnd.sample(range(m), m)
+    W = [[F(0)] * (k + m) for _ in range(k + m)]
+    for i, j in [(i, k + order[i]) for i in range(k)] + [(k + order[i], k + order[i + 1]) for i in range(k, m, 2)]:
+        W[i][j], W[j][i] = F(1), F(-1)
+    S = sc(near, antisymmetric(m, size))
+    Q = mul(add(I(m), S), inv(add(I(m), sc(-1, S))))
+    O = [[Q[i - k][j - k] if min(i, j) >= k else F(int(i == j)) for j in range(k + m)] for i in range(k + m)]
+    return mul(O, W, T(O))
+
+
+def sharp(W, a, b):
+    """each step in the proof of Proposition 4 (c). Returns the trace of P - P^2"""
+    n, half = len(W), F(1, 2)
+    K, (Z, *E) = symmetric(W, a, b)
+    A, B, C = parts(a, b, n)
+    R, one = [*B, *C], I(2 * a)
+    M, Y, S = add(I(n), sc(-half, K)), block(W, A, B), block(W, A, C)
+    P = mul(Y, T(Y))
+    x = add(P, sc(-1, mul(P, P)))
+    assert not any(v for r in block(W, A, A) for v in r) and block(M, A, A) == sc(half, one) and mul(S, T(S)) == add(one, sc(-1, P))
+    f, g = mul(S, block(W, C, B)), mul(Y, block(W, B, C))
+    row = [p + q for p, q in zip(f, g)]
+    assert f == sc(-1, mul(Y, block(W, B, B))) and block(M, A, R) == sc(-half, row) and mul(row, T(row)) == x
+    v = T(Y) + sc(-1, T(S))                                                # a column with two parts
+    noise = [[F(0)] * len(R) for _ in R]
+    for k, q in ((0, block(W, B, C)), (len(B), block(W, C, B))):
+        for i, r in enumerate(mul(q, T(q))):
+            for j, u in enumerate(r):
+                noise[k + i][k + j] = half * u
+    assert mul(T(v), v) == one and add(block(M, R, R), noise) == add(I(len(R)), sc(-half, mul(v, T(v))))
+    d = lambda k: det(block(M, k, k))
+    plus, minus = (det(add(one, sc(F(e, 2), x))) for e in (1, -1))
+    assert det(add(one, sc(-half, P))) * det(add(one, P)) == plus and d(A) * d(R) / det(M) >= 1 / minus and d(B) * d(C) / d(R) >= plus         # I_1 and I_2
+    r4 = (math.prod(E) / Z) ** 2                                           # 4 GM2 is the logarithm of r4
+    assert r4 >= plus / minus >= e_up(tr(x)) and 2 * tr(x) == sum(crossed(W, a, b))
+    return tr(x)
+
+
 def pmul(a, b):
     r = defaultdict(int)
     for m, x in a.items():
@@ -648,6 +835,17 @@ def zero_faces(P):
     return sorted(''.join('xyzw'[i] for i in sorted(s)) for s in ok if s and not any(s < t for t in ok))
 
 
+def ellipsoid(r):
+    """Theorem 5 (c) for rational amplitudes r: the squares of C_AB, C_BC, C_CA, their product, and the same with u and v exchanged"""
+    p = [x * x for x in r]
+    E = quantities(p)[1:]
+    u, v = ([r[j] * r[k] + e * r[0] * r[i] for i, j, k in ((1, 2, 3), (2, 1, 3), (3, 1, 2))] for e in (-1, 1))
+    out = []
+    for x, y in ((u, v), (v, u)):
+        out.append(([4 * x[i] ** 2 * y[j] ** 2 / (E[i] * E[j]) for i, j in ((0, 1), (1, 2), (2, 0))], 8 * math.prod(x) * math.prod(y) / math.prod(E)))
+    return E, out
+
+
 def theorem_5():
     left, right = six()
     assert left == right
@@ -692,7 +890,34 @@ def theorem_5():
         if min(p) >= 0:
             seen, lo = seen + 1, min(lo, -log(ratio(p)) / 2)
     assert lo >= log(4 - 2 * sqrt(2)) / 2 - 1e-12
-    return 'the identity for the lower bound, expanded with integers: %d monomials on each side; the polynomial for the upper bound: %d monomials, every coefficient positive, the smallest %d, and it vanishes exactly in the centres of the faces; in the same chart the first polynomial has positive coefficients too, and it vanishes exactly on the edges and in the centre; %d states with rational amplitudes: Z and the purities equal the contraction of the state vector; the heights of the passes and of the other saddles, and the two facts about g, exactly in numbers x + y times the root of 2; on 2,000 points of the sphere of part (b) the least amount is not below the bound' % (len(left), len(high), min(high.values()), k)
+    # part (c): both sides as polynomials in the roots r0, r1, r2, r3, and the bound for the purities
+    R4 = [lin(*[int(i == k) for k in range(4)]) for i in range(4)]
+    P4 = [pmul(x, x) for x in R4]
+    Z, *E = quantities(P4, pmul, padd, psc)
+    u, v = ([padd(pmul(R4[j], R4[k_]), psc(e, pmul(R4[0], R4[i]))) for i, j, k_ in ((1, 2, 3), (2, 1, 3), (3, 1, 2))] for e in (-1, 1))
+    sq = lambda a: pmul(a, a)
+    many = lambda *a: a[0] if len(a) == 1 else pmul(a[0], many(*a[1:]))
+    s4 = padd(*P4)
+    assert padd(many(*E), *[psc(-4, many(sq(u[i]), sq(v[j]), E[l])) for i, j, l in ((0, 1, 2), (1, 2, 0), (2, 0, 1))], psc(16, many(*u, *v))) == many(s4, s4, Z)
+    assert all(e == padd(*map(sq, P4), sq(a), sq(b)) for e, a, b in zip(E, u, v)) and all(padd(sq(a), sq(b)) == psc(2, padd(pmul(P4[0], P4[i]), pmul(P4[j], P4[l]))) for a, b, (i, j, l) in zip(u, v, ((1, 2, 3), (2, 1, 3), (3, 1, 2))))
+    clouds = 0
+    for r in [(1, 2, 2, 4), (2, 3, 6, 0), (1, 4, 8, 0), (2, 4, 5, 6), (1, 1, 3, 5), (1, 1, 1, 1), (0, 3, 4, 0)]:
+        root = math.isqrt(sum(x * x for x in r))
+        assert root ** 2 == sum(x * x for x in r)
+        r = [F(x, root) for x in r]
+        W = majorana({b: G(x) for b, x in zip(('000', '011', '101', '110'), r)}, 3)
+        K, (Z, *E) = symmetric(W, 1, 1)
+        e, two = ellipsoid(r)
+        assert list(e) == E and all(1 - sum(c) + 2 * m == Z / math.prod(E) and max(c) < 1 for c, m in two)
+        M = add(I(6), sc(F(-1, 2), K))                                     # two triples: the operators of even and of odd number
+        assert not any(M[i][j] for i in range(6) for j in range(6) if (i - j) % 2) and [M[i][i] for i in range(6)] == [e[i // 2] for i in range(6)]
+        found = []
+        for k_ in (0, 1):
+            x, y, z = M[k_][2 + k_], M[2 + k_][4 + k_], M[4 + k_][k_]
+            found.append(([x * x / (e[0] * e[1]), y * y / (e[1] * e[2]), z * z / (e[2] * e[0])], x * y * z / math.prod(e)))
+        assert found in (two, two[::-1])
+        clouds += 1
+    return 'the identity for the lower bound, expanded with integers: %d monomials on each side; the polynomial for the upper bound: %d monomials, every coefficient positive, the smallest %d, and it vanishes exactly in the centres of the faces; in the same chart the first polynomial has positive coefficients too, and it vanishes exactly on the edges and in the centre; %d states with rational amplitudes: Z and the purities equal the contraction of the state vector; the heights of the passes and of the other saddles, and the two facts about g, exactly in numbers x + y times the root of 2; on 2,000 points of the sphere of part (b) the least amount is not below the bound; part (c): both sides of the identity as polynomials in the four roots, and for %d states with rational amplitudes that the six random numbers of Theorem 1 (c) fall into two triples with the two matrices of the text, up to the signs of the numbers' % (len(left), len(high), min(high.values()), k, clouds)
 
 
 # left multiplication by the quaternion units i, j, k on four real numbers: signed permutations of four copies
@@ -945,6 +1170,28 @@ def value(M, a, b):
     return (lu(yA) - q - lu(S)) / 2, squares
 
 
+def logdet(A):
+    """log |det A| in double precision, by elimination with a change of rows"""
+    A, d, n = [r[:] for r in A], 0., len(A)
+    for i in range(n):
+        p = max(range(i, n), key=lambda r: abs(A[r][i]))
+        A[i], A[p] = A[p], A[i]
+        d += math.log(abs(A[i][i]))
+        for r in range(i + 1, n):
+            f = A[r][i] / A[i][i]
+            if f:
+                A[r][i:] = [x - f * y for x, y in zip(A[r][i:], A[i][i:])]
+    return d
+
+
+def three_copies(M, a, b):
+    """two ninths of the left side of (23) in double precision: the upper bound of GM2 from three copies"""
+    P, t = parts(a, b, len(M)), math.sqrt(3)
+    one = lambda k, sgn: [[(i == j) - t * sgn(i) * M[i][j] for j in k] for i in k]
+    left = sum(logdet(one(k, lambda i: 1)) for k in P) - len(M) * math.log(2) - 2 * (logdet(one(range(2 * (a + b)), lambda i: 1 if i < 2 * a else -1)) - 2 * (a + b) * math.log(2))
+    return 2 / 9 * left
+
+
 def critical():
     """the critical Majorana ring with 3m modes, cut into three equal intervals. Conformal field theory: GM2 tends to (c/4) log 2 with c = 1/2"""
     out = []
@@ -952,14 +1199,21 @@ def critical():
         M = [[0. if (j - k) % 2 == 0 else 1 / (3 * m * math.sin(math.pi * (j - k) / (6 * m))) for k in range(6 * m)] for j in range(6 * m)]
         assert max(abs(math.fsum(M[0][k] * M[j][k] for k in range(6 * m)) - (j == 0)) for j in range(6 * m)) < 1e-12          # the state is pure; the ring looks the same from each place
         g, s = value(M, m, m)
-        assert s / 16 <= g <= (8 + 9 * math.log(9 / 8)) / 12 * s
+        assert s / 16 <= g <= BEST * s
         out.append([m, s, g])
+        assert m not in THREE or abs(three_copies(M, m, m) - THREE[m]) < 5e-4
     M = [[F(0) if (j - k) % 2 == 0 else (1 if j > k else -1) * {1: F(2, 3), 3: F(1, 3), 5: F(2, 3)}[abs(j - k)] for k in range(6)] for j in range(6)]          # m = 1 has rational entries
     r, w = steps(M, 1, 1)
     assert w == F(8, 27) and abs(out[0][1] - 8 / 27) < 1e-14 and abs(out[0][2] - .5 * math.log(r)) < 1e-14
     left = [math.log(2) / 8 - g for _, _, g in out]
     assert all(1.96 < p / q < 2 for p, q in zip(left[3:], left[4:])) and abs(2 * out[-1][2] - out[-2][2] - math.log(2) / 8) < 1.1e-5 and out[-1][1] - out[-2][1] < .001
+    limit = 36 * sum(k ** -3 for k in range(1, 10 ** 5)) / math.pi ** 4       # 36 zeta(3) / pi^4
+    gap = [limit - s for _, s, _ in out]
+    assert gap == sorted(gap, reverse=True) and 0 < gap[-1] < 4e-4 and abs(limit - .44425) < 1e-5 and abs(math.log(2) / 8 / limit - .1950) < 1e-4
     return out
+
+
+THREE = {1: .0766, 8: .3194, 64: .6131}                                    # the numbers in the remark after Theorem 9
 
 
 def theorem_8():
@@ -992,9 +1246,9 @@ def theorem_8():
     for m, eps in ((1, 1e-3), (3, 1e-4), (8, 1e-4)):
         W = near_pairs((1 - 2 * eps, eps, eps), m)
         g, s = value(W, m, m)
-        assert abs(s - 32 * m * (1 - 2 * eps) * eps ** 2) < 1e-12 and 2 * m * eps ** 2 * .99 < g < 25 * m * eps ** 2
+        assert abs(s - 32 * m * (1 - 2 * eps) * eps ** 2) < 1e-12 and abs(g / (2 * m * eps ** 2) - 1) < 8 * eps and abs(2 * math.sqrt((1 - 2 * eps) * eps) / (g / m) ** .25 - 2 ** .75) < 4 * eps
         if m < 8:                                                           # the state that the proof constructs is not nearer than the bound of (c)
-            assert construct(W, m, m, m)[1] >= 2 * math.sqrt((1 - 2 * eps) * eps) - 1e-9
+            assert construct(W, m, m, m)[1] >= 2 * math.sqrt((1 - 2 * eps) * eps) * (4 * m) ** .25 - 1e-9
     for m in (4, 10):
         eps = 1 / m
         M, N = near_pairs(((1 - eps) / 2, (1 - eps) / 2, eps), m), near_pairs((.5, .5, 0.), m)
@@ -1005,7 +1259,119 @@ def theorem_8():
     return 'in double precision, on %d random states with up to six modes, near and far from states that are built from pairs: (18), (19), (20), (21) and every other inequality of the proof, and that it ends at a state that is built from pairs; for %d of them the number in (a) is less than 2. The largest distance was %.2f times the fourth root of GM2. Part (b), as Sigma <= 2 |Delta|^2, in fractions on %d states. Part (c) and the example of copies, with up to ten copies of one particle' % (done, small, worst, whole_)
 
 
-TESTS = dict(theorem_1=theorem_1, theorem_2=theorem_2, theorem_3=theorem_3, proposition_4=proposition_4, theorem_5=theorem_5, theorem_6=theorem_6, theorem_7=theorem_7, theorem_8=theorem_8)
+def third_moment(psi, n, b):
+    """Tr of the third power of the fermionic partial transpose, by the definition: the reduced state as a sum of products of Majorana operators of the first n
+    modes, and a factor i for each operator of the last b of them. psi: {bits of all modes: number}"""
+    def act(j, v):
+        m, out = j // 2, defaultdict(lambda: G(0))
+        for k, u in v.items():
+            out[k[:m] + str(1 - int(k[m])) + k[m + 1:]] += u * (-1) ** k[:m].count('1') * (G(0, -1 if k[m] == '1' else 1) if j % 2 else 1)
+        return out
+    R, unit = {}, [G(1), G(0, 1), G(-1), G(0, -1)]
+    for K in subsets(range(2 * n)):
+        if len(K) % 2 == 0:
+            v = psi
+            for j in reversed(K):
+                v = act(j, v)
+            m = sum((x.conj() * v[k] for k, x in psi.items() if k in v), G(0))                                             # the mean of c_K
+            if m:
+                R[K] = m.conj() * unit[sum(j >= 2 * (n - b) for j in K) % 4]
+    swap = lambda K, L: (-1) ** sum(k > l for k in K for l in L)
+    total = G(0)
+    for K, x in R.items():
+        for L, y in R.items():
+            M = tuple(sorted(set(K) ^ set(L)))
+            if M in R:
+                total += x * y * R[M] * (swap(K, L) * swap(M, M))
+    return whole(total) / F(4) ** n
+
+
+def cubes(psi, sizes):
+    """Tr of the third power of the reduced state of each party, and of the ordinary partial transpose of A and B. psi[(x, y, z)]: the contents of the parties"""
+    def power(rho):
+        rows = defaultdict(dict)
+        for (i, j), v in rho.items():
+            if v:
+                rows[i][j] = v
+        return whole(sum((v * w * rho.get((k, i), G(0)) for i in rows for j, v in rows[i].items() for k, w in rows.get(j, {}).items()), G(0)))
+    r = [defaultdict(lambda: G(0)) for _ in range(4)]
+    for (x, y, z), u in psi.items():
+        for (x2, y2, z2), v in psi.items():
+            w = u * v.conj()
+            if (y, z) == (y2, z2):
+                r[0][x, x2] += w
+            if (x, z) == (x2, z2):
+                r[1][y, y2] += w
+            if (x, y) == (x2, y2):
+                r[2][z, z2] += w
+            if z == z2:
+                r[3][(x, y2), (x2, y)] += w
+    return list(map(power, r))
+
+
+def moment(W, a, b):
+    """p3 from the determinant with the root of 3 in the proof of Theorem 9 (a), and the product of the three traces by (24). Checks (22) with its sign, (23) and the first
+    brackets of (25) for the covariance W of a whole pure state. Returns p3, the product, and the sum of the three squares"""
+    n, m = len(W), 2 * (a + b)
+    A, B, C = parts(a, b, n)
+    root, rational = R3(0, 1), lambda v: v if not isinstance(v, R3) else v.x if not v.y else 1 / F(0)
+    tau = [[(1 if i < 2 * a else -1) * v for v in r] for i, r in enumerate(block(W, range(m), range(m)))]
+    p3 = rational(det(add(I(m), sc(-root, tau)))) / F(2) ** m
+    cube = [rational(det(add(I(len(k)), sc(-root, block(W, k, k))))) / F(2) ** len(k) for k in (A, B, C)]
+    K, (Z, *E) = symmetric(W, a, b)
+    N, half = add(I(n), sc(F(-3, 4), K)), sc(F(1, 2), circle(W, a, b)[2])
+    assert det(half) == p3 ** 2 and det(N) == p3 ** 4 and all(det(block(N, k, k)) == c ** 2 for k, c in zip((A, B, C), cube))                # (22), and (24) for the parties
+    parity, whole_ = (pfaffians(X)(tuple(range(n))) for X in (W, half))
+    assert abs(parity) == 1 and parity * whole_ == p3
+    product, squares = math.prod(cube), sum(crossed(W, a, b))
+    assert p3 ** 2 <= product and (product ** 4 * Z ** 9 >= p3 ** 8 * math.prod(E) ** 9)                                # (b), and (23): 9/2 GM2 = 9/4 log(E_A E_B E_C / Z)
+    Q, own = K, [block(K, k, k) for k in (A, B, C)]
+    R = own
+    for k in (2, 3, 4):                                                     # the brackets of (25)
+        Q, R = mul(Q, K), [mul(x, y) for x, y in zip(R, own)]
+        bracket = tr(Q) - sum(map(tr, R))
+        assert bracket >= 0 and (k > 2 or bracket == 2 * squares)
+    return p3, product, squares
+
+
+def theorem_9():
+    k = 0
+    for (a, b, c), N in [((1, 1, 1), 1), ((1, 1, 1), 2), ((2, 1, 1), 2), ((1, 2, 1), 2), ((1, 1, 2), 1), ((1, 2, 1), 3)]:                # from the definition: Slater determinants
+        psi = slater([r[:N] for r in unitary(a + b + c)], a, b, c)
+        flat = {x + y + z: v for (x, y, z), v in psi.items()}
+        W = majorana(flat, a + b + c)
+        p3, product, _ = moment(W, a, b)
+        assert third_moment(flat, a + b, b) == p3 and math.prod(cubes(psi, (a, b, c))[:3]) == product
+        k += 1
+    t = 0
+    for r in [(1, 2, 2, 4), (2, 3, 6, 0), (2, 4, 5, 6), (1, 1, 3, 5), (1, 1, 1, 1), (0, 3, 4, 0), (4, 4, 7, 0)]:                         # part (c): three single modes
+        root = math.isqrt(sum(x * x for x in r))
+        r = [F(x, root) for x in r]
+        psi = {b: G(x) for b, x in zip(('000', '011', '101', '110'), r) if x}
+        p3, product, w = moment(majorana(psi, 3), 1, 1)
+        assert third_moment(psi, 2, 1) == p3 == (3 * sum(x ** 4 for x in r) - 1) / 2 and (p3 ** 2 == product) == (w == 0)
+        t += 1
+    z = 0
+    for (a, b, c), pairs in PAIRS:                                        # equality
+        if a + b + c < 5:
+            p3, product, w = moment(built(pairs, (a, b, c)), a, b)
+            assert p3 ** 2 == product and w == 0
+            z += 1
+    g = 0
+    for (a, b, c), size, near in [((1, 1, 1), 3, F(1)), ((1, 1, 1), 6, F(1)), ((1, 1, 1), 3, F(1, 400)), ((1, 2, 1), 3, F(1)), ((2, 1, 1), 6, F(1)), ((1, 1, 2), 3, F(1)), ((1, 1, 3), 3, F(1)), ((2, 2, 1), 3, F(1))]:
+        W = pure(a + b + c, size, near)
+        p3, product, w = moment(W, a, b)
+        assert w > 0 and product > p3 ** 2
+        if near < 1:                                                        # the numbers 9/2 and 9/32 are the best ones: for weak correlations all three parts are equal
+            assert 1 < float((product / p3 ** 2 - 1) / w) * 32 / 9 < 1 + 1e-3
+        g += 1
+    w3 = {('0', '1', '1'): G(1), ('1', '0', '1'): G(1), ('1', '1', '0'): G(1)}                                           # three times the norm of the state of Theorem 3 (b)
+    *own, spins = [v / 27 for v in cubes(w3, (1, 1, 1))]
+    assert spins == F(2, 9) and own == [F(1, 3)] * 3 and spins ** 2 > math.prod(own) and third_moment({''.join(x): v for x, v in w3.items()}, 2, 1) == 0
+    return 'from the definition, with the state vector: the third moment and the three traces for %d random rational Slater determinants with up to four modes, and for %d states of three single modes with the closed form of part (c); on these, on %d random rational pure states and on %d states that are built from pairs: the three formulas in (22), the first one with its sign, (24) for the parties, the inequality (23) in whole powers, and the first three brackets of (25); equality exactly where the three products are 0. That for spins the third moment is 2/9 in the state of Theorem 3 (b)' % (k, t, g, z)
+
+
+TESTS = dict(theorem_1=theorem_1, theorem_2=theorem_2, theorem_3=theorem_3, proposition_4=proposition_4, theorem_5=theorem_5, theorem_6=theorem_6, theorem_7=theorem_7, theorem_8=theorem_8, theorem_9=theorem_9)
 
 
 def main():

@@ -176,7 +176,7 @@ window.PROBES = {
   papers() {
     const V = atlasView, A = Atlas, G = V.Grid, R = 62, rnd = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })(), out = {};
     const pts = Array.from({ length: 400 }, () => { const e = [0, 1, 2, 3].map(() => -Math.log(1 - rnd())), t = e.reduce((a, b) => a + b, 0); return e.map((v) => v / t); });
-    out.same = Math.max(...pts.map((p) => Math.abs(A.gm(p).v - V.GM(...A.gmPlace(p))))); out.chain = this.chain(3000);
+    out.same = Math.max(...pts.map((p) => Math.abs(A.gm(p).v - V.GM(...A.gmPlace(p))))); out.cloud = this.cloud(3000); out.box = this.box();
     out.slope = Math.max(...pts.map((p) => { const v = A.gmPlace(p).map((x) => x * 0.9), g = V.SLOPE(...v), e = 1e-5; return Math.max(...[0, 1, 2].map((k) => { const a = v.slice(), b = v.slice(); a[k] += e; b[k] -= e; return Math.abs((V.GM(...a) - V.GM(...b)) / (2 * e) - g[k]); })); }));
     const levels = [0.03, 0.06, 0.086, 0.12, 0.2];
     out.off = 0; out.pieces = []; out.euler = [];
@@ -201,29 +201,33 @@ window.PROBES = {
   },
   results() {
     const A = Atlas, all = [...document.querySelectorAll('#body a[href]')], inside = all.map((a) => a.getAttribute('href')).filter((x) => x.startsWith('#'));
-    return { ...atlasCounts(), dead: inside.filter((x) => !document.getElementById(x.slice(1))), records: [...document.querySelectorAll('.rid')].map((b) => b.textContent).filter((i) => !ATLAS.claims.records[i]), links: [...new Set(all.map((a) => a.getAttribute('href')).filter((x) => !x.startsWith('#') && !x.startsWith('http')))], review: document.querySelectorAll('.side').length, none: [...document.querySelectorAll('.stat:not(.Definition) .side')].filter((e) => /Review by a human expertNone yet/.test(e.textContent)).length, tested: [...document.querySelectorAll('.stat:not(.Definition) .side')].filter((e) => !/No test/.test(e.textContent)).length, picture: this.centres(), bar: this.bar() };
+    return { ...atlasCounts(), dead: inside.filter((x) => !document.getElementById(x.slice(1))), records: [...document.querySelectorAll('.rid')].map((b) => b.textContent).filter((i) => !ATLAS.claims.records[i]), links: [...new Set(all.map((a) => a.getAttribute('href')).filter((x) => !x.startsWith('#') && !x.startsWith('http')))], review: document.querySelectorAll('.side').length, none: [...document.querySelectorAll('.stat:not(.Definition) .side')].filter((e) => /Review by a human expertNone yet/.test(e.textContent)).length, tested: [...document.querySelectorAll('.stat:not(.Definition) .side')].filter((e) => !/No test/.test(e.textContent)).length, boxes: this.boxes() };
   },
-  /* the picture of the proof: at many random places no part of the bar is negative, the amount is not below the bound of Theorem 2 and not above that of Theorem 3, and it is zero in the two cases that the page names */
-  chain(n) {
-    let s = 7, worst = 9, zero = 0, most = 0, low = 9, off = 0; const r = () => ((s = (s * 48271) % 2147483647) / 2147483647), run = Atlas.gmChain;
-    for (let i = 0; i < n; i++) { const a = r(), b = r(), P = [[2 * r() - 1, a], [2 * r() - 1, (1 - a) * b], [2 * r() - 1, (1 - a) * (1 - b)]].map(([u, p]) => ({ u, p })), c = run(P), u = 2 * r() - 1; worst = Math.min(worst, ...c.parts); off = Math.max(off, Math.abs(c.parts[0] + c.parts[1] + c.parts[2] - c.amount)); low = Math.min(low, c.amount - c.floor); most = Math.max(most, c.amount); for (const z of [run(P.map((q) => ({ u, p: q.p }))), run(P.map((q, k) => ({ u: k ? 1 : -1, p: q.p })))]) zero = Math.max(zero, Math.abs(z.amount), Math.abs(z.floor)); }
-    return { n, worst, zero, most, low, off, top: run([{ u: 1 / 3, p: 0.5 }, { u: -1, p: 0.5 }]).amount, bound: Atlas.GM_TOP };
-  },
-  /* the bar of Figure 1: for each part its value, and its drawn length on the scale; and the same for the bound below it */
-  bar() {
-    const s = document.querySelector('figure[data-figure="1"] svg'); if (!s) return null;
-    const g = s.querySelector('[data-part]').parentNode, ax = g.querySelector('path').getAttribute('d').match(/-?[\d.]+/g).map(Number), k = (ax[2] - ax[0]) / Atlas.GM_TOP, x = +g.querySelector('[data-floor]').getAttribute('d').match(/[\d.]+/)[0];
-    return { parts: [...g.querySelectorAll('[data-part]')].map((e) => [+e.dataset.v, +e.getAttribute('width') / k, (+e.getAttribute('x') - ax[0]) / k]), floor: [+g.querySelector('[data-floor]').dataset.floor, (x - ax[0]) / k] };
-  },
-  /* Figure 1 of the second paper, measured: the length of each black line on the scale of the panel, and how far its end is from the centre of mass of the grey points */
-  centres() {
-    const s = document.querySelector('figure[data-figure="1"] svg'); if (!s) return null;
-    const num = (e) => e.getAttribute('d').match(/-?[\d.]+/g).map(Number), ax = num(s.querySelector('path')), k = (ax[2] - ax[0]) / 1.06, out = {};
-    for (const e of s.querySelectorAll('[data-length]')) {
-      const [x0, y0, x, y] = num(e), p = [...s.querySelectorAll(`[data-point="${e.dataset.length}"]`)].map((c) => ['cx', 'cy', 'r'].map((a) => +c.getAttribute(a))), w = p.reduce((t, q) => t + q[2] ** 2, 0), m = [0, 1].map((i) => p.reduce((t, q) => t + q[i] * q[2] ** 2, 0) / w);
-      out[e.dataset.length] = [Math.hypot(x - x0, y - y0) / k, Math.hypot(m[0] - x, m[1] - y) / k, p.length];
+  /* Theorem 5 (c) and Theorem 9 at many random states of three single modes: with s = 1 the ellipsoid gives GM2, with s = 3/2 the third moment; the value divided by s * s does not fall
+     while s grows, and it is never below one sixteenth of the sum */
+  cloud(n) {
+    let s = 7; const A = Atlas, r = () => ((s = (s * 48271) % 2147483647) / 2147483647), out = { n, gm: 0, three: 0, fall: 0, low: 9, thin: 9, off: 0, side: 0 };
+    for (let i = 0; i < n; i++) {
+      const w = [r(), r(), r(), r()].map((v) => -Math.log(1 - v * 0.999999)), t = w.reduce((a, b) => a + b, 0), p = w.map((v) => v / t), sum = A.gmSum(p), one = A.gmCloud(p, 1);
+      out.gm = Math.max(out.gm, Math.abs(one.v - A.gm(p).v));
+      const p3 = (3 * p.reduce((a, v) => a + v * v, 0) - 1) / 2, cubes = [1, 2, 3].map((k) => (p[0] + p[k]) ** 3 + (1 - p[0] - p[k]) ** 3).reduce((a, v) => a * v, 1), three = A.gmCloud(p, 1.5); out.three = Math.max(out.three, Math.abs(three.det - (p3 * p3) / cubes));
+      let last = 0; for (const q of [0.2, 0.5, 0.8, 1, 1.2, 1.45]) { const m = A.gmCloud(p, q), v = m.v / (q * q), E = A.eig3(m.C); out.fall = Math.max(out.fall, last - v); last = v; out.low = Math.min(out.low, m.v - (q * q * sum) / 16); out.thin = Math.min(out.thin, ...E.l); out.off = Math.max(out.off, Math.abs(E.l[0] * E.l[1] * E.l[2] - m.det), ...[0, 1, 2].flatMap((a) => [0, 1, 2].map((b) => Math.abs([0, 1, 2].reduce((t2, k) => t2 + E.V[a][k] * E.l[k] * E.V[b][k], 0) - m.C[a][b])))); }
     }
     return out;
+  },
+  /* the exhibit itself, for some states and some s: the matrix of the solid times its transpose is C, each dot lies on its side at the place that C says, and the two steps are as long as the correlations */
+  box() {
+    const V = atlasView, A = Atlas, R = 62, out = { shape: 0, dots: 0, steps: 0, n: 0 }, keep = [V.S.p, V.S.name, V.S.s], o = [0, 2, 1], at = (c, i) => { const m = c.mesh.instanceMatrix.array, k = i * 16; return { p: [m[k + 12], m[k + 13], m[k + 14]], len: Math.hypot(m[k + 4], m[k + 5], m[k + 6]) }; };
+    for (const p of [[0.5, 0.5, 0, 0], [0, 1 / 3, 1 / 3, 1 / 3], [0.5, 0.25, 0.1875, 0.0625], [0.1, 0.2, 0.3, 0.4], [0.7, 0.1, 0.15, 0.05]]) for (const s of [0.25, 1, 1.35]) {
+      V.S.p = p; V.S.s = s; V.placeBox(); const C = A.gmCloud(p, s).C, e = V.box.solid.matrix.elements, L = (i, j) => e[j * 4 + i]; out.n++;
+      for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) out.shape = Math.max(out.shape, Math.abs([0, 1, 2].reduce((t, k) => t + L(i, k) * L(j, k), 0) - C[o[i]][o[j]]));
+      for (let i = 0; i < 3; i++) for (const x of [-1, 1]) { const n = 2 * i + (x + 1) / 2, q = at(V.box.dots, n).p, [j, k] = [0, 1, 2].filter((z) => z !== i); out.dots = Math.max(out.dots, ...[0, 1, 2].map((z) => Math.abs(q[o[z]] / R - x * C[i][z]))); [[0, j], [1, k]].forEach(([w, z]) => { out.steps = Math.max(out.steps, Math.abs(at(V.box.steps, 2 * n + w).len / R - Math.abs(C[i][z]))); }); }
+    }
+    [V.S.p, V.S.name, V.S.s] = keep; if (V.S.id === 'box') V.placeBox(); return out;
+  },
+  /* Figure 1 of the second paper, measured on the page: for each box the outline of the ellipsoid, the radius of the ball and the three dots, all in units of the ball */
+  boxes() {
+    return [...document.querySelectorAll('figure[data-figure="1"] [data-box]')].map((g) => { const e = g.querySelector('[data-solid]'), b = +g.querySelector('[data-ball]').getAttribute('r'), n = (k) => +e.getAttribute(k); return { c: e.dataset.solid.split(',').map(Number), rx: n('rx') / b, ry: n('ry') / b, turn: -parseFloat(e.getAttribute('transform').slice(7)), dots: [...g.querySelectorAll('[data-touch]')].map((d) => [(+d.getAttribute('cx') - n('cx')) / b, (n('cy') - +d.getAttribute('cy')) / b]) }; });
   },
   shares() {
     const V = atlasView, X = ATLAS.shares, A = Atlas, st = V.stage, out = { cases: {}, ask: 0, linear: 0, beads: [], solid: [], look: [], charts: {} }, near = (a, b) => Math.max(...a.map((v, i) => Math.abs(v - b[i])));

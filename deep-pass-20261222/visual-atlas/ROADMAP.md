@@ -13,7 +13,9 @@ Agent-written. Most valuable first. New data from the deep pass always comes bef
 | 7 | Shares in the simplex: orders that even out, orders that end anywhere, limit sets | done |
 | 8 | Results for specialists: statements, proofs, tests, Lean, referees | done, first version |
 | 9 | The three papers of December and the new theorem, with GAUSSIAN.md | done |
-| 9a | Sharp bounds for free fermions with any number of modes, in the paper and on the pages | done; Lean proofs of both are being tried |
+| 9a | Sharp bounds for free fermions with any number of modes, in the paper and on the pages | done, and in Lean |
+| 9c | One identity behind the bounds, and the ball in a box | done |
+| 9d | The same for any number of parties. The formula is tested by brute force for four parties. Then the short proof in Lean | next |
 | 9b | The open points of REVIEW.md: phone and keyboard, the sign switch | |
 | 10 | A data dictionary, a manifest, and a way to do all of it again from one command: `python3 tools/build.py`, then `python3 tools/check.py` | done |
 | 11 | Every record on one map: how alike the quotes are, and who had read whom | done |
