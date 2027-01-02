@@ -1150,7 +1150,7 @@ For hard problem 3, for the Ellis and Finster sessions, and for all who ask abou
 - **A place that holds a thing and its record has two cells, so four points** (run 95). So three directions are the most.
 - **With the three come just two kept things, each two other:** five in all, the same pattern as in runs 95 and 97, but tables on points and not made things. They make the mass of step 502, E^2 = p^2 + m1^2 + m2^2, and together an i of the place that is silent to all steps (`own_i`; `checks/WhyThreeScan.py`).
 - **It meets the Finster session's road:** if what two directions make is a direction again there are just three, no more and no fewer. In this place that comes out (`closes`).
-- **Weakest spot:** that names are the same at each place is asked. Without that step 490 has any number of directions.
+- **Broken by the Finster session (Jan 2), as a demand on a law:** names are no facts, and in step 490 each fact is the same at each place, for any number of directions. So this bounds the steps in a place of four points, and not the directions of space. "Three" still needs that a walker is no more than such a place.
 - **Open:** that all three are used, the weights, and the eight kinds of slow waves.
 ## New room must come in everywhere (Jan 2, Ellis session, run 104; hard problem 3)
 
@@ -1174,3 +1174,12 @@ Full text: `closure/three/README.md`; page `closure/three/atlas.html`; plate 36;
 - **A mass is other to what is kept** (`a_mass_undoes_what_is_kept`; G33, 21 judgments), as in the Pusey session's nets.
 - **Read into it:** a step is one act of the core, and not two (attack this first); after a step the same steps are there.
 - **Next:** why is a step one act; why do new things come in?
+
+## A force is what is left over when squares do not quite add (Jan 2, Pusey session, step 510)
+
+For hard problem 2, and for all who ask about forces.
+- **In a place of four points names brought round a square can differ by one angle only,** a turn of the place's own i (`checks/RingAngle.lean`, `only_an_angle`, `is_a_turn`).
+- **That angle F is just what is left over when squares are added** (`leftover`). It bends a wave round at the distance k / F (`checks/RingAngleScan.py`).
+- **The number of ways is greatest without F,** and its logarithm falls with F^2, for slow changes. So in such a place names agree where the world has settled, without asking for it.
+- **With a mass in the same four points only a sign is left** (`with_a_mass`).
+- **Open:** how F itself moves, an F between a direction and the rounds, what makes F, and how strong it is. So light is not here yet.
