@@ -1,0 +1,176 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk • Escaping supports</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eeeee8;color:#133445;font:16px Arial,sans-serif}main{max-width:1440px;margin:auto;padding:26px 36px 14px}.top,footer,.bar,nav,.kv{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,.sub,footer,button,.bar,.tag{font:600 11px/1.4 'DejaVu Sans Mono',monospace;letter-spacing:.6px;text-transform:uppercase}
+.top{padding-bottom:17px;border-bottom:1px solid #b3c6c3}header strong,.t{color:#007a78}.warn{color:#9d4c16}nav{justify-content:start;gap:6px;flex-wrap:wrap;margin:14px 0 22px}button{padding:9px 9px;background:transparent;border:1px solid #b9c8c4;border-radius:3px;color:#345059;cursor:pointer}
+button[aria-pressed=true]{background:#203059;color:white;border-color:#203059}
+h1{font:normal 42px/1.08 Georgia,serif;margin:0 0 12px;letter-spacing:-1px}
+h2{font:normal 26px/1.15 Georgia,serif;margin:10px 0 17px}
+.grid{display:grid;grid-template-columns: minmax(0,2.02fr) minmax(328px,1fr);gap:17px}
+figure,aside{margin:0;border-radius:5px;background:#151e38;overflow:hidden}aside{background:#fbfbf5;padding:23px 25px;display:flex;flex-direction:column;justify-content:space-between}figure{display:flex;flex-direction:column;justify-content:center}
+canvas{width:100%;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}.bar{background:#202c50;color:#dce8e6;padding:13px 20px;flex-wrap:wrap}
+input{flex:1;min-width:95px;accent-color:#62ddc9}.kv{border-top:1px solid #d8e1db;padding:11px 0;font-size:15px}.kv b{font:600 17px 'DejaVu Sans Mono',monospace;white-space:nowrap}.note{font:16px/1.46 Arial;color:#355465;margin:13px 0}.tag{color:#05716a}.sub{color:#6a797b}.caption{font:15px/1.4 Arial;margin:0 0 20px;color:#365864}footer{margin:16px 0 0;color:#486469;font-size:11px;letter-spacing:.25px}#read{font-size:14px;color:#135752;background:#e4f0e9;border-left:3px solid #168675;line-height:1.45;padding:12px}#reset{color:#d8efee;border-color:#58828a;padding:5px 9px}
+@media(max-width:920px){main{padding:14px}.grid{grid-template-columns:1fr}h1{font-size:33px}footer{flex-wrap:wrap}button{padding:7px 9px}aside{padding:16px}.sub{font-size:11px}}
+@media(max-width:470px){.kv b{font-size:14px}.kv{font-size:14px}.top{font-size:10px}.bar label{width:100%}.bar{padding:11px 14px;gap:8px}nav{gap:4px}nav button{font-size:10px}footer{font-size:10px}.note{font-size:15px}output{font-size:11px}}
+</style>
+<main><header class="top"><div><strong>OBELISK</strong> &nbsp; / &nbsp; Variational geometry &nbsp; 34</div><div id="seq"></div></header>
+<nav aria-label="Research plates"></nav><h1></h1><p class="caption"></p><div class="grid"><figure>
+<canvas width="1720" tabindex="0" height="990" aria-label="Scientific figure. In three-dimensional views drag to rotate."></canvas>
+<div class="bar"><label for="range"></label><input id="range" type="range"><output></output><button id="reset">Reset</button></div>
+</figure><aside><div><div class="tag"></div><h2></h2><div id="stats"></div><div class="note"></div></div><div id="read" aria-live="polite"></div></aside></div>
+<footer><span id="source"></span><span>Display values rounded &nbsp; / &nbsp; Exact proof in the cited report</span></footer></main>
+<script>
+const D={"cells":[[[53,32,54],[60,48,72],94060528],[[49,8,18],[53,16,36],94077738],[[49,16,27],[53,24,36],94086887],[[53,16,54],[60,32,72],94106017],[[53,24,36],[56,32,54],94112010],[[39,0,0],[46,16,18],94175332],[[51,16,36],[53,24,45],94227056],[[49,16,45],[53,24,54],94255073],[[46,16,18],[49,24,36],94255159],[[49,16,36],[51,24,45],94264326],[[32,64,0],[60,128,72],94274276],[[60,0,0],[88,64,144],94354145],[[46,8,18],[49,16,36],94370775],[[53,16,18],[60,24,36],94435831],[[53,16,36],[56,24,54],94455457],[[46,16,54],[53,32,72],94489465],[[49,24,45],[53,32,54],94509657],[[49,8,36],[53,16,54],94609059],[[53,32,36],[60,48,54],94708961],[[46,0,0],[53,16,18],94767959],[[46,16,36],[49,24,54],94767961],[[46,32,72],[60,64,144],94783368],[[39,0,18],[46,16,36],94994318],[[53,0,0],[60,16,18],95018695],[[32,0,0],[39,16,36],95066074],[[32,16,36],[46,32,72],95086118],[[46,32,0],[60,64,36],95188659],[[49,24,36],[53,32,45],95253218],[[53,0,18],[60,16,36],95263502],[[39,16,18],[46,32,36],95273042],[[46,32,36],[53,48,72],95448776],[[46,8,36],[49,16,54],95451867],[[46,0,18],[53,8,36],95973984],[[53,0,36],[60,16,72],95974094],[[46,24,18],[53,32,36],96022860],[[56,24,36],[60,32,54],96136608],[[53,24,18],[60,32,36],96300960],[[49,16,18],[53,24,27],96521956],[[46,48,36],[60,64,72],96730626],[[32,64,72],[60,128,144],96963417],[[56,16,36],[60,24,54],97112418],[[60,64,0],[88,128,144],97590748],[[46,16,0],[53,32,18],97939575],[[32,0,36],[46,16,72],98456878],[[32,32,0],[46,64,72],98753156],[[46,24,36],[49,32,54],99365810],[[39,16,0],[46,32,18],99380702],[[53,16,0],[60,32,18],100670934],[[46,0,36],[53,8,54],101204431],[[32,0,72],[60,32,144],102150297],[[32,16,0],[39,32,36],107908141],[[46,0,54],[53,16,72],119218186],[[32,0,144],[88,128,288],119688020],[[32,32,72],[46,64,144],183279091]],"samples":[[2.2,2.18630654,0.08806250304896733,0.7554350125632348,0.08337742516987778,0.722078429265559,0.1945441455645633,0.9307356071809011,1.116315370180741],[2.25,2.18630654,0.0981714631190188,0.7366040006857867,0.0815305247161599,0.7127877987377265,0.2056816765461136,0.9309551640990156,1.150083413682041],[2.3,2.18630654,0.1078528846282338,0.7197287665282643,0.07976215868946122,0.7039299227278805,0.2163079185826583,0.9314678525253108,1.18456627371719],[2.35,2.18630654,0.11713597744488,0.7045154488276528,0.07806457481386223,0.6954934377022766,0.2264419874838611,0.9322309833360722,1.21841228105937],[2.4,2.18630654,0.1260471936506543,0.6907265055973253,0.07643117392868146,0.6874637301607178,0.2361050959106008,0.9332089561909028,1.251591868140412],[2.45,2.18630654,0.1346105603210287,0.6781678134918826,0.07485629233029724,0.6798241819276382,0.2453195257420646,0.934371869724594,1.284079457188866],[2.5,2.18630654,0.1428479633976803,0.6666791612654585,0.0733350325485642,0.6725570696010968,0.254107897850339,0.9356944456727243,1.315853379898546],[2.55,2.18630654,0.150779391116867,0.6561271387425773,0.07186313033115473,0.6656442084062911,0.2624926612625542,0.937155187154526,1.34689554381513],[2.6,2.18630654,0.1584231437763566,0.6463997450450196,0.07043684902801715,0.6590674074147048,0.270495743557278,0.938735713717162,1.377191008454864],[2.625,2.18630654,0.1621424444460395,0.641815099151794,0.06973977160204776,0.6558994232013019,0.2743608051966504,0.9395658719774665,1.39205481398945],[2.635,2.18630654,0.1636116528047292,0.640029902138271,0.06946381711818148,0.6546540080112013,0.2758821748706172,0.9399048060598825,1.397946905176424],[2.637,2.18630654,0.1639042433795502,0.6396761041148971,0.06940882001141976,0.6544063977759161,0.2761847822126641,0.939973047885319,1.399121647844465],[2.6377,2.18630654,0.1640065520436165,0.6395525275622739,0.06938958619369172,0.6543198496242244,0.2762905641820839,0.9399969679319634,1.399532518022839],[2.63778,2.18630654,0.1640182412290852,0.6395384128547236,0.06938738854327799,0.6543099622139482,0.2763026492427738,0.9399997028175597,1.399579465045955],[2.6377886926,2.18630654,0.1640195113068194,0.6395368792887081,0.06938714975825579,0.6543088879196894,0.2763039623220548,0.9399999999977868,1.399584566073888],[2.63779,2.18630654,0.1640197023306492,0.639536648636308,0.06938711384418779,0.6543087263425569,0.2763041598132553,0.9400000446950638,1.399585333285826],[2.638,2.18630654,0.1640503830706366,0.6394996062096032,0.06938134553343198,0.6542827758608717,0.2763358786056963,0.9400072249850442,1.399708559237963],[2.64,2.18630654,0.16434235186472,0.6391474095205048,0.0693264446151184,0.6540358977473216,0.27663765763756,0.9400756910341227,1.400881461769752],[2.65,2.18630654,0.1657960153179113,0.6374022496142963,0.06905289494540016,0.6528087858015653,0.2781383192530345,0.9404202312954173,1.406727550180534],[2.7,2.18630654,0.1729134511795112,0.6290539788627255,0.06770834891608812,0.6468509869926083,0.2854406640913035,0.9421951062021063,1.435495252820796],[2.8,2.18630654,0.1864378646250609,0.614038101973364,0.06512735235181914,0.6357718345492732,0.2991008130989076,0.9459701885305042,1.490693850500974],[2.9,2.18630654,0.1990978052119201,0.600904234276709,0.06267611083985229,0.6257056336570851,0.3116182555030626,0.9499834742555329,1.54274076666455],[3.0,2.18630654,0.2109803614455679,0.5893130061913947,0.06034017448847983,0.6165408861726603,0.3231189393388599,0.9541755261898995,1.591607910716917]]};
+const $=s=>document.querySelector(s),cv=$('canvas'),core=document.createElement('canvas'),c=core.getContext('2d'),R=$('input'),m=Math;
+const W='#ebf4ed',T='#64dfd5',O='#ffbf81',P='#a2c7ff',G='#93b1ba',B='#151e38',L='#364369',S='#ef8f92';
+core.width=1720;core.height=990;
+let ix=0,yaw,pitch,drag,at;
+const tabs=[
+["01   Hinge cells","Cubic moments control an entire radial band","Move through determinant loss d. Each region shows the certified price floor for exact angular moments on that box, including conservative boxes beyond the realizable set.","d  /  determinant loss",0,287,58,"229   /   Variable radii","The same angular law", "In a common five-dimensional Clifford frame, the radius may depend on the direction. Its ratio to √3 must lie from 0.996 to 1.004. Tested moments are the first three directional powers.","The chart uses exact spherical moments. With moment errors up to 0.00001, the certified lower bound remains 0.9401 against every admissible probe. The tails use separate analytic bounds.","SPECTRAL BOXES    /    B = √3 |v|   ·   S = BIVECTOR SQUARE"],
+["02   Compression","Comparing the two bounds on compression error","At N sites the earlier error bound is 2,080 N⁻⁵ᐟ⁴. The bound for active laws is 4 × 10²⁰ N⁻⁹ᐟ⁷ for N ≥ 10⁶⁰. Change N to compare them.","Exponent k  /  N = 10ᵏ",60,840,620,"230   /   All active supports","Two angular scales","The spectral break separates one line from a triple here. Three coarse complex rotations and two fine ones cost fourteen real powers of r. The last rotation stays free.","These are upper bounds. The crossover near 10⁴⁸⁴ sites compares guarantees only. It gives neither a practical site count nor a sign decision.","BLOCK ELIMINATION    /    ONE LINE AND THREE LINES"],
+["03   Seventeen sites","A cheap probe can coexist with an expensive population","Choose a certified squared radius a and drag the projection. Node area represents mass. The heatmap uses every ordered pair in the full five-dimensional design.","a  /  squared radius",0,22,14,"231   /   Three latitudes","One draw or two","One pole and two groups of eight directions form a weighted spherical 3-design. The probe lies on its pole axis at squared radius 2.18630654. Matrix cells show the weighted contributions to the iid price.","The cutoff for universal insertion by exact designs lies above 2.6377886926 and at most 2.64. A cheaper cross price alone cannot refute the iid inequality.","FIVE COORDINATES    /    LINEAR PROJECTION TO THREE"]
+
+];
+function text(x,y,t,n=15,col=W,a='left',wt='400'){c.fillStyle=col;c.font=wt+' '+n+'px Arial';c.textAlign=a;c.fillText(t,x,y)}
+function line(p,q,col=L,w=1,d=[]){c.beginPath();c.setLineDash(d);c.moveTo(...p);c.lineTo(...q);c.strokeStyle=col;c.lineWidth=w;c.stroke();c.setLineDash([])}
+function poly(v,col,s,w=1){c.beginPath();v.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath();if(col){c.fillStyle=col;c.fill()}if(s){c.strokeStyle=s;c.lineWidth=w;c.stroke()}}
+function dot(p,r,col){let [x,y]=p;let g=c.createRadialGradient(x-r*.28,y-r*.36,0,x,y,r);g.addColorStop(0,W);g.addColorStop(.38,col);g.addColorStop(1,col+'a0');c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill();c.strokeStyle=B;c.lineWidth=1;c.stroke()}
+function tr([x,y,z],s=205,a=425,b=245){let u=x*m.cos(yaw)-y*m.sin(yaw),v=x*m.sin(yaw)+y*m.cos(yaw);return[a+s*u,b+s*(v*m.sin(pitch)-z*m.cos(pitch)),v*m.cos(pitch)+z*m.sin(pitch)]}
+function stats(rows){$('#stats').innerHTML=rows.map(([k,v])=>'<div class="kv"><span>'+k+'</span><b>'+v+'</b></div>').join('')}
+function init(i){
+ ix=i;drag=null;let [name,title,desc,lab,mn,mx,val,tag,h,no,re]=tabs[i];yaw=-1.24;pitch=.46;
+ $('h1').textContent=title;$('.caption').textContent=desc;$('.tag').textContent=tag;$('h2').textContent=h;$('.note').textContent=no;$('#read').textContent=re;$('#source').textContent='Source  /  Report '+tag.split('   ')[0]+'   •   3393feae0a → escape34';$('#seq').textContent='Plate  '+(268+i)+'  /  270';
+ document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));cv.setAttribute('aria-label',desc+([2].includes(i)?' Drag or use arrow keys to rotate.':''));R.step=1;R.min=mn;R.max=mx;R.value=val;$('label').textContent=lab;draw()
+}
+function draw(){
+ c.setTransform(2,0,0,2,0,0);c.fillStyle=B;c.fillRect(0,0,860,495);
+const t=+R.value;$('output').textContent=t;
+text(24,32,tabs[ix][11],15,G,'left','bold');
+text(833,32,[2].includes(ix)?'DRAG TO ROTATE':'OBELISK    •    34',14,G,'right');
+const f=(x,n=4)=>x.toFixed(n),r=(n)=>Array.from({length:n},(_,i)=>i),curve=(u,a,b,col,d=[],w=3)=>{let p=u(a);for(let j=1;j<=240;j++){let q=u(a+(b-a)*j/240);line(p,q,col,w,d);p=q}};
+function rect(x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h)}
+cv.style.cursor=[2].includes(ix)?"grab":"auto";cv.style.touchAction=[2].includes(ix)?"none":"auto";
+if(ix===0){
+ const d=(t+.5)/16,cut=D.cells.filter(([lo,hi])=>lo[2]<=t&&t<hi[2]),lo=cut[0][0],hi=cut[0][1],floor=cut[0][2]/1e8;
+ $('output').textContent=f(d,5);
+ const x=a=>62+(a-32)*380/56,y=a=>402-a*314/128;
+ const cl=v=>{const u=m.min(1,m.max(0,(m.log10(v/1e8-.94)+3.3)/3.3)),p=[1.1*u,1-u];return 'rgb('+[0,1,2].map(i=>m.round([68,202,195][i]*p[0]+[245,147,74][i]*p[1])).join(',')+')'};
+ text(62,67,'Selected slice',17,W,'left','bold');text(503,67,'Floor minus 0.94  /  all 54 boxes',17,W,'left','bold');
+ for(let [a,b,v] of cut){
+   rect(x(a[0]),y(b[1]),x(b[0])-x(a[0]),y(a[1])-y(b[1]),cl(v));
+   c.strokeStyle=B;c.lineWidth=1;c.strokeRect(x(a[0]),y(b[1]),x(b[0])-x(a[0]),y(a[1])-y(b[1]));
+ }
+ const box=(col,p,w)=>{c.strokeStyle=col;c.lineWidth=w;c.strokeRect(x(lo[0])+p,y(hi[1])+p,x(hi[0])-x(lo[0])-2*p,y(lo[1])-y(hi[1])-2*p)};
+ box(B,0,4);box(W,1,2);
+ for(let i of r(8))text(x(32+8*i),426,(2+i*.5).toString(),14,G,'center');
+ for(let i of r(5))text(48,y(32*i)+5,(i*2).toString(),14,G,'right');
+ text(247,455,'B  /  vector coordinate',15,W,'center');text(26,245,'S',16,W,'center');
+ const xx=j=>536+j*5.55,yy=h=>91-h*94;
+ for(let j=0;j<=3;j++){line([534,yy(-j)],[835,yy(-j)]);text(527,yy(-j)+5,['1','0.1','0.01','0.001'][j],14,G,'right')}
+ for(let i of r(54)){
+   const v=D.cells[i][2],h=m.log10(v/1e8-.94),n=cut.includes(D.cells[i]);
+   rect(xx(i),yy(h),4,402-yy(h),n?cl(v):'#506084');
+   if(n)rect(xx(i),410,4,6,W);
+ }
+ for(let j of [0,17,35,53])text(xx(j)+2,436,String(j+1),14,G,'center');
+ text(684,458,'Rank by certified excess over 0.94',14,W,'center');
+ text(62,478,'White outline  ·  least floor in slice',14,P);text(684,478,'White ticks  ·  boxes in slice',14,P,'center');
+ stats([['Intersecting boxes',cut.length+' / 54'],['Least floor in slice',f(floor,8)],['B interval',lo[0]/16+' – '+hi[0]/16],['S interval',lo[1]/16+' – '+hi[1]/16]]);
+}
+if(ix===1){
+ const h=m.log10(4e20/2080),k0=28*h, gain=t/28-h;
+ $('output').textContent=t;
+ text(44,74,'Ordered signs and relative scales',17,W,'left','bold');
+ const at=i=>81+i*60;
+ for(let i=0;i<4;i++){
+   text(at(i)+29,113,['+','+','−','−'][i],18,P,'center','bold');
+   text(54,at(i)+73,['+','+','−','−'][i],18,P,'center','bold');
+   for(let j=0;j<4;j++){
+      let k=i===j?0:m.min(i,j)===0?1:m.min(i,j)===1?2:3;
+      rect(at(i),at(j)+44,57,57,[L,T,O,P][k]);text(at(i)+28,at(j)+79,['•','r','r²','free'][k],k===3?15:20,k?B:W,'center','bold');
+   }
+ }
+ line([76,183],[325,183],W,2);line([139,121],[139,368],W,2);
+ text(201,406,'3 × 2  +  2 × 4  =  14',21,W,'center');
+ text(201,437,'Real powers in the Haar volume',15,G,'center');
+ text(201,462,'Off-diagonal scales omit constants',14,P,'center');
+ text(405,74,'Log₁₀ of previous bound / new bound',17,W,'left','bold');
+ const x=k=>416+404*(k-60)/780,y=z=>256-9.2*z;
+ for(let z of [-15,-10,-5,0,5,10,15]){line([416,y(z)],[820,y(z)],z?L:P,1);text(401,y(z)+5,z,14,G,'right')}
+ line([x(k0),y(-16)],[x(k0),y(16)],G,1,[5,5]);
+ line([416,y(60/28-h)],[x(k0),y(0)],O,3);
+ line([x(k0),y(0)],[820,y(840/28-h)],T,3);
+ text(425,139,'New bound smaller',14,T);text(813,385,'Previous bound smaller',14,O,'right');
+ text(x(k0)-9,238,'483.95',14,P,'right');
+ for(let k of [60,240,400,560,720,840])text(x(k),426,k,14,G,'center');
+ line([x(t),y(-16)],[x(t),y(gain)],W,1.5,[3,4]);dot([x(t),y(gain)],8,gain>0?T:O);
+ text(616,459,'k  /  decimal exponent of site count',15,W,'center');
+ stats([['Earlier exponent','5/4'],['Current exponent','9/7'],['Log₁₀ ratio',f(gain,3)],['Smaller bound',gain>0?'Report 230':'Report 117']]);
+}
+if(ix===2){
+ const [a,b,h,z,w,p,q,ins,L0]=D.samples[t];
+ $('output').textContent=String(a);
+ const tet=[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]],pts=[];
+ for(let j=0;j<17;j++){
+   let n=j-1,k=j===0?0:j<=8?1:2,u=[1,h,-z][k],mass=[w,p/8,q/8][k],base=k?tet[m.floor(n%8/2)]:[0,0,0];
+   let s=m.sqrt(1-u*u)*(j%2?1:-1),v=base.map(x=>s*x*.5);
+   let elev=[.24,-.12,1.25];
+   let xyz=v.map((x,i)=>x+u*elev[i]);
+   let V=[u,...r(4).map(i=>m.floor(n%8/2)===i?s:0)];
+   pts.push({j,k,mass,V,xy:tr(xyz,1,0,0)});
+ }
+ const bounds=i=>[m.min(...pts.map(v=>v.xy[i])),m.max(...pts.map(v=>v.xy[i]))];
+ const [xl,xh]=bounds(0),[yl,yh]=bounds(1),sc=m.min(170,333/(yh-yl),384/(xh-xl));
+ for(let v of pts){v.xy[0]=224+sc*(v.xy[0]-(xl+xh)/2);v.xy[1]=234+sc*(v.xy[1]-(yl+yh)/2)}
+ const pair=(i,j)=>{
+   let m0=pts[i].V.reduce((s,x,k)=>s+x*pts[j].V[k],0);
+   return pts[i].mass*pts[j].mass*(.14*(a-1)**2+m.max(0,(1+a*m0)**2-(a-1)**2));
+ };
+ let sum=0,peak=0;
+ for(let i of r(17))for(let j of r(17)){let cost=pair(i,j);sum+=cost;peak=m.max(peak,cost)}
+ if(m.abs(sum-L0)>1e-12)throw Error('price mismatch');
+ const col=[O,T,P];
+ for(let i=0;i<17;i++)for(let j=i+1;j<17;j++){
+    let v=pts[i],u=pts[j],same=v.k===u.k;
+    if(same&&m.floor((i-1)/2)!==m.floor((j-1)/2))line(v.xy.slice(0,2),u.xy.slice(0,2),col[v.k]+'6b',1);
+    if(i>0&&j-i===8)line(v.xy.slice(0,2),u.xy.slice(0,2),'#90aaca70',1,[3,5]);
+ }
+ for(let v of [...pts].sort((i,j)=>i.xy[2]-j.xy[2]))dot(v.xy,54*m.sqrt(v.mass),col[v.k]);
+ text(637,67,'Weighted iid contributions',17,W,'center','bold');
+ const x=481,y=90,g=18.1;
+ for(let i=0;i<17;i++){
+    rect(x+i*g,y-8,g-1,4,col[pts[i].k]);rect(x-8,y+i*g,4,g-1,col[pts[i].k]);
+    for(let j=0;j<17;j++){
+      let u=m.sqrt(pair(i,j)/peak);
+      rect(x+j*g,y+i*g,g-1,g-1,'rgb('+[0,1,2].map(k=>m.round([35,51,90][k]*(1-u)+[250,233,186][k]*u)).join(',')+')');
+    }
+ }
+ for(let j of [1,9]){line([x+j*g-1,y],[x+j*g-1,y+17*g],W,1);line([x,y+j*g-1],[x+17*g,y+j*g-1],W,1)}
+ text(635,426,'Brighter cells contribute more',14,G,'center');
+ text(635,453,'Largest term  '+f(peak,5),16,W,'center');
+ for(let i=0;i<3;i++){let x=39+139*i;dot([x,438],7,col[i]);text(x+14,443,['Pole','Positive ring','Negative ring'][i],14,W);text(x+14,468,f([w,p/8,q/8][i],5),15,col[i])}
+ let d=ins-.94;
+ stats([['Probe price',f(ins,13)],['Probe minus 0.94',(d>0?'+':'−')+m.abs(d).toExponential(3)],['Actual iid price',f(L0,8)],['Ordered terms','289']]);
+ $('#read').textContent=(ins<.94?'This probe beats 0.94. The full iid price stays higher. ':'This probe and the iid price both exceed 0.94. ')+'The cutoff for universal insertion by exact designs lies above 2.6377886926 and at most 2.64.';
+}
+
+const small=window.innerWidth<600;
+const ww=small?1020:1720,hh=small?1900:990;
+if(cv.width!==ww || cv.height!==hh){cv.width=ww;cv.height=hh}
+const cx=cv.getContext('2d');
+if(!small)cx.drawImage(core,0,0);else{
+ cx.fillStyle=B;cx.fillRect(0,0,ww,hh);
+ const split=[474,359,450][ix];
+ cx.drawImage(core,0,0,1018,88,0,0,1018,88);
+ const left=(ww-split*2)/2,right=(ww-1720+split*2)/2;
+ cx.drawImage(core,0,90,split*2,900,left,88,split*2,900);
+ cx.drawImage(core,split*2,90,1720-split*2,900,right,1000,1720-split*2,900);
+ cx.fillStyle=L;cx.fillRect(30,993,960,2);
+}
+
+}
+tabs.forEach(([n],i)=>{let b=document.createElement('button');b.textContent=n;b.onclick=()=>init(i);$('nav').appendChild(b)});
+cv.onkeydown=e=>{if([2].includes(ix)&&e.key.startsWith('Arrow')){e.preventDefault();yaw+=.13*((e.key==='ArrowRight')-(e.key==='ArrowLeft'));pitch=m.max(-1.4,m.min(1.4,pitch+.13*((e.key==='ArrowUp')-(e.key==='ArrowDown'))));draw()}};
+window.addEventListener('resize',draw);R.oninput=draw;$('#reset').onclick=()=>init(ix);cv.onpointerdown=e=>{if(![2].includes(ix))return;drag=[e.clientX,e.clientY,yaw,pitch];cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(drag){yaw=drag[2]+.011*(e.clientX-drag[0]);pitch=m.max(-1.4,m.min(1.4,drag[3]+.011*(e.clientY-drag[1])));draw()}};cv.onlostpointercapture=()=>drag=null;init(0)
+</script></html>
