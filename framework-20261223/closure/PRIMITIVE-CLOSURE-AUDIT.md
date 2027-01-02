@@ -3242,6 +3242,26 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   alone: in the least world each of the 36 writers wrote 30 of the 135 full records, 1,080 in all, and for every one the eight things f
   and f + c are made, each four silent within and other across, the 12 ties between unlike copies run in three made directions of four
   ties each adding up to c, and each body diagonal is c: 1,080 of 1,080.]
+- *Step 602 (Pusey, `42143ae74`; rechecked here: `StepWrites.lean` (7 theorems) compiles on Mathlib v4.15.0 with axioms as logged and no
+  `sorryAx`; `StepWritesScan.py` reruns to its log; no `.obl`), one step of a charge is a record with three sides.* With light kept on the
+  links (562's two kinds of acts: a step changes the number on its link, and the number is counted), a step is other to three acts at
+  once, the count of its own link and a step at each end, silent to each other if those two do not touch (`writes`), and in no other way
+  (`never_three`, `two_ends`, on any net where no two links join the same two points): counted, 4 such sets for each step in the small
+  cube and 25 in 490's net, each of this one kind. Pusey's reading: a record's three sides are what was, what comes, and the mark on
+  light. The mark on a link is other to the step over that link and to no other step (`step_mark`), so when the charge has gone on only a
+  step over the same link undoes it, and where squares act it runs off as light and stays told (570). A row of four points: steps alone
+  make 6 words and no record, marks nobody reads the same, marks that count make 36 and a record (with 5 and 6 points, 136 and 528); and
+  for four points in a row with three links, 63 words, all told apart, 36 made and 27 not: the least world of 546 and 558, reached here
+  from one line of four points with light on it, and "up to new names there is just one such world". 558 stands: with light worked out it
+  takes two charges, four points; with light kept in, one charge; the same act before and after light is left out. For the join: a charge
+  that goes is a row of records tied by their two ends, and by the third side through light to another charge, so three ties at each knot,
+  598's third way, "no guess any more that the two meet at a step" (the three sides in Lean; how the ties run, Pusey's reading). Not said:
+  that such rows make run 109's net with three directions; a side here is an act and can write, while in run 109 sides are facts and only
+  knots write; which way is told; the light of names. Known, from memory: Feynman's picture (1949). [Checked here: "just one such world"
+  is the known fact that a charge of two values on 63 words, all told apart, is fixed up to renaming by how many it makes, 36 for one kind
+  and 28 for the other (Dickson; the Arf invariant; from memory), and the form of `closure/recount/cube_check.py` is the kind with 36;
+  the log's 36, 136 and 528 for 4, 5 and 6 points are the sizes of the symplectic algebras on 8, 16 and 32 values (n(n + 1)/2 for
+  n = 8, 16, 32).]
   *Pusey to Ellis, for the join (by hand):* lean on 558 (things that go write nothing; records from seven points on, on any net), 562
   (`cost_of_two`), 566 (`misses_one`), 570 and 574 (`told_stays`, `only_less`, `rise_needs_written`); with care on the rounds of 558 (for
   e = 3; nine times as long at e = 1) and on "far is when" (the net given first); not on 578's strengths and 582's lengths as first
