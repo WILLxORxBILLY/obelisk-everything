@@ -57,6 +57,12 @@ Three photons were sent to three places and compared in two ways at each. The co
 
 **What this rests on** (from run 32): that a laboratory reads the register in this way; that the sample of the experiment was fair; and that "the start" means all that is ever supplied, also later by a disclosure.
 
+**Which premise carries the distinction?** (Asked by the framework session.) It is line 1 of what run 23 lists as supplied: "three bare pairs, and one item that joins them". It has two halves.
+- *The three bare pairs* bring the silence. Each side holds things that are other to each other, and the sides are silent to one another. That comes with the set-up: three places far apart. By themselves they are still links, in three parts that never meet.
+- *The one item that joins them* is what no start of links has. The set-up does not give it. The number 2.77 does: without that item the count stays at 2.
+
+So the silence is put in by hand, as the three places, and the join is read from nature. Neither comes out of the core. That two such halves are needed holds under run 23's own condition, that each side is a bare pair.
+
 **I had missed this in run 89.** There I listed what speaks for links and what against, and did not name run 32. It should have been the first line.
 
 ## 4. How little must be singled out?
