@@ -169,3 +169,34 @@ theorem noPassive (f : Nat → Nat) (a b c d : Nat) (w : Nat)
 #print axioms stroke
 #print axioms noPassive
 end Travel
+
+namespace Limits
+-- Hundredths of a millimetre. Min/max with outward interval end stops.
+def stop (l h v : Int) := max l (min h v)
+def low (l h v e d : Int) := stop l h (min v e + d)
+def high (l h v e d : Int) := stop l h (max v (800+e) + d)
+
+theorem ends (l h v e d : Int)
+    (L : -120 ≤ l ∧ l ≤ -80) (H : 880 ≤ h ∧ h ≤ 920)
+    (E : -42 ≤ e ∧ e ≤ 42) (D : -16 ≤ d ∧ d ≤ 16) :
+    -120 ≤ low l h v e d ∧ low l h v e d ≤ 58 ∧
+    742 ≤ high l h v e d ∧ high l h v e d ≤ 920 := by
+  unfold low high stop
+  omega
+
+theorem idle (l h v d : Int)
+    (L : -120 ≤ l ∧ l ≤ -80) (H : 880 ≤ h ∧ h ≤ 920)
+    (D : -16 ≤ d ∧ d ≤ 16) :
+    -120 ≤ stop l h (v+d) ∧ stop l h (v+d) ≤ 920 ∧
+    (v ≤ 74 → stop l h (v+d) ≤ 90) ∧
+    (742 ≤ v → 726 ≤ stop l h (v+d)) := by
+  unfold stop
+  omega
+
+theorem margin (x y : Int) (hx : -150 ≤ x ∧ x ≤ 150) (hy : -150 ≤ y ∧ y ≤ 150) :
+    -300 ≤ x-y ∧ x-y ≤ 300 ∧ 500 ≤ 800 + x-y := by omega
+
+#print axioms ends
+#print axioms idle
+#print axioms margin
+end Limits
