@@ -75,4 +75,5 @@ int main(){
     for(int i=d-1;i>=0;i--)cout<<" "<<z.lo[i]<<"-"<<z.hi[i];
     cout<<endl;
  }
+ return 0;
 }
