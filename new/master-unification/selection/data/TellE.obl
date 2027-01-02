@@ -1,0 +1,12 @@
+model TellE { case 2 }
+read target = [0,1]
+read old = [1,1]
+read fresh = [0,1]
+refute covers(old,target)
+prove force(old,1,target,"free")
+prove force(old,0,target,"infeasible")
+refute derive([old],target)
+prove covers(fresh,target)
+prove derive([fresh],target)
+prove force(fresh,0,target,0)
+prove force(fresh,1,target,1)
