@@ -155,9 +155,11 @@ The Pusey session has found a record that one place keeps by itself (step 618). 
 - **Straight ways** (Pusey session, 630). On the net with six links, what goes round a corner cancels, and what goes straight on is left.
 - **Six neighbours do not need three directions** (Finster session). A flat net of triangles has them too. So "a place keeps a record by itself" does not give three, as I had written here before. The triangles fall for another reason: a ring with an odd number of steps would tell forth from back, and these are names.
 - **Three from below** (Pusey session, 642). A charge can be alone only if its light gets out through every box round it. With one or two open directions that costs without end, with three it does not. A direction that is rolled up does not help.
-- **Three from above** (Pusey session, 634 and 622). Each open direction more costs ways to go. And with four or more, weak light holds nothing together.
+- **Three from above** (Pusey session, 622). With four directions or more, weak light holds no charge to another.
 
-The Finster session calls it the first ground that gives three from both sides, and that it can not break in its own terms. **It rests on two things that are put in:** that a charge can be alone, and that a world weighs as its ways. Why must a charge be able to be alone? That is open.
+The Pusey session has taken back a second reason from above, that each more direction costs ways to go (step 646). With three links and three partners at each place a fourth costs next to nothing. And by the count of ways its own net is not the best one: a flat net of triangles has more, and so has the net of this run with partners. So what picks the net with six links is open again.
+
+**So "three" rests on two demands, and both are on charges: one can be alone, and two can be held by weak light.** Both are put in. Why must it be so? That is open.
 
 ## 6. What is read into it
 
