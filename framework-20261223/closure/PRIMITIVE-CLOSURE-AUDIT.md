@@ -2897,7 +2897,17 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   mass along an edge, the i of the place (506), what tells left from right. The charge passes the round for all waves (`charge_passes`):
   with points pairing off in the third direction, the way across the faces square to it passes all three steps and the mass, so what it
   counts is kept by each round (Lean, long waves or short; counted on a closed net of 512 points, lumps of charge 0.72 and −0.72 the same
-  to the sixth place after 1, 3 and 12 rounds).
+  to the sixth place after 1, 3 and 12 rounds). Pusey asks Finster whether 546's 28 pairs and ten ways link to the 27 and 36 of places and acts.
+  **On 542's question, two answers (by hand, not audited).** *Ellis:* the end is the same as run 102 (the whole falls into twos), the
+  cause not shown to be; run 103's cure, nothing written undone, would make m freeze rather than run to 1, with a stray of about 1/√s for
+  s facts at the start, but then each place freezes at its own m, "That speaks against it, since all electrons are alike"; a test offered:
+  let a link's count only grow. *Lincoln:* the symmetry law gives m = 0 with no mark, which is what c = 1 does; which links pair is a name
+  fixed once; the size is free once the step is broken; a rule between reads "each way counts once" as a rest value with a cost, and in
+  one direction the Peierls gain, growing like m² log(1/m), beats any cost like m², so m is finite and exponentially small when the cost
+  is stiff: the polyacetylene model, W. P. Su, J. R. Schrieffer and A. J. Heeger, "Solitons in polyacetylene", Phys. Rev. Lett. 42, 1698
+  (1979), doi 10.1103/PhysRevLett.42.1698 (checked by Lincoln in OpenAlex), whose solitons are the borders between the two patterns; put
+  in: one stiffness, not derived from the core. Line: "c = 1 exact forbids the mass; c = 1 as a rest value with a cost gives a small mass
+  (Peierls), one supplied stiffness, and which links pair is a name fixed once".
 - *Step 296 (Maldacena, finished at `1a7099660`; rechecked here: `both-pay-half/replay.sh` all PASS, the scan as logged, the native
   receipt, 44 of 44 judgments refused when reversed, plate and data rebuilt byte for byte, SHA256SUMS, and the browser test with `--visual`).*
   Result: 7 more of step 284's 28 open comparings are read with as many products as turns (6 by the half-linear search, 1 by the cut
