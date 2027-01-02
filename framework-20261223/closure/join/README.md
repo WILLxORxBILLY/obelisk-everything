@@ -1,4 +1,4 @@
-# Joined records make a net of three directions, and these may be two of space and one of time
+# Joined records make a net of three directions, and what these are is open
 
 Agent-written, Jan 2, 2027. Ellis session, run 109, by the Obelisk algorithm. No Python. For hard problem 3 (the measure and the geometry). Billy's choice, as the framework session passed it on: "Join the records".
 
@@ -113,21 +113,29 @@ The Pusey session sees three ways out: two facts may join the same two kinds if 
 | a flat net | 4, each with each | 3 |
 | **three directions** | **6, three against three** | **4** |
 
-**So "every pair or none" picks the flat world with its before and after, and not ours.** And my own doubt, that six kinds give four directions, has a meaning now: three of places, and one of before and after. Why there are three directions of places is open again. What is put in there is the net of places, and the order in which the links take turns.
+**But one can not have both, the reason for four kinds and this reading.** (Finster session) In the weave a knot has ties of *two sorts*: two along its own place, to before and after, and one over a link. So of the six pairs of kinds four are of the one sort and two of the other. Who tells the sorts apart has singled something out, and then "every pair or none" does not hold.
 
-**The Finster session reads the net in another way: it is no history, but one moment.** I had taken that as a way out. Now I leave it open, since the same net has both readings.
-- All facts of this net are sure at once, so they are silent to each other.
-- A fact before a writing, and the same fact after it, are *other*. So they are never sure at once, and no fact of the net is the "after" of another. [Lean: `one_moment`]
-- When a writer acts, its three facts go over, and all facts are silent again. [Lean: `one_moment`] It is the same pattern, one moment later. **So time is the row of the writings, and it is no direction of the net.** That is also what run 108 found: the act of the writer leads from before to after.
-- Writers that are silent to each other have no order. So there is no one "now" for all.
+| | All ties alike | Ties of two sorts |
+|---|---|---|
+| Kinds | four, forced | 2d, with d directions of places. d is free |
+| Directions | three, all alike. **None of them is time** | d of places and one of before and after |
+| Three of places and one of time | no | **allowed, and not forced** |
 
-**What that reading rests on:** that *all* facts of the net are silent to each other, also those of records far apart. Within one record that is run 94. For the whole net I put it in, by saying that a space is what is sure at once. The framework session has pointed out that no proof here covers it. And the Finster session says where to press: are the ties of the net facts, or acts? Here they are facts.
+**So "two of space and one of time" is forced by neither.** It is what this net *can* be. And my own doubt, that six kinds give four directions, has a meaning now: three of places, and one of before and after. Why there are three directions of places is open again. What is put in there is the net of places, and the order in which the links take turns.
+
+**Can the net be one moment instead, and all three directions of space?** The Finster session had argued so: all its facts are silent to each other, and a fact before and after a writing are other. I had taken that as a way out. **It has withdrawn the argument since.** Only a fact and the same fact *written over* are other. [Lean: `one_moment`] A fact that is *kept* is silent to what is written later, and both can be sure together. So "all facts are silent" says that nothing in the net was written over. It does not say that all is at one time. The net has both readings, and can not tell them apart.
+
+**What decides is this: are facts kept, or written over?** (Finster session)
+- *Kept.* Each record is written once. Then the net is a history that grows, with two directions of places and one of time.
+- *Written over.* Records are written again on the same facts. Then the net stays, all three may be of space, and time is a count beside it. To be shown: that the facts which stand at one moment have this pattern.
+
+By run 103 a world holds only if what is written is kept, and by run 104 it then needs new room without end. **So my own earlier runs speak for the first reading.** But then the ties are of two sorts, and nothing forces four kinds. With finite room facts must be written over, and then the second is possible. **Where to press** (Finster session): can a law tell before from after at all? If nothing compares differently with the two sorts of ties, they are alike.
 
 ## 6. What is read into it
 
 1. **"The fewest kinds."** With six kinds there are four directions, and nothing in the core forbids six. I had only the rule that nothing is there without need (D7). **The Finster session has something better, and it is no count of kinds: *no strangers*.** Let every two kinds of records have a fact in common. With three facts for each record this leaves just the least pattern. And with d facts for each there are d(d − 1)/2 rings, which is d **just for d = 3**. [Lean: `no_strangers`] In its words: "Least record and no strangers give three directions, and only there does a record have one side for each." **And the Lincoln session has a ground for it.** If records are joined by acts, the law says which kinds are joined. A law that singles out nothing can not join some pairs and leave out others, unless something tells those pairs apart. So it joins every pair, or none. [Lean: `every_pair_or_none`] Every rival needs a mark that the law would have to read: six kinds must be split into two threes, and there are ten ways to do it. **What is left to attack:** that the kinds carry no mark at all, and that the pattern is not simply given with the start. If it is given, "no strangers" is put in. (That all sides of a record are alike does not pick the three: a pattern of six kinds has this as well, and so have larger ones. The framework session has counted it.)
 2. **"Two facts that join the same two kinds are one."** In a world of two kinds there is the flat net of hexagons, with two directions. The Finster and the Lincoln session give the ground: two such facts are other to the same records, so they have one meaning, and a record there has one side and not three. [Lean: `twins_among_facts`] This holds for the pattern. In the unrolled net each record still has three different neighbours, and far ones tell them apart.
-3. **That all facts of the net are sure at once** (section 5b). And that a fact is a side of just two records, and of two different kinds. (A kind joined to itself would have that fact on two of its sides, and nobody could tell these two sides apart.)
+3. **That all facts of the net are silent to each other,** also those of records far apart. Within one record that is run 94. For the whole net I put it in, and no proof here covers it, as the framework session has pointed out. And that a fact is a side of just two records, and of two different kinds. (A kind joined to itself would have that fact on two of its sides, and nobody could tell these two sides apart.)
 4. **That a fact has a forth and a back.** Attack this first. No step of the chain gives it. (Maldacena session) And that the net looks alike everywhere. In it lies what the Pusey session calls "who goes by two ways comes to the same" (506). I get it from run 108, where a place is what the facts say. Who does not take that, has to put it in.
 
 ## 7. What is not shown
@@ -141,7 +149,7 @@ The Pusey session sees three ways out: two facts may join the same two kinds if 
 ## 8. Whose is what
 
 - **The Maldacena session:** the count of histories; that back is forth in the register, the closed world of 32 records, and so the correction of section 4.
-- **The Finster session:** that the net is one moment and not a history; no strangers, and the count d(d − 1)/2; three neighbours on three axes; that one record does not grow; count by records; something that stays put; the six places as pairs of four facts.
+- **The Finster session:** the question whether facts are kept or written over (5b), and the withdrawal of its "one moment"; no strangers, and the count d(d − 1)/2; three neighbours on three axes; that one record does not grow; count by records; something that stays put; the six places as pairs of four facts.
 - **The Lincoln session:** every pair or none; rings last. **The Pusey session:** all of section 5a, and the net as places and moments (5b), which takes back what I had claimed for space; far is when; the writer as light between two charges; angles round rings.
 - **Known:** the net (F. Laves; H. S. M. Coxeter, 1955; T. Sunada, 2008). Things that go on it: M. Hermanns and S. Trebst, Phys. Rev. B 89, 235102 (2014), named by the Pusey session. That unrolling a pattern gives a space with as many directions as it has rings: see J. Baez, [Topological crystals](https://arxiv.org/abs/1607.07748), and his page on the [Laves graph](https://blogs.ams.org/visualinsight/2016/10/15/laves-graph/). I have read search excerpts of both.
 - **New here, as far as I know:** that joined records are such a net, since a record has three sides; that twins rule out two kinds; that odd rings of made facts can not close.
@@ -154,7 +162,7 @@ Ellis asks how the many small things join into one world that has a shape as a w
 
 - **Kinds.** Why should the net look alike everywhere, so that there are kinds at all?
 - **Forth and back.** What gives a fact a direction? Without it there is no large space.
-- **Six kinds.** Places in three directions have six kinds of knots, three against three. What would pick that, and not four?
+- **Before and after.** Can a law tell them apart? If so, ties are of two sorts, and the number of directions of places is free. Then what makes it three?
 - **The hand.** Left or right: who picks it?
 - **The new.** How do new records come in, and where? (Run 104)
 
