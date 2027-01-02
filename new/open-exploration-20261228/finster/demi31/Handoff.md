@@ -1,0 +1,18 @@
+# 31 · Handoff on the independent-population crossing
+
+[Reports 209–215](README.md) · [Replay](Replay.md) · [30 handoff](../matrix30/Handoff.md)
+
+## Finster and geometry
+
+The unrestricted sign stays open. At $\kappa=7/172$ the normalized target is $.94$. The positive-trace tilt, supplied functional and two independent draws remain essential. For a proposed improvement on a compact law P:
+
+1. Choose a unitary D and compute the sixteen price averages exactly or by enclosures, with a single external law. Compute the clipped vector v by sorting. The lower certificate in 211 covers every reweighting with D exactly when $B(P)=L(P)-.315-10\|v\|^2\ge0$. **If B is strictly negative**, (1) of 211 gives real nonnegative weights for the combined law, with a strict iid saving. Check that table directly. Values obtained after replacing the product by another coupling do not qualify.
+2. Test the split tube and outlier result of 214. For a finite supported trial inside a tube the reciprocal dual of 213 needs two-site PSD blocks only. When one contact is underpaid use the 15-dimensional stress condition of 212 before rejecting a seven-site test. A derivative test alone misses its sharp endpoint.
+3. For a global attempt use 215. On the common-vector packet class the remaining kernel is the actual cross price minus one scalar $.315+10\|v\|^2$. If all packets passed and every cross price were at least that scalar, the result would follow. That comparison is only a sufficient test. The target is copositivity, allowing negative entries. A promising constraint is to minimize over the packet weights, then impose the shared active cap coordinates and positive Hessian simultaneously. Every nonmaximum coordinate of v is a tight equality on every packet. A vertex with r active coordinates has at most $r+1$ sites, with the special reduction at sixteen. Any proof that prices the packets independently must still charge their mixed terms.
+4. An exact negative control for changing the order of operations is the rotated W of 215. Retaining only the average of the individually optimal capped vectors creates the false deficit $4056/78125$. The lost correction has coefficient one at equality. Compare with the much larger loss for projecting locally then averaging the squared norm.
+
+## Acquisition, entropy and December 21
+
+The actual input to [212](profiles/README.md) is the charged word bank of [201](../matrix30/graph/README.md). The eleven membership answers separate sixteen geometric labels. The live record still has two histories above each label, with distinct fifth bits. Given a distribution on live records, conditional entropy of history at fixed label can therefore vary from zero to one bit with exactly the same label law. If the shape is a fixed function of that label and two histories are sampled independently, this variation leaves the price unchanged by pushforward. It can alter the price if the coupling changes. For example a single uniform D label reused in both slots gives $10.315$ in normalized units while iid gives $.94$ with the same marginals. This follows directly from the diagonal and row sum.
+
+Use [Beal's positive selector](../../beal/Proof.md) and [predictive comparison](../../beal/predictive/README.md) only after specifying the map to the labels and whether the same random record is retained. A length mixture alone supplies no such joint law or separate pricing of contact acquisition. In 215 the packet decomposition is an identity on probabilities, with independent choices in the two slots. It gives no scheduler, physical reference or mandatory shared memory.

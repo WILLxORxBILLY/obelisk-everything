@@ -1,0 +1,105 @@
+--- radial
+cut 7 420*r**2 - 343*r - 880 ('1.91231943', '1.91231944')
+cut 8 11*r - 16 ('1.45454545', '1.45454546')
+cut 10 -117*r**3 - 471*r**2 + 3505*r - 3600 ('1.35915577', '1.35915578')
+cut 11 -194*r**2 + 575*r - 400 ('1.11542622', '1.11542623')
+rooted representatives through size 11 135 fixed nonuniform trials 6
+all sign intervals and both endpoints PASS
+independent quadratic and full-orbit audit PASS 63018 unrooted panels
+--- tangent
+80 blocks of seven, 35 incidences per vertex, 18 per edge, 6 per nonedge
+exact rational fourth powers 140, cubic block required 140, nonzero cubic and return terms with zero compression 20
+root radius, AM–GM, retained payments, fourth-power and compression bounds PASS
+margins H 6587997/2000000000 S 8637/1250000 endpoint radial quadratic -16/125
+'Demi31Tangent.retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Demi31Tangent.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Demi31Tangent.cloud' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Demi31Tangent.scalar_reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Demi31Tangent.radial_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- adverse
+exact rational subdivision {'prefix': 7, 'abel': 1752, 'empty': 2, 'trivial': 7, 'corner': 187} total 1955
+weakest bulk,35/16,287/128,205/256,105/128,abel,45403
+weakest corner,1/32,3/64,35/16,5/2,corner,112746
+second rational pass and exact coverage 1768 187
+16 roots, 160 ordered neighbor rows, signed lifts, W pair residual -4/5 W population residual 0
+'Adverse.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adverse.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adverse.cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adverse.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adverse.reproject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adverse.continuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- profiles
+Exact load dual. All 26332 nonempty blocks. Tight by size [0, 0, 0, 0, 2, 0, 138]
+Threshold 4541/27275 attained at first order by 122 blocks
+Trial h^2 coefficients at auxiliary endpoints -180708649267/167577600 -70663915721/83788800
+Uniform D coefficient 1557/100. Full tilt loss <= 603/100 leaves 477/50
+Independent recurrence and all 80 weighted equilibrium equations passed.
+h=10^-6: full gap/h in (60,100), retained trial gap/h^2 in (-1000,-900)
+h=10^-9: full gap/h in (60,100), retained trial gap/h^2 in (-1000,-900)
+h=10^-12: full gap/h in (60,100), retained trial gap/h^2 in (-1000,-900)
+h=10^-24: full gap/h in (60,100), retained trial gap/h^2 in (-1000,-900)
+Frozen-coordinate mean-load false positive checked.
+Stencil.obl 12 passed and individually reversed
+32 words, 112 productions, 64 live cases. History multiplicity 2, D multiplicity 4.
+11 exact membership bits, 16 distinct live outputs. Hidden bit unresolved.
+Seeds [5, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7]
+'DemicubeStress.equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DemicubeStress.dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DemicubeStress.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DemicubeStress.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DemicubeStress.tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- flow
+W 1 cliques 10
+W 2 cliques 40
+W 3 cliques 80
+W 4 cliques 80
+W 5 cliques 32
+W sign starts k 1 (a - 2)*(7*a + 20)/50
+W sign starts k 2 (7*a**2 + 26*a - 40)/50
+W sign k 3 entire
+W exact ratio 1 2 5 - 2*a
+D 1 cliques 16
+D 2 cliques 80
+D 3 cliques 160
+D 4 cliques 120
+D 5 cliques 16
+D sign starts k 1 (2*a - 5)*(7*a + 16)/100
+D sign starts k 2 (7*a**2 + 11*a - 40)/50
+D sign starts k 3 (14*a**2 + 47*a - 80)/100
+D sign k 4 entire
+D exact ratio 1 5/4 -8*(2*a - 5)/5
+D exact ratio 5/4 5/2 -(12*a - 35)/5
+twins plus outsider 160 diagonal 24, twin 16, cross 2
+radial coverage and rank-one block arithmetic PASS
+'Flow31.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flow31.clipped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flow31.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flow31.twin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flow31.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- tails
+all size and interaction estimates PASS
+remaining price margin per outside mass at cutoff 354999529999999999997/500000000000000000000000000000000000
+mixture boundary and both strict directions PASS
+'Tail31.mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tail31.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tail31.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tail31.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- fiber
+W projected before pooling 4 high, false deficit 4056/78125
+rotated D maximum omitted charge 600000000040000000006000000000/10000000000000000000200000000000000000001
+all sixteen orders, moving support and genuine W/D equality PASS
+'Fiber31.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber31.compression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fiber31.deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- atlas
+237 Seven labels can certify sixteen clouds
+238 Redistributing the diagonal cuts the required order
+239 A two-site certificate tracks the actual optimum near D
+240 How much coverage protects a neighborhood of D?
+241 One contact can receive much less than the others
+242 Where the rational certificate comes closest to zero
+243 Eleven membership bits identify all sixteen labels
+244 A cross-price gap pays for rare outliers
+245 Sixteen sites preserve the joint adjustment
+Offline rendering and all controls OK at 1360px, 320px.
+209–215 verification complete.
