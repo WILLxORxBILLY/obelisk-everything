@@ -1,5 +1,10 @@
 # Obelisk master unification
 
+**[X · How fast can a returning detector forget?](stability/README.md)** · [Atlas](stability/atlas.html) · [Seven plates](stability/plates.pdf) · [773 statements and 859 links](stability/graph.json) · [Handoff](stability/HANDOFF.md)
+
+* [Exact balance thresholds](stability/sharp/README.md) and [critical exponent](stability/POWER.md) give the worst-case mixing law including transient sectors. [Weighted contraction](stability/RATE.md) and [eleven-call bound](stability/sharp/ROBUST.md) give numerical guarantees.
+* [Private dispatch](stability/GUARD.md), [balance audit](stability/BALANCE.md) and [joint confidence](stability/calibration/README.md) price distinct interventions. [Native and Lean replay](stability/logs/replay.log) · [Closing snapshot](stability/intake/closing.tsv)
+
 **[IX · When the detector record comes back](returning/README.md)** · [Offline atlas](returning/atlas.html) · [Seven plates](returning/plates.pdf) · [689 statements and 769 links](returning/graph.json)
 
 * [Classical return](returning/KICKS.md), [whole-contact exclusion](returning/CONTACT.md) and [active scoring](returning/LIVE.md) identify three sharp guarantees. [Native private repair](returning/REPAIR.md) and [packet recovery](returning/finite/README.md) give separate implementation costs.

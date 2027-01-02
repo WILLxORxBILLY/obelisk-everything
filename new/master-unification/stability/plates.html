@@ -1,0 +1,109 @@
+<style>.stat{overflow-wrap:anywhere}.coords{font:600 16px/1.5 monospace;overflow-wrap:anywhere}.compact .stat{font-size:21px}select{width:100%;margin:6px 0 12px}svg text{font-variant-numeric:tabular-nums}#effect{min-height:68px}.row{gap:7px}@media(max-width:500px){.facts{grid-template-columns:1fr}.stat{font-size:21px}}@media print{aside{font-size:15px}svg{max-height:342px}}</style>
+<section><h1>When can one bit survive?</h1>
+<p class=lead>Sixteen fresh labels, two tag states and a common feedback processor. The clean pass bypasses feedback. A higher lower bound on root fidelity makes the tags harder to tell apart. The dot marks your guarantees.</p>
+<div class=cols><div class=box><small>01 / Strictly above green forces forgetting</small><div id=phase></div><div class=row><button onclick="pick(1000,940,199)">Before the jump</button><button onclick="pick(1000,920,200)">Transient trap</button><button onclick="pick(1000,1000,250)">Identical tags</button></div></div>
+<div class=box><label>Clean pass h ≥ <output id=hv></output><input type=range min=938 max=1000 id=h value=1000></label><label>Root fidelity f ≥ <output id=fv></output><input type=range min=850 max=1000 id=f value=920></label><label>Conditional identity defect ε ≤ <output id=ev></output><input type=range min=0 max=275 id=e value=200></label><div id=verdict></div></div></div>
+<aside>Equality admits persistent memory. At ε = 1/5 two protected six-spaces can share four transient levels. At ε = 1/4 even identical tags and perfect clean score admit two protected five-spaces. The theorem assumes complete memory of at most 16 levels and no other path back.</aside></section>
+<section hidden><h1>Price the missing comparison</h1><p class=lead>Each bar counts the least misses between a rank-k set and a Boolean reading of the returned group bit. At rank eight the bit can name the entire set. Only there do we need an independent overlap constraint.</p>
+<div class=cols><div class=box><small>02 / Native bank • misses among 16 labels</small><div id=bars></div><div class=row><button onclick="rankAt(7)">Left neighbor</button><button onclick="rankAt(8)">Middle rank</button><button onclick="rankAt(9)">Right neighbor</button></div></div>
+<div class=box><label>Rank k &nbsp; <output id=rankv></output><input type=range min=1 max=15 id=rk value=8></label><div id=effect></div><hr><div class=math>Dₖ = min(k, |8 − k|, 16 − k)</div><p class=mini>At h = .99, f = .96, ε = .01 and row error ξ = .00001, the weights below pay for leakage across moving projections. The centered weight is one.</p><div id=weights></div></div></div>
+<aside>All four decoder choices enter. Concavity extends the integer test to fractional readings. At the middle, round the two conditional images together and charge rotation and misassignment to the same error budget.</aside></section>
+<section hidden><h1>How slowly can the old bit fade?</h1><p class=lead>Set h = 1 and ε = 0. Follow the overlap margin δ = f − 7/8 down to one millionth. Compare this complementary pair with the two six-spaces at ε = .20. Both machines limit the universal exponent under their respective balance contracts.</p>
+<div class=cols><div class=box><small>03 / Log₁₀ rate versus log₁₀ margin</small><div id=power></div><div class=math><b style="color:var(--a)">Green</b> · guaranteed exponent γ &nbsp; <b class=coral>Rust</b> · rotating plane &nbsp; Ink · six-spaces</div></div><div class=box><label>Margin δ &nbsp; <output id=dv></output><input type=range min=-600 max=-100 id=lg value=-300></label><div id=exps></div><hr><p class=math>1 − λ = 4δ² / cos² θ<br>sin(2θ) = 8δ</p><p class=mini>The third curve uses its own threshold √(13/15). The factor of four between limiting coefficients remains open. These are large-time exponents. Finite-time upper bounds also pay the spectator prefactor.</p></div></div>
+<aside>At fixed h &gt; 15/16 and ε &lt; 1/4 the critical power is two, even at the crossing. For two six-spaces the limiting adverse coefficient is 6/(2−6ε). The explicit eleven-call bound is much more conservative.</aside></section>
+<section hidden><h1>Count completed contacts</h1><p class=lead>The upper bounds include entangled spectators. The ordinary route charges a lower overlap and an upper drift. The private route consumes extra pulses and requires an independent seed and branchwise balance.</p>
+<div class=cols><div class=box><small>04 / Log₁₀ half diamond error bound versus log₁₀ calls</small><div id=paths></div><div class=math><b style="color:var(--a)">Green</b> · original service &nbsp; <b class=coral>Rust</b> · private service</div></div>
+<div class=box><label>Certified input box<select id=box></select></label><div id=terms></div><hr><div id=prices class=compact></div></div></div>
+<aside>Counts come from directed rational arithmetic for 1% error. A dash means the corresponding rate test gives no count. Eight detector reads and 49 positive turns per ordinary call become twelve reads and 77 turns plus four dispatch pulses for the private service. Both require physical disposal.</aside></section>
+<section hidden><h1>Let one seed parity escape</h1><p class=lead>The raw detector tag may reveal everything about the original label. Before the fixed contact, privately translate it using four fresh signs. Select any one public seed parity and either value to see the remaining comparisons.</p>
+<div class=cols><div class=box><small>05 / Conditional Walsh sums • 8 retained rows</small><div id=spectrum></div><div class=mini>Horizontal index · nonzero comparison of the translated address. Rust indicates a negative sum. All nonconstant correlations have magnitude at most 1/2.</div></div>
+<div class=box><label>Parity mask &nbsp; <output id=maskv></output><input type=range min=1 max=15 value=5 id=mask></label><div class=row><button onclick="leak(0)">Return 0</button><button onclick="leak(1)">Return 1</button></div><div id=ret></div></div></div>
+<aside>Four products of the native change operation suffice. Three private bits fail because four surviving rows have affine span at most three. A second returned bit or an adaptive choice based on the current seed falls outside this experiment.</aside></section>
+<section hidden><h1>Can the apparatus see its own bias?</h1><p class=lead>Each row is a commuting panel. Its fifteen nonconstant signed products have distinct grade addresses. Across the seventeen rows each nonzero grade occurs exactly once. Select a row to see the bias that would escape if it were dropped.</p>
+<div class=cols><div class=box><small>06 / Grade address 1–255 across • panels down</small><div id=grid></div><div class=row><button onclick="chart('E')">E chart</button><button onclick="chart('U')">U chart</button><small>Rust · selected row</small></div></div>
+<div class=box><label>Omit panel &nbsp; <output id=pnv></output><input type=range min=1 max=17 value=7 id=pn></label><div id=miss></div><hr><p class=mini>Each setting starts afresh from one of two installed frames. Measuring all settings in a chart costs 50 positive turns in total. The 15 mixed settings need a calibrated phase axis.</p></div></div>
+<aside>This test needs tracial memory preparation and access immediately after the processor. A real single-copy measurement misses all 120 skew biases. A two-copy purity experiment uses different resources and is outside the panel lower bound.</aside></section>
+<section hidden><h1>How much evidence buys a margin?</h1><p class=lead>Split a fixed all-pass calibration between clean trials and symmetric tests of fresh cross-group tag pairs. The worst admissible device chooses an overlap to maximize the chance of a false certificate.</p>
+<div class=cols><div class=box><small>07 / False certification probability versus overlap</small><div id=risk></div><div class=row><button onclick="tests(71,35)">Minimum split</button><button onclick="tests(70,35)">One less clean</button><button onclick="tests(71,34)">One less pair</button></div></div>
+<div class=box><label>Clean trials &nbsp; <output id=clv></output><input type=range min=45 max=100 id=cl value=71></label><label>Pair trials &nbsp; <output id=pav></output><input type=range min=15 max=60 id=pa value=35></label><div id=chance></div><p class=mini>Target margin h − H<sub>IX</sub>(f) &gt; .02. Allow .001 additive upward error on each arm. The graph samples the envelope. The independent rational test checks the optimizing interval.</p></div></div>
+<aside>Each pair uses two launches. The result prices the score and overlap only. Add independent balance testing and its risk. The same live devices must serve calibration and use, with the specified preparation, intercept and independence guarantees.</aside></section>
+<!--script-->
+;['Threshold','Rank cuts','Slow mode','Contacts','Parity','Balance','Evidence','Proof map'].forEach((n,i)=>{let b=document.createElement('button');b.textContent=n;b.onclick=()=>tab(i);document.querySelector('nav').appendChild(b)})
+const seq=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join(''), frac=x=>{let [a,b=1]=String(x).split('/');return +a/+b}, num=n=>n?n.toLocaleString('en-US'):'—', cap=x=>Math.max(-5,Math.min(0,x));
+function axes(a,b,c,d,xx,yy){let X=u=>55+394*(u-a)/(b-a),Y=u=>269-235*(u-c)/(d-c),z='';
+for(let x of xx)z+=line(X(x),34,X(x),269,cream)+label(X(x),291,x);
+for(let y of yy)z+=line(55,Y(y),449,Y(y))+label(48,Y(y)+5,y,'end');
+return [X,Y,z]}
+function pick(h,f,e){$('h').value=h;$('f').value=f;$('e').value=e;phaseView()}
+function phaseView(){
+let h=v('h')/1000,e=v('e')/1000,f=v('f')/1000;
+for(let i of ['h','f','e'])put(i+'v',fmt(v(i)/1000,3));
+const b=x=>1-(1-x)*(1-2*Math.sqrt(h*(1-h)))/8,t=x=>Math.max(b(x),Math.sqrt(2/3+x));
+let [X,Y,z]=axes(0,.275,.85,1,[0,.05,.1,.15,.2,.25],[.85,.9,.95,1]);
+z+='<rect x="'+X(.25)+'" y="34" width="'+(449-X(.25))+'" height="235" fill="#a43f2229"/>'+label(54,20,'Root fidelity','start')+label(445,312,'Balance defect ε','end');
+z+=plot(X,x=>Y(b(x)),0,.2,green)+plot(X,x=>Y(t(x)),.2,.25,green)+line(X(.2),Y(b(.2)),X(.2),Y(t(.2)),rust,2,'stroke-dasharray="4 4"')+dot(X(.2),Y(b(.2)),green,5)+dot(X(.2),Y(b(.2)),'white',3)+dot(X(.2),Y(t(.2)),green,4);
+let B=e<.2?b(e):t(e),yes=e<.25&&f>B+1e-13;
+put('phase',svg(z+line(X(e),Y(f),X(e),269,ink,1.6,'stroke-dasharray="3 3"')+dot(X(e),Y(f),'white',10)+dot(X(e),Y(f),yes?green:rust,7),322));
+put('verdict',fact('Worst case',yes?'Forgetting forced':'Bit can persist',yes?'':'coral')+fact('Required f',e>=.25?'Unattainable':'&gt; '+fmt(B,7))+ '<div class=mini>Bounds rounded for display. Use the exact formulas at equality.</div>')
+}
+function rankAt(k){$('rk').value=k;cutsView()}
+function cutsView(){
+let k=v('rk'),loss=schedule.ranks.loss,idx=Math.min(k,16-k)-1;put('rankv',k);
+let z=seq(5,i=>line(35,248-50*i,460,248-50*i)+label(26,253-50*i,i,'end'));
+z+=seq(15,i=>{let x=50+28*i,j=i+1;return line(x,248,x,248-50*loss[j],k===j?rust:green,17)+dot(x,248-50*loss[j],k===j?rust:green,4)+label(x,273,j)});
+put('bars',svg(z+label(456,305,'Rank k','end')));let a=schedule.rates.uncertain.cuts.map(frac),w=Array(8).fill(1);
+for(let i=6;i>=0;i--)w[i]=w[i+1]+(a[7]+(i+1)*.01*w[i+1])/a[i];
+put('effect',fact('Least misses',loss[k]+' of 16',k===8?'coral':'')+'<div class=mini>'+(k===8?'Exactly covered by mask 8.':k===7?'The suffix test collides at (8, 9).':k===9?'The suffix test collides at (0, 7).':'The returned bit alone cannot name this set.')+'</div>');
+put('weights','<div class=facts>'+fact('Loss B'+(idx+1),fmt(a[idx],6))+fact('Weight',fmt(w[idx],4))+'</div>'+svg(seq(8,i=>line(36+i*57,85,36+i*57,85-74*w[i]/w[0],i===idx?rust:green,28)+label(36+i*57,105,i+1)),112))
+}
+function powView(){
+let u=v('lg')/100,y=10**u;
+function lower(x){let B=Math.min(.25,8*x*x),w=1,C=1;for(let k=7;k>0;k--){w+=B*32/Math.min(k,8-k);C+=w}return B/C}
+function upper(x){return -Math.log1p(-8*x*x/(1+Math.sqrt(1-64*x*x)))}
+let [X,Y,z]=axes(-6,-1,-12,0,[-6,-5,-4,-3,-2,-1],[-12,-10,-8,-6,-4,-2,0]);
+for(let [fn,col] of [[upper,rust],[lower,green]]){let F=t=>Y(Math.log10(fn(10**t)));z+=plot(X,F,-6,-1,col)+dot(X(u),F(u),col,6)}
+let T=t=>{let x=10**t,b=Math.sqrt(13/15),r=Math.acos(b)-Math.acos(Math.min(1,b+x));return Y(Math.log10(-Math.log1p(-(Math.sin(r)**2))))};
+z+=plot(X,T,-6,Math.log10(1-Math.sqrt(13/15)),ink,2);
+if(y<=1-Math.sqrt(13/15))z+=dot(X(u),T(u),ink,4);
+put('power',svg(z+line(X(u),34,X(u),269,ink,1,'stroke-dasharray="3 4"')+label(449,312,'log₁₀ δ','end'),322));
+put('dv',y.toExponential(3));put('exps',fact('Uniform exponent',lower(y).toExponential(5))+fact('Adversarial ceiling',upper(y).toExponential(5),'coral')+fact('Plane / uniform at ε = 0',fmt(upper(y)/lower(y),5)))
+}
+let options=Object.keys(schedule.rates),fs=[1,.875,.88,.95,.96,.88,0];
+put('box',seq(options.length,i=>'<option value="'+i+'">'+options[i]+'</option>'));$('box').value=4;
+function costView(){
+let i=v('box'),r=schedule.rates[options[i]],a=frac(r.A_upper),g=frac(r.gamma_lower),l=frac(r.guard_loss),t=Math.ceil(Math.log10(2*Math.max(r.calls||0,r.guard_calls||0,100))),[X,Y,z]=axes(0,t,-5,0,[0,Math.ceil(t/3),Math.ceil(2*t/3),t],[-5,-4,-3,-2,-1,0]);
+z+=line(55,Y(-2),449,Y(-2),ink,2,'stroke-dasharray="6 4"')+label(448,19,'1% at the dashed line','end');
+for(let [n,p,c,col] of [[r.calls,a,g,green],[r.guard_calls,1,-Math.log1p(-l)/2,rust]]){
+if(n)z+=plot(X,x=>Y(cap(Math.log10(16*p)-c*10**x/Math.LN10)),0,t,col)+dot(X(Math.log10(n)),Y(-2),col,6)}
+put('paths',svg(z+label(449,310,'log₁₀ calls','end'),322));
+put('terms','<div class=math>'+(i<7?'h ≥ '+frac(r.h)+' &nbsp; f ≥ '+fs[i]:'Joint margin · '+options[i].split(',')[0])+'<br>ε ≤ '+frac(r.eps)+' &nbsp; ξ ≤ '+frac(r.xi)+'</div>');
+put('prices',fact('Ordinary calls',num(r.calls))+fact('Private calls',num(r.guard_calls),'coral')+'<p class=mini>Private service permits an arbitrary raw tag plus one fixed parity of fresh seed bits. The balance cap must hold for every raw label and parity value.</p>')
+}
+let returned=0;
+function leak(a){returned=a;walshView()}
+function walshView(){
+let u=v('mask'),a=returned,D=schedule.guard,w=D.walsh[2*(u-1)+a],rows=D.rows.map((x,i)=>[i,x]).filter(([i])=>((u&i).toString(2).split('1').length-1)%2===a);
+put('maskv',u.toString(2).padStart(4,'0'));let z=seq(5,j=>line(43,147+(j-2)*54,460,147+(j-2)*54)+label(26,152+(j-2)*54,4-2*j));
+z+=seq(15,i=>line(54+28*i,147,54+28*i,147-w[i]*27,w[i]<0?rust:green,16)+dot(54+28*i,147-w[i]*27,w[i]<0?rust:green,3)+label(54+28*i,286,i+1));put('spectrum',svg(z,302));
+put('ret','<hr>'+fact('Public value '+a+' • largest absolute sum',Math.max(...w.map(Math.abs))+' / 8')+'<p class=mini>Seed → issued translation</p><div class=coords>'+rows.map(([i,x])=>i+'→'+x).join(' &nbsp; ')+'</div><hr>'+fact('Squared residual factor','1/4'))
+}
+let activeChart='E';
+function chart(c){activeChart=c;panelView()}
+function panelView(){
+let d=schedule.balance[activeChart],j=v('pn')-1;put('pnv',(j+1)+' of 17 · '+activeChart);let z='';
+d.panels.forEach((p,r)=>{let y=11+r*17,span=[0];for(let b of p)span.push(...span.map(i=>i^b));
+z+=line(36,y,456,y,r===j?'#f4ddd7':cream,14)+label(28,y+5,r+1,'end')+span.slice(1).map(x=>line(37+x*1.63,y-6,37+x*1.63,y+6,j===r?rust:r<2?ink:green,2)).join('')});
+put('grid',svg(z+[1,64,128,192,255].map(i=>label(37+i*1.63,311,i)).join(''),325));
+put('miss',fact('Least invisible grade',d.twins[j],'coral')+'<p><small>Generators</small><br><span class=coords>'+d.panels[j].join(' · ')+'</span></p><p><small>Positive turns in execution order</small><br><span class=coords>'+d.words[j].slice().reverse().join(' → ')+'</span></p>'+fact('Start frame',j<2?'Real':'Mixed'))
+}
+function tests(n,m){$('cl').value=n;$('pa').value=m;riskView()}
+function riskView(){
+let n=v('cl'),m=v('pa');put('clv',n);put('pav',m);
+function prob(f){let H=Math.max(.9375,(1+Math.sqrt(Math.max(0,1-Math.max(0,8*f-7)**2)))/2);return Math.min(1,H+.021)**n*Math.min(1,(1+f*f)/2+.001)**m}
+let r=0,p=0;for(let j=0;j<=10000;j++){let f=.875+j/80000,q=prob(f);if(q>r){r=q;p=f}}
+let hi=Math.max(.08,Math.ceil(100*r)/100),[X,Y,z]=axes(.875,1,0,hi,[.875,.9,.925,.95,.975,1],[0,+(.25*hi).toFixed(3),+(.5*hi).toFixed(3),+(.75*hi).toFixed(3),hi]);
+put('risk',svg(z+line(55,Y(.05),449,Y(.05),rust,2,'stroke-dasharray="6 4"')+plot(X,x=>Y(prob(x)),.875,1,green)+dot(X(p),Y(r),ink,6)+label(448,20,'5% risk limit in rust','end')+label(449,312,'Root fidelity f','end'),322));
+put('chance',fact('Sampled maximum',fmt(100*r,4)+'%',r>=.05?'coral':'')+fact('Total attempts',n+m)+'<div class=mini>'+ (n+2*m)+' score or emission trials • peak near f = '+fmt(p,5)+'</div>')
+}
+for(let [ids,fn] of [['h f e',phaseView],['rk',cutsView],['lg',powView],['box',costView],['mask',walshView],['pn',panelView],['cl pa',riskView]]){for(let id of ids.split(' '))$(id).oninput=fn;fn()}
+filter();focusNode('x-rate');tab(0);
