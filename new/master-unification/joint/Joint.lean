@@ -57,3 +57,29 @@ theorem shortfall (a b : Rat) :
 #print axioms outputPreimages
 #print axioms shortfall
 end Joint
+
+namespace Joint
+theorem splitRecovery (q l r h : Bool) (valid : (l && r) = false) :
+    let m := bx q (!(bx l r))
+    let detail := (!m) && ((l && h) || (r && !h))
+    (l && detail) = (h && (l && !m)) := by
+  cases q <;> cases l <;> cases r <;> cases h <;> simp_all [bx]
+theorem residual (e c uu hh uh : Rat)
+    (a : uu ≤ 1) (b : hh ≤ 1) (d : c = 1 - 2*e) (f : uh = c) :
+    uu - 2*c*uh + c*c*hh ≤ 4*e*(1-e) := by
+  have n : 0 ≤ c*c := by
+    by_cases u : 0 ≤ c
+    · exact Rat.mul_nonneg u u
+    · have l : 0 ≤ -c := by grind
+      have z := Rat.mul_nonneg l l
+      grind
+  have j := Rat.mul_le_mul_of_nonneg_left b n
+  subst uh
+  subst c
+  grind
+theorem separation : (7:Rat)/808 < 5/101 ∧
+    4*((1:Rat)/2 * (5/101))^2 = (1/202)*(1/2-1/202) := by grind
+#print axioms splitRecovery
+#print axioms residual
+#print axioms separation
+end Joint

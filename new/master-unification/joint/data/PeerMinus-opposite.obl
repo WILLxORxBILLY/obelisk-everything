@@ -1,0 +1,9 @@
+model TwistSign { port [a,b] compare = [[0, 1],[1, 0]] }
+read arrow = [2,3,6,7,2,3,6,7]
+read unsigned = [2,3,6,7,2,3,6,7]
+read sign = [0,0,0,0,1,1,1,1]
+read sector = [1,1,1,1,1,1,1,1]
+read twist = [0,0,0,0,1,1,1,1]
+prove covers([arrow,unsigned], twist)
+refute covers(sign, twist)
+refute force(sign, 1, twist, 1)

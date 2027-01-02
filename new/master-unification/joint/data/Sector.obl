@@ -1,0 +1,10 @@
+model Sector { case 4 }
+read twist = [0,1,0,1]
+read mark = [0,0,1,1]
+read detector = other(twist,mark)
+refute covers(detector,twist)
+refute covers(mark,twist)
+prove covers([detector,mark],twist)
+prove derive([detector,mark],twist)
+prove force(detector,0,twist,"free")
+prove force([detector,mark],0,twist,0)
