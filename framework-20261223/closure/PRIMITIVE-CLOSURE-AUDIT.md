@@ -1305,7 +1305,10 @@ Finster, the ten words (not merged here).
 still fire." A reader with a record keeps something; then the one orbit breaks up and free weights come back (one pair 1 with one
 thing kept; E6 2, and 10 with a full silent set kept; E8 2 and 21; the 142 linked starts with one start item kept, 539 with
 readers told apart by meaning and 268 with readers told apart only by comparing, the Ellis session's count, both rebuilt here;
-none with none left in either). With x kept
+none with none left in either). The Pusey session recounted with its own program (one pair 0 and 1; E6 0, 2 and 10; E8 0 and 2; the 142 starts 0 and 539)
+and traced the two totals the same way: 268 counts meanings up to what is silent to all, so E6 and E8, with nothing silent to all,
+give the same in both counts. Step 438, the mark in 402 and its SHARED line are narrowed to match (staged, not pushed): for answers
+nothing is free, with any record; for kinds of reader the weight is even only where nothing is kept. With x kept
 on one pair, every weight a, (1 − a)/2, (1 − a)/2 is kept (`record_frees_weight`), while y and x + y still weigh alike
 (`record_keeps_coin`). So: **withdrawn** are "stands or falls with the trace rule", "hard problem 1 has no supplied item left",
 "which past one is carries the forced weight" (the weight is on kinds; one kind holds readers with different pasts, and how its
