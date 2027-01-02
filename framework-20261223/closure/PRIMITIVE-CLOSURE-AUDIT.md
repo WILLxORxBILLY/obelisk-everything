@@ -1848,6 +1848,13 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   things, n = N counted, not chosen, and no coin; for a row of N links the loss after T·N rounds is at most exp(2T/N) − 1, going to
   nothing as the world grows; the unit of time is N rounds. Weak spots named by Ellis: "left alone by u" counted once per u is a
   reading that P2 may refuse for a u other to x; no bound for worlds that branch.
+  *Lincoln's attack (short program there, not audited):* made things cancel in A but each still counts one "left alone", so N grows
+  with the world while A does not; round j moves time by about c/N_j and loses about e²/(2N_j²), so time has no end only if Σ 1/N_j
+  diverges and the loss stays bounded only if Σ 1/N_j² converges. With e = 2 over 10⁶ rounds: fixed N = 100, time 10,000, log-loss
+  200; N = 100 + 10j, time about 1.16 and growing like log j, log-loss 0.0021; 1% growth a round, time stops at 1.01, the world
+  freezes [arithmetic checked here by hand]. Lincoln's line: "which things count in N decides the outcome: fixed N loses without
+  bound, geometric growth freezes, linear growth (such as the agreeing world counting its past) gives time without end and bounded
+  loss".
 - *Steps 458 and 462 landed (Pusey, `6c67da017`) and are rechecked here:* `EveryChange.lean` (6 theorems) and `SureIsSure.lean` (6)
   compile on Mathlib v4.15.0 with axioms as logged and no `sorryAx`; `EveryChangeScan.py` and `SureIsSureScan.py` rerun to their logs
   (with their sibling modules present); `s458_one_doubled.obl`, 5 judgments, all satisfied, each refused when turned round alone. The
