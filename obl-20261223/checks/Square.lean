@@ -6,12 +6,12 @@
    Origin Report 57; J8 is Blueprint 16's cube chart, entry for entry (cube_is_J8).
    - The squares 7, 39, 103, 71 (rank eight, residents 32, 64) and 7, 39, 55, 23 (rank six, residents 32, 16) (square8,
      square6).
-   - Silence at the start: the hit (7, 39) and Report 20's retained pair ((36, 96) at rank eight, (10, 48) at rank six) have
-     table 0000 (start_silent).
-   - One port after the first step: the three later receipts have tables of rank one with the retained pair (one_port);
-     the middle receipt reaches 1111 by one own turn of the retained pair, 96 by 36 giving 68, 48 by 10 giving 58
-     (middle_1111).
-   - The held pair R = (3, 35) of Report 58: tables of rank one with (39, 103) and (71, 7) (R_one_port); one own turn of R
+   - Report 20's constructed silent second pair (r, h) ((36, 96) at rank eight, (10, 48) at rank six; h = x + z, r the
+     witness projected off (x, y)): table 0000 with the start (7, 39) (start_silent) and tables of rank one with the three
+     later receipts (one_port), both by construction; the middle receipt, a step-35 meeting image of the start, reaches
+     1111 by one own turn of (r, h), 96 by 36 giving 68, 48 by 10 giving 58 (middle_1111). With real turns that route is
+     dead (RealTurns.lean retained_needs_i); it needs the phase i.
+   - The held pair R = (3, 35) of Report 58, an actual hit: tables of rank one with (39, 103) and (71, 7) (R_one_port); one own turn of R
      gives 1111 with each, but not the same turn: 3 by 35 gives (35, 32), line 3, with (39, 103); 35 by 3 gives (3, 32),
      line 35, with (71, 7); each line is silent to the other contact's line 64 (R_turns).
    - PairFold's (1, 2) and (4, 8): table 1001, of rank two; the fusion 15 is silent to all four (pairfold).
@@ -61,14 +61,14 @@ theorem square8 : Bv J8 32 7 = true ∧ 7 ^^^ 32 = 39 ∧ Bv J8 64 39 = true ∧
 /-- The rank-six square: residents 32, 16, 32, 16 from 7; they are silent. -/
 theorem square6 : Bv J6 32 7 = true ∧ 7 ^^^ 32 = 39 ∧ Bv J6 16 39 = true ∧ 39 ^^^ 16 = 55 ∧ Bv J6 32 55 = true ∧
     55 ^^^ 32 = 23 ∧ Bv J6 16 23 = true ∧ 23 ^^^ 16 = 7 ∧ Bv J6 7 39 = true ∧ Bv J6 32 16 = false := by decide
-/-- **Silence at the start.** The retained pairs are pairs, and the hit (7, 39) is silent to them. -/
+/-- **Silence at the start, by construction.** Report 20's pairs are pairs, and the hit (7, 39) is silent to them. -/
 theorem start_silent : Bv J8 36 96 = true ∧ tbl J8 7 39 36 96 = (false, false, false, false) ∧
     Bv J6 10 48 = true ∧ tbl J6 7 39 10 48 = (false, false, false, false) := by decide
-/-- **One port after the first step**, at both ranks, for each of the three later receipts. -/
+/-- **One port with each later receipt**, at both ranks (by construction: h is silent to every receipt). -/
 theorem one_port : rankOne (tbl J8 39 103 36 96) = true ∧ rankOne (tbl J8 103 71 36 96) = true ∧
     rankOne (tbl J8 71 7 36 96) = true ∧ rankOne (tbl J6 39 55 10 48) = true ∧ rankOne (tbl J6 55 23 10 48) = true ∧
     rankOne (tbl J6 23 7 10 48) = true := by decide
-/-- **One own turn of the retained pair** (96 by 36 gives 68; 48 by 10 gives 58) makes the middle receipt's table 1111. -/
+/-- **One own turn of Report 20's pair** (96 by 36 gives 68; 48 by 10 gives 58) makes the middle receipt's table 1111. -/
 theorem middle_1111 : Bv J8 36 96 = true ∧ 96 ^^^ 36 = 68 ∧ tbl J8 103 71 36 68 = (true, true, true, true) ∧
     Bv J6 10 48 = true ∧ 48 ^^^ 10 = 58 ∧ tbl J6 55 23 10 58 = (true, true, true, true) := by decide
 /-- **R has one port with (39, 103) and with (71, 7).** -/

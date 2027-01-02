@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Agent-written, 2027-01-01. Writes ../obl/57-Reading.obl (DERIVATION step 38, contact/READING.md): a root reads the
-double-cover sign on the actual rank-eight square. Own code. The chart J8 is carried to words on four wires as in
-emit_square.py, with a fifth wire for the root; every comparison of the axis words is claimed. The contacts are the held
+double-cover sign on the actual rank-eight square. Own code. The chart J8 is carried to words on four wires by the basis
+change of emit_square.py, with a fifth wire for the root; here the axis words carry no phase (each squares to +1); every
+comparison of the axis words is claimed. Revised 2027-01-02 after two independent reviews: all four parents are questions,
+the root's parents are pinned to their grades, and every conjugation is pinned to its sign. The contacts are the held
 pair R after its own turn, (35, 32), and the receipt (103, 39). The root meets R only: 35 branch-conditioned twice, with 103
 acting in both branches. A branch-conditioned word v is three signed quarter turns (by Z v with -i, by v with i, by Z with
 i; Contact.lean three_turns), every branch a claim, every block's output pinned to the rule (X -> X v; g -> g Z when g is
@@ -57,7 +59,7 @@ def product(name, names):
 PROBES = []
 def equal_sign(d, s):
     """d is s times the identity: sign, square, and silence to X and Z on every wire"""
-    val = V[d]; assert not any(val[1]) and not any(val[2]) and val[0] == 2 * s
+    val = V[d]; expect((any(val[1]), any(val[2]), val[0]), (False, False, 2 * s))
     claim(f'enact({d}, "sign")', s); claim(f'enact(enact({d}, {d}), "sign")', 0)
     for p in PROBES: claim(comm(d, p), 0)
 def scalar_up_to_phase(d):
@@ -91,13 +93,19 @@ say('# the two contacts are pairs, and their table is 1111')
 expect(other(g35, 't32'), 1); expect(other('g103', g39), 1)
 for a in (g35, 't32'):
     for b in ('g103', g39): expect(other(a, b), 1)
-say('# the parents used in branches, as questions (the phase that makes each square +1)')
+say('# all four parents as questions (each with the phase that makes its square +1): 35 and 103 square to +1 as written; 39')
+say('# and the turned word 32 take the phase i. Each root parent is pinned to its grade. The two contacts (x, u) and (z, y) are')
+say('# pairs with table 1111, so both lifts are involutions (Contact.lean lift_factor) and rooted_factor makes the root\'s')
+say('# reading of x against z the sign between the two orders of the lifts')
 def question(name, base):
     w = V[base]; sq = mul(w, w)[0]
     if sq == 0: defw(name, base, w)
     else: defw(name, f'enact(word("iIIIII"), {base})', mul((1, (0,) * N, (0,) * N), w))
-    claim(f'enact(enact({name}, {name}), "sign")', 0)
-question('x', g35); question('z', 'g103')
+    claim(f'enact(enact({name}, {name}), "sign")', 0); expect(mul(V[name], V[name])[0], 0)
+    defw(name + 'g', f'enact({name}, enact({base}, "inv"))', mul(V[name], inv(V[base]))); scalar_up_to_phase(name + 'g')
+question('x', g35); question('u', 't32'); question('z', 'g103'); question('y', g39)
+expect(other('x', 'u'), 1); expect(other('z', 'y'), 1)
+expect(tuple(other(a, b) for a in ('x', 'u') for b in ('z', 'y')), (1, 1, 1, 1))
 lit('xr', (0, (0,) * 4 + (1,), (0,) * 5)); lit('zr', (0, (0,) * 5, (0,) * 4 + (1,)))
 lit('i1', (1, (0,) * N, (0,) * N)); lit('mi1', (3, (0,) * N, (0,) * N))
 def sturn(m_, sgn, g, tag):
@@ -118,14 +126,20 @@ say('# the root meets R: x branch-conditioned, then z acts in both branches (con
 g = branch('x', 'xr', 's0'); pin(g, ['xr', 'x'], 's0')
 say('# after the first meeting the root\'s charge is other to z exactly when the contacts share the port: it passes on')
 expect(other(g, 'z'), e)
-defw('s1', f'enact(z, {g}, enact(z, "inv"))', mul(mul(V['z'], V[g]), inv(V['z'])))
+say('# conjugation by z: the charge g goes to -g exactly when g is other to z; both conjugations are pinned to that sign')
+def conj(tag, g):
+    e_ = other(g, 'z')
+    defw(tag, f'enact(z, {g}, enact(z, "inv"))', mul(mul(V['z'], V[g]), inv(V['z'])))
+    defw(tag + 'q', f'enact({tag}, enact({g}, "inv"))', mul(V[tag], inv(V[g]))); equal_sign(tag + 'q', e_)
+conj('s1', g)
 g = branch('x', 's1', 's2'); pin(g, ['s1', 'x'], 's2')
-defw('s3', f'enact(z, {g}, enact(z, "inv"))', mul(mul(V['z'], V[g]), inv(V['z'])))
+conj('s3', g)
 defw('sd', 'enact(s3, enact(xr, "inv"))', mul(V['s3'], inv(V['xr'])))
 say(f'# the root reads {"-1" if e else "+1"}: the two orders of the lifts of the two actual contacts differ by {"-1" if e else "nothing"}')
 equal_sign('sd', e)
-say('# control: a root that never meets is silent to both contacts')
+say('# control: a root that never meets is silent to both contacts (by the wire layout)')
 for a in (g35, 't32', 'g103', g39): expect(other('xr', a), 0)
-say('# control: with R as given, (3, 35), the table with (103, 39) is 0011 (step 36 wrote it 0101, as columns): not constant, so no sign of the orders to read')
+say('# control: with R as given, (3, 35), the table with (103, 39) is 0011 (step 36 wrote it 0101, as columns): not constant, so')
+say('# rooted_factor does not apply; the root would still read 35 against 103, but that is then not a sign between the orders')
 expect(tuple(other(a, b) for a in (g3, g35) for b in ('g103', g39)), (0, 0, 1, 1))
 print('\n'.join(out))

@@ -1,9 +1,9 @@
 1 the charts are symmetric, zero on the diagonal, nondegenerate; J8 is the cube chart; the basis change keeps B on every pair: True
 2 the squares: rank eight 7, 39, 103, 71 by 32, 64; rank six 7, 39, 55, 23 by 32, 16; each step a hit; the actors silent: True
-3 silence at the start: at both ranks the hit (7, 39) is silent to the retained pair, with four independent grades: True
-4 one port after the first step: each later receipt has one port with the retained pair; the middle one reaches 1111 by one own turn of the retained pair, the others by one on each side: True
-5 R: one port with (39, 103) and (71, 7); 3 by 35 gives 1111 with the first (line 3), 35 by 3 with the second (line 35); no one turn serves both: True
+3 Report 20's construction gives (36, 96) and (10, 48); by construction silent to the start (7, 39), four independent grades: True
+4 each later receipt has one port with (r, h), by construction (h silent to all, r meets the second actor); the middle one is a meeting image of the start and reaches 1111 by one own turn: True
+5 R: port counts 2, 1, 2, 1 with the four receipts; each own turn, built from R, gives 1111 with one receipt only ((39, 103), then (71, 7)); lines silent to 64: True
 6 exact: in all 8 cases of table 1111 the lifts anticommute for all 256 signs and phases, and the turns by the lines commute: True
-7 declared charge: the R cases' lifts / sqrt2 square to -1, as one contact already does (K6); with 64 even, (103, 39) mixes parity (nilpotent real lift, K5); with i it squares to 2: True
+7 declared charge: R's charges 3, 35, 32 and the receipts' parents odd (the start too, K6); Report 20's 36, 96 even and 68 odd; 103 and 39 differ in parity exactly when 64 is even (K5): True
 8 PairFold (1,2), (4,8): two ports; never equal up to a sign for any parents and signs; the difference has two terms 15 apart, 15 silent to all four: True
 9 R carried to rank six (as the ledger's K9): with (39, 55) and (23, 7), independent grades and two ports: True

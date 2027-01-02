@@ -110,19 +110,17 @@ b += text(24, 344, 'both parents of a pair, it breaks it exactly when it acts on
 b += text(24, 364, 'Own turns never leave 0000, and never change the number of ports; with one port they can always reach 1111.', 13)
 open(os.path.join(HERE, 'plate-4-meeting.svg'), 'w').write(svg(840, 390, b, 'Meetings from silence'))
 # Plate 5: the actual fixtures (step 36)
-b = text(24, 36, 'Plate 5. The actual squares: silent at the start, one port after the first step, 1111 after one own turn', 18, weight='600')
+b = text(24, 36, 'Plate 5. The actual square: the actual hit R carries the sign with real turns; the constructed pair needs i', 18, weight='600')
 def box(x, y, w, h, fill, lines, ink='#191919'):
     o = f"<rect x='{x}' y='{y}' width='{w}' height='{h}' rx='6' fill='{fill}'/>"
     for k, (t, sz, wt) in enumerate(lines): o += text(x + 12, y + 24 + k * 20, t, sz, ink, weight=wt)
     return o
-b += box(24, 60, 270, 150, COL['none'], [('Start: the hit (7, 39)', 14, '600'), ('with the retained pair', 13, 'normal'), ('(36, 96) at rank eight, (10, 48) at six', 13, 'normal'), ('table 0000: silent, no port', 13, 'normal'), ('own turns never make one', 13, 'normal')])
-b += f"<line x1='304' y1='135' x2='334' y2='135' stroke='#666666' stroke-width='2'/><path d='M334,129 L344,135 L334,141 z' fill='#666666'/>"
-b += box(354, 60, 270, 150, COL['parent sign'], [('After the first step', 14, '600'), ('each later receipt', 13, 'normal'), ('with the retained pair:', 13, 'normal'), ('one port (a table of rank one)', 13, 'normal'), ('the square made the port', 13, 'normal')], '#ffffff')
-b += f"<line x1='634' y1='135' x2='664' y2='135' stroke='#666666' stroke-width='2'/><path d='M664,129 L674,135 L664,141 z' fill='#666666'/>"
-b += box(684, 60, 270, 150, COL['scalar'], [('One own turn', 14, '600'), ('96 by 36 gives 68 (rank eight)', 13, 'normal'), ('48 by 10 gives 58 (rank six)', 13, 'normal'), ('middle receipt: table 1111', 13, 'normal'), ('turns commute, lifts anticommute', 13, 'normal')], '#ffffff')
-b += box(24, 230, 460, 130, COL['scalar'], [('The held pair R = (3, 35), rank eight', 14, '600'), ('one port with (39, 103) and with (71, 7)', 13, 'normal'), ('3 by 35 gives (35, 32): 1111 with (39, 103)', 13, 'normal'), ('35 by 3 gives (3, 32): 1111 with (71, 7); not one turn for both', 13, 'normal')], '#ffffff')
+b += box(24, 60, 300, 150, COL['scalar'], [('The held pair R = (3, 35): an actual hit', 14, '600'), ('one port with (39, 103) and (71, 7)', 13, 'normal'), ('3 by 35 gives (35, 32): 1111 with (39, 103)', 13, 'normal'), ('35 by 3 gives (3, 32): 1111 with (71, 7)', 13, 'normal'), ('real turns: all three charges odd', 13, 'normal')], '#ffffff')
+b += box(339, 60, 300, 150, COL['parent sign'], [("Report 20's constructed pair (r, h)", 14, '600'), ('(36, 96) at rank eight, (10, 48) at six', 13, 'normal'), ('silent to the start, one port with', 13, 'normal'), ('the later receipts: by construction', 13, 'normal'), ('one own turn: 1111 with the middle one', 13, 'normal')], '#ffffff')
+b += box(654, 60, 300, 150, COL['none'], [('Real turns tell them apart', 14, '600'), ('a real turn needs an odd actor', 13, 'normal'), ("R: 3, 35, 32 odd in all 32 structures", 13, 'normal'), ('(r, h): h = 32 + 64 is even, so its', 13, 'normal'), ('route needs the phase i', 13, 'normal')])
+b += box(24, 230, 460, 130, COL['scalar'], [('In every 1111 case', 14, '600'), ('the turns by the two lines commute', 13, 'normal'), ('the lifts anticommute, for any signs and phases', 13, 'normal'), ('a root reads the sign for R (57-Reading)', 13, 'normal')], '#ffffff')
 b += box(494, 230, 460, 130, COL['bare port'], [('PairFold: (1, 2) and (4, 8)', 14, '600'), ('table 1001: two ports, never a sign', 13, 'normal'), ('the orders differ on the bare port 15', 13, 'normal'), ('(the cube chart is J8)', 13, 'normal')], '#ffffff')
 b += text(24, 390, 'Step 35: for independent grades, a \u22121 between the two orders needs exactly one port, and own choices of parents never change', 13)
-b += text(24, 410, 'the number of ports. Square.lean; square_checks.py; obl/56-Square.obl (295 claims, the charts claimed axis by axis). Report 20: the pairs.', 13)
+b += text(24, 410, 'the number of ports. Square.lean; square_checks.py; RealTurns.lean; obl/56-Square.obl (311 claims); obl/57-Reading.obl (169). Report 20: its pair.', 13)
 open(os.path.join(HERE, 'plate-5-square.svg'), 'w').write(svg(980, 430, b, 'The actual fixtures'))
 print('wrote 5 plates and table.json:', len(ROWS), 'rows')

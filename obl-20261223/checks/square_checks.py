@@ -3,26 +3,32 @@
 # J8 = (22, 41, 73, 134, 97, 146, 148, 104) and the rank-six form J6 = (36, 20, 11, 4, 2, 1) of Origin Report 57. Blueprint
 # 16's cube chart (axes i, j other when i xor j is 1, 2 or 4) is the same form as J8, entry for entry. A grade is a bit
 # vector; B(x, y) = x^T J y over F2. Each chart is carried to Pauli words by a basis change that keeps B (a symplectic
-# basis). Pairs: the receipts of the two squares; the retained pairs of Report 20 (36, 96) at rank eight and (10, 48) at rank
-# six ("the original two hyperbolic pairs are 7,39 and r,h"); the held pair R = (3, 35) of Report 58, at rank eight only;
-# PairFold's (1, 2) and (4, 8) (the ledger's K8). Every line below is listed here:
+# basis). Pairs: the receipts of the two squares; Report 20's constructed silent second pair (r, h) (fixtures README §2:
+# h = x + z, the radical of the square's first three vertices; r = the witness t projected off (x, y)), which is (36, 96) at
+# rank eight (t = 35) and (10, 48) at rank six (t = 10); the held pair R = (3, 35) of Report 58, an actual hit, at rank eight
+# only; PairFold's (1, 2) and (4, 8) (the ledger's K8). Revised 2027-01-02 after two independent reviews. Every line below is
+# listed here:
 #  1 the charts are symmetric with zero diagonal and nondegenerate; J8 is the cube chart; the basis change keeps B on every
 #    pair of grades (all 65,536 at rank eight, all 4,096 at rank six);
 #  2 the squares: rank eight 7 -> 39 -> 103 -> 71 -> 7 by the residents 32, 64, 32, 64; rank six 7 -> 39 -> 55 -> 23 -> 7 by
 #    32, 16, 32, 16; each step is a hit; the two actors of each square are silent;
-#  3 silence at the start: at both ranks the hit (7, 39) is silent to the retained pair (table 0000, four independent grades);
-#  4 one port after the first step: at both ranks each of the three later receipts has four independent grades with the
-#    retained pair and exactly one port; the middle receipt ((103, 71), (55, 23)) reaches 1111 by one own turn of the
-#    retained pair ((36, 96) -> (36, 68); (10, 48) -> (10, 58)); the other two need one own turn on each side;
-#  5 R at rank eight: one port with (39, 103) and with (71, 7), two ports with the others (a shared charge); one own turn of
-#    R reaches 1111 with each, but not the same turn: 3 by 35 gives (35, 32), line 3, with (39, 103); 35 by 3 gives (3, 32),
-#    line 35, with (71, 7); in both cases the lines are silent to the other contact's line 64;
+#  3 Report 20's construction gives (r, h) = (36, 96) and (10, 48); it is silent to the start (7, 39) (table 0000, four
+#    independent grades) by construction;
+#  4 each later receipt has four independent grades with (r, h) and exactly one port, and this too follows from the
+#    construction: h is silent to every receipt (they lie in the span of x, y, z) and r meets the second actor; the middle
+#    receipt ((103, 71), (55, 23)) is a step-35 meeting image of the start (the second actor acting on both parents) and
+#    reaches 1111 by one own turn of (r, h) ((36, 96) -> (36, 68); (10, 48) -> (10, 58)); the other two need one own turn
+#    on each side;
+#  5 R at rank eight: its port counts with the four receipts (7, 39), (39, 103), (103, 71), (71, 7) are 2, 1, 2, 1 (the
+#    twos through a shared charge); each of R's two own turns is built from R: turning R's first parent by its second gives
+#    1111 with (39, 103) only, turning the second by the first gives 1111 with (71, 7) only; each turned R's line is silent
+#    to the receipt's line 64;
 #  6 exact algebra: in every 1111 case above, (x + y)(z + w) = -(z + w)(x + y) for every choice of signs and phases of the
 #    four parents, and the turns by the two lines commute on every grade;
-#  7 signed structure, with abstract real generators g_v of square (-1)^q(v): under Blueprint 16's declared charge (the
-#    refinement with every axis odd) the parents of the R cases are odd, so each lift divided by sqrt 2 squares to -1, as a
-#    single contact already does (the ledger's K6); with resident 64 even, (103, 39) has one even and one odd parent, so
-#    its real lift is nilpotent (the ledger's K5), and with i on the odd parent it squares to 2;
+#  7 parities under a signed structure q (a refinement): under Blueprint 16's declared charge (every axis odd) the three
+#    charges of R (3, 35, 32) and the receipts' parents are odd, the start (7, 39) too (a single contact's lift then squares
+#    to -1 already, the ledger's K6), while Report 20's pair has 36 and 96 even and 68 odd; for every structure the parities
+#    of 103 and 39 differ exactly when 64 is even (the ledger's K5 case). The real algebra is built in realturn_checks.py;
 #  8 PairFold: (1, 2) and (4, 8) have independent grades and two ports (table 1001); no choice of parents and signs makes
 #    the orders equal up to a sign; (x+y)(z+w) - (z+w)(x+y) has two terms whose grades differ by 15, the fusion of the two
 #    lines, which is silent to all four parents: a bare port;
@@ -115,10 +121,12 @@ print('2 the squares: rank eight 7, 39, 103, 71 by 32, 64; rank six 7, 39, 55, 2
 SQ8 = [(7, 39), (39, 103), (103, 71), (71, 7)]; SQ6 = [(7, 39), (39, 55), (55, 23), (23, 7)]
 RET8, RET6, R = (36, 96), (10, 48), (3, 35)
 # 3
-ok3 = B8(*RET8) == 1 and B6(*RET6) == 1
+def project(t, x, y, B): return t ^ (x if B(t, y) else 0) ^ (y if B(t, x) else 0)
+ok3 = (project(35, 7, 39, B8), 7 ^ 103) == RET8 and (project(10, 7, 39, B6), 7 ^ 55) == RET6
+ok3 &= B8(*RET8) == 1 and B6(*RET6) == 1
 ok3 &= table(B8, 7, 39, *RET8) == (0, 0, 0, 0) and rank([7, 39, *RET8]) == 4
 ok3 &= table(B6, 7, 39, *RET6) == (0, 0, 0, 0) and rank([7, 39, *RET6], 6) == 4
-print('3 silence at the start: at both ranks the hit (7, 39) is silent to the retained pair, with four independent grades:', ok3)
+print('3 Report 20\'s construction gives (36, 96) and (10, 48); by construction silent to the start (7, 39), four independent grades:', ok3)
 
 # 4
 ok4 = True
@@ -127,19 +135,20 @@ for B, sq, ret, n, mid, newret in ((B8, SQ8, RET8, 8, (103, 71), (36, 68)), (B6,
         M = table(B, p, q, *ret); t = turns(B, p, q, *ret)
         ok4 &= rank([p, q, *ret], n) == 4 and rk2(M) == 1 and t is not None
         ok4 &= t[0] == (1 if (p, q) == mid else 2)
-    ok4 &= table(B, *mid, *newret) == (1, 1, 1, 1) and (ret[0] ^ ret[1]) ^ ret[0] == ret[1] and (newret[1] == ret[0] ^ ret[1])
-print('4 one port after the first step: each later receipt has one port with the retained pair; the middle one reaches 1111 by one own turn of the retained pair, the others by one on each side:', ok4)
+        ok4 &= B(ret[1], p) == 0 and B(ret[1], q) == 0
+    a2 = sq[1][1] ^ sq[1][0]
+    ok4 &= B(ret[0], a2) == 1 and {mid[0], mid[1]} == {7 ^ a2 if B(a2, 7) else 7, 39 ^ a2 if B(a2, 39) else 39}
+    ok4 &= table(B, *mid, *newret) == (1, 1, 1, 1) and newret == (ret[0], ret[0] ^ ret[1])
+print('4 each later receipt has one port with (r, h), by construction (h silent to all, r meets the second actor); the middle one is a meeting image of the start and reaches 1111 by one own turn:', ok4)
 
 # 5
-ok5 = B8(*R) == 1 and (3 ^ 35) == 32
-for (p, q) in SQ8:
-    M = table(B8, p, q, *R)
-    if rank([p, q, *R]) == 4: ok5 &= rk2(M) == 1
-    else: ok5 &= rk2(M) == 2 and bool({p, q, p ^ q} & {3, 35, 32})
-ok5 &= table(B8, 103, 39, 35, 32) == (1, 1, 1, 1) and table(B8, 7, 71, 35, 32) != (1, 1, 1, 1)
-ok5 &= table(B8, 7, 71, 3, 32) == (1, 1, 1, 1) and table(B8, 103, 39, 3, 32) != (1, 1, 1, 1)
-ok5 &= (35 ^ 32) == 3 and (3 ^ 32) == 35 and B8(3, 64) == 0 and B8(35, 64) == 0
-print('5 R: one port with (39, 103) and (71, 7); 3 by 35 gives 1111 with the first (line 3), 35 by 3 with the second (line 35); no one turn serves both:', ok5)
+ok5 = B8(*R) == 1 and [rk2(table(B8, p, q, *R)) for (p, q) in SQ8] == [2, 1, 2, 1]
+ok5 &= all(bool({p, q, p ^ q} & {R[0], R[1], R[0] ^ R[1]}) for (p, q) in (SQ8[0], SQ8[2]))
+Ra = (R[1], R[0] ^ R[1]); Rb = (R[0], R[0] ^ R[1])      # R's first parent turned by its second; its second turned by its first
+ok5 &= [table(B8, q, p, *Ra) == (1, 1, 1, 1) for (p, q) in SQ8] == [False, True, False, False]
+ok5 &= [table(B8, q, p, *Rb) == (1, 1, 1, 1) for (p, q) in SQ8] == [False, False, False, True]
+ok5 &= B8(Ra[0] ^ Ra[1], 64) == 0 and B8(Rb[0] ^ Rb[1], 64) == 0 and Ra == (35, 32) and Rb == (3, 32)
+print('5 R: port counts 2, 1, 2, 1 with the four receipts; each own turn, built from R, gives 1111 with one receipt only ((39, 103), then (71, 7)); lines silent to 64:', ok5)
 
 # 6
 CASES8 = [((103, 71), (36, 68)), ((103, 64), (36, 68)), ((71, 64), (36, 68)), ((103, 39), (35, 32)), ((7, 71), (3, 32))]
@@ -160,16 +169,11 @@ print('6 exact: in all 8 cases of table 1111 the lifts anticommute for all 256 s
 # 7
 Jm = [[J8[j] >> i & 1 for j in range(8)] for i in range(8)]
 def q(c, p): return (sum(c[i] for i in range(8) if p >> i & 1) + sum(Jm[i][j] for i in range(8) for j in range(i) if p >> i & 1 and p >> j & 1)) % 2
-decl, even = (1,) * 8, (0,) * 8
-sqs = lambda c, v: -1 if q(c, v) else 1
-ok7 = all(q(decl, v) == 1 for v in (35, 32, 103, 39, 3, 7, 71))
-ok7 &= sqs(decl, 35) + sqs(decl, 32) == -2 and sqs(decl, 103) + sqs(decl, 39) == -2 and sqs(decl, 7) + sqs(decl, 71) == -2
-ok7 &= q(decl, 7) + q(decl, 39) == 2  # a single contact (7, 39): its lift / sqrt 2 squares to -1 already (K6)
+decl = (1,) * 8
+ok7 = all(q(decl, v) == 1 for v in (3, 35, 32, 103, 39, 7, 71, 64))
+ok7 &= q(decl, 36) == 0 and q(decl, 96) == 0 and q(decl, 68) == 1
 ok7 &= all((q(c, 103) + q(c, 39)) % 2 == 1 - q(c, 64) for c in itertools.product((0, 1), repeat=8))
-ok7 &= q(even, 64) == 0 and q(even, 103) != q(even, 39)
-# with the phase i on the odd parent: (g + i h)^2 = g^2 - h^2 = 1 - (-1) = 2
-ok7 &= 1 - sqs(even, 39) == 2 and sqs(even, 103) == 1
-print('7 declared charge: the R cases\' lifts / sqrt2 square to -1, as one contact already does (K6); with 64 even, (103, 39) mixes parity (nilpotent real lift, K5); with i it squares to 2:', ok7)
+print('7 declared charge: R\'s charges 3, 35, 32 and the receipts\' parents odd (the start too, K6); Report 20\'s 36, 96 even and 68 odd; 103 and 39 differ in parity exactly when 64 is even (K5):', ok7)
 
 # 8
 BC = Bf(JC); phiC, mC = to_pauli(BC, 8)

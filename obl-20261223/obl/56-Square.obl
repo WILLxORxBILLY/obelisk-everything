@@ -1,9 +1,11 @@
 # 56. The actual fixtures, read with step 35. Register: F15, F16, F18. Words: word, enact. With ../checks/Square.lean
 # (11 theorems) and ../checks/square_checks.py; written by ../contact/emit_square.py; see ../contact/SQUARE.md and
-# DERIVATION step 36. Charts: J8 and J6 of Origin Report 57 (2b239121); J8 is Blueprint 16's cube chart. At both ranks the
-# hit (7, 39) is silent to the retained pair of Report 20 (b2f02922); each later receipt shares one port with it, and the
-# middle one reaches 1111 by one own turn of the retained pair. The held pair R = (3, 35) of Report 58 reaches 1111 with
-# (39, 103) by the own turn 3 by 35 and with (71, 7) by 35 by 3. PairFold's (1, 2), (4, 8): two ports, a bare port.
+# DERIVATION step 36. Charts: J8 = [22, 41, 73, 134, 97, 146, 148, 104] and J6 = [36, 20, 11, 4, 2, 1] of Origin Report 57 (2b239121); J8 is Blueprint 16's cube chart
+# (checked by the emitter). Report 20's constructed silent second pair (r, h) (b2f02922): (36, 96) at rank eight, (10, 48) at
+# rank six; silent to the start (7, 39) and one port with each later receipt, both by construction. The held pair R = (3, 35)
+# of Report 58, an actual hit, reaches 1111 with (39, 103) by the own turn 3 by 35 and with (71, 7) by 35 by 3. With real
+# turns (step 37) R's three charges are odd and its lifts invertible; (r, h) has 36 and 96 even: its route needs the phase
+# i. PairFold's (1, 2), (4, 8): two ports, a bare port.
 model Square { case 1 }
 read zero = [0]
 # ==== rank eight (J8, four wires) ====
@@ -92,7 +94,7 @@ prove force(zero, 0, [enact(enact(enact(ad39, apX2), enact(enact(apX2, ad39), "i
 prove force(zero, 0, [enact(enact(enact(ad39, apZ2), enact(enact(apZ2, ad39), "inv")), "sign")], 0)
 prove force(zero, 0, [enact(enact(enact(ad39, apX3), enact(enact(apX3, ad39), "inv")), "sign")], 0)
 prove force(zero, 0, [enact(enact(enact(ad39, apZ3), enact(enact(apZ3, ad39), "inv")), "sign")], 0)
-# the retained pair (36, 96) of Report 20: a pair, silent to the start (7, 39), with independent grades
+# Report 20's pair (36, 96): a pair, silent to the start (7, 39) by construction, with independent grades
 word ag36 = enact(ae2, ae5)
 word ag96 = enact(ae5, ae6)
 prove force(zero, 0, [enact(enact(enact(ag36, ag96), enact(enact(ag96, ag36), "inv")), "sign")], 1)
@@ -178,7 +180,8 @@ word xa71_a7b_ag36_ag96 = enact(enact(enact(a71, a7b), ag36), ag96)
 prove force(zero, 0, [enact(enact(enact(xa71_a7b_ag36_ag96, apX0), enact(enact(apX0, xa71_a7b_ag36_ag96), "inv")), "sign")], 1)
 prove force(zero, 0, [enact(enact(enact(a7b, ag36), enact(enact(ag36, a7b), "inv")), "sign")], 0)
 prove force(zero, 0, [enact(enact(enact(a7b, ag96), enact(enact(ag96, a7b), "inv")), "sign")], 0)
-# one own turn of the retained pair: 96 by 36 is i 36 96, of grade 68; the middle receipt then has table 1111
+# one own turn of the pair, with the phase i: 96 by 36 is i 36 96, of grade 68; it is a pair with 36, and the middle
+# receipt then has table 1111; with i, 36 and the turned word both square to +1, so the lift is an involution
 word at68 = enact(word("iIIII"), ag36, ag96)
 word ag68 = enact(ae2, ae6)
 word ad68 = enact(at68, enact(ag68, "inv"))
@@ -190,8 +193,15 @@ prove force(zero, 0, [enact(enact(enact(ad68, apX2), enact(enact(apX2, ad68), "i
 prove force(zero, 0, [enact(enact(enact(ad68, apZ2), enact(enact(apZ2, ad68), "inv")), "sign")], 0)
 prove force(zero, 0, [enact(enact(enact(ad68, apX3), enact(enact(apX3, ad68), "inv")), "sign")], 0)
 prove force(zero, 0, [enact(enact(enact(ad68, apZ3), enact(enact(apZ3, ad68), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(ag36, at68), enact(enact(at68, ag36), "inv")), "sign")], 1)
 prove force(zero, 0, [enact(enact(enact(a103, at68), enact(enact(at68, a103), "inv")), "sign")], 1)
 prove force(zero, 0, [enact(enact(enact(a71, at68), enact(enact(at68, a71), "inv")), "sign")], 1)
+prove force(zero, 0, [enact(enact(ag36, ag36), "sign")], 0)
+prove force(zero, 0, [enact(enact(at68, at68), "sign")], 0)
+# with real turns (the declared charge: odd axis words) the three charges 36, 96, 68 are not all odd: 36 and 96 square to
+# +1, 68 to -1; so no real own turn of (36, 96) is live with an invertible lift (RealTurns.lean own_turn_real)
+prove force(zero, 0, [enact(enact(ag96, ag96), "sign")], 0)
+prove force(zero, 0, [enact(enact(ag68, ag68), "sign")], 1)
 # the held pair R = (3, 35) of Report 58: one port with (39, 103) and with (71, 7)
 word ag3 = enact(ae0, ae1)
 word ag35 = enact(enact(ae0, ae1), ae5)
@@ -244,9 +254,10 @@ prove force(zero, 0, [enact(enact(enact(a71, ag3), enact(enact(ag3, a71), "inv")
 prove force(zero, 0, [enact(enact(enact(a71, ag35), enact(enact(ag35, a71), "inv")), "sign")], 0)
 prove force(zero, 0, [enact(enact(enact(a7b, ag3), enact(enact(ag3, a7b), "inv")), "sign")], 1)
 prove force(zero, 0, [enact(enact(enact(a7b, ag35), enact(enact(ag35, a7b), "inv")), "sign")], 0)
-# 3 turned by 35 is i 35 3, of grade 32: with R as (35, 32) the table with (103, 39) is 1111; R's line is then 3, silent
-# to the other line 64
-word at32 = enact(word("iIIII"), ag35, ag3)
+# the real turn of 3 by 35 is the product 35 3 (conjugation by 1 + 35, with 35 odd), of grade 32: it is the resident up to
+# a sign (the quotient is a scalar of square +1). With R as (35, 32) the table with (103, 39) is 1111; R's line is then 3,
+# silent to the other line 64
+word at32 = enact(ag35, ag3)
 word ad32 = enact(at32, enact(ae5, "inv"))
 prove force(zero, 0, [enact(enact(enact(ad32, apX0), enact(enact(apX0, ad32), "inv")), "sign")], 0)
 prove force(zero, 0, [enact(enact(enact(ad32, apZ0), enact(enact(apZ0, ad32), "inv")), "sign")], 0)
@@ -256,14 +267,16 @@ prove force(zero, 0, [enact(enact(enact(ad32, apX2), enact(enact(apX2, ad32), "i
 prove force(zero, 0, [enact(enact(enact(ad32, apZ2), enact(enact(apZ2, ad32), "inv")), "sign")], 0)
 prove force(zero, 0, [enact(enact(enact(ad32, apX3), enact(enact(apX3, ad32), "inv")), "sign")], 0)
 prove force(zero, 0, [enact(enact(enact(ad32, apZ3), enact(enact(apZ3, ad32), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(ad32, ad32), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(ag35, at32), enact(enact(at32, ag35), "inv")), "sign")], 1)
 prove force(zero, 0, [enact(enact(enact(a103, at32), enact(enact(at32, a103), "inv")), "sign")], 1)
 prove force(zero, 0, [enact(enact(enact(ag39, at32), enact(enact(at32, ag39), "inv")), "sign")], 1)
 word alR = enact(ag35, at32)
 word alS = enact(a103, ag39)
 prove force(zero, 0, [enact(enact(enact(alR, alS), enact(enact(alS, alR), "inv")), "sign")], 0)
-# 35 turned by 3 is i 3 35, also of grade 32: with R as (3, 32) the table with (7, 71) is 1111; R's line is then 35,
-# silent to 64. With R as (35, 32) the table with (7, 71) is not 1111: each receipt needs its own turn
-word au32 = enact(word("iIIII"), ag3, ag35)
+# the real turn of 35 by 3 is the product 3 35, also of grade 32 up to a sign: with R as (3, 32) the table with (7, 71) is
+# 1111; R's line is then 35, silent to 64. With R as (35, 32) the table with (7, 71) is not 1111: each receipt needs its own turn
+word au32 = enact(ag3, ag35)
 word au32d = enact(au32, enact(ae5, "inv"))
 prove force(zero, 0, [enact(enact(enact(au32d, apX0), enact(enact(apX0, au32d), "inv")), "sign")], 0)
 prove force(zero, 0, [enact(enact(enact(au32d, apZ0), enact(enact(apZ0, au32d), "inv")), "sign")], 0)
@@ -273,6 +286,8 @@ prove force(zero, 0, [enact(enact(enact(au32d, apX2), enact(enact(apX2, au32d), 
 prove force(zero, 0, [enact(enact(enact(au32d, apZ2), enact(enact(apZ2, au32d), "inv")), "sign")], 0)
 prove force(zero, 0, [enact(enact(enact(au32d, apX3), enact(enact(apX3, au32d), "inv")), "sign")], 0)
 prove force(zero, 0, [enact(enact(enact(au32d, apZ3), enact(enact(apZ3, au32d), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(au32d, au32d), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(ag3, au32), enact(enact(au32, ag3), "inv")), "sign")], 1)
 prove force(zero, 0, [enact(enact(enact(a7b, au32), enact(enact(au32, a7b), "inv")), "sign")], 1)
 prove force(zero, 0, [enact(enact(enact(a71, au32), enact(enact(au32, a71), "inv")), "sign")], 1)
 word alR2 = enact(ag3, au32)
@@ -281,9 +296,12 @@ prove force(zero, 0, [enact(enact(enact(alR2, alS2), enact(enact(alS2, alR2), "i
 prove force(zero, 0, [enact(enact(enact(a7b, at32), enact(enact(at32, a7b), "inv")), "sign")], 1)
 prove force(zero, 0, [enact(enact(enact(a71, at32), enact(enact(at32, a71), "inv")), "sign")], 1)
 # the declared charge (every axis odd): the parents are products of odd axis words, and their squares are claimed as
-# they come, with no phase chosen afterwards; the grade 9 is even under the declared charge and squares to +1 (control)
+# they come, with no phase chosen afterwards: R's three charges (3, 35 and the real turn 32) and the receipts' parents all
+# square to -1, so both lifts of each R case are invertible; the grade 9 is even and squares to +1 (control)
 prove force(zero, 0, [enact(enact(ag35, ag35), "sign")], 1)
 prove force(zero, 0, [enact(enact(ag3, ag3), "sign")], 1)
+prove force(zero, 0, [enact(enact(at32, at32), "sign")], 1)
+prove force(zero, 0, [enact(enact(au32, au32), "sign")], 1)
 prove force(zero, 0, [enact(enact(a103, a103), "sign")], 1)
 prove force(zero, 0, [enact(enact(ag39, ag39), "sign")], 1)
 prove force(zero, 0, [enact(enact(a71, a71), "sign")], 1)
@@ -353,7 +371,7 @@ prove force(zero, 0, [enact(enact(enact(bd39, bpX1), enact(enact(bpX1, bd39), "i
 prove force(zero, 0, [enact(enact(enact(bd39, bpZ1), enact(enact(bpZ1, bd39), "inv")), "sign")], 0)
 prove force(zero, 0, [enact(enact(enact(bd39, bpX2), enact(enact(bpX2, bd39), "inv")), "sign")], 0)
 prove force(zero, 0, [enact(enact(enact(bd39, bpZ2), enact(enact(bpZ2, bd39), "inv")), "sign")], 0)
-# the retained pair (10, 48) of Report 20: a pair, silent to the start (7, 39), with independent grades
+# Report 20's pair (10, 48): a pair, silent to the start (7, 39) by construction, with independent grades
 word bg10 = enact(be1, be3)
 word bg48 = enact(be4, be5)
 prove force(zero, 0, [enact(enact(enact(bg10, bg48), enact(enact(bg48, bg10), "inv")), "sign")], 1)
@@ -439,7 +457,8 @@ word xb23_b7b_bg10_bg48 = enact(enact(enact(b23, b7b), bg10), bg48)
 prove force(zero, 0, [enact(enact(enact(xb23_b7b_bg10_bg48, bpX0), enact(enact(bpX0, xb23_b7b_bg10_bg48), "inv")), "sign")], 1)
 prove force(zero, 0, [enact(enact(enact(b7b, bg10), enact(enact(bg10, b7b), "inv")), "sign")], 0)
 prove force(zero, 0, [enact(enact(enact(b7b, bg48), enact(enact(bg48, b7b), "inv")), "sign")], 0)
-# one own turn of the retained pair: 48 by 10 is i 10 48, of grade 58; the middle receipt then has table 1111
+# one own turn of the pair, with the phase i: 48 by 10 is i 10 48, of grade 58; a pair with 10; the middle receipt then
+# has table 1111. With odd axis words, 10 and 48 square to +1 and 58 to -1: not all three odd, so no real route
 word bt58 = enact(word("iIII"), bg10, bg48)
 word bg58 = enact(enact(enact(be1, be3), be4), be5)
 word bd58 = enact(bt58, enact(bg58, "inv"))
@@ -449,8 +468,13 @@ prove force(zero, 0, [enact(enact(enact(bd58, bpX1), enact(enact(bpX1, bd58), "i
 prove force(zero, 0, [enact(enact(enact(bd58, bpZ1), enact(enact(bpZ1, bd58), "inv")), "sign")], 0)
 prove force(zero, 0, [enact(enact(enact(bd58, bpX2), enact(enact(bpX2, bd58), "inv")), "sign")], 0)
 prove force(zero, 0, [enact(enact(enact(bd58, bpZ2), enact(enact(bpZ2, bd58), "inv")), "sign")], 0)
+prove force(zero, 0, [enact(enact(enact(bg10, bt58), enact(enact(bt58, bg10), "inv")), "sign")], 1)
 prove force(zero, 0, [enact(enact(enact(b55, bt58), enact(enact(bt58, b55), "inv")), "sign")], 1)
 prove force(zero, 0, [enact(enact(enact(b23, bt58), enact(enact(bt58, b23), "inv")), "sign")], 1)
+prove force(zero, 0, [enact(enact(bg10, bg10), "sign")], 0)
+prove force(zero, 0, [enact(enact(bt58, bt58), "sign")], 0)
+prove force(zero, 0, [enact(enact(bg48, bg48), "sign")], 0)
+prove force(zero, 0, [enact(enact(bg58, bg58), "sign")], 1)
 # ==== PairFold on the cube chart, which is J8: the receipts (1, 2) and (4, 8) ====
 prove force(zero, 0, [enact(enact(enact(ae0, apZ0), enact(enact(apZ0, ae0), "inv")), "sign")], 1)
 prove force(zero, 0, [enact(enact(enact(ae1, apX0), enact(enact(apX0, ae1), "inv")), "sign")], 1)
