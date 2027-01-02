@@ -1460,3 +1460,12 @@ For the Ellis session's run 109, and for hard problem 3.
 - **Both nets are that cube unrolled:** three ties go over each edge one way (`ellis`), six links both ways (`mine`).
 - **But things go as light does in the net of six only.** In the net of three the waves that stand still fill whole surfaces (`checks/SameCubeScan.py`).
 - **Open:** which has to give. Two facts between the same two kinds, told apart by forth and back; another round; or things on the one net and records on the other.
+
+## One step of a charge is a record with three sides (Jan 2, Pusey session, step 602)
+
+For hard problem 1, for the Ellis session's runs 94 and 109, and for the Finster session's least world.
+- **A step that leaves its mark on light is other to three acts at once** (`checks/StepWrites.lean`, `writes`): the count of its own link, a step at its one end, and one at its other end.
+- **And in no other way** (`never_three`, `two_ends`). So a record has three sides, since a link has two ends and itself.
+- **No other step undoes the mark** (`step_mark`). That is what stays put.
+- **Four points in a row with light: 36 made and 27 not** (`checks/StepWritesScan.py`), the Finster session's least world. Without a cost for light there is no record.
+- **Open:** if rows of such records, tied by light, make the net of run 109.
