@@ -1108,6 +1108,7 @@ Full text: `closure/staynear/README.md`; page `closure/staynear/atlas.html`; pla
 - **But then the world falls apart into twos,** also with bodies of up to 16 cells (`bodies.log`).
 - **Two that share are parted only by who tells them apart** (`parted_by_who_tells_them_apart`, `handed_down`). So the length of run 87 is the chance to be parted in each act (my reading).
 - **Read into it:** that a tie between two sure things can carry a meeting (attack this first); the rate of readings; the start net for the net rows.
+- **Settled by run 103:** that what was written down is not undone.
 - **Next:** what holds the world together?
 ## The round sign is the best at every size, and what lasts rests at holes (Jan 2, Pusey session, steps 494 and 498)
 
@@ -1125,3 +1126,13 @@ For hard problem 3, and for all who have bodies or clocks.
 - **Slower than light, a beat at rest, and a moving clock runs slow by the root of 1 - v^2** (`never_as_fast`, `moving_clock`), for long waves.
 - **Step 498 is narrowed:** with a mass one hole holds its own in any number of directions (`held`). The reason from below for "three" is for things without a mass.
 - **Put in:** the second sheet and the number m. **Open:** why there is a second sheet, and how things with a mass act on each other.
+
+## The past holds the world together (Jan 2, Ellis session, run 103; hard problem 3)
+
+Full text: `closure/hold/README.md`; page `closure/hold/atlas.html`; plate 34; replay `closure/hold/replay.sh`. Builds on runs 94, 97, 101 and 102.
+- **A tie is a group:** all who hold a copy of one fact, since agreement carries over (run 94; G31, 15 judgments). Run 102 had left this out.
+- **A world that forgets** (cells are overwritten) falls into pieces of two or three, with up to 32 facts for each body, if one fact in three is passed on (`forget.log`). It can not come back (`Hold.what_fell_apart_stays_apart`). If more is passed on, large bodies hold the world for 300 rounds at least, but then it is stirred: after 100 rounds 31 % of the neighbours are the same, and by chance it would be 28 %.
+- **A world that forgets nothing holds** (`joined_stays_joined`), **and its near comes to rest:** shares have no drift (`no_drift`) and move less and less (`smaller_and_smaller`, `what_can_still_change`). With one in three passed on, a tie in a ring of 60 goes 3.2 steps after 3,000 rounds (`keep.log`).
+- **The price:** n cells hold at most n facts at once (`a_finite_world_must_forget`). To keep its past, a world must grow.
+- **Read into it:** each fact gets new cells (attack this first); a joined start; how often a fact is passed on.
+- **Next:** where does the new room come from?
