@@ -1,0 +1,43 @@
+model Origin {
+ port [p,q]
+ compare = [2,1]
+}
+read unit = [1, 1, 1, 1, 1, 1, 1]
+read bit0 = [0, 1, 0, 1, 0, 1, 0]
+read bit1 = [0, 0, 1, 1, 0, 0, 1]
+read bit2 = [0, 0, 0, 0, 1, 1, 1]
+read answer0 = [1, 0, 0, 0, 0, 0, 0]
+prove derive([bit0,bit1,bit2],answer0)
+check0 = other(change(change(other(unit,bit0),other(unit,bit1)),other(unit,bit2)),answer0)
+prove force(answer0,1,check0,0)
+prove force(answer0,0,check0,0)
+read answer1 = [0, 1, 0, 0, 0, 0, 0]
+prove derive([bit0,bit1,bit2],answer1)
+check1 = other(change(change(bit0,other(unit,bit1)),other(unit,bit2)),answer1)
+prove force(answer1,1,check1,0)
+prove force(answer1,0,check1,0)
+read answer2 = [0, 0, 1, 0, 0, 0, 0]
+prove derive([bit0,bit1,bit2],answer2)
+check2 = other(change(change(other(unit,bit0),bit1),other(unit,bit2)),answer2)
+prove force(answer2,1,check2,0)
+prove force(answer2,0,check2,0)
+read answer3 = [0, 0, 0, 1, 0, 0, 0]
+prove derive([bit0,bit1,bit2],answer3)
+check3 = other(change(change(bit0,bit1),other(unit,bit2)),answer3)
+prove force(answer3,1,check3,0)
+prove force(answer3,0,check3,0)
+read answer4 = [0, 0, 0, 0, 1, 0, 0]
+prove derive([bit0,bit1,bit2],answer4)
+check4 = other(change(change(other(unit,bit0),other(unit,bit1)),bit2),answer4)
+prove force(answer4,1,check4,0)
+prove force(answer4,0,check4,0)
+read answer5 = [0, 0, 0, 0, 0, 1, 0]
+prove derive([bit0,bit1,bit2],answer5)
+check5 = other(change(change(bit0,other(unit,bit1)),bit2),answer5)
+prove force(answer5,1,check5,0)
+prove force(answer5,0,check5,0)
+read answer6 = [0, 0, 0, 0, 0, 0, 1]
+prove derive([bit0,bit1,bit2],answer6)
+check6 = other(change(change(other(unit,bit0),bit1),bit2),answer6)
+prove force(answer6,1,check6,0)
+prove force(answer6,0,check6,0)
