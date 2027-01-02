@@ -1,0 +1,185 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Control and geometry • An experimental atlas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e9eeea;color:#122f37;font:16px/1.42 system-ui,sans-serif}
+main{max-width:1330px;margin:0 auto;background:#fffef8;padding:24px 34px 27px;min-height:100vh}
+header,footer,.flex,nav,#ctl{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}header,footer{justify-content:space-between;color:#26625f;font:600 12px/1.5 monospace;letter-spacing:.085em}
+header{border-bottom:2px solid;padding-bottom:12px}footer{padding-top:13px;font-size:11px}nav{padding:14px 0 8px;gap:6px}
+button,select{cursor:pointer;background:#f5f6f0;font:inherit;color:#143d44;padding:7px 10px;border:1px solid #c4d1ca;border-radius:4px}
+button:hover,button:focus-visible,select:focus-visible{outline:2px solid #d7983b}nav button{font:600 13px system-ui;padding:8px 11px}button.on{color:white;background:#103740;border-color:#103740}
+h1{font:normal 42px/1.13 Georgia,serif;letter-spacing:-.026em;margin:12px 0 7px}p{margin:0}#note{color:#445e5e;max-width:990px}
+#ctl{margin:16px 0 10px;min-height:46px;background:#edf2ed;padding:9px 14px;font-size:14px;border:1px solid #d8e1da}
+label{display:flex;align-items:center;gap:8px}input{accent-color:#087773;max-width:165px}svg{display:block;width:100%;height:auto}
+svg text{font-family:system-ui,sans-serif;fill:#163942}svg text.m{font-family:monospace}svg text.heavy{font-weight:650}
+#stage{border:1px solid #c9d5cf;background:#fdfdf8;overflow:auto}#foot{margin-top:13px;border-left:4px solid #c07137;padding:5px 14px;max-width:1100px;font-size:15px}a{color:#136360}svg [data-i]{cursor:pointer}
+@media(max-width:850px){main{padding:14px}h1{font-size:31px}svg{min-width:850px}#stage:before{content:'Scroll horizontally to inspect the entire figure';display:block;color:#58716e;padding:6px 9px;font-size:12px}}
+@page{size:1320px 975px;margin:0}
+@media print{body,main{background:#fffef8}main{min-height:0}nav,footer,#ctl,#stage:before{display:none}#stage{margin-top:20px;overflow:hidden}#foot{font-size:17px}h1{margin-top:24px}#note{font-size:18px;max-width:1200px}}
+</style>
+<main><header><span>OBELISK &nbsp; / &nbsp; CONTROL AND GEOMETRY &nbsp; + &nbsp; 02 JAN 2027</span><span id="plate"></span></header><nav></nav>
+<h1></h1><p id="note"></p><div id="ctl"></div><div id="stage"></div><div id="foot"></div>
+<footer><span>Exact finite model · isolated branch from 455724bf</span><div class="flex"><button onclick="saveSVG()">Save SVG</button><button onclick="window.print()">Print view</button><button onclick="go(idx)">Reset plate</button></div></footer></main>
+<script>
+const D=DATA_HERE, $=id=>document.getElementById(id), C=['#007770','#b6552d','#4c61a7'],ink='#163942',teal=C[0],rust=C[1],blue=C[2],pale='#e5eeea',paper='#fffef8',gray='#586e71',gold='#dd9d30',K=['A','B','C'];
+const names=['01  Chart','02  Turn','03  Signs','04  Model','05  Encoder','06  Cut','07  Routing']
+const heads=['Four actors identify the entire chart','One recipient, eleven issued turns','The price of getting the signs back','Two cells and a 28-letter instruction strip','The product that separates 231 live keys','What must pass through the cut?','A choice of direction saves a symbol']
+const notes=['Choose edges on the two five-case fields. Each selected grade is certified to preserve the same unknown chart.','Follow one of nine input assignments through the shortest single-target exchange. Delete a letter to test necessity in this word.','The same control acts on five signed generators. Solid lines carry positive sign and dotted lines carry negative sign.','Rotate the inspection model. The coordinates match the STEP file. The rod lengths and positions are display choices.','Every dot is a raw ten-pin key. Toggle the product or inspect the live and invalid cases that produce the same reply.','Each point records a mean over basis spectators. The diagonal marks equal visibility on all arms.','Inspect a public seed and two character outcomes. Each square represents one equally weighted frequency case on basis inputs.']
+let idx=0,S='',picked=[],dot=(x,y)=>pop((((x<<1)^(x>>1))&y))%2,pop=x=>x?1+pop(x&(x-1)):0,act=(x,y)=>dot(x,y)?x^y:y
+const A=D.atlas,P=D.price,L=D.layout,sign=D.signed,W=sign.word,lettr=x=>x?'ABCD'[Math.log2(x)]:'x',val=id=>+$(id).value
+function txt(x,y,t,n=16,c=ink,b=450,g='start'){S+='<text x="'+x+'" y="'+y+'" font-size="'+n+'" text-anchor="'+g+'" font-weight="'+b+'" style="fill:'+c+'">'+t+'</text>'}
+function rect(x,y,w,h,c,r=0){S+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>'}
+function line(x,y,u,v,c=gray,w=1,d=''){S+='<path fill="none" d="M'+x+' '+y+'L'+u+' '+v+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>'}
+function ball(x,y,r,c){S+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
+function cap(x,y,t){txt(x,y,t,13,teal,730)}
+function mid(x,y,t,n=15,c=ink,b=550){txt(x,y,t,n,c,b,'middle')}
+function group(s,l){S+='<g role="button" aria-label="'+l+'" tabindex="0" onclick="'+s+'" onkeydown="if(event.key===\'Enter\'){'+s+'}" style="cursor:pointer"><title>'+l+'</title>'}
+function end(){S+='</g>'}
+function range(l,id,v,n,min=0){return '<label>'+l+' <input type="range" id="'+id+'" min="'+min+'" max="'+n+'" value="'+v+'" oninput="draw()"></label>'}
+function sel(l,id,a,v=0){return '<label>'+l+' <select id="'+id+'" onchange="draw()">'+a.map((t,i)=>'<option value="'+i+'" '+(i==v?'selected':'')+'>'+t+'</option>').join('')+'</select></label>'}
+function bt(t,s){return '<button onclick="'+s+'">'+t+'</button>'}
+function setv(o){for(const i in o)$(i).value=o[i];draw()}
+function toggle(g){if(picked.includes(g))picked=picked.filter(x=>x!=g);else if(picked.length<4)picked.push(g);draw()}
+function chart(){
+ let mask=picked.reduce((s,x)=>s|(1<<A.local.indexOf(x)),0),n=D.localMasks.filter(v=>(v&mask)==mask).length
+ cap(35,43,'LOCAL CHARGE GRAPH     /     SELECT UP TO FOUR EDGE NUMBERS')
+ const pos=L.nodes.map(([x,y,z,k],i)=>[212+380*Math.floor(i/5)+155*Math.sin(i*2*Math.PI/5),257-155*Math.cos(i*2*Math.PI/5)])
+ for(let [i,j,g]of L.links)line(...pos[i],...pos[j],picked.includes(g)?teal:'#ccd9d5',picked.includes(g)?6:2)
+ for(let [i,j,g]of L.links){
+ let [x,y]=pos[i].map((a,k)=>a*.5+pos[j][k]*.5),on=picked.includes(g)
+ group('toggle('+g+')','Local grade '+g);ball(x,y,19,on?teal:'#e5ede7');mid(x,y+5,g,14,on?paper:ink);end()
+ }
+ pos.forEach(([x,y],i)=>{ball(x,y,24,ink);mid(x,y+5,L.nodes[i][3],15,paper)})
+ rect(788,30,386,523,pale,6);cap(816,69,'CHARTS STILL POSSIBLE')
+ txt(814,137,n.toLocaleString('en-US'),58,n==1?teal:rust,640);txt(816,176,picked.length?('Grades   '+picked.join(' · ')):'No local evidence yet',19)
+ txt(816,212,n==1?'Full rank and connected':'The chart remains ambiguous',19,ink,650)
+ cap(816,268,'REFERENCE PATH     /     POSITIVE REPLIES')
+ ;[12096,2016,216,16,1].forEach((v,i)=>{let y=301+i*37;txt(817,y,i?'+'+A.path[i-1]:'Start');rect(880,y-13,20+155*Math.log(v)/Math.log(12096),15,i==4?teal:blue,2);txt(1143,y,v,16,ink,600,'end')})
+ txt(817,519,'250 trees certify each chart',19,teal,650)
+ for(let j=0;j<2;j++){mid(212+j*380,463,'FIELD  '+(j+1)+'    /    5 cases · 10 local grades',16,gray);line(53+380*j,478,373+380*j,478,pale,2)}
+ txt(38,519,'Dark circles are case masks. A numbered edge is a grade supported at its two ends.',16)
+ txt(38,548,'An allowed tree touches all five cases of one field. A disconnected fourth test can fail.',16)
+ return 'The reconstructed order-free chart is unique exactly for a spanning tree on one field. This prices certification of a candidate. Finding a previously unknown chart can require more questions.'
+}
+function swap(x,y,w){let a=[y];for(const k of w)a.push(k===null?a.at(-1):act(k||x,a.at(-1)));return a}
+function turn(){
+ let x=val('x')+1,y=val('y')+1,w=D.search.flip,cut=val('cut'),a=swap(x,y,w),b=swap(x,y,w.map((k,i)=>cut==i+1?null:k)),u=val('step')
+ cap(35,37,'LETTER    /    CURRENT RECIPIENT GRADE BELOW');line(58,122,1138,122,gray,1)
+ a.forEach((v,i)=>{let xx=67+i*96,hit=i&&a[i]!=a[i-1];if(i)mid(xx,80,lettr(w[i-1]),22,cut==i?rust:ink);ball(xx,122,23,i==u?ink:hit?teal:pale);mid(xx,128,v,17,i==u||hit?paper:ink);mid(xx,173,i?'T'+i:'in',14,gray);mid(xx,212,b[i],19,b[i]==v?gray:rust)})
+ cap(35,250,'LOWER ROW    /    OMITTED LETTER '+(cut||'NONE'));rect(28,278,508,280,pale,5)
+ cap(53,309,'NINE TERMINAL ANSWERS     /     ROW x, COLUMN y')
+ let fails=0
+ for(let i=1;i<=3;i++)for(let j=1;j<=3;j++){let v=swap(i,j,w.filter((_,l)=>l+1!=cut)).at(-1),ok=v==swap(i,j,w).at(-1),xx=55+j*86,yy=341+(i-1)*61
+ if(!ok)fails++;rect(xx,yy,79,54,!ok?'#f6d5c2':i==x&&j==y?teal:paper,3);mid(xx+40,yy+34,v,22,ok&&i==x&&j==y?paper:ink);if(j==1)mid(90,yy+32,i,16);if(i==1)mid(xx+40,333,j,14)}
+ txt(419,421,fails+' / 9',27,fails?rust:teal,700);txt(419,449,'wrong',16)
+ cap(576,310,'EXHAUSTIVE WORD SEARCH    /    216,000 STATES')
+ D.search.steps[0].sizes.forEach(([k,v])=>{let h=164*v/44571,xx=581+25*k;rect(xx,509-h,21,h,k==11?teal:k==20?rust:'#a1b8c3');if(k%2==0||k==11)mid(xx+10,534,k,13,k==11?teal:ink)})
+ txt(575,563,'First exchange at 11 · first increment at 20 · all reached by 22',15)
+ return 'A through D are the four path actors. x is the fixed control. Each letter acts on the same recipient. The true upper trace is retained when the lower counterfactual skips a letter.'
+}
+function signs(){
+ const alt=val('alt'),x=val('x')+1,sg=val('sg')?-1:1,w=alt?D.search.inc:W
+ $('step').max=w.length
+ let t=val('step'),r=[1,2,3,4,5],a=Array.from({length:5},(_,i)=>r[i])
+ let X=i=>68+i*1052/w.length,Y=n=>62+Math.abs(n)*65
+ for(let i=1;i<=5;i++){line(62,Y(i),1120,Y(i),'#dfebe8');mid(30,Y(i)+6,i,17)}
+ for(let i=0;i<w.length;i++){
+ let c=w[i],lo=c?Math.log2(c)+1:x==2?2:1,hi=c?lo+1:x==1?2:3,s=c?1:sg
+ mid((X(i)+X(i+1))/2,49,lettr(c),17,c?ink:rust)
+ let u=r.map(k=>Math.sign(k)*(Math.abs(k)==lo?-s*hi:Math.abs(k)==hi?s*lo:Math.abs(k)))
+ r.forEach((v,j)=>{line(X(i),Y(v),X(i+1),Y(u[j]),[teal,blue,rust,'#79558d','#6e7716'][j],3.6,u[j]<0?'5 3':'');ball(X(i+1),Y(u[j]),2.6,ink)})
+ if(i+1==t)a=u.slice();r=u
+ }
+ line(X(t),79,X(t),423,ink,1.8,'3 3')
+ r.forEach((n,i)=>mid(1151,Y(n)+6,(n<0?'−':'+')+(i+1),17,n<0?rust:teal))
+ rect(27,447,1145,117,pale,4)
+ cap(51,477,'STEP   '+t+' / '+w.length);txt(50,531,a.join('    '),30)
+ cap(424,477,'FINAL GENERATOR IMAGES');txt(423,531,r.join('   '),28,ink,620)
+ let ok=JSON.stringify(r)==JSON.stringify(x==1?[2,3,1,4,5]:[1,2,3,4,5])
+ cap(840,477,'SIGNED CHECK');txt(840,531,ok?'Exact return':'Sign defect',30,ok?teal:rust,670)
+ return 'The signed test fixes generator orientations. It cannot detect a global spinor phase. Try the 20-turn word on control B, then switch to the 28-turn word without changing the control.'
+}
+function model(){
+ let u=val('yaw')*Math.PI/180,v=val('tilt')*Math.PI/180
+ function p(x,y,z){x-=82;y-=36;z-=9
+ return [509+4.65*(x*Math.cos(u)+y*Math.sin(u)),292-4.65*((y*Math.cos(u)-x*Math.sin(u))*Math.sin(v)+z*Math.cos(v))]}
+ const pad=[p(0,-16,0),p(164,-16,0),p(164,88,0),p(0,88,0)]
+ S+='<polygon points="'+pad.map(x=>x.join(',')).join(' ')+'" fill="#eff3ed" stroke="#a5b7b7"/>'
+ for(let [i,j,k]of L.links)line(...p(...L.nodes[i]),...p(...L.nodes[j]),A.path.includes(k)?rust:blue,A.path.includes(k)?7:2)
+ for(let [x,y,z,c] of L.nodes){let [a,b]=p(x,y,z);ball(a,b,15,ink);mid(a,b+4,c,12,paper)}
+ L.pins.forEach(([x,y,h,g],i)=>{let a=p(x,y,0),b=p(x,y,h);line(...a,...b,g?teal:rust,10);ball(...b,5,g?teal:rust);if(val('pin')==i+1)ball(...b,9,gold)})
+ cap(1000,40,'STEP    /    60 SOLIDS')
+ txt(1000,90,'10 nodes',20);txt(1000,122,'20 links',20);txt(1000,154,'28 addresses',20);txt(1000,186,'Base + origin',20)
+ cap(1000,251,'PIN   '+val('pin'));let r=L.pins[val('pin')-1];txt(1000,309,lettr(r[3]),46,r[3]?teal:rust,680);txt(1000,344,r[2]+' mm high',19)
+ cap(1000,414,'HEIGHT KEY')
+ for(let i=0;i<5;i++)txt(1000,446+i*26,'xABCD'[i]+'    '+(4+i*2)+' mm',16,i?teal:rust)
+ return 'The red path is the quartet of grades 4, 1, 2, 32. Each field has all ten links. Pin heights encode the signed word. Select a pin and rotate with the sliders. The STEP model is a diagram, with no proposed mechanical actuation.'
+}
+function pack(){
+ let k=val('key'),active=val('product'),v=D.pack.answers[k],t=pop(k&516)%2*(k>>7&1),f=active?v:v^(128*t),live=D.pack.keys.includes(k)
+ cap(30,38,'10 PINS    /    RAW INPUT IN ROW ORDER')
+ for(let i=0;i<1024;i++){let x=28+(i%32)*16,y=57+(i>>5)*16,on=D.pack.keys.includes(i)
+ let prod=pop(i&516)%2*(i>>7&1)
+ group('setv({key:'+i+'})','Pin '+i);rect(x,y,14,14,i==k?gold:on?prod?blue:teal:D.pack.answers[i]==v?'#d88c68':'#e3ece8',2);end()}
+ cap(585,45,'SELECTED INPUT     '+k+'  /  '+(live?'LIVE':'INVALID'))
+ txt(584,108,k.toString(2).padStart(10,'0'),44,ink,650)
+ txt(584,153,'Parity 516   ×   Pin 7',21);txt(842,153,pop(k&516)%2+'   ×   '+(k>>7&1)+'    =   '+t,22,rust,640)
+ line(585,181,1157,181,gray)
+ cap(585,219,'OUTPUT BYTE    /    '+(active?'PRODUCT ENABLED':'AFFINE ONLY'))
+ txt(584,291,f.toString(2).padStart(8,'0')+'    ·    '+f,48,ink,650)
+ ;[[204,'Affine only',rust],[231,'With product',teal]].forEach(([n,t,c],j)=>{let y=349+j*57;txt(585,y+18,t);rect(720,y,375*n/231,24,c);txt(1106,y+18,n,18,c,620)})
+ rect(582,467,569,92,pale);txt(604,500,'1 and 645 both return 216 with the product.',19,ink,640);txt(604,534,'Recovery on live keys cannot certify admission.',17)
+ return 'Teal and blue are live cases. Blue marks an active product. Gold selects a key. Orange marks invalid aliases under the full encoder. The issued word costs 261 turns including scratch restoration.'
+}
+function cut(){
+ const N=3**(val('dim')+1),Y=x=>519-415*x,X=x=>65+x*689,
+ m=(N+1)/(3*N),r=(N-1)/(2*N),q=N/(3*N-1), y=x=>(1+1/N-x)/2
+ cap(40,32,'MEAN OF FIRST TWO RESPONSES');cap(799,32,'BALANCED COEFFICIENTS    /    N = '+N)
+ for(let i=0;i<=5;i++){let x=i/5;line(X(0),Y(x),X(1),Y(x),pale);line(X(x),Y(0),X(x),Y(1),pale);mid(X(x),545,x.toFixed(1));mid(37,Y(x)+4,x.toFixed(1))}
+ line(X(0),Y(0),X(1),Y(1),gray,1.3,'6 4');line(X(0),Y(y(0)),X(1),Y(y(1)),teal,5)
+ line(X(0),Y(.5),X(.5),Y((N+1)/4/N),blue,3);line(X(.5),Y((N+1)/4/N),X(1),Y(0),blue,3)
+ let low=N==3?m:r;line(X(low),Y(y(low)),X(1),Y(y(1)),rust,5);ball(X(low),Y(y(low)),7,rust);ball(X(q),Y(q),6,blue);ball(X(m),Y(m),6,teal)
+ mid(400,576,'Third-arm visibility',16)
+ ;[['Joint optimum',m,teal],['Fourier, no message',q,blue],['One bit on joint face',low,rust]].forEach(([l,w,c],i)=>{let a=105+i*106;cap(803,a,l.toUpperCase());txt(801,a+53,w.toFixed(6),34,c,600)})
+ txt(801,431,'Last value is the smallest',17);txt(801,457,'possible third-arm visibility.',17)
+ rect(793,487,368,68,pale);txt(809,529,N==27?'28/81    >    27/80    >    1/3':N==3?'One bit attains balance':'Balance requires three symbols',20,ink,650)
+ return 'Green and orange form the joint optimum line. Orange is the portion accessible to a classical bit. The blue boundary assumes the two local character instruments. The unrestricted no-message optimum is open.'
+}
+function route(){
+ let s=P.seeds[val('seed')],a=val('a'),b=val('b'),coin=val('coin'),m=Math.abs(s[a])
+ const fix=(i,j)=>i&&s[j]===Math.abs(s[i])?1:i&&s[j]===-Math.abs(s[i])?2:0
+ cap(31,33,'SENDER a   ↓      RECEIVER b   →      /     SEED  '+val('seed'))
+ for(let i=0;i<27;i++)for(let j=0;j<27;j++){
+ let x=53+j*18,y=66+i*18
+ if(!j&&!(i%3))mid(30,y+12,i,12)
+ if(!i&&!(j%3))mid(x+8,55,j,12)
+ group('setv({a:'+i+',b:'+j+'})','a '+i+', b '+j);rect(x,y,17,17,[pale,teal,blue][fix(i,j)]);end()}
+ let h=fix(a,b),take=h==1||h==2&&coin==0,c=take?b:0,sub=P.sub,i=s[a]<0?sub[0][a]:0,j=s[a]<0?0:a
+ for(let w=0;w<2;w++)S+='<rect x="'+(52+18*b-w)+'" y="'+(65+18*a-w)+'" width="'+(19+2*w)+'" height="'+(19+2*w)+'" stroke="'+(w?ink:gold)+'" stroke-width="2" fill="none" pointer-events="none"/>'
+ cap(578,48,'ONE CLASSICAL TRIT    /    '+(m?'COLOR '+m:'MARKER'));txt(576,101,'a = '+a+'     b = '+b,33,ink,640)
+ txt(576,146,'Signed entries    '+s[a]+'   and   '+s[b],21)
+ txt(576,188,['Keep the baseline','Select b','Select b on coin 0'][h],23,[ink,teal,blue][h],650)
+ cap(578,248,'FREQUENCIES    /    TRANSLATE BY  −'+c)
+ ;[i,j,b].forEach((k,l)=>{let x=653+160*l;mid(x,302,P.trits[k].join(''),28,gray);line(x,320,x,350,ink,1.5);let w=sub[k][c];rect(x-60,359,120,70,w?pale:teal,4);mid(x,404,P.trits[w].join(''),30,w?ink:paper)})
+ txt(577,483,take?'The third value wins':'The existing zero wins',25,ink,670)
+ ;['Never','Always','One third'].forEach((t,i)=>{rect(579+i*168,519,19,19,[pale,teal,blue][i]);txt(607+i*168,535,t,16)})
+ return 'The table is computed from all 64 seeds and the private trit fixes the tie. Select any cell. Repeated values must reach zero. In a distinct triple, the three positions have equal weight after averaging the seed and coin.'
+}
+function go(i){
+ idx=i;picked=A.path.slice();let tri=['A','B','A + B'],ab=sel('Control','x',tri,i==2?1:0)
+ let c=[bt('Path','picked=A.path.slice();draw()')+bt('Drop fourth','picked=A.path.slice(0,3);draw()')+bt('Two fields','picked=[4,1,2,97];draw()')+bt('Clear','picked=[];draw()'),
+ ab+sel('Target','y',tri)+range('Step','step',11,11)+range('Omit','cut',5,11),
+ ab+sel('Direction','sg',['Positive','Negative'])+sel('Word','alt',['28 · signed','20 · grade'])+range('Step','step',28,28),
+ range('Azimuth','yaw',-12,180,-180)+range('Elevation','tilt',48,90,0)+range('Pin','pin',10,28,1),
+ range('Raw key','key',645,1023)+sel('Output','product',['Affine','Full'],1)+bt('Invalid 1','setv({key:1})')+bt('Live 645','setv({key:645})'),
+ sel('Ternary dimension','dim',[1,2,3,4,5,6],2),
+ range('Seed','seed',11,63)+range('a','a',6,26)+range('b','b',6,26)+sel('Coin','coin',[0,1,2])][idx]
+ document.querySelector('h1').textContent=heads[i];$('note').textContent=notes[i];$('plate').textContent='PLATE  0'+(i+1)+'  /  07';$('ctl').innerHTML=c
+ document.querySelector('nav').innerHTML=names.map((s,j)=>'<button class="'+(j==idx?'on':'')+'" onclick="go('+j+')">'+s+'</button>').join('');draw()
+}
+function draw(){
+ S='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 590" role="img" aria-label="'+heads[idx]+'"><style>text{font-family:system-ui,sans-serif}</style><rect width="1200" height="590" fill="'+paper+'"/>'
+ $('foot').textContent=[chart,turn,signs,model,pack,cut,route][idx]();$('stage').innerHTML=S+'</svg>'
+}
+function saveSVG(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([document.querySelector('svg').outerHTML],{type:'image/svg+xml'}));a.download='Obelisk-'+(idx+1)+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+go(0)
+</script></body></html>
