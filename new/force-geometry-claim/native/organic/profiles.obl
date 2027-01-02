@@ -12,6 +12,11 @@ read r_b = compare(B, profiles)
 read v_both = change(r_a, r_b)
 
 refute covers(r_a, v_both)
+prove force(r_a, 1, v_both, "free")
+prove force(r_a, 0, v_both, 0)
+prove force(r_b, 1, v_both, "free")
+prove force(r_b, 0, v_both, 0)
+refute derive([r_a], v_both)
 prove derive([r_a, r_b], v_both)
 prove covers([r_a, r_b], v_both)
 

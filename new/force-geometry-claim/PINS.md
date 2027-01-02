@@ -50,4 +50,6 @@ Late sources replayed here, not merged from the research tip:
 
 Replay command: `python3 -B new/force-geometry-claim/replay.py` with Rust 1.88.0, Python 3.12, and Lean 4.36.0.
 
-Claim status of this branch: finite-rust repair banks that force cleavage, expression, C76 phase, C76 twist, wall lift, and off-locus issuance once the missing reading is admitted, plus Lean checks of ChartForced and the earlier geometry theorems. A physical port-binding law remains outside these runs.
+Late CXV pin: `ffcc05454c1f3a5fd368aaf563806483e494ba19`.
+
+Claim status of this branch: organic native banks force cleavage, expression, shared-port fusion boundary, and the traceless cone strata from engine outputs, with no written read arrays. CXV distinguishes the unlabelled C76 twist by projector rank. Chart-bit and `IsCell` banks remain controls. A physical port-binding law remains outside these runs.

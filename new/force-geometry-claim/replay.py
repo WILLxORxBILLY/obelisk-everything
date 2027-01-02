@@ -144,6 +144,27 @@ def reject_controls():
     return rejected
 
 
+def cxv_receipt():
+    tip = sp.check_output(
+        ["git", "rev-parse", "origin/research/joint-acquisition-frontier-20261231"],
+        cwd=REPO,
+        text=True,
+    ).strip()
+    require(tip.startswith("ffcc05454"), tip)
+    src = "new/joint-acquisition-frontier/core-concordance-v1/core-cxv-unlabelled-annulus/replay.py"
+    blob = sp.check_output(["git", "show", f"{tip}:{src}"], cwd=REPO)
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "cxv-replay.py"
+        path.write_bytes(blob)
+        run_cxv = sp.run([sys.executable, "-B", str(path)], capture_output=True, text=True)
+    require(run_cxv.returncode == 0, run_cxv.stdout + run_cxv.stderr)
+    lines = [line for line in run_cxv.stdout.splitlines() if line]
+    require(lines[0] == "world 0 historical 8-arrow intertwiner rank 6", lines)
+    require(lines[1] == "world 1 historical 8-arrow intertwiner rank 2", lines)
+    require("exact perfect coherent witness" in lines[2], lines)
+    return {"pin": tip, "source": src, "output": lines}
+
+
 def lean_receipt():
     env = os.environ.copy()
     env["PATH"] = str(Path.home() / ".elan/bin") + os.pathsep + env.get("PATH", "")
@@ -157,8 +178,12 @@ def lean_receipt():
             "Obelisk.Geometry",
             "Obelisk.ThreeOrders",
             "Obelisk.ScaleGauge",
+            "ObeliskV6.Forms.Traceless",
             "ObeliskV6.Forms.SharedPort",
+            "ObeliskV6.Forms.SignedCycle",
+            "ObeliskV6.Forms.LagrangianPorts",
             "ObeliskV6.Bridges.ChartForced",
+            "ObeliskV6.Bridges.FormBoundary",
         ],
         cwd=core,
         env=env,
@@ -236,31 +261,26 @@ def svg_twins(path):
 
 def svg_records(path):
     rows = [
-        ("Four-case r_a covers v_both", "no", "collision [2,3]"),
-        ("Both comparison bits cover v_both", "yes", "derived formula"),
-        ("Later B-reading separates turn orders", "yes", "AB vs BA"),
-        ("Original record forces a turn happened", "no", "free"),
-        ("Shared-port witness on supplied lines", "yes", "omega=0, sq=0"),
-        ("Native record covers supplied cone bit", "no", "collision [0,1]"),
-        ("Native record covers Lean IsCell", "no", "free on every fibre"),
-        ("Supplied chart bits recover IsCell", "yes", "derived from coordinates"),
-        ("Complete re-read covers issuance", "no", "fixed locus free"),
-        ("Dictionary contains cleavage/cone/babble", "no", "32 tokens, parse reject"),
-        ("CXII four native reads recover 16 labels", "yes", "covers determined"),
-        ("Four CXII bits force C76 phase", "yes", "derive cost 3"),
-        ("Triple count forces C76 twist", "yes", "32 vs 0"),
-        ("Fine lift forces wall deficit", "yes", "coarse equality free"),
-        ("Chart bits force cleavage and cell", "yes", "derived"),
-        ("Off-locus joint record forces issuance", "yes", "force 0 or 1"),
+        ("One comparison cleaves the plane", "free", "collision [2,3]"),
+        ("Both comparisons derive the expression", "yes", "one change"),
+        ("Opposite turns emerge as profiles 3 and 2", "yes", "babble"),
+        ("Twelve native lines have positive square", "yes", "exterior"),
+        ("Shared-port stars have witness square 0", "yes", "boundary"),
+        ("Outer chords have positive witness square", "yes", "64 or 256"),
+        ("Idle line(A, A) is rejected", "yes", "NoIdleState"),
+        ("Traceless square is x^2 + z^2 - t^2", "yes", "cone"),
+        ("CXII four native reads take 16 joints", "yes", "characters"),
+        ("CXV unlabelled projector rank 6 vs 2", "yes", "twist"),
+        ("compare alone decides a supplied IsCell bit", "no", "control"),
     ]
     y = 70
     parts = [
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 680" role="img" aria-label="Native judgments on the geometry claim">',
-        '<rect width="780" height="680" fill="#f7f4ee"/>',
-        '<text x="24" y="32" font-family="Georgia, serif" font-size="18">What the native engine forces</text>',
-        '<text x="24" y="52" font-family="Georgia, serif" font-size="12">Source: obelisk-lang replay of new/force-geometry-claim/native</text>',
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 520" role="img" aria-label="Organic emergence of cleavage, expression, ports, and the cone">',
+        '<rect width="780" height="520" fill="#f7f4ee"/>',
+        '<text x="24" y="32" font-family="Georgia, serif" font-size="18">What emerges from the native operators</text>',
+        '<text x="24" y="52" font-family="Georgia, serif" font-size="12">Organic banks write no read arrays. Squares and witnesses are engine outputs.</text>',
         '<text x="24" y="68" font-family="Georgia, serif" font-size="12">Question</text>',
-        '<text x="470" y="68" font-family="Georgia, serif" font-size="12">Forced</text>',
+        '<text x="470" y="68" font-family="Georgia, serif" font-size="12">Result</text>',
         '<text x="540" y="68" font-family="Georgia, serif" font-size="12">Witness</text>',
     ]
     for question, answer, witness in rows:
@@ -268,6 +288,9 @@ def svg_records(path):
         parts.append(f'<text x="24" y="{y}" font-family="Georgia, serif" font-size="13">{question}</text>')
         parts.append(f'<text x="470" y="{y}" font-family="Georgia, serif" font-size="13">{answer}</text>')
         parts.append(f'<text x="540" y="{y}" font-family="Georgia, serif" font-size="13">{witness}</text>')
+    parts.append(
+        '<text x="24" y="500" font-family="Georgia, serif" font-size="12">Source: obelisk-lang replay of new/force-geometry-claim/native/organic</text>'
+    )
     parts.append("</svg>")
     path.write_text("\n".join(parts) + "\n")
 
@@ -301,6 +324,10 @@ def main():
                 key: data["values"][key]
                 for key in data["values"]
                 if key in {"raw_x", "raw_y", "raw_a", "raw_z", "F", "ab", "ba", "v_now", "moved"}
+                or (
+                    isinstance(data["values"].get(key), dict)
+                    and data["values"][key].get("kind") == "line"
+                )
             },
         }
         inversions += invert(path, data)
@@ -319,6 +346,28 @@ def main():
         organic["profiles.obl"]["values"]["ab"]["coord"]
         != organic["profiles.obl"]["values"]["ba"]["coord"],
         organic["profiles.obl"]["values"],
+    )
+    cone_lines = {
+        key: int(val["sq"])
+        for key, val in organic["cone.obl"]["values"].items()
+        if isinstance(val, dict) and val.get("kind") == "line"
+    }
+    require(len(cone_lines) == 12 and all(sq > 0 for sq in cone_lines.values()), cone_lines)
+    cone_witness = [
+        j for j in organic["cone.obl"]["judgments"] if j["head"] == "witness"
+    ]
+    require(len(cone_witness) == 48, len(cone_witness))
+    require(
+        all(int(j["evidence"]["sq"]) == 0 and j["verdict"] == "proved" for j in cone_witness if j["mode"] == "prove"),
+        cone_witness,
+    )
+    require(
+        all(int(j["evidence"]["sq"]) > 0 and j["verdict"] == "refuted" for j in cone_witness if j["mode"] == "refute"),
+        cone_witness,
+    )
+    require(
+        organic["profiles.obl"]["judgments"][1]["evidence"]["status"] == "free",
+        organic["profiles.obl"]["judgments"][1],
     )
 
     for path in sorted(NATIVE.glob("*.obl")):
@@ -342,6 +391,7 @@ def main():
     dictionary = dict_receipt()
     rejected = reject_controls()
     lean = lean_receipt()
+    cxv = cxv_receipt()
 
     require(
         native["four-cases.obl"]["judgments"][0]["evidence"]["collision"] == [2, 3],
@@ -402,12 +452,15 @@ def main():
         "rejected": rejected,
         "independent": independent,
         "lean": lean,
+        "cxv": cxv,
         "scope": (
-            "Finite native collisions and repairs on the stated banks, plus Lean kernel checks "
-            "of the locked primitives, the conditional ray theorem, and shared-port witnessing. "
-            "Repair banks force the C76 phase from four character bits, the C76 twist from the "
-            "triple count, the wall lift from the fine read, cleavage and cell from chart bits, "
-            "and issuance off the fixed locus. Withholding those records leaves the same targets free."
+            "Organic native banks write no read arrays. Cleavage and expression emerge from "
+            "compare and change. The conical strata emerge from native line squares and "
+            "shared-port witnesses: every declared line has positive square, every shared-port "
+            "star has witness square zero, and every outer chord has positive witness square. "
+            "Lean checks the traceless square, the shared-port boundary, and the chart join. "
+            "CXV distinguishes the unlabelled C76 twist by projector rank 6 versus 2. "
+            "Chart bits and IsCell labels remain controls, not organic outputs of compare."
         ),
     }
     (RECEIPTS / "replay.json").write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n")

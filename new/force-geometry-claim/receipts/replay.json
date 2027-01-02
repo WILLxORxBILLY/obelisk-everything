@@ -1,4 +1,13 @@
 {
+  "cxv": {
+    "output": [
+      "world 0 historical 8-arrow intertwiner rank 6",
+      "world 1 historical 8-arrow intertwiner rank 2",
+      "exact perfect coherent witness; 200 numerical trace-distance controls"
+    ],
+    "pin": "ffcc05454c1f3a5fd368aaf563806483e494ba19",
+    "source": "new/joint-acquisition-frontier/core-concordance-v1/core-cxv-unlabelled-annulus/replay.py"
+  },
   "dictionary": {
     "absent_claim_words": [
       "cleavage",
@@ -66,6 +75,23 @@
       0,
       1
     ],
+    "cone_boundary_witnesses": 24,
+    "cone_exterior_witnesses": 24,
+    "cone_line_sq": {
+      "AB": 1,
+      "AC": 1,
+      "AS": 1,
+      "BA": 1,
+      "BC": 1,
+      "BS": 1,
+      "CA": 1,
+      "CB": 1,
+      "CS": 4,
+      "SA": 1,
+      "SB": 1,
+      "SC": 4
+    },
+    "cone_stars": 24,
     "four_case_collision": [
       2,
       3
@@ -98,7 +124,7 @@
       0
     ]
   },
-  "inversions": 129,
+  "inversions": 208,
   "lean": {
     "axioms": [
       "'Obelisk.isCell_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]",
@@ -110,12 +136,24 @@
       "'Obelisk.ScaleGauge.contraction_invariant_is_cone' depends on axioms: [propext, Classical.choice, Quot.sound]",
       "'Obelisk.ScaleGauge.contraction_invariant_at_A' depends on axioms: [propext, Classical.choice, Quot.sound]",
       "'Obelisk.ScaleGauge.cone_is_contraction_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'ObeliskV6.Forms.Traceless.sq_coords' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'ObeliskV6.Forms.Traceless.killing_eq' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'ObeliskV6.Forms.Traceless.exterior_two_ports' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'ObeliskV6.Forms.Traceless.boundary_square' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'ObeliskV6.Forms.Traceless.interior_no_port' depends on axioms: [propext, Classical.choice, Quot.sound]",
       "'ObeliskV6.Forms.SharedPort.shares_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
       "'ObeliskV6.Forms.SharedPort.shared_port_is_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'ObeliskV6.Forms.SharedPort.boundary_iff_commutator' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'ObeliskV6.Forms.SignedCycle.square_saturated' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'ObeliskV6.Forms.LagrangianPorts.lagrangian_iff_square' depends on axioms: [propext, Classical.choice, Quot.sound]",
       "'ObeliskV6.Bridges.ChartForced.chart_forced' depends on axioms: [propext, Classical.choice, Quot.sound]",
       "'ObeliskV6.Bridges.ChartForced.chart_works' depends on axioms: [propext, Classical.choice, Quot.sound]",
       "'ObeliskV6.Bridges.ChartForced.boost_witness' depends on axioms: [propext, Classical.choice, Quot.sound]",
-      "'ObeliskV6.Bridges.ChartForced.curved_witness' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      "'ObeliskV6.Bridges.ChartForced.curved_witness' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'ObeliskV6.Bridges.FormBoundary.interior_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'ObeliskV6.Bridges.FormBoundary.interface_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'ObeliskV6.Bridges.FormBoundary.exterior_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'ObeliskV6.Bridges.FormBoundary.inCone_iff' depends on axioms: [propext, Classical.choice, Quot.sound]"
     ],
     "core_build": "PASS",
     "dict_exact_32_unique_tokens": "no axioms",
@@ -1968,6 +2006,1152 @@
     }
   },
   "organic": {
+    "cone.obl": {
+      "judgments": [
+        {
+          "evidence": {
+            "left_ports": [
+              1,
+              0
+            ],
+            "paid_change_cost": 1,
+            "right_ports": [
+              0,
+              2
+            ],
+            "status": "quadratic_shared_port_elimination"
+          },
+          "head": "compose",
+          "index": 0,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": true,
+            "sq": "0"
+          },
+          "head": "witness",
+          "index": 1,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "omega": "8",
+            "on_shared_port": false,
+            "sq": "64"
+          },
+          "head": "witness",
+          "index": 2,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "left_ports": [
+              1,
+              0
+            ],
+            "paid_change_cost": 1,
+            "right_ports": [
+              0,
+              3
+            ],
+            "status": "quadratic_shared_port_elimination"
+          },
+          "head": "compose",
+          "index": 3,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": true,
+            "sq": "0"
+          },
+          "head": "witness",
+          "index": 4,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "omega": "-8",
+            "on_shared_port": false,
+            "sq": "64"
+          },
+          "head": "witness",
+          "index": 5,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "left_ports": [
+              2,
+              0
+            ],
+            "paid_change_cost": 1,
+            "right_ports": [
+              0,
+              1
+            ],
+            "status": "quadratic_shared_port_elimination"
+          },
+          "head": "compose",
+          "index": 6,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": true,
+            "sq": "0"
+          },
+          "head": "witness",
+          "index": 7,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "omega": "-8",
+            "on_shared_port": false,
+            "sq": "64"
+          },
+          "head": "witness",
+          "index": 8,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "left_ports": [
+              2,
+              0
+            ],
+            "paid_change_cost": 1,
+            "right_ports": [
+              0,
+              3
+            ],
+            "status": "quadratic_shared_port_elimination"
+          },
+          "head": "compose",
+          "index": 9,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": true,
+            "sq": "0"
+          },
+          "head": "witness",
+          "index": 10,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "omega": "-16",
+            "on_shared_port": false,
+            "sq": "256"
+          },
+          "head": "witness",
+          "index": 11,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "left_ports": [
+              3,
+              0
+            ],
+            "paid_change_cost": 1,
+            "right_ports": [
+              0,
+              1
+            ],
+            "status": "quadratic_shared_port_elimination"
+          },
+          "head": "compose",
+          "index": 12,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": true,
+            "sq": "0"
+          },
+          "head": "witness",
+          "index": 13,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "omega": "8",
+            "on_shared_port": false,
+            "sq": "64"
+          },
+          "head": "witness",
+          "index": 14,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "left_ports": [
+              3,
+              0
+            ],
+            "paid_change_cost": 1,
+            "right_ports": [
+              0,
+              2
+            ],
+            "status": "quadratic_shared_port_elimination"
+          },
+          "head": "compose",
+          "index": 15,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": true,
+            "sq": "0"
+          },
+          "head": "witness",
+          "index": 16,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "omega": "16",
+            "on_shared_port": false,
+            "sq": "256"
+          },
+          "head": "witness",
+          "index": 17,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "left_ports": [
+              0,
+              1
+            ],
+            "paid_change_cost": 1,
+            "right_ports": [
+              1,
+              2
+            ],
+            "status": "quadratic_shared_port_elimination"
+          },
+          "head": "compose",
+          "index": 18,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": true,
+            "sq": "0"
+          },
+          "head": "witness",
+          "index": 19,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "omega": "-8",
+            "on_shared_port": false,
+            "sq": "64"
+          },
+          "head": "witness",
+          "index": 20,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "left_ports": [
+              0,
+              1
+            ],
+            "paid_change_cost": 1,
+            "right_ports": [
+              1,
+              3
+            ],
+            "status": "quadratic_shared_port_elimination"
+          },
+          "head": "compose",
+          "index": 21,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": true,
+            "sq": "0"
+          },
+          "head": "witness",
+          "index": 22,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "omega": "8",
+            "on_shared_port": false,
+            "sq": "64"
+          },
+          "head": "witness",
+          "index": 23,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "left_ports": [
+              2,
+              1
+            ],
+            "paid_change_cost": 1,
+            "right_ports": [
+              1,
+              0
+            ],
+            "status": "quadratic_shared_port_elimination"
+          },
+          "head": "compose",
+          "index": 24,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": true,
+            "sq": "0"
+          },
+          "head": "witness",
+          "index": 25,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "omega": "8",
+            "on_shared_port": false,
+            "sq": "64"
+          },
+          "head": "witness",
+          "index": 26,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "left_ports": [
+              2,
+              1
+            ],
+            "paid_change_cost": 1,
+            "right_ports": [
+              1,
+              3
+            ],
+            "status": "quadratic_shared_port_elimination"
+          },
+          "head": "compose",
+          "index": 27,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": true,
+            "sq": "0"
+          },
+          "head": "witness",
+          "index": 28,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "omega": "16",
+            "on_shared_port": false,
+            "sq": "256"
+          },
+          "head": "witness",
+          "index": 29,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "left_ports": [
+              3,
+              1
+            ],
+            "paid_change_cost": 1,
+            "right_ports": [
+              1,
+              0
+            ],
+            "status": "quadratic_shared_port_elimination"
+          },
+          "head": "compose",
+          "index": 30,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": true,
+            "sq": "0"
+          },
+          "head": "witness",
+          "index": 31,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "omega": "-8",
+            "on_shared_port": false,
+            "sq": "64"
+          },
+          "head": "witness",
+          "index": 32,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "left_ports": [
+              3,
+              1
+            ],
+            "paid_change_cost": 1,
+            "right_ports": [
+              1,
+              2
+            ],
+            "status": "quadratic_shared_port_elimination"
+          },
+          "head": "compose",
+          "index": 33,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": true,
+            "sq": "0"
+          },
+          "head": "witness",
+          "index": 34,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "omega": "-16",
+            "on_shared_port": false,
+            "sq": "256"
+          },
+          "head": "witness",
+          "index": 35,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "left_ports": [
+              0,
+              2
+            ],
+            "paid_change_cost": 1,
+            "right_ports": [
+              2,
+              1
+            ],
+            "status": "quadratic_shared_port_elimination"
+          },
+          "head": "compose",
+          "index": 36,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": true,
+            "sq": "0"
+          },
+          "head": "witness",
+          "index": 37,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "omega": "8",
+            "on_shared_port": false,
+            "sq": "64"
+          },
+          "head": "witness",
+          "index": 38,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "left_ports": [
+              0,
+              2
+            ],
+            "paid_change_cost": 1,
+            "right_ports": [
+              2,
+              3
+            ],
+            "status": "quadratic_shared_port_elimination"
+          },
+          "head": "compose",
+          "index": 39,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": true,
+            "sq": "0"
+          },
+          "head": "witness",
+          "index": 40,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "omega": "16",
+            "on_shared_port": false,
+            "sq": "256"
+          },
+          "head": "witness",
+          "index": 41,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "left_ports": [
+              1,
+              2
+            ],
+            "paid_change_cost": 1,
+            "right_ports": [
+              2,
+              0
+            ],
+            "status": "quadratic_shared_port_elimination"
+          },
+          "head": "compose",
+          "index": 42,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": true,
+            "sq": "0"
+          },
+          "head": "witness",
+          "index": 43,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "omega": "-8",
+            "on_shared_port": false,
+            "sq": "64"
+          },
+          "head": "witness",
+          "index": 44,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "left_ports": [
+              1,
+              2
+            ],
+            "paid_change_cost": 1,
+            "right_ports": [
+              2,
+              3
+            ],
+            "status": "quadratic_shared_port_elimination"
+          },
+          "head": "compose",
+          "index": 45,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": true,
+            "sq": "0"
+          },
+          "head": "witness",
+          "index": 46,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "omega": "-16",
+            "on_shared_port": false,
+            "sq": "256"
+          },
+          "head": "witness",
+          "index": 47,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "left_ports": [
+              3,
+              2
+            ],
+            "paid_change_cost": 1,
+            "right_ports": [
+              2,
+              0
+            ],
+            "status": "quadratic_shared_port_elimination"
+          },
+          "head": "compose",
+          "index": 48,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": true,
+            "sq": "0"
+          },
+          "head": "witness",
+          "index": 49,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "omega": "-16",
+            "on_shared_port": false,
+            "sq": "256"
+          },
+          "head": "witness",
+          "index": 50,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "left_ports": [
+              3,
+              2
+            ],
+            "paid_change_cost": 1,
+            "right_ports": [
+              2,
+              1
+            ],
+            "status": "quadratic_shared_port_elimination"
+          },
+          "head": "compose",
+          "index": 51,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": true,
+            "sq": "0"
+          },
+          "head": "witness",
+          "index": 52,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "omega": "16",
+            "on_shared_port": false,
+            "sq": "256"
+          },
+          "head": "witness",
+          "index": 53,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "left_ports": [
+              0,
+              3
+            ],
+            "paid_change_cost": 1,
+            "right_ports": [
+              3,
+              1
+            ],
+            "status": "quadratic_shared_port_elimination"
+          },
+          "head": "compose",
+          "index": 54,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": true,
+            "sq": "0"
+          },
+          "head": "witness",
+          "index": 55,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "omega": "-8",
+            "on_shared_port": false,
+            "sq": "64"
+          },
+          "head": "witness",
+          "index": 56,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "left_ports": [
+              0,
+              3
+            ],
+            "paid_change_cost": 1,
+            "right_ports": [
+              3,
+              2
+            ],
+            "status": "quadratic_shared_port_elimination"
+          },
+          "head": "compose",
+          "index": 57,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": true,
+            "sq": "0"
+          },
+          "head": "witness",
+          "index": 58,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "omega": "-16",
+            "on_shared_port": false,
+            "sq": "256"
+          },
+          "head": "witness",
+          "index": 59,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "left_ports": [
+              1,
+              3
+            ],
+            "paid_change_cost": 1,
+            "right_ports": [
+              3,
+              0
+            ],
+            "status": "quadratic_shared_port_elimination"
+          },
+          "head": "compose",
+          "index": 60,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": true,
+            "sq": "0"
+          },
+          "head": "witness",
+          "index": 61,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "omega": "8",
+            "on_shared_port": false,
+            "sq": "64"
+          },
+          "head": "witness",
+          "index": 62,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "left_ports": [
+              1,
+              3
+            ],
+            "paid_change_cost": 1,
+            "right_ports": [
+              3,
+              2
+            ],
+            "status": "quadratic_shared_port_elimination"
+          },
+          "head": "compose",
+          "index": 63,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": true,
+            "sq": "0"
+          },
+          "head": "witness",
+          "index": 64,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "omega": "16",
+            "on_shared_port": false,
+            "sq": "256"
+          },
+          "head": "witness",
+          "index": 65,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "left_ports": [
+              2,
+              3
+            ],
+            "paid_change_cost": 1,
+            "right_ports": [
+              3,
+              0
+            ],
+            "status": "quadratic_shared_port_elimination"
+          },
+          "head": "compose",
+          "index": 66,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": true,
+            "sq": "0"
+          },
+          "head": "witness",
+          "index": 67,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "omega": "16",
+            "on_shared_port": false,
+            "sq": "256"
+          },
+          "head": "witness",
+          "index": 68,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "left_ports": [
+              2,
+              3
+            ],
+            "paid_change_cost": 1,
+            "right_ports": [
+              3,
+              1
+            ],
+            "status": "quadratic_shared_port_elimination"
+          },
+          "head": "compose",
+          "index": 69,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": true,
+            "sq": "0"
+          },
+          "head": "witness",
+          "index": 70,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "omega": "-16",
+            "on_shared_port": false,
+            "sq": "256"
+          },
+          "head": "witness",
+          "index": 71,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "left_ports": [
+              0,
+              2
+            ],
+            "paid_change_cost": 1,
+            "right_ports": [
+              2,
+              0
+            ],
+            "status": "borel_one_end_collapse"
+          },
+          "head": "compose",
+          "index": 72,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "left_ports": [
+              0,
+              1
+            ],
+            "paid_change_cost": 1,
+            "right_ports": [
+              2,
+              3
+            ],
+            "status": "port_mismatch"
+          },
+          "head": "compose",
+          "index": 73,
+          "mode": "refute",
+          "verdict": "refuted"
+        }
+      ],
+      "values": {
+        "e_AB": {
+          "ends": [
+            "A",
+            "B"
+          ],
+          "kind": "line",
+          "port_ids": [
+            0,
+            1
+          ],
+          "sq": "1"
+        },
+        "e_AC": {
+          "ends": [
+            "A",
+            "C"
+          ],
+          "kind": "line",
+          "port_ids": [
+            0,
+            2
+          ],
+          "sq": "1"
+        },
+        "e_AS": {
+          "ends": [
+            "A",
+            "S"
+          ],
+          "kind": "line",
+          "port_ids": [
+            0,
+            3
+          ],
+          "sq": "1"
+        },
+        "e_BA": {
+          "ends": [
+            "B",
+            "A"
+          ],
+          "kind": "line",
+          "port_ids": [
+            1,
+            0
+          ],
+          "sq": "1"
+        },
+        "e_BC": {
+          "ends": [
+            "B",
+            "C"
+          ],
+          "kind": "line",
+          "port_ids": [
+            1,
+            2
+          ],
+          "sq": "1"
+        },
+        "e_BS": {
+          "ends": [
+            "B",
+            "S"
+          ],
+          "kind": "line",
+          "port_ids": [
+            1,
+            3
+          ],
+          "sq": "1"
+        },
+        "e_CA": {
+          "ends": [
+            "C",
+            "A"
+          ],
+          "kind": "line",
+          "port_ids": [
+            2,
+            0
+          ],
+          "sq": "1"
+        },
+        "e_CB": {
+          "ends": [
+            "C",
+            "B"
+          ],
+          "kind": "line",
+          "port_ids": [
+            2,
+            1
+          ],
+          "sq": "1"
+        },
+        "e_CS": {
+          "ends": [
+            "C",
+            "S"
+          ],
+          "kind": "line",
+          "port_ids": [
+            2,
+            3
+          ],
+          "sq": "4"
+        },
+        "e_SA": {
+          "ends": [
+            "S",
+            "A"
+          ],
+          "kind": "line",
+          "port_ids": [
+            3,
+            0
+          ],
+          "sq": "1"
+        },
+        "e_SB": {
+          "ends": [
+            "S",
+            "B"
+          ],
+          "kind": "line",
+          "port_ids": [
+            3,
+            1
+          ],
+          "sq": "1"
+        },
+        "e_SC": {
+          "ends": [
+            "S",
+            "C"
+          ],
+          "kind": "line",
+          "port_ids": [
+            3,
+            2
+          ],
+          "sq": "4"
+        }
+      }
+    },
     "cxii.obl": {
       "judgments": [
         {
@@ -2405,12 +3589,69 @@
         },
         {
           "evidence": {
+            "least_false": 2,
+            "least_true": 3,
+            "status": "free"
+          },
+          "head": "force",
+          "index": 1,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "least_witness": 0,
+            "status": "forced",
+            "value": false
+          },
+          "head": "force",
+          "index": 2,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "least_false": 1,
+            "least_true": 3,
+            "status": "free"
+          },
+          "head": "force",
+          "index": 3,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "least_witness": 0,
+            "status": "forced",
+            "value": false
+          },
+          "head": "force",
+          "index": 4,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "least_twin": [
+              2,
+              3
+            ],
+            "status": "collision"
+          },
+          "head": "derive",
+          "index": 5,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
             "formula": "other(bit(0), change(read(0), other(read(1), bit(0))))",
             "status": "derived",
             "tree_change_cost": 1
           },
           "head": "derive",
-          "index": 1,
+          "index": 6,
           "mode": "prove",
           "verdict": "proved"
         },
@@ -2438,7 +3679,7 @@
             "status": "determined"
           },
           "head": "covers",
-          "index": 2,
+          "index": 7,
           "mode": "prove",
           "verdict": "proved"
         }
@@ -2531,7 +3772,80 @@
           "verdict": "refuted"
         }
       ],
-      "values": {}
+      "values": {
+        "e_ab": {
+          "ends": [
+            "A",
+            "B"
+          ],
+          "kind": "line",
+          "port_ids": [
+            0,
+            1
+          ],
+          "sq": "1"
+        },
+        "e_ac": {
+          "ends": [
+            "A",
+            "C"
+          ],
+          "kind": "line",
+          "port_ids": [
+            0,
+            2
+          ],
+          "sq": "1"
+        },
+        "e_ba": {
+          "ends": [
+            "B",
+            "A"
+          ],
+          "kind": "line",
+          "port_ids": [
+            1,
+            0
+          ],
+          "sq": "1"
+        },
+        "e_ca": {
+          "ends": [
+            "C",
+            "A"
+          ],
+          "kind": "line",
+          "port_ids": [
+            2,
+            0
+          ],
+          "sq": "1"
+        },
+        "e_cb": {
+          "ends": [
+            "C",
+            "B"
+          ],
+          "kind": "line",
+          "port_ids": [
+            2,
+            1
+          ],
+          "sq": "1"
+        },
+        "e_cs": {
+          "ends": [
+            "C",
+            "S"
+          ],
+          "kind": "line",
+          "port_ids": [
+            2,
+            3
+          ],
+          "sq": "4"
+        }
+      }
     }
   },
   "rejected": {
@@ -2544,7 +3858,7 @@
     "geometry": "parse error at 5:10: expected '=' after binding identifier, found Ident(\"x\")",
     "idle_line": "type/semantic error at 5:12: NoIdleState: 1-end collapse line(a, a) cannot form a state; active state requires two distinct ends"
   },
-  "scope": "Finite native collisions and repairs on the stated banks, plus Lean kernel checks of the locked primitives, the conditional ray theorem, and shared-port witnessing. Repair banks force the C76 phase from four character bits, the C76 twist from the triple count, the wall lift from the fine read, cleavage and cell from chart bits, and issuance off the fixed locus. Withholding those records leaves the same targets free.",
+  "scope": "Organic native banks write no read arrays. Cleavage and expression emerge from compare and change. The conical strata emerge from native line squares and shared-port witnesses: every declared line has positive square, every shared-port star has witness square zero, and every outer chord has positive witness square. Lean checks the traceless square, the shared-port boundary, and the chart join. CXV distinguishes the unlabelled C76 twist by projector rank 6 versus 2. Chart bits and IsCell labels remain controls, not organic outputs of compare.",
   "toolchain": {
     "interpreter": "obelisk-lang",
     "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",

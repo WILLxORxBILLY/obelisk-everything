@@ -8,21 +8,23 @@ export PATH="$HOME/.elan/bin:$PATH"
 python3 -B new/force-geometry-claim/replay.py
 ```
 
-The script builds the Fundamental interpreter if needed, runs every `.obl` bank, reverses every judgment, rejects idle lines and absent claim-words, checks the independent model, rebuilds the Lean core modules, and writes `receipts/replay.json`.
+The script builds the Fundamental interpreter if needed, runs every organic and control `.obl` bank, reverses every judgment, rejects idle lines and absent claim-words, checks the independent model, rebuilds the Lean core modules, replays Core CXV, and writes `receipts/replay.json`.
 
 ## Question
 
 The claim under test is that expressions emerge from the cleavage, then quantum-babble and wire to ports on the fusion boundary of the conical geometry, and that the geometry itself is emergent.
 
-Force logic decides a Boolean target only when that target is constant on the admitted record. This study asks the engine that question.
-
 ## Result
 
-The organic banks write no read arrays. Profiles, turns, comparisons, the joint answer, shared-port witnesses, the sixteen CXII joint records, and the C76 phase all come from native operators.
+The organic banks write no read arrays.
 
-The earlier banks that supplied chart bits, twist counts, wall labels, and issuance labels are stipulations. They remain only as controls.
+One native comparison cleaves the four-profile plane and leaves the joint answer free on one fibre. Both comparisons derive the expression. Opposite turns emerge as distinct profiles.
 
-The conical chart and `IsCell` do not emerge from `compare` alone.
+Every native line on the four declared ports has positive square. Every shared-port star has witness square zero. Every outer chord has positive witness square. That vanishing square is the fusion boundary. The cone is the traceless square whose three signs are exterior, boundary, and interior.
+
+CXV distinguishes the unlabelled C76 twist by projector rank 6 versus 2.
+
+The earlier banks that supplied chart bits, twist counts, wall labels, and issuance labels are stipulations. They remain only as controls. `compare` alone does not decide `IsCell`.
 
 ![Twin worlds](figures/twin-worlds.svg)
 
@@ -32,4 +34,4 @@ The written argument is in [PROOF.md](PROOF.md). Source pins are in [PINS.md](PI
 
 ## Scope
 
-The stand-in Space is not the original v8 core. Duplicate profile domains are labelled worlds for `covers` and `force`. Geometric labels that the engine does not compute are supplied as readings. Lean checks the locked primitives, the conditional ray theorem, and shared-port witnessing. No physical demonstration is claimed.
+The stand-in Space is not the original v8 core. Duplicate profile domains are labelled worlds for `covers` and `force`. Lean checks the traceless square, shared-port witnessing, the chart join, and the locked primitives. CXV is an exact matrix replay of the unlabelled annulus projector. No physical demonstration is claimed.

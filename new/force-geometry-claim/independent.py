@@ -189,6 +189,36 @@ def check():
     assert star == (0, 0, True)
     assert tri[0] == 8 and tri[1] == 64 and tri[2] is False
 
+    ports = {"A": A, "B": B, "C": C, "S": S}
+    line_sq = {}
+    for p, pv in ports.items():
+        for q, qv in ports.items():
+            if p == q:
+                continue
+            sq = tl_sq(from_ports(pv, qv))
+            assert sq > 0
+            line_sq[p + q] = sq
+    stars = 0
+    on_port = 0
+    off_port = 0
+    for Q in ports:
+        for P in ports:
+            if P == Q:
+                continue
+            for R in ports:
+                if R in (P, Q):
+                    continue
+                X = next(x for x in ports if x not in (P, Q, R))
+                left, right = from_ports(ports[P], ports[Q]), from_ports(ports[Q], ports[R])
+                attached = witness(from_ports(ports[Q], ports[X]), left, right)
+                missed = witness(from_ports(ports[P], ports[R]), left, right)
+                assert attached[1] == 0 and attached[2] is True
+                assert missed[1] > 0 and missed[2] is False
+                stars += 1
+                on_port += 1
+                off_port += 1
+    assert stars == 24
+
     scales = [F(1, 4), F(1, 2), F(3, 4), F(1)]
     depths = [F(1, 4), F(1, 2), F(3, 4), F(1)]
     assert contraction_invariant(lambda d: d, scales, depths)
@@ -203,6 +233,10 @@ def check():
         "occurrence_collision": [0, 1],
         "witness_star": list(star[:2]) + [1],
         "witness_triangle": [tri[0], tri[1], 0],
+        "cone_line_sq": line_sq,
+        "cone_stars": stars,
+        "cone_boundary_witnesses": on_port,
+        "cone_exterior_witnesses": off_port,
         "ray_contraction_invariant": True,
         "bent_contraction_invariant": False,
     }
