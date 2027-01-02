@@ -1848,5 +1848,9 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   things, n = N counted, not chosen, and no coin; for a row of N links the loss after T·N rounds is at most exp(2T/N) − 1, going to
   nothing as the world grows; the unit of time is N rounds. Weak spots named by Ellis: "left alone by u" counted once per u is a
   reading that P2 may refuse for a u other to x; no bound for worlds that branch.
+- *Steps 458 and 462 landed (Pusey, `6c67da017`) and are rechecked here:* `EveryChange.lean` (6 theorems) and `SureIsSure.lean` (6)
+  compile on Mathlib v4.15.0 with axioms as logged and no `sorryAx`; `EveryChangeScan.py` and `SureIsSureScan.py` rerun to their logs
+  (with their sibling modules present); `s458_one_doubled.obl`, 5 judgments, all satisfied, each refused when turned round alone. The
+  entries above that call them staged describe the texts as relayed; the landed texts carry the attacks as Pusey took them in.
 - *The repository is public on purpose* (Billy, Jan 2, in answer to the question raised by the Ellis session).
 
