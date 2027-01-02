@@ -3599,7 +3599,8 @@ eigenvalues 1, about ±2^−k) and the target: τ lies in no hyperplane spanned 
 distinguishes the selected counts therefore needs ⌈log₂(m + 1)⌉ bits, exactly, in this range (the Codex lane's
 log₂ m + O(1)). The determinants have mixed signs (m = 3 to 7: about half each), so total positivity cannot give a general
 proof. Their 2-adic valuations follow no simple rule either, so a unique dominant 2-adic term is not evident. **Conjecture:**
-the minimum is m + 1 for every m ≥ 2. Open for m ≥ 16 (see sections 50 and 51 for the classes of sets covered further).
+the minimum is m + 1 for every m ≥ 2. Open for m ≥ 16 (see sections 50 and 51 for the classes of sets covered further;
+section 53 extends every m-set to m ≤ 17 and proves window 0 for every m).
 
 ## 49. Two controls on the new laws, and the first hunt at length 23
 
@@ -3707,7 +3708,109 @@ is a non-degeneracy property, τ in general position with respect to the count c
 for every m has to show that the relevant determinants never vanish (section 48's form). The routes tried so far
 (positivity, sign regularity, 2-adic dominance, must-hit blocks) all fail, for the reasons recorded in sections 50 to 52.
 The open form of the problem, stated exactly: for every m ≥ 3 and every m-set S of counts in 0..2m,
-det[τ | P_{t₁} … P_{t_m}] ≠ 0. Known: every S for m ≤ 15; span ≤ m + 1 for m ≤ 200; span ≤ m + 2 for m ≤ 60.
+det[τ | P_{t₁} … P_{t_m}] ≠ 0. Known: every S for m ≤ 15; span ≤ m + 1 for m ≤ 200; span ≤ m + 2 for m ≤ 60. (Updated in section 53:
+every S for m ≤ 17, and window 0 for every m.)
+
+## 53. The m + 1 conjecture: window 0 proved for every m, and every m-set checked to m = 17 (m = 18 running)
+
+Asked again to prove the m + 1 conjecture for every m. **The full conjecture is still not proved.** New here: one family
+is now proved for every m, the exact range for all m-sets goes from m ≤ 15 to m ≤ 17, and four more routes are tested.
+
+### 53.1 Theorem (every m ≥ 3): the coefficients of A never vanish, so window 0 holds for every m
+
+**Theorem.** For every m ≥ 3, every coefficient of A is non-zero, and the coefficient of x^j has the sign
+(−1)^C(m−j+1, 2), the pattern + − − + + − − … read from x^m down.
+
+**Corollary (window 0, every m ≥ 3).** The only law on the counts 0..m, signed or not, that realizes τ exactly is
+V₀ = A/A(1) (N has degree m + 1, so the residue of degree ≤ m is unique), and it gives weight to all m + 1 counts. So no
+exact selector has at most m counts that all lie in 0..m. Its weights come in sign pairs, so it is not a probability law.
+
+**Proof.** Written argument for m ≥ 60; exact integer check for 3 ≤ m ≤ 200.
+
+*Notation.* c = 2^−(m+1), P = ⌊m/2⌋, w_d = 2^−d − 2^(d−m−1) for 1 ≤ d ≤ P. The m small nodes are exactly symmetric
+about c: L_d = c + w_d and L_{m+1−d} = c − w_d, and L_{P+1} = c when m is odd. The Newton form of A (section 50) is
+A = Σ_i 2^(i(i+3)/2) Π_i, with Π_i = ∏_{t=1..i} (x − L_{m+1−t}).
+
+*Step 1 (the top pair, exact).* Π_m = Π_{m−1} (x − L₁) and L₁ − c = w₁, so
+  2^(m(m+3)/2) Π_m + 2^((m−1)(m+2)/2) Π_{m−1} = 2^(m(m+3)/2) R,   R = (x − w₁) ∏_{s=2..m} (x − L_s),
+with w₁ = 1/2 − 2^−m. The roots of R pair up: (w₁, L_m) with sum c, and (L_d, L_{m+1−d}) for d ≥ 2 with sum 2c. So
+  R = (x − c)^(m mod 2) ∏_{d=1..P} (x² − s_d x − a_d²),   s₁ = c, s_d = 2c (d ≥ 2),   a₁² = w₁² − c w₁, a_d² = w_d² − c²,
+and every a_d² > 0. R is an almost even polynomial with a small positive drift.
+
+*Step 2 (the signs of R).* Expand the product: each term takes x², −a_d² or −s_d x from factor d. Take the coefficient
+n = 2k + ι places below the top (ι = 0 or 1). The terms that use exactly ι drift factors all have the sign (−1)^(k+ι).
+Their sum is e_k(a²) when ι = 0, and Σ_d s_d e_k(a² without d) ≥ c (P − k) e_k(a²) when ι = 1. Every other term uses at
+least two more drift factors. With e_{k−1} ≤ k e_k / ((P − k + 1) min a²) and min a² ≥ 2^−(m+3), all of them together are
+at most 4Pλ times the main sum, λ = P³ 2^(3−m). For odd m the factor (x − c) adds −c times the next coefficient. At odd
+depth that has the main sign; at even depth it is one more correction of the same size. Since (−1)^(k+ι) = (−1)^C(n+1, 2):
+  sign [x^(m−n)] R = (−1)^C(n+1, 2),   |[x^(m−n)] R| ≥ (1 − 4Pλ) B(n),   B(2k) = e_k(a²),   B(2k+1) = c e_k(a²).
+
+*Step 3 (the rest of A is small).* A / 2^(m(m+3)/2) = R + Σ_{g=2..m} 2^(−g(2m−g+3)/2) Π_{m−g}. The roots of Π_{m−g} have
+|L| ≤ 2^−d, each value at most twice, so its coefficient n places below x^m is at most e_{n−g} of {2^−1, 2^−1, 2^−2, 2^−2, …}.
+Squaring Euler's product ∏_{d≥1} (1 + 2^−d y) = Σ_a 2^−(a(a+1)/2) y^a / (1/2; 1/2)_a bounds this by
+26 · 2^−((n−g)²/4 + (n−g)/2). On the other side e_k(a²) ≥ ∏_{d≤k} a_d² ≥ 0.08 · 2^−(k(k+1)), because
+w_d = 2^−d (1 − 2^(2d−m−1)) and the exponents m + 1 − 2d are distinct. The ratio of the g-th term to B(n) is at most
+2^(−g(m/4 + 1) + 8.35) for even n, and 2^(−(g−1)(m−k) + g²/4 − g/2 + 8.6) for odd n. For m ≥ 60 the sum over g is below
+2^−20. (`f18_window0_bounds.py` evaluates the unsimplified bounds for 60 ≤ m ≤ 400 and m = 500, 700, 1000: the worst
+ratio is 2^−22.4, at m = 60. It also recomputes the two constants, 0.0834 ≥ 0.08 and 25.53 ≤ 26.) So every coefficient of
+A has the sign of the corresponding coefficient of R, and none is zero.
+
+*Step 4 (3 ≤ m ≤ 200, exact; `f18_window0_signs.py`, `.out`).* In exact integers: the signs, the top-pair identity of step 1,
+and the domination of step 3 coefficient by coefficient (largest rest-to-top ratio 0.6 at m = 3, 0.0016 at m = 8,
+7·10^−63 at m = 200). At m = 2 the sign pattern fails; that is where the signed pair {1, 2} of section 48 lives. ∎
+
+**Why it stops at window 0.** For the windows k ≥ 1 the same two nodes still dominate V_k for k up to about m/3: V_k is
+close to (αx + β) ∏_{s≥2} (x − L_s). But its extra root lies just below |L_m|, so the pair it forms with L_m has a negative
+drift, and the sign argument of step 2 no longer applies (computed for m = 6 to 20). The windows k ≥ 1 therefore still rest on
+the exact check to m = 200 (section 50).
+
+### 53.2 Every m-set for m ≤ 17 (`f18_dfs_support.c`, `f18_dfs_support.py`; logs `f18_dfs_support_2_13.out`, `f18_dfs_support_14_17.out`)
+
+A depth-first search over the sets S keeps a basis of the orthogonal complement of span{τ, P_t : t chosen} modulo
+p = 2147483629. Adding a count removes one dimension, and each complete set costs one dot product. Every zero modulo p is
+rechecked exactly in rationals, and the number of sets visited is compared with C(2m + 1, m).
+
+| m | sets | zeros mod p | exact zeros | time (4 cores) |
+|---:|---:|---:|---:|---:|
+| 3 to 13 | 35 to 20,058,300 | 0 | 0 | ≤ 3 s |
+| 14 | 77,558,760 | 0 | 0 | 16 s |
+| 15 | 300,540,195 | 0 | 0 | 57 s |
+| 16 | 1,166,803,110 | 3 | 0 | 238 s |
+| 17 | 4,537,567,650 | 1 | 0 | 1,022 s |
+
+m = 3 to 15 agree with section 48, which used different code. m = 18 (17,672,631,900 sets): a first run, started
+with m = 14 to 18, was stopped by the 30-minute background limit after m = 17; it was restarted alone.
+*Controls.* m = 2: the search finds exactly the known signed pair {1, 2}. Planted targets (`f18_dfs_plant_control.py`,
+`.out`): for m = 4 to 10 the target is replaced by a random integer combination of m chosen counts; each time the search
+reports exactly that set and no other.
+
+### 53.3 Exact facts, and four more routes that fail
+
+Exact (`f18_identities_check.py`, `.out`, checked for m = 2 to 12):
+- (a) Schur complement on the node 1: det[μ | x^S] = det V_S · (1 − W_S(1)), where V_S holds the count columns on the m
+  small nodes and W_S is the m-term combination that matches μ there. So the conjecture says: the weights of W_S never sum
+  to 1.
+- (b) The small nodes are symmetric about c = 2^−(m+1) (used in 53.1).
+- (c) x^k V_k = N · (the tail of the power series A/N from degree k).
+- (d) Observed, not proved: v₂(μ_s) = −s(m + 1 − s) − [m odd] for s ≥ 1.
+
+Routes that fail (recorded so they are not repeated):
+1. *An inequality |W_S(1)| < 1* (`f18_weightsum_test.py`, `.out`): false. |W_S(1)| reaches 5.6·10^13 at m = 7.
+2. *Total positivity after the symmetric shift* (`f18_symmetric_expansion.py`, `.out`): with z = x − c, det[μ | x^S] =
+   Σ_K c^(ΣS − ΣK) det[C(t_j, k_i)] det[μ | z^K], and the binomial minors are never negative. But the terms of one S have
+   both signs in every set except one per m (m = 2 to 6).
+3. *The lowest order in c dominates* (`f18_symmetric_leading.py`, `.out`): fails in about 20% of sets, and the worst ratio
+   grows (2.4, 14.7, 14.2, 2.1·10^3, 3.5·10^3 for m = 2 to 6).
+4. *2-adic dominance in the Newton basis*: the top two Newton coefficients of the target always have equal 2-adic
+   valuation (their valuations differ from the top by C(m − i, 2), so i = m − 1 ties with i = m), and the least term is tied
+   in about 60% of sets (m = 3 to 7).
+A fifth route is not refuted but not finished: for each coefficient of V_k, the 2-adically least terms tie only among the
+central pair of nodes, and after grouping that pair the cancellation was shallow (one bit or none) for every case computed
+(m ≤ 12).
+
+**Status of the m + 1 conjecture.** Proved for every m: window 0 (this section); at most m + 1 integer zeros for any
+eigen-sequence combination (section 51). Exact: every m-set for m ≤ 17; every window (span ≤ m) for m ≤ 200; span ≤ m + 1
+for m ≤ 200; span ≤ m + 2 for m ≤ 60. Open: a proof for all m-sets for every m.
 
 ## 6. What is still open after this pass
 
@@ -3723,6 +3826,8 @@ det[τ | P_{t₁} … P_{t_m}] ≠ 0. Known: every S for m ≤ 15; span ≤ m + 
 4. A short proof that p = 5, m = 16 has no collision: done (section 32).
 5. Exact attainment for all m: proved in a parallel lane (commit 001d606, computer-assisted) and
    replayed here (section 36). Open there: the least support, between 3m/4 - O(log m) and m + 1.
+   Here: exactly m + 1 for every m ≤ 17, even for signed weights (sections 48, 53); window 0 proved for every m
+   (section 53); still open for every m in general.
 6. Crossover at nine for all m: proved (section 35; exact solution of the chain, the limit 2C/3,
    explicit error bounds).
 7. Same-length rational minimum with equal products (B15): still 9 <= N(8) <= 12. Size 9 needs two
