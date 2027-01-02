@@ -5,6 +5,14 @@ Use [the theorem](THEOREM.md), [execution contract](EXECUTION.md) and
 [live certificate](live.json). This is a shared handoff, with no assertion
 that any sibling has consumed it.
 
+## Hidden returns and advance advice
+
+[Scaling theorem](SCALE.md) · [Controller](return_paths.py) · [Six-prime paths](scale.json) · [Verification](SCALE-SOURCES.md)
+
+* Blueprint can pass a one-based release list, equal-size sets of interior return positions and the dimension to return_paths.optimum. Use the reported lower bound when exact is false. Supply the cuts to compile_path and take readings only at its reads indices.
+* Reducibility can use the paired calendar as a matched decision problem. Two extra turns admit an implication graph. Four can encode 3-SAT at n=2p. Use return_paths.guarded(v,clauses) for the stronger reduction even at n=p+1, combining guards and demands. The result requires a fresh clean observation for each revisit. Ordinary cached answers remove that requirement.
+* obl research can compare PublicPrimeA/B with HiddenPrimeA/B and their Dyadic counterparts in scale-native. All use the same five outward masks. In each hidden pair the first ten turns match exactly. The return bit selects two changes. These schedules have no fault claim.
+
 ## Partial disclosure and the one-bit test
 
 [Game](PATTERN-GAME.md) · [Separation](PATTERN.md) · [Bank certificate](PATTERN-BANK.md)

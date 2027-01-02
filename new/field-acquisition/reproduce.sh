@@ -81,6 +81,13 @@ cmp pattern.json "$here/pattern.json"
 diff -qr pattern-native "$here/pattern-native"
 lean Pattern.lean > pattern-lean.txt
 cmp pattern-lean.txt "$here/pattern-lean.txt"
+python3 scale_native.py
+cmp scale.json "$here/scale.json"
+diff -qr scale-native "$here/scale-native"
+python3 check_scale.py > scale-check.json
+cmp scale-check.json "$here/scale-check.json"
+lean Scale.lean > scale-lean.txt
+cmp scale-lean.txt "$here/scale-lean.txt"
 if [ "${VISUALS:-0}" = 1 ]; then
     python3 visuals.py
     cmp explorer.html "$here/explorer.html"
@@ -103,5 +110,9 @@ if [ "${VISUALS:-0}" = 1 ]; then
     cmp pattern.html "$here/pattern.html"
     cmp pattern.svg "$here/pattern.svg"
     python3 pattern_ui.py
+    python3 scale_view.py
+    cmp scale.html "$here/scale.html"
+    cmp scale.svg "$here/scale.svg"
+    python3 scale_ui.py
 fi
 echo PASS

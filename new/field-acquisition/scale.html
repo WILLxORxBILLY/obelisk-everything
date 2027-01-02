@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The late bit · Obelisk</title>
+<style>
+*{box-sizing:border-box}body{max-width:1000px;margin:auto;background:#faf9f5;color:#16354e;font:17px/1.5 system-ui;padding:clamp(12px,4vw,48px)}h1{font: bold clamp(36px,6vw,66px)/1.05 Georgia;margin:12px 0 20px}h2{font: bold 28px Georgia;margin:10px 0}header,footer{color:#006f63;font-size:14px;font-weight:700;letter-spacing:1px}section{border-top:1px solid #bfcaca;padding:24px 0;margin-top:12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:12px;margin:20px 0}label,small{font-size:15px}input,select{display:block;width:100%;accent-color:#00796b;font:inherit;padding:5px}article{background:#16354e;color:white;border-radius:10px;padding:16px}article:last-child{background:#006f63}b{font-size:30px;display:block}#cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(38px,1fr));gap:5px;margin:15px 0}#cells span{background:#d7eae5;color:#075c53;text-align:center;border-radius:4px;padding:8px 0;font-weight:bold}#cells span.miss{background:#f7dfcf;color:#983c15}#walk{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}button{border:1px solid #537180;border-radius:6px;background:#fff;color:#16354e;padding:7px 10px;font:inherit;cursor:pointer}button.active{background:#16354e;color:white}button.stop{border:2px dashed #b34d24}#state{background:white;border-left:4px solid #00796b;padding:14px;overflow-wrap:anywhere}a{color:inherit}
+</style><header>OBELISK &nbsp; / &nbsp; ARITHMETIC FIELD</header>
+<h1>What is one late bit worth?</h1>
+<p>Two possible return paths share every step of the climb. Reveal the choice at the summit and the controller may have to make extra stops. Increase the number of possible paths, then give the controller some advance information.</p>
+<section><h2>Balanced advice</h2>Each of t cells offers d positions. A return selects the same letter in every cell. Advice splits the letters as evenly as possible.
+<div class="grid"><label>Cells t · <output id="tv"></output><input type="range" id="t" min="1" max="64" value="6"></label><label>Letters d · <output id="dv"></output><input type="range" id="d" min="2" max="16" value="2"></label><label>Advice bits · <output id="hv"></output><input type="range" id="h" min="0" max="4" value="0"></label></div>
+<div class="grid"><article>Known turns<b id="known"></b></article><article>Worst-case turns<b id="price"></b></article><article>Extra turns<b id="extra"></b></article></div>
+<div id="summary"></div>
+<label>Return within a largest group<select id="letter"></select></label>
+<div id="cells"></div><small>Letters are the chosen checkpoints in outward order. Green matches the return. Rust marks a cut requiring a separate stop.</small><p id="actual" aria-live="polite"></p>
+</section><section><h2>Inspect the six-prime replay</h2>
+Seven scheduled questions on the original bank. Each button advances to a clean boundary. Dashed stops have no sensor call.
+<div class="grid"><label>Sensor<select id="sensor"><option>Prime</option><option>Dyadic</option></select></label>
+<label>Disclosure<select id="mode"><option>Hidden</option><option>Public</option></select></label>
+<label>Return<select id="branch"><option>A</option><option>B</option></select></label>
+<label>Input · <output id="sv"></output><input id="s" type="range" min="0" max="63" value="19"></label></div>
+<div id="walk"></div><div id="state" aria-live="polite"></div>
+<p><small>Prepared bits select factors 3, 5, 11, 13, 19, 29. The independent integer check uses nonsquares modulo 313 or classes 3 and 5 modulo 8. Sensor values at unscheduled stops are diagnostic only.</small></p>
+</section><footer>EXACT DISCRETE MODEL &nbsp; / &nbsp; <a href="SCALE.md">PROOF</a> &nbsp; / &nbsp; <a href="scale.svg">PLATE</a></footer>
+<script>
+const plans={"PublicPrimeA":{"n":6,"sensor":2,"positions":[0,1,2,3,4,5,3,1,0],"requests":[1,4,8,16,32,8,1],"reads":[1,2,3,4,5,6,7],"masks":[2,1,4,8,16,32,8,1,2],"blocks":[[[3,3]],[[6,14]],[[12,14]],[[18,54]],[[48,54]],[[34,54]],[[10,14]],[[3,3]]],"turns":16},"PublicPrimeB":{"n":6,"sensor":2,"positions":[0,1,2,3,4,5,4,2,0],"requests":[1,4,8,16,32,16,4],"reads":[1,2,3,4,5,6,7],"masks":[2,1,4,8,16,32,16,4,2],"blocks":[[[3,7]],[[5,7]],[[10,27]],[[24,27]],[[34,43]],[[34,43]],[[18,27]],[[6,7]]],"turns":16},"HiddenPrimeA":{"n":6,"sensor":2,"positions":[0,1,2,3,4,5,3,2,1,0],"requests":[1,4,8,16,32,8,1],"reads":[1,2,3,4,5,6,8],"masks":[2,1,4,8,16,32,8,4,1,2],"blocks":[[[3,7]],[[5,7]],[[10,11]],[[18,51]],[[48,51]],[[34,51]],[[10,11]],[[5,7]],[[3,7]]],"turns":18},"HiddenPrimeB":{"n":6,"sensor":2,"positions":[0,1,2,3,4,5,4,3,2,0],"requests":[1,4,8,16,32,16,4],"reads":[1,2,3,4,5,6,8],"masks":[2,1,4,8,16,32,16,8,4,2],"blocks":[[[3,7]],[[5,7]],[[10,11]],[[18,51]],[[48,51]],[[48,51]],[[18,51]],[[10,11]],[[6,7]]],"turns":18},"PublicDyadicA":{"n":6,"sensor":63,"positions":[0,1,2,3,4,5,3,1,0],"requests":[1,4,8,16,32,8,1],"reads":[1,2,3,4,5,6,7],"masks":[63,1,4,8,16,32,8,1,63],"blocks":[[[62,1]],[[59,13]],[[12,13]],[[47,52]],[[48,52]],[[31,52]],[[55,13]],[[62,1]]],"turns":16},"PublicDyadicB":{"n":6,"sensor":63,"positions":[0,1,2,3,4,5,4,2,0],"requests":[1,4,8,16,32,16,4],"reads":[1,2,3,4,5,6,7],"masks":[63,1,4,8,16,32,16,4,63],"blocks":[[[62,37]],[[5,37]],[[55,28]],[[24,28]],[[36,44]],[[36,44]],[[47,28]],[[59,37]]],"turns":16},"HiddenDyadicA":{"n":6,"sensor":63,"positions":[0,1,2,3,4,5,3,2,1,0],"requests":[1,4,8,16,32,8,1],"reads":[1,2,3,4,5,6,8],"masks":[63,1,4,8,16,32,8,4,1,63],"blocks":[[[62,37]],[[5,37]],[[55,41]],[[47,52]],[[11,52]],[[36,52]],[[55,41]],[[5,37]],[[62,37]]],"turns":18},"HiddenDyadicB":{"n":6,"sensor":63,"positions":[0,1,2,3,4,5,4,3,2,0],"requests":[1,4,8,16,32,16,4],"reads":[1,2,3,4,5,6,8],"masks":[63,1,4,8,16,32,16,8,4,63],"blocks":[[[62,37]],[[5,37]],[[55,41]],[[47,52]],[[11,52]],[[11,52]],[[47,52]],[[55,41]],[[59,37]]],"turns":18}}, el=id=>document.getElementById(id), val=id=>+el(id).value, put=(id,x)=>el(id).textContent=x;
+function update(){
+ let t=val('t'),d=val('d'),h=val('h'),g=Math.ceil(d/2**h),b=2*(t*d+2+t),a=2*(t-Math.floor(t/g));
+ for(let id of ['t','d','h'])put(id+'v',val(id));
+ put('price',b+a);put('known',b);put('extra','+'+a);
+ put('summary','At most '+g+' possible returns remain. '+(t*d+t+1)+' reads require at least '+(t*d+2)+' prepared axes under independence.');
+ let select=el('letter'),j=Math.min(val('letter'),g-1);select.replaceChildren();
+ for(let i=0;i<g;i++)select.add(new Option(String.fromCharCode(65+i),i));select.value=j;
+ let lost=0;el('cells').replaceChildren();
+ for(let i=0;i<t;i++){let x=document.createElement('span');x.textContent=String.fromCharCode(65+i%g);if(i%g!=j){x.className='miss';lost++}el('cells').append(x)}
+ put('actual','This return uses '+(b+2*lost)+' turns with '+lost+' extra stops.');
+}
+const parity=(a,b)=>{let x=a&b,r=0;while(x){r^=1;x&=x-1}return r};
+const sq=new Set(Array.from({length:313},(_,i)=>i*i%313));
+function run(p,s,k){
+ let x=0,y=s;
+ for(let block of p.blocks.slice(0,k))for(let [u,v] of block)for(let z of [0,v]){
+   if(parity(u,y)^parity(z,x)){x^=u;y^=z}
+ }
+ let D=[3,5,11,13,19,29].reduce((z,q,i)=>z*((y>>i)&1?q:1),1);
+ let bit=p.sensor==2?+!sq.has(D%313):+[3,5].includes(D%8);
+ if(x||bit!=parity(s,p.masks[k])||bit!=parity(p.sensor,y)||(k==p.blocks.length&&y!=s))throw Error('certificate mismatch');
+ return {y,D,bit}
+}
+let step=6;
+function inspect(){
+ let p=plans[el('mode').value+el('sensor').value+el('branch').value],s=val('s');put('sv',s);
+ step=Math.min(step,p.blocks.length);el('walk').replaceChildren();
+ p.positions.forEach((j,i)=>{let b=document.createElement('button');b.textContent=i==0?'Start':j==0?'Restore':'a'+j;
+ b.className=(i==step?'active ':'')+(j&&!p.reads.includes(i)?'stop':'');b.onclick=()=>{step=i;inspect()};el('walk').append(b)});
+ let {y,D,bit}=run(p,s,step);
+ put('state','Turn '+2*step+' of '+p.turns+' · prepared '+y+' · D = '+D+' · '+(p.reads.includes(step)?'read '+(1+p.reads.indexOf(step))+' = '+bit:step==p.blocks.length?'restored':'no read')+' · mask '+p.masks[step]);
+}
+for(let id of ['d','t','h','letter'])el(id).oninput=update;
+for(let id of ['sensor','mode','branch','s'])el(id).oninput=inspect;
+update();inspect();
+</script></html>
