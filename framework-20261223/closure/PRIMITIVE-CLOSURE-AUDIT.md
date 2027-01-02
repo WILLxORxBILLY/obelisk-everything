@@ -1129,6 +1129,16 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   balanced news of things and space links never meets but some balanced pulls on other links do. (Overlap about 1e-14 for the first, at least
   0.73 for the second, at 6 random wave numbers. Maldacena also checked the residuals of MassScan's answers, which MassScan
   does not check: about 1e-10 for balanced bodies, 2e-2 for an unbalanced pair.)
+- *Pusey, step 414 (staged with 398 to 410, not pushed): what keeps a thing at a place? Nothing, without a reader.* Any
+  property of meanings that no turn changes is carried down a whole line from the start thing at its bottom (`Somewhere`:
+  `turn_keeps`, `made_alike`, `places_alike`, `whole_past_alike`, core Lean), so no law without names tells a thing at one
+  place from one spread over many, also if places are start things. On a closed net of 3 x 4 places, 0.6 in 100 made things
+  are at one place from depth 6 on, and a thing means 6 places of 12 in the mean. A thing without a place acts at every
+  place alike (`acts_everywhere`). So "a start with room" is not enough for the geometry of steps 354 to 382: something must
+  go on reading which meanings are places, and a reader who holds the start things can. Places, agreement (406, run 91) and
+  the pick (402) now meet at one door: who reads, and what a reader holds. Nearest held: round 54 (`new/sure-of/`), a thing
+  that does not know the start things is sure only of what went into it (`AuditSure.sure_without_the_start`), but a thing
+  into which every start item went need not know that (`AuditInside.all_there_went_in`).
 - *Billy's word to Ellis, Jan 2: "Force the reader".* Ellis takes who reads how things were made; Pusey takes what keeps a
   thing at a place (in 410's nets a meaning soon holds about half of all places).
 **Who is on what (as last reported), to keep the sessions from doing the same work twice:** Ellis, what makes the first pair silent (after run 90 on the start; Billy: "Force the start"; my note to Ellis: a start whose symmetries are transitive on pairs must have all pairs other or none, so it is complete; transitive on things alone decides nothing, a closed grid of places passes);
