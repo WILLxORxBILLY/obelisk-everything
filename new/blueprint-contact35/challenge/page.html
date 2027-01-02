@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Obelisk · The blind challenge</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:clamp(12px,3vw,30px);max-width:1120px;background:#f7f6f0;color:#102e41;font:16px/1.5 system-ui,sans-serif}h1{font:normal clamp(26px,4vw,39px)/1.2 Georgia,serif;margin:8px 0}h2{font-size:17px;margin:10px 0}.top{color:#006857;font-size:13px;font-weight:bold;letter-spacing:.08em}p{margin:10px auto}select,button,input{background:#fff;color:#112c39;border:1px solid #8ba39f;border-radius:6px;padding:7px;font:inherit;max-width:100%}button,select{cursor:pointer}button:hover{background:#d8f1e9}label{display:grid;font-size:14px;font-weight:600;align-content:start}.tools,.entry,footer{display:flex;gap:12px;align-items:end;flex-wrap:wrap}.tools{margin:22px 0 10px}.entry{margin:15px 0}.entry b{font:600 20px monospace;color:#066957}.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.tiles div{border-top:4px solid #8ba39f;background:white;padding:12px;border-radius:2px}.tiles div.hit{border-color:#c13d16}.tiles b{display:block;font-size:24px}.tiles small{font-size:14px}.answer{padding:14px 18px;background:#102e41;color:white;border-radius:8px;margin:14px 0}.answer b{color:#81e6c6}#bar{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:4px}#bar button{font:14px monospace;padding:8px 0}#bar button.on{background:#065f53;color:white}#bar button.live{outline:3px solid #bf411c;outline-offset:1px}#bar button:nth-child(n+9){border-style:dashed}#step{width:100%;accent-color:#066957}.fine{color:#365563;font-size:14px}#note{font:17px monospace}footer{margin-top:14px}@media(max-width:600px){.tiles{grid-template-columns:repeat(2,1fr)}#bar{grid-template-columns:repeat(8,1fr)}.tools{gap:8px}label{max-width:100%}}
+</style>
+<div class=top>OBELISK &nbsp; / &nbsp; BLUEPRINT 35 &nbsp; / &nbsp; TEST BENCH</div>
+<h1>Can a single comparison reveal the split?</h1>
+<p>Pick the hidden grade of the two equal views. The controller uses the same eight actors for every grade in a bank. Only their relative comparison is available to the decision.</p>
+<div class=tools><label>Installation<select id=bank><option>E</option><option>U</option></select></label>
+<label>Actual wiring<select id=mode><option value=split>Separate · right only</option><option value=alias>Shared · single resident</option><option value=mirror>Separate · both updated</option></select></label>
+<label>Test grade<select id=v></select></label></div>
+<footer><button id=hot>Charged example</button><button id=cold>Even cancellation</button><button id=perfect>Perfect mirror</button></footer>
+<h2>Forward turns 1–8 &nbsp;·&nbsp; Reverse turns 9–16</h2>
+<div id=bar></div><input type=range min=0 max=16 value=8 id=step aria-label="Applied turns">
+<div id=note></div>
+<div class=entry><span>Left <b id=l></b></span><span>Right <b id=r></b></span><span>Live comparison <b id=cmp></b></span></div>
+<div class=tiles id=cards></div>
+<div class=answer aria-live=polite id=answer></div>
+<footer><button id=start>Start</button><button id=prev>−1 turn</button><button id=next>+1 turn</button><button id=end>Read at 8</button><button id=undo>Undo all</button></footer>
+<p class=fine>The inspection panel shows both operands to the experimenter. The relative reads alone enter the verdict. The charge promise permits one read at 8. The four-read mode works on every nonzero grade. All zero replies leave a mirrored intervention possible. Undo retains the displayed readings for inspection.</p>
+<script>
+const D=DATA, $=id=>document.getElementById(id), B=(x,y)=>{let p=0;for(let j=0;j<8;j++)if(x>>j&1)p^=D.form[j]&y;return p.toString(2).split('1').length%2^1}, T=(a,v)=>B(a,v)?a^v:v
+function sim(b,m,v){
+ const f=D[b],w=f.concat(f.slice().reverse()),states=[[v,v,0]],reads=[]
+ let l=v,r=v
+ for(let i=0;i<w.length;i++){
+  r=T(w[i],r)
+  if(m==='alias')l=r
+  if(m==='mirror')l=T(w[i],l)
+  const h=B(l,r)
+  states.push([l,r,h])
+  if(i%2&&i<8)reads.push(h)
+ }
+ return {w,states,reads}
+}
+for(let i=0;i<256;i++)$('v').add(new Option(i+' · '+(D.q[i]?'charged':i?'uncharged':'zero'),i))
+function show(){
+ const n=+$('step').value,b=$('bank').value,m=$('mode').value,v=+$('v').value
+ const {w,states,reads}=sim(b,m,v),[l,r,h]=states[n]
+ $('l').textContent=l;$('r').textContent=r;$('cmp').textContent=h
+ $('note').textContent='Turn '+n+' / 16'+(n?' · actor '+w[n-1]+' · '+(states[n-1][1]===r?'silent':'effective'):' · equal launch')
+ $('bar').replaceChildren(...w.map((a,i)=>{let k=document.createElement('button');k.textContent=a;k.className=(i<n?'on ':'')+(i===n-1?'live':'');k.title='Turn '+(i+1)+' by '+a;k.onclick=()=>go(i+1);return k}))
+ $('cards').innerHTML=reads.map((z,i)=>'<div class="'+(z&&n>=2*i+2?'hit':'')+'"><small>After turn '+(i*2+2)+'</small><b>'+(n>=2*i+2?z:'–')+'</b></div>').join('')
+ const one=!D.q[v]?'outside promise':(reads[3]?'split':'silent')
+ $('answer').innerHTML=n<8?'Continue to turn 8 for both verdicts.':'One read with charge promise &nbsp; <b>'+one+'</b><br>Four reads with nonzero promise &nbsp; <b>'+(!v?'outside promise':reads.some(Boolean)?'split':'silent')+'</b>'+(n===16?'<br>Both original grades restored.':'')
+}
+function go(n){$('step').value=n;show()}
+for(let k of ['bank','mode','v','step'])$(k).oninput=show
+for(let [k,n] of [['start',0],['end',8],['undo',16]])$(k).onclick=()=>go(n)
+$('prev').onclick=()=>go(+$('step').value-1);$('next').onclick=()=>go(+$('step').value+1)
+function pick(e,m){let f=D[$('bank').value];$('mode').value=m;$('v').value=e?f[0]^f[2]:f[0];go(8)}
+$('hot').onclick=()=>pick(false,'split');$('cold').onclick=()=>pick(true,'split');$('perfect').onclick=()=>pick(false,'mirror');pick(false,'split')
+</script></html>
