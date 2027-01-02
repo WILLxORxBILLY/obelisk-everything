@@ -6,8 +6,11 @@ Use the [Checkpoint 24 promise](../24/Delayed.md). On a fixed grade there are $h
 
 **Theorem.** For $h\ge3$ and $1\le d<h$, put
 $$
- k=\sqrt{1-d/h},\qquad l=(1-k)/d,\qquad u=1-l,
- \qquad t=d+\frac{l}{2u}+\sqrt{d+\frac{dl}u+\frac{l^2}{4u^2}},
+ k=\sqrt{1-d/h},\qquad l=(1-k)/d,\qquad u=1-l.
+$$
+Set
+$$
+ t=d+\frac{l}{2u}+\sqrt{d+\frac{dl}u+\frac{l^2}{4u^2}},
  \qquad b=lt/u,\quad a=1-b .
 $$
 Then the exact minimax error is

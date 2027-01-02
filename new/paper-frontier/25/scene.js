@@ -204,3 +204,31 @@ function route(show=true){
 $('label').oninput=()=>route()
 window.proof.route=route
 roc();route()
+function mul(a,b){
+ let r=0;while(a){if(a&1)r^=b;b<<=1;if(b>=16)b^=19;a>>=1}return r
+}
+const hex=t=>t.toString(16).toUpperCase().padStart(2,'0')
+function design(){
+ let a=val('first'),b=val('second')
+ if(a===b){b=(a+1)%256;$('second').value=b}
+ let d=a^b,S=new Set(R(16).map(t=>a^mul(t,d&15)^(mul(t,d>>4)<<4)))
+ ck(S.size===16&&S.has(a)&&S.has(b))
+ let z=txt(24,24,'A shared line for '+hex(a)+' and '+hex(b),ink,18,'start',700)
+ for(let k of R(16)){
+   z+=txt(58+24*k,58,hex(k)[1],ink,14,'middle')+txt(32,86+24*k,hex(k)[1],ink,14,'end')
+   for(let j of R(16)){
+    let t=k*16+j,x=58+24*j,y=81+24*k
+    z+=dot(x,y,t===a||t===b?9:S.has(t)?6.8:4.2,S.has(t)?o:'#88bfb9',t===a||t===b?ink:S.has(t)?o:'#88bfb9')
+   }
+ }
+ z+=txt(492,45,'Exact classical register sizes',ink,19,'start',700)
+ for(let [i,[size,n,bits]] of [[1,32640,15],[3,5440,13],[15,272,9],[255,1,0]].entries()){
+  let y=99+i*72
+  z+=txt(492,y,'d = '+size,ink,16)+txt(592,y,fmt(n)+' outcomes',ink,16)+txt(910,y,bits+' bits',ink,16,'end')
+  z+=rect(492,y+12,418,11,f)+rect(492,y+12,418*bits/15,11,i===2?o:g)
+ }
+ z+=txt(492,395,'Every direction gives 16 disjoint lines.',g,16)+txt(492,422,'17 directions × 16 lines = 272 reports.',g,16)
+ $('pair').textContent='Line members in hex   ·   '+Array.from(S).sort((i,j)=>i-j).map(hex).join('  ')
+ put('design',467,z)
+}
+$('first').oninput=$('second').oninput=design;design()

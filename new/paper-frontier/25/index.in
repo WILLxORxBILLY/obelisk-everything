@@ -35,4 +35,8 @@ main{max-width:1190px;margin:0 auto;padding:1.3rem}h1,h2{letter-spacing:-.04em;f
 <div class="line"><label>Live index <input id="label" type="range" min="1" max="1023" value="615"></label><output id="live"></output></div>
 <div class="plate" id="route"></div>
 <p>Each row is one complete experiment. The bars show the sizes of the two surviving sets within that node on a common log scale, with the selected side in color. The orange and green digits give the measured sign bit. Every branch ends in a single label.</p></section>
+<section><h2>06 &nbsp; The price of never missing</h2>
+<p>Choose two labels. The grid is the affine plane over the field with 16 elements, with axes in hexadecimal order. The orange line is the unique report containing both labels. Every mint point belongs to one of the other fifteen reports in this direction. Field arithmetic gives the visible irregular spacing.</p>
+<div class="line"><label>First <input id="first" type="range" min="0" max="255" value="35"></label><label>Second <input id="second" type="range" min="0" max="255" value="217"></label></div><div id="design" class="plate"></div><output id="pair"></output>
+<p>Use the 16-vertex simplex on each line. With the first label true, each of the 17 lines through it has probability 1/17. Only one line can falsely accept the second label, then the conditional error is 1/225. Their product is 1/3825.</p></section>
 <footer>Offline scientific atlas · dimension counts are register sizes, not qubits. The transport and memory experiments have distinct cost models.</footer></main><script>window.DATA=__DATA__</script><script>__BUNDLE__</script></html>
