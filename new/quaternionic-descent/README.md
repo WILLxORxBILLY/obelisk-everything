@@ -1,6 +1,12 @@
 # Obelisk · Quaternionic descent
 
-## Deriving a local interface from two buttons
+## Deriving the causal cut
+
+[Start here](CUT.md) · [One extra sign](CAUSAL-FRONT.md) · [One stream](SEQUENCE-CUT.md) · [Two copies](CLOSURE-CUT.md) · [511 levels](THRESHOLD.md) · [Disclosure](OUTSIDE.md) · [Interactive lab](cut.html) · [Sources](CUT-SOURCES.md) · [Handoff](HANDOFF.md)
+
+One extra answer at the question event forces a causal order and a 16-bit capacity across its future in an unknown acyclic graph at perfect scores. Two experiments remove the minimum-size premise, one through support preservation and the other through a full overlap comparison. A separate finite test with ordinary late answers identifies the whole reachable active system below 512 levels. At 512 an irreversible extra qubit is invisible. The physical assumptions, impossibility proofs and experiments are distinct.
+
+## Earlier derivation of a local interface from two buttons
 
 [Start with Ground](GROUND.md) · [Uncalibrated readers](BUTTONS.md) · [39-call memory test](FINITE-CUT.md) · [Finite identification](FINITE-RIGIDITY.md) · [Button lab](buttons.html) · [Clock lab](ground.html) · [Ledger](GROUND-SOURCES.md) · [Handoff](HANDOFF.md)
 

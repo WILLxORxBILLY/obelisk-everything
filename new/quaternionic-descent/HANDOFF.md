@@ -1,6 +1,41 @@
 # Verified continuation
 
-## Current grounded interface handoff
+## Current causal cut handoff
+
+Start with [Cut](CUT.md) and [the evidence ledger](CUT-SOURCES.md). [The branch](https://github.com/WILLxORxBILLY/obelisk-everything/tree/frontier/quaternionic-descent/new/quaternionic-descent) was advanced from [41571466](https://github.com/WILLxORxBILLY/obelisk-everything/commit/41571466d918317f49a88803018160c29530c177). The last index and log commit follows [the one-device proof and interactive checks](https://github.com/WILLxORxBILLY/obelisk-everything/commit/534f7f8eae78606a70825310309d57e5ecb067c5). The changes are isolated in new/quaternionic-descent. No merge to main.
+
+### Reproduction
+
+Follow [the sparse retrieval instructions](#resume-without-this-machine) to enter the research directory. With the listed tool versions and Cargo dependencies available, use
+
+~~~sh
+unset OBELISK_LANG
+work=$(mktemp -d)
+sh replay.sh "$work/current" > "$work/stdout"
+cmp replay.log "$work/stdout"
+cmp acquisition.json "$work/current/generated/receipts.json"
+python3 -B test_cut.py
+~~~
+
+The two full runs below came from a separate GitHub checkout in the same cloud environment. Both rebuilt the Rust release binary in fresh scratch with the cached locked dependencies and no supplied binary. Both exited 0 and the receipts matched. The [published stdout](replay.log) is the second run. Tools were Python 3.12.14 with SymPy, Node 24.22.3, Lean 4.36.0, g++ 14.2.0 and rustc 1.101.0. See [native scope](NATIVE.md) for the archived comparison stand-in used in place of the missing v8 crate. The historical v6 check below is separate.
+
+| GitHub retrieval | Last addition to replay | SHA-256 of stdout |
+|---|---|---|
+| 3378bab5031f88f693d448ff627cd2c665760575 | 38 Lean files, finite relations, disclosure, translated and recurrent grades, two-copy closure | `93f864c02f73f824a31f09d8285f1ff636289a786f06310a11c136d7024e2d15` |
+| c8362b56de081233adec6e8db6f58e814fe54932 | 40 Lean files, unknown causal graph, sequential signs and classical counterdeployment | `ff8621dd5459f7ee3d52bb115bd714d74973a674c585bd3ac1ce2a4f4f3b7532` |
+
+The last command is separate and uses Python Playwright with /usr/bin/chromium. It passed in both the working tree and at retrieved revision 534f7f8e. At widths 375 and 1260 the [offline lab](cut.html) exercised the interface and graph reversal. Its generated table matched all 65,536 compiled scripts and 65,536 native signs. The 135 question grades, 17 effective capacity settings and nine advance budgets matched. HTML SHA-256 `e5419f1c0ef70eb00fe5be5c18b6cf7f2af10fdf27fbbda6dd4d43c0744f8c8c`.
+
+The complete run includes all five new Lean files. Printed dependencies contain no axioms or subsets of propext, Quot.sound and Classical.choice. No sorryAx appeared. The support and graph implications, numerical moments, orbit and threshold arithmetic, square cancellation and edge propagation are checked at the scopes stated in each file. The graph model, channel proofs, limit argument and analytic estimates are written mathematics. Neither the replay nor an issued ticket is a physical observation.
+
+### Transfer the actual premises
+
+1. [Causal front](CAUSAL-FRONT.md) requires independent localized inputs and the herald secured at the question event or its trusted predecessor. Do not supply any external decoder hint to R. The forced 16-bit capacity belongs to a future boundary, and a direct bypass can carry most of it. [Advance disclosure](OUTSIDE.md) has its own question-only timing model.
+2. [One stream](SEQUENCE-CUT.md) has no size cap and requires nonselective output support. Keep the 257-level defect and the entire classical stabilizer machine as controls. A faithful input by itself does not ensure full support after a measurement.
+3. [Overlap](CLOSURE-CUT.md) has no size cap or full-support premise. Test independent copies including all persistent memory. The trusted comparator is stronger access than a classical stop answer. If relying only on the [earlier cut](FINITE-CUT.md), see [the finite extension](THRESHOLD.md) for the 511-level upper premise and the 512-level counterexample. Its logical tensor action survives.
+4. No hardware trials were conducted. Next mathematical target is a dimension-independent stability bound on high-weight states from approximate closure and diagonal returns. A global operator norm claim on arbitrarily weakly populated states would require additional evidence. For material occurrence keep the [transported duplicate](WORDS-ANCHOR.md) and require a supplied intervention that stays put.
+
+## Previous grounded interface handoff
 
 Read [Ground](GROUND.md) for the conclusions, [sources](GROUND-SOURCES.md) for the evidence ledger and [the earlier anchor](ANCHOR.md) for the original 16-level restriction. The [branch](https://github.com/WILLxORxBILLY/obelisk-everything/tree/frontier/quaternionic-descent/new/quaternionic-descent) was advanced from [b84c4eef](https://github.com/WILLxORxBILLY/obelisk-everything/commit/b84c4eef7eb3814eacf2364d138c9019d543bf6c). All changes in this pass are confined to new/quaternionic-descent. The final index and stdout commit follows [the finite relation replay](https://github.com/WILLxORxBILLY/obelisk-everything/commit/cc6fae44d86b1ba84229a9651259c92a2e13f30c).
 
@@ -17,7 +52,7 @@ cmp acquisition.json "$work/current/generated/receipts.json"
 python3 -B finite_rigidity.py
 ~~~
 
-Four full replays were made in a second checkout retrieved from GitHub, each with a fresh scratch directory, an offline Cargo release build with cached locked dependencies, and exit 0. The final [published stdout](replay.log) is the fourth run. Building elsewhere needs the crates or a populated cache. Versions were Python 3.12.14 with SymPy, Node 24.22.3, Lean 4.36.0, g++ 14.2.0 and rustc 1.101.0. The [archived comparison stand-in](NATIVE.md) supplies the missing v8 dependency to the original Rust implementation. The historical v6 build described further down is separate.
+Four full replays were made in a second checkout retrieved from GitHub, each with a fresh scratch directory, an offline Cargo release build with cached locked dependencies, and exit 0. The final [published stdout](https://github.com/WILLxORxBILLY/obelisk-everything/blob/41571466d918317f49a88803018160c29530c177/new/quaternionic-descent/replay.log) is the fourth run at that historical checkpoint. Building elsewhere needs the crates or a populated cache. Versions were Python 3.12.14 with SymPy, Node 24.22.3, Lean 4.36.0, g++ 14.2.0 and rustc 1.101.0. The [archived comparison stand-in](NATIVE.md) supplies the missing v8 dependency to the original Rust implementation. The historical v6 build described further down is separate.
 
 | Retrieved revision | Last addition to full run | SHA-256 of stdout |
 |---|---|---|

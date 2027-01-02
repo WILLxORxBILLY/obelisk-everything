@@ -161,6 +161,23 @@ Pinned JavaScript replays match.
 'FiniteCut.bound' depends on axioms: [propext, Quot.sound]
 'FiniteCut.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FiniteCut.noSlack' depends on axioms: [propext, Quot.sound]
+'Outside.nineInsufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outside.binarySlot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outside.badClass' depends on axioms: [propext, Quot.sound]
+'Threshold.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Threshold.orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Threshold.single' depends on axioms: [propext, Quot.sound]
+'Threshold.stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosureCut.edge' does not depend on any axioms
+'ClosureCut.propagate' does not depend on any axioms
+'ClosureCut.midpoint' depends on axioms: [propext, Quot.sound]
+'CausalFront.directed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalFront.boundary' does not depend on any axioms
+'CausalFront.gap' depends on axioms: [propext, Quot.sound]
+'CausalFront.mixture' depends on axioms: [propext, Quot.sound]
+'SequenceCut.noTable' does not depend on any axioms
+'SequenceCut.missing' depends on axioms: [propext, Quot.sound]
+'SequenceCut.extend' depends on axioms: [propext]
 subgroup 0 order 1451520, family orbits [[135], [135]]
 no section ('inconsistent', 292, 8, 83)
 subgroup 1 order 1451520, family orbits [[63, 72], [135]]
@@ -532,6 +549,33 @@ two positive buttons, orders {'a': 4, 'c': 24} mask orbit 480 signed terminal or
 all 122880 positive conjugations checked, swap length 3228 longest turn 733
 terminal length signed 44 unsigned 42
 reference menus 14 label counts [(30, 14)]
+forward qubits 1 advance values 90 panel sizes [(3, 45)]
+forward qubits 2 advance values 18 panel sizes [(15, 9)]
+forward qubits 3 advance values 10 panel sizes [(27, 4), (39, 1)]
+forward qubits 4 advance values 2 panel sizes [(135, 1)]
+rank-six sizes [(27, 1120), (31, 3780), (35, 4320), (39, 1575)] nine-class obstruction verified
+32 words, 36 packed + 69 outside judgments, all 270 late questions verified
+Signed orthogonal representation, 65536 products, hyperbolic pairs [(6, 33), (9, 18), (105, 106), (151, 255)]
+Calibration directions [6, 33, 36, 37] [9, 18, 115, 143] all 256 biases, product POVM, twirl
+Bell probe dimensions 1..16 verified
+Accessible bits for calibrated ensemble 0.43872187554086717
+closure 32 words, 9 native edge checks, basis [1, 21, 27, 29, 35, 71, 167, 229]
+65536 vertices, 524288 edges, 170 loops, max 185 calls per stream
+invariant alternating rank 119/120, shifts 1+15=16, trace squares 1/2 and 1/32768
+Signed orthogonal representation, 65536 products, hyperbolic pairs [(6, 33), (9, 18), (105, 106), (151, 255)]
+Calibration directions [6, 33, 36, 37] [9, 18, 115, 143] all 256 biases, product POVM, twirl
+Bell probe dimensions 1..16 verified
+Accessible bits for calibrated ensemble 0.43872187554086717
+herald sign 6, all 65536 scripts, 32 words + 15 front judgments, blind ceiling 2123/4096
+acyclic graphs and forced order [(25, 2), (543, 8), (29281, 64)]
+Signed orthogonal representation, 65536 products, hyperbolic pairs [(6, 33), (9, 18), (105, 106), (151, 255)]
+Calibration directions [6, 33, 36, 37] [9, 18, 115, 143] all 256 biases, product POVM, twirl
+Bell probe dimensions 1..16 verified
+Accessible bits for calibrated ensemble 0.43872187554086717
+32 words, 36 judgments twice, 1575 signed lines, closure [19, 100, 136]
+temporal trials [('preserve', 55350), ('preserve2', 18900), ('product', 18900), ('repeat', 270), ('transport', 540)] 93960 max lengths [('preserve', 495), ('preserve2', 576), ('product', 411), ('repeat', 330), ('transport', 331)]
+square orbit pair degrees 70 and 64, at least 34 omitted inputs per bank
+classical stabilizer bank 4320 paired 18662400 single meter image 480 paired 2073600
 Native twin [0, 0] [0, 1] all 65536 mask entries, both representative actions
 Six ordered pair orbits under original eight, masks reach every grade
 depth 0 count tables [(120, 135, 0, 0)] largest pair probability 1
@@ -628,6 +672,12 @@ Accessible bits for calibrated ensemble 0.43872187554086717
 distance from zero [(0, 1), (64, 270), (72, 240), (128, 18225), (136, 32400), (144, 14400)]
 capacity 128 success at most 0.90138648596 all-pass at 5 percent 29
 capacity 255 success at most 0.9990750269485 all-pass at 5 percent 3238
+basis [1, 56576, 221, 12544, 49, 21248, 83, 6912, 27, 35584, 139, 5376, 21, 58624, 229, 7424]
+zero loop tests 177 distinct 176 max including base 157
+six word lengths [56, 56, 56, 56, 138, 56] ranks [2, 4, 6, 8, 14, 16] gauge dimension 16
+translated trials 14850 signed grades 540 blocks 16
+orbit costs by codimension [256, 512, 512, 1024, 1024, 2048, 2048, 4096, 4096, 8192, 8192, 16384, 16384, 32768, 32768, 65536, 65536]
+362 maximum calls 399 511 bound 6789208
 simulated 320 trial plan, all-pass, loss, missing, reordering, bad byte and no overwrite
 extension covers 58 residual sign dimensions 2x8 3x18 5x2 6x24 8x6
 Signed orthogonal representation, 65536 products, hyperbolic pairs [(6, 33), (9, 18), (105, 106), (151, 255)]
@@ -700,4 +750,4 @@ tag (1, 0, 1, 0) D² 1 escaped d 1 saturates p 1/2
 tag (2108, 1054, 1054, 1) D² 39492308377120/44428850257009 escaped d 4445772/6665497 saturates p 4445772/6665497
 classical leakage saturation m=1,2,16,256,512,527 for orbit 527
 classical leakage saturation m=1,2,16,256,512,527 for orbit 496
-PASS · pinned reports, 35 Lean files, native programs, controller, erasures, physical test simulations
+PASS · pinned reports, 40 Lean files, native programs, controller, erasures, physical test simulations
