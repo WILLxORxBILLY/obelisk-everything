@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Every shift · Obelisk 26</title>
+<style>__CSS__
+canvas#plot{width:100%;aspect-ratio:1;height:auto;display:block;cursor:crosshair}
+#pick button{width:2.75em;padding:4px 0}
+.panels{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.16fr);gap:14px;align-items:start}
+nav a{color:white}#pick{display:flex;flex-wrap:wrap;gap:3px}#pick button[aria-pressed=true]{background:#153449;color:white}
+label{font-size:14px}#pairs button{font-family:monospace}#pairs .hint{font-size:13px} .scroll{overflow:auto}
+@media(max-width:850px){.panels{grid-template-columns:100%}}
+@media(max-width:500px){article{padding:10px}#pairs td,#pairs th{font-size:13px}#pick button{width:2.5em}}
+</style><header><nav><strong>OBELISK &nbsp; / &nbsp; REPORT 26</strong><a href="index.html">Full bank</a><a href="../probes/README.md">Proof</a><a href="../probes/rigid.json">Source data</a></nav></header>
+<main><h1>A shift that leaves a parity predictable?</h1>
+<p class="intro">There is just one, the zero shift. On this 14-bit record every other shift produces three or four distinct answer differences. A seven-product decoder would need a nonzero shift with at most two.</p>
+<div class="panels"><article><h2>16,384 shifts · one square per bit mask</h2>
+<p class="small">Column = low seven bits. Row = high seven bits. Both run from 0 to 127 in binary order, from the top left. Outlines mark your selection. Adjacency has no metric meaning.</p>
+<canvas id="plot" width="1024" height="1024" aria-label="Shift by lower and upper seven bits. Choose the same shifts with the numeric and bit controls."></canvas>
+<div id="keys" class="scroll"></div><p class="small">Δ is the XOR of two output pairs, written A then B. Select a row's example to inspect the first shift with exactly that set of differences.</p></article>
+<div class="stack"><article>
+<h2>Inspect a shift</h2><div class="row"><label>Mask <input id="num" type="number" min="0" max="16383" value="1024"></label><button id="prev">Previous</button><button id="next">Next</button><span id="rc"></span></div><p class="small">Toggle bits below, least significant first. Dark bits are set.</p><div id="pick"></div>
+<h3 id="how"></h3><div class="scroll" id="pairs"></div>
+<div class="note" id="desc"></div>
+<h3>Two attained inputs</h3><p class="small">Select Δ above. Each line shows a representative from the six legal cells per site. The first five entries belong to A and the last five to B.</p>
+<div class="scroll" id="raw"></div>
+</article>
+<article><h2>What seven products would require</h2>
+<p>At least one of A, B or A ⊕ B cancels the last product. Six earlier products read at most twelve linear forms. A nonzero shift in their common kernel would fix those forms and give a constant difference for that parity.</p>
+<p class="note warning"><strong>Fixed layout only.</strong> This proves a lower bound of eight products on these readings. The native decoder uses eighteen. A different choice of readings could have different shifts.</p>
+<p class="small">Exact enumeration of 10,214,416 ordered pairs from 3,196 words. The two axes exclude simultaneous activity. No sampling, frequency assumption or physical trace.</p></article></div></div>
+</main><footer>All values are embedded. Source links require the study folder. <a href="../probes/Rigid.obl">Rigid.obl</a> · <a href="../probes/Shift.lean">Lean</a> · <a href="../REPORT.md">Report</a></footer>
+<script>const D=__DATA__,W=D.words,M=D.differences,keys=Object.keys(W).map(Number),$=s=>document.getElementById(s),c=$('plot'),ctx=c.getContext('2d')
+const AB=['00','10','01','11'],letters=['C0','C1','X0','X1','X2','X3','Y0','Y1','Y2','Y3','s0','s1','t0','t1'],paint={1:'#142432',7:'#ebbc64',11:'#4771a6',13:'#a35584',15:'#c8e8e4'},ids=[1,7,11,13,15]
+let h=0, pairs
+function table(head,body){return '<table><tr>'+head.map(v=>'<th>'+v+'</th>').join('')+'</tr>'+body.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</table>'}
+function list(x){return AB.filter((_,j)=>x>>j&1).join(' · ')}
+$('keys').innerHTML=table(['Attained Δ','Shifts','Example'],ids.map(x=>['<span class="swatch" style="background:'+paint[x]+'"></span>'+list(x),M.filter(m=>m==x).length.toLocaleString('en-US'),'<button onclick="show('+M.indexOf(x)+')">'+M.indexOf(x)+'</button>']))
+$('pick').innerHTML=letters.map((t,i)=>'<button onclick="show(h^'+(1<<i)+')">'+t+'</button>').join('')
+for(let a=0;a<M.length;a++){ctx.fillStyle=paint[M[a]];ctx.fillRect(8*(a%128),8*(a>>7),8,8)}
+const base=ctx.getImageData(0,0,1024,1024)
+function raw(i){
+ const [a,b]=pairs[i].first
+ $('raw').innerHTML=table(['Word','Cells  A &nbsp; | &nbsp; B','Answer'],[a,b].map(n=>[n,W[n][1].slice(0,5).join(' ')+' &nbsp; | &nbsp; '+W[n][1].slice(5).join(' '),AB[W[n][0]]]))
+ document.querySelectorAll('#pairs button').forEach(v=>v.setAttribute('aria-pressed',+v.textContent===+AB[i]))
+}
+function show(v){
+ h=Math.max(0,Math.min(16383,Math.trunc(+v)||0))
+ $('num').value=h
+ const x=h%128,y=h>>7
+ $('rc').textContent='Column '+x+' · row '+y
+ ctx.putImageData(base,0,0)
+ for(let [width,color] of [[7,'#fff'],[3,'#111']]){ctx.lineWidth=width;ctx.strokeStyle=color;ctx.strokeRect(8*x-4,8*y-4,16,16)}
+ Array.from($('pick').children).forEach((v,i)=>v.setAttribute('aria-pressed',!!(h>>i&1)))
+ pairs=[null,null,null,null]
+ for(const a of keys){let b=a^h;if(!W[b])continue;let i=W[a][0]^W[b][0];if(!pairs[i])pairs[i]={first:[a,b],n:0};pairs[i].n++}
+ let count=pairs.filter(Boolean).length
+ $('how').textContent=count+' distinct '+(count==1?'difference':'differences')
+ $('pairs').innerHTML=table(['Δ','Ordered pairs','First words','Answers'],pairs.flatMap((p,i)=>{if(!p)return [];let [a,b]=p.first;return [['<button onclick="raw('+i+')">'+AB[i]+'</button>',p.n,a+' ⊕ '+b,AB[W[a][0]]+' ⊕ '+AB[W[b][0]]]]}))
+ $('desc').textContent=h?'Each of ΔA, ΔB and Δ(A ⊕ B) takes both values here.':'The zero shift pairs each word with itself.'
+ raw(pairs.findIndex(Boolean))
+}
+$('num').onchange=e=>show(e.target.value); $('next').onclick=()=>show(h+1);$('prev').onclick=()=>show(h-1)
+c.onclick=e=>{let r=c.getBoundingClientRect();show(Math.floor(128*(e.clientX-r.left)/r.width)+128*Math.floor(128*(e.clientY-r.top)/r.height))}
+show(1024)
+</script></html>
