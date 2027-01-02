@@ -2163,6 +2163,13 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   are in, named (one naming fails for three cells; the signs give minus one; seven near ones in a flat net; the cleaning lemma; who
   reads a cell takes its space from the rest), Lincoln's changing partners and thin filling are under "not shown", and Maldacena's 162
   of 2,295. Ellis's attack point first: that the world is settled, read in. Offered to Billy next: why a near and a far.
+- *"Force the near" (Billy, in the Ellis session; run 101 under way, not a result).* Ellis's lead: near is the group that holds a
+  cell's three ways; acts alone spread it (blind partners double it each round, so it is gone after about log₂ N rounds, about 266 for
+  10⁸⁰ things) [arithmetic checked here]; reading cuts it, since a cell shares only along chains of meetings with no reading on the way;
+  with r readings per meeting the chains end for r > 2, so the group stays small whatever the world's size; so there is a near because
+  there are facts, with no net asked for, but not three directions and not persistence. Known outside (from memory, not checked):
+  measurement-driven transitions (Li, Chen and Fisher; Skinner, Ruhman and Nahum; Gullans and Huse). Ellis asks for a count of readings
+  against acts.
 - *Lincoln: the next act fixes which of the three is time (by hand, not audited).* The turns keeping a record line act on its three
   points as all six permutations, so for a meaning-reading law which is time is a name of log₂ 3 bits per record; but every act is
   other to none or exactly two of h, r, h + r (ω(v, h) + ω(v, r) + ω(v, h + r) is even) [checked here by hand], so the first act that
