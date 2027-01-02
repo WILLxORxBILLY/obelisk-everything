@@ -1,0 +1,27 @@
+Python 3.12.14
+rustc 1.90.0 (1159e78c4 2025-09-14)
+Lean (version 4.15.0, x86_64-unknown-linux-gnu, commit 11651562caae, Release)
+Swift version 6.0.3 (swift-6.0.3-RELEASE)
+Target: x86_64-unknown-linux-gnu
+native covers [0, 255] edge fibres 128 gate matching (0, 5, 8, 11)
+orbits 21 individually commuting orbits 7 layers 32 maps 6
+image of port 1 1 actor counts [0, 8, 8, 8, 7, 15, 15, 15]
+image of port 1 104 actor counts [12, 7, 8, 3]
+image of port 1 127 actor counts [4, 4, 11, 11]
+image of port 1 128 actor counts [10, 5, 10, 5]
+image of port 1 151 actor counts [6, 2, 13, 9]
+image of port 1 254 actor counts [6, 1, 14, 9, 14, 9, 14, 9]
+shortest replacement [60, 90, 102, 153, 165, 195] shortest nonempty c-free identity [23, 43, 77, 113, 142, 178, 212, 232]
+dimension 3 ports 8 replacement 6
+dimension 5 ports 32 replacement 10
+dimension 7 ports 128 replacement 14
+dimension 9 ports 512 replacement 18
+dimension 11 ports 2048 replacement 22
+candidate shapes 242 embedding [255, 1, 8, 32]
+words [[255, 1, 8, 32, 254, 223, 41, 222], [246, 8, 1, 41, 254, 223, 32, 215]] gates [[255, 254, 247, 223, 215, 246, 247, 222], [246, 254, 247, 223, 222, 255, 247, 215]] all hot [1, 8, 32, 41, 64, 73, 97, 104, 148, 157, 181, 188, 213, 220, 244, 253] distribution {0: 16, 8: 16, 4: 96, 3: 64, 5: 64}
+direct path checks 358528 {'never': 45520, 'empty': 257112, 'forced': 120, 'mixed': 55776}
+clockless examples [('Single', [[], [255], [255, 255], [255, 255, 255]]), ('Slide', [[255, 3], [3, 255]]), ('Erase', [[255, 1], [254]])]
+Core Single 1 with intermediate edge 1
+Core Slide None with intermediate edge 1
+Core Erase 1 with intermediate edge 1
+PASS native, Lean, Swift Core, anonymous layers, matched returns and clockless lift counts
