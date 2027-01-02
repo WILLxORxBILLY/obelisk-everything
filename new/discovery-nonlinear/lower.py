@@ -76,10 +76,45 @@ class Dense(Memory):mode='dense'
 class Split(Memory):mode='split'
 class Raw(Memory):mode='raw'
 
+def quotient(Y):
+    # One vector of offsets. Enumerate all admissible partitions for six-bit addressing.
+    D,shift,b=extract(Y)
+    live=[x for x,r in enumerate(D) if any(r)]
+    zero=(0,)*len(D[0])
+    counts=Counter(D[x] for x in live)
+    cuts=[];tried=0
+    for J in combinations(range(10),4):
+        tried+=1
+        m=sum(1<<j for j in J)
+        groups=[{} for _ in range(64)]
+        for x in live:groups[pack(x,1023^m)][pack(x,m)]=x
+        if any(set(g)!=set(range(len(g))) for g in groups):continue
+        # Repeated classes may overlap if the entire banks agree.
+        banks=[tuple(D[g[j]] for j in range(len(g))) for g in groups]
+        R=[zero];off=[];starts={}
+        for bank in banks:
+            if bank not in starts:
+                starts[bank]=len(R) if bank else 0
+                R.extend(bank)
+            off.append(starts[bank])
+        if len(R)==len(counts)+1:cuts.append((m,R,off,list(map(len,banks))))
+    m,R,offset,size=cuts[0]
+    idx=[]
+    for x,r in enumerate(D):
+        u,v=pack(x,m),pack(x,1023^m)
+        idx.append(u+offset[v] if u<size[v] else 0)
+        assert R[idx[-1]]==r
+    assert len(set(R))==len(R)<=256
+    base=[r[b] for r in R]
+    diff=[[r[j]^v for r,v in zip(R,base)] for j in range(len(R[0]))]
+    plan=dict(shift=shift,idle=b,classes=len(R),request_changes=[j for j,u in enumerate(diff) if any(u)],
+              pins=m,cuts=[t[0] for t in cuts],tried=tried,size=size,offset=offset,labels=idx)
+    return plan,idx,R,base,diff,None
+
 class Registers:
-    mode='byte'
+    mode='byte';exact=False;early=False;tree=False
     def compile(self,name,Y):
-        p,idx,R,B,diff,abc=derive(Y)
+        p,idx,R,B,diff,abc=(quotient if self.exact else derive)(Y)
         L=[];counts=Counter();vectors=set()
         def op(kind,e):
             v='v'+str(len(L));L.append('V '+v+'='+e+';');counts[kind]+=1
@@ -104,8 +139,13 @@ class Registers:
         m=p['pins']
         t,u=[op('pins',f'_mm512_set1_epi8(_pext_u32(x,{j}))') for j in (m,1023^m)]
         size,off=[op('prefix',f'_mm512_permutexvar_epi8({u},{vec(p[k])})') for k in ['size','offset']]
-        i=op('index',f'_mm512_add_epi8({t},{off})')
-        L.append(f'__mmask16 high=_mm512_movepi32_mask({i}), active=_mm512_cmplt_epu32_mask({t},{size});')
+        if self.early:
+            L.append(f'__mmask64 live=_mm512_cmplt_epu8_mask({t},{size});')
+            i=op('index',f'_mm512_maskz_add_epi8(live,{t},{off})')
+            L.append(f'__mmask16 high=_mm512_movepi32_mask({i}), active=65535;')
+        else:
+            i=op('index',f'_mm512_add_epi8({t},{off})')
+            L.append(f'__mmask16 high=_mm512_movepi32_mask({i}), active=_mm512_cmplt_epu32_mask({t},{size});')
         stat=unpack(B,i,'high')
         base=combine(stat+[(255^sum(m for m,_ in stat),'_mm512_setzero_si512()')])
         if self.mode=='byte':
@@ -144,7 +184,12 @@ class Registers:
                     v=expand(diff[j])
                     terms.append(op('mask',f'_mm512_maskz_mov_epi32(-((int)(a=={j})),{v})'))
                 delta=xor(terms)
-            if self.mode=='merge':
+            if self.mode=='merge' and self.tree:
+                terms=[expand(d) if any(d) else '_mm512_setzero_si512()' for d in diff]
+                for bit in (1,2,4):
+                    terms=[op('mask',f'_mm512_mask_blend_epi32(-!!(a&{bit}),{x},{y})') if x!=y else x for x,y in zip(terms[::2],terms[1::2])]
+                delta=terms[0]
+            if self.mode=='merge' and not self.tree:
                 delta='_mm512_setzero_si512()'
                 for j in p['request_changes']:
                     v=expand(diff[j])
@@ -189,3 +234,8 @@ class Registers:
 class Literal(Registers):mode='literal'
 class Merge(Registers):mode='merge'
 class Aligned(Registers):mode='aligned'
+
+class Exact(Merge):exact=True
+class Early(Exact):early=True
+class Tree(Exact):tree=True
+class Both(Tree):early=True
