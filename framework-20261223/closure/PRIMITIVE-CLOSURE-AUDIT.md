@@ -1566,5 +1566,9 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   lead made a proof in one form (`Asking.two_parts`, `Asking.nothing_written`, every start): if each start thing lies in what is
   asked or in a record part silent to it, everything ever made lies in one or the other, and nothing of what is asked ever reaches
   the record part, so one can not ask all there is, and what is followed is what is asked. Not given: that what is asked is followed
-  along its line. Open: the case where the two parts are not silent to each other.
+  along its line. Open: the case where the two parts are not silent to each other. *Ellis on it (by hand):* as it stands it says "no writing
+  without a bridge"; the other case closes with "at least the writer is left out": the writer b changes a record thing p, so it is
+  other to p, and brings h, so it has a part in both; after the writing b and the record can not both be sure, so b is not among
+  what is asked (two lines from `open_has_none` and the shape of a turn). It is a made thing that is left out, so the sentence is
+  "not all things", not "not all start things". Ellis: 454 is attacked enough and should be rechecked as it stands.
 
