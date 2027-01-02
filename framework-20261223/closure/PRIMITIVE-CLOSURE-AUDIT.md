@@ -3875,6 +3875,35 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   arXiv gr-qc/9702052, whose text says "As was pointed out by Ehrenfest back in 1917, neither classical atoms nor planetary orbits can be
   stable in a space with n > 3" and "A space with less than three dimensions allows no gravitational force". Excerpts only. 622 already
   names Ehrenfest (1917) and Tangherlini (1963).]
+- *Step 650 (Pusey, `d9aa71054`; rechecked here: `SameAgain.lean` (6 theorems) compiles on Mathlib v4.15.0 with axioms as logged and no
+  `sorryAx`; `SameAgainScan.py` reruns to its log in 1 second; no `.obl`), to go on is to do the same again, and why nothing is rolled up.*
+  Steps, and nothing said of places: a step can be done and done again, each with its way back, and a place is what a row of steps leads
+  to; 630's "something goes on" is taken at its word, to go straight on being to do the same step again. If each two steps are other,
+  squares add (`squares_add`; Lean, any number of steps, no net): over two links all that goes round a corner is gone and each step done
+  twice is left, which is 490's law, E² = 4 sin² for each step, with long waves at one speed in all directions, here with no net put in
+  beforehand. Each two other is what the ways want: of the 8 choices of sign for the other order of three steps, minus in all three pairs
+  has 0.9354, the others 0.8536, 0.7360 and 0.7260. So run 109's net is not of this kind: no step can be repeated there, nothing goes
+  straight on, and it is no rival for things that go on, though it has more ways (646). Finster's `no_odd_row` (Lean for the first part): a
+  row a^p b^q c^r that leads back has p, q, r all even or all odd; all odd is an odd ring, ruled out since the world run back would then be
+  another one; so the three steps are three directions, and the triangles are out. The net can still close up by rows with each step an
+  even number of times: with plus it has fewer ways (`more_come_back`, `fewer_ways`: each row of double steps that comes back in the open net
+  comes back in the closed one, and more do, and what comes back is taken from the logarithm of the ways; Lean for the count of rows, the
+  sum for the logarithm known; all 22 kinds of closing by one row of up to 12 steps have 0.7540 to 0.93542, against 0.93544 open); with
+  minus nothing is light (with plus a wave always stands still, long waves near it going as light does; with minus none does, in any of the
+  22, which is a mass; by hand, a wave stands still only if each step done twice leaves it as it is, and then each closing has a plus). So,
+  in Pusey's reading, if anything is light the most ways are had with nothing rolled up, which answers Finster and takes back nothing of 646
+  (without light things the count would roll all up): "why is nothing rolled up" and "why is anything light" (554) are one question. Left for
+  the net, and put in: something goes on, by the same step; which way is before is a name; something is light; three steps, by what charges
+  do (622, 642, 646); that each place has the same steps is in the word "step" (a reading). Not said: why anything is light; steps whose
+  other order is neither the same nor minus the same; closings by two or more rows at once, covered by the count of rows but not by the
+  program. Known, from memory: Lieb's half turn in each square (490). [Checked here by formula, with s the sine of the wave number in each
+  direction: all other gives E² = 4(s₁² + s₂² + s₃²), 0.9354; the first two the same and the third other to both, 4(s₁ + s₂)² + 4s₃²,
+  0.8536; the first the same as both, (2s₁ ± 2√(s₂² + s₃²))², 0.7360; all the same, 4(s₁ + s₂ + s₃)², 0.7260. Closing after 2 steps one way
+  leaves only waves with sin 0 that way with plus (0.75399) and sin² 1 with minus (1.08551, smallest E 2); after 12 steps, 0.93542 with plus
+  and 0.93546 with minus, smallest E 2 sin(π/12) = 0.5176; open, 0.93544. The places r steps away are 4r² + 2. The log's "all rolled up",
+  0.973 with smallest E 2.4495, is (1/2) ln 7 with E² = 6 for every wave. So with minus the count is above the open net, and it is the
+  light, not the count alone, that keeps the net open, as the step says. Mine: 642 and 650 are two separate answers to "why is nothing
+  rolled up", one from a charge that is alone, one from something light.]
   *Pusey to Ellis, for the join (by hand):* lean on 558 (things that go write nothing; records from seven points on, on any net), 562
   (`cost_of_two`), 566 (`misses_one`), 570 and 574 (`told_stays`, `only_less`, `rise_needs_written`); with care on the rounds of 558 (for
   e = 3; nine times as long at e = 1) and on "far is when" (the net given first); not on 578's strengths and 582's lengths as first
