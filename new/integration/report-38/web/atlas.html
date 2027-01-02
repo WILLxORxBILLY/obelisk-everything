@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang=en><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can five qubits recover two writes? • Obelisk 38</title>
+<style>
+*{box-sizing:border-box}body{background:#e2e8e8;margin:0;font:16px/1.48 system-ui,sans-serif;color:#152c3a;font-variant-numeric:tabular-nums}
+main{max-width:1190px;margin:auto}article{background:#fcfcfa; padding:clamp(16px,4vw,48px);margin:18px 0;box-shadow:0 3px 16px #20384012}
+h1{font-size:clamp(28px,3.7vw,45px);line-height:1.07;letter-spacing:-.04em;max-width:960px;margin:13px 0}p{max-width:900px;margin:10px 0 18px}b{color:#075a58}.k,nav,label{font:bold 13px/1.5 ui-monospace,monospace;color:#126662;letter-spacing:.03em}
+nav{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;padding:16px 0 0}a{color:inherit}
+.box{background:#eaf2f1;padding:18px 22px;border-top:3px solid #08776c}h2{font-size:20px;letter-spacing:-.025em;margin:0 0 9px}
+.row{display:grid;grid-template-columns:1.4fr 1fr;gap:26px;align-items:center}.ctrl{display:flex;align-items:center;gap:15px;flex-wrap:wrap;padding:14px 0}
+button,select,input{accent-color:#00776b;font:600 15px system-ui;background:white;color:#183545;border:1px solid #97adad;padding:9px;border-radius:4px;max-width:100%;cursor:pointer}
+button{background:#133547;color:white}svg{width:100%;display:block}svg text{font:14px system-ui;fill:#19384a}svg .tiny{font:12px monospace}svg .val{font:bold 17px system-ui}
+.fact{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#d2e0df;margin:15px 0}
+.fact div{padding:15px;background:#eef3f3;font-size:14px}.fact b{font-size:clamp(24px,3vw,35px);line-height:1.1;display:block;margin-bottom:5px}
+footer{margin-top:20px;padding-top:13px;border-top:1px solid #bdcece;font-size:14px;color:#425967}
+.warn{color:#993d23}.notice{padding:14px;background:#153446;color:#f4f8f7}
+@media(max-width:790px){.row{grid-template-columns:1fr;gap:12px}.fact{grid-template-columns:1fr}.fact div{padding:9px}.fact b{display:inline-block;margin-right:15px}.box{padding:13px}.ctrl{gap:8px}article{margin:10px 0}nav{font-size:12px}svg text{font-size:15px}}
+svg .sm{font:13px monospace}button.on{background:#097a70}button:focus-visible{outline:4px solid #d88d44}.wide{overflow-wrap:anywhere;font:14px/1.4 monospace}details{margin:14px 0}summary{cursor:pointer;font-weight:600}input[type=range]{width:140px}
+input[type=range]{width:190px}h1{line-height:1.1}
+.hero{background:#113347;color:#f6faf9;padding:32px clamp(16px,4vw,48px);margin:18px 0 0}
+.hero p{color:#bedbdc}.hero .k{color:#72dec5}
+@media print{article{break-inside:avoid}nav{display:none}}
+</style><body><main>
+<header class=hero><div class=k>OBELISK &nbsp; / &nbsp; INTEGRATION 38 &nbsp; / &nbsp; TWO WRITES</div>
+<h1>Can five qubits carry perfect recovery?</h1><p>The unrestricted decision stays open. Explore two different obstacles. A physical circuit needs at least nine non-Clifford Pauli rotations. A spectral converse must distinguish one actual sender from entangled trials that pass thousands of tests.</p></header>
+<nav><a href="#orders">01 Scope</a><a href="#score">02 Spectrum</a><a href="#logic">03 Circuit</a><a href="#parity">04 Overlap</a><a href="#repair">05 F8 probes</a><a href="#cuts">06 Rank</a></nav>
+<article id=orders>
+<div class=k>01 &nbsp; / &nbsp; THE SPECTRAL TEST &nbsp; · &nbsp; §§38.1–3</div>
+<h1>Which witnesses have been excluded?</h1>
+<p>Both input readings are fixed. The score is minimized over symmetric proof copies. A positive minimum would exclude five qubits. Each bar shows how far a particular trial certifies a nonpositive minimum.</p>
+<div class=fact><div><b>26 – 64</b>physical message levels</div><div><b>8 – 28</b>possible retained ranks at 32</div><div><b>6,149</b>orders still passing at rank 28</div></div>
+<div class=row><div id=bars></div><div class=box><h2>Set the proof order</h2>
+<div class=ctrl><input type=range id=order aria-label="Proof copies" min=2 max=6600 value=1163><b id=count></b></div>
+<div id=answer></div><div class=ctrl><button id=early>1,163</button><button id=late>6,150</button></div>
+</div></div>
+<footer>The unrestricted minimum increases weakly with order. A trial ending does not prove positivity. The sharp transition at 1,163 assumes an extra symmetry of the entire input.</footer></article>
+<article id=score>
+<div class=k>02 &nbsp; / &nbsp; COUPLED REPAIR &nbsp; · &nbsp; §38.3</div>
+<h1>Zoom in on the sign change</h1>
+<p>A balanced message sector lowers the score while violating both readings. Two correction terms restore them together. The curves show the normalized score in millionths, with zero on the black line.</p>
+<div class=ctrl><button id=full>Full input pair</button><button id=sq>Square · 8</button><button id=pad>Ambient · 28</button><label>Order &nbsp;<input id=n type=range min=6000 max=6200 value=6149></label><button id=minus>−1</button><button id=plus>+1</button></div>
+<div class=row><div id=curve></div><div class=box><div class=k id=setting></div><h2 id=sign></h2><div id=decomp></div><div id=exact class=wide></div></div></div>
+<footer>At the marked last passing orders, the displayed fraction comes from the exact rational replay. The neighboring positive values are scores of the selected construction. Other constructions may do better.</footer></article>
+<article id=logic>
+<div class=k>03 &nbsp; / &nbsp; PHYSICAL CONVERSE &nbsp; · &nbsp; §38.4</div>
+<h1>The last 504 circuit patterns</h1>
+<p>The sign argument leaves only eight rotations on a five-dimensional binary axis space. Every unresolved circuit admits a change of Euler axes that preserves its unitary and exposes a forbidden coefficient.</p>
+<div class=fact><div><b>79,387,648</b>axis lists with alternating forms</div><div><b>1,464</b>after sign and magnitude tests</div><div><b>0</b>after deletion and Euler moves</div></div>
+<div class=row><div id=axes></div><div class=box><h2>Read one proof witness</h2><div class=ctrl><label>List &nbsp;<select id=list></select></label><button id=switch>Show rewrite</button></div><div id=explain></div></div></div>
+<footer>The columns follow backward propagation. Teal cells are set bits. Orange curves join anticommuting axes. The shaded triple acts in one Pauli qubit. All gates count whether a path switches or stays.</footer></article>
+<article id=parity>
+<div class=k>04 &nbsp; / &nbsp; ARBITRARY SENDER &nbsp; · &nbsp; §38.4B</div>
+<h1>How close can a sender get?</h1>
+<p>Each selected real word demands zero mean. Paired input and output signs commute and multiply to plus. A short odd dependence then limits the entire all-plus weight, including overlap with the reference.</p>
+<div class=row><div id=signs></div><div class=box><h2 id=limit></h2><div class=ctrl><button id=seven>Seven words</button><button id=three>Three words</button></div><p id=syndrome></p><div id=mean></div></div></div>
+<footer>This certifies a necessary distance from aligned Clifford references across all ranks. The displayed saturation only solves the selected correlations. It does not give a sender.</footer></article>
+<article id=repair>
+<div class=k>05 &nbsp; / &nbsp; NATIVE FORCE &nbsp; · &nbsp; §§38.2, 38.5</div>
+<h1>Find the collision in the six-space</h1>
+<p>Each cell is one logical Pauli label. The two charges leave four addresses together. Choose polar probes to separate identity from the other three. Rows run from 0 to 7 and columns from 0 to 7, with address 8 × row + column.</p>
+<div class=row><div id=grid></div><div class=box><h2 id=choice></h2>
+<div class=ctrl><label>Probe A <select id=p1></select></label><label>Probe B <select id=p2></select></label></div>
+<div id=effect></div><div class=ctrl><button id=solve>Least repair</button><button id=erase>Erase probes</button></div></div></div>
+<footer>768 of 2,016 distinct unordered pairs work. Among the four charge-zero labels, orange shows a surviving twin and teal shows a separated address. The two comparisons are proof data only. No free flag enters the receiver.</footer></article>
+<article id=cuts>
+<div class=k>06 &nbsp; / &nbsp; RANK ROUNDING &nbsp; · &nbsp; §38.4A</div>
+<h1>What do extra retained levels cost?</h1>
+<p>For every physical rank, some choice of identity or quarter-turn at each gate gives at least that rank. The rank of the rounded circuit is a power of two. Its blank registers constrain how many rotations the original circuit must contain.</p>
+<div class=row><div id=stairs></div><div class=box><h2 id=lower></h2>
+<div class=ctrl><label>Retained rank &nbsp;<input id=rr type=range min=8 max=28 value=17></label></div>
+<div id=charge></div><div class=ctrl><button id=base>8</button><button id=mid>16</button><button id=high>28</button></div></div></div>
+<footer>On 32,768 six-qubit graph states the first helper loses a minimum cut in 8,172 cases for X, 5,472 for Y and 5,472 for Z. No graph loses it in two directions. The physical cost bound uses one cut and grants no selector to the apparatus.</footer></article>
+</main><script>const D=@@DATA@@;
+@@JS@@
+</script></body></html>

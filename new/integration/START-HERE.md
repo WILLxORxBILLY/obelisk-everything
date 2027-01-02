@@ -2,6 +2,8 @@
 
 **December 21, Opportunity B.** What must a closed device retain to answer the actual questions after any permitted continuation? The controller supplies legal letters. Each letter has one fixed unitary. The device has one initial preparation, no intermediate readout or disposal, and one terminal request. All persistent registers count. Machines may depend on the horizon.
 
+**[Report 38 · What two spectral readings miss](report-38/README.md)** · [Atlas](report-38/index.html) · [Circuit proof](report-38/04-circuit.md). The two-input repair admits negative trials through 6,149 copies. A five-qubit sender requires at least nine non-Clifford Pauli rotations in the aligned model, ten at ranks 9–16 and twelve at ranks 17–28. Squared overlap with aligned Clifford references is at most 5/12. The unrestricted decision stays open.
+
 **[Report 37 · The alternating sector and the fifth copy](report-37/README.md)** · [Atlas](report-37/index.html) · [Spectral test](report-37/03-spectrum.md). Every five-qubit sender needs an alternating output component. Real ranks eight and nine fail. Two old tables fail at degree ten, while a new square control passes the disconnected tests. The unrestricted physical decision is open.
 
 **[Report 36 · The fourth-copy threshold is 26](report-36/README.md)** · [Atlas](report-36/index.html) · [Replay and handoff](report-36/06-ledger.md). The unrestricted message interval is now **26–64**. A 233-term certificate excludes through 25 with the support test. Exact rational tables pass all degree-eight comparisons at 26 and in the 32-by-8 square case. Five qubits remain open. The path error theorem keeps the actual legal turns.
