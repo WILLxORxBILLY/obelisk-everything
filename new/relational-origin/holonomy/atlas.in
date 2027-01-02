@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where the sign lives · Origin 95–97</title>
+<style>
+:root{--ink:#122f3e;--mut:#435f6c;--red:#b84021;--green:#007268;--soft:#d8e6e3;--bg:#f5f5ed;--gold:#edb842}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+main,header{max-width:1190px;margin:auto;padding:24px}
+header{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid #adbfc1}
+h1,h2{font-family:Georgia,serif;letter-spacing:-.03em;font-weight:500;line-height:1.09;margin:10px 0 18px}
+h1{font-size:clamp(38px,6vw,76px)}h2{font-size:clamp(27px,4vw,43px)}h3{margin:0;font-size:17px}p{margin:8px 0 16px;color:var(--mut);max-width:80ch}
+.k{color:var(--green);font-weight:750;text-transform:uppercase;letter-spacing:.11em;font-size:12px}
+.banner{background:var(--ink);color:white;border-radius:12px;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.banner b{font:25px Georgia}section{margin-bottom:45px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:white;padding:20px;border:1px solid var(--soft);border-radius:14px;min-width:0}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:13px 0}
+button,select{font:inherit;cursor:pointer;background:white;color:var(--ink);border:1px solid #8fa8ac;border-radius:8px;padding:8px 13px;max-width:100%}select{font-weight:600}
+button:hover{background:#e0eeed}button[aria-pressed=true],.primary{background:var(--ink);color:white}
+button.primary:hover{background:var(--green)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#graph text[font-size="14"]{paint-order:stroke;stroke:white;stroke-width:5;stroke-linejoin:round}svg{display:block;width:100%;height:auto;max-height:365px}
+.small,small{font-size:14px;color:var(--mut)}.num{font-size:20px;font-weight:700}
+.minus{color:var(--red)}.plus{color:var(--green)}
+input{accent-color:var(--green)}input[type=range]{width:100%;margin:2px 0 8px;cursor:pointer}
+code,pre{font:14px/1.6 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+summary{cursor:pointer;font-weight:650;color:var(--green)}details{margin-top:12px}
+#rail{display:flex;height:34px;gap:1px;align-items:flex-end}
+#rail i{flex:1 1 0;background:#c4d7d7;height:46%;min-width:0}
+#rail .hot{background:var(--green)}#rail .write{background:var(--red);height:80%}#rail .launch{background:#8a9eb1;height:65%}#rail .here{background:var(--ink);height:100%}
+#opts label{display:flex;gap:4px;align-items:center;border:1px solid var(--soft);border-radius:6px;padding:6px 10px}
+#opts label:has(:checked){background:#e0f5f2}
+.mat{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));text-align:center;font:14px/1.65 ui-monospace,monospace}
+.mat span{padding:3px 0;border-bottom:1px solid #edf2ef}.sel{background:#fbe4bc;font-weight:bold}
+#pairs button{flex:1 0 auto;font-size:14px;padding:7px 9px}.big{font:26px Georgia}
+a{color:var(--green)}.note{border-left:4px solid var(--gold);padding-left:14px}
+@media(max-width:740px){main,header{padding:14px}.grid{grid-template-columns:1fr}.card{padding:12px}.mat{font-size:12px}.banner{padding:14px}.row{gap:6px}button{padding:7px 10px}#rail{gap:0}.k{font-size:11px}}
+@media print{button,select,input{display:none}.card,h2{break-inside:avoid}section{break-before:auto}.grid{display:block}}
+</style></head>
+<body><header><strong>OBELISK &nbsp;/&nbsp; ORIGIN &nbsp; 95–97</strong>
+<nav><a href="#twin">Ten twins</a> &nbsp; <a href="#work">Playback</a> &nbsp; <a href="#test">Obstruction</a></nav>
+<label>Bank <select id="bank"><option>E</option><option>U</option></select></label></header>
+<main><section id="twin"><div class="k">01 &nbsp; / &nbsp; A relation with two lifts</div><h1>Where the sign lives</h1>
+<p>Both encounters below have the same nine grades and all 36 comparisons agree. Their next hits differ. Follow the five occupied words clockwise from X. The old sign is also the marker’s comparison with the preceding actor.</p>
+<div class="row" id="pairs" aria-label="Choose a pair by original indices"></div>
+<div class="grid" id="cards"></div>
+<div class="row"><label><input type="checkbox" id="flip"> Inject a hidden minus on X</label> <button id="reverse">Reverse traversal</button><button id="reset">Clear interventions</button></div>
+<p class="note" id="lesson"></p><details><summary>Check the complete unsigned match</summary><pre id="match"></pre></details></section>
+<section id="work"><div class="k">02 &nbsp; / &nbsp; Actual marker writes in the model</div><h2>Make the choice visible</h2>
+<p>The new route uses the same nine positions. Twelve marker writes separate the twins without changing the 88 ordered mobile hits. During work the reader F3 sees the live marker exactly when displaced. At the twenty original collisions this edge is the complement of the old sign bit.</p>
+<div class="banner"><b id="action"></b><span id="where"></span></div>
+<div id="rail" aria-hidden="true"></div><input aria-label="Pre-call index" id="time" type="range" min="0" max="108" value="18">
+<div class="small">Gray entry · rust marker writes · green positive reader · dark cursor. Indices start at zero. Playback repeats the 100 work cuts.</div>
+<div class="row"><button id="start">Entrance</button><button id="prev" aria-label="Previous cut">←</button><button id="play" class="primary">Play</button><button id="next" aria-label="Next cut">→</button><button id="jump">Next marker write</button><button id="save">Export CSV</button></div>
+<div class="grid"><article class="card"><h3>Current positive contacts</h3><div id="graph"></div>
+<div id="read" class="num"></div><p class="small" id="status"></p></article>
+<article class="card"><h3>Local computation at this cut</h3><div class="row"><select id="circuit" aria-label="Observation circuit"><option value="alternate">Alternating · q p q p</option><option value="guard">Fixed · charge then gated parity</option></select></div>
+<div class="mat" id="labels"></div>
+<p class="small" id="audit"></p></article></div>
+<details><summary>Exactly what the controller receives</summary>
+<p>Each row starts with zero except at entrance, where the actual cap result and surviving final factor share a mark. Each layer groups positive neighbors by their previous answers. p counts a group modulo two. q adds the parity of positive pairs inside it. The fixed reporter returns q and reveals p only when q is one. The browser evaluates each table and asks every ordered hot edge for a grant. The selected edge is then checked against the archived run.</p>
+<p>The displayed names, signs and cut numbers are for inspection. Only the current comparison graph, the initial incidence and a fixed rule enter the computation. Real delivery, coherent incident replies and continuity of the positions are premises. The periodic service can start again. Returning through the entrance requires knowing which path was taken.</p><pre id="raw"></pre></details></section>
+<section id="test"><div class="k">03 &nbsp; / &nbsp; Why one binary question fails</div><h2>The four-position obstruction</h2>
+<p>This panel stays at E41. Charge alone suffices on the twenty repaired twins. The preceding cut of one of them requires F3 → X. M → X is legal too. Try to separate F3 from M using the charge of any union below. The second tie, F4 and F5, keeps the first one intact.</p>
+<div class="grid"><article class="card"><h3>All 128 masks of seven groups</h3><div id="opts" class="row"></div>
+<input type="range" min="0" max="127" value="16" id="mask" aria-label="Class mask">
+<div class="row"><button id="example">Select F4 and F5</button><button id="all">All</button><button id="none">None</button></div>
+<div id="diamond"></div></article><article class="card"><h3 id="summary"></h3><div id="responses"></div><p class="small">For either pair of tied roots, compare the selected positive neighbors. A single charged position and two charged positions that see each other both give q = 1.</p><div id="enumerated" class="note"></div></article></div>
+<h3 style="margin-top:22px">Test a fixed reporter on the whole experiment</h3>
+<div class="row"><select id="reporter" aria-label="Fixed reporter"></select><span class="small">Digits give replies for (p,q) = 00, 10, 01, 11 in order.</span></div>
+<article class="card"><div id="verdict" class="num"></div><div id="bars"></div><div id="why"></div></article>
+<p class="small">Bars count ordered pairs of labels with conflicting grants across E and U. The count can rise as one ambiguous class splits into several. A stable partition proves failure at every later depth. The bound applies to these fixed reporters with arbitrary unions, coherent cuts and no additional observations.</p></section>
+<footer class="small">Origin 95–97 &nbsp; / &nbsp; Offline research instrument &nbsp; / &nbsp; No network calls. Arithmetic and trajectories are model checks. The intervention controls affect only the first panel.</footer></main>
+<script>
+'use strict';
+const DATA=@@DATA@@;
+const $=id=>document.getElementById(id), N=['F0','F1','F2','F3','F4','F5','M','X','Y'],P=N.map((_,i)=>i);
+const ink='#122f3e',red='#b84021',green='#007268',gold='#edb842',mut='#516e79',soft='#c7d6d7';
+const edge=(H,i,j)=>H[i]>>j&1,act=(a,b)=>N[a]+' → '+N[b],arr=(a)=>a.map(i=>N[i]).join(' · '),sgn=z=>z?'−1':'+1';
+const S=(w,h,z,name)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${name}">${z}</svg>`;
+const line=([a,b],[c,d],color=soft,r=2)=>`<path d="M${a} ${b} L${c} ${d}" fill="none" stroke="${color}" stroke-width="${r}"/>`;
+const text=(x,y,s,c=ink,r=15)=>`<text x="${x}" y="${y}" fill="${c}" font-size="${r}" font-weight="650" text-anchor="middle">${s}</text>`;
+const node=([x,y],s,c,r=20)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`+text(x,y+5,s,'white',16);
+let bank='E',pair=0,rev=0,step=18,timer=null,run,twins;
+function card(z,i){
+ let w=rev?[7,...z.loop.slice(1).reverse()]:z.loop,b=z.bit^rev^Number($('flip').checked);
+ let pts=w.map((_,j)=>[114+83*Math.sin(2*Math.PI*j/5),115-83*Math.cos(2*Math.PI*j/5)]);
+ let g='';
+ for(let j=0;j<5;j++){let a=pts[j],h=pts[(j+1)%5];g+=line(a,h,ink,3);
+ let u=(a[0]+h[0])/2,v=(a[1]+h[1])/2,dx=(h[0]-a[0])*.1,dy=(h[1]-a[1])*.1;
+ for(let k of [-.6,.6])g+=line([u,v],[u-dx+dy*k,v-dy-dx*k],ink,3)}
+ w.forEach((a,j)=>g+=node(pts[j],N[a],a==7?green:a==6?red:ink));
+ let h=run.find(f=>f.stage=='move'&&f.n==z.step);
+ g+=text(114,125,sgn(b),b?red:green,30)+text(327,43,'Previous actor',mut,15)+text(327,76,N[z.previous[0]],ink,22)+text(327,119,'Old M reply',mut,15)+text(327,146,edge(z.gram,6,z.previous[0]),ink,21)+text(327,185,'Live F3–M',mut,15)+text(327,211,h.reply,green,21);
+ return `<article class="card"><div class="k">Original ${bank} · ${z.step}</div><div class="big">${act(z.actor,z.destination)}</div>${S(430,225,g,'Ordered product and marker readouts')}<p class="small">${arr(w)} &nbsp; = &nbsp; ${sgn(b)}</p><button data-step="${h.step}" class="follow">Inspect repaired cut ${h.step} ↓</button></article>`;
+}
+function twin(){
+ const z=twins[pair],a=DATA.pentagons[bank],other=a.find(o=>o.step==z.twin);
+ $('pairs').innerHTML=twins.map((w,j)=>`<button data-i="${j}" aria-pressed="${j==pair}">${w.step} / ${w.twin}</button>`).join('');
+ $('cards').innerHTML=card(z,0)+card(other,1);
+ $('lesson').textContent=($('flip').checked?'The injected minus reverses the product without changing any unsigned test. It lies outside the prepared run. ':'')+(rev?'Reversing the calculation order crosses five positive edges, changing the sign convention. ':'')+(!rev&&!$('flip').checked?'The original oriented product is negative exactly when the previous actor sees M. A current unsigned snapshot of this old route erases the distinction.':'The required acts and the recorded edge readings are held fixed.');
+ $('reverse').setAttribute('aria-pressed',!!rev);
+ $('match').textContent=[z,other].map(w=>'Cut '+w.step+'\\nGrades  '+w.word.map(Math.abs).join(' ')+'\\nRows    '+w.gram.join(' ')+'\\nWords   '+w.word.join(' ')).join('\\n\\n').replaceAll('\\n','\n');
+}
+function reply(H,v,i,colors){
+ let a=P.filter(j=>edge(H,i,j)&&colors.includes(v[j])),p=a.length%2,q=p;
+ for(let j of a)for(let k of a)if(j<k)q^=edge(H,j,k);
+ return {a,p,q};
+}
+function circuit(H,L,machine){
+ let hist=[L];
+ machine.books.forEach((book,k)=>{
+ let classes=[...new Set(L)].sort((a,b)=>a-b);
+ L=P.map(i=>{let r=[];for(let c of classes){let {p,q}=reply(H,L,i,[c]),ch=machine.modes[k][p+2*q];if(ch!=='0')r.push([c,ch])}
+ let b=book[JSON.stringify([L[i],r])];if(b===undefined)throw Error('Unknown signature');return b});hist.push(L)});
+ let grants=[];
+ for(let i of P)for(let j of P)if(edge(H,i,j)&&machine.gate.some(([u,v])=>u==L[i]&&v==L[j]))grants.push([i,j]);
+ return {hist,grants};
+}
+function go(k){
+ step=k;const f=run[k],H=f.H,t=$('circuit').value;
+ let {hist,grants}=circuit(H,P.map(j=>+(k===0&&DATA.incidence[bank].includes(j))),DATA[t]);
+ if(grants.length!==1||grants[0][0]!=f.src||grants[0][1]!=f.dst)throw Error('Controller conflict');
+ $('time').value=k;$('rail').innerHTML=run.map((z,j)=>`<i class="${k===j?'here':z.stage!='move'?z.stage:z.reply?'hot':''}"></i>`).join('');
+ $('action').textContent=act(...grants[0])+'   ·   '+({launch:'opening',move:'mobile hit',write:'marker write'})[f.stage];
+ $('where').textContent=bank+' cut '+step+' / 108'+(k<9?'':'    ·    original index '+f.n);
+ let pts=[[43,80],[118,50],[195,50],[273,50],[350,50],[426,80],[273,176],[110,257],[395,257]],g='';
+ for(let i of P)for(let j of P)if(i<j&&edge(H,i,j))g+=line(pts[i],pts[j],i==3&&j==6?green:soft,i==3&&j==6?5:2.6);
+ let src=pts[f.src],dst=pts[f.dst];
+ g+=line(src,dst,red,4);
+ let a=Math.atan2(dst[1]-src[1],dst[0]-src[0]),x=dst[0]-25*Math.cos(a),y=dst[1]-25*Math.sin(a);
+ for(let s of [-.6,.6])g+=line([x,y],[x-12*Math.cos(a+s),y-12*Math.sin(a+s)],red,4);
+ P.forEach(i=>{let [x,y]=pts[i];if(!k&&DATA.incidence[bank].includes(i))g+=`<circle cx="${x}" cy="${y}" r="27" fill="${gold}"/>`;
+ g+=node(pts[i],N[i],f.src===i||f.dst===i?red:i===6||i===3?green:ink,21);g+=text(x,y+39,f.word[i],mut,14)});
+ $('graph').innerHTML=S(470,315,g,'Current Gram graph. Arrow shows the granted hit');
+ $('read').textContent=k<9?(k?'Incidence released':'Formation contact marked in gold'):'F3–M = '+f.reply+'   ·   '+(f.mode<0?'M at rest':'M shifted by F'+f.mode);
+ $('status').textContent=('phase'in f?'Reference product '+sgn(f.phase)+' at the twin of '+f.split+'. ':'')+'Red arrow shows the grant. Numbers show signed audit words. M labels the changing cap position.';
+ let h=['Port','Start',...(t==='alternate'?['q','p','q','p']:['1','2','3','4'])].map(x=>`<span><b>${x}</b></span>`).join('');
+ for(let i of P)for(let x of [N[i],...hist.map(L=>L[i])])h+=`<span class="${i===f.src||i===f.dst?'sel':''}">${x}</span>`;
+ $('labels').innerHTML=h;
+ $('audit').textContent='One grant among '+H.reduce((a,h)=>a+P.filter(i=>h>>i&1).length,0)+' ordered positive offers. The two highlighted final labels match the compiled table.';
+ $('raw').textContent='Rows    '+H.join(' ')+'\nGrant   '+act(...grants[0])+'\nLabels  '+grants[0].map(i=>hist[4][i]).join(' → ');
+ return grants[0];
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+function load(){stop();bank=$('bank').value;run=DATA.relay[bank];twins=DATA.pentagons[bank].filter(z=>z.bit);pair=0;twin();go(run.find(f=>f.n==twins[0].step&&f.stage=='move').step)}
+$('bank').onchange=load;
+$('pairs').onclick=e=>{if(e.target.dataset.i!==undefined){pair=+e.target.dataset.i;twin();document.querySelector('#pairs [aria-pressed=true]').focus({preventScroll:true})}};
+$('cards').onclick=e=>{if(e.target.dataset.step){stop();go(+e.target.dataset.step);$('work').scrollIntoView()}};
+$('flip').onchange=twin;$('reverse').onclick=()=>{rev^=1;twin()};$('reset').onclick=()=>{rev=0;$('flip').checked=false;twin()};
+$('time').oninput=e=>{stop();go(+e.target.value)};
+$('start').onclick=()=>{stop();go(0)};
+$('prev').onclick=()=>{stop();go(Math.max(0,step-1))};
+$('next').onclick=()=>{stop();go(step==108?9:step+1)};
+$('jump').onclick=()=>{stop();go((run.find(f=>f.step>step&&f.stage=='write')||run.find(f=>f.stage=='write')).step)};
+$('play').onclick=()=>{if(timer)return stop();$('play').textContent='Pause';timer=setInterval(()=>go(step==108?9:step+1),800)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+$('circuit').onchange=()=>go(step);
+$('save').onclick=()=>{let a=document.createElement('a'),csv=['bank,cut,kind,original,actor,target,reader,negative,twin,'+N.join(','),...run.map(f=>[bank,f.step,f.stage,f.n,N[f.src],N[f.dst],f.reply,f.phase,f.split,...f.word].join(','))].join('\n');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='Origin-'+bank+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+const D=DATA.obstruction.examples['0011'],groups=[...new Set(D.V)];
+$('opts').innerHTML=groups.map(c=>`<label><input type="checkbox" data-c="${c}">${arr(P.filter(i=>D.V[i]===c))}</label>`).join('');
+function mask(h){
+ $('mask').value=h;let G=groups.filter(i=>h>>i&1);document.querySelectorAll('#opts input').forEach(e=>e.checked=G.includes(+e.dataset.c));
+ $('summary').textContent='Mask '+h+' / 127';
+ let pts={3:[85,56],4:[303,56],5:[303,176],6:[85,176]},s='';
+ for(let i of [3,4,5,6])for(let j of [3,4,5,6])if(i<j&&edge(D.H,i,j))s+=line(pts[i],pts[j],ink,3);
+ for(let i of [3,4,5,6]){let [x,y]=pts[i];if(G.includes(D.V[i]))s+=`<circle cx="${x}" cy="${y}" r="35" fill="${gold}"/>`;s+=node(pts[i],N[i],i==3||i==6?green:red,25)}
+ $('diamond').innerHTML=S(390,240,s,'Diamond induced by F3, M, F4 and F5');
+ let R=[3,6,4,5].map(i=>reply(D.H,D.V,i,G));
+ $('responses').innerHTML=R.map(({a,p,q},j)=>`<p><strong class="${j<2?'plus':'minus'}">${N[[3,6,4,5][j]]}</strong> &nbsp; ${arr(a)||'∅'}<br>p = ${p} &nbsp; &nbsp; q = ${q}</p>`).join('');
+ return R.map(z=>z.q)
+}
+$('opts').onchange=()=>mask([...document.querySelectorAll('#opts input:checked')].reduce((h,e)=>h|(1<<+e.dataset.c),0));
+$('mask').oninput=e=>mask(+e.target.value);$('example').onclick=()=>mask(16);$('none').onclick=()=>mask(0);$('all').onclick=()=>mask(127);
+let qpass=0;for(let i=0;i<128;i++){let [a,b,c,d]=mask(i);qpass+=+(a===b&&c===d)}
+$('enumerated').textContent=qpass+' / 128 masks agree on q for both tied pairs. Computed here from the original comparison rows.';
+let menus=Object.keys(DATA.unions).sort();$('reporter').innerHTML=menus.map(m=>`<option>${m}</option>`).join('');$('reporter').value='0011';
+function bars(){const m=$('reporter').value,d=DATA.unions[m],max=Math.max(1,...d.stats.map(r=>r[1]));
+ $('verdict').textContent=d.depth?'First consistent after '+d.depth+' layers':'Still ambiguous at the fixed point';
+ let s='';d.stats.forEach(([n,k],j)=>{let y=24+31*j;s+=text(47,y,'Layer '+(j+1),mut,14)+line([94,y-5],[94+358*k/max,y-5],red,10)+text(483,y,k,k?red:green,14)+text(566,y,n+' labels',mut,13)});
+ $('bars').innerHTML=S(630,31*d.stats.length+12,s,'Mixed edge classes at each layer');
+ let w=DATA.obstruction.examples[m];$('why').textContent=w?'Independent witness at E'+w.k+' · '+act(...w.a)+' required, '+act(...w.b)+' indistinguishable.':d.depth?'All required grants now pass the ordered-pair test.':'At least one mixed class persists.'}
+$('reporter').onchange=bars;bars();mask(16);load();
+</script></body></html>

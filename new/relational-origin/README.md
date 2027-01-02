@@ -1,5 +1,7 @@
 # Can a relationship define an expression?
 
+[**Where the sign lives**](HOLONOMY.md) · [Interactive atlas](holonomy.html) · [95 · The pentagon](REPORT-95.md) · [96 · The moving marker](REPORT-96.md) · [97 · Local selection](REPORT-97.md) · [Handoff](HANDOFF-97.md)
+
 [**Can the relationship assign the roles?**](BEARING.md) · [Interactive atlas](bearing.html) · [92 · Charge](REPORT-92.md) · [93 · Transport](REPORT-93.md) · [94 · Anonymous service](REPORT-94.md) · [Handoff](HANDOFF-94.md)
 
 [**Two moving residents**](INTERLOCK.md) · [Interactive lab](interlock.html) · [89 · Forced motion](REPORT-89.md) · [90 · Safe reads](REPORT-90.md) · [91 · Return geometry](REPORT-91.md) · [Handoff](HANDOFF-91.md)
