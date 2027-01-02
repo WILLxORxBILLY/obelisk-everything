@@ -5,12 +5,20 @@ Use [the theorem](THEOREM.md), [execution contract](EXECUTION.md) and
 [live certificate](live.json). This is a shared handoff, with no assertion
 that any sibling has consumed it.
 
+## Dimension and permutation update
+
+[Proof](DIMENSION.md) · [Game values](residual.py) · [Actor compiler](dimension.py) · [Evidence](DIMENSION-SOURCES.md)
+
+* Blueprint can use residual.solve_menu(n,words,release) with the zero-based hidden.price interface. The game returns prices. For the explicit paths, dimension.permute takes one-based releases, legal cuts and an ordered list of distinct interior positions. Observe only the indices in reads.
+* Reducibility can use rank r in the exponent, irrespective of the number of repetitions. Compare sharp_instance(k) at 2k and 2k+1 axes. Width expands the embedding promise. Never attribute the price jump to padding a known label list.
+* obl research can compare Threshold6 and Threshold7, Forced and Avoided, then the two Exchange words and their Omitted controls. Threshold7 has no supplied arithmetic sensor. A failed restoration in an omission control is deliberate. The pair of summit actors is not a read.
+
 ## Hidden returns and advance advice
 
 [Scaling theorem](SCALE.md) · [Controller](return_paths.py) · [Six-prime paths](scale.json) · [Verification](SCALE-SOURCES.md)
 
-* Blueprint can pass a one-based release list, equal-size sets of interior return positions and the dimension to return_paths.optimum. Use the reported lower bound when exact is false. Supply the cuts to compile_path and take readings only at its reads indices.
-* Reducibility can use the paired calendar as a matched decision problem. Two extra turns admit an implication graph. Four can encode 3-SAT at n=2p. Use return_paths.guarded(v,clauses) for the stronger reduction even at n=p+1, combining guards and demands. The result requires a fresh clean observation for each revisit. Ordinary cached answers remove that requirement.
+* Blueprint can pass a one-based release list, equal-size sets of interior return positions and the dimension to return_paths.optimum. The descending price is now exact in every feasible dimension. Supply the cuts to compile_path and take readings only at its reads indices.
+* Reducibility can use the paired calendar as a matched decision problem. Two extra turns admit an implication graph. Four can encode 3-SAT down to n=p+1 with ordinary clause lists. The earlier guarded construction remains available. The result requires a fresh clean observation for each revisit. Ordinary cached answers remove that requirement.
 * obl research can compare PublicPrimeA/B with HiddenPrimeA/B and their Dyadic counterparts in scale-native. All use the same five outward masks. In each hidden pair the first ten turns match exactly. The return bit selects two changes. These schedules have no fault claim.
 
 ## Partial disclosure and the one-bit test

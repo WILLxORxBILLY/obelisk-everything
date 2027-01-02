@@ -88,6 +88,13 @@ python3 check_scale.py > scale-check.json
 cmp scale-check.json "$here/scale-check.json"
 lean Scale.lean > scale-lean.txt
 cmp scale-lean.txt "$here/scale-lean.txt"
+python3 dimension_native.py
+cmp dimension.json "$here/dimension.json"
+diff -qr dimension-native "$here/dimension-native"
+python3 check_dimension.py > dimension-check.json
+cmp dimension-check.json "$here/dimension-check.json"
+lean Dimension.lean > dimension-lean.txt
+cmp dimension-lean.txt "$here/dimension-lean.txt"
 if [ "${VISUALS:-0}" = 1 ]; then
     python3 visuals.py
     cmp explorer.html "$here/explorer.html"
@@ -114,5 +121,10 @@ if [ "${VISUALS:-0}" = 1 ]; then
     cmp scale.html "$here/scale.html"
     cmp scale.svg "$here/scale.svg"
     python3 scale_ui.py
+    python3 dimension_view.py
+    cmp dimension.html "$here/dimension.html"
+    cmp dimension.svg "$here/dimension.svg"
+    cmp threshold.svg "$here/threshold.svg"
+    python3 dimension_ui.py
 fi
 echo PASS

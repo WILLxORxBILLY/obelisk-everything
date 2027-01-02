@@ -1,5 +1,7 @@
 # How much can one late bit cost?
 
+**Update.** [Dimension theorem](DIMENSION.md) closes the descending checkpoint gap at every width and gives a sharp rank-dependent stabilization theorem for the general public menu. The earlier sufficient conditions below remain valid.
+
 [Interactive experiment](scale.html) · [Compiler](return_paths.py) · [Verification and sources](SCALE-SOURCES.md) · [Literal replays](scale-native)
 
 **One bit can cost linearly many turns.** With 3t+1 ordered questions, knowing which of two return lists will be required costs 6t+4 turns. Learning the choice after the outward trip costs exactly **6t+4+2⌈t/2⌉** in the worst case. This holds for every t≥1 with as few as 2t+2 prepared coordinates. An arbitrary number of extra coordinates does not improve it.

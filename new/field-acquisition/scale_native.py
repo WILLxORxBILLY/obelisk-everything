@@ -6,8 +6,6 @@ import json
 from pathlib import Path
 from check_order import verify
 
-replay.OUTPUT=Path('scale-native')
-replay.OUTPUT.mkdir(exist_ok=True)
 def clean(plan,name):
     n=plan['n']
     b=plan['sensor']
@@ -33,7 +31,7 @@ def clean(plan,name):
         got=p.parity([x for j,x in enumerate(now[:n]) if b>>j&1])
         want=p.parity([x for j,x in enumerate(base) if r>>j&1])
         p.assert0(p.xor(got,want))
-        if i:
+        if i and plan['masks'][i-1]!=r:
             stale=p.parity([x for j,x in enumerate(base) if plan['masks'][i-1]>>j&1])
             p.lines.append('refute force('+p.z+',0,'+p.xor(got,stale)+',0)')
     for x,y in zip(now,base):p.assert0(p.xor(x,y))
@@ -56,18 +54,21 @@ def integer_check(p):
             for u,v in block:
                 if (u&y).bit_count()%2:y^=v
         assert y==s
-plans={}
-for sensor,label in [(2,'Prime'),(63,'Dyadic')]:
-    for mode in ['Public','Hidden']:
-        for name,word in [('A','00'),('B','11')]:
-            R=binary(word)
-            H=R if mode=='Public' else binary('10')
-            p=compile_path(6,sensor,[1,4,8,16,32],product_calendar([2,2]),H,R)
-            verify(p)
-            integer_check(p)
-            key=mode+label+name
-            plans[key]=p
-            clean(p,key)
-    assert plans['Hidden'+label+'A']['blocks'][:5]==plans['Hidden'+label+'B']['blocks'][:5]
-Path('scale-native/receipts.json').write_text(json.dumps(replay.stats,indent=2)+'\n')
-Path('scale.json').write_text(json.dumps(plans,indent=2)+'\n')
+if __name__=='__main__':
+    replay.OUTPUT=Path('scale-native')
+    replay.OUTPUT.mkdir(exist_ok=True)
+    plans={}
+    for sensor,label in [(2,'Prime'),(63,'Dyadic')]:
+        for mode in ['Public','Hidden']:
+            for name,word in [('A','00'),('B','11')]:
+                R=binary(word)
+                H=R if mode=='Public' else binary('10')
+                p=compile_path(6,sensor,[1,4,8,16,32],product_calendar([2,2]),H,R)
+                verify(p)
+                integer_check(p)
+                key=mode+label+name
+                plans[key]=p
+                clean(p,key)
+        assert plans['Hidden'+label+'A']['blocks'][:5]==plans['Hidden'+label+'B']['blocks'][:5]
+    Path('scale-native/receipts.json').write_text(json.dumps(replay.stats,indent=2)+'\n')
+    Path('scale.json').write_text(json.dumps(plans,indent=2)+'\n')

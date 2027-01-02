@@ -1,5 +1,7 @@
 # Exact online compilation from partial linear information
 
+**Update.** [Dimension theorem](DIMENSION.md) closes the descending checkpoint gap at every width and gives a sharp rank-dependent stabilization theorem for the general public menu. The earlier sufficient conditions below remain valid.
+
 [One hidden bit](PATTERN.md) · [Historical application](PATTERN-BANK.md) · [Public solver](pattern.py) · [Menu solver](hidden.py) · [Actor compiler](lift_policy.py)
 
 **Theorem.** Fix m≥1, a finite public menu of binary relation patterns for m ordered questions and their fixed sensor, and a common calendar of disclosures. The exact deterministic minimax turn price and a winning policy can be computed in 2^O(m²) times a polynomial in the menu input size and ambient dimension n. For every n≥2m the price is the same, assuming all templates fit. A budget of 2C turns can be tested in at most C+1 dimensions for every relevant C≥m+1. If every pattern is non-affine, C dimensions suffice. These are upper bounds on the dimension needed to solve the game. Physical execution still uses the given bank.

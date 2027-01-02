@@ -39,7 +39,7 @@ def upper(H,sets):
     return max(len(set(H)|set(R)) for R in sets)
 
 def optimum(release,sets,n):
-    """Exact when the dimension or a matching lower bound certifies it."""
+    """Exact at every admissible dimension by DIMENSION.md."""
     p=len(release)
     if n<p+1:raise ValueError("sensor and outward rows must be independent")
     sets=[set(R) for R in sets]
@@ -52,17 +52,8 @@ def optimum(release,sets,n):
         choices=(H for bits in range(1<<(p-1))
                  if legal(release,H:=[i+1 for i in range(p-1) if bits>>i&1]))
     L,H=min((upper(H,sets),list(H)) for H in choices)
-    B=len(cuts([r-1 for r in release]))
-    # universal lower bound from disjoint growth events alone
-    basic=max(B-1,len(sets[0]))
-    if len(sets)==2:
-        shared=len(sets[0]&sets[1])
-        basic=max(basic,len(sets[0])+max(0,(B-1-shared+1)//2))
-    if len(sets)>2 and sum(map(len,sets))==len(set.union(*sets)):
-        basic=max(basic,len(sets[0])+B-1-(B-1)//len(sets))
-    exact=n>=p+L+1 or L==basic
-    return dict(cuts=H,turns=2*(p+1+L),exact=exact,
-                lower=2*(p+1+(L if exact else basic)),windows=W)
+    return dict(cuts=H,turns=2*(p+1+L),exact=True,
+                lower=2*(p+1+L),windows=W)
 
 def binary(s):
     if any(x not in '01' for x in s):raise ValueError('binary word expected')

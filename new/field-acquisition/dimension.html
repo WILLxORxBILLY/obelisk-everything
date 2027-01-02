@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dimension and disclosure · Obelisk</title>
+<style>
+*{box-sizing:border-box}body{max-width:1040px;margin:auto;background:#fcfaf4;color:#162c40;font:17px/1.5 system-ui;padding:clamp(14px,4vw,46px)}
+h1,h2{font:700 clamp(32px,5vw,60px)/1.06 Georgia;letter-spacing:-.02em;margin:18px 0}h2{font-size:32px}
+header,footer{font:bold 14px system-ui;letter-spacing:1px;color:#006e60}section{border-top:1px solid #bdc6ca;margin:30px 0;padding:8px 0}
+.row{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr));margin:16px 0}
+input,select,button{font:inherit;accent-color:#006e60;cursor:pointer}select,input[type=range]{width:100%;padding:6px}label,small{font-size:15px}article{background:#162c40;color:white;border-radius:12px;padding:18px}article:first-child{background:#006e60}
+b{display:block;font-size:28px}#tiles,#walk{display:flex;gap:6px;flex-wrap:wrap;max-height:270px;overflow:auto;padding:5px}
+button{border:1px solid #839297;border-radius:6px;background:white;color:#162c40;padding:7px 10px}button.active{outline:3px solid #14283e;outline-offset:1px}#tiles button{font:16px monospace;color:white;border:none;background:#006e60}#tiles .miss{background:#ae431f}
+.note{padding:15px;background:white;border-left:4px solid #006e60;margin:16px 0;overflow-wrap:anywhere}a{color:inherit}#walk .repair{border:2px dashed #ae431f}button:focus-visible{outline:3px solid #b68900}
+</style><header>ARITHMETIC FIELD &nbsp; / &nbsp; DIMENSION</header><h1>Can a future question miss a stored change?</h1>
+<p>Ask x, b, y, x, b + y. Each new label arrives just before its first read. The first two moves can leave a change along z even though the sensor has returned to b. Choose the dimension and see which independent questions y can detect z.</p>
+<div class="row"><label>Prepared axes · <output id="width"></output><input id="n" type="range" min="3" max="8" value="3"></label><label>Stored column z<select id="z"></select></label></div>
+<div class="row"><article>Worst-case optimum<b id="cost"></b></article><article>Detect z<b id="yes"></b></article><article>Miss z<b id="no"></b></article></div>
+<small>Green tiles detect the change. Rust tiles miss it. Select a possible y to inspect the parity. The game price includes the worst placement, independently of the selected tile.</small>
+<div id="tiles"></div><div class="note" id="explain" aria-live="polite"></div>
+<p>With b = 1 and x = 2, z has two low zero bits. The controller chooses it before y arrives. On three axes the nonzero choice is unique. On larger carriers the upper-bound policy can simply return to identity on read two and pay for a final correction.</p>
+<section><h2>The exact threshold for rank r</h2>
+<p>The example above changes at four axes. A longer family delays the increase to the last possible width. Use r − 1 independent rows and store one hidden column per outward excursion. A final independent row can avoid all of them as soon as the hidden space is too large to cover.</p>
+<div class="row"><label>Rank r · <output id="rv"></output><input id="rank" type="range" min="3" max="24" value="4"></label><label>Prepared axes · <output id="nv"></output><input id="axes" type="range" min="4" max="10" value="6"></label></div>
+<div class="row"><article>Worst-case turns<b id="sharp"></b></article><article>Last increase at<b id="limit"></b></article><article>Hidden dimensions<b id="space"></b></article></div>
+<div id="bound" class="note" aria-live="polite"></div><a href="threshold.svg">View the threshold chart</a></section>
+<section><h2>One exchange on six primes</h2>
+<p>Five independent outward questions arrive one by one. Compare a descending return to one that exchanges the final two questions. Replay each pair of F18 turns and try omitting the correction at the summit.</p>
+<div class="row"><label>Sensor<select id="sensor"><option>Prime</option><option>Dyadic</option></select></label><label>Return order<select id="order"><option value="Exchange">4, 3, 1, 2</option><option value="Reverse">4, 3, 2, 1</option></select></label>
+<label>Input · <output id="state"></output><input type="range" id="s" min="0" max="63" value="2"></label></div>
+<label><input type="checkbox" id="omit"> Omit the two-turn repair</label>
+<div class="row"><article>Executed turns<b id="turns"></b></article><article>Restored inputs<b id="restored"></b></article></div>
+<div id="walk"></div><div id="read" class="note" aria-live="polite"></div>
+<small>Each step represents two turns. The repair has no observation. The arithmetic check uses nonsquares modulo 313 for the prime sensor and residues 3 or 5 modulo 8 for the dyadic sensor.</small></section>
+<footer><a href="DIMENSION.md">PROOF</a> &nbsp; / &nbsp; <a href="dimension.svg">PLATE</a> &nbsp; / &nbsp; <a href="dimension.json">ACTORS</a></footer>
+<script>
+const plans={"PrimeReverse":{"n":6,"sensor":2,"positions":[0,1,2,3,4,5,4,3,2,1,0],"masks":[2,1,4,8,16,32,16,8,4,1,2],"reads":[1,2,3,4,5,6,7,8,9],"requests":[1,4,8,16,32,16,8,4,1],"blocks":[[[3,3]],[[6,7]],[[10,15]],[[18,31]],[[34,63]],[[34,63]],[[18,31]],[[10,15]],[[6,7]],[[3,3]]],"turns":20,"cuts":[1,2,3,4],"repair":0,"first":3,"replacement":3,"obligations":[[2,1],[3,0],[5,1],[15,0],[29,1],[63,0]],"release":[1,2,3,4,5]},"PrimeExchange":{"n":6,"sensor":2,"positions":[0,1,2,3,4,5,5,4,3,1,2,0],"masks":[2,1,4,8,16,32,32,16,8,1,4,2],"reads":[1,2,3,4,5,7,8,9,10],"requests":[1,4,8,16,32,16,8,1,4],"blocks":[[[3,3]],[[6,7]],[[10,15]],[[18,31]],[[34,63]],[[63,12]],[[34,51]],[[18,19]],[[12,3]],[[5,7]],[[6,15]]],"turns":22,"cuts":[1,2,3,4],"repair":1,"first":3,"replacement":15,"obligations":[[2,1],[6,0],[3,0],[15,0],[29,1],[63,0]],"release":[1,2,3,4,5],"failure_count":32,"witness":2},"DyadicReverse":{"n":6,"sensor":63,"positions":[0,1,2,3,4,5,4,3,2,1,0],"masks":[63,1,4,8,16,32,16,8,4,1,63],"reads":[1,2,3,4,5,6,7,8,9],"requests":[1,4,8,16,32,16,8,4,1],"blocks":[[[62,1]],[[59,37]],[[55,13]],[[47,61]],[[11,61]],[[11,61]],[[47,61]],[[55,13]],[[59,37]],[[62,1]]],"turns":20,"cuts":[1,2,3,4],"repair":0,"first":1,"replacement":1,"obligations":[[63,1],[62,0],[5,1],[50,0],[29,1],[22,0]],"release":[1,2,3,4,5]},"DyadicExchange":{"n":6,"sensor":63,"positions":[0,1,2,3,4,5,5,4,3,1,2,0],"masks":[63,1,4,8,16,32,32,16,8,1,4,63],"reads":[1,2,3,4,5,7,8,9,10],"requests":[1,4,8,16,32,16,8,1,4],"blocks":[[[62,1]],[[59,37]],[[55,13]],[[47,61]],[[11,61]],[[22,46]],[[11,19]],[[47,19]],[[12,35]],[[5,7]],[[59,47]]],"turns":22,"cuts":[1,2,3,4],"repair":1,"first":1,"replacement":47,"obligations":[[63,1],[59,0],[62,0],[50,0],[29,1],[22,0]],"release":[1,2,3,4,5],"failure_count":32,"witness":1},"Forced":{"n":3,"sensor":1,"positions":[0,1,0,2,1,3,0],"masks":[1,2,1,4,2,5,1],"reads":[1,2,3,4,5],"requests":[2,1,4,2,5],"blocks":[[[3,3]],[[3,7]],[[6,7]],[[5,7]],[[7,3]],[[4,3]]],"turns":12,"stored":4,"after_reveal":4},"Avoided":{"n":4,"sensor":1,"positions":[0,1,0,2,1,3,0],"masks":[1,2,1,4,2,5,1],"reads":[1,2,3,4,5],"requests":[2,1,4,2,5],"blocks":[[[3,3]],[[3,3]],[[5,7]],[[6,7]],[[4,3]],[[7,3],[3,4]]],"turns":14,"stored":0,"after_reveal":4},"Threshold6":{"n":6,"sensor":2,"positions":[0,1,2,3,4,5,6,7,8,9,10,11],"masks":[2,3,2,6,2,5,2,10,11,15,8,2],"reads":[1,2,3,4,5,6,7,8,9,10],"requests":[3,2,6,2,5,2,10,11,15,8],"blocks":[[[1,2]],[[1,10]],[[4,2]],[[4,18]],[[7,6]],[[7,38]],[[9,11]],[[8,3]],[[4,27]],[[7,43]],[[10,11]]],"turns":22,"basis":[1,4,7],"late":8,"index":0,"columns":[8,16,32]},"Threshold7":{"n":7,"sensor":2,"positions":[0,1,2,3,4,5,6,7,8,9,10,11,12],"masks":[2,3,2,6,2,5,2,2,10,11,15,8,2],"reads":[1,2,3,4,5,6,8,9,10,11],"requests":[3,2,6,2,5,2,10,11,15,8],"blocks":[[[1,2]],[[1,2]],[[4,2]],[[4,2]],[[7,6]],[[7,6]],[[1,8]],[[9,11]],[[8,3]],[[4,11]],[[7,11]],[[10,11]]],"turns":24,"basis":[1,4,7],"late":8,"index":0,"columns":[8,0,0]}},el=x=>document.getElementById(x),num=x=>+el(x).value,put=(x,t)=>el(x).textContent=t;
+function dot(x,y){let z=x&y,r=0;while(z){r^=1;z&=z-1}return r}
+function setup(){
+ let n=num('n');put('width',n);el('z').replaceChildren();
+ for(let z=4;z<(1<<n);z+=4)el('z').add(new Option(z.toString(2).padStart(n,0),z));
+ draw();
+}
+function draw(){
+ let n=num('n'),z=num('z'),a=0,b=0,box=el('tiles');box.replaceChildren();
+ for(let y=4;y<(1<<n);y++){
+   let ok=dot(z,y),button=document.createElement('button');button.textContent=y.toString(2).padStart(n,0);
+   button.title=ok?'Detects':'Misses';if(ok)a++;else {b++;button.className='miss'}
+   button.onclick=()=>{box.querySelectorAll('button').forEach(t=>t.classList.remove('active'));button.classList.add('active');
+     put('explain','y = '+y+' and z = '+z+' give y · z = '+ok+'. '+(ok?'This question detects the change.':'This question leaves the change invisible.'))};
+   box.append(button)
+ }
+ put('cost',(n==3?12:14)+' turns');put('yes',a+' of '+(a+b));put('no',b+' of '+(a+b));
+ (box.querySelector('.miss')||box.firstChild).click()
+}
+let selected=100;
+const sq=new Set(Array.from({length:313},(_,i)=>i*i%313));
+function run(p,s,omit){
+ let x=0,y=s,trace=[];
+ for(let i=0;i<p.positions.length;i++){
+  const repair=i==6&&p.repair;
+  if(omit&&repair)continue;
+  if(i)for(let [u,v] of p.blocks[i-1])for(let z of [0,v])if(dot(u,y)^dot(z,x)){x^=u;y^=z}
+  const D=[3,5,11,13,19,29].reduce((q,f,j)=>q*((y>>j)&1?f:1),1),bit=p.sensor==2?+!sq.has(D%313):+[3,5].includes(D%8);
+  if(x||bit!=dot(p.sensor,y)||(!omit&&bit!=dot(s,p.masks[i])))throw Error('actor mismatch');
+  trace.push({i,y,D,bit,want:dot(s,p.masks[i]),name:!i?'Start':repair?'Repair':p.positions[i]?'a'+p.positions[i]:'End'})
+ }
+ return trace
+}
+function display(){
+ let p=plans[el('sensor').value+el('order').value],s=num('s');put('state',s);
+ el('omit').disabled=!p.repair;if(!p.repair)el('omit').checked=false;
+ let omit=el('omit').checked,trace=run(p,s,omit);selected=Math.min(selected,trace.length-1);
+ put('turns',2*(trace.length-1));put('restored',Array.from({length:64},(_,i)=>+(run(p,i,omit).at(-1).y==i)).reduce((a,b)=>a+b)+' / 64');
+ el('walk').replaceChildren();
+ trace.forEach((t,i)=>{let b=document.createElement('button');b.textContent=t.name;b.className=(i==selected?'active ':'')+(t.name=='Repair'?'repair':'');b.onclick=()=>{selected=i;display()};el('walk').append(b)});
+ let r=trace[selected];put('read','Turn '+2*selected+' · prepared '+r.y+' · D = '+r.D+' · '+(r.name=='End'?(r.y==s?'restored':'restoration failed'):p.reads.includes(r.i)?'read '+r.bit+' · expected '+r.want:'no read'))
+}
+el('n').oninput=setup;el('z').oninput=draw;el('s').oninput=display;
+for(let k of ['order','sensor','omit'])el(k).oninput=()=>{selected=100;display()};
+setup();display();
+function threshold(){
+ let r=num('rank'),k=r-1;el('axes').min=r;el('axes').max=2*r+2;let n=num('axes');
+ put('rv',r);put('nv',n);put('sharp',6*r-2+2*(n>2*k));put('limit',2*r-1);put('space',n-k);
+ put('bound',k+' available columns, '+(n-k)+' hidden dimensions. '+(n>2*k?'A later row can avoid every stored change. A repair costs two turns.':'The columns cover the hidden space. No extra turn is needed.'));
+}
+el('rank').oninput=threshold;el('axes').oninput=threshold;threshold();</script></html>
