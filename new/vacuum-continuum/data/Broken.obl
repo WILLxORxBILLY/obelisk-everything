@@ -1,0 +1,67 @@
+model Sweep { port [a,b] compare = [[0,1],[1,0]] }
+p0 = [a,b]
+u0 = braid(p0,[0])
+d0 = braid(u0,[0])
+p1 = [a,b]
+u1 = braid(p1,[0])
+d1 = braid(u1,[0,0])
+p2 = [a,b]
+u2 = braid(p2,[0])
+d2 = braid(u2,[0,0])
+p3 = [a,b]
+u3 = braid(p3,[0])
+d3 = braid(u3,[0,0])
+p4 = [a,b]
+u4 = braid(p4,[0])
+d4 = braid(u4,[0,0])
+p5 = [a,b]
+u5 = braid(p5,[0])
+d5 = braid(u5,[0,0])
+read one = [1,1,1,1,1]
+read zero = [0,0,0,0,0]
+read x0 = [compare(a,p0),compare(a,u0),compare(a,d0),compare(a,d0),compare(a,d0)]
+read y0 = [compare(b,p0),compare(b,u0),compare(b,d0),compare(b,d0),compare(b,d0)]
+read i0 = [0,0,1,1,1]
+read j0 = [0,1,1,1,1]
+prove force(one,1,other(x0,other(i0,j0)),0)
+prove force(one,1,y0,1)
+read x1 = [compare(a,p1),compare(a,u1),compare(a,u1),compare(a,d1),compare(a,d1)]
+read y1 = [compare(b,p1),compare(b,u1),compare(b,u1),compare(b,d1),compare(b,d1)]
+read i1 = [0,0,0,1,1]
+read j1 = [0,1,1,1,1]
+prove force(one,1,other(x1,other(i1,j1)),0)
+prove force(one,1,y1,1)
+read x2 = [compare(a,p2),compare(a,p2),compare(a,u2),compare(a,d2),compare(a,d2)]
+read y2 = [compare(b,p2),compare(b,p2),compare(b,u2),compare(b,d2),compare(b,d2)]
+read i2 = [0,0,0,1,1]
+read j2 = [0,0,1,1,1]
+prove force(one,1,other(x2,other(i2,j2)),0)
+prove force(one,1,y2,1)
+read x3 = [compare(a,p3),compare(a,u3),compare(a,u3),compare(a,u3),compare(a,d3)]
+read y3 = [compare(b,p3),compare(b,u3),compare(b,u3),compare(b,u3),compare(b,d3)]
+read i3 = [0,0,0,0,1]
+read j3 = [0,1,1,1,1]
+prove force(one,1,other(x3,other(i3,j3)),0)
+prove force(one,1,y3,1)
+read x4 = [compare(a,p4),compare(a,p4),compare(a,u4),compare(a,u4),compare(a,d4)]
+read y4 = [compare(b,p4),compare(b,p4),compare(b,u4),compare(b,u4),compare(b,d4)]
+read i4 = [0,0,0,0,1]
+read j4 = [0,0,1,1,1]
+prove force(one,1,other(x4,other(i4,j4)),0)
+prove force(one,1,y4,1)
+read x5 = [compare(a,p5),compare(a,p5),compare(a,p5),compare(a,u5),compare(a,d5)]
+read y5 = [compare(b,p5),compare(b,p5),compare(b,p5),compare(b,u5),compare(b,d5)]
+read i5 = [0,0,0,0,1]
+read j5 = [0,0,0,1,1]
+prove force(one,1,other(x5,other(i5,j5)),0)
+prove force(one,1,y5,1)
+read w0 = [0,1,0,1,0]
+read w1 = [0,1,0,1,0]
+read w2 = [0,0,1,0,0]
+read side = [0,0,0,1,1]
+read rise = [1,1,0,0,0]
+read fall = [0,0,1,1,0]
+refute covers([w0,w1,w2],rise)
+prove covers([w0,w1,w2,side],rise)
+prove covers([w0,w1,w2,side],fall)
+prove force(w2,0,rise,"free")
