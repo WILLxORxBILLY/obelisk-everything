@@ -1,0 +1,23 @@
+# Step 458. The least world with every change that quantum mechanics has for two cells: five things each two other, and a sixth, f, that is there beside a and compares as a does. turn(y, x) is what y makes of x.
+model Six {
+  port [a, b, c, d, e, f]
+  compare = [[0, 1, 1, 1, 1, 0], [1, 0, 1, 1, 1, 1], [1, 1, 0, 1, 1, 1], [1, 1, 1, 0, 1, 1], [1, 1, 1, 1, 0, 1], [0, 1, 1, 1, 1, 0]]
+}
+case all = [a, b, c, d, e, f]
+zero = other(a, a)
+read none = compare(zero, all)
+# a and f are alike
+read a1 = compare(other(a, f), all)
+prove force(none, 0, a1, 0)
+# and so is what b makes of them, and what c makes of that
+read a2 = compare(other(turn(b, a), turn(b, f)), all)
+prove force(none, 0, a2, 0)
+read a3 = compare(other(turn(c, turn(b, a)), turn(c, turn(b, f))), all)
+prove force(none, 0, a3, 0)
+# the five together are silent to everything: that is the i of this world
+i = other(a, other(b, other(c, other(d, e))))
+read a4 = compare(i, all)
+prove force(none, 0, a4, 0)
+# so a question that no act makes, here what a makes of b beside what c makes of d, is carried by a made thing all the same: e
+read a5 = compare(other(other(turn(a, b), turn(c, d)), e), all)
+prove force(none, 0, a5, 0)
