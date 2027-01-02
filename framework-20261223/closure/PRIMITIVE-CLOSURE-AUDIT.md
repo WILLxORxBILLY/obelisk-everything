@@ -3031,6 +3031,29 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   were, comes from the round keeping sizes, not from telling, so for the net 406 is no extra premise, while in the bare register it stays
   one; open: which of the sides I am on. Ellis's test, "with charges surer than 0.99 it must go to 100": [by the same count, at 0.99 up to
   3 of 100 may still disagree (0.0297) and at 0.999 up to 3 of 1,000, so the test is at least 97 of 100 at 0.99.]
+- *Step 570 (Pusey, `62477f8bb`; rechecked here: `ForGood.lean` (3 theorems) compiles on Mathlib v4.15.0 with axioms as logged and no
+  `sorryAx`; `ForGoodScan.py` reruns to its log; no `.obl`), told for good: light that goes off.* A charge in one way stays, in the other
+  goes over to a neighbour and back; after that only light tells the ways apart, with M the mean number of lumps by which the two lights
+  differ and exp(−M/2) left of being at both. What light was told stays told (`told_stays`): once the charge is at one place in both ways
+  it gives both lights the same, and the free round keeps sizes, so M stays (0.2331 lumps after 0, 5, 10, 20 and 40 rounds), unlike 558's
+  few charges; and it gets out of reach: of that difference 0.99 is within 8 links when the charge is back, 0.20 after 10 rounds, 0.08
+  after 20 and 0.04 after 40, going off as fast as anything can (490). Who goes slowly gives little (`gentle`): what a trip gives to a wave
+  is at most the sum of all changes of speed over the size of 1 − z for that wave, so starting and stopping tell, not being elsewhere; over
+  one link and back in 1, 4 and 16 rounds each, 0.54, 0.89 and 0.993 is left, and over 4 links 0.02, 0.02 and 0.84; for slow trips
+  M T² → 3.38 for one link against 3.34 from one sum over long waves with no net. Pusey's readings: two kinds of telling, the light that
+  stands round a charge going along with it and undone when it comes back, the light that flies off not; forward and not back because no
+  incoming light was there at the start, which is put in. Far is when, not how much: the round in which most light comes by is 13.6, 20.2,
+  26.9 and 33.4 for 12, 18, 24 and 30 links, 1.10 rounds for each link more, and nearly the same along a line and aslant (28.0, 27.6, 27.9
+  for three places 25 away by Pythagoras). Not said: which way (566); trips over more than one link jolt from link to link (over 2 links
+  M T² = 20.3, not four times 3.38); a closed net; the strength. [Checked here by hand from the log: exp(−M/2) gives the "left" column
+  (0.2331 → 0.890, 1.2254 → 0.542); 0.0132 × 16² = 3.38; (33.4 − 13.6)/18 = 1.10; 15² + 20² = 7² + 24² = 25². The two works named as known
+  were found: W. G. Unruh, "False Loss of Coherence", in H.-P. Breuer and F. Petruccione (eds), Relativistic Quantum Measurement and
+  Decoherence, Lecture Notes in Physics 559, Springer, 2000, doi 10.1007/3-540-45369-5_7 (arXiv 1110.2199), whose excerpt says the
+  environment "is adiabatically dragged along by the system" and the loss "can be reversed simply by decoupling the system from the
+  environment slowly"; and H.-P. Breuer and F. Petruccione, "Destruction of quantum coherence through emission of bremsstrahlung", Phys.
+  Rev. A 63, 032102 (2001), doi 10.1103/PhysRevA.63.032102, whose excerpt says "bremsstrahlung leads to a partial destruction of coherence
+  even at zero temperature" and that the radiation field is "quite ineffective in destroying quantum coherence of single, localized
+  electrons". Excerpts only.] This is Ellis's test (b), light that has left, and Ellis's test of far in the measure of the distance.
 - *Finster on Pusey's cell and the least world (cell28.py, not pushed): "THERE IS ONE, AND IT IS EXACT."* The cell of 546 as the 63 real
   words on eight points has 28 words of square −1, what links make, among which nothing has three sides, so no record can be read in it,
   and 35 of square +1; turning the charge by one of the 28 as a writer c, made′(v) = made(v) + other(c, v), gives 36 made and 27 not, with
