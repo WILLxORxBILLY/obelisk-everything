@@ -1,0 +1,7 @@
+1. 1 direction(s) : how deep at the source, in nets that reach (8, 32, 128) links each way [4.0, 16.0, 64.0]
+1. 2 direction(s) : how deep at the source, in nets that reach (8, 32, 128) links each way [0.6, 0.821, 1.042]
+1. 3 direction(s) : how deep at the source, in nets that reach (8, 16, 32) links each way [0.244, 0.248, 0.251]
+2. h(d) = d : u at the source -0.251 ; (distance r, - 4 pi r u, with the border taken off) [(1, 1.09), (2, 1.09), (4, 1.03), (6, 1.01), (8, 1.01), (10, 1.01)] ; (r, 4 pi r^2 times what goes over the link there) [(0.5, 0.52), (1.5, 1.22), (2.5, 1.21), (4.5, 1.07), (6.5, 1.03), (8.5, 1.02), (10.5, 1.01)]
+2. steeper h : u at the source -0.177 ; (distance r, - 4 pi r u, with the border taken off) [(1, 1.05), (2, 1.1), (4, 1.03), (6, 1.01), (8, 1.01), (10, 1.01)] ; (r, 4 pi r^2 times what goes over the link there) [(0.5, 0.52), (1.5, 1.27), (2.5, 1.24), (4.5, 1.07), (6.5, 1.03), (8.5, 1.02), (10.5, 1.01)]
+3. two sources, one twice as strong : off the sum of the two by less than 1e-9 True
+4. passed on round after round, from 0 everywhere : (round, how far from rest, as a part) [(1, 0.4145), (10, 0.1193), (50, 0.0332), (100, 0.0133), (400, 0.0001)]
