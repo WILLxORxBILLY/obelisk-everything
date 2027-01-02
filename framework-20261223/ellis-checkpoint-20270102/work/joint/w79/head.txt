@@ -1,0 +1,49 @@
+import Std.Data.HashMap
+/-- fractions -/
+structure Rat where
+  num : Int
+  den : Nat
+deriving BEq, Inhabited
+def mkRat (n : Int) (d : Nat) : Rat := let g := Nat.gcd n.natAbs d; if g == 0 then ⟨0, 1⟩ else ⟨n / (g : Int), d / g⟩
+instance : Coe Int Rat := ⟨fun n => ⟨n, 1⟩⟩
+instance (n : Nat) : OfNat Rat n := ⟨⟨n, 1⟩⟩
+instance : Inhabited Rat := ⟨0⟩
+instance : Add Rat := ⟨fun a b => mkRat (a.num * b.den + b.num * a.den) (a.den * b.den)⟩
+instance : Sub Rat := ⟨fun a b => mkRat (a.num * b.den - b.num * a.den) (a.den * b.den)⟩
+instance : Mul Rat := ⟨fun a b => mkRat (a.num * b.num) (a.den * b.den)⟩
+instance : Div Rat := ⟨fun a b => if b.num < 0 then mkRat (-(a.num * b.den)) (a.den * b.num.natAbs) else mkRat (a.num * b.den) (a.den * b.num.natAbs)⟩
+abbrev P := Int × Int × Int
+abbrev L := P × P
+def add (a b : P) : P := (a.1+b.1, a.2.1+b.2.1, a.2.2+b.2.2)
+def sub (a b : P) : P := (a.1-b.1, a.2.1-b.2.1, a.2.2-b.2.2)
+def dot (a b : P) : Int := a.1*b.1 + a.2.1*b.2.1 + a.2.2*b.2.2
+def even (a : P) : Bool := (a.1 + a.2.1 + a.2.2) % 2 == 0
+def lt (a b : P) : Bool := a.1 < b.1 || (a.1 == b.1 && (a.2.1 < b.2.1 || (a.2.1 == b.2.1 && a.2.2 < b.2.2)))
+def link (a b : P) : L := if lt a b then (a, b) else (b, a)
+def corners : List P := [(0,0,0),(1,0,0),(0,1,0),(0,0,1),(1,1,0),(1,0,1),(0,1,1),(1,1,1)]
+/-- the five cells of the unit cube with the least corner o -/
+def cells (o : P) : List (Array P) :=
+  let c := corners.map (add o ·); let ev := c.filter even; let od := c.filter (! even ·)
+  ev.toArray :: od.map fun p => (p :: ev.filter fun q => dot (sub q p) (sub q p) == 1).toArray
+def prs : Array (Nat × Nat) := #[(0,1),(0,2),(0,3),(1,2),(1,3),(2,3)]
+/-- - length x d(angle at e) / d(square of f), for the six links of a cell: what the cell adds to length x gap -/
+def table (c : Array P) : Array Rat := Id.run do
+  let s := prs.map fun (i, j) => dot (sub c[i]! c[j]!) (sub c[i]! c[j]!)
+  let ix := fun (i j : Nat) => (prs.findIdx? (· == (min i j, max i j))).getD 9
+  let mut out : Array Rat := #[]
+  for (i, j) in prs do
+    let r := (List.range 4).filter fun x => x != i && x != j; let k := r[0]!; let l := r[1]!
+    -- squares -> products, and their changes with the square f
+    let q := fun (g : Nat → Rat) => let aa := g (ix i j); let uu := g (ix i k); let vv := g (ix i l)
+      (aa, uu, vv, (aa + uu - g (ix j k))/2, (aa + vv - g (ix j l))/2, (uu + vv - g (ix k l))/2)
+    let (aa, uu, vv, au, av, uv) := q fun n => ((s[n]! : Int) : Rat)
+    let N := aa*uv - av*au; let P1 := aa*uu - au*au; let P2 := aa*vv - av*av
+    let a := sub c[j]! c[i]!; let u := sub c[k]! c[i]!; let v := sub c[l]! c[i]!
+    let det := a.1*(u.2.1*v.2.2 - u.2.2*v.2.1) - a.2.1*(u.1*v.2.2 - u.2.2*v.1) + a.2.2*(u.1*v.2.1 - u.2.1*v.1)
+    for f in [0:6] do
+      let (daa, duu, dvv, dau, dav, duv) := q fun n => if n == f then 1 else 0
+      let dN := daa*uv + aa*duv - dav*au - av*dau; let dP1 := daa*uu + aa*duu - 2*au*dau; let dP2 := daa*vv + aa*dvv - 2*av*dav
+      out := out.push ((dN - N/2*(dP1/P1 + dP2/P2)) / (((Int.natAbs det : Nat) : Int) : Rat))
+  return out
+def scale (n : Int) (p : P) : P := (n*p.1, n*p.2.1, n*p.2.2)
+def fdiv3 (p : P) : P := (p.1.fdiv 3, p.2.1.fdiv 3, p.2.2.fdiv 3)

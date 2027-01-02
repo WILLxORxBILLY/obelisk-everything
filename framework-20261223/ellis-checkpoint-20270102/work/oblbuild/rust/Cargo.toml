@@ -1,0 +1,13 @@
+[package]
+name = "obelisk-fundamental"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "obelisk-lang"
+path = "src/main.rs"
+
+[dependencies]
+obelisk-core = { path = "../obelisk-core" }
+serde_json = "1"
+sha2 = "0.10"

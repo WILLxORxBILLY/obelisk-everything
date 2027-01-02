@@ -1,0 +1,45 @@
+# G14. What can be told of signs round a ring, if no name may matter? r1 .. r4: places, each other to the next. On each link one thing is made: a1 .. a4. b1 .. b4: their twins.
+# To give a place its other name turns the two signs there: the thing before it and the thing after it both become their twins.
+# 1: round the closed ring the product of the signs stays, when r2 gets its other name. 2: the same for r1, where the ring closes.
+# 3: before the ring is closed (a4 left out) it does not stay: the other name of r1 turns it. So nothing is told there. 4: a real change, one twin for one thing, turns the closed ring. 5: so not all changes are alike.
+model Names {
+  port [r1, r2, r3, r4]
+  compare = [[0,1,0,1], [1,0,1,0], [0,1,0,1], [1,0,1,0]]
+}
+read one = [0]
+w1 = word("XI")
+w2 = word("ZI")
+w3 = word("XX")
+w4 = word("ZX")
+a1 = enact(w1, w2)
+b1 = enact(w2, w1)
+s1 = enact(a1, "sign")
+t1 = enact(b1, "sign")
+a2 = enact(w2, w3)
+b2 = enact(w3, w2)
+s2 = enact(a2, "sign")
+t2 = enact(b2, "sign")
+a3 = enact(w3, w4)
+b3 = enact(w4, w3)
+s3 = enact(a3, "sign")
+t3 = enact(b3, "sign")
+a4 = enact(w4, w1)
+b4 = enact(w1, w4)
+s4 = enact(a4, "sign")
+t4 = enact(b4, "sign")
+ring = other(other(s1, s2), other(s3, s4))
+name2 = other(other(t1, t2), other(s3, s4))
+name1 = other(other(t1, s2), other(s3, t4))
+chain = other(other(s1, s2), s3)
+chain1 = other(other(t1, s2), s3)
+real = other(other(t1, s2), other(s3, s4))
+read d1 = [other(ring, name2)]
+prove force(one, 0, d1, 0)
+read d2 = [other(ring, name1)]
+prove force(one, 0, d2, 0)
+read d3 = other([other(chain, chain1)], [1])
+prove force(one, 0, d3, 0)
+read d4 = other([other(ring, real)], [1])
+prove force(one, 0, d4, 0)
+read d5 = [other(ring, real)]
+prove force(one, 0, d5, 0)

@@ -1,0 +1,68 @@
+# H2. A small net: four places, each joined to the other three by a line. J = the step along a line, X = "time or axis?" of that line.
+# Places can be known together, loops leave them alone. A loop of four lines reads. A loop of three acts, so it can never be held.
+model Net {
+  port [J01, X01, J02, X02, J03, X03, J12, X12, J13, X13, J23, X23]
+  compare = [[0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]]
+}
+p0 = other(other(X01, X02), X03)
+p1 = other(other(X01, X12), X13)
+p2 = other(other(X02, X12), X23)
+p3 = other(other(X03, X13), X23)
+s1 = other(other(J01, J12), other(J23, J03))
+s2 = other(other(J01, J13), other(J23, J02))
+s3 = other(other(J02, J12), other(J13, J03))
+t0 = other(other(J12, J13), J23)
+t3 = other(other(J01, J02), J12)
+case facts = [p0, p1, p2, p3, s1, s2, s3]
+read none = [0, 0, 0, 0, 0, 0, 0]
+read c_p0 = compare(p0, facts)
+prove force(none, 0, c_p0, 0)
+read c_p1 = compare(p1, facts)
+prove force(none, 0, c_p1, 0)
+read c_p2 = compare(p2, facts)
+prove force(none, 0, c_p2, 0)
+read c_p3 = compare(p3, facts)
+prove force(none, 0, c_p3, 0)
+read c_s1 = compare(s1, facts)
+prove force(none, 0, c_s1, 0)
+read c_s2 = compare(s2, facts)
+prove force(none, 0, c_s2, 0)
+read c_s3 = compare(s3, facts)
+prove force(none, 0, c_s3, 0)
+read c_t0 = compare(t0, facts)
+prove force(none, 0, c_t0, 0)
+read c_t3 = compare(t3, facts)
+prove force(none, 0, c_t3, 0)
+# the four places together are nothing, so the odd ones come in twos. Two squares give the third. Two triangles give a square.
+all = other(other(p0, p1), other(p2, p3))
+sq = other(other(s1, s2), s3)
+tt = other(other(t0, t3), other(other(J01, J02), other(J13, J23)))
+n0 = other(J01, J01)
+read zero = n0
+read ra = all
+read rs = sq
+read rt = tt
+prove force(zero, 0, ra, 0)
+prove force(zero, 0, rs, 0)
+prove force(zero, 0, rt, 0)
+# one step along one line undoes the places at its two ends, and no other
+case places = [p0, p1, p2, p3]
+read step = compare(J01, places)
+read ends = [1, 1, 0, 0]
+prove force(ends, 1, step, 1)
+prove force(ends, 0, step, 0)
+# charge: J counts 1, X counts 0, and silent words add. Three steps act, four read. (count of steps, as bits on each word)
+case loops = [s1, s2, s3, t0, t3]
+read n01 = compare(X01, loops)
+read n02 = compare(X02, loops)
+read n03 = compare(X03, loops)
+read n12 = compare(X12, loops)
+read n13 = compare(X13, loops)
+read n23 = compare(X23, loops)
+read a1 = other(n01, n02)
+read a2 = other(n03, n12)
+read a3 = other(n13, n23)
+read charge = other(other(a1, a2), a3)
+read three = [0, 0, 0, 1, 1]
+prove force(three, 0, charge, 0)
+prove force(three, 1, charge, 1)

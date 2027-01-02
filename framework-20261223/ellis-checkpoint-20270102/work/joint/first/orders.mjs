@@ -1,0 +1,28 @@
+// The first act, and who reads it. Begin with one pair, x other to y. It acts both ways round: [x, y] and [y, x] mean the same. Node, whole numbers, no chance.
+// A reader that answers a made thing otherwise than its meaning makes it a new item (step 59). t stands for [x, y] so read, s for [y, x]. Their meaning is x and y together. So W reads t otherwise if W(t) = W(x) + W(y) + 1. W reads t, V reads s, and each reads the other one by its meaning. What they read of x, of y and of each other is left free: all ways are tried.
+// Kind: links = each item can be written as a pair of points, two are other if they have one point in common. Three sides = something made is other to three that are silent to each other and told apart by a comparison. (The code is that of run 90.)
+import { par, made, row, links, three } from './kind.mjs';
+const net = (n, E) => { const A = Array(n).fill(0); for (const [i, j, on] of E) if (on) { A[i] |= 1 << j; A[j] |= 1 << i } return A }, told = A => new Set(made(A).map(x => row(A, x))).size;
+const say = (t, L) => { const k = L.map(A => three(A) ? 'joins three sides' : links(A) ? 'links' : 'neither'), c = L.map(told), u = a => [...new Set(a)].join(' or '); console.log(`${t}: ${L.length} way${L.length > 1 ? 's' : ''} of reading, things that comparisons tell apart: ${u(c)}, kind: ${u(k)}`) }, B = [0, 1];
+const X = 0, Y = 1, T = 2, S = 3, W = 4, V = 5;
+say('nobody reads the first act', [net(2, [[X, Y, 1]])]);
+const wide = f => B.flatMap(a => B.map(b => f(a, b)));
+say('one reads only that something was made, both orders alike', wide((a, b) => net(5, [[X, Y, 1], [X, T, 1], [Y, T, 1], [X, S, 1], [Y, S, 1], [W, X, a], [W, Y, b], [W, T, a ^ b ^ 1], [W, S, a ^ b ^ 1]])));
+say('one order is read, the other goes by its meaning', wide((a, b) => net(5, [[X, Y, 1], [X, T, 1], [Y, T, 1], [X, S, 1], [Y, S, 1], [W, X, a], [W, Y, b], [W, T, a ^ b ^ 1], [W, S, a ^ b]])));
+const both = B.flatMap(e => wide((a, b) => wide((c, d) => net(6, [[X, Y, 1], [X, T, 1], [Y, T, 1], [X, S, 1], [Y, S, 1], [W, X, a], [W, Y, b], [W, T, a ^ b ^ 1], [W, S, a ^ b], [V, X, c], [V, Y, d], [V, S, c ^ d ^ 1], [V, T, c ^ d], [W, V, e]]))).flat());
+say('two readers, and both read the same one of the two', B.flatMap(e => wide((a, b) => wide((c, d) => net(6, [[X, Y, 1], [X, T, 1], [Y, T, 1], [X, S, 1], [Y, S, 1], [W, X, a], [W, Y, b], [W, T, a ^ b ^ 1], [W, S, a ^ b], [V, X, c], [V, Y, d], [V, T, c ^ d ^ 1], [V, S, c ^ d], [W, V, e]]))).flat()));
+say('both orders are read, each by its own reader', both);
+
+// how the number of told things grows, depth by depth, for the plainest reading
+const grow = A => { const n = A.length, out = []; let all = new Map([...Array(n).keys()].map(i => [1 << i, 1])); for (; ;) { out.push(new Set([...all.keys()].map(x => row(A, x))).size); const l = [...all.keys()], m = all.size; for (const u of l) for (const v of l) if (par(row(A, u) & v)) all.set(u ^ v, 1); if (all.size === m) return out } };
+for (const [t, A] of [['nobody', net(2, [[X, Y, 1]])], ["one order", net(5, [[X, Y, 1], [X, T, 1], [Y, T, 1], [X, S, 1], [Y, S, 1], [W, T, 1]])], ['both orders', both[0]]]) console.log(`told things, depth by depth, ${t} read: ${grow(A).join(' ')}`);
+// the fewest items that can join three sides, and the witness in the plainest reading of both orders
+const A = both[0], nm = x => ['x', 'y', 't', 's', 'W', 'V'].filter((_, i) => x >> i & 1).join('+'), w = three(A); console.log(`both orders, plainest reading: ${nm(w[0])} is other to ${w.slice(1).map(nm).join(', ')}, which are silent to each other and told apart`);
+// all things other to each other: when is a silence first told apart? One act only.
+for (let n = 2; n <= 6; n++) { const K = Array.from({ length: n }, (_, i) => (1 << n) - 1 ^ 1 << i), one = []; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (i !== j) one.push([1 << i | 1 << j, i < j ? 0 : 1]); const all = [...Array(n).keys()].map(i => [1 << i, 0]).concat(one); let same = 0, diff = 0; for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) if (!par(row(K, all[i][0]) & all[j][0])) { if (row(K, all[i][0]) === row(K, all[j][0])) same++; else diff++ } console.log(`${n} things all other to each other, after one act of each two both ways: ${same} silent pairs that compare alike, ${diff} silent pairs that are told apart`) }
+// Is it the two orders, or only that two things are read? Read any made thing m by its own reader: t answers all items so far as m does, W reads them by any pattern r, and t otherwise than its meaning.
+const read = (A, m, r) => { const n = A.length, C = [...A], t = 1 << n, w = 1 << n + 1, a = row(A, m), on = par(r & m) ^ 1; for (let i = 0; i < n; i++) { if (a >> i & 1) C[i] |= t; if (r >> i & 1) C[i] |= w } C.push(a | (on ? w : 0), r | (on ? t : 0)); return C };
+const every = A => made(A).flatMap(m => [...Array(1 << A.length).keys()].map(r => read(A, m, r))), count = L => { const k = { links: 0, three: 0, neither: 0 }; for (const A of L) k[three(A) ? 'three' : links(A) ? 'links' : 'neither']++; return `${k.links} are links, ${k.three} join three sides, ${k.neither} neither` };
+const P = net(2, [[X, Y, 1]]), one = every(P); console.log(`one pair, any one made thing read, in any way: ${one.length} ways: ${count(one)}`);
+const two = one.flatMap(every); console.log(`one pair, then any second made thing read, in any way: ${two.length} ways: ${count(two)}`);
+for (let n = 3; n <= 6; n++) { const K = Array.from({ length: n }, (_, i) => (1 << n) - 1 ^ 1 << i), L = every(K); console.log(`${n} things all other to each other, any one made thing read, in any way: ${L.length} ways: ${count(L)}`) }

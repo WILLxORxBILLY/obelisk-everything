@@ -1,0 +1,3 @@
+# Turns SETTLE.md (09cc64fb) into the next one: perl -0pi fix_settle_2.pl SETTLE.md
+s{(This whole page is about the added formulation\. Whether to keep that is Billy's to say\.)}{$1\n\n**Struck by the next run (`SHORTS.md`, 73):** with the rule of this page the shortest waves become more than five times as many at each cut. That the rule settles all numbers stands. That the lengths may be asked to follow it does not, if there is any short news at all.};
+s{That is the question to force now\.\n\n## 11}{~~That is the question to force now.~~ It is done (`SHORTS.md`, 73). No single steps were needed.\n\n## 11};

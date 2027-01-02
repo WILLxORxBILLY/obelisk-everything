@@ -1,0 +1,3 @@
+s/Now ask one thing more: small news must stay small, from each layer of makers to the next that is made\./Now ask one thing more: small news stays small, from each layer of makers to the next that is made. In the core it does, because each act can be taken back./ or die 1;
+s/3\. All kinds of news, by the same question/3. Three kinds of news, by the same question/ or die 2;
+s/Of each ask the same: near or far, it must have a reach\. It must not tell what is only a name\. And it must be two-way\. Then this many numbers are free in its law:/Of each ask the same. Its law may reach far, but not without end. It must not read what is only a name. And it must be two-way. Then, seen from afar, this many numbers are free in its law:/ or die 3;

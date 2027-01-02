@@ -1,0 +1,3 @@
+s{   price J SEED HOW-MANY :}{   price J SEED HOW-MANY [W] : W = how much a squared gap across a face counts beside one along an axis, in hundredths (100 if not said).\n    };
+s{let many := args\[2\]!\.toNat!;}{let many := args[2]!.toNat!; let wd : Float := ((args[3]?.getD "100").toNat!).toFloat / 100;};
+s{(        for \(en, y, d, x\) in G3 do let z := cm v\[y\]! \(ex \(dot k d\)\); g := g\.modify en fun t => \(t\.1 \+ x\*z\.1, t\.2 \+ x\*z\.2\)\n)        return g}{$1        return (Array.range 12).map fun en => let l := L[links[en]!]!; let f := if (l[1]! != 0 && l[2]! != 0) || (l[1]! != 0 && l[3]! != 0) || (l[2]! != 0 && l[3]! != 0) then wd.sqrt else 1.0; (f*g[en]!.1, f*g[en]!.2)};

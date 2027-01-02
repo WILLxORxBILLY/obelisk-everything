@@ -1,0 +1,2 @@
+if ($ARGV =~ /atlas/) { s/x:230\+105\*Math\.cos\(\(-90\+120\*i\)\*Math\.PI\/180\),y:150\+105\*Math\.sin/x:230+92*Math.cos((-90+120*i)*Math.PI\/180),y:168+92*Math.sin/ or die 1; }
+else { s/'Every world has them\. They are things, and each two of them are other, also the farthest\.'/'Every world has them. Seen from one of them, the others are things, and each two are other, also the farthest.'/ or die 2; }

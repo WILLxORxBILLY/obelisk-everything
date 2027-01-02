@@ -1,0 +1,4 @@
+# Turns WAVES.md (e2f706e1) into the next one: perl -0pi fix_waves_3.pl WAVES.md
+s{\*\*So the law does not say how the boxes stand\.\*\*}{**So the law does not say how the boxes stand.** (The grounding rule does: right angles. See `BOX.md`, 67.)};
+s{If the all-alike box would make line 3 of `PRICE\.md` cheaper, is not worked out\.}{The next run worked this out (`BOX.md`, 67): the all-alike box has ten waves too many, and the straight box needs no mark for its tick after all.};
+s{\(The lag beside k², k = 0\.2\. Below 0 it is faster than the long waves\. \[Program: `leaning\.lean`\]\)}{(The lag beside k², k = 0.2. Below 0 it is faster than the long waves. [Program: `leaning.lean`] The tick is 1/√3 of a link. For these two leaning boxes that is too long: some of the shortest waves run away. With a tick of half a link they run. Then at lean 0.05 none of the ways tried has a faster shape, and at 0.2 there still is one. [Program: `box.lean` of run 67])};

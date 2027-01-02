@@ -1,0 +1,7 @@
+# Turns VOID.md (962d8f4b) into the next one: perl -0pi fix_void_2.pl VOID.md
+s{Nothing in the repository was changed\.\n}{Nothing in the repository was changed. Corrected the same day, after a review: answers 2 and 3, sections 1, 2 and 5.\n};
+s{By the law that leaves contents alone, nothing sees it, however much it is\. \[Lean: `unseen`\] That is the law of Ellis and others of 2011\.}{By the law that leaves contents alone, nothing sees it, however much it is. [Lean: `unseen`] That is the law of Ellis and others of 2011. By Einstein's own law it would still weigh.};
+s{(3\. \*\*So the size of one act, together with nature, forces new places\.\*\*)}{$1 They are of a kind that no turn makes (section 5, and `PLACES.md`).};
+s{So a link would have to be longer than 1\.9 mm, for one kind of swing\. \[Program\]}{So a link would have to be longer than 1.9 mm, for one kind of swing that counts with a plus. [Program] (The sum is made with today's numbers. Both thin out alike, so it holds for all times. Kinds that count with a minus could take a part away, or all, if they match to 120 places.)};
+s{\*\*So the empty weight drops out,\*\* even}{**So by that law the empty weight drops out,** even};
+s{But by decision 3, two that are other are ready, and what is ready fires\.}{But by decision 3, two that are other are ready, and what is ready fires (step 81 of the chain: only others make, and all of them do).};

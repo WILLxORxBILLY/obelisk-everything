@@ -1,0 +1,5 @@
+# Turns SHORT.md (6bc90687) into the next one: perl -0pi fix_short_24.pl SHORT.md
+s{And by the thirty-second to forty-first runs \((.*?)`THIRD\.md`\)}{And by the thirty-second to forty-second runs ($1`THIRD.md`, `FALL.md`)};
+s{The least I find that does it is a law that reads how many things are near, with one number and a fall-off\. By comparing it cannot be done: nothing touches every clock \(41\)\.}{By comparing it cannot be done: nothing touches every clock (41). The least I find that does it: a number at each place that is the mean of its neighbours', but for matter, and one strength. No fall-off is put in. In three dimensions the net gives the inverse square (42).};
+s{\*\*The question to force now is: how must the pull of a near thing fall off with distance\?\*\* That is about line 6, and so about a formulation, and not about the bare register \(41\)\.}{**The question to force now is: when matter moves, how does the news of it travel?** That is about line 6, and so about a formulation, and not about the bare register (42).};
+s{\| \| \| 41 \| `THIRD\.md` \|}{| | | 41 | `THIRD.md` |\n| | | 42 | `FALL.md` |};

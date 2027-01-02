@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Whoever keeps something has an i</title>
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#191919;--soft:#666;--grid:#cfcfcf;--s1:#257de0;--s2:#d9541a;--know:#dcebfb;--warm:#fbe6dc}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#191919;--ink:#efefef;--soft:#9c9c9c;--grid:#4a4a4a;--s1:#4a9bf2;--s2:#f08040;--know:#1d3550;--warm:#4a2b1c}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:860px;margin:0 auto;padding:32px 20px 64px;overflow-x:clip}h1{font-size:26px;line-height:1.25;margin:0 0 8px}h2{font-size:19px;margin:44px 0 4px}p{margin:8px 0;max-width:68ch}.soft{color:var(--soft);font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}button{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--grid);border-radius:6px;padding:6px 14px;min-height:40px;cursor:pointer}button:hover{border-color:var(--soft)}
+.verdict{font-weight:600;min-height:4.5em}.two{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;align-items:center}@media (max-width:640px){.two{grid-template-columns:1fr}}figure{margin:0}figcaption{font-size:14px;color:var(--soft)}svg{width:100%;height:auto;display:block}svg text{font-size:15px;fill:var(--ink)}svg .s{fill:var(--soft);font-size:13px}.t{cursor:pointer}.t:focus{outline:none}.t:focus circle{stroke-width:5}
+table{border-collapse:collapse;margin:12px 0;font-size:15px}th,td{text-align:left;padding:6px 18px 6px 0;border-bottom:1px solid var(--grid);vertical-align:top}
+</style></head><body><main>
+<h1>Whoever keeps something has an i</h1>
+<p>This is the least world in which something can be written down, read, and still be there: six things. Lines join what is other. Keep one thing. What is left beside it, silent to it?</p>
+<h2>1. Keep one of the six</h2><div class="row"><button id="any">Keep any other of the 36</button><button id="none">Keep nothing</button></div>
+<div class="two"><figure><div id="g"></div><figcaption>Click a thing to keep it. Blue: silent to what is kept. Orange: other to it.</figcaption></figure><figure><div id="p"></div><figcaption id="cap"></figcaption></figure></div>
+<p class="verdict" id="say" aria-live="polite"></p><p class="soft" id="names"></p>
+<h2>2. In other worlds</h2><p>Keep any one made thing. Is every question beside it carried by something made?</p><table id="t"></table><p class="soft">In every start that I tried that can keep records, it is so, whichever thing is kept.</p>
+</main><script>
+const W=/*LOG*/0,$=i=>document.getElementById(i),css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+/*CORE*/
+const A=net(6,[[0,1],[1,2],[2,3],[3,4],[2,5]]),ALL=made(A),NAME=['a','b','m','c','d','j'],P=[[60,80],[150,80],[250,80],[350,80],[440,80],[250,180]],E=[[0,1],[1,2],[2,3],[3,4],[2,5]];let J=32;
+const nm=v=>NAME.filter((_,i)=>v>>i&1).join(' '),B=(u,v)=>par(u&answer(A,v));
+function show(){let s='';if(J===32){const box=(x,y,w,h,c,f,t,tx,ty)=>`<rect class="cell" x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="${css(f)}" stroke="${css(c)}" stroke-width="1.5"/><text class="s" x="${tx}" y="${ty}" text-anchor="middle">${t}</text>`;s+=box(28,46,154,68,'--s1','--know','the thing',105,36)+box(318,46,154,68,'--s1','--know','its record',395,36)+box(216,46,68,168,'--s2','--warm','the judge',250,36)}
+ for(const[i,j]of E)s+=`<line x1="${P[i][0]}" y1="${P[i][1]}" x2="${P[j][0]}" y2="${P[j][1]}" stroke="${css('--ink')}" stroke-width="2"/>`;
+ P.forEach(([x,y],i)=>{const v=1<<i,kept=J===v,c=!J||kept?css('--ink'):css(B(v,J)?'--s2':'--s1');s+=`<g class="t" tabindex="0" role="button" aria-label="keep ${NAME[i]}" data-i="${i}"><circle cx="${x}" cy="${y}" r="22" fill="${kept?css('--ink'):css('--bg')}" stroke="${c}" stroke-width="3"/><text x="${x}" y="${y+5}" text-anchor="middle" style="pointer-events:none${kept?`;fill:${css('--bg')}`:''}">${NAME[i]}</text></g>`});
+ const f=document.activeElement?.dataset?.i;$('g').innerHTML=`<svg viewBox="0 0 500 232" role="group" aria-label="six things">${s}</svg>`;for(const g of $('g').querySelectorAll('.t')){const go=()=>{J=1<<+g.dataset.i;show()};g.onclick=go;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}}if(f!==undefined)$('g').querySelector(`[data-i="${f}"]`)?.focus();
+ if(!J){$('p').innerHTML='';$('cap').textContent='';$('say').textContent='Nothing is kept. 36 of the 63 questions are carried by something made, and 27 are not. No odd sum is silent to everything. This world has no i.';$('names').textContent='';return}
+ const k=keep(A,ALL,J),side=k.S.filter(v=>v!==J),five=mutual(A,side),oth=ALL.filter(v=>B(v,J)).length,n=five.length;s='';const Q=five.map((_,i)=>{const a=(-90+360*i/n)*Math.PI/180;return[150+110*Math.cos(a),140+110*Math.sin(a)]});for(let i=1;i<n;i++)for(let j=i+1;j<n;j++)s+=`<line x1="${Q[i][0]}" y1="${Q[i][1]}" x2="${Q[j][0]}" y2="${Q[j][1]}" stroke="${css('--grid')}"/>`;for(let i=1;i<n;i++)s+=`<line class="way" x1="${Q[0][0]}" y1="${Q[0][1]}" x2="${Q[i][0]}" y2="${Q[i][1]}" stroke="${css('--s1')}" stroke-width="3"/>`;Q.forEach(([x,y],i)=>{s+=`<circle class="dot" cx="${x}" cy="${y}" r="${i?8:10}" fill="${i?css('--ink'):css('--s1')}"/>`});s+=`<circle cx="150" cy="140" r="20" fill="${css('--ink')}"/><text x="150" y="146" text-anchor="middle" style="font-style:italic;font-size:18px;fill:${css('--bg')}">i</text>`;
+ $('p').innerHTML=`<svg viewBox="0 0 300 270" role="img" aria-label="${n} things beside it, each two other">${s}</svg>`;$('cap').textContent=`Beside what is kept: ${n} things, each two other, and ${n-1} ways from each. In the middle: what is kept.`;
+ const total=five.reduce((a,b)=>a^b,0)===J;$('say').textContent=`Kept: ${nm(J)}. ${side.length} made things are beside it, and ${oth} are other to it. The ${side.length} carry every question beside it, ${k.complete?'each just once':'but not each'}. So the kept thing is ${total?'the i of this place':'not the i here'}, and the place has two cells and ${n-1} ways.`;$('names').textContent=`The five: ${five.map(nm).join(' | ')}. All five together are what is kept.`}
+$('any').onclick=()=>{let v;do v=ALL[Math.floor(Math.random()*ALL.length)];while(v===J);J=v;show()};$('none').onclick=()=>{J=0;show()};
+$('t').innerHTML='<tr><th>World</th><th>Made things</th><th>Beside a kept one</th><th>Every question carried</th></tr>'+W.map(r=>`<tr><td>${r.name}</td><td>${r.made}</td><td>${r.kinds} of ${r.of}</td><td>${r.complete?'yes':'no'}</td></tr>`).join('');
+show();matchMedia('(prefers-color-scheme:dark)').addEventListener('change',show);
+</script></body></html>

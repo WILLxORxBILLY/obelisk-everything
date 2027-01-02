@@ -1,0 +1,3 @@
+s{and moves every control: 86 checks\.}{and moves every control: 85 checks (86 if it also takes pictures).};
+s{(- \*\*In a finished round the two signs are even, exactly,\*\* if each making is there in both orders\. \[Lean: `even_signs`\]\n)}{$1- **Near to this, found apart and published first:** step 232 (the Maldacena session) and `never_both` (the Lincoln session, `new/primitive-closure/` on its branch): what two pairs make is other just when an odd number of the four across are other, and then there is no one sign. Here the two actors are silent, so the number is even.\n};
+s{the framework's audit at `06aecace`\.}{the framework's audit at `06aecace` and `SHARED.md` at `205827b7`.};

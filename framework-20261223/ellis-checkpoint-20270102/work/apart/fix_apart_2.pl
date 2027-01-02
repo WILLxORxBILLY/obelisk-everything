@@ -1,0 +1,2 @@
+# Turns the second APART.md (a1bc0695) into the third one: perl -0pi fix_apart_2.pl APART.md
+s|Let a chain lead from u by w and x to v, and let no shorter way exist\. So u is silent to x, and w is silent to v\. Then fire w and x\. What comes out is other to u and other to v\.|Let a chain lead from u by w and x to v. If u is other to x, or w is other to v, then one item already joins u and v. If not, fire w and x. What comes out is other to u and other to v.|;

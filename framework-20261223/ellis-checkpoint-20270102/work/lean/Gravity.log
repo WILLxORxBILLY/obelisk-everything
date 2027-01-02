@@ -1,0 +1,20 @@
+../Gravity.lean:150:0: warning: automatically included section variable(s) unused in theorem 'Gravity.fused_is_table':
+  [CharZero K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+../Gravity.lean:191:22: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+../Gravity.lean:199:0: warning: automatically included section variable(s) unused in theorem 'Gravity.one_fact_splits_two_two':
+  [CharZero K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'Gravity.ricci_is_fusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gravity.einstein_iff_silent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gravity.acts_are_turns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gravity.metric_is_held_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gravity.fluid_is_translation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Real31.einstein_iff_silent31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Real31.mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+gravity 0

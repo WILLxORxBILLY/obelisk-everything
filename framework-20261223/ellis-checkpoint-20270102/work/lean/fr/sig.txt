@@ -1,0 +1,8 @@
+/-- **the sign of time is the sign of the squares.** Three words, other to each other, each with square e.
+e = -1 (words that act) gives a sum of four squares. e = 1 (words that read) gives the light cone. -/
+theorem sign_is_the_square {A : Type*} [Ring A] [Algebra ℝ A] (w : Fin 3 → A) (e t : ℝ) (x : Fin 3 → ℝ)
+    (sq : ∀ k, w k * w k = e • (1 : A)) (an : ∀ j k, j ≠ k → w j * w k = -(w k * w j)) :
+    (t • (1 : A) + ∑ k, x k • w k) * (t • (1 : A) - ∑ k, x k • w k) = (t ^ 2 - e * ∑ k, x k ^ 2) • (1 : A) := by
+  simp only [Fin.sum_univ_three, mul_sub, add_mul, mul_add, smul_mul_smul_comm, mul_one, one_mul, sq,
+    an 1 0 (by decide), an 2 0 (by decide), an 2 1 (by decide)]
+  module

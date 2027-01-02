@@ -1,0 +1,4 @@
+# Turns MOMENT.md (fa38d891) into the next one: perl -0pi fix_moment_3.pl MOMENT.md
+s{The next run found a rule of the register that does it \(`SETTLE\.md`, 72\): a cut can be taken back at once\.}{The next run found a rule of the register that does it (`SETTLE.md`, 72): a cut can be taken back at once. The run after it struck that for the lengths, since short waves then grow, and found the least gap (`SHORTS.md`, 73).};
+s{- \*\*What the shortest waves do\.\*\*}{- ~~What the shortest waves do.~~ (Done in `SHORTS.md`, 73, with a tool that has no points in the middle. With it the loss of long news is 0.5 to 0.7 times (link / wave)² for the least energy, and not 0.3 to 2.)};
+s{\(Run 72: if one asks that each cut can be taken back at once, the past settles them, and this match is gone\.\)}{(Runs 72 and 73: with a rule that settles them, such as the least gap, the past settles all, and this match is gone.)};

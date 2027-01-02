@@ -1,0 +1,20 @@
+# E6b. What a collapse destroys. Cases: the sign of the old fact f, and the order that answers g (step 74): four cases.
+# If only the new answer is held, the old sign is free: exactly one bit is lost. "f agrees with be" is that bit, kept.
+model OneBit {
+  case [c0]
+}
+read old = [0, 0, 1, 1]
+read order = [0, 1, 0, 1]
+read answer = other(old, order)
+read held = [0, 0, 0, 0]
+# before the act nothing held says which answer comes: the future is open
+prove force(old, 0, answer, "free")
+prove force(old, 1, answer, "free")
+refute covers([old], answer)
+# after it, the answer is held and the old sign is open: the past is not kept
+prove force(answer, 0, old, "free")
+refute covers([answer], old)
+# least repair, either one: keep the old sign (the asker's word be), or keep the order
+prove covers([answer, order], old)
+prove covers([old, order], answer)
+prove build([answer, order], [old], 0)

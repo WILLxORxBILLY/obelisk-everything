@@ -1,0 +1,5 @@
+const wide = f => B.flatMap(a => B.map(b => f(a, b)));
+say('one reads only that something was made, both orders alike', wide((a, b) => net(5, [[X, Y, 1], [X, T, 1], [Y, T, 1], [X, S, 1], [Y, S, 1], [W, X, a], [W, Y, b], [W, T, a ^ b ^ 1], [W, S, a ^ b ^ 1]])));
+say('one order is read, the other goes by its meaning', wide((a, b) => net(5, [[X, Y, 1], [X, T, 1], [Y, T, 1], [X, S, 1], [Y, S, 1], [W, X, a], [W, Y, b], [W, T, a ^ b ^ 1], [W, S, a ^ b]])));
+const both = B.flatMap(e => wide((a, b) => wide((c, d) => net(6, [[X, Y, 1], [X, T, 1], [Y, T, 1], [X, S, 1], [Y, S, 1], [W, X, a], [W, Y, b], [W, T, a ^ b ^ 1], [W, S, a ^ b], [V, X, c], [V, Y, d], [V, S, c ^ d ^ 1], [V, T, c ^ d], [W, V, e]]))).flat());
+say('both orders are read, each by its own reader', both);

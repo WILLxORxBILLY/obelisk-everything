@@ -1,0 +1,15 @@
+/-- laws that live only in the cells round one thing: a place (w empty), or the link from 0 along w -/
+def own (D : Nat) (name : String) (core : Array V) : IO Unit := do
+  let mut cells : Array (Array V) := #[]
+  for c in chains D do for i in [0:D+1] do
+    let c' := c.map fun x => vsub x c[i]!
+    if core.all (fun x => c'.contains x) && !cells.contains c' then cells := cells.push c'
+  let linksOf := fun (c : Array V) => (List.range (D+1)).flatMap fun k => ((List.range (D+1)).filter (· > k)).map fun l => ((c[k]!, vsub c[l]! c[k]!) : Lk)
+  let mut ix : Std.HashMap Lk Nat := {}; let mut ls : Array Lk := #[]; let mut near : Array (Array Lk) := #[]
+  for c in cells do for f in linksOf c do if !ix.contains f then { ix := ix.insert f ls.size; ls := ls.push f; near := near.push #[] }
+  for c in cells do { let l := linksOf c; for f in l do { let i := (ix.get? f).getD 0; near := near.modify i fun s => l.foldl (fun s g => if s.contains g then s else s.push g) s } }
+  let rd := near.map (readings D id); let mut off := #[]; let mut n := 0; for r in rd do { off := off.push n; n := n + r.size }
+  let at_ := fun (i : Nat) (row : Row) (sgn : Bool) (g : Lk) => Id.run do { let mut row := row; let j := (near[i]!.indexOf? g).elim 0 (·.val); for k in [0:rd[i]!.size] do { let z := rd[i]![k]![j]!; row := row.modify (off[i]! + k) (ad · (if sgn then z else ne z)) }; return row }
+  let mut eqs : Array Row := #[]
+  for i in [0:ls.size] do for g in near[i]! do { let j := (ix.get? g).getD 0; if j > i then { let row := at_ j (at_ i (Array.mkArray n 0) true g) false ls[i]!; if row.any (· != 0) then eqs := eqs.push row } }
+  IO.println s!"{D} directions, only the {cells.size} cells round one {name}: {ls.size} links, laws: {nullity eqs n}"

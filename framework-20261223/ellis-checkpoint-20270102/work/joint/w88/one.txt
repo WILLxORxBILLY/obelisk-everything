@@ -1,0 +1,12 @@
+/-- **7. One metric for all, or none.** A kind of news with a metric of its own would be moved by another move of places than the lengths are: if the lengths are moved along u, it is moved along A u, with one fixed map A (the one metric turned by the other, times the strength). Moves follow one another: first along a fixed step a, then along a field that grows as L x. What comes of the two, one way round less the other, must be the move that goes with what comes of them for the lengths. That says A L A a = A L a. So A is nothing (that news is not read at all), or A changes nothing: it has the same metric and the same strength. -/
+theorem one_metric {K V : Type*} [Field K] [AddCommGroup V] [Module K V] (A : V →ₗ[K] V) (follow : ∀ (L : V →ₗ[K] V) (a : V), A (L (A a)) = A (L a)) : A = 0 ∨ A = LinearMap.id := by
+  by_cases z : A = 0
+  · exact .inl z
+  · right; ext a; by_contra ne
+    obtain ⟨u, hu⟩ : ∃ u, A u ≠ 0 := by by_contra h; push_neg at h; exact z (LinearMap.ext h)
+    have w : A a - a ≠ 0 := sub_ne_zero.2 ne
+    obtain ⟨f, hf⟩ := not_forall.1 ((Module.forall_dual_apply_eq_zero_iff K (A a - a)).not.2 w)
+    have := follow (f.smulRight u) a
+    simp only [LinearMap.smulRight_apply, map_smul] at this
+    have g : f (A a - a) • A u = 0 := by rw [map_sub, sub_smul, this, sub_self]
+    exact hu ((smul_eq_zero.1 g).resolve_left hf)

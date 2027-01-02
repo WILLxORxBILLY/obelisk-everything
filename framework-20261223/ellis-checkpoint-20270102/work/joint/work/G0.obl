@@ -1,0 +1,19 @@
+# G0. What stays told, in yes and no. Two readings r1 and r2 over all four worlds. The question f is their sum.
+# 1 and 2: with both readings held, f is settled in each of the four records (two shown). 3: with r1 alone it is free: some unseen change shifts it.
+# This is the small form of `forced_iff_sum` in Price.lean.
+model Told {
+  port [a, b]
+  compare = [[0, 1], [1, 0]]
+}
+read r1 = [0, 0, 1, 1]
+read r2 = [0, 1, 0, 1]
+read f = other(r1, r2)
+read both = change(r1, r2)
+read want = [0, 1, 1, 0]
+read miss = other(f, want)
+read none = [0, 0, 0, 0]
+prove force(none, 0, miss, 0)
+prove force(r1, 1, f, "free")
+prove force(r1, 0, f, "free")
+prove force(both, 1, f, 0)
+refute covers(r1, f)

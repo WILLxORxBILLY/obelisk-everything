@@ -1,0 +1,38 @@
+Three.lean:16:32: warning: unused variable `self`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Three.lean:57:21: error: tactic 'rewrite' failed, equality or iff proof expected
+  ?m.144104
+case mp.intro.intro
+V : Type u_1
+inst✝³ : AddCommGroup V
+inst✝² : Module (ZMod 2) V
+B : V →ₗ[ZMod 2] V →ₗ[ZMod 2] ZMod 2
+ι : Type u_2
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+self : ∀ (v : V), (B v) v = 0
+full : ∀ (v : V), (∀ (u : V), (B u) v = 0) → v = 0
+x : ι → V
+other : ∀ (i j : ι), i ≠ j → (B (x i)) (x j) = 1
+m : V
+hm : ∀ (i : ι), (B m) (x i) = 1
+odd : Odd (Fintype.card ι)
+z : ∑ i : ι, x i = 0
+h : 0 = ↑(Fintype.card ι)
+⊢ False
+Three.lean:57:21: error: unknown constant 'ZMod.natCast_eq_one_iff_odd'
+Three.lean:81:15: error: unknown constant 'ZMod.natCast_eq_one_iff_odd'
+Three.lean:82:49: error: type mismatch, term
+  s1
+after simplification has type
+  ↑(Fintype.card ι) = 1 : Prop
+but is expected to have type
+  ∑ i : ι, x i = 0 : Prop
+Three.lean:83:4: error: no goals to be solved
+'Three.just_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.all_or_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.no_mass_ever' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.when_a_mass_is_possible' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Three.a_mass_undoes_what_is_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Three.pythagoras' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 1

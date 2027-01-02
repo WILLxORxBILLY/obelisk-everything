@@ -1,0 +1,4 @@
+# Turns SHORT.md (ef804fa5) into the next one: perl -0pi fix_short_44.pl SHORT.md
+s{And by the thirty-second to fifty-ninth runs \((.*?)`PLACES\.md`\)}{And by the thirty-second to sixtieth runs ($1`PLACES.md`, `UNFOLD.md`)};
+s{\*\*The question to force now is: what lets places unfold one after another\?\*\* The register never makes a plain net with more places than its start has items \(59\)\. But a start without any size can hold them all, and unfold\. By decision 3 it would do so at once\. Space grows slowly\.}{**The question to force now is: which of all made things are places?** The register never makes a plain net with more places than its start has items (59), and it makes all of them in the first beats. In space they show only where there is room (60). But most made things are next to about half of all, and those cannot be places.};
+s{\| \| \| 59 \| `PLACES\.md` \|}{| | | 59 | `PLACES.md` |\n| | | 60 | `UNFOLD.md` |};

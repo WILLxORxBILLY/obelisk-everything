@@ -1,0 +1,2 @@
+# Turns PRICE.md (a9d02510) into the next one: perl -0pi fix_price_26.pl PRICE.md
+s{two numbers that no line settles \(`MOMENT\.md`, 71\)\. With acts of a size they would cost energy without end, unless something settles them}{two numbers that no line settles (`MOMENT.md`, 71). One rule settles them, and it needs no number: a cut can be taken back at once, as each turn in the register can (`SETTLE.md`, 72). With acts of a size that can hold only in the mean};

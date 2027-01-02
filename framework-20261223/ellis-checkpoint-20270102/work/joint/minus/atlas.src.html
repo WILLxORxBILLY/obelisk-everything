@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Who sees plus or minus?</title>
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#191919;--soft:#666;--grid:#e4e4e4;--s1:#257de0;--s2:#d9541a}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#191919;--ink:#efefef;--soft:#9c9c9c;--grid:#3a3a3a;--s1:#4a9bf2;--s2:#f08040}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:860px;margin:0 auto;padding:32px 20px 64px;overflow-x:clip}h1{font-size:26px;line-height:1.25;margin:0 0 8px}h2{font-size:19px;margin:44px 0 4px}p{margin:8px 0;max-width:68ch}.soft{color:var(--soft);font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;margin:12px 0}label{font-size:14px;color:var(--soft);display:grid;gap:4px}button,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--grid);border-radius:6px;padding:6px 12px;min-height:40px;max-width:100%}button{cursor:pointer}button:hover{border-color:var(--soft)}
+.verdict{font-weight:600;min-height:4.5em}figure{margin:0}#g{max-width:520px}svg{width:100%;height:auto;display:block}svg text{font-size:15px;fill:var(--ink)}svg .s{fill:var(--soft)}.t{cursor:pointer}.t:focus{outline:none}.t:focus circle{stroke-width:4}
+table{border-collapse:collapse;margin:12px 0;font-size:15px}th,td{text-align:left;padding:6px 18px 6px 0;border-bottom:1px solid var(--grid);vertical-align:top}th{font-weight:600}
+</style></head><body><main>
+<h1>Who sees plus or minus?</h1>
+<p>Whether one finished thing is plus or minus is only a name. But take five rounds of four things. The four of a round are silent to each other and cancel, so they can be asked together, and what their answers multiply to is sure. Each thing is in two rounds. Then the names drop out, and something is left that anyone can see.</p>
+<h2>1. Give each thing its answer beforehand</h2><p class="soft">x and y are two things at one place, other to each other. q, p, r and z each join all three places. Click a thing. On each line stands what its four answers must multiply to. A full line is a round that comes out right. A broken line is one that does not.</p>
+<div class="row"><label>x then y, and y then x, are<select id="law"><option value="1">opposite</option><option value="0">alike</option></select></label><label>A click changes<select id="how"><option value="ans">the answer of a thing</option><option value="name">what we call plus there</option></select></label><button id="all">Try all 1,024 ways</button></div>
+<p class="verdict" id="say" aria-live="polite"></p><figure id="g"></figure>
+<h2>2. In which worlds can it be seen?</h2><p>Counted on all linked nets of up to six start things, and on some with seven. "At once" means: each round is asked in one go. "In two goes" means: some silent things are asked, and then others with the same sum, while the first answer lasts.</p><table id="t"></table>
+<p class="soft">With six or eight points, a round of links must cover every point that there is. So it asks the whole world at once.</p>
+</main><script>
+const W=/*LOG*/0,$=i=>document.getElementById(i),css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+/*CORE*/
+let ans,need;const start=()=>{ans=Array(10).fill(0);need=[0,0,0,0,+$('law').value];show()};
+const met=(a=ans)=>STAR.map((r,i)=>r.reduce((s,t)=>s^a[t],0)===need[i]);
+function tap(t){if($('how').value==='ans')ans[t]^=1;else{ans[t]^=1;STAR.forEach((r,i)=>{if(r.includes(t))need[i]^=1})}show()}
+function show(extra){const m=met(),n=m.filter(Boolean).length,k=need.filter(Boolean).length;let s='';LINES.forEach(([a,b],i)=>{const c=m[i]?css('--s1'):css('--s2');s+=`<line class="${m[i]?'ok':'no'}" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="3" ${m[i]?'':'stroke-dasharray="7 6"'}/>`});
+ LABEL.forEach(([x,y],i)=>{s+=`<rect x="${x-15}" y="${y-11}" width="30" height="22" rx="4" fill="${css('--bg')}"/><text class="w" x="${x}" y="${y+5}" text-anchor="middle" style="font-weight:600">= ${need[i]?'−':'+'}</text>`});
+ POS.forEach(([x,y],t)=>{s+=`<g class="t" tabindex="0" role="button" aria-label="${NAME[t]}, answer ${ans[t]?'minus':'plus'}" data-t="${t}"><circle cx="${x}" cy="${y}" r="19" fill="${css('--bg')}" stroke="${css('--ink')}" stroke-width="2"/><text x="${x}" y="${y+5}" text-anchor="middle" style="pointer-events:none">${NAME[t]} ${ans[t]?'−':'+'}</text></g>`});
+ const f=document.activeElement?.dataset?.t;$('g').innerHTML=`<svg viewBox="0 0 520 480" role="group" aria-label="a star of five rounds">${s}</svg>`;for(const g of $('g').querySelectorAll('.t')){g.onclick=()=>tap(+g.dataset.t);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tap(+g.dataset.t)}}}if(f!==undefined)$('g').querySelector(`[data-t="${f}"]`).focus();
+ $('say').textContent=extra||`${n} of 5 rounds come out right. ${k} ${k===1?'round':'rounds'} must be minus. `+(k%2?'That number is odd, and no name changes that. So five can not be had: nobody holds these answers beforehand.':'That number is even. So five can be had: the answers can be there beforehand.')}
+$('all').onclick=()=>{let best=0,full=0;for(let b=0;b<1024;b++){const n=met([...Array(10)].map((_,t)=>b>>t&1)).filter(Boolean).length;best=Math.max(best,n);full+=n===5}show(`All 1,024 ways tried. The best has ${best} of 5 rounds right. ${full?full+' ways have all five.':'Not one has all five.'}`)};
+$('law').onchange=start;$('how').onchange=()=>show();
+$('t').innerHTML='<tr><th>World</th><th>At once</th><th>In two goes</th></tr>'+W.map(r=>`<tr><td>${r.name}</td><td>${r.once}</td><td>${r.goes}</td></tr>`).join('');
+start();matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>show());
+</script></body></html>

@@ -1,0 +1,51 @@
+# G3. A link is cut in three by one turn at each end. s and t stand at its two ends. a and b are its two new things. All four are next to each other.
+# 1 to 4: turned each by its own new thing, the two ends are no more next to each other, and what was one link is three: s + a, a, b, t + b. 5: with one new thing only, and both ends turned by it, the link stays. 6: what stood at the end before is still next to the other end, and it is next to what stands there now.
+# 7 and 8: the countermodel. u, v and w are all next to all. Put lengths on u - v and v - w only. Both are comparing links, and yet u and w make one thing in one act, two links of lengths apart.
+model Cut {
+  port [s, t, a, b, u, v, w]
+  compare = [
+    [0,1,1,1,0,0,0],
+    [1,0,1,1,0,0,0],
+    [1,1,0,1,0,0,0],
+    [1,1,1,0,0,0,0],
+    [0,0,0,0,0,1,1],
+    [0,0,0,0,1,0,1],
+    [0,0,0,0,1,1,0]
+  ]
+}
+case row = [turn(a, s), a, b, turn(b, t)]
+case halves = [turn(a, s), a, turn(a, t)]
+case was = [t, turn(a, s)]
+case lengths = [u, v, w]
+read w1 = [0, 1, 0, 0]
+read z1 = [0, 0, 0, 0]
+read d1 = other(compare(turn(a, s), row), w1)
+prove force(z1, 0, d1, 0)
+read w2 = [1, 0, 1, 0]
+read z2 = [0, 0, 0, 0]
+read d2 = other(compare(a, row), w2)
+prove force(z2, 0, d2, 0)
+read w3 = [0, 1, 0, 1]
+read z3 = [0, 0, 0, 0]
+read d3 = other(compare(b, row), w3)
+prove force(z3, 0, d3, 0)
+read w4 = [0, 0, 1, 0]
+read z4 = [0, 0, 0, 0]
+read d4 = other(compare(turn(b, t), row), w4)
+prove force(z4, 0, d4, 0)
+read w5 = [0, 1, 0]
+read z5 = [0, 0, 0]
+read d5 = other(compare(turn(a, s), halves), w5)
+refute force(z5, 0, d5, 0)
+read w6 = [1, 1]
+read z6 = [0, 0]
+read d6 = other(compare(s, was), w6)
+prove force(z6, 0, d6, 0)
+read w7 = [0, 1, 0]
+read z7 = [0, 0, 0]
+read d7 = other(compare(u, lengths), w7)
+refute force(z7, 0, d7, 0)
+read w8 = [1, 0, 1]
+read z8 = [0, 0, 0]
+read d8 = other(compare(produce(u, w), lengths), w8)
+prove force(z8, 0, d8, 0)

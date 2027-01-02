@@ -1,0 +1,3 @@
+s/So nothing that is sure says how these two ways stand to each other\./So one who has read either thing can not know how these two ways stand to each other./ or die 1;
+s/print "# 22: it is not so that m is silent to the second time\. 23: it is not so/print "# 22, 23: but the three relations between the ways of the two cells, [a, b] with [e, f], b c j with f g j, b d j with f h j, are silent to each other. So one who has read nothing can be sure of all three, with each way still open."\n  print "# 24: it is not so that m is silent to the second time. 25: it is not so/ or die 2;
+s/(one\(other\(y, "e f"\)\)\n)/$1  nil(other(y, "a b e f")); nil(other(y, "b d j f h j"))\n/ or die 3;

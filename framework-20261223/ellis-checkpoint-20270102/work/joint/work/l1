@@ -1,0 +1,24 @@
+Price.lean:124:79: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+Use `set_option maxHeartbeats <num>` to set the limit.
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Price.lean:115:80: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+Use `set_option maxHeartbeats <num>` to set the limit.
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Price.lean:132:12: error: unknown identifier 'sum_iff'
+Price.lean:132:12: error: tactic 'rewrite' failed, equality or iff proof expected
+  ?m.300655
+n : ℝ
+this : (fun p => 1 ^ 2 / beat2 p ^ ((n + 1) / 2)) = fun p => 1 / beat2 p ^ ((n + 1) / 2)
+⊢ (Summable fun p => 1 / beat2 p ^ ((n + 1) / 2)) ↔ 1 < n
+'Price.forced_iff_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Price.shift_at_most' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Price.price_met' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Price.stays_told' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Price.lost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Price.energy_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price.lean:149:14: error: unknown constant 'Price.sum_iff'
+'Price.told_lengths' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Price.energy_loses' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Price.gap_keeps' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Price.first_odd' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+exit 1

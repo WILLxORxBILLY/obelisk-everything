@@ -1,0 +1,2 @@
+# Turns PRICE.md (1b0eb7ab) into the next one: perl -0pi fix_price_23.pl PRICE.md
+s{They go in by linked pairs, by sheets that close, or everywhere at once, but never one alone \(`WAY\.md`, 62\)\. So a fine part joins a coarse one without a seam \(`SEAM\.md`, 63\)}{They go in by linked pairs, one pair on each link that is too long, and so cubes are cut in thirds (`THIRDS.md`, 69). A part can get finer by itself, and the cells stay healthy at the seam};

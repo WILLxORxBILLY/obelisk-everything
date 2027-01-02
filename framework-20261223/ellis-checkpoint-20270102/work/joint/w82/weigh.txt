@@ -1,0 +1,19 @@
+/- Each ring once. Two edge links in line at an odd place have one ring, so each of them counts half. And the pieces are of length x gap, so a link across a face counts twice. How far is the least of that from the least sum of squared gaps?
+   weigh.bin : for some waves, the squared gaps of the one and of the other rule. -/
+def main : IO Unit := do
+  let pi := 3.141592653589793
+  for (N, A, seed) in ([((4,2,2), #[1,0,0], 1), ((4,2,2), #[1,0,0], 2), ((4,4,2), #[1,1,0], 1), ((12,2,2), #[1,0,0], 1), ((4,2,2), #[99,0,0], 1)] : List (P × Array Int × Int)) do
+    let oldN := net N (fun _ => true) (0,0,0) N true; let N3 := scale 3 N; let new_ := net N3 (fun _ => true) (0,0,0) N3 true; let nO := oldN.ls.size; let nN := new_.ls.size
+    let rnd := fun (i : Nat) => let x := Float.sin (Float.ofInt seed * 12.9898 + i.toFloat * 78.233) * 43758.5453; x - Float.floor x - 0.5
+    let kind := fun (l : L) => 9 * (((l.1.1 + l.1.2.1 + l.1.2.2) % 2).toNat) + ((l.2.1 + 1)*1 + (l.2.2.1+1)*3 + (l.2.2.2+1)*9).toNat
+    let Y0 : FloatArray := ⟨(Array.range nO).map fun q => let l := oldN.ls[q]!; if A[0]! == 99 then rnd q else let m := add (add l.1 l.1) l.2; let a := pi * (Float.ofInt (A[0]!*m.1)/Float.ofInt N.1 + Float.ofInt (A[1]!*m.2.1)/Float.ofInt N.2.1 + Float.ofInt (A[2]!*m.2.2)/Float.ofInt N.2.2); rnd (2*kind l) * Float.cos a + rnd (2*kind l + 1) * Float.sin a⟩
+    let FO := chol oldN.law nO; let Y := axpy Y0 (-1) (mulT oldN.law nO (solve FO (mul oldN.law Y0)))
+    let wrap := fun (p : P) => (p.1 % N3.1, p.2.1 % N3.2.1, p.2.2 % N3.2.2); let at_ := fun (a e : P) => let (x, y) := link a (add a e); (new_.ix.get? (wrap x, sub y x)).getD 9999999
+    let mut sums : S := #[]; for m in [0:nO] do { let (a, e) := oldN.ls[m]!; sums := sums.push (#[0,1,2].map fun (i : Int) => (at_ (add (scale 3 a) (scale i e)) e, 1.0)) }
+    let want : FloatArray := ⟨(Array.range nO).map fun m => 3 * Y.get! m⟩; let C := new_.law ++ sums; let b : FloatArray := ⟨Array.mkArray new_.law.size 0 ++ want.data⟩
+    -- the rows of new_.G stand in the order of the links
+    let w : FloatArray := ⟨new_.ls.map fun (_, e) => if dot e e == 1 then Float.sqrt 0.5 else Float.sqrt 2.0⟩
+    let H : S := new_.G.mapIdx fun i r => r.map fun (j, x) => (j, x * w.get! i)
+    let (y1, g1, _) := leastOf new_.G (zeros nN) C b nN 1500; let (y2, h2, _) := leastOf H (zeros nN) C b nN 1500
+    let sq := fun (M : S) (y : FloatArray) => let e := mul M y; dotF e e
+    IO.println s!"wave {A} seed {seed} in {N}: squared gaps, least {g1}, with each ring once {sq new_.G y2} ({sq new_.G y2 / g1} times); counted by rings, least {h2}, the least-gap way {sq H y1} ({sq H y1 / h2} times)"

@@ -1,0 +1,34 @@
+Places.lean:93:186: error: unsolved goals
+case inr
+V : Type u_1
+inst✝² : AddCommGroup V
+inst✝¹ : Module (ZMod 2) V
+B : V →ₗ[ZMod 2] V →ₗ[ZMod 2] ZMod 2
+inst✝ : DecidableEq V
+self : ∀ (v : V), (B v) v = 0
+sym : ∀ (u v : V), (B u) v = (B v) u
+P : Finset V
+h : IsPlaces B P
+t q : V
+hq : q ∈ P
+hA : At B P t ⊆ P
+k : (B t) q = 1
+⊢ 1 + 1 = 0
+Places.lean:153:48: warning: unused variable `self`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Places.lean:153:72: warning: unused variable `sym`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Places.lean:153:116: warning: unused variable `h`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'Places.going_makes_them_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Places.all_places_are_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Places.a_link_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Places.a_place_opens' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Places.at_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Places.every_world_has_places' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Places.other_is_shared_places' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Places.the_same_step_elsewhere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Places.carried_over' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Places.four_links_meet' does not depend on any axioms
+'Places.six_places' depends on axioms: [propext, Quot.sound]
+exit 1

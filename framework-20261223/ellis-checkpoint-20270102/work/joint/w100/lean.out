@@ -1,0 +1,70 @@
+Rest.lean:22:160: warning: unused variable `b'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Rest.lean:61:28: error: type mismatch
+  this
+has type
+  2 = 0 : Prop
+but is expected to have type
+  ZMod 2 : Type
+Rest.lean:61:23: warning: this constant has no effect on the linear combination; it can be dropped from the term
+Rest.lean:61:4: error: ring failed, ring expressions not equal
+V : Type u_1
+inst✝¹ : AddCommGroup V
+inst✝ : Module (ZMod 2) V
+B : V →ₗ[ZMod 2] V →ₗ[ZMod 2] ZMod 2
+sym : ∀ (u v : V), (B u) v = (B v) u
+self : ∀ (v : V), (B v) v = 0
+S : Submodule (ZMod 2) V
+settled : ∀ (v : V), (∀ s ∈ S, (B v) s = 0) → v ∈ S
+x y : V
+o : (B x) y = 1
+nx : x ∉ S
+ny : y ∉ S
+nz : x + y ∉ S
+α β : ZMod 2
+φ : ↥S →ₗ[ZMod 2] ZMod 2 × ZMod 2 := (B.flip x ∘ₗ S.subtype).prod (B.flip y ∘ₗ S.subtype)
+onto : LinearMap.range φ = ⊤
+s : V
+hs : s ∈ S
+h : φ ⟨s, hs⟩ = (β, α)
+h1 : (B s) x = β
+h2 : (B s) y = α
+⊢ β * 2 = 0
+Rest.lean:63:28: error: type mismatch
+  this
+has type
+  2 = 0 : Prop
+but is expected to have type
+  ZMod 2 : Type
+Rest.lean:63:23: warning: this constant has no effect on the linear combination; it can be dropped from the term
+Rest.lean:63:4: error: ring failed, ring expressions not equal
+V : Type u_1
+inst✝¹ : AddCommGroup V
+inst✝ : Module (ZMod 2) V
+B : V →ₗ[ZMod 2] V →ₗ[ZMod 2] ZMod 2
+sym : ∀ (u v : V), (B u) v = (B v) u
+self : ∀ (v : V), (B v) v = 0
+S : Submodule (ZMod 2) V
+settled : ∀ (v : V), (∀ s ∈ S, (B v) s = 0) → v ∈ S
+x y : V
+o : (B x) y = 1
+nx : x ∉ S
+ny : y ∉ S
+nz : x + y ∉ S
+α β : ZMod 2
+φ : ↥S →ₗ[ZMod 2] ZMod 2 × ZMod 2 := (B.flip x ∘ₗ S.subtype).prod (B.flip y ∘ₗ S.subtype)
+onto : LinearMap.range φ = ⊤
+s : V
+hs : s ∈ S
+h : φ ⟨s, hs⟩ = (β, α)
+h1 : (B s) x = β
+h2 : (B s) y = α
+⊢ α * 2 = 0
+'Rest.nothing_for_others' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rest.space_can_not_be_copied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rest.time_can_be_copied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rest.one_way_at_a_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rest.one_way_for_any_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rest.the_rest_holds_it' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Rest.a_true_picture' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 1

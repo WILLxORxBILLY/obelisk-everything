@@ -1,0 +1,11 @@
+/-- **ask across and the rest follows:** hold a·b here, hold b'·a' there, ask b·b'. Then a·a' is their product. -/
+theorem asking_across {A : Type*} [Ring A] (a b b' a' : A) (hb : b * b = -1) (hb' : b' * b' = -1) :
+    (a * b) * (b * b') * (b' * a') = a * a' := by
+  calc (a * b) * (b * b') * (b' * a') = a * (b * b) * (b' * b') * a' := by noncomm_ring
+    _ = a * a' := by rw [hb, hb']; noncomm_ring
+/-- a quarter turn by an act makes a frame: it keeps that act and sends any act k other to it to a·k -/
+theorem a_turn_is_a_frame {A : Type*} [Ring A] (a k : A) (ha : a * a = -1) (h : a * k = -(k * a)) :
+    (1 + a) * a = a * (1 + a) ∧ (1 + a) * k = (a * k) * (1 + a) := by
+  refine ⟨by noncomm_ring, ?_⟩
+  have : a * k * a = k := by rw [h, neg_mul, mul_assoc, ha]; noncomm_ring
+  rw [add_mul, one_mul, mul_add, mul_one, this, add_comm]

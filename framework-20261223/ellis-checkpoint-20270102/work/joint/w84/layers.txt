@@ -1,0 +1,49 @@
+section layers
+/-- what the order of the act at a place gives; 0 if there is no act at that place -/
+def order_at (e : V → V → ℝ) (a : List Bool) (x : Th I) : ℝ := match sub a x with | some (.act p q) => e (mean μ p) (mean μ q) | _ => 0
+theorem acts_other (a : List Bool) {n : ℕ} {v : V} {x p q : Th I} (h : x ∈ T μ B n v) (ha : sub a x = some (.act p q)) : B (mean μ p) (mean μ q) = true := by
+  induction a generalizing n v x with
+  | nil =>
+    simp only [Past.sub, Option.some.injEq] at ha; subst ha
+    cases n with
+    | zero => obtain ⟨i, _, e⟩ := mem_image.1 h; cases e
+    | succ n => exact ((act_mem μ B).1 h).2.1
+  | cons c a ih => cases x with
+    | leaf i => cases ha
+    | act r s => cases n with
+      | zero => obtain ⟨i, _, e⟩ := mem_image.1 h; cases e
+      | succ n => have m := (act_mem μ B).1 h; cases c with
+        | false => exact ih m.2.2.1 ha
+        | true => exact ih m.2.2.2 ha
+theorem order_swap_other (e : V → V → ℝ) (a b : List Bool) (ne : a ≠ b) (len : b.length ≤ a.length) (x : Th I) : order_at μ e b (swap a x) = order_at μ e b x := by
+  induction a generalizing b x with
+  | nil => cases b with
+    | nil => exact absurd rfl ne
+    | cons d b => simp at len
+  | cons c a ih => cases x with
+    | leaf i => rfl
+    | act p q => cases b with
+      | nil => cases c <;> simp [order_at, swap, Past.sub, mean_swap]
+      | cons d b =>
+        have len' : b.length ≤ a.length := by simpa using len
+        cases c <;> cases d
+        · exact ih b (fun h => ne (by rw [h])) len' p
+        · rfl
+        · rfl
+        · exact ih b (fun h => ne (by rw [h])) len' q
+/-- **9. The orders of all acts of a past are free of each other, on all layers together.** Take any places, high and low. Over all things of one depth and meaning, each once, the product of the orders there comes out even. (Turn the deepest of them: no other one of them changes.) -/
+theorem orders_free (both : ∀ v w, B v w = B w v) (e : V → V → ℝ) (turned : ∀ v w, B v w = true → e w v = - e v w) (n : ℕ) (v : V) (A : Finset (List Bool)) (h : A.Nonempty) : ∑ x ∈ T μ B n v, ∏ a ∈ A, order_at μ e a x = 0 := by
+  obtain ⟨a, ha, deep⟩ := A.exists_max_image List.length h
+  have s : ∑ x ∈ T μ B n v, ∏ b ∈ A, order_at μ e b x = ∑ x ∈ T μ B n v, - ∏ b ∈ A, order_at μ e b x := by
+    refine sum_nbij' (swap a) (swap a) (fun x hx => swap_mem μ B both a hx) (fun x hx => swap_mem μ B both a hx) (fun x _ => swap_swap a x) (fun x _ => swap_swap a x) fun x hx => ?_
+    have self : order_at μ e a (swap a x) = - order_at μ e a x := by
+      unfold order_at; rw [sub_swap]
+      cases hs : sub a x with
+      | none => simp
+      | some t => cases t with
+        | leaf i => simp [twin]
+        | act p q => simpa [twin] using turned _ _ (acts_other μ B a hx hs)
+    rw [← mul_prod_erase A _ ha, ← mul_prod_erase A (fun b => order_at μ e b (swap a x)) ha, self, neg_mul, neg_neg]
+    congr 1; exact prod_congr rfl fun b hb => (order_swap_other μ e a b (Ne.symm (mem_erase.1 hb).1) (deep b (mem_erase.1 hb).2) x).symm
+  rw [sum_neg_distrib] at s; linarith
+end layers

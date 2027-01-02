@@ -1,0 +1,130 @@
+  ]
+abbrev Kind := Fin 12
+def start (k : Kind) : Pl := (patches.getD k default).1.1
+def dir (k : Kind) : Pl := (patches.getD k default).1.2
+def times (n : ℤ) (p : Pl) : Pl := (n*p.1, n*p.2.1, n*p.2.2)
+/-- the places 0, 1, 2, 3 on the old link: 0 and 3 are old, 1 and 2 are new -/
+def spot (k : Kind) (i : ℤ) : Pl := times 3 (start k) + times i (dir k)
+def raw (k : Kind) (f : Pl × Pl) : ℤ := (((patches.getD k default).2.lookup f).getD 0)
+def ind (a b : Pl) : ℤ := if a = b then 1 else 0
+/-- what the patch is for: + 2 at the two ends, - 2 at the two new places, 0 at all others -/
+def want (k : Kind) (p : Pl) : ℤ := 2 * (ind p (spot k 0) + ind p (spot k 3)) - 2 * (ind p (spot k 1) + ind p (spot k 2))
+def rawLaw (k : Kind) (p : Pl) : ℤ := ((near (odd p)).map fun t => t.1 * raw k (p + t.2.1, p + t.2.2)).sum
+/-- the places the patch touches, and a box round them -/
+def ends (k : Kind) : List Pl := [spot k 0, spot k 1, spot k 2, spot k 3] ++ (patches.getD k default).2.flatMap fun t => [t.1.1, t.1.2]
+def lo (k : Kind) : Pl := (((ends k).map (·.1)).foldl min 99, ((ends k).map (·.2.1)).foldl min 99, ((ends k).map (·.2.2)).foldl min 99)
+def hi (k : Kind) : Pl := (((ends k).map (·.1)).foldl max (-99), ((ends k).map (·.2.1)).foldl max (-99), ((ends k).map (·.2.2)).foldl max (-99))
+def run (a b : ℤ) : List ℤ := (List.range (b - a + 3).toNat).map fun i => a - 1 + (i : ℤ)
+def box (k : Kind) : List Pl := (run (lo k).1 (hi k).1).flatMap fun i => (run (lo k).2.1 (hi k).2.1).flatMap fun j => (run (lo k).2.2 (hi k).2.2).map fun l => (i, j, l)
+/-- **2. The twelve patches, place by place**, in whole numbers, by the kernel. -/
+theorem checked : ∀ k : Kind, ∀ p ∈ box k, rawLaw k p = 12 * want k p := by decide +kernel
+theorem near_is_near : ∀ b : Bool, ∀ t ∈ near b, (-1 ≤ t.2.1.1 ∧ t.2.1.1 ≤ 1) ∧ (-1 ≤ t.2.1.2.1 ∧ t.2.1.2.1 ≤ 1) ∧ (-1 ≤ t.2.1.2.2 ∧ t.2.1.2.2 ≤ 1) := by decide +kernel
+theorem in_box : ∀ k : Kind, ∀ q ∈ ends k, ((lo k).1 ≤ q.1 ∧ q.1 ≤ (hi k).1) ∧ ((lo k).2.1 ≤ q.2.1 ∧ q.2.1 ≤ (hi k).2.1) ∧ ((lo k).2.2 ≤ q.2.2 ∧ q.2.2 ≤ (hi k).2.2) := by decide +kernel
+theorem mem_run {a b x : ℤ} (h1 : a - 1 ≤ x) (h2 : x ≤ b + 1) : x ∈ run a b := by
+  simp only [run, List.mem_map, List.mem_range]
+  exact ⟨(x - a + 1).toNat, by omega, by omega⟩
+theorem raw_mem {k : Kind} {f : Pl × Pl} (h : raw k f ≠ 0) : f.1 ∈ ends k := by
+  have hs : ∃ v, (patches.getD k default).2.lookup f = some v := by
+    unfold raw at h
+    cases hl : (patches.getD k default).2.lookup f with
+    | none => rw [hl] at h; exact absurd rfl h
+    | some v => exact ⟨v, rfl⟩
+  obtain ⟨v, hv⟩ := hs
+  have key : ∀ l : List ((Pl × Pl) × ℤ), l.lookup f = some v → (f, v) ∈ l := by
+    intro l
+    induction l with
+    | nil => intro h; simp at h
+    | cons a t ih =>
+      intro h
+      obtain ⟨a1, a2⟩ := a
+      rw [List.lookup_cons] at h
+      by_cases e : f = a1
+      · subst e; simp at h; subst h; simp
+      · have : (f == a1) = false := by simpa using e
+        rw [this] at h; exact List.mem_cons_of_mem _ (ih h)
+  have hm := key _ hv
+  unfold ends
+  exact List.mem_append_right _ (List.mem_flatMap.2 ⟨(f, v), hm, by simp⟩)
+/-- **3. And at every place of the endless net.** -/
+theorem everywhere (k : Kind) (p : Pl) : rawLaw k p = 12 * want k p := by
+  by_cases hp : p ∈ box k
+  · exact checked k p hp
+  · have out : ∀ q ∈ ends k, ¬ ((-1 ≤ q.1 - p.1 ∧ q.1 - p.1 ≤ 1) ∧ (-1 ≤ q.2.1 - p.2.1 ∧ q.2.1 - p.2.1 ≤ 1) ∧ (-1 ≤ q.2.2 - p.2.2 ∧ q.2.2 - p.2.2 ≤ 1)) := by
+      intro q hq h
+      apply hp
+      obtain ⟨a, b, c⟩ := in_box k q hq
+      unfold box
+      exact List.mem_flatMap.2 ⟨p.1, mem_run (by omega) (by omega), List.mem_flatMap.2 ⟨p.2.1, mem_run (by omega) (by omega), List.mem_map.2 ⟨p.2.2, mem_run (by omega) (by omega), rfl⟩⟩⟩
+    have l0 : rawLaw k p = 0 := by
+      unfold rawLaw
+      apply List.sum_eq_zero
+      intro x hx
+      obtain ⟨t, ht, rfl⟩ := List.mem_map.1 hx
+      by_contra hne
+      have hr : raw k (p + t.2.1, p + t.2.2) ≠ 0 := fun h => hne (by rw [h, mul_zero])
+      have hn := near_is_near _ t ht
+      refine out _ (raw_mem hr) ?_
+      simp only [Prod.fst_add, Prod.snd_add, add_sub_cancel_left]
+      exact hn
+    have z : ∀ i ∈ ([0,1,2,3] : List ℤ), ind p (spot k i) = 0 := by
+      intro i hi
+      unfold ind
+      rw [if_neg]
+      rintro rfl
+      refine out (spot k i) ?_ (by simp)
+      unfold ends
+      apply List.mem_append_left
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hi ⊢
+      rcases hi with rfl | rfl | rfl | rfl <;> simp
+    rw [l0]; unfold want
+    rw [z 0 (by simp), z 1 (by simp), z 2 (by simp), z 3 (by simp)]; norm_num
+/-- an old link anywhere: its kind, and how far the net is moved (by an even old step, so that the cells fit) -/
+structure Old where
+  k : Kind
+  w : Pl
+  fits : odd w = false
+def Old.at_ (e : Old) (i : ℤ) : Pl := spot e.k i + times 3 e.w
+/-- the patch of an old link: changes of the squares of the new lengths -/
+def patch (e : Old) : Net := fun f => (raw e.k (f.1 - times 3 e.w, f.2 - times 3 e.w) : ℚ) / 2
+theorem odd_sub (p w : Pl) (h : odd w = false) : odd (p - times 3 w) = odd p := by
+  simp only [odd, times, Prod.fst_sub, Prod.snd_sub, bne_eq_false_iff_eq] at h ⊢
+  have : (p.1 - 3 * w.1 + (p.2.1 - 3 * w.2.1) + (p.2.2 - 3 * w.2.2)) % 2 = (p.1 + p.2.1 + p.2.2) % 2 := by omega
+  rw [this]
+/-- **4. Each old link mends itself.** The patch of an old link does this to the new law, at every place: - 2 at its two new places, + 2 at its two ends, nothing anywhere else. -/
+theorem mends (e : Old) (p : Pl) : law (patch e) p = 2 * ((ind p (e.at_ 0) : ℚ) + ind p (e.at_ 3)) - 2 * ((ind p (e.at_ 1) : ℚ) + ind p (e.at_ 2)) := by
+  have h := everywhere e.k (p - times 3 e.w)
+  have i : ∀ n, ind (p - times 3 e.w) (spot e.k n) = ind p (e.at_ n) := by
+    intro n; unfold ind Old.at_
+    by_cases c : p = spot e.k n + times 3 e.w
+    · rw [if_pos c, if_pos (by rw [c]; abel)]
+    · rw [if_neg c, if_neg (fun h => c (by rw [← h]; abel))]
+  have l : law (patch e) p = (rawLaw e.k (p - times 3 e.w) : ℚ) / 12 := by
+    unfold law rawLaw patch
+    rw [odd_sub p e.w e.fits, Int.cast_list_sum, List.map_map, div_eq_mul_inv, ← List.sum_map_mul_right]
+    congr 1
+    refine List.map_congr_left fun t _ => ?_
+    simp only [Function.comp, Int.cast_mul]
+    rw [show p - times 3 e.w + t.2.1 = p + t.2.1 - times 3 e.w by abel, show p - times 3 e.w + t.2.2 = p + t.2.2 - times 3 e.w by abel]
+    ring
+  rw [l, h]; unfold want; rw [i 0, i 1, i 2, i 3]; push_cast; ring
+/-- **5. The near rule meets the law.** told: the new lengths as the flat old cells tell them. Then each old link e has its bend on its three thirds: each third carries b e (its length x gap), so the new law gets b e at each end and 2 b e at each new place. Add b e times the patch of e, for each old link. What is left is 3 b e at each end: the old law itself. So the new law holds at every new place by itself, and at an old place just when the old law holds there. -/
+theorem near_rule (E : Finset Old) (b : Old → ℚ) (told : Net) (p : Pl)
+    (flat : law told p = ∑ e ∈ E, b e * (((ind p (e.at_ 0) : ℚ) + ind p (e.at_ 3)) + 2 * ((ind p (e.at_ 1) : ℚ) + ind p (e.at_ 2)))) :
+    law (told + ∑ e ∈ E, b e • patch e) p = ∑ e ∈ E, 3 * b e * ((ind p (e.at_ 0) : ℚ) + ind p (e.at_ 3)) := by
+  rw [law_add, flat, law_sum, ← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun e _ => ?_
+  rw [law_smul, mends]; ring
+/-- **6. It is near.** A patch changes only new links with both ends at most one new step from a place on its own old link. -/
+theorem one_step : ∀ k : Kind, ∀ t ∈ (patches.getD k default).2, ∀ q ∈ [t.1.1, t.1.2], ∃ i ∈ ([0,1,2,3] : List ℤ), |q.1 - (spot k i).1| ≤ 1 ∧ |q.2.1 - (spot k i).2.1| ≤ 1 ∧ |q.2.2 - (spot k i).2.2| ≤ 1 := by decide +kernel
+/-- **7. The old lengths stay.** On each old link near the patch the three thirds change by nothing in sum. -/
+theorem old_stay : ∀ k : Kind, ∀ u ∈ (run 0 1).flatMap (fun i => (run 0 1).flatMap fun j => (run 0 1).map fun l => ((i, j, l) : Pl)), ∀ d ∈ ([(1,0,0),(0,1,0),(0,0,1),(1,1,0),(1,0,1),(0,1,1),(1,-1,0),(1,0,-1),(0,1,-1)] : List Pl),
+    ((List.range 3).map fun i => raw k (times 3 u + times i d, times 3 u + times (i + 1) d)).sum = 0 := by decide +kernel
+/-- **8. The turn.** The turn of an old link goes to each of its thirds, and fresh links get none. Then at a new place the two thirds pull against each other, and nothing is left. -/
+theorem turn_met {V : Type*} [AddCommGroup V] [Module ℚ V] (c : ℚ) (n : V) : c • n + c • (-n) = 0 := by rw [smul_neg, add_neg_cancel]
+end NearRule
+#print axioms NearRule.table_is
+#print axioms NearRule.mends
+#print axioms NearRule.near_rule
+#print axioms NearRule.one_step
+#print axioms NearRule.old_stay
+#print axioms NearRule.turn_met

@@ -1,0 +1,52 @@
+/-! ## A world of links -/
+section links
+variable {X : Type*} [Fintype X] [DecidableEq X]
+/-- a set of points, as a meaning; two sets are other when they have an odd number of points in common -/
+def word (l : Finset X) : X → ZMod 2 := fun p => if p ∈ l then 1 else 0
+def meet : (X → ZMod 2) →ₗ[ZMod 2] (X → ZMod 2) →ₗ[ZMod 2] ZMod 2 := LinearMap.mk₂ (ZMod 2) (fun u v => ∑ p, u p * v p) (fun _ _ _ => by simp [add_mul, sum_add_distrib]) (fun _ _ _ => by simp [mul_sum, mul_assoc]) (fun _ _ _ => by simp [mul_add, sum_add_distrib]) (fun _ _ _ => by simp [mul_sum, mul_left_comm])
+theorem meet_word (l k : Finset X) : meet (word l) (word k) = ((l ∩ k).card : ZMod 2) := by
+  simp [meet, word, LinearMap.mk₂_apply, ← ite_and, ← mem_inter, sum_ite_mem]
+theorem odd_one (n : ℕ) (le : n ≤ 2) (h : (n : ZMod 2) = 1) : n = 1 := by
+  interval_cases n
+  · simp at h
+  · rfl
+  · exact absurd h (by decide)
+/-- what is made of links is a link -/
+theorem made_link {S : Type*} (μ : S → Finset X) (two : ∀ s, (μ s).card = 2) (v : X → ZMod 2) (h : Made meet (fun s => word (μ s)) v) : ∃ l : Finset X, l.card = 2 ∧ v = word l := by
+  induction h with
+  | start s => exact ⟨μ s, two s, rfl⟩
+  | act u v _ _ o ihu ihv =>
+    obtain ⟨l, hl, rfl⟩ := ihu; obtain ⟨k, hk, rfl⟩ := ihv
+    rw [meet_word] at o
+    have c := odd_one _ ((card_le_card inter_subset_left).trans hl.le) o
+    refine ⟨symmDiff l k, ?_, ?_⟩
+    · have a := card_sdiff_add_card_inter l k; have b := card_sdiff_add_card_inter k l
+      rw [inter_comm k l] at b
+      rw [symmDiff_def, sup_eq_union, card_union_of_disjoint disjoint_sdiff_sdiff]; omega
+    · ext p; by_cases hp : p ∈ l <;> by_cases hq : p ∈ k <;> simp [word, mem_symmDiff, hp, hq]; rfl
+/-- **12. In a world of links no record can be read and still be there.** Start: any links, as many as you like. Make what you like. Three made things, silent to each other, no two the same, never share an open answer. -/
+theorem links_keep_no_record {S : Type*} (μ : S → Finset X) (two : ∀ s, (μ s).card = 2) (a : Fin 3 → X → ZMod 2) (am : ∀ i, Made meet (fun s => word (μ s)) (a i)) (ne : ∀ i j, i ≠ j → a i ≠ a j) (sil : ∀ i j, i ≠ j → meet (a i) (a j) = 0) (k : Fin 3) : ¬ Shared meet (fun s => word (μ s)) a k := fun h => by
+  obtain ⟨c, hc, o⟩ := sharers_meet_one meet (fun s => word (μ s)) a k h
+  obtain ⟨l, hl, rfl⟩ := made_link μ two c hc
+  choose e he using fun i => made_link μ two (a i) (am i)
+  have one : ∀ i, (l ∩ e i).card = 1 := fun i => by
+    have := o i; rw [(he i).2, meet_word] at this
+    exact odd_one _ ((card_le_card inter_subset_left).trans hl.le) this
+  have apart : ∀ i j, i ≠ j → Disjoint (e i) (e j) := fun i j ij => by
+    have z := sil i j ij; rw [(he i).2, (he j).2, meet_word] at z
+    have le : (e i ∩ e j).card ≤ 2 := (card_le_card inter_subset_left).trans (he i).1.le
+    have cases : (e i ∩ e j).card = 0 ∨ (e i ∩ e j).card = 2 := by
+      interval_cases h : (e i ∩ e j).card
+      · exact .inl rfl
+      · simp at z
+      · exact .inr rfl
+    rcases cases with q | q
+    · exact disjoint_iff_inter_eq_empty.2 (card_eq_zero.1 q)
+    · exfalso; refine ne i j ij ?_
+      have e1 : e i ∩ e j = e i := eq_of_subset_of_card_le inter_subset_left (by rw [q, (he i).1])
+      have e2 : e i ∩ e j = e j := eq_of_subset_of_card_le inter_subset_right (by rw [q, (he j).1])
+      rw [(he i).2, (he j).2, ← e1, e2]
+  have := links_two l hl e apart one
+  simp at this
+end links
+end Answer

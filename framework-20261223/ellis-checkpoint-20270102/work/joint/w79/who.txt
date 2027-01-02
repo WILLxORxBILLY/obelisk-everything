@@ -1,0 +1,101 @@
+/- Who must know what? All near rules in which each new length goes only by a chosen set of old lengths.
+   who.bin WHAT [OUT] : the new net is cut from the old one in three. Unknown: how much each new square goes by each old square j in the set of f. Asked, for every old net that meets the old law: the new law at every place, and the three thirds make up the old length.
+   If there is such a rule, there is one that treats all turns and mirrors of the net alike (take the mean). So only such rules are looked for. Whole numbers modulo 2^61 - 1.
+   WHAT = 0: the lengths of the smallest old thing that f lies in (link, face or cell). 1: the lengths of all old cells that f lies in. 2: all lengths at the old places of that smallest thing. 3: the lengths of all old cells that an end of f lies in. 4: 0 for thirds of old links, 1 for the others. 5: 2 for thirds of old links, 0 for the others. 6: 2 for thirds, 1 for the others -/
+def pm : Nat := 2305843009213693951
+partial def powm (b e : Nat) : Nat := if e == 0 then 1 else let h := powm (b*b % pm) (e/2); if e % 2 == 1 then h*b % pm else h
+def toM (x : Rat) : Nat := (((x.num % (pm : Int)).toNat) * powm (x.den % pm) (pm-2)) % pm
+partial def back (x : Nat) : Rat := go (pm : Int) (x : Int) 0 1
+where go (r0 r1 t0 t1 : Int) : Rat := if r1.natAbs < 1073741824 then mkRat (if t1 < 0 then -r1 else r1) t1.natAbs else let q := r0 / r1; go r1 (r0 - q*r1) t1 (t0 - q*t1)
+def neg (p : P) : P := (-p.1, -p.2.1, -p.2.2)
+def ops : Array (P → P) := Id.run do
+  let perms : Array (P → P) := #[fun p => p, fun p => (p.2.1, p.1, p.2.2), fun p => (p.1, p.2.2, p.2.1), fun p => (p.2.2, p.2.1, p.1), fun p => (p.2.1, p.2.2, p.1), fun p => (p.2.2, p.1, p.2.1)]
+  let mut o : Array (P → P) := #[]; for a in [(1:Int),-1] do for b in [(1:Int),-1] do for c in [(1:Int),-1] do for q in perms do o := o.push fun p => let r := q p; (a*r.1, b*r.2.1, c*r.2.2)
+  return o
+/-- the even old step that brings p home -/
+def home (p : P) : P := let c := p.2.2.fdiv 3; let b := p.2.1.fdiv 3; let a := p.1.fdiv 3; let a := if (a+b+c) % 2 == 0 then a else a-1; (3*a, 3*b, 3*c)
+def lpt (a b : P) : Bool := lt a b
+def leL (a b : List P) : Bool := match a, b with | [], _ => true | _, [] => false | x :: r, y :: s => if x == y then leL r s else lt x y
+/-- the same for all turns, mirrors and even old steps: first the link or place, then the other -/
+def canon (f : List P) (x : List P) : List P := Id.run do
+  let mut best : List P := []; let so := fun (l : List P) => (l.toArray.qsort lt).toList
+  for o in ops do
+    let g := so (f.map o); let t := home g.head!; let k := (g.map (sub · t)) ++ so (x.map fun p => sub (o p) t); if best.isEmpty || !leL best k then best := k
+  return best
+def det3 (a b c : P) : Int := a.1*(b.2.1*c.2.2 - b.2.2*c.2.1) - a.2.1*(b.1*c.2.2 - b.2.2*c.1) + a.2.2*(b.1*c.2.1 - b.2.1*c.1)
+/-- twice the point, as parts of the corners of the old cell -/
+def parts (a : Array P) (p2 : P) : Array Int := let e1 := sub a[1]! a[0]!; let e2 := sub a[2]! a[0]!; let e3 := sub a[3]! a[0]!; let v := sub p2 (scale 2 a[0]!); let D := det3 e1 e2 e3; let s := if D < 0 then -1 else 1
+  let w1 := det3 v e2 e3; let w2 := det3 e1 v e3; let w3 := det3 e1 e2 v; #[s*(2*D - w1 - w2 - w3), s*w1, s*w2, s*w3]
+def olds (q : P) : List (Array P) := let o := fdiv3 q; (List.range 3).flatMap fun i => (List.range 3).flatMap fun j => (List.range 3).flatMap fun k => (cells (add o (Int.ofNat i - 1, Int.ofNat j - 1, Int.ofNat k - 1))).map fun c => c.map (scale 3 ·)
+def edges (c : List P) : List L := (c.flatMap fun a => (c.filter fun b => lt a b).map fun b => (a, b))
+def isOld (l : L) : Bool := let d := sub l.2 l.1; let n := dot d d; n == 9 || (n == 18 && even l.1)
+/-- all old links at an old place -/
+def atPlace (v : P) : List L := ((List.range 27).map fun n => (Int.ofNat (n/9) - 1, Int.ofNat (n/3%3) - 1, Int.ofNat (n%3) - 1)).filterMap fun (d : P) => let l := link v (add v (scale 3 d)); if isOld l then some l else none
+def dedup {A : Type} [BEq A] (l : List A) : List A := l.foldl (fun m x => if m.contains x then m else m ++ [x]) []
+def holds (f : L) : List (Array P) := (olds f.1).filter fun c => (parts c (scale 2 f.1)).all (· ≥ 0) && (parts c (scale 2 f.2)).all (· ≥ 0)
+def carrier (f : L) : List P := match holds f with | c :: _ => ((parts c (add f.1 f.2)).zip c).toList.filterMap fun (w, v) => if w > 0 then some v else none | [] => []
+def data (what : Nat) (f : L) : List L :=
+  let c := carrier f; let d0 := fun (_ : Unit) => edges c; let d1 := fun (_ : Unit) => dedup ((holds f).flatMap fun c => edges c.toList); let d2 := fun (_ : Unit) => dedup (c.flatMap atPlace)
+  match what with
+  | 0 => d0 () | 1 => d1 () | 2 => d2 ()
+  | 3 => dedup ((olds f.1).flatMap fun c => if (parts c (scale 2 f.1)).all (· ≥ 0) || (parts c (scale 2 f.2)).all (· ≥ 0) then edges c.toList else [])
+  | 4 => if c.length == 2 then d0 () else d1 ()
+  | 5 => if c.length == 2 then d2 () else d0 ()
+  | _ => if c.length == 2 then d2 () else d1 ()
+/-- what each link near p does to the law at p; u = the size of a cube -/
+def star (u : Int) (p : P) : List (L × Rat) := Id.run do
+  let mut m : Std.HashMap L Rat := {}; let q := fdiv3 p; let p0 := if u == 3 then q else p
+  for i in [0:2] do for j in [0:2] do for k in [0:2] do for c in cells (sub p0 (Int.ofNat i, Int.ofNat j, Int.ofNat k)) do if c.contains p0 then
+    let t := table c; let id := prs.map fun (i, j) => link (scale u c[i]!) (scale u c[j]!)
+    for e in [0:6] do let (a, b) := id[e]!; if a == p || b == p then for f in [0:6] do { let x := t[e*6+f]! / (u : Rat); m := m.insert id[f]! ((m.get? id[f]!).getD 0 + x) }
+  return m.toList.filter fun (_, x) => x.num != 0
+def main (args : List String) : IO Unit := do
+  let what := args[0]!.toNat!
+  -- the places, one of each sort
+  let mut sorts : List (List P) := []; let mut reps : List P := []
+  for i in [0:6] do for j in [0:3] do for k in [0:3] do let p : P := (Int.ofNat i, Int.ofNat j, Int.ofNat k); let c := canon [p] []; if !sorts.contains c then sorts := c :: sorts; reps := p :: reps
+  let mut un : Std.HashMap (List P) Nat := {}; let mut names : Array (List P) := #[]; let mut eq : Array (Std.HashMap Nat Rat × Rat) := #[]; let mut laws := 0; let mut most := 0
+  for p in reps.reverse do
+    let mut rows : Std.HashMap (List P) Nat := {}; let mut my : Array (Std.HashMap Nat Rat × Rat) := #[]
+    for (f, x) in star 1 p do
+      let d := data what f; most := max most d.length
+      for j in d do
+        let k := canon [f.1, f.2] [j.1, j.2]; let u := (un.get? k).getD names.size; if u == names.size then un := un.insert k u; names := names.push k
+        let r := canon [p] [j.1, j.2]; let n := (rows.get? r).getD my.size; if n == my.size then rows := rows.insert r n; my := my.push ({}, 0)
+        my := my.modify n fun (h, b) => (h.insert u ((h.get? u).getD 0 + x), b)
+    -- what the old law lets go: any sum of the old laws near by
+    for i in [0:5] do for j in [0:5] do for k in [0:5] do
+      let v : P := scale 3 (add (fdiv3 p) (Int.ofNat i - 2, Int.ofNat j - 2, Int.ofNat k - 2)); let key := ((9999,0,0) : P) :: canon [p] [v]
+      let st := star 3 v
+      -- only if it has to do with what is there
+      if st.any fun (j, _) => rows.contains (canon [p] [j.1, j.2]) then
+        let u := (un.get? key).getD names.size; if u == names.size then un := un.insert key u; names := names.push key; laws := laws + 1
+        for (j, x) in st do
+          let r := canon [p] [j.1, j.2]; let n := (rows.get? r).getD my.size; if n == my.size then rows := rows.insert r n; my := my.push ({}, 0)
+          my := my.modify n fun (h, b) => (h.insert u ((h.get? u).getD 0 + x), b)
+    eq := eq ++ my
+  let lawEq := eq.size
+  -- the thirds make up the old link: the squares of the three thirds change in sum by 1/3 of the old one
+  for (e, n0) in ([((3,0,0), 0), ((3,3,0), 0)] : List (P × Nat)) do
+    let _ := n0; let E : L := link (0,0,0) e; let d : P := fdiv3 e; let mut rows : Std.HashMap (List P) Nat := {}; let mut my : Array (Std.HashMap Nat Rat × Rat) := #[]
+    for s in [0,1,2] do let f := link (scale s d) (scale (s+1) d); for j in data what f do
+      let k := canon [f.1, f.2] [j.1, j.2]; let u := (un.get? k).getD names.size; if u == names.size then un := un.insert k u; names := names.push k
+      let r := canon [E.1, E.2] [j.1, j.2]; let n := (rows.get? r).getD my.size; if n == my.size then rows := rows.insert r n; my := my.push ({}, if j == E then 1/3 else 0)
+      my := my.modify n fun (h, b) => (h.insert u ((h.get? u).getD 0 + 1), b)
+    eq := eq ++ my
+  let C := names.size
+  -- elimination
+  let mut R : Array (Array Nat) := eq.map fun (h, b) => Id.run do { let mut a := Array.mkArray (C+1) 0; for (u, x) in h.toList do { a := a.set! u (toM x) }; return a.set! C (toM b) }
+  let mut piv : Array (Nat × Nat) := #[]; let mut row := 0
+  for c in [0:C] do
+    match (List.range (R.size - row)).find? fun i => (R[row+i]!)[c]! != 0 with
+    | none => pure ()
+    | some i =>
+      let a := R[row+i]!; let b := R[row]!; R := (R.set! (row+i) b).set! row #[]; let inv := powm a[c]! (pm-2); let a := a.map fun x => x * inv % pm; 
+      for r in [0:R.size] do if r != row then let z := (R[r]!)[c]!; if z != 0 then { let q := pm - z; let old := R[r]!; R := R.set! r #[]; let mut w := old; for k in [c:C+1] do { if a[k]! != 0 then w := w.set! k ((w[k]! + q * a[k]!) % pm) }; R := R.set! r w }
+      R := R.set! row a; piv := piv.push (row, c); row := row + 1
+  let bad := ((List.range (R.size - row)).filter fun i => (R[row+i]!)[C]! != 0).length
+  IO.println s!"what {what}: {reps.length} sorts of places; each new length may go by at most {most} old ones; {C - laws} numbers to choose, {laws} ways to use the old law, {lawEq} + {eq.size - lawEq} conditions; independent {piv.size}, left open {C - piv.size}: {if bad == 0 then "THERE IS such a rule" else "no such rule"}"
+  if bad == 0 && args.length > 1 then
+    let mut s := ""; for (r, c) in piv do let x := back (R[r]!)[C]!; let k := names[c]!; if x.num != 0 && k.head! != (9999,0,0) then s := s ++ String.join (k.map fun p => s!"{p.1} {p.2.1} {p.2.2} ") ++ s!"{x.num} {x.den}\n"
+    IO.FS.writeFile args[1]! s

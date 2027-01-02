@@ -1,0 +1,7 @@
+/-- **4b. No ring of a closed family turns alone.** (Lincoln's question.) If the family closes up, and in two picks all its other rings have the same sign, then so has this one. -/
+theorem not_alone {ι : Type*} [DecidableEq ι] (F : Finset ι) (A : ι → Finset S) (closed : ∀ x, Even (F.filter fun i => x ∈ A i).card) (i : ι) (hi : i ∈ F) (s t : S → Bool) (others : ∀ k ∈ F, k ≠ i → sign (A k) s = sign (A k) t) : sign (A i) s = sign (A i) t := by
+  have a := closed_is_plus F A s closed; have b := closed_is_plus F A t closed
+  rw [← mul_prod_erase F _ hi] at a b
+  rw [prod_congr rfl fun k hk => others k (mem_erase.1 hk).2 (mem_erase.1 hk).1] at a
+  have n : ∏ k ∈ F.erase i, sign (A k) t ≠ 0 := fun h => by rw [h, mul_zero] at b; exact zero_ne_one b
+  exact mul_right_cancel₀ n (a.trans b.symm)

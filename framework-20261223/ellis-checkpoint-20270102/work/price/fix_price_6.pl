@@ -1,0 +1,3 @@
+# Turns PRICE.md (ba51be50) into the next one: perl -0pi fix_price_6.pl PRICE.md
+s{By the grounding rule it stays out until something needs it\. \*\*Nature does\*\* \|}{By the grounding rule it stays out until something needs it. **Nature does.** And if space is closed, "no step is the last" does too (`LOSS.md`, 56) |};
+s{\*\*open\.\*\* The rule goes on past the edge, but it ends after a finite count of ticks, as Einstein's law does \(`EDGE\.md`\)\. Items are kept, so there it is not the whole of it \|}{nobody can see it. The rule goes on past the edge, and it ends after a finite count of ticks, as Einstein's law does (`EDGE.md`). That breaks no decision (`LOSS.md`, 56) |};

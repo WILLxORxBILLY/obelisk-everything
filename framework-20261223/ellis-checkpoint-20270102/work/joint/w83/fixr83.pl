@@ -1,0 +1,2 @@
+s/The framework session found 7 % by its own count\./The framework session found 7.2, 15.3 and 22.8 % at depths 3, 4 and 5 by its own draws. I find 7.1, 14.6 and 22.3 %./ or die 1;
+s/So "nearly always only one" is right by layers, and not right by number\./So "nearly always only one" is right by layers, and not right by number. And the share does not level off, and does not go to 1. What stands in the upper layers has no twin there, and that part carries the bend./ or die 2;

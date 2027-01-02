@@ -1,0 +1,93 @@
+# G36. The least world in which facts tell all places apart: a cube. Three cells: a with b, c with d, e with f.
+# Seven places as things, seen from the eighth: 1 = a, 2 = b, 3 = a b c, 4 = a b d, 5 = a b c d e, 6 = a b c d f, 7 = a b c d e f.
+# Three facts: x = b c f, y = a c e, z = c. 1 to 3: they are silent to each other, so all three can be sure at once.
+# 4 to 24: what the facts say of the places 1 to 7. Each place has its own answer, its number in twos. Nothing is said of the eighth.
+# 25 to 27: the link of 1 and 3 crosses y and no other. 28 to 30: the link of 5 and 7 crosses y as well, and no other.
+# 31: and the two links together are the fact x. So they are one direction at two places, up to what is sure.
+# 32 to 34: the link of 1 and 6 crosses all three.
+# 35: it is not so that the link of 1 and 3 crosses x. 36: it is not so that x and y are other.
+model Three {
+  port [a, b, c, d, e, f]
+  compare = [[0,1,0,0,0,0], [1,0,0,0,0,0], [0,0,0,1,0,0], [0,0,1,0,0,0], [0,0,0,0,0,1], [0,0,0,0,1,0]]
+}
+case ca = [a]
+case cb = [b]
+case cc = [c]
+case cd = [d]
+case ce = [e]
+case cf = [f]
+case all = [a, b, c, d, e, f]
+read one = [0]
+read none = [0, 0, 0, 0, 0, 0]
+read q1 = other(other(compare(other(other(b, c), f), ca), compare(other(other(b, c), f), cc)), compare(other(other(b, c), f), ce))
+prove force(one, 0, q1, 0)
+read q2 = compare(other(other(b, c), f), cc)
+prove force(one, 0, q2, 0)
+read q3 = compare(other(other(a, c), e), cc)
+prove force(one, 0, q3, 0)
+read q4 = other(compare(other(other(b, c), f), ca), [1])
+prove force(one, 0, q4, 0)
+read q5 = compare(other(other(a, c), e), ca)
+prove force(one, 0, q5, 0)
+read q6 = compare(c, ca)
+prove force(one, 0, q6, 0)
+read q7 = compare(other(other(b, c), f), cb)
+prove force(one, 0, q7, 0)
+read q8 = other(compare(other(other(a, c), e), cb), [1])
+prove force(one, 0, q8, 0)
+read q9 = compare(c, cb)
+prove force(one, 0, q9, 0)
+read q10 = other(other(other(compare(other(other(b, c), f), ca), compare(other(other(b, c), f), cb)), compare(other(other(b, c), f), cc)), [1])
+prove force(one, 0, q10, 0)
+read q11 = other(other(other(compare(other(other(a, c), e), ca), compare(other(other(a, c), e), cb)), compare(other(other(a, c), e), cc)), [1])
+prove force(one, 0, q11, 0)
+read q12 = other(other(compare(c, ca), compare(c, cb)), compare(c, cc))
+prove force(one, 0, q12, 0)
+read q13 = other(other(compare(other(other(b, c), f), ca), compare(other(other(b, c), f), cb)), compare(other(other(b, c), f), cd))
+prove force(one, 0, q13, 0)
+read q14 = other(other(compare(other(other(a, c), e), ca), compare(other(other(a, c), e), cb)), compare(other(other(a, c), e), cd))
+prove force(one, 0, q14, 0)
+read q15 = other(other(other(compare(c, ca), compare(c, cb)), compare(c, cd)), [1])
+prove force(one, 0, q15, 0)
+read q16 = other(other(other(other(other(compare(other(other(b, c), f), ca), compare(other(other(b, c), f), cb)), compare(other(other(b, c), f), cc)), compare(other(other(b, c), f), cd)), compare(other(other(b, c), f), ce)), [1])
+prove force(one, 0, q16, 0)
+read q17 = other(other(other(other(compare(other(other(a, c), e), ca), compare(other(other(a, c), e), cb)), compare(other(other(a, c), e), cc)), compare(other(other(a, c), e), cd)), compare(other(other(a, c), e), ce))
+prove force(one, 0, q17, 0)
+read q18 = other(other(other(other(other(compare(c, ca), compare(c, cb)), compare(c, cc)), compare(c, cd)), compare(c, ce)), [1])
+prove force(one, 0, q18, 0)
+read q19 = other(other(other(other(compare(other(other(b, c), f), ca), compare(other(other(b, c), f), cb)), compare(other(other(b, c), f), cc)), compare(other(other(b, c), f), cd)), compare(other(other(b, c), f), cf))
+prove force(one, 0, q19, 0)
+read q20 = other(other(other(other(other(compare(other(other(a, c), e), ca), compare(other(other(a, c), e), cb)), compare(other(other(a, c), e), cc)), compare(other(other(a, c), e), cd)), compare(other(other(a, c), e), cf)), [1])
+prove force(one, 0, q20, 0)
+read q21 = other(other(other(other(other(compare(c, ca), compare(c, cb)), compare(c, cc)), compare(c, cd)), compare(c, cf)), [1])
+prove force(one, 0, q21, 0)
+read q22 = other(other(other(other(other(other(compare(other(other(b, c), f), ca), compare(other(other(b, c), f), cb)), compare(other(other(b, c), f), cc)), compare(other(other(b, c), f), cd)), compare(other(other(b, c), f), ce)), compare(other(other(b, c), f), cf)), [1])
+prove force(one, 0, q22, 0)
+read q23 = other(other(other(other(other(other(compare(other(other(a, c), e), ca), compare(other(other(a, c), e), cb)), compare(other(other(a, c), e), cc)), compare(other(other(a, c), e), cd)), compare(other(other(a, c), e), ce)), compare(other(other(a, c), e), cf)), [1])
+prove force(one, 0, q23, 0)
+read q24 = other(other(other(other(other(other(compare(c, ca), compare(c, cb)), compare(c, cc)), compare(c, cd)), compare(c, ce)), compare(c, cf)), [1])
+prove force(one, 0, q24, 0)
+read q25 = other(other(compare(other(a, other(other(a, b), c)), cb), compare(other(a, other(other(a, b), c)), cc)), compare(other(a, other(other(a, b), c)), cf))
+prove force(one, 0, q25, 0)
+read q26 = other(other(other(compare(other(a, other(other(a, b), c)), ca), compare(other(a, other(other(a, b), c)), cc)), compare(other(a, other(other(a, b), c)), ce)), [1])
+prove force(one, 0, q26, 0)
+read q27 = compare(other(a, other(other(a, b), c)), cc)
+prove force(one, 0, q27, 0)
+read q28 = other(other(compare(other(other(other(other(other(a, b), c), d), e), other(other(other(other(other(a, b), c), d), e), f)), cb), compare(other(other(other(other(other(a, b), c), d), e), other(other(other(other(other(a, b), c), d), e), f)), cc)), compare(other(other(other(other(other(a, b), c), d), e), other(other(other(other(other(a, b), c), d), e), f)), cf))
+prove force(one, 0, q28, 0)
+read q29 = other(other(other(compare(other(other(other(other(other(a, b), c), d), e), other(other(other(other(other(a, b), c), d), e), f)), ca), compare(other(other(other(other(other(a, b), c), d), e), other(other(other(other(other(a, b), c), d), e), f)), cc)), compare(other(other(other(other(other(a, b), c), d), e), other(other(other(other(other(a, b), c), d), e), f)), ce)), [1])
+prove force(one, 0, q29, 0)
+read q30 = compare(other(other(other(other(other(a, b), c), d), e), other(other(other(other(other(a, b), c), d), e), f)), cc)
+prove force(one, 0, q30, 0)
+read q31 = compare(other(other(other(a, other(other(a, b), c)), other(other(other(other(other(a, b), c), d), e), other(other(other(other(other(a, b), c), d), e), f))), other(other(b, c), f)), all)
+prove force(none, 0, q31, 0)
+read q32 = other(other(other(compare(other(a, other(other(other(other(a, b), c), d), f)), cb), compare(other(a, other(other(other(other(a, b), c), d), f)), cc)), compare(other(a, other(other(other(other(a, b), c), d), f)), cf)), [1])
+prove force(one, 0, q32, 0)
+read q33 = other(other(other(compare(other(a, other(other(other(other(a, b), c), d), f)), ca), compare(other(a, other(other(other(other(a, b), c), d), f)), cc)), compare(other(a, other(other(other(other(a, b), c), d), f)), ce)), [1])
+prove force(one, 0, q33, 0)
+read q34 = other(compare(other(a, other(other(other(other(a, b), c), d), f)), cc), [1])
+prove force(one, 0, q34, 0)
+read q35 = other(other(other(compare(other(a, other(other(a, b), c)), cb), compare(other(a, other(other(a, b), c)), cc)), compare(other(a, other(other(a, b), c)), cf)), [1])
+refute force(one, 0, q35, 0)
+read q36 = other(other(other(compare(other(other(b, c), f), ca), compare(other(other(b, c), f), cc)), compare(other(other(b, c), f), ce)), [1])
+prove force(one, 0, q36, 0)

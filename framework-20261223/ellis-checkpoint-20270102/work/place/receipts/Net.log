@@ -1,0 +1,31 @@
+Net.lean:19:0: warning: automatically included section variable(s) unused in theorem 'Net.places_together':
+  [Fintype P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype P] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Net.lean:22:0: warning: automatically included section variable(s) unused in theorem 'Net.path_undoes_its_ends':
+  [Fintype P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype P] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Net.lean:31:0: warning: automatically included section variable(s) unused in theorem 'Net.all_places_together':
+  [Fintype E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Net.lean:33:0: warning: automatically included section variable(s) unused in theorem 'Net.odd_places_come_in_twos':
+  [Fintype E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Net.lean:44:0: warning: automatically included section variable(s) unused in theorem 'Net.places_and_loops_independent':
+  [Fintype E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'Net.loops_leave_places_alone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Net.loop_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Net.odd_places_come_in_twos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Net.a_path_has_even_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Net.places_and_loops_independent' depends on axioms: [propext, Quot.sound]
+exit 0 5s

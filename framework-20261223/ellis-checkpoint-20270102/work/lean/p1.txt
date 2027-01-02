@@ -1,0 +1,15 @@
+
+/-! ## 1. Inside one place. The held translation is u = the first axis (L k u = R k u for every k). -/
+def u : Fin 4 → K := ![1,0,0,0]
+/-- the four meanings of one witness, as words: neither, and its three acts -/
+def meaning : Fin 4 → M K := ![1, L0, L1, L2]
+/-- **1. The four directions are the four meanings of one witness, done to what is held.** Neither gives u itself. -/
+theorem directions_are_meanings (k : Fin 4) : meaning k *ᵥ (u : Fin 4 → K) = Pi.single k 1 := by
+  fin_cases k <;> ext i <;> fin_cases i <;>
+    simp [meaning, u, L0, L1, L2, Matrix.mulVec, dotProduct, Fin.sum_univ_four, Pi.single, Function.update, Matrix.one_apply]
+/-- the joint quarter turns of the two witnesses that leave the held translation alone; T k = (1 + L k)(1 - R k)/2 -/
+def T0 : M K := !![1,0,0,0; 0,1,0,0; 0,0,0,-1; 0,0,1,0]
+def T1 : M K := !![1,0,0,0; 0,0,0,1; 0,0,1,0; 0,-1,0,0]
+def T2 : M K := !![1,0,0,0; 0,0,-1,0; 0,1,0,0; 0,0,0,1]
+theorem turns_are_joint : (2 : K) • T0 = (1 + L0) * (1 + -(R0 : M K)) ∧ (2 : K) • T1 = (1 + L1) * (1 + -(R1 : M K)) ∧ (2 : K) • T2 = (1 + L2) * (1 + -(R2 : M K)) := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp only [T0, T1, T2, L0, L1, L2, R0, R1, R2, one4, neg4, add4, mul4, smul4] <;> norm_num

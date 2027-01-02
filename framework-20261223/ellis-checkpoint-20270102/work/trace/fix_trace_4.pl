@@ -1,0 +1,3 @@
+# Turns TRACE.md (f534c1c4) into the next one: perl -0pi fix_trace_4.pl TRACE.md
+s{It does, exactly, on the plain net, for both shapes and for a tick of any length \(`WAVES\.md`, 66\)\.}{It does, exactly, on the plain net with right angles, for both shapes and for a tick of any length (`WAVES.md`, 66). On leaning boxes the two shapes part, and one can be faster than the long waves. So all numbers here are for boxes with right angles, and the law does not say that they have them.};
+s{Others have said the like of other nets\.}{Others have said the like of other nets, and J. Washburn and E. Allahyarov (arXiv 2612.04408, Dec 2026) of this one with leaning boxes.};

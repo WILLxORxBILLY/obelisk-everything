@@ -1,0 +1,3 @@
+# Turns PRICE.md (3527c9ae) into the next one: perl -0pi fix_price_3.pl PRICE.md
+s{\*\*Where each thing is\.\*\* Each thing is at a place, from tick to tick \(51\)}{**Where each thing is, once.** Each thing is at a place (51). Only the start must say where, and how fast it goes. From there on it follows (`MOVE.md`, 53)};
+s{(\| Light from far away arrives stretched \(47\) \| fits \|\n)}{$1| Things go straight on, and fall near matter, by Newton's law (53) | fits |\n| The orbit of Mercury (53) | **open.** With F as it stands it fails: 50 seconds in a century, and nature has 43. The next power of F decides |\n};

@@ -1,0 +1,63 @@
+Once.lean:137:65: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  y * y
+R : Type u_1
+inst✝¹ : Ring R
+inst✝ : Algebra ℝ R
+x y z : R
+x2 : x * x = -1
+y2 : y * y = -1
+z2 : z * z = -1
+xy : x * y = z
+yz : y * z = x
+zx : z * x = y
+yx : y * x = -z
+zy : z * y = -x
+xz : x * z = -y
+⊢ 1 * 1 + 1 * y + y * (1 + y) = y + y
+Once.lean:138:77: error: unsolved goals
+R : Type u_1
+inst✝¹ : Ring R
+inst✝ : Algebra ℝ R
+x y z : R
+x2 : x * x = -1
+y2 : y * y = -1
+z2 : z * z = -1
+xy : x * y = z
+yz : y * z = x
+zx : z * x = y
+yx : y * x = -z
+zy : z * y = -x
+xz : x * z = -y
+a : (1 + y) * (1 + y) = y + y
+⊢ -2 • 1 + (2 • x + (2 • y + 2 • z)) = 2 • x + (2 • y + (2 • z + -1 • 2))
+Once.lean:142:2: error: unsolved goals
+case right
+R : Type u_1
+inst✝¹ : Ring R
+inst✝ : Algebra ℝ R
+x y z : R
+x2 : x * x = -1
+y2 : y * y = -1
+z2 : z * z = -1
+xy : x * y = z
+yz : y * z = x
+zx : z * x = y
+yx : y * x = -z
+zy : z * y = -x
+xz : x * z = -y
+a : (1 + y) * (1 + y) = y + y
+b : (1 + x + y + z) * (1 + x + y + z) = -2 + 2 * x + 2 * y + 2 * z
+⊢ -1 • 2 + -6 • 1 = -1 • 8
+'Once.one_act_or_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Once.three_close_by_themselves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Once.only_three_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Once.nothing_picks_the_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Once.as_many_turns_as_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Once.a_sure_step_turns_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Once.an_open_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Once.one_act_is_each_way_once' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Once.a_round_of_any_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Once.a_round_in_one_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Once.each_way_counts_once' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Once.once_round_is_a_minus' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+exit 1

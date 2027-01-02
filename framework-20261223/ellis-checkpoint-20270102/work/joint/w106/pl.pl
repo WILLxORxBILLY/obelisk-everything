@@ -1,0 +1,1 @@
+s/with two or more directions every step is a step again only for threes that close,`, \{ size: 12 \}\) \+ T\(24, 316, 'and only if each way counts just once\.'/with two or more directions every step is a step again`, { size: 12 }) + T(24, 316, 'only for threes that close, and only if each way counts just once.'/ or die 1;

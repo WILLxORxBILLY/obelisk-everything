@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Both twins in one past?</title>
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#191919;--soft:#666;--grid:#e4e4e4;--s1:#257de0;--s2:#f47230;--r0:255,255,255;--r1:37,125,224}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#191919;--ink:#efefef;--soft:#9c9c9c;--grid:#333;--s1:#338ced;--s2:#e76624;--r0:25,25,25;--r1:51,140,237}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:860px;margin:0 auto;padding:32px 20px 64px;overflow-x:clip}h1{font-size:26px;line-height:1.25;margin:0 0 8px}h2{font-size:19px;margin:44px 0 4px}p{margin:8px 0;max-width:68ch}.soft{color:var(--soft);font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;margin:12px 0}label{font-size:14px;color:var(--soft);display:grid;gap:4px}select,button{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--grid);border-radius:6px;padding:6px 12px;min-height:40px;max-width:100%}button{cursor:pointer}button[aria-pressed=true]{border-color:var(--s2);box-shadow:inset 0 0 0 1px var(--s2)}
+.verdict{font-weight:600;min-height:3em}figure{margin:0}svg{width:100%;height:auto;display:block}svg text{font-size:12px;fill:var(--ink)}svg .s{fill:var(--soft)}.c{cursor:pointer}.c:focus{outline:none}.c:focus rect,.c:hover rect{stroke:var(--ink);stroke-width:2}
+.key{display:flex;align-items:center;gap:8px;font-size:14px;margin:6px 0}.key i{width:120px;height:12px;border:1px solid var(--grid);border-radius:3px;background:linear-gradient(90deg,rgb(var(--r0)),rgb(var(--r1)))}table{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}td,th{padding:6px 12px 6px 0;border-bottom:1px solid var(--grid);text-align:left}.scroll{overflow-x:auto}summary{cursor:pointer;margin:12px 0;font-size:14px}
+</style></head><body><main>
+<h1>Both twins in one past?</h1>
+<p>When p and q are compared, two things are made: p acting on q, and q acting on p. They are twins. All that gets made has both. But what of one thing, and only what is in its own past?</p>
+<h2>1. Look down into a past</h2><p class="soft">Each column is a thing of some depth. Going down goes back into its past. The bluer a cell, the more of the made things there have their twin in the same past. Touch or point at a cell.</p>
+<div class="row"><label>Start things<select id="f"><option value="1">two linked pairs, five start things</option><option value="0">one pair</option></select></label></div>
+<p class="verdict" id="say"></p><div class="key"><span>none</span><i></i><span>all</span></div><figure id="p"></figure>
+<details><summary>The same as a table (in %)</summary><div class="scroll" id="t"></div></details>
+<h2>2. Change a twin deep down</h2><p>Four made things stand in one past. Each is one of two twins, and the other twin would have done as well. Change one, and it is another thing, made just as surely. So among all things with the same meanings at these places, every choice is had equally often.</p>
+<div class="row" id="b"></div><p class="verdict" id="ring"></p>
+<h2>3. Many rings, from one deep past</h2><p>A bend was counted as a sum of ring signs. Say that of two gaps only this is told: the first plus twice the second. The least squares then put 0.2 of that on the first gap. Do the rings of a deep past do that?</p>
+<div class="scroll"><table id="m"></table></div><p class="soft">Only if each ring lies inside one nearer thing. If rings are mixed freely from all over the past, they are tied to each other, and more depth does not help.</p>
+</main><script>
+const D=/*DATA*/0,M=/*MANY*/0;
+const $=i=>document.getElementById(i),css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();let at=[10,7],tw=[0,0,0,0];
+const mix=x=>{const a=css('--r0').split(',').map(Number),b=css('--r1').split(',').map(Number);return`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*x)).join(',')})`};
+function say(){const d=D[+$('f').value],c=d[at[0]-1];if(!c||at[1]>=c.by.length)at=[10,7];const v=d[at[0]-1].by[at[1]];$('say').textContent=`A thing of depth ${at[0]}, ${at[1]===0?'itself':at[1]+(at[1]===1?' step':' steps')+' down'}: ${v===null?'all made things there stand higher up too, and are counted there.':v+' % of the made things there have their twin in the same past.'}`}
+function pic(){const d=D[+$('f').value],f=$('p'),W=Math.max(320,Math.min(820,f.clientWidth||820)),L=34,n=d.length,w=(W-L)/n,h=Math.min(w,34),H=28+h*n+30;let s='';
+ d.forEach((c,i)=>{s+=`<text class="s" x="${(L+w*(i+.5)).toFixed(1)}" y="18" text-anchor="middle">${i+1}</text>`;c.by.forEach((v,k)=>{const x=L+w*i+1,y=28+h*k+1;s+=`<g class="c" tabindex="0" role="button" aria-label="depth ${i+1}, ${k} steps down: ${v===null?'none seen':v+' %'}" data-n="${i+1}" data-k="${k}"><rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(w-2).toFixed(1)}" height="${(h-2).toFixed(1)}" rx="3" fill="${v===null?'none':mix(v/100)}" stroke="${css('--grid')}" ${v===null?'stroke-dasharray="3 3"':''}/>${w>44&&v!==null?`<text x="${(x+w/2-1).toFixed(1)}" y="${(y+h/2+3).toFixed(1)}" text-anchor="middle" ${v>55?'style="fill:#fff"':''}>${v>=99.95?'100':v<.05?'0':v.toFixed(v<10?1:0)}</text>`:''}</g>`})});
+ for(let k=0;k<n;k++)s+=`<text class="s" x="${L-8}" y="${(28+h*(k+.5)+4).toFixed(1)}" text-anchor="end">${k}</text>`;s+=`<text class="s" x="${W}" y="${H-8}" text-anchor="end">across: depth of the thing. Down: steps into its past</text>`;f.innerHTML=`<svg viewBox="0 0 ${W} ${H.toFixed(0)}" role="group" aria-label="Share of made things that have their twin in the same past">${s}</svg>`;
+ $('t').innerHTML='<table><tr><th>Depth</th>'+d.map((_,k)=>`<th>${k}</th>`).join('')+'</tr>'+d.map((c,i)=>`<tr><td>${i+1}</td>${d.map((_,k)=>`<td>${c.by[k]===undefined?'':c.by[k]===null?'–':c.by[k]}</td>`).join('')}</tr>`).join('')+'</table>';say()}
+const pick=e=>{const g=e.target.closest&&e.target.closest('.c');if(g){at=[+g.dataset.n,+g.dataset.k];say()}};['pointerover','click','focusin'].forEach(t=>$('p').addEventListener(t,pick));
+function ring(){$('b').innerHTML=tw.map((t,i)=>`<button data-i="${i}" aria-pressed="${!!t}">Place ${i+1}: ${t?'[q, p]':'[p, q]'}</button>`).join('');const m=tw.reduce((a,b)=>a+b);$('ring').textContent=`The ring of these four is ${m%2?'minus':'plus'} now. This is 1 of 16 choices. All 16 are had by equally many things, 8 of them plus and 8 minus.`}
+$('b').onclick=e=>{const i=e.target.dataset.i;if(i===undefined)return;tw[+i]^=1;ring();$('b').querySelector(`[data-i="${i}"]`).focus()};$('f').onchange=pic;
+$('m').innerHTML='<tr><th>Rings</th><th>How many</th><th>Part on the first gap</th></tr>'+M.map(r=>`<tr><td>${r.kind}</td><td>${r.n.toLocaleString('en')}</td><td><b>${r.v}</b></td></tr>`).join('')+'<tr><td>least squares</td><td></td><td><b>0.2</b></td></tr>';
+pic();ring();matchMedia('(prefers-color-scheme:dark)').addEventListener('change',pic);let w0=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w0){w0=innerWidth;pic()}});
+</script></body></html>

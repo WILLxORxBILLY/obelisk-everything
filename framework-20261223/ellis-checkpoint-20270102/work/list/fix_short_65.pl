@@ -1,0 +1,2 @@
+# Turns SHORT.md (cd8a9dad) into the next one: perl -0pi fix_short_65.pl SHORT.md
+s{So it follows from "charge only for what can be read"\. \*\*The question to force now is: does that follow from "exists without happening", or is it a demand of its own\?\*\*}{So it follows from two demands: a cut brings as little as the law allows, and one charges only for what can be read (H-read). **The question to force now is: does H-read follow from "exists without happening", or is it a demand of its own?**};

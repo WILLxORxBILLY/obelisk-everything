@@ -1,0 +1,21 @@
+def put (b : ByteArray) (x : Float) : ByteArray := Id.run do { let n := x.toBits; let mut b := b; for i in [0:8] do { b := b.push ((n >>> (8*i).toUInt64) &&& 255).toUInt8 }; return b }
+/-- maps.bin N PART PARTS DIR : for the waves of a round net of N x N x N coarse places, what the law leaves open at the cut, as gaps.
+maps.bin N PART PARTS DIR Y Z : only the N waves that run across with Y / 100 and Z / 100 of a full turn for each link -/
+def main (args : List String) : IO Unit := do
+  let N := args[0]!.toNat!; let part := args[1]!.toNat!; let parts := args[2]!.toNat!; let dir := args[3]!
+  let cutN := 3; let T := 0.33; let long := 1.0; let cut := fill cutN 1.0 0 0; let pi := 3.141592653589793
+  let mut st : Store := {}; let g : Array F := #[1,1,1,-9*T]; let g1 : Array F := #[1,1,1,-36*T]
+  for a in [18, 18 / Int.ofNat cutN] do for o in ([#[0,0,0], #[a,0,0]] : List P) do for s in fiveCells o (a/6) do
+    for c in blocks s do st := st.insert (shapeKey 0 c) (cell g1 c (plainWaves.sizeOf4 c))
+    for c in slab s 0 do st := st.insert (shapeKey 1 c) (cell g c (plainWaves.sizeOf4 c))
+  for c in cut do st := st.insert (shapeKey 2 c) (cell #[1,1,1,-9*T*long*long] c (plainWaves.sizeOf4 c * long))
+  let slice := args.length > 5; let yz := fun (i : Nat) => 2*pi*((args[i]?.getD "0").toNat!).toFloat/1800
+  for n in [0:if slice then N else N/2*N*N] do if n % parts == part then
+    let i := n / (N*N); let j := n / N % N; let l := n % N; let k : Array Float := if slice then #[2*pi*(n.toFloat + 0.5)/(18*N.toFloat), yz 4, yz 5] else #[2*pi*(i.toFloat + 0.5)/(18*N.toFloat), 2*pi*(j.toFloat + 0.31)/(18*N.toFloat), 2*pi*(l.toFloat + 0.17)/(18*N.toFloat)]
+    let (G, H, old, pos, rank, miss) := maps st cutN cut T long k 1e-3
+    let mut b := ByteArray.empty; for z in G do b := put (put b z.1) z.2
+    for z in H do b := put (put b z.1) z.2
+    for z in old do b := put (put b z.1) z.2
+    for x in pos do b := put b x
+    IO.FS.writeBinFile s!"{dir}/w{n}" b
+    IO.println s!"{n} conditions {rank} open {H.size / 648} miss {miss*1e9} e-9 bytes {b.size}"; (← IO.getStdout).flush

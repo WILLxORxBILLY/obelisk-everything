@@ -1,0 +1,32 @@
+# U1. Places are items that stay. Places next to each other are other. At each place p of a cube four edges of a box begin: to the three places next to it, and to p itself one tick on.
+# The comparison reads 1, 1, 1 and 0. So it tells the tick from the links, at every place.
+model Cube {
+  port [p000, p100, p010, p110, p001, p101, p011, p111]
+  compare = [[0,1,1,0,1,0,0,0], [1,0,0,1,0,1,0,0], [1,0,0,1,0,0,1,0], [0,1,1,0,0,0,0,1], [1,0,0,0,0,1,1,0], [0,1,0,0,1,0,0,1], [0,0,1,0,1,0,0,1], [0,0,0,1,0,1,1,0]]
+}
+read want = [1, 1, 1, 0]
+read none = [0, 0, 0, 0]
+case e0 = [p100, p010, p001, p000]
+read r0 = other(compare(p000, e0), want)
+prove force(none, 0, r0, 0)
+case e1 = [p000, p110, p101, p100]
+read r1 = other(compare(p100, e1), want)
+prove force(none, 0, r1, 0)
+case e2 = [p110, p000, p011, p010]
+read r2 = other(compare(p010, e2), want)
+prove force(none, 0, r2, 0)
+case e3 = [p010, p100, p111, p110]
+read r3 = other(compare(p110, e3), want)
+prove force(none, 0, r3, 0)
+case e4 = [p101, p011, p000, p001]
+read r4 = other(compare(p001, e4), want)
+prove force(none, 0, r4, 0)
+case e5 = [p001, p111, p100, p101]
+read r5 = other(compare(p101, e5), want)
+prove force(none, 0, r5, 0)
+case e6 = [p111, p001, p010, p011]
+read r6 = other(compare(p011, e6), want)
+prove force(none, 0, r6, 0)
+case e7 = [p011, p101, p110, p111]
+read r7 = other(compare(p111, e7), want)
+prove force(none, 0, r7, 0)

@@ -1,0 +1,20 @@
+model OnePair {
+  port [a, b]
+  compare = [[0, 1], [1, 0]]
+}
+q0 = other(a, a)
+q_ab = other(a, b)
+case meanings = [q0, a, b, q_ab]
+read r_a = compare(a, meanings)
+read r_b = compare(b, meanings)
+read r_c = compare(q_ab, meanings)
+read one = [1, 1, 1, 1]
+read na = other(one, r_a)
+read nb = other(one, r_b)
+read anything = other(one, change(na, nb))
+prove reuse(meanings, anything, [turn(a), turn(b), turn(q_ab)])
+refute reuse(meanings, r_a, [turn(a), turn(b), turn(q_ab)])
+prove reuse(meanings, r_a, [turn(a)])
+prove compile(meanings, r_a, [turn(a), turn(b), turn(q_ab)], 4)
+prove compile(meanings, r_a, [turn(a)], 2)
+prove compile(meanings, anything, [turn(a), turn(b), turn(q_ab)], 2)

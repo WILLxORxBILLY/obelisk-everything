@@ -1,0 +1,42 @@
+68,69c68,69
+< /-- **7. When is the even measure right? When the law has one end and can not tell the things apart.** T is any law for measures on X. If only p stays in place, and T treats all things alike (moving the names first or last is the same, and any thing can be moved to any other), then p is even. -/
+< theorem even_if_alike {X : Type*} (T : (X → ℝ) → (X → ℝ)) (p : X → ℝ) (stay : T p = p) (one : ∀ q, T q = q → q = p) (G : Set (X → X)) (alike : ∀ g ∈ G, ∀ q : X → ℝ, T (q ∘ g) = T q ∘ g) (all : ∀ x y, ∃ g ∈ G, g x = y) : ∀ x y, p x = p y := by
+---
+> /-- **7. When is the even measure forced? When the law has one end and can not tell the things apart.** S are the measures one asks about, for example those with total 1. If only p in S stays in place, and T treats all things alike (moving the names first or last is the same, S does not see it, and any thing can be moved to any other), then p is even. -/
+> theorem even_if_alike {X : Type*} (S : Set (X → ℝ)) (T : (X → ℝ) → (X → ℝ)) (p : X → ℝ) (inS : p ∈ S) (stay : T p = p) (one : ∀ q ∈ S, T q = q → q = p) (G : Set (X → X)) (keeps : ∀ g ∈ G, ∀ q ∈ S, q ∘ g ∈ S) (alike : ∀ g ∈ G, ∀ q : X → ℝ, T (q ∘ g) = T q ∘ g) (all : ∀ x y, ∃ g ∈ G, g x = y) : ∀ x y, p x = p y := by
+71c71
+<   have h : p ∘ g = p := one _ (by rw [alike g hg, stay])
+---
+>   have h : p ∘ g = p := one _ (keeps g hg p inS) (by rw [alike g hg, stay])
+72a73,98
+> /-- The same with numbers: with total 1 on n things, each counts 1 / n. -/
+> theorem even_share {X : Type*} [Fintype X] (T : (X → ℝ) → (X → ℝ)) (p : X → ℝ) (tot : ∑ x, p x = 1) (stay : T p = p) (one : ∀ q, ∑ x, q x = 1 → T q = q → q = p) (alike : ∀ g : Equiv.Perm X, ∀ q : X → ℝ, T (q ∘ g) = T q ∘ g) : ∀ x, p x = 1 / Fintype.card X := by
+>   classical
+>   have ev := even_if_alike {q | ∑ x, q x = 1} T p tot stay (fun q h => one q h) {g | ∃ s : Equiv.Perm X, g = s} (by rintro g ⟨s, rfl⟩ q h; exact (Equiv.sum_comp s q).trans h) (by rintro g ⟨s, rfl⟩ q; exact alike s q) (fun x y => ⟨Equiv.swap x y, ⟨_, rfl⟩, Equiv.swap_apply_left x y⟩)
+>   intro x
+>   have c : (Fintype.card X : ℝ) * p x = 1 := by rw [← tot, Finset.sum_congr rfl (fun y _ => ev y x), Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+>   have n0 : (Fintype.card X : ℝ) ≠ 0 := by intro h; rw [h, zero_mul] at c; exact zero_ne_one c
+>   field_simp; linarith
+> /-- Why the total must be named (found by the Pusey session): a law that only moves weight takes nothing to nothing. If one asks for one end among all functions, that end is nothing. -/
+> theorem without_total {X : Type*} (T : (X → ℝ) →ₗ[ℝ] (X → ℝ)) (p : X → ℝ) (one : ∀ q, T q = q → q = p) : p = 0 := (one 0 (map_zero T)).symm
+> /-- What is asked in `even_share` can be had: the law that mixes all things evenly has it, on any n > 0 things. -/
+> theorem can_be_had {X : Type*} [Fintype X] [Nonempty X] : ∃ (T : (X → ℝ) → (X → ℝ)) (p : X → ℝ), ∑ x, p x = 1 ∧ T p = p ∧ (∀ q, ∑ x, q x = 1 → T q = q → q = p) ∧ ∀ g : Equiv.Perm X, ∀ q : X → ℝ, T (q ∘ g) = T q ∘ g := by
+>   have n0 : (Fintype.card X : ℝ) ≠ 0 := by exact_mod_cast Fintype.card_ne_zero
+>   have t : ∑ _x : X, (1 : ℝ) / Fintype.card X = 1 := by rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]; field_simp
+>   refine ⟨fun q _ => (∑ x, q x) / Fintype.card X, fun _ => 1 / Fintype.card X, t, ?_, ?_, ?_⟩
+>   · funext _; simp only [t]
+>   · intro q h e; rw [← e]; funext _; simp only [h]
+>   · intro g q; funext _; exact congrArg (· / (Fintype.card X : ℝ)) (Equiv.sum_comp g q)
+> /-- **7b. Acts that can be undone never forget** (the Pusey session's result, proved again here). Finitely many states, one act s that can be undone, done again and again. If the weights come ever nearer to q, they were q from the start. -/
+> theorem undone_never_forgets {X : Type*} [Fintype X] (s : Equiv.Perm X) (w q : X → ℝ) (near : ∀ x, Filter.Tendsto (fun n : ℕ => w ((s ^ n) x)) Filter.atTop (nhds (q x))) : w = q := by
+>   classical
+>   funext x
+>   have go : Filter.Tendsto (fun k : ℕ => orderOf s * k) Filter.atTop Filter.atTop := Filter.tendsto_id.const_mul_atTop' (orderOf_pos s)
+>   have l := (near x).comp go
+>   have c : ((fun n : ℕ => w ((s ^ n) x)) ∘ fun k : ℕ => orderOf s * k) = fun _ => w x := by funext k; simp [pow_mul, pow_orderOf_eq_one]
+>   rw [c] at l; exact tendsto_nhds_unique tendsto_const_nhds l
+86a113,116
+> #print axioms Measure.even_share
+> #print axioms Measure.without_total
+> #print axioms Measure.can_be_had
+> #print axioms Measure.undone_never_forgets

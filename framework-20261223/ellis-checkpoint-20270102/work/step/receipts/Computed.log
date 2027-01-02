@@ -1,0 +1,12 @@
+[] carries false: [traveller 4 [1, 3], places 4 [1, 3], edges 4 [1, 3], everything 4 [1, 3]]
+[2] carries false: [traveller 16 [1, 3, 6, 3, 3], places 32 [1, 3, 6, 9, 9, 4], edges 4 [1, 3], everything 32 [1, 3, 6, 9, 9, 4]]
+[0, 1] carries false: [traveller 4 [1, 3], places 4 [1, 3], edges 4 [1, 3], everything 4 [1, 3]]
+[0, 2, 1] carries false: [traveller 16 [1, 3, 6, 3, 3], places 32 [1, 3, 6, 9, 9, 4], edges 16 [1, 3, 6, 3, 3], everything 32 [1, 3, 6, 9, 9, 4]]
+[1, 2, 0] carries false: [traveller 16 [1, 3, 6, 3, 3], places 32 [1, 3, 6, 9, 9, 4], edges 32 [1, 3, 6, 9, 9, 4], everything 32 [1, 3, 6, 9, 9, 4]]
+[2, 0, 1, 2] carries true: [traveller 4 [1, 3], places 24 [1, 3, 6, 9, 5], edges 1536 [1, 3, 6, 12, 24, 48, 90, 168], everything 1536 [1, 3, 6, 12, 24, 48, 90, 168]]
+[0, 1, 2, 0, 1] carries false: [traveller 16 [1, 3, 6, 3, 3], places 32 [1, 3, 6, 9, 9, 4], edges 32 [1, 3, 6, 9, 9, 4], everything 32 [1, 3, 6, 9, 9, 4]]
+[0, 2, 0, 1, 2] carries true: [traveller 4 [1, 3], places 24 [1, 3, 6, 9, 5], edges 1536 [1, 3, 6, 12, 24, 48, 90, 168], everything 1536 [1, 3, 6, 12, 24, 48, 90, 168]]
+[1, 2, 0, 1, 2] carries true: [traveller 4 [1, 3], places 24 [1, 3, 6, 9, 5], edges 1536 [1, 3, 6, 12, 24, 48, 90, 168], everything 1536 [1, 3, 6, 12, 24, 48, 90, 168]]
+[0, 1, 2, 0, 1, 2] carries true: [traveller 4 [1, 3], places 24 [1, 3, 6, 9, 5], edges 1536 [1, 3, 6, 12, 24, 48, 90, 168], everything 1536 [1, 3, 6, 12, 24, 48, 90, 168]]
+closed routes that put every place back: 64; each is nothing when done twice: true; order among them does not matter: true
+loops at a place, for everything: [(12, 6)]

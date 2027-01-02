@@ -1,0 +1,4 @@
+# Turns EDGE.md (25d5a140) into the next one: perl -0pi fix_edge.pl EDGE.md
+s{(\*\*An item is kept, and there is no act that keeps it\.\*\*) That does not fit, and it is the first place where the added formulation runs against the bare register from the inside\. \[Mine\]}{$1 I first wrote that this does not fit. **It does** (`LOSS.md`): what is kept does not change, and needs no act. [Mine]};
+s{- So here the rule for lengths is not the whole of it\. That is also what most physicists say of Einstein's law \[Standard\]\.}{- So no decision is broken here. That Einstein's law is not the whole of it at the end is what most physicists say [Standard]. The decisions do not say it.};
+s{(\*\*So the question to force is: is what fell in lost\?\*\*)}{$1 (`LOSS.md`: no. What it was is out here, and what became of it is never known out here.)};

@@ -1,0 +1,2 @@
+# Turns the second STAND.md (4157d663) into the third one: perl -0pi fix_stand_2.pl STAND.md
+s{- Section 3 is my sorting of the reports\. I did not run the older proofs again\. The framework session's last full rerun was before run 30\.}{- Section 3 is my sorting of the reports. The framework session ran all saved files again on Dec 29, with those of runs 1 to 33 among them: 462 checks passed and none failed (`NEXT.md`). That covers the files, and not the sentences of the older reports.};

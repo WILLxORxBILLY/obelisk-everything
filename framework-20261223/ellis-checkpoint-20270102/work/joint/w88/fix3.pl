@@ -1,0 +1,3 @@
+open(my $f, '<', 'five.txt') or die; my $x; { local $/; $x = <$f>; } close $f;
+s/const mode = process\.argv\[2\]/$x . "const mode = process.argv[2]"/e or die 1;
+s/if \(mode === 'exact'\)/if (mode === 'five') { const all = k => [0, 1, 2, 3].map(i => [0, 1, 2, 3].map(j => (i === j) - k)); five('time along the long diagonal (1 on it, -1 for each pair)', all(1)); five('the same, steeper', all(3)); five('a drawn metric', [[5, 1, 2, 0], [1, 7, -1, 3], [2, -1, 4, 1], [0, 3, 1, -6]]); five('another', [[3, -2, 1, 1], [-2, 9, 4, 2], [1, 4, -8, 5], [1, 2, 5, 6]]); five('square to the grid', diag([100, 100, 100, -9])); five('square to the grid, all alike', diag([1, 1, 1, 1])) }\nelse if (mode === 'exact')/ or die 2;

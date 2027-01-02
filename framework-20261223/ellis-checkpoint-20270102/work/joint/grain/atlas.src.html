@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Is there a smallest bend?</title>
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#191919;--soft:#666;--grid:#e4e4e4;--net:#bdbdbd;--s1:#257de0;--s2:#f47230}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#191919;--ink:#efefef;--soft:#9c9c9c;--grid:#333;--net:#5a5a5a;--s1:#338ced;--s2:#e76624}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:860px;margin:0 auto;padding:32px 20px 64px;overflow-x:clip}h1{font-size:26px;line-height:1.25;margin:0 0 8px}h2{font-size:19px;margin:44px 0 4px}p{margin:8px 0;max-width:68ch}.soft{color:var(--soft);font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;margin:12px 0}label{font-size:14px;color:var(--soft);display:grid;gap:4px}button{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--grid);border-radius:6px;padding:6px 12px;min-height:40px;cursor:pointer}input[type=range]{width:min(320px,80vw);min-height:40px;accent-color:var(--s1)}
+.verdict{font-weight:600;min-height:3em}figure{margin:0}svg{width:100%;height:auto;display:block}svg text{font-size:12px;fill:var(--ink)}svg .s{fill:var(--soft)}table{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}td,th{padding:6px 14px 6px 0;border-bottom:1px solid var(--grid);text-align:left;vertical-align:top}.scroll{overflow-x:auto}
+</style></head><body><main>
+<h1>Is there a smallest bend?</h1>
+<p>I thought so. In a deep past the lowest layers hold both twins of everything, and there each bend cancels. What is left stands on long things. So a bend should have no fine place. That was wrong, and this page shows why.</p>
+<h2>1. Where a bend is left</h2><p class="soft">A closed start of 27 points. Move the slider to make the past deeper. Each bar is a layer of the past, and how much of a bend is left in it.</p>
+<div class="row"><label><span id="lab">Depth of the past</span><input type="range" id="n" min="6" max="60" value="12" aria-label="depth of the past"></label></div><p class="verdict" id="say"></p><figure id="q"></figure>
+<h2>2. A long way with near ends</h2><p>What a thing means is its two ends, and not the way between them. This way has 513 steps, and it ends one link from where it began. So it stands at that one link.</p>
+<div class="row"><button id="d">Draw another way</button></div><p class="verdict" id="say2"></p><figure id="p"></figure>
+<h2>3. Near ends are not rare</h2><p>How many things join two points, by how far these are from each other? The nearest have 1. Deeper things are longer as a rule. But each link that is shorter than that gets about as many of them as the nearest.</p>
+<div class="scroll"><table id="t"></table></div>
+<p>So each single link has its own bend, however deep the past is. <b>There is no smallest size but one link of the start.</b></p>
+</main><script>
+const L=/*LAW*/0,E=/*ENDS*/0;
+const $=i=>document.getElementById(i),css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();let seed=5,way=[];
+const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648};
+function bars(){const n=+$('n').value,f=$('q'),W=Math.max(320,Math.min(820,f.clientWidth||820)),H=250,l=40,K=Math.min(6,n-1),w=(W-l)/6,y=v=>200-v*1.75;let s='',first=0;$('lab').textContent=`Depth of the past: ${n}`;
+ for(const v of[0,50,100])s+=`<line x1="${l}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="${css('--grid')}"/><text class="s" x="${l-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+ for(let k=1;k<=K;k++){const left=100*Math.exp(-Math.pow(2,n-k-L[k].lg)),x=l+w*(k-1)+w*.2;if(!first&&left>50)first=k;s+=`<rect class="b" x="${x.toFixed(1)}" y="${y(left).toFixed(1)}" width="${(w*.6).toFixed(1)}" height="${(y(0)-y(left)).toFixed(1)}" rx="3" fill="${css('--s1')}"/><text x="${(x+w*.3).toFixed(1)}" y="${(y(left)-6).toFixed(1)}" text-anchor="middle">${left>=99.95?'100':left<.05?'0':left.toFixed(left<10||left>99?1:0)} %</text><text class="s" x="${(x+w*.3).toFixed(1)}" y="218" text-anchor="middle">${k}</text>`}
+ s+=`<text class="s" x="${W}" y="240" text-anchor="end">depth of the things in the layer</text>`;f.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="How much of a bend is left in each layer">${s}</svg>`;
+ $('say').textContent=first===1?'Here the past is small. Nearly all of a bend is left in every layer.':`Below things of depth ${first} both twins are there, and nothing of a bend is left. From there on it is all there. Things of depth ${first} are ${L[first].len} links long as a rule.`}
+function draw(){const st=[];for(let i=0;i<128;i++)st.push([1,0],[-1,0],[0,1],[0,-1]);for(let i=st.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[st[i],st[j]]=[st[j],st[i]]}st.push([1,0]);way=[[0,0]];for(const[a,b]of st){const p=way[way.length-1];way.push([p[0]+a,p[1]+b])}}
+function pic(){const f=$('p'),W=Math.max(320,Math.min(820,f.clientWidth||820)),H=380,xs=way.map(p=>p[0]),ys=way.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),u=Math.min((W-40)/(x1-x0),(H-40)/(y1-y0)),X=x=>W/2+(x-(x0+x1)/2)*u,Y=y=>H/2-(y-(y0+y1)/2)*u;
+ f.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="A long way whose ends are one link apart"><path id="w" d="M${way.map(p=>X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('L')}" fill="none" stroke="${css('--net')}" stroke-width="1.5"/><line x1="${X(0)}" y1="${Y(0)}" x2="${X(1)}" y2="${Y(0)}" stroke="${css('--s2')}" stroke-width="5" stroke-linecap="round"/><circle cx="${X(0)}" cy="${Y(0)}" r="5" fill="${css('--s2')}"/><circle cx="${X(1)}" cy="${Y(0)}" r="5" fill="${css('--s2')}"/></svg>`;
+ $('say2').textContent=`${way.length-1} steps, over ${x1-x0} by ${y1-y0} links. Its place is the one orange link.`}
+$('n').oninput=bars;$('d').onclick=()=>{draw();pic()};
+$('t').innerHTML='<tr><th>Start</th><th>Depth of the things</th><th>Usual length</th><th>Ends 2 links apart</th><th>3</th><th>5</th><th>8</th><th>12</th></tr>'+E.map(r=>`<tr><td>${r.D===1?'a row':'three directions'}</td><td>${r.k}</td><td>${r.len} links</td>${['2','3','5','8','12'].map(x=>`<td>${r.v[x]}</td>`).join('')}</tr>`).join('');
+draw();pic();bars();matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{pic();bars()});let w0=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w0){w0=innerWidth;pic();bars()}});
+</script></body></html>

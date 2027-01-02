@@ -1,0 +1,1 @@
+import {createRequire} from 'node:module';const {chromium}=createRequire(import.meta.url)('playwright');const b=await chromium.launch(),p=await b.newPage({viewport:{width:792,height:414}});for(const f of ['PLATE-20-four']){await p.goto('file://'+process.argv[2]+'/'+f+'.svg');await p.screenshot({path:process.argv[3]+'/'+f+'.png'})}await b.close();

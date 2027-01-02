@@ -1,0 +1,68 @@
+def toFl (x : Rat) : Float := Float.ofInt x.num / x.den.toFloat
+def cubes (p : P) (r : Nat) : List P := (List.range (2*r)).flatMap fun i => (List.range (2*r)).flatMap fun j => (List.range (2*r)).map fun k => add p (Int.ofNat i - r, Int.ofNat j - r, Int.ofNat k - r)
+abbrev S := Array (Array (Nat × Float))   -- rows
+def FA := FloatArray
+def zeros (n : Nat) : FloatArray := ⟨Array.mkArray n 0⟩
+def mul (A : S) (x : FloatArray) : FloatArray := ⟨A.map fun r => r.foldl (fun (s : Float) (j, a) => s + a * x.get! j) 0⟩
+def mulT (A : S) (n : Nat) (x : FloatArray) : FloatArray := Id.run do { let mut y := zeros n; for i in [0:A.size] do { let c := x.get! i; if c != 0 then for (j, a) in A[i]! do y := y.set! j (y.get! j + c*a) }; return y }
+def dotF (x y : FloatArray) : Float := Id.run do { let mut s := 0.0; for i in [0:x.size] do { s := s + x.get! i * y.get! i }; return s }
+def axpy (x : FloatArray) (c : Float) (y : FloatArray) : FloatArray := Id.run do { let mut x := x; for i in [0:x.size] do { x := x.set! i (x.get! i + c * y.get! i) }; return x }
+/-- rows that lean on others are left out; returns the lower triangle -/
+def chol (C : S) (n : Nat) : Array FloatArray × Array Bool := Id.run do
+  let m := C.size; let mut cols : Array (Array (Nat × Float)) := Array.mkArray n #[]
+  for i in [0:m] do for (j, a) in C[i]! do cols := cols.modify j (·.push (i, a))
+  let mut T : Array FloatArray := #[]; let mut ok : Array Bool := #[]
+  for i in [0:m] do
+    let mut r := zeros (i+1); for (j, a) in C[i]! do for (k, b) in cols[j]! do if k ≤ i then r := r.set! k (r.get! k + a*b)
+    let d := r.get! i
+    for k in [0:i] do
+      if ok[k]! then
+        let t := T[k]!; let mut s := r.get! k; for l in [0:k] do s := s - r.get! l * t.get! l
+        r := r.set! k (s / t.get! k)
+      else r := r.set! k 0
+    let mut s := d; for l in [0:i] do s := s - r.get! l * r.get! l
+    if s > 1e-9 * d && d > 0 then T := T.push (r.set! i (Float.sqrt s)); ok := ok.push true else T := T.push (zeros (i+1)); ok := ok.push false
+  return (T, ok)
+def solve (F : Array FloatArray × Array Bool) (b : FloatArray) : FloatArray := Id.run do
+  let (T, ok) := F; let m := T.size; let mut y := zeros m
+  for i in [0:m] do if ok[i]! then let t := T[i]!; let mut s := b.get! i; for l in [0:i] do { s := s - t.get! l * y.get! l }; y := y.set! i (s / t.get! i)
+  for i' in [0:m] do let i := m-1-i'; if ok[i]! then { let t := T[i]!; let v := y.get! i / t.get! i; y := y.set! i v; for l in [0:i] do y := y.set! l (y.get! l - t.get! l * v) }
+  return y
+/-- the least |g + G y|^2 with C y = b -/
+def leastOf (G : S) (g : FloatArray) (C : S) (b : FloatArray) (n : Nat) (steps : Nat) : FloatArray × Float × Float := Id.run do
+  let F := chol C n; let proj := fun (v : FloatArray) => axpy v (-1) (mulT C n (solve F (mul C v)))
+  let mut y := mulT C n (solve F b); let miss := Float.sqrt (let d := axpy (mul C y) (-1) b; dotF d d)
+  let mut r := proj (mulT G n (axpy (axpy (zeros g.size) (-1) g) (-1) (mul G y))); let mut p := r; let mut rho := dotF r r; let r0 := rho
+  for _ in [0:steps] do
+    if rho ≤ 1e-22 * r0 || rho == 0 then break
+    let q := mul G p; let a := rho / dotF q q; y := axpy y a p; r := axpy r (-a) (proj (mulT G n q)); r := proj r
+    let n := dotF r r; p := axpy r (n/rho) p; rho := n
+  let e := axpy (mul G y) 1 g; return (y, dotF e e, miss)
+/-- a net of cubes with side 1, round after the sizes N. Links are named by where they start and their direction. Gives the links, and for each the row of its gap in the squares -/
+structure Net where
+  ix : Std.HashMap L Nat
+  ls : Array L
+  G : S
+  law : S
+  pl : Std.HashMap P Nat
+def net (N : P) (use : L → Bool) (org : P) (size : P) (rnd : Bool) : Net := Id.run do
+  let wrap := fun (p : P) => if rnd then (p.1 % N.1, p.2.1 % N.2.1, p.2.2 % N.2.2) else p
+  let name := fun (a b : P) => let (a, b) := link a b; ((wrap a, sub b a) : L)
+  let mut ix : Std.HashMap L Nat := {}; let mut ls : Array L := #[]; let mut gi : Std.HashMap L Nat := {}; let mut gs : Array (L × Std.HashMap Nat Float) := #[]
+  for i in [0:size.1.toNat] do for j in [0:size.2.1.toNat] do for k in [0:size.2.2.toNat] do for c in cells (add org (Int.ofNat i, Int.ofNat j, Int.ofNat k)) do
+    let id := prs.map fun (i, j) => name c[i]! c[j]!; let u := id.map use
+    if u.any (·) then
+      let t := table c
+      for f in [0:6] do if u[f]! && !ix.contains id[f]! then ix := ix.insert id[f]! ls.size; ls := ls.push id[f]!
+      for e in [0:6] do
+        if !gi.contains id[e]! then gi := gi.insert id[e]! gs.size; gs := gs.push (id[e]!, {})
+        let ro := (gi.get? id[e]!).getD 0; let len := Float.sqrt (Float.ofInt (dot id[e]!.2 id[e]!.2))
+        for f in [0:6] do if u[f]! then { let m := (ix.get? id[f]!).getD 0; let x := toFl t[e*6+f]! / len; gs := gs.modify ro fun (l, h) => (l, h.insert m ((h.get? m).getD 0 + x)) }
+  let mut pl : Std.HashMap P Nat := {}; let mut law : Array (Std.HashMap Nat Float) := #[]
+  for (l, h) in gs do let len := Float.sqrt (Float.ofInt (dot l.2 l.2)); for p in [l.1, wrap (add l.1 l.2)] do
+    if !pl.contains p then pl := pl.insert p law.size; law := law.push {}
+    law := law.modify ((pl.get? p).getD 0) fun m => h.fold (fun m j x => m.insert j ((m.get? j).getD 0 + len * x)) m
+  let rowsOf := fun (h : Std.HashMap Nat Float) => (h.toArray.filter fun (_, x) => x.abs > 1e-12)
+  -- gaps in the order of the links of the net when all are used; links that do not change themselves come after
+  let ord := (Array.range gs.size).qsort fun a b => let f := fun i => (ix.get? gs[i]!.1).getD (1000000 + i); f a < f b
+  return ⟨ix, ls, ord.map fun i => rowsOf gs[i]!.2, law.map rowsOf, pl⟩

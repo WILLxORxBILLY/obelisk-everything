@@ -1,0 +1,17 @@
+# M1. A link a - b whose pair p1, p2 waits. A thing x is at a, and before the cut it is turned by a.
+# Does the waiting pair know of that? news = x before, x after. p1 reads the act. p2 and b do not. The old place, b turned by p2 and p1, reads it too, as a neighbour of a must.
+model Wait {
+  port [x, a, p1, p2, b]
+  compare = [[0,1,0,0,0], [1,0,1,0,0], [0,1,0,1,0], [0,0,1,0,1], [0,0,0,1,0]]
+}
+case news = [x, turn(a, x)]
+read none = [0, 0]
+read heard = [0, 1]
+read d1 = other(compare(p1, news), none)
+prove force(none, 0, d1, 0)
+read d2 = other(compare(p2, news), none)
+prove force(none, 0, d2, 0)
+read d3 = other(compare(b, news), none)
+prove force(none, 0, d3, 0)
+read d4 = other(compare(turn(p1, turn(p2, b)), news), heard)
+prove force(none, 0, d4, 0)

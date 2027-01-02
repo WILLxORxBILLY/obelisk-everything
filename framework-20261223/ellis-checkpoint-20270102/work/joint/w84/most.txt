@@ -1,0 +1,11 @@
+/-- **10. The length of a ring does not matter, if no act counts twice.** Each ring takes at least one of the m copies of some act, and no two rings take the same one. So there are at most m rings, for rings of four and rings of six alike. -/
+theorem at_most_copies {κ : Type*} [Fintype κ] (A : κ → Finset (List Bool)) (K : Finset (List Bool)) (takes : ∀ k, (A k ∩ K).Nonempty) (apart : ∀ k l, k ≠ l → Disjoint (A k) (A l)) : Fintype.card κ ≤ K.card := by
+  classical
+  choose f hf using takes
+  refine card_le_card_of_injOn f (fun k _ => (mem_inter.1 (hf k)).2) fun k _ l _ h => ?_
+  by_contra ne; exact disjoint_left.1 (apart k l ne) (mem_inter.1 (hf k)).1 (h ▸ (mem_inter.1 (hf l)).1)
+/-- and m rings can be had, for each length: take the copies in turn -/
+theorem copies_give {P : Type*} [DecidableEq P] (len m : ℕ) (c : Fin len → Fin m → P) (one : ∀ i k i' k', c i k = c i' k' → i = i' ∧ k = k') (k l : Fin m) (ne : k ≠ l) : Disjoint (univ.image fun i => c i k) (univ.image fun i => c i l) := by
+  refine disjoint_left.2 fun x hx hy => ?_
+  obtain ⟨i, _, rfl⟩ := mem_image.1 hx; obtain ⟨i', _, h⟩ := mem_image.1 hy
+  exact ne (one _ _ _ _ h).2.symm

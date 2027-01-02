@@ -1,0 +1,278 @@
+# E4. The averaging problem is the comparison. Two patches x, y, every ordered pair of meanings of one pair (16 cases).
+# The free law (a turn) commutes with fusing the patches. The paid law (the charge: does it act?) misses by exactly B(x, y).
+model OnePair {
+  port [a, b]
+  compare = [[0, 1], [1, 0]]
+}
+q0 = other(a, a)
+c = other(a, b)
+s00 = other(q0, q0)
+b00 = compare(q0, q0)
+s01 = other(q0, a)
+b01 = compare(q0, a)
+s02 = other(q0, b)
+b02 = compare(q0, b)
+s03 = other(q0, c)
+b03 = compare(q0, c)
+s10 = other(a, q0)
+b10 = compare(a, q0)
+s11 = other(a, a)
+b11 = compare(a, a)
+s12 = other(a, b)
+b12 = compare(a, b)
+s13 = other(a, c)
+b13 = compare(a, c)
+s20 = other(b, q0)
+b20 = compare(b, q0)
+s21 = other(b, a)
+b21 = compare(b, a)
+s22 = other(b, b)
+b22 = compare(b, b)
+s23 = other(b, c)
+b23 = compare(b, c)
+s30 = other(c, q0)
+b30 = compare(c, q0)
+s31 = other(c, a)
+b31 = compare(c, a)
+s32 = other(c, b)
+b32 = compare(c, b)
+s33 = other(c, c)
+b33 = compare(c, c)
+case xs = [q0, q0, q0, q0, a, a, a, a, b, b, b, b, c, c, c, c]
+case ys = [q0, a, b, c, q0, a, b, c, q0, a, b, c, q0, a, b, c]
+case ss = [s00, s01, s02, s03, s10, s11, s12, s13, s20, s21, s22, s23, s30, s31, s32, s33]
+read xa = compare(a, xs)
+read xb = compare(b, xs)
+read ya = compare(a, ys)
+read yb = compare(b, ys)
+read sa = compare(a, ss)
+read sb = compare(b, ss)
+read B = [b00, b01, b02, b03, b10, b11, b12, b13, b20, b21, b22, b23, b30, b31, b32, b33]
+read zero = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+# the charge, read off the answers: something, that is xa or xb
+read xab = change(xa, xb)
+read yab = change(ya, yb)
+read sab = change(sa, sb)
+read xsum = other(xa, xb)
+read ysum = other(ya, yb)
+read ssum = other(sa, sb)
+read lawx = other(xsum, xab)
+read lawy = other(ysum, yab)
+read lawfirst = other(lawx, lawy)
+read fusefirst = other(ssum, sab)
+read gap = other(lawfirst, fusefirst)
+read miss = other(gap, B)
+# the gap is B, in every case
+prove force(zero, 0, miss, 0)
+prove force(B, 0, gap, 0)
+prove force(B, 1, gap, 1)
+# the fused patch does not know its own gap, and does not recover the fused law
+read fused = [sa, sb]
+refute covers([sa, sb], gap)
+refute covers([sa, sb], lawfirst)
+prove force(fused, 0, gap, 0)
+prove force(fused, 1, gap, "free")
+# least repair: one bit, the comparison of the two patches
+prove covers([sa, sb, B], lawfirst)
+# free laws have no gap: the questions themselves fuse exactly
+read fa = other(xa, ya)
+read fb = other(xb, yb)
+read misa = other(fa, sa)
+read misb = other(fb, sb)
+prove force(zero, 0, misa, 0)
+prove force(zero, 0, misb, 0)
+# the gap costs two changes and cannot be had for one
+prove build([xa, xb, ya, yb], [gap], 2)
+refute build([xa, xb, ya, yb], [gap], 1)
+d1 = other(turn(a, s00), other(turn(a, q0), turn(a, q0)))
+read e1 = d1
+read z1 = q0
+prove force(z1, 0, e1, 0)
+d2 = other(turn(a, s01), other(turn(a, q0), turn(a, a)))
+read e2 = d2
+read z2 = q0
+prove force(z2, 0, e2, 0)
+d3 = other(turn(a, s02), other(turn(a, q0), turn(a, b)))
+read e3 = d3
+read z3 = q0
+prove force(z3, 0, e3, 0)
+d4 = other(turn(a, s03), other(turn(a, q0), turn(a, c)))
+read e4 = d4
+read z4 = q0
+prove force(z4, 0, e4, 0)
+d5 = other(turn(a, s10), other(turn(a, a), turn(a, q0)))
+read e5 = d5
+read z5 = q0
+prove force(z5, 0, e5, 0)
+d6 = other(turn(a, s11), other(turn(a, a), turn(a, a)))
+read e6 = d6
+read z6 = q0
+prove force(z6, 0, e6, 0)
+d7 = other(turn(a, s12), other(turn(a, a), turn(a, b)))
+read e7 = d7
+read z7 = q0
+prove force(z7, 0, e7, 0)
+d8 = other(turn(a, s13), other(turn(a, a), turn(a, c)))
+read e8 = d8
+read z8 = q0
+prove force(z8, 0, e8, 0)
+d9 = other(turn(a, s20), other(turn(a, b), turn(a, q0)))
+read e9 = d9
+read z9 = q0
+prove force(z9, 0, e9, 0)
+d10 = other(turn(a, s21), other(turn(a, b), turn(a, a)))
+read e10 = d10
+read z10 = q0
+prove force(z10, 0, e10, 0)
+d11 = other(turn(a, s22), other(turn(a, b), turn(a, b)))
+read e11 = d11
+read z11 = q0
+prove force(z11, 0, e11, 0)
+d12 = other(turn(a, s23), other(turn(a, b), turn(a, c)))
+read e12 = d12
+read z12 = q0
+prove force(z12, 0, e12, 0)
+d13 = other(turn(a, s30), other(turn(a, c), turn(a, q0)))
+read e13 = d13
+read z13 = q0
+prove force(z13, 0, e13, 0)
+d14 = other(turn(a, s31), other(turn(a, c), turn(a, a)))
+read e14 = d14
+read z14 = q0
+prove force(z14, 0, e14, 0)
+d15 = other(turn(a, s32), other(turn(a, c), turn(a, b)))
+read e15 = d15
+read z15 = q0
+prove force(z15, 0, e15, 0)
+d16 = other(turn(a, s33), other(turn(a, c), turn(a, c)))
+read e16 = d16
+read z16 = q0
+prove force(z16, 0, e16, 0)
+d17 = other(turn(b, s00), other(turn(b, q0), turn(b, q0)))
+read e17 = d17
+read z17 = q0
+prove force(z17, 0, e17, 0)
+d18 = other(turn(b, s01), other(turn(b, q0), turn(b, a)))
+read e18 = d18
+read z18 = q0
+prove force(z18, 0, e18, 0)
+d19 = other(turn(b, s02), other(turn(b, q0), turn(b, b)))
+read e19 = d19
+read z19 = q0
+prove force(z19, 0, e19, 0)
+d20 = other(turn(b, s03), other(turn(b, q0), turn(b, c)))
+read e20 = d20
+read z20 = q0
+prove force(z20, 0, e20, 0)
+d21 = other(turn(b, s10), other(turn(b, a), turn(b, q0)))
+read e21 = d21
+read z21 = q0
+prove force(z21, 0, e21, 0)
+d22 = other(turn(b, s11), other(turn(b, a), turn(b, a)))
+read e22 = d22
+read z22 = q0
+prove force(z22, 0, e22, 0)
+d23 = other(turn(b, s12), other(turn(b, a), turn(b, b)))
+read e23 = d23
+read z23 = q0
+prove force(z23, 0, e23, 0)
+d24 = other(turn(b, s13), other(turn(b, a), turn(b, c)))
+read e24 = d24
+read z24 = q0
+prove force(z24, 0, e24, 0)
+d25 = other(turn(b, s20), other(turn(b, b), turn(b, q0)))
+read e25 = d25
+read z25 = q0
+prove force(z25, 0, e25, 0)
+d26 = other(turn(b, s21), other(turn(b, b), turn(b, a)))
+read e26 = d26
+read z26 = q0
+prove force(z26, 0, e26, 0)
+d27 = other(turn(b, s22), other(turn(b, b), turn(b, b)))
+read e27 = d27
+read z27 = q0
+prove force(z27, 0, e27, 0)
+d28 = other(turn(b, s23), other(turn(b, b), turn(b, c)))
+read e28 = d28
+read z28 = q0
+prove force(z28, 0, e28, 0)
+d29 = other(turn(b, s30), other(turn(b, c), turn(b, q0)))
+read e29 = d29
+read z29 = q0
+prove force(z29, 0, e29, 0)
+d30 = other(turn(b, s31), other(turn(b, c), turn(b, a)))
+read e30 = d30
+read z30 = q0
+prove force(z30, 0, e30, 0)
+d31 = other(turn(b, s32), other(turn(b, c), turn(b, b)))
+read e31 = d31
+read z31 = q0
+prove force(z31, 0, e31, 0)
+d32 = other(turn(b, s33), other(turn(b, c), turn(b, c)))
+read e32 = d32
+read z32 = q0
+prove force(z32, 0, e32, 0)
+d33 = other(turn(c, s00), other(turn(c, q0), turn(c, q0)))
+read e33 = d33
+read z33 = q0
+prove force(z33, 0, e33, 0)
+d34 = other(turn(c, s01), other(turn(c, q0), turn(c, a)))
+read e34 = d34
+read z34 = q0
+prove force(z34, 0, e34, 0)
+d35 = other(turn(c, s02), other(turn(c, q0), turn(c, b)))
+read e35 = d35
+read z35 = q0
+prove force(z35, 0, e35, 0)
+d36 = other(turn(c, s03), other(turn(c, q0), turn(c, c)))
+read e36 = d36
+read z36 = q0
+prove force(z36, 0, e36, 0)
+d37 = other(turn(c, s10), other(turn(c, a), turn(c, q0)))
+read e37 = d37
+read z37 = q0
+prove force(z37, 0, e37, 0)
+d38 = other(turn(c, s11), other(turn(c, a), turn(c, a)))
+read e38 = d38
+read z38 = q0
+prove force(z38, 0, e38, 0)
+d39 = other(turn(c, s12), other(turn(c, a), turn(c, b)))
+read e39 = d39
+read z39 = q0
+prove force(z39, 0, e39, 0)
+d40 = other(turn(c, s13), other(turn(c, a), turn(c, c)))
+read e40 = d40
+read z40 = q0
+prove force(z40, 0, e40, 0)
+d41 = other(turn(c, s20), other(turn(c, b), turn(c, q0)))
+read e41 = d41
+read z41 = q0
+prove force(z41, 0, e41, 0)
+d42 = other(turn(c, s21), other(turn(c, b), turn(c, a)))
+read e42 = d42
+read z42 = q0
+prove force(z42, 0, e42, 0)
+d43 = other(turn(c, s22), other(turn(c, b), turn(c, b)))
+read e43 = d43
+read z43 = q0
+prove force(z43, 0, e43, 0)
+d44 = other(turn(c, s23), other(turn(c, b), turn(c, c)))
+read e44 = d44
+read z44 = q0
+prove force(z44, 0, e44, 0)
+d45 = other(turn(c, s30), other(turn(c, c), turn(c, q0)))
+read e45 = d45
+read z45 = q0
+prove force(z45, 0, e45, 0)
+d46 = other(turn(c, s31), other(turn(c, c), turn(c, a)))
+read e46 = d46
+read z46 = q0
+prove force(z46, 0, e46, 0)
+d47 = other(turn(c, s32), other(turn(c, c), turn(c, b)))
+read e47 = d47
+read z47 = q0
+prove force(z47, 0, e47, 0)
+d48 = other(turn(c, s33), other(turn(c, c), turn(c, c)))
+read e48 = d48
+read z48 = q0
+prove force(z48, 0, e48, 0)

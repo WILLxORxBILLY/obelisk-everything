@@ -1,0 +1,4 @@
+// All ways on the net of six links, counted one by one, as in allways.lean. Links: s-u, u-t, s-v, v-w, w-t, u-w. hist = how many of all ways have each reading of the link s-u (shares).
+function count(N,T){const F=[0];for(let i=1;i<=N;i++)F[i]=F[i-1]+Math.log(i);const lc=g=>Math.abs(g)>N?-Infinity:F[N]-F[(g+N)/2]-F[(N-g)/2],top0=6*(F[N]-2*F[N/2]);let Z=0,top=-Infinity,best=null;const m=Array(6).fill(0),q=Array(6).fill(0),h=new Map();
+ for(let a=-N;a<=N;a+=2){const la=lc(a)+2*lc(T-a);if(la===-Infinity)continue;for(let b=-N;b<=N;b+=2){const g=[a,a-b,T-a,T-a,T-a+b,b],l=la+lc(a-b)+lc(T-a+b)+lc(b);if(l===-Infinity)continue;if(l>top+1e-9){top=l;best=g}const w=Math.exp(l-top0);Z+=w;h.set(a,(h.get(a)||0)+w);for(let i=0;i<6;i++){m[i]+=w*g[i];q[i]+=w*g[i]*g[i]}}}
+ const mean=m.map(x=>x/Z),a=7*T/11,b=T/11;return{ls:[a,a-b,T-a,T-a,T-a+b,b],mean,best,stray:q.map((x,i)=>Math.sqrt(x/Z-mean[i]**2)),hist:[...h].map(([g,w])=>[g,w/Z])}}

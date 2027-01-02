@@ -1,0 +1,76 @@
+# G27. One keeper, two records. j is kept. Two rows a, b, m, c, d and e, f, n, g, h, and j beside both middles, m and n.
+# The first thing is [a, b], its record [c, d], and "they agree" is w = a b c d j. The second thing is [e, f], its record [g, h], and "they agree" is x = e f g h j. These two are the times of the two records (run 98).
+# 1: w and x are silent to each other. 2, 3: both are silent to j. So all three can be sure together, and they are one time.
+# 4 to 6: m holds the first record open, together with j. m is other to j, to w, and to x. So one who is sure of m shares in none of these times.
+# 7 to 12: the three ways of the first cell, [a, b], b c j, b d j, are silent to both times. So both times stand against the same three ways.
+# 13 to 15: the three ways of the second cell, [e, f], f g j, f h j, are silent to the first time too.
+# 16 to 19: the open ways of the first cell are silent to the open ways of the second.
+# 20, 21: take b c j from the first and f g j from the second, together. That is other to the first thing, and to the second. So one who has read either thing can not know how these two ways stand to each other.
+# 22, 23: but the three relations between the ways of the two cells, [a, b] with [e, f], b c j with f g j, b d j with f h j, are silent to each other. So one who has read nothing can be sure of all three, with each way still open.
+# 24: it is not so that m is silent to the second time. 25: it is not so that the two ways together are silent to the first thing.
+model Two {
+  port [a, b, m, c, d, e, f, n, g, h, j]
+  compare = [[0,1,0,0,0,0,0,0,0,0,0], [1,0,1,0,0,0,0,0,0,0,0], [0,1,0,1,0,0,0,0,0,0,1], [0,0,1,0,1,0,0,0,0,0,0], [0,0,0,1,0,0,0,0,0,0,0], [0,0,0,0,0,0,1,0,0,0,0], [0,0,0,0,0,1,0,1,0,0,0], [0,0,0,0,0,0,1,0,1,0,1], [0,0,0,0,0,0,0,1,0,1,0], [0,0,0,0,0,0,0,0,1,0,0], [0,0,1,0,0,0,0,1,0,0,0]]
+}
+case ca = [a]
+case cb = [b]
+case cm = [m]
+case cc = [c]
+case cd = [d]
+case ce = [e]
+case cf = [f]
+case cn = [n]
+case cg = [g]
+case ch = [h]
+case cj = [j]
+read one = [0]
+read d1 = other(other(other(other(compare(other(other(other(other(a, b), c), d), j), ce), compare(other(other(other(other(a, b), c), d), j), cf)), compare(other(other(other(other(a, b), c), d), j), cg)), compare(other(other(other(other(a, b), c), d), j), ch)), compare(other(other(other(other(a, b), c), d), j), cj))
+prove force(one, 0, d1, 0)
+read d2 = compare(other(other(other(other(a, b), c), d), j), cj)
+prove force(one, 0, d2, 0)
+read d3 = compare(other(other(other(other(e, f), g), h), j), cj)
+prove force(one, 0, d3, 0)
+read d4 = other(compare(m, cj), [1])
+prove force(one, 0, d4, 0)
+read d5 = other(other(other(other(other(compare(m, ca), compare(m, cb)), compare(m, cc)), compare(m, cd)), compare(m, cj)), [1])
+prove force(one, 0, d5, 0)
+read d6 = other(other(other(other(other(compare(m, ce), compare(m, cf)), compare(m, cg)), compare(m, ch)), compare(m, cj)), [1])
+prove force(one, 0, d6, 0)
+read d7 = other(other(other(other(compare(other(a, b), ca), compare(other(a, b), cb)), compare(other(a, b), cc)), compare(other(a, b), cd)), compare(other(a, b), cj))
+prove force(one, 0, d7, 0)
+read d8 = other(other(other(other(compare(other(a, b), ce), compare(other(a, b), cf)), compare(other(a, b), cg)), compare(other(a, b), ch)), compare(other(a, b), cj))
+prove force(one, 0, d8, 0)
+read d9 = other(other(other(other(compare(other(other(b, c), j), ca), compare(other(other(b, c), j), cb)), compare(other(other(b, c), j), cc)), compare(other(other(b, c), j), cd)), compare(other(other(b, c), j), cj))
+prove force(one, 0, d9, 0)
+read d10 = other(other(other(other(compare(other(other(b, c), j), ce), compare(other(other(b, c), j), cf)), compare(other(other(b, c), j), cg)), compare(other(other(b, c), j), ch)), compare(other(other(b, c), j), cj))
+prove force(one, 0, d10, 0)
+read d11 = other(other(other(other(compare(other(other(b, d), j), ca), compare(other(other(b, d), j), cb)), compare(other(other(b, d), j), cc)), compare(other(other(b, d), j), cd)), compare(other(other(b, d), j), cj))
+prove force(one, 0, d11, 0)
+read d12 = other(other(other(other(compare(other(other(b, d), j), ce), compare(other(other(b, d), j), cf)), compare(other(other(b, d), j), cg)), compare(other(other(b, d), j), ch)), compare(other(other(b, d), j), cj))
+prove force(one, 0, d12, 0)
+read d13 = other(other(other(other(compare(other(e, f), ca), compare(other(e, f), cb)), compare(other(e, f), cc)), compare(other(e, f), cd)), compare(other(e, f), cj))
+prove force(one, 0, d13, 0)
+read d14 = other(other(other(other(compare(other(other(f, g), j), ca), compare(other(other(f, g), j), cb)), compare(other(other(f, g), j), cc)), compare(other(other(f, g), j), cd)), compare(other(other(f, g), j), cj))
+prove force(one, 0, d14, 0)
+read d15 = other(other(other(other(compare(other(other(f, h), j), ca), compare(other(other(f, h), j), cb)), compare(other(other(f, h), j), cc)), compare(other(other(f, h), j), cd)), compare(other(other(f, h), j), cj))
+prove force(one, 0, d15, 0)
+read d16 = other(other(compare(other(other(b, c), j), cf), compare(other(other(b, c), j), cg)), compare(other(other(b, c), j), cj))
+prove force(one, 0, d16, 0)
+read d17 = other(other(compare(other(other(b, c), j), cf), compare(other(other(b, c), j), ch)), compare(other(other(b, c), j), cj))
+prove force(one, 0, d17, 0)
+read d18 = other(other(compare(other(other(b, d), j), cf), compare(other(other(b, d), j), cg)), compare(other(other(b, d), j), cj))
+prove force(one, 0, d18, 0)
+read d19 = other(other(compare(other(other(b, d), j), cf), compare(other(other(b, d), j), ch)), compare(other(other(b, d), j), cj))
+prove force(one, 0, d19, 0)
+read d20 = other(other(compare(other(other(other(b, c), j), other(other(f, g), j)), ca), compare(other(other(other(b, c), j), other(other(f, g), j)), cb)), [1])
+prove force(one, 0, d20, 0)
+read d21 = other(other(compare(other(other(other(b, c), j), other(other(f, g), j)), ce), compare(other(other(other(b, c), j), other(other(f, g), j)), cf)), [1])
+prove force(one, 0, d21, 0)
+read d22 = other(other(other(compare(other(other(other(b, c), j), other(other(f, g), j)), ca), compare(other(other(other(b, c), j), other(other(f, g), j)), cb)), compare(other(other(other(b, c), j), other(other(f, g), j)), ce)), compare(other(other(other(b, c), j), other(other(f, g), j)), cf))
+prove force(one, 0, d22, 0)
+read d23 = other(other(other(other(other(compare(other(other(other(b, c), j), other(other(f, g), j)), cb), compare(other(other(other(b, c), j), other(other(f, g), j)), cd)), compare(other(other(other(b, c), j), other(other(f, g), j)), cj)), compare(other(other(other(b, c), j), other(other(f, g), j)), cf)), compare(other(other(other(b, c), j), other(other(f, g), j)), ch)), compare(other(other(other(b, c), j), other(other(f, g), j)), cj))
+prove force(one, 0, d23, 0)
+read d24 = other(other(other(other(compare(m, ce), compare(m, cf)), compare(m, cg)), compare(m, ch)), compare(m, cj))
+refute force(one, 0, d24, 0)
+read d25 = other(compare(other(other(other(b, c), j), other(other(f, g), j)), ca), compare(other(other(other(b, c), j), other(other(f, g), j)), cb))
+prove force(one, 0, d25, 0)

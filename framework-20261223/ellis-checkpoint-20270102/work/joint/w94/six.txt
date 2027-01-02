@@ -1,0 +1,41 @@
+/-- told apart is enough: if no sum of some of the a i is silent to everything, each can be told alone -/
+theorem told_alone {ι : Type*} [Fintype ι] [DecidableEq ι] (a : ι → V) (indep : ∀ w : ι → ZMod 2, (∀ v, ∑ i, B v (a i) * w i = 0) → w = 0) : ∃ t : ι → V, ∀ i j, B (t i) (a j) = if i = j then 1 else 0 := by
+  let φ : V →ₗ[ZMod 2] (ι → ZMod 2) := LinearMap.pi fun i => B.flip (a i)
+  have onto : LinearMap.range φ = ⊤ := by
+    by_contra no
+    obtain ⟨f, f0, hf⟩ := Submodule.exists_le_ker_of_lt_top _ (lt_top_iff_ne_top.2 no)
+    have ev : ∀ g : ι → ZMod 2, f g = ∑ i, g i * f (Pi.single i 1) := fun g => by
+      conv_lhs => rw [← Finset.univ_sum_single g]
+      rw [map_sum]; refine sum_congr rfl fun i _ => ?_
+      rw [show (Pi.single i (g i) : ι → ZMod 2) = g i • Pi.single i 1 by rw [← Pi.single_smul, smul_eq_mul, mul_one], map_smul, smul_eq_mul]
+    have w0 := indep (fun i => f (Pi.single i 1)) fun v => by
+      have : f (φ v) = 0 := hf ⟨v, rfl⟩
+      rwa [ev] at this
+    exact f0 (LinearMap.ext fun g => by rw [ev]; simp [fun i => congrFun w0 i])
+  choose t ht using fun i => LinearMap.range_eq_top.1 onto (Pi.single i 1)
+  exact ⟨t, fun i j => by have := congrFun (ht i) j; rw [Pi.single_apply] at this; simpa [φ, eq_comm] using this⟩
+/-- **13. The least start for a record has six things:** two for each one who shares. Three made things are silent to each other and told apart by something, and one made thing c is other to all three. Then there are at least six start things. (Six are enough: a row of five and a sixth at its middle.) -/
+theorem six {S : Type*} [Fintype S] (m : S → V) (all : ⊤ ≤ Submodule.span (ZMod 2) (Set.range m)) (a : Fin 3 → V) (c : V) (sil : ∀ i j, B (a i) (a j) = 0) (o : ∀ i, B c (a i) = 1) (apart : ∀ i j, i ≠ j → ∃ v, B v (a i) ≠ B v (a j)) : 6 ≤ Fintype.card S := by
+  obtain ⟨t, ht⟩ := told_alone B a fun w h => by
+    have hc := h c
+    simp only [Fin.sum_univ_three, o, one_mul] at hc
+    have pair : ∀ i j, i ≠ j → ¬ (∀ v, B v (a i) + B v (a j) = 0) := fun i j ij z => by
+      obtain ⟨v, hv⟩ := apart i j ij
+      rcases bit (B v (a i)) with p | p <;> rcases bit (B v (a j)) with q | q
+      · exact hv (p.trans q.symm)
+      · have := z v; rw [p, q] at this; simp at this
+      · have := z v; rw [p, q] at this; simp at this
+      · exact hv (p.trans q.symm)
+    have h' : ∀ v, B v (a 0) * w 0 + B v (a 1) * w 1 + B v (a 2) * w 2 = 0 := fun v => by have := h v; rwa [Fin.sum_univ_three] at this
+    rcases bit (w 0) with p | p <;> rcases bit (w 1) with q | q <;> rcases bit (w 2) with r | r
+    · ext i; fin_cases i <;> assumption
+    · rw [p, q, r] at hc; simp at hc
+    · rw [p, q, r] at hc; simp at hc
+    · exact (pair 1 2 (by decide) fun v => by simpa [p, q, r] using h' v).elim
+    · rw [p, q, r] at hc; simp at hc
+    · exact (pair 0 2 (by decide) fun v => by simpa [p, q, r] using h' v).elim
+    · exact (pair 0 1 (by decide) fun v => by simpa [p, q, r] using h' v).elim
+    · rw [p, q, r] at hc; exact absurd hc (by decide)
+  have := needs_room B m all a t sil ht
+  simpa using this
+/-- next to each other, in a net

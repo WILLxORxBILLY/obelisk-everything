@@ -1,0 +1,2 @@
+s/  print "# 19: a way of the place.*?\n  print "# 24: .*?\n/  print "# 19: a way of the place, d, acts on z and makes it a b c d. 20 to 22: that is other to x, to y and to z, so it is none of the old three. So with two cells an act of the place changes the set. Somebody has picked it."\n  print "# 23: it is not so that two acts of b leave a b. 24: it is not so that a step tells x y from z."\n/s or die 1;
+s/one\(other\("d", z\)\); nil\(other\(sum\(w\), xy\)\); one\(other\(x, w\)\)/one(other("d", z)); one(other(x, w))/ or die 2;

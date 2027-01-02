@@ -1,0 +1,3 @@
+# adds the parts and prints how great the gaps are beside the place D links away: root of the sum of the 12 squares, beside that at D = 0; and the local power of 1/D
+/^r/{k=$2" "$3; x[k" "$4]+=$5; if($3>top)top=$3; if($2>nn)nn=$2}
+END{for(n=0;n<=nn;n++){split("as the fewest acts|as the least energy|between (beat^2)|the squared gaps",z,"|"); printf "%s:",z[n+1]; if(!far)far=14; for(D=0;D<=far;D+=2){s=0; for(i=0;i<12;i++)s+=x[n" "D" "i]^2; v[D]=sqrt(s); if(D==0)v0=v[0]; printf " %d:%.2e",D,v[D]/v0} printf "\n   falls from one D to the next by:"; for(D=2;D<far;D+=2)printf " %.3g",v[D]/v[D+2]; printf "\n   power of 1/D:"; for(D=2;D<far;D+=2)printf " %.2f",log(v[D]/v[D+2])/log((D+2)/D); print ""}}

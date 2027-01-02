@@ -1,0 +1,15 @@
+// opens the page without a net and moves every control: node check_page.mjs [folder for pictures]
+import path from 'node:path'; import { createRequire } from 'node:module';
+const { chromium } = createRequire(import.meta.url)('playwright');
+const b = await chromium.launch(), cx = await b.newContext({ viewport: { width: 1000, height: 900 }, offline: true, deviceScaleFactor: 2 }), p = await cx.newPage(), errs = [];
+p.on('pageerror', e => errs.push(String(e))); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()) });
+let n = 0, bad = 0; const ok = (t, c) => { n++; if (!c) { bad++; console.log('NOT OK', t) } }, out = process.argv[2], shot = async f => { if (out) await p.screenshot({ path: `${out}/${f}.png`, fullPage: true }) }, say = () => p.textContent('#say'), count = s => p.locator(s).count(), set = (id, v) => p.evaluate(([i, x]) => { const e = document.getElementById(i); e.value = x; e.dispatchEvent(new Event('input')) }, [id, v]);
+const mean = (r, k) => p.evaluate(([r, k]) => { const e = document.getElementById('r'); e.value = r; e.dispatchEvent(new Event('input')); let s = 0, m = 0; for (let i = 0; i < k; i++) { document.getElementById('on').click(); const t = document.getElementById('mean').textContent.match(/held by ([\d.]+) others/); if (t) { s += +t[1]; m++ } } return s / m }, [r, k]);
+await p.goto('file://' + path.resolve('atlas.html')); ok('24 cells', await count('#g .t') === 24 && await count('#g .me') === 1); const s0 = await say(), m0 = s0.match(/held by (\d+) of the 23/); ok('a near is shown', !!m0 && +m0[1] === await count('#g .near')); await shot('near-light');
+const many = await mean(0, 12), some = await mean(.2, 25), few = await mean(1.5, 25); ok(`acts only: no near (${many.toFixed(1)})`, many > 8); ok(`seldom read (${some.toFixed(1)})`, some > 3 && some < many); ok(`often read (${few.toFixed(1)})`, few < 2.5);
+let fits = true, open = 0; for (let i = 0; i < 24; i++) { await p.locator('#g .t').nth(i).click(); const s = await say(), m = s.match(/held by (\d+) of the 23/); if (m) open++; fits = fits && (m ? +m[1] === await count('#g .near') : s.startsWith('This cell was read') && await count('#g .near') === 0) } ok(`each of the 24, ${open} open`, fits);
+await p.locator('#g .t').nth(3).focus(); await p.keyboard.press('Enter'); ok('by key', await p.evaluate(() => document.querySelector('#g .me').parentNode.dataset.i) === '3'); await p.click('#new'); ok('start again', await count('#g .t') === 24);
+ok('table', await count('#t tr') === 13 && (await p.textContent('#t')).startsWith('Readings for each meeting16 cells32 cells64 cells128 cells0.1'));
+await p.emulateMedia({ colorScheme: 'dark' }); await p.setViewportSize({ width: 390, height: 800 }); await p.waitForTimeout(150);
+ok('no sideways scroll', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth)); await shot('near-phone');
+ok('no errors ' + errs, errs.length === 0); await b.close(); console.log(`${n} checks, ${bad} not ok`); process.exit(bad ? 1 : 0);

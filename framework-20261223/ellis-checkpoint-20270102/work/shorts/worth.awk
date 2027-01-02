@@ -1,0 +1,2 @@
+# new worth of each class = mean of the greatest harm over all mixes (last column); growth = how much it grew
+/^kin/{b=int(2*$2); n[b]++; w[b]+=$NF} END{split(OLD,o,","); s=0;t=0; for(b=0;b<6;b++){w[b]=n[b]?w[b]/n[b]:0; m=o[b+1]/1000; s+=w[b]*m; t+=m*m} g=s/t; for(b=0;b<6;b++)printf "%s%d",(b?",":""),w[b]/g*1000+.5; printf " growth %.3f (",g; for(b=0;b<6;b++)printf " %.2f",(o[b+1]>0)?w[b]/(o[b+1]/1000):0; print " by class)"}

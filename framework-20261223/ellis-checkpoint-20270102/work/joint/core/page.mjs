@@ -1,0 +1,8 @@
+// writes the plate and the page: node page.mjs
+import fs from 'node:fs';
+fs.copyFileSync('atlas.src.html','atlas.html');
+const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.size||13}" fill="${o.fill||'#191919'}" text-anchor="${o.a||'start'}" font-weight="${o.w||400}">${t}</text>`;
+let b=T(24,32,'What is kept is a whole stretch of what is new, so two acts cross it',{size:17,w:600})+T(24,54,'A row after one, two and three cuts. The bar is what stood at one place first; the orange lines are the two acts.',{fill:'#666'});
+[1,2,3].forEach((n,k)=>{const L=3**n,N=L+2,y=150+k*120,X=i=>120+600*i/(N-1);b+=T(24,y+4,n===1?'1 cut':n+' cuts',{fill:'#666',size:12})+T(24,y+22,`${L+1} links crossed`,{fill:'#666',size:12})+`<line x1="${X(0)}" x2="${X(N-1)}" y1="${y}" y2="${y}" stroke="#d4d4d4" stroke-width="2"/><rect x="${(X(1)-5).toFixed(1)}" y="${y-62}" width="${(X(L)-X(1)+10).toFixed(1)}" height="12" rx="6" fill="#191919"/>`;for(let i=1;i<=L;i++)b+=`<line x1="${X(i).toFixed(1)}" x2="${X(i).toFixed(1)}" y1="${y-48}" y2="${y-7}" stroke="#e4e4e4"/>`;
+[[0,1],[N-1,L]].forEach(([p,q])=>b+=`<line x1="${X(p).toFixed(1)}" y1="${y}" x2="${(X(q)+(p?3:-3)).toFixed(1)}" y2="${y-54}" stroke="#f47230" stroke-width="3"/>`);for(let i=0;i<N;i++)b+=`<circle cx="${X(i).toFixed(1)}" cy="${y}" r="${n===3?4:5}" fill="${i===0||i===N-1?'#f47230':'#191919'}"/>`});
+fs.writeFileSync('PLATE-11-stretch.svg',`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" width="760" height="430" font-family="system-ui, -apple-system, Segoe UI, sans-serif" role="img" aria-label="An old thing is a stretch of new ones"><rect width="760" height="430" fill="#fff"/>${b}</svg>\n`);

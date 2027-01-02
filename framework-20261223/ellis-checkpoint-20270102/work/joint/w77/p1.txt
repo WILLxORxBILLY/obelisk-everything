@@ -1,0 +1,55 @@
+def maps (st : Store) (cutN : Nat) (cut : List (Array V)) (T long : Float) (k : Array Float) (eps : Float) : (Array C × Array C × Array C × Array Float × Nat × Float) := Id.run do
+
+  let g1 : Array F := #[1,1,1,-36*T]; let g : Array F := #[1,1,1,-9*T]; let pi := 3.141592653589793
+  let s := fun (x : Float) => Float.sin (x/2) * Float.sin (x/2)
+  let beat := fun (q : Array Float) (a : Float) => 2.0 * Float.asin (Float.sqrt (36.0*T/(a*a) * (s (q[0]!*a) + s (q[1]!*a) + s (q[2]!*a))))
+  let w0 := beat k 18; let _ := w0
+  -- all waves of the fine net that fit: 27 ways to add a coarse step, each with its second set, both beats, two shapes
+  let mut md : Array (Array Float × Float × Array C) := #[]; let mut L2 : Array (Array Int) := #[]
+  let a2 : Int := 18 / Int.ofNat cutN; let af := Float.ofInt a2
+  for a in [0:cutN] do for b in [0:cutN] do for c in [0:cutN] do for h in [0:2] do
+    let q := #[k[0]! + 2*pi/18*a.toFloat + pi/af*h.toFloat, k[1]! + 2*pi/18*b.toFloat + pi/af*h.toFloat, k[2]! + 2*pi/18*c.toFloat + pi/af*h.toFloat]
+    let w := beat q af
+    for sg in [-1.0, 1.0] do let (L, vs) := plainWaves st g1 a2 q (sg*w); L2 := L; for v in vs do md := md.push (q, sg*w, v)
+  let nm := md.size
+  let val := fun (L : Array (Array Int)) (a : Int) (q : Array Float) (th : Float) (t0 : Int) (v : Array C) (l : Array Int) =>
+    let i := (L.findIdx? (· == (#[(l[0]!/a + l[1]!/a + l[2]!/a) % 2] : Array Int) ++ #[l[4]!, l[5]!, l[6]!, l[7]!/2])).getD 9999
+    if i == 9999 then (0.0/0.0, 0) else cm v[i]! (ex (dotk q l + th * Float.ofInt ((l[3]! - t0)/2)))
+  let vals := fun (l : Array Int) (md : Array (Array Float × Float × Array C)) (L : Array (Array Int)) (a : Int) (t0 : Int) => Id.run do
+    let i := (L.findIdx? (· == (#[(l[0]!/a + l[1]!/a + l[2]!/a) % 2] : Array Int) ++ #[l[4]!, l[5]!, l[6]!, l[7]!/2])).getD 9999; let dt := Float.ofInt ((l[3]! - t0)/2)
+    return md.map fun (q, th, v) => if i == 9999 then ((0.0/0.0, 0) : C) else cm v[i]! (ex (dotk q l + th * dt))
+  let base : List P := [#[0,0,0], #[18,0,0]]
+  let before_ := (base.flatMap fun o => fiveCells o 3).flatMap (slab · (-2)); let _ := base
+  let fine := base.flatMap fun o => (List.range (cutN*cutN*cutN)).flatMap fun n => fiveCells (add o #[a2*Int.ofNat (n%cutN), a2*Int.ofNat (n/cutN%cutN), a2*Int.ofNat (n/cutN/cutN)]) (a2/6)
+  let after_ := fine.flatMap (slab · 2)
+  let size := cut.foldl (fun s c => s + plainWaves.sizeOf4 c) 0
+  -- kinds of links: 0 before or at the moment 0; 1 inside the cutting tick; 2 at the moment 2 or after
+  let kind := fun (l : Array Int) => let t := l[3]!; let u := t + l[7]!; if t ≤ 0 && u ≤ 0 then 0 else if t ≥ 2 && u ≥ 2 then 2 else 1
+  let isRow := fun (l : Array Int) => kind l == 1 || (l[7]! == 0 && (l[3]! == 0 || l[3]! == 2))
+  let mut ins : Map := {}; let mut rows : Map := {}; let mut fut : Map := {}; let mut futs : Array (Array Int) := #[]
+  for c in ([#[0,0,0], #[a2,0,0]] : List P).flatMap (fun o => (fiveCells o (a2/6)).flatMap (slab · 2)) do for (i, j) in pairs5 do
+    let (l, _) := key k c[i]! c[j]!
+    if kind l == 1 && !ins.contains l then ins := ins.insert l ins.size
+    if isRow l && !rows.contains l then rows := rows.insert l rows.size
+    if kind l == 2 && !fut.contains l then fut := fut.insert l fut.size; futs := futs.push l
+  let Ni := ins.size; let N := Ni + nm; let R := rows.size
+  let mut mv : Array (Array C) := futs.map fun l => vals l md L2 a2 2
+  -- how much each fine wave carries, through the moment 2; made to carry one
+  let mut J : Array C := Array.mkArray (2*nm) (0,0)
+  for c in ([#[0,0,0], #[a2,0,0]] : List P).flatMap fun o => (fiveCells o (a2/6)).flatMap (slab · 2) do
+    let K := st.look 1 c fun _ => cell g c (plainWaves.sizeOf4 c); let id := pairs5.map fun (i, j) => key k c[i]! c[j]!
+    for a in [0:10] do let (la, pa) := id[a]!; if la[3]! == 2 && la[7]! == 0 then for b in [0:10] do let (lb, pb) := id[b]!; if !(lb[3]! == 2 && lb[7]! == 0) then
+      let z := cm (cc pa) pb; let z : C := (K[a*10+b]! * z.1, K[a*10+b]! * z.2); let ua := mv[(fut.get? la).getD 0]!; let ub := mv[(fut.get? lb).getD 0]!
+      for m in [0:nm] do for n in [0:2] do   -- with itself and with its twin
+        let n' := (m/2)*2 + n; let x := cm (cc ua[m]!) (cm z ub[n']!); let y := cm (cc (cm z ub[m]!)) ua[n']!; J := J.modify (m*2+n) (ca · (cs x y))
+  -- J is i times a table that is its own mirror. Take the i away: (x, y) -> (y, -x)
+  let many := Float.ofInt (Int.ofNat (cutN*cutN*cutN)); let H := J.map fun z => ((many * z.2, -many * z.1) : C)
+  let mut sign : Array Float := #[]; let mut tw : Array (C × C) := #[]   -- new = (α own + β twin)
+  for m in [0:nm/2] do
+    let h00 := H[(2*m)*2]!.1; let h01 := H[(2*m)*2+1]!; let h11 := H[(2*m+1)*2+1]!.1
+    let sg := if h00 > 0 then 1.0 else -1.0; let n0 := 1 / Float.sqrt h00.abs
+    -- second: v1 - v0 h01/h00
+    let r : C := (h01.1/h00, h01.2/h00); let n1 := 1 / Float.sqrt (h11 - (h01.1*h01.1 + h01.2*h01.2)/h00).abs
+    sign := (sign.push sg).push sg; tw := (tw.push ((n0,0), (0,0))).push ((n1,0), (-n1*r.1, -n1*r.2))
+  mv := mv.map fun u => (Array.range nm).map fun m => let (a, b) := tw[m]!; if m % 2 == 0 then cm a u[m]! else ca (cm a u[m]!) (cm b u[m-1]!)
+  -- the same for the wave that comes, through the moment 0

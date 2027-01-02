@@ -1,0 +1,5 @@
+# Turns SHORT.md (62d588b3) into the next one: perl -0pi fix_short_29.pl SHORT.md
+s{And by the thirty-second to forty-fifth runs \((.*?)`RATIO\.md`\)}{And by the thirty-second to forty-sixth runs ($1`RATIO.md`, `TICK.md`)};
+s{(Then the store of an edge is its length times its gap, and one strength is left for all \(45\)\.)}{$1 The pace of clocks is itself a length: a tick is one more edge, which counts with the opposite sign. That sign, and that there is only one direction of ticks, follow from the demand that news never carries less than nothing. So what must be supplied is: places that stay, a length for each edge, ticks among them, and one strength (46).};
+s{\*\*The question to force now is: is a tick just one more edge\?\*\* That is about line 6, and so about a formulation, and not about the bare register \(45\)\.}{**The question to force now is: does a closed space of cells grow, by the rule of line 6?** That would be about line 5 as well. It is about a formulation, and not about the bare register (46).};
+s{\| \| \| 45 \| `RATIO\.md` \|}{| | | 45 | `RATIO.md` |\n| | | 46 | `TICK.md` |};

@@ -1,0 +1,8 @@
+# Turns the first RULER.md (d824acb9) into the second one: perl -0pi fix_ruler.pl RULER.md
+s{Nothing in the repository was changed\.\n}{Nothing in the repository was changed. Corrected the same day after the framework session's review: points 3 and 4, and sections 1, 3 and 4.\n};
+s{(So a ruler only ever gives a \*\*ratio\*\*: the links of the distance, divided by the links of the ruler\.)}{$1 This is a definition, and it is supplied: nothing in the register carries a ruler along a way and counts.};
+s{(So whoever measures again with the same ruler sees no shrinking\.)}{$1 [Mine: a ruler in nature may also be a pattern that lasts while its parts are renewed. Then it is a fresh one.]};
+s{(This is a failure against Ellis, and a plain one\.)}{$1 Nor does any kept ruler last (section 1).};
+s{After about log₂ R rounds its ends are one or two links apart, and it is of no more use\.}{After about log₂ R rounds its ends are one or two links apart, and it is of no more use. **So every kept ruler wears out.** If the start has an end, there comes a round after which no ruler is left, since all that is linked is near in the end (run 16). If it has no end, there is always a longer ruler to be found, but each single one wears out too. [Mine]};
+s{(So Einstein's objection holds here too\.)}{$1 It has force if rulers of different ages exist side by side, as atoms with different pasts do in nature.};
+s{(Only this is claimed now: that a ruler is laid end to end along the shortest way, and that a scale counts things\.)}{$1 Both are supplied. The first is the definition at the head of this report, and not something that happens in the register.};

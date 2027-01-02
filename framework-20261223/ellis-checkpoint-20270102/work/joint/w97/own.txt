@@ -1,0 +1,60 @@
+/-! ## Each record has its own three cells, in every world (a reading of the Finster session, proved here) -/
+section own
+variable {V : Type*} [AddCommGroup V] [Module (ZMod 2) V] (B : V →ₗ[ZMod 2] V →ₗ[ZMod 2] ZMod 2)
+/-- if no sum of some of the a i is silent to everything, each can be told alone -/
+theorem told_alone {ι : Type*} [Fintype ι] [DecidableEq ι] (a : ι → V) (indep : ∀ w : ι → ZMod 2, (∀ v, ∑ i, B v (a i) * w i = 0) → w = 0) : ∃ t : ι → V, ∀ i j, B (t i) (a j) = if i = j then 1 else 0 := by
+  let φ : V →ₗ[ZMod 2] (ι → ZMod 2) := LinearMap.pi fun i => B.flip (a i)
+  have onto : LinearMap.range φ = ⊤ := by
+    by_contra no
+    obtain ⟨f, f0, hf⟩ := Submodule.exists_le_ker_of_lt_top _ (lt_top_iff_ne_top.2 no)
+    have ev : ∀ g : ι → ZMod 2, f g = ∑ i, g i * f (Pi.single i 1) := fun g => by
+      conv_lhs => rw [← Finset.univ_sum_single g]
+      rw [map_sum]; refine sum_congr rfl fun i _ => ?_
+      rw [show (Pi.single i (g i) : ι → ZMod 2) = g i • Pi.single i 1 by rw [← Pi.single_smul, smul_eq_mul, mul_one], map_smul, smul_eq_mul]
+    have w0 := indep (fun i => f (Pi.single i 1)) fun v => by
+      have : f (φ v) = 0 := hf ⟨v, rfl⟩
+      rwa [ev] at this
+    exact f0 (LinearMap.ext fun g => by rw [ev]; simp [fun i => congrFun w0 i])
+  choose t ht using fun i => LinearMap.range_eq_top.1 onto (Pi.single i 1)
+  exact ⟨t, fun i j => by have := congrFun (ht i) j; rw [Pi.single_apply] at this; simpa [φ, eq_comm] using this⟩
+/-- **8. Every record has its own three cells.** Any world, of any size. a 0: the thing, a 1: its record, a 2: what the judge keeps. They are silent to each other and told apart, and c is other to all three (run 94). Then there are t 0, t 1, t 2, each other to its own a and silent to the other two, which together are c. So thing, record and judge have a cell each, c lies in the three together, and nothing in these three cells but nothing itself is silent to all six. -/
+theorem own_three_cells (a : Fin 3 → V) (c : V) (sil : ∀ i j, B (a i) (a j) = 0) (o : ∀ i, B c (a i) = 1) (apart : ∀ i j, i ≠ j → ∃ v, B v (a i) ≠ B v (a j)) : ∃ t : Fin 3 → V, (∀ i j, B (t i) (a j) = if i = j then 1 else 0) ∧ t 0 + t 1 + t 2 = c ∧ ∀ α β : Fin 3 → ZMod 2, (∀ j, B (∑ i, α i • a i + ∑ i, β i • t i) (a j) = 0) → (∀ j, B (t j) (∑ i, α i • a i + ∑ i, β i • t i) = 0) → α = 0 ∧ β = 0 := by
+  obtain ⟨s, hs⟩ := told_alone B a fun w h => by
+    have hc := h c
+    simp only [Fin.sum_univ_three, o, one_mul] at hc
+    have pair : ∀ i j, i ≠ j → ¬ (∀ v, B v (a i) + B v (a j) = 0) := fun i j ij z => by
+      obtain ⟨v, hv⟩ := apart i j ij
+      have := z v
+      rcases bit (B v (a i)) with p | p <;> rcases bit (B v (a j)) with q | q
+      · exact hv (p.trans q.symm)
+      · rw [p, q] at this; simp at this
+      · rw [p, q] at this; simp at this
+      · exact hv (p.trans q.symm)
+    have h' : ∀ v, B v (a 0) * w 0 + B v (a 1) * w 1 + B v (a 2) * w 2 = 0 := fun v => by have := h v; rwa [Fin.sum_univ_three] at this
+    rcases bit (w 0) with p | p <;> rcases bit (w 1) with q | q <;> rcases bit (w 2) with r | r
+    · ext i; fin_cases i <;> assumption
+    · rw [p, q, r] at hc; simp at hc
+    · rw [p, q, r] at hc; simp at hc
+    · exact (pair 1 2 (by decide) fun v => by simpa [p, q, r] using h' v).elim
+    · rw [p, q, r] at hc; simp at hc
+    · exact (pair 0 2 (by decide) fun v => by simpa [p, q, r] using h' v).elim
+    · exact (pair 0 1 (by decide) fun v => by simpa [p, q, r] using h' v).elim
+    · rw [p, q, r] at hc; exact absurd hc (by decide)
+  have tw : ∀ v : V, v + v = 0 := fun v => by
+    have h : (2 : ZMod 2) • v = 0 := by rw [show (2 : ZMod 2) = 0 from rfl, zero_smul]
+    rwa [two_smul] at h
+  have alone : ∀ i j, B ((![s 0, s 1, c + s 0 + s 1] : Fin 3 → V) i) (a j) = if i = j then 1 else 0 := by
+    intro i j; fin_cases i <;> fin_cases j <;> simp [hs, o] <;> decide
+  refine ⟨![s 0, s 1, c + s 0 + s 1], alone, ?_, fun α β h1 h2 => ?_⟩
+  · show s 0 + s 1 + (c + s 0 + s 1) = c
+    rw [show s 0 + s 1 + (c + s 0 + s 1) = (s 0 + s 0) + (s 1 + s 1) + c by abel, tw, tw, zero_add, zero_add]
+  · generalize (![s 0, s 1, c + s 0 + s 1] : Fin 3 → V) = t at alone h1 h2
+    have hβ : ∀ j, β j = 0 := fun j => by
+      have := h1 j
+      simpa [map_add, map_sum, LinearMap.add_apply, LinearMap.sum_apply, sil, alone] using this
+    have hα : ∀ j, α j = 0 := fun j => by
+      have := h2 j
+      simpa [map_add, map_sum, hβ, alone] using this
+    exact ⟨funext hα, funext hβ⟩
+end own
+end Keep

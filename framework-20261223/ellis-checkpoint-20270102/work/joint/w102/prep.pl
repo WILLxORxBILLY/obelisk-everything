@@ -1,0 +1,15 @@
+# run 102: replay from that of run 93; notes and mends in run 101, shared ledger, short list; chosen by name of the file
+sub must { my ($ok, $n) = @_; die "no match $n in $ARGV\n" unless $ok }
+if ($ARGV =~ /replay/) {
+  must(s/Replay of run 93/Replay of run 102/, 1); s/for f in rounds rules star goes/for f in stay ties bodies/g; s/minus_obl/stay_obl/g; s/G20/G30/g; s/PLATE-24-minus/PLATE-33-stay/g; s/Minus\.lean/Stay.lean/g; s/Minus\.log/Stay.log/g; must(s/cp page\.mjs atlas\.src\.html goes\.log/cp page.mjs atlas.src.html world.mjs stay.mjs ties.mjs stay.log ties.log/, 2);
+} elsif ($ARGV =~ /nearby\/README/) {
+  must(s/(## The answer\n\n)/$1> **Run 102 (`..\/staynear\/README.md`) answers the last question.** Near ones stay near if there are facts and if only what is joined can meet. A reading leaves one tie, and that is enough without a net. But then the world falls apart into twos.\n\n/, 3);
+  must(s/(\*\*How often are things read\?\*\*)/**The price.** (Found by the Finster session.) A cell that was just read has a sure way, so nobody holds its space. At 0.8 readings for each meeting only about a quarter of the cells is open at one moment, and at 2 only about one in twelve. So where the near is safe there is little space left to be held. Near and space pull against each other.\n\n**Two edges.** What *holds* a cell stays small from somewhere between 0.3 and 0.6 on. What *hangs together* falls into small pieces from about 0.65 on, counted by the Finster and framework sessions for up to 1,024 cells. (They count for each meeting of two: 1.3.) The sure bound of 2 (for them 4) is known for such worlds. [Known: Nahum and others, section 7]\n\n$1/, 4);
+  must(s/(- \*\*The Finster session:\*\* who reads a cell takes its space from the rest\.)/$1 And the price./, 5);
+} elsif ($ARGV =~ /SHARED/) {
+  must(s/(- \*\*Next:\*\* why do near ones stay near\?)/- **The price** (Finster session): where the near is safe, most cells were just read, so little space is held. What hangs together falls apart from about 0.65 readings for each meeting as one cell sees it (1.3 for each meeting of two; Finster and framework sessions).\n- **Settled by run 102:** facts, and that only what is joined can meet.\n$1/, 6);
+} else {
+  must(s/thirty-second to hundred-and-first runs/thirty-second to hundred-and-second runs/, 7);
+  must(s/\*\*The question to force now is: why do near ones stay near\?\*\*/**The one who read you stays with you (102, `closure\/staynear\/README.md`).** Near ones stay near if there are facts and if only what is joined can meet. Neither is enough alone. Nobody becomes a neighbour from nowhere: what starts apart is never joined by anything made. And a reading cuts two of three ties and leaves one, "they agree". If meetings follow these ties, near ones stay near with no net at all. But then the world falls apart into twos. Read into it: that such a tie can carry a meeting. **The question to force now is: what holds the world together?**/, 8);
+  must(s/(\| \| \| 101 \| `closure\/nearby\/README\.md` \|\n)/$1| | | 102 | `closure\/staynear\/README.md` |\n/, 9);
+}

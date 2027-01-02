@@ -1,0 +1,5 @@
+model Idle {
+  port [P = [1, 0], Q = [0, 1]]
+  compare([[P, Q]])
+}
+line pp = line(P, P)

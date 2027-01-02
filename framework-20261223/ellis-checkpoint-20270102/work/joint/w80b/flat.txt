@@ -1,0 +1,6 @@
+/-- **10. What was flat stays flat under the least squares.** Y = the ways to settle the new lengths, gap y = the gaps of each. If one of the allowed ways has no gap at all, then a way with the least sum of squared gaps has none either. (Asked for by the framework session; run 79 had it by hand.) -/
+theorem flat_stays_flat {Y ι : Type*} (gap : Y → ι → ℝ) (U : Finset ι) (allowed : Set Y) (flat : Y) (hf : flat ∈ allowed) (none : ∀ i ∈ U, gap flat i = 0) (y : Y) (least : ∀ z ∈ allowed, ∑ i ∈ U, gap y i ^ 2 ≤ ∑ i ∈ U, gap z i ^ 2) : ∀ i ∈ U, gap y i = 0 := by
+  have h := least flat hf
+  rw [sum_eq_zero (s := U) (f := fun i => gap flat i ^ 2) fun i hi => by rw [none i hi]; ring] at h
+  have z := (sum_eq_zero_iff_of_nonneg fun i _ => sq_nonneg (gap y i)).1 (le_antisymm h (sum_nonneg fun i _ => sq_nonneg (gap y i)))
+  exact fun i hi => pow_eq_zero_iff (two_ne_zero) |>.1 (z i hi)

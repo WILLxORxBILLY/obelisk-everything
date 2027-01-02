@@ -1,0 +1,5 @@
+undef $/; $_ = <STDIN>;
+s/thirty-second to eighty-sixth runs/thirty-second to eighty-seventh runs/ or die 1;
+s/\*\*The question to force now is: at even places, why do the counts come from lengths\?\*\*/**That the counts come from lengths is not supplied any more (87, `closure\/forced\/README.md`).** Let each link have one number, and let no place have a position. Then round a ring there is just one thing to tell, and that is the bend, in any number of directions. If the law is near and two-way besides, then in three directions there is one law. In four the laws that are the same everywhere are Einstein's to first order, one for each metric and no others, and only in four are there as many laws as metrics. There each place has one law of its own, and its squared distance is what the law multiplies it with. So lengths come out and are not put in. Still supplied: a start with room, one number for each link, near. **The question to force now is: is time forced?** Nothing yet says which of the metrics./ or die 2;
+s/(\| \| \| 86 \| `closure\/grain\/README\.md` \|\n)/$1| | | 87 | `closure\/forced\/README.md` |\n/ or die 3;
+print;

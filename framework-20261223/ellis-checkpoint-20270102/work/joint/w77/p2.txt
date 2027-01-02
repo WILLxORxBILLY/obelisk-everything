@@ -1,0 +1,47 @@
+  let scale := 5000.0; let gc : Array F := #[1,1,1,-9*T*long*long]   -- the cutting tick may be longer than the others
+  -- the equations of one side. what : 0 = an inner length, 1 = a fine wave, 2 = a coarse wave after, 3 = known
+  let spatial := fun (l : Array Int) (t : Int) => l[3]! == t && l[7]! == 0
+  -- made to carry one, as above
+  let norm := fun (u : Array C) => (Array.range nm).map fun m => let (a, b) := tw[m]!; if m % 2 == 0 then cm a u[m]! else ca (cm a u[m]!) (cm b u[m-1]!)
+  let fineAt := fun (l : Array Int) => norm (vals l md L2 a2 2)
+  let homeF := fun (v : V) => let a := v[0]! / a2; let b := v[1]! / a2; let c := v[2]! / a2; let a := if (a+b+c) % 2 == 0 then a else a - 1; let s : V := #[a2*a, a2*b, a2*c, 0]; (subV v s, s)
+  let pushes := fun (t0 : Int) => Id.run do
+    let mut T : Std.HashMap (Array Int) (Array C) := {}; let mut atL : Std.HashMap (Array Int) (Array C) := {}
+    for c in ([#[0,0,0], #[a2,0,0]] : List P).flatMap fun o => (fiveCells o (a2/6)).flatMap (slab · t0) do
+      let K := st.look 1 c fun _ => cell g c (plainWaves.sizeOf4 c); let id := pairs5.map fun (i, j) => let (u, v) := if first c[i]! c[j]! then (c[i]!, c[j]!) else (c[j]!, c[i]!); u ++ subV v u
+      for l in id do if !atL.contains l then atL := atL.insert l (fineAt l)
+      for a in [0:10] do
+        let l := id[a]!
+        if spatial l 2 then
+          let (h, s) := homeF (l.extract 0 4); let key := h ++ l.extract 4 8; let ph := md.map fun (q, _, _) => ex (-(dotk q s))
+          let mut sum : Array C := (T.get? key).getD (Array.mkArray nm (0,0))
+          for t in [0:10] do let u := (atL.get? id[t]!).getD #[]; let x := K[a*10+t]!; if x != 0 then for m in [0:nm] do let z := cm ph[m]! u[m]!; sum := sum.modify m fun y => (y.1 + x*z.1, y.2 + x*z.2)
+          T := T.insert key sum
+    return T
+  let carry := fun (T : Std.HashMap (Array Int) (Array C)) (l : Array Int) => let (h, s) := homeF (l.extract 0 4); let p := (T.get? (h ++ l.extract 4 8)).getD #[]; (Array.range nm).map fun (m : Nat) => let (q, _, _) : Array Float × Float × Array C := md[m]!; cm (ex (dotk q s)) p[m]!
+  let build := fun (cells : List (Array V)) (cutAt : Int) (what : Array Int → Nat) (row : Array Int → Bool) (fineAt : Array Int → Array C) (coarseAt : Array Int → Array C) (known : Array Int → C × C) (nb : Nat) (T : Std.HashMap (Array Int) (Array C)) => Id.run do
+    let mut ins : Map := {}; let mut rows : Map := {}; let mut fa : Std.HashMap (Array Int) (Array C) := {}; let mut ca_ : Std.HashMap (Array Int) (Array C) := {}
+    for c in cells do for (i, j) in pairs5 do
+      let (l, _) := key k c[i]! c[j]!
+      if what l == 0 && !ins.contains l then ins := ins.insert l ins.size
+      if row l && !rows.contains l then rows := rows.insert l rows.size
+      if what l == 1 && !fa.contains l then fa := fa.insert l (fineAt l)
+      if what l == 2 && !ca_.contains l then ca_ := ca_.insert l (coarseAt l)
+    let Ni := ins.size; let N := Ni + nm + nb; let R := rows.size
+    let mut A : Array C := Array.mkArray (R*N) (0,0); let mut b : Array (C × C) := Array.mkArray R ((0,0),(0,0))
+    for c in cells do
+      let isCut := (c.foldl (fun s v => min s v[3]!) 99) == cutAt && (c.foldl (fun s v => max s v[3]!) (-99)) == cutAt + 2
+      let K := st.look (if isCut then 2 else 1) c fun _ => cell (if isCut then gc else g) c (plainWaves.sizeOf4 c * (if isCut then long else 1)); let id := pairs5.map fun (i, j) => key k c[i]! c[j]!
+      for a in [0:10] do
+        let (la, pa) := id[a]!
+        if row la then
+          let r := (rows.get? la).getD 0
+          for t in [0:10] do
+            let (lb, pb) := id[t]!; let z := cm (cc pa) pb; let x := scale * K[a*10+t]!; let z : C := (x*z.1, x*z.2)
+            match what lb with
+            | 0 => A := A.modify (r*N + (ins.get? lb).getD 0) (ca · z)
+            | 1 => let u := (fa.get? lb).getD #[]; for m in [0:nm] do A := A.modify (r*N + Ni + m) (ca · (cm z u[m]!))
+            | 2 => let u := (ca_.get? lb).getD #[]; for m in [0:nb] do A := A.modify (r*N + Ni + nm + m) (ca · (cm z u[m]!))
+            | _ => let (v, v') := known lb; b := b.modify r fun u => (cs u.1 (cm z v), cs u.2 (cm z v'))
+    for (l, r) in rows.toList do if spatial l 2 then let p := carry T l; for m in [0:nm] do A := A.modify (r*N + Ni + m) fun y => (y.1 + scale * p[m]!.1, y.2 + scale * p[m]!.2)
+    return takeOut Ni N R A b eps

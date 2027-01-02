@@ -1,0 +1,1 @@
+s/(\*\*Is time forced\?\*\* That is the question to force now\.)/$1\n\n**Run 88 (`..\/time\/README.md`): yes.** If news stays small from makers to made, one direction stands against all others. In the core news does stay small, because each act can be taken back. And "near" goes down to "finite reach, seen from afar"./ or die 1;

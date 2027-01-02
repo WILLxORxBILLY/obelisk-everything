@@ -1,0 +1,26 @@
+# G12. A row of four start things i1 .. i4, each other to the next: each joins a point and the next.
+# 1: [i1, i2] and its twin get the same answer from all. No act tells them apart.
+# 2: [i1, i2] and [i3, i4] are alike but for their place, and the four do tell them apart.
+# 3: [i1, i2] is silent to i4, which is not next to it. 4: [[i1, i2], i3] answers at its two ends and beyond, and is silent to i2 in its middle.
+# 5: the ends are all it means: [i1, [i2, i3]] gets the same answers.
+model Row {
+  port [i1, i2, i3, i4]
+  compare = [[0,1,0,0], [1,0,1,0], [0,1,0,1], [0,0,1,0]]
+}
+case res = [i1, i2, i3, i4]
+read none = [0, 0, 0, 0]
+a = other(i1, i2)
+b = other(i2, i1)
+c = other(i3, i4)
+read d1 = other(compare(a, res), compare(b, res))
+prove force(none, 0, d1, 0)
+read d2 = other(compare(a, res), compare(c, res))
+refute force(none, 0, d2, 0)
+read d3 = other(compare(a, res), [1, 1, 1, 0])
+prove force(none, 0, d3, 0)
+w = other(a, i3)
+u = other(i1, other(i2, i3))
+read d4 = other(compare(w, res), [1, 0, 1, 1])
+prove force(none, 0, d4, 0)
+read d5 = other(compare(w, res), compare(u, res))
+prove force(none, 0, d5, 0)

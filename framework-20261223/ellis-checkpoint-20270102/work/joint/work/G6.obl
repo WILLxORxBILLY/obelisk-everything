@@ -1,0 +1,101 @@
+# G6. Rank 6, the real comparison form (columns 36,20,11,4,2,1). e5 is the real actor 32, e4 is the real actor 16; they are silent to each other. t is the first target, 7.
+# The two actors are made in three ways. The first maker pair is always p, q. The second is r1, s1 (all four other to p, q), r0, s0 (all silent), or rm, sm (two and two).
+# Everything that can be read of the made things, and of what they do, is the same each time. Only the four comparisons across the makers differ, and with them the sign between the two orders.
+model Makers {
+  port [p, q, r1, s1, r0, s0, rm, sm, t, twin, e0, e1, e2, e3, e4, e5]
+  compare = [[0,1,1,1,0,0,0,0,1,1,0,0,1,0,0,1], [1,0,1,1,0,0,1,1,0,1,1,0,1,0,0,1], [1,1,0,1,1,0,0,1,1,0,1,1,1,1,1,0], [1,1,1,0,0,1,1,0,0,1,1,0,1,1,1,0], [0,0,1,0,0,1,0,1,1,1,0,0,1,0,1,0], [0,0,0,1,1,0,1,0,0,0,0,1,1,0,1,0], [0,1,0,1,0,1,0,1,0,0,0,0,0,0,1,1], [0,1,1,0,1,0,1,0,1,1,0,1,0,0,1,1], [1,0,1,0,1,0,0,1,0,1,1,1,0,1,1,1], [1,1,0,1,1,0,0,1,1,0,1,1,1,1,1,0], [0,1,1,1,0,0,0,0,1,1,0,0,1,0,0,1], [0,0,1,0,0,1,0,1,1,1,0,0,1,0,1,0], [1,1,1,1,1,1,0,0,0,1,1,1,0,1,0,0], [0,0,1,1,0,0,0,0,1,1,0,0,1,0,0,0], [0,0,1,1,1,1,1,1,1,1,0,1,0,0,0,0], [1,1,0,0,0,0,1,1,1,0,1,0,0,0,0,0]]
+}
+read four = [0, 0, 0, 0]
+case res = [e0, e1, e2, e3, e4, e5]
+# 1. made things: produce(p, q) is the actor 32; the three second pairs all make the actor 16
+read d1 = other(compare(produce(p, q), res), compare(e5, res))
+read z1 = [0, 0, 0, 0, 0, 0]
+prove force(z1, 0, d1, 0)
+read d2 = other(compare(produce(r1, s1), res), compare(e4, res))
+read z2 = [0, 0, 0, 0, 0, 0]
+prove force(z2, 0, d2, 0)
+read d3 = other(compare(produce(r0, s0), res), compare(e4, res))
+read z3 = [0, 0, 0, 0, 0, 0]
+prove force(z3, 0, d3, 0)
+read d4 = other(compare(produce(rm, sm), res), compare(e4, res))
+read z4 = [0, 0, 0, 0, 0, 0]
+prove force(z4, 0, d4, 0)
+# 2. across the makers: all other, all silent, mixed
+x11 = compare([p], [r1])
+x12 = compare([p], [s1])
+x13 = compare([q], [r1])
+x14 = compare([q], [s1])
+read y1 = [x11, x12, x13, x14]
+read c1 = other(y1, [1, 1, 1, 1])
+prove force(four, 0, c1, 0)
+x21 = compare([p], [r0])
+x22 = compare([p], [s0])
+x23 = compare([q], [r0])
+x24 = compare([q], [s0])
+read y2 = [x21, x22, x23, x24]
+read c2 = other(y2, [0, 0, 0, 0])
+prove force(four, 0, c2, 0)
+x31 = compare([p], [rm])
+x32 = compare([p], [sm])
+x33 = compare([q], [rm])
+x34 = compare([q], [sm])
+read y3 = [x31, x32, x33, x34]
+read c3 = other(y3, [0, 0, 1, 1])
+prove force(four, 0, c3, 0)
+# 3. the two orders of the two acts on the target t leave the same, whoever made the actors
+read d5 = other(compare(turn(e5, turn(e4, t)), res), compare(turn(e4, turn(e5, t)), res))
+read z5 = [0, 0, 0, 0, 0, 0]
+prove force(z5, 0, d5, 0)
+read d6 = other(compare(turn(produce(p, q), turn(produce(r1, s1), t)), res), compare(turn(produce(r0, s0), turn(produce(p, q), t)), res))
+read z6 = [0, 0, 0, 0, 0, 0]
+prove force(z6, 0, d6, 0)
+# 4. a twin in place of the maker r1: nothing made or turned shows it
+read d7 = other(compare(produce(twin, s1), res), compare(produce(r1, s1), res))
+read z7 = [0, 0, 0, 0, 0, 0]
+prove force(z7, 0, d7, 0)
+read d8 = other(compare(turn(produce(twin, s1), turn(produce(p, q), t)), res), compare(turn(produce(r1, s1), turn(produce(p, q), t)), res))
+read z8 = [0, 0, 0, 0, 0, 0]
+prove force(z8, 0, d8, 0)
+# 5. done and taken back reads as never done; done once does not
+read d9 = other(compare(turn(e5, turn(e5, t)), res), compare(t, res))
+read z9 = [0, 0, 0, 0, 0, 0]
+prove force(z9, 0, d9, 0)
+read once = other(compare(turn(e5, t), res), compare(t, res))
+refute force(z1, 0, once, 0)
+# 6. the sign: the four products in both orders. -1 throughout, +1 throughout, no one sign
+# the same four as signed words: one
+onew1 = word("XI")
+onew2 = word("YI")
+onew3 = word("ZX")
+onew4 = word("ZY")
+ones1 = other(enact(enact(onew1, onew3), "sign"), enact(enact(onew3, onew1), "sign"))
+ones2 = other(enact(enact(onew1, onew4), "sign"), enact(enact(onew4, onew1), "sign"))
+ones3 = other(enact(enact(onew2, onew3), "sign"), enact(enact(onew3, onew2), "sign"))
+ones4 = other(enact(enact(onew2, onew4), "sign"), enact(enact(onew4, onew2), "sign"))
+read onesigns = [ones1, ones2, ones3, ones4]
+read onewant = other(onesigns, [1, 1, 1, 1])
+prove force(four, 0, onewant, 0)
+# the same four as signed words: nil
+nilw1 = word("XI")
+nilw2 = word("ZI")
+nilw3 = word("IX")
+nilw4 = word("IZ")
+nils1 = other(enact(enact(nilw1, nilw3), "sign"), enact(enact(nilw3, nilw1), "sign"))
+nils2 = other(enact(enact(nilw1, nilw4), "sign"), enact(enact(nilw4, nilw1), "sign"))
+nils3 = other(enact(enact(nilw2, nilw3), "sign"), enact(enact(nilw3, nilw2), "sign"))
+nils4 = other(enact(enact(nilw2, nilw4), "sign"), enact(enact(nilw4, nilw2), "sign"))
+read nilsigns = [nils1, nils2, nils3, nils4]
+read nilwant = other(nilsigns, [0, 0, 0, 0])
+prove force(four, 0, nilwant, 0)
+# the same four as signed words: mix
+mixw1 = word("ZI")
+mixw2 = word("XI")
+mixw3 = word("ZX")
+mixw4 = word("ZZ")
+mixs1 = other(enact(enact(mixw1, mixw3), "sign"), enact(enact(mixw3, mixw1), "sign"))
+mixs2 = other(enact(enact(mixw1, mixw4), "sign"), enact(enact(mixw4, mixw1), "sign"))
+mixs3 = other(enact(enact(mixw2, mixw3), "sign"), enact(enact(mixw3, mixw2), "sign"))
+mixs4 = other(enact(enact(mixw2, mixw4), "sign"), enact(enact(mixw4, mixw2), "sign"))
+read mixsigns = [mixs1, mixs2, mixs3, mixs4]
+read mixwant = other(mixsigns, [0, 0, 1, 1])
+prove force(four, 0, mixwant, 0)

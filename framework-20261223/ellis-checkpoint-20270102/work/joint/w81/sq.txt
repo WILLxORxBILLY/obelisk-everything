@@ -1,0 +1,5 @@
+/-- **1b. The squared gap is a count of comparings.** Compare each piece of a gap with each piece of the same gap. Then the square of the gap is N * N, less twice the number of comparings that come out "other". So the sum of squared gaps is least just when the most pieces of a gap are other to each other. (Asked for by the framework session.) -/
+theorem square_is_a_count (N : ℕ) (b : Fin N → Bool) : (∑ n, piece (b n)) ^ 2 = (N : ℝ) ^ 2 - 2 * ((univ.filter fun p : Fin N × Fin N => b p.1 ≠ b p.2).card : ℝ) := by
+  have e : ∀ x y : Bool, piece x * piece y = 1 - 2 * (if x ≠ y then (1:ℝ) else 0) := by intro x y; cases x <;> cases y <;> norm_num [piece]
+  rw [sq, sum_mul_sum, ← sum_product', sum_congr rfl fun p _ => e (b p.1) (b p.2), sum_sub_distrib, ← mul_sum, sum_boole]
+  simp [sq]

@@ -1,0 +1,2 @@
+if ($ARGV =~ /lean/) { s/  constructor <;> intro h <;> refine ⟨\?_, \?_, \?_⟩ <;> first \| omega \| \(refine ⟨\?_, \?_⟩ <;> omega\)\n/  omega\n/ or die 1; s/exact even_add_self _/exact Even.add_self _/ or die 2 }
+else { s/(console\.log\(`all six together are as long in every direction: [^\n]*?\)`\)) \}/$1; console.log(`ways: \${way.map(v => v.map(x => (x \/ len[0]).toFixed(6)).join(' ')).join('; ')}`) }/ or die 3 }

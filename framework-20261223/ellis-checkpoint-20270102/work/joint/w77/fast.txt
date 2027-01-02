@@ -1,0 +1,10 @@
+/-- the same count written with the plainest steps, for the kernel: z = a whole number moved up by 16, so that it is never below 0 -/
+def up (x : ℤ) : ℕ := (x + 16).toNat
+def find (n : ℕ) : List (ℕ × ℤ) → ℤ
+  | [] => 0
+  | t :: l => bif Nat.beq n t.1 then t.2 else find n l
+def add (l : List (ℕ × ℤ)) (n : ℕ) : List (ℤ × ℕ) → ℤ → ℤ
+  | [], s => s
+  | t :: r, s => match find (Nat.add n t.2) l with
+    | .ofNat 0 => add l n r s
+    | v => add l n r (s + t.1 * v)

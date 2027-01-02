@@ -1,0 +1,2 @@
+# Turns PRICE.md (993633dc) into the next one: perl -0pi fix_price_18.pl PRICE.md
+s{(but for what happens at the size of one link\. That size is not given\.)}{$1 `TRACE.md` (65) says what that is: short news lags behind, and fast things must shed it. Rays from space then allow only links shorter than about 16 Planck lengths, or between 3 × 10⁻¹¹ and 5 × 10⁻⁵ metres, if acts have a size. Without a size of act only the second is left.};

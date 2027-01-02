@@ -1,0 +1,34 @@
+# E1. Ellis's coherent level is the word reuse; the least level that answers a question is compile. One pair, every actor.
+model OnePair {
+  port [a, b]
+  compare = [[0, 1], [1, 0]]
+}
+q0 = other(a, a)
+c = other(a, b)
+case meanings = [q0, a, b, c]
+read ra = compare(a, meanings)
+read rb = compare(b, meanings)
+read rc = compare(c, meanings)
+read whole = [ra, rb]
+read something = [0, 1, 1, 1]
+read nothing = [0, 0, 0, 0]
+# no question about meaning is a level when all three may act
+refute reuse(meanings, ra, [turn(a), turn(b), turn(c)])
+refute reuse(meanings, rb, [turn(a), turn(b), turn(c)])
+refute reuse(meanings, rc, [turn(a), turn(b), turn(c)])
+# the three levels that survive: everything as one, something or neither, each meaning by itself
+prove reuse(meanings, nothing, [turn(a), turn(b), turn(c)])
+prove reuse(meanings, something, [turn(a), turn(b), turn(c)])
+prove reuse(meanings, whole, [turn(a), turn(b), turn(c)])
+# the least repair of any one question is the whole
+prove compile(meanings, ra, [turn(a), turn(b), turn(c)], 4)
+prove compile(meanings, rb, [turn(a), turn(b), turn(c)], 4)
+prove compile(meanings, rc, [turn(a), turn(b), turn(c)], 4)
+prove compile(meanings, something, [turn(a), turn(b), turn(c)], 2)
+# two actors already force it
+prove compile(meanings, ra, [turn(a), turn(b)], 4)
+# one actor alone: its own question is a level, the others are not
+prove reuse(meanings, ra, [turn(a)])
+refute reuse(meanings, rb, [turn(a)])
+refute reuse(meanings, rc, [turn(a)])
+prove compile(meanings, rb, [turn(a)], 4)

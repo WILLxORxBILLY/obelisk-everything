@@ -1,0 +1,25 @@
+section core
+/-! Why small news stays small. In the core a acts on x by x + B(a, x) a, and B(a, a) = 0. -/
+variable {M : Type*} [AddCommGroup M] [Module (ZMod 2) M] (B : M →ₗ[ZMod 2] M →ₗ[ZMod 2] ZMod 2)
+/-- an act done twice is no act -/
+theorem back (self : ∀ a, B a a = 0) (a : M) : Function.Involutive fun x => x + B a x • a := fun x => by
+  have t : ∀ y : M, y + y = 0 := fun y => by rw [← two_smul (ZMod 2) y, show (2 : ZMod 2) = 0 from rfl, zero_smul]
+  simp only [map_add, map_smul, self, smul_zero, add_zero]; rw [add_assoc, t, add_zero]
+/-- a row of acts, one after the other, as a shuffle of all meanings -/
+def row (self : ∀ a, B a a = 0) (l : List M) : Equiv.Perm M := (l.map fun a => (back B self a).toPerm).prod
+/-- **8. No step made of acts makes news grow.** Let there be finitely many meanings. Take any reading f of them, in any numbers, and any row of acts. If the row makes the reading z times as large, then z has just the size 1. So "small news stays small" is no demand of its own: it holds because each act can be taken back. -/
+theorem acts_never_grow [Finite M] (self : ∀ a, B a a = 0) (l : List M) (f : M → ℂ) (some : f ≠ 0) (z : ℂ) (h : ∀ m, f (row B self l m) = z * f m) : ‖z‖ = 1 := by
+  have p : ∀ n m, f ((row B self l ^ n) m) = z ^ n * f m := fun n => by
+    induction n with
+    | zero => intro m; simp
+    | succ n ih => intro m; rw [pow_succ', Equiv.Perm.mul_apply, h, ih, pow_succ']; ring
+  obtain ⟨m, hm⟩ := Function.ne_iff.1 some
+  have o := p (orderOf (row B self l)) m
+  rw [pow_orderOf_eq_one, Equiv.Perm.one_apply] at o
+  have one : z ^ orderOf (row B self l) = 1 := by
+    have : (z ^ orderOf (row B self l) - 1) * f m = 0 := by rw [sub_mul, one_mul, ← o, sub_self]
+    exact sub_eq_zero.1 ((mul_eq_zero.1 this).resolve_right hm)
+  have pos : orderOf (row B self l) ≠ 0 := (orderOf_pos _).ne'
+  have nn : ‖z‖ ^ orderOf (row B self l) = 1 := by rw [← norm_pow, one, norm_one]
+  exact (pow_eq_one_iff_of_nonneg (norm_nonneg z) pos).1 nn
+end core

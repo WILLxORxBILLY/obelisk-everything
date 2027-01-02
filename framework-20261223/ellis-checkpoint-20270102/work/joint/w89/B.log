@@ -1,0 +1,28 @@
+import took 69.9s
+B.lean:7:4: error: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', and it does not have executable code
+B.lean:18:79: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+Use `set_option maxHeartbeats <num>` to set the limit.
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+tactic execution of Lean.Parser.Tactic.refine took 5.69s
+B.lean:55:51: error: unknown identifier 'less'
+cumulative profiling times:
+	attribute application 0.274ms
+	compilation 13.7ms
+	dsimp 8.36ms
+	elaboration 54.7ms
+	fix level params 0.997ms
+	import 69.9s
+	initialization 27.1ms
+	instantiate metavars 2.93ms
+	interpretation 748ms
+	linting 14.2ms
+	norm_num 51.4ms
+	parsing 9.41ms
+	process pre-definitions 4.72ms
+	ring 111ms
+	share common exprs 7.84ms
+	simp 368ms
+	tactic execution 5.82s
+	type checking 129ms
+	typeclass inference 2.6s
+exit 124

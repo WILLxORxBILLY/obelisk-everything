@@ -1,0 +1,2 @@
+s{    have g0 : ∀ i, 0 ≤ 1 / m1 i \^ s := .*?\n    have gg : [^\n]*\n    have gs : [^\n]*\n}{    have gs : Summable fun p : Wave => (1 / m1 p.1.1 ^ s) * (1 / m1 p.1.2 ^ s) := (pairs (fun i => 1 / m1 i ^ s) (m1_sum s hs) fun i => (one_div_pos.mpr (Real.rpow_pos_of_pos (m1_pos i) s)).le).comp_injective (i := fun p : Wave => p.1) Subtype.val_injective\n}s;
+s{theorem m1_le \(p}{theorem pairs (f : ℤ → ℝ) (h : Summable f) (h0 : ∀ i, 0 ≤ f i) : Summable fun p : ℤ × ℤ => f p.1 * f p.2 := h.mul_of_nonneg h h0 h0\ntheorem m1_le (p};

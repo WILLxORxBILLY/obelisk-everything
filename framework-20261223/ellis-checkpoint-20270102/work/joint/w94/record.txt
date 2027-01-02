@@ -1,0 +1,65 @@
+/-! ## Records. What acts make from a start, and who can share -/
+section record
+variable {V : Type*} [AddCommGroup V] [Module (ZMod 2) V] (B : V →ₗ[ZMod 2] V →ₗ[ZMod 2] ZMod 2)
+/-- what the acts make from the start things m -/
+inductive Made {S : Type*} (m : S → V) : V → Prop
+  | start (s : S) : Made m (m s)
+  | act (u v : V) : Made m u → Made m v → B u v = 1 → Made m (u + v)
+/-- **Shared:** some made things, silent to each other, make it sure that all the a i agree, while a k is open. -/
+def Shared {S ι : Type*} (m : S → V) (a : ι → V) (k : ι) : Prop :=
+  ∃ C : Set V, (∀ c ∈ C, Made B m c) ∧ (∀ u ∈ C, ∀ v ∈ C, B u v = 0) ∧ (∀ i j, a i + a j ∈ Submodule.span (ZMod 2) C) ∧ ∃ c ∈ Submodule.span (ZMod 2) C, B c (a k) = 1
+theorem shared_iff (sym : ∀ u v, B u v = B v u) (self : ∀ v, B v v = 0) {S ι : Type*} (m : S → V) (a : ι → V) (am : ∀ i, Made B m (a i)) (sil : ∀ i j, B (a i) (a j) = 0) (k : ι) : Shared B m a k ↔ ∃ c, Made B m c ∧ ∀ i, B c (a i) = 1 :=
+  as_many_as_sides B sym self {v | Made B m v} (fun u hu v hv h => Made.act u v hu hv h) a am sil k
+/-- **9. A record that can be read and is still there needs a thing with three sides.** x was open. r is a record of it. Somebody, d, has read it. All three are there, silent to each other, and agree. Then one made thing is other to all three. -/
+theorem a_record_needs_three_sides (sym : ∀ u v, B u v = B v u) (self : ∀ v, B v v = 0) {S : Type*} (m : S → V) (x r d : V) (hx : Made B m x) (hr : Made B m r) (hd : Made B m d) (xr : B x r = 0) (xd : B x d = 0) (rd : B r d = 0) (h : Shared B m ![x, r, d] 0) : ∃ c, Made B m c ∧ B c x = 1 ∧ B c r = 1 ∧ B c d = 1 := by
+  obtain ⟨c, hc, o⟩ := (shared_iff B sym self m ![x, r, d] (by intro i; fin_cases i <;> assumption) (by intro i j; fin_cases i <;> fin_cases j <;> simp [self, xr, xd, rd, sym r x, sym d x, sym d r]) 0).1 h
+  exact ⟨c, hc, o 0, o 1, o 2⟩
+/-- **10. Any number of readers needs a start without end.** Let n things share, silent to each other, and let each be told alone: t i is other to a i and to no other of them. Then there are at least 2 n start things. -/
+theorem needs_room {S ι : Type*} [Fintype S] [Fintype ι] [DecidableEq ι] (m : S → V) (all : ⊤ ≤ Submodule.span (ZMod 2) (Set.range m)) (a t : ι → V) (sil : ∀ i j, B (a i) (a j) = 0) (alone : ∀ i j, B (t i) (a j) = if i = j then 1 else 0) (sym : ∀ u v, B u v = B v u) : 2 * Fintype.card ι ≤ Fintype.card S := by
+  have li : LinearIndependent (ZMod 2) (Sum.elim a t) := by
+    rw [Fintype.linearIndependent_iff]
+    intro g h
+    rw [Fintype.sum_sum_type] at h
+    simp only [Sum.elim_inl, Sum.elim_inr] at h
+    have ht : ∀ j, g (Sum.inr j) = 0 := fun j => by
+      have := congrArg (fun v => B v (a j)) h
+      simpa [map_add, map_sum, LinearMap.add_apply, LinearMap.sum_apply, sil, alone] using this
+    have ha : ∀ j, g (Sum.inl j) = 0 := fun j => by
+      have h' : ∑ i, g (Sum.inl i) • a i = 0 := by simpa [ht] using h
+      have := congrArg (fun v => B (t j) v) h'
+      simpa [map_sum, alone] using this
+    rintro (j | j); exacts [ha j, ht j]
+  haveI : Module.Finite (ZMod 2) V := ⟨⟨univ.image m, by rw [coe_image, coe_univ, Set.image_univ]; exact top_le_iff.1 all⟩⟩
+  have h1 := li.fintype_card_le_finrank
+  have h2 : Module.finrank (ZMod 2) V ≤ Fintype.card S := by
+    have e : Submodule.span (ZMod 2) (Set.range m) = ⊤ := top_le_iff.1 all
+    have := finrank_range_le_card (R := ZMod 2) m
+    rwa [Set.finrank, e, finrank_top] at this
+  rw [Fintype.card_sum] at h1; omega
+/-- next to each other, in a net of places with two directions -/
+def near (p q : ℤ × ℤ) : Prop := (p.1 = q.1 ∧ (p.2 = q.2 + 1 ∨ q.2 = p.2 + 1)) ∨ (p.2 = q.2 ∧ (p.1 = q.1 + 1 ∨ q.1 = p.1 + 1))
+/-- **11. Two directions are enough for any number.** Start: places, each other to the next ones and to no more. Take a row of places, and every second place beside that row. The row is one made thing, and it is other to each of them. So all of them can share an open answer, however many they are. -/
+theorem any_number (sym : ∀ u v, B u v = B v u) (self : ∀ v, B v v = 0) (m : ℤ × ℤ → V) (next : ∀ p q, near p q → B (m p) (m q) = 1) (far : ∀ p q, ¬ near p q → B (m p) (m q) = 0) (n : ℕ) (k : Fin (n + 1)) : Shared B m (fun i : Fin (n + 1) => m (2 * (i : ℤ), 1)) k := by
+  have row : ∀ L : ℕ, Made B m (∑ i ∈ range (L + 1), m ((i : ℤ), 0)) := fun L => by
+    induction L with
+    | zero => simpa using Made.start (B := B) (m := m) ((0 : ℤ), (0 : ℤ))
+    | succ L ih =>
+      rw [sum_range_succ]
+      refine Made.act _ _ ih (Made.start _) ?_
+      rw [map_sum, LinearMap.sum_apply, sum_eq_single_of_mem L (self_mem_range_succ L) fun i hi ne => far _ _ ?_]
+      · exact next _ _ (Or.inr ⟨rfl, Or.inr (by push_cast; ring)⟩)
+      · have := mem_range.1 hi
+        rintro (⟨e, _⟩ | ⟨_, e | e⟩) <;> · push_cast at e; omega
+  refine (shared_iff B sym self m _ (fun i => Made.start _) (fun i j => ?_) k).2 ⟨_, row (2 * n), fun j => ?_⟩
+  · by_cases e : i = j
+    · rw [e]; exact self _
+    · refine far _ _ ?_
+      rintro (⟨_, e' | e'⟩ | ⟨_, e' | e'⟩) <;> · simp only at e'; omega
+  · have hj := j.2
+    rw [map_sum, LinearMap.sum_apply, sum_eq_single_of_mem (2 * (j : ℕ)) (mem_range.2 (by omega)) fun i _ ne => far _ _ ?_]
+    · exact next _ _ (Or.inl ⟨by push_cast; ring, Or.inr (by norm_num)⟩)
+    · rintro (⟨e, _⟩ | ⟨e, _⟩)
+      · simp only at e; omega
+      · simp only at e; omega
+end record
+end Answer

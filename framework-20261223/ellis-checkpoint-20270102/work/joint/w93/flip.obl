@@ -1,0 +1,66 @@
+# G20. A star of five rounds. Three places with two letters each, x1 y1, x2 y2, x3 y3. Four things join all three: q is x1 y2 y3, p is y1 x2 y3, r is y1 y2 x3, and z is x1 x2 x3.
+# 1: the letters x1, y2, y3 are silent to each other. 2 to 4: q and p, p and r, r and z are silent to each other. 5: q, p, r and z cancel: every letter answers the four together with nothing.
+# Then the words, with plus and minus. 6 to 9: each of the four rounds of three letters and the thing that joins them says plus. 10: the round of q, p, r and z says minus. 11: so the star says minus.
+# 12: give q its other name. It stands in two rounds, and both turn. The star still says minus. 13: it is not so that the star says plus.
+model Letters {
+  port [x1, y1, x2, y2, x3, y3]
+  compare = [[0,1,0,0,0,0], [1,0,0,0,0,0], [0,0,0,1,0,0], [0,0,1,0,0,0], [0,0,0,0,0,1], [0,0,0,0,1,0]]
+}
+case cx1 = [x1]
+case cy1 = [y1]
+case cx2 = [x2]
+case cy2 = [y2]
+case cx3 = [x3]
+case cy3 = [y3]
+case all = [x1, y1, x2, y2, x3, y3]
+case two = [y2, y3]
+read six = [0, 0, 0, 0, 0, 0]
+read pair = [0, 0]
+read one = [0]
+read d1 = compare(x1, two)
+prove force(pair, 0, d1, 0)
+read d2 = other(other(compare(other(other(x1, y2), y3), cy1), compare(other(other(x1, y2), y3), cx2)), compare(other(other(x1, y2), y3), cy3))
+prove force(one, 0, d2, 0)
+read d3 = other(other(compare(other(other(y1, x2), y3), cy1), compare(other(other(y1, x2), y3), cy2)), compare(other(other(y1, x2), y3), cx3))
+prove force(one, 0, d3, 0)
+read d4 = other(other(compare(other(other(y1, y2), x3), cx1), compare(other(other(y1, y2), x3), cx2)), compare(other(other(y1, y2), x3), cx3))
+prove force(one, 0, d4, 0)
+read d5 = compare(other(other(other(other(x1, y2), y3), other(other(y1, x2), y3)), other(other(other(y1, y2), x3), other(other(x1, x2), x3))), all)
+prove force(six, 0, d5, 0)
+wx1 = word("XII")
+wy1 = word("ZII")
+wx2 = word("IXI")
+wy2 = word("IZI")
+wx3 = word("IIX")
+wy3 = word("IIZ")
+wq = word("XZZ")
+wp = word("ZXZ")
+wr = word("ZZX")
+wz = word("XXX")
+k1 = enact(enact(enact(wx1, wy2), wy3), wq)
+s1 = enact(k1, "sign")
+k2 = enact(enact(enact(wy1, wx2), wy3), wp)
+s2 = enact(k2, "sign")
+k3 = enact(enact(enact(wy1, wy2), wx3), wr)
+s3 = enact(k3, "sign")
+k4 = enact(enact(enact(wx1, wx2), wx3), wz)
+s4 = enact(k4, "sign")
+k5 = enact(enact(enact(wq, wp), wr), wz)
+s5 = enact(k5, "sign")
+read e1 = [s1]
+prove force(one, 0, e1, 0)
+read e2 = [s2]
+prove force(one, 0, e2, 0)
+read e3 = [s3]
+prove force(one, 0, e3, 0)
+read e4 = [s4]
+prove force(one, 0, e4, 0)
+read e5 = other([s5], [1])
+prove force(one, 0, e5, 0)
+star = other(other(other(s1, s2), other(s3, s4)), s5)
+read e6 = other([star], [1])
+prove force(one, 0, e6, 0)
+read e7 = other(other([s1], [1]), other(other([other(other(s2, s3), s4)], other([s5], [1])), [1]))
+prove force(one, 0, e7, 0)
+read e8 = [star]
+prove force(one, 0, e8, 0)

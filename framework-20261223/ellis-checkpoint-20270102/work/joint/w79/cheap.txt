@@ -1,0 +1,54 @@
+/- The cheapest rule in which each new length knows no more than WHAT says.
+   cheap.bin ALL WHAT FIT.. / TEST.. : ALL = the rules from who.bin. FIT and TEST = waves, each NX,NY,NZ,AX,AY,AZ,SEED (AX = 99: all waves together). The open numbers are taken so that the squared gaps of the FIT waves, each beside the least there can be, are least in sum. Then the same rule cuts the TEST waves. -/
+def main (args : List String) : IO Unit := do
+  let what := args[1]!.toNat!; let pi := 3.141592653589793
+  let mut ix : Std.HashMap (List P) Nat := {}; let mut vals : Array (Array Float) := #[]
+  for l in ((← IO.FS.readFile args[0]!).splitOn "\n").filter (· != "") do
+    let w := (l.splitOn " ").filter (· != ""); let n := ((w.take 12).map String.toInt!).toArray
+    ix := ix.insert [(n[0]!,n[1]!,n[2]!),(n[3]!,n[4]!,n[5]!),(n[6]!,n[7]!,n[8]!),(n[9]!,n[10]!,n[11]!)] vals.size
+    vals := vals.push ((w.drop 12).map fun s => let p := s.splitOn "/"; Float.ofInt p[0]!.toInt! / Float.ofInt p[1]!.toInt!).toArray
+  let nb := vals[0]!.size; let fit := (args.drop 2).takeWhile (· != "/"); let test := ((args.drop 2).dropWhile (· != "/")).drop 1
+  -- the numbers that a new link uses, for each link up to an even old step
+  let mut cache : Std.HashMap L (Array (L × Nat)) := {}
+  let mut G : Array (FloatArray × Array FloatArray × Float × Float × String) := #[]   -- gaps of the first rule, of each open number, the least, the old, the name
+  let mut miss : Array (FloatArray × Array FloatArray) := #[]
+  for st in fit ++ test do
+    let g := (st.splitOn ",").map String.toInt! |>.toArray; let N : P := (g[0]!, g[1]!, g[2]!); let A := #[g[3]!, g[4]!, g[5]!]
+    let oldN := net N (fun _ => true) (0,0,0) N true; let N3 := scale 3 N; let new_ := net N3 (fun _ => true) (0,0,0) N3 true; let nO := oldN.ls.size; let nN := new_.ls.size
+    let rnd := fun (i : Nat) => let x := Float.sin (Float.ofInt g[6]! * 12.9898 + i.toFloat * 78.233) * 43758.5453; x - Float.floor x - 0.5
+    let kind := fun (l : L) => 9 * (((l.1.1 + l.1.2.1 + l.1.2.2) % 2).toNat) + ((l.2.1 + 1)*1 + (l.2.2.1+1)*3 + (l.2.2.2+1)*9).toNat
+    let Y0 : FloatArray := ⟨(Array.range nO).map fun q => let l := oldN.ls[q]!; if A[0]! == 99 then rnd q else let m := add (add l.1 l.1) l.2; let a := pi * (Float.ofInt (A[0]!*m.1)/Float.ofInt N.1 + Float.ofInt (A[1]!*m.2.1)/Float.ofInt N.2.1 + Float.ofInt (A[2]!*m.2.2)/Float.ofInt N.2.2); rnd (2*kind l) * Float.cos a + rnd (2*kind l + 1) * Float.sin a⟩
+    let FO := chol oldN.law nO; let Y := axpy Y0 (-1) (mulT oldN.law nO (solve FO (mul oldN.law Y0))); let gO := mul oldN.G Y
+    let oldAt := fun (j : L) => let (a, b) := link (fdiv3 j.1) (fdiv3 j.2); 9 * Y.get! ((oldN.ix.get? ((a.1 % N.1, a.2.1 % N.2.1, a.2.2 % N.2.2), sub b a)).getD 0)
+    let mut y : Array FloatArray := Array.mkArray nb (zeros nN)
+    for m in [0:nN] do
+      let (a, e) := new_.ls[m]!; let t := home a; let f0 : L := (sub a t, add (sub a t) e)
+      let u ← match cache.get? f0 with | some u => pure u | none => do { let u := ((data what f0).filterMap fun j => (ix.get? (canon [f0.1, f0.2] [j.1, j.2])).map fun i => (j, i)).toArray; cache := cache.insert f0 u; pure u }
+      let mut s : Array Float := Array.mkArray nb 0
+      for (j, i) in u do { let x := oldAt (add j.1 t, add j.2 t); let v := vals[i]!; for b in [0:nb] do { let z := v[b]!; if z != 0 then s := s.set! b (s[b]! + z * x) } }
+      for b in [0:nb] do let z := s[b]!; if z != 0 then y := y.modify b fun w => w.set! m z
+    let wrap := fun (p : P) => (p.1 % N3.1, p.2.1 % N3.2.1, p.2.2 % N3.2.2); let at_ := fun (a e : P) => let (x, y) := link a (add a e); (new_.ix.get? (wrap x, sub y x)).getD 9999999
+    let mut sums : S := #[]; for m in [0:nO] do { let (a, e) := oldN.ls[m]!; sums := sums.push (#[0,1,2].map fun (i : Int) => (at_ (add (scale 3 a) (scale i e)) e, 1.0)) }
+    let want : FloatArray := ⟨(Array.range nO).map fun m => 3 * Y.get! m⟩
+    let (_, best, _) := leastOf new_.G (zeros new_.G.size) (new_.law ++ sums) ⟨Array.mkArray new_.law.size 0 ++ want.data⟩ nN 1500
+    let lw := new_.law ++ sums; miss := miss.push (axpy (mul lw y[0]!) (-1) ⟨Array.mkArray new_.law.size 0 ++ want.data⟩, (y.extract 1 nb).map (mul lw ·)); G := G.push (mul new_.G y[0]!, (y.extract 1 nb).map (mul new_.G ·), best, dotF gO gO, st)
+  -- least squares by columns made upright
+  let nf := fit.length; let len := (List.range nf).foldl (fun s i => s + (G[i]!).1.size) 0
+  let join := fun (pick : Nat → FloatArray) => (⟨(Array.range nf).foldl (fun (a : Array Float) i => let w := 1 / Float.sqrt (G[i]!).2.2.1; a ++ (pick i).data.map (· * w)) #[]⟩ : FloatArray)
+  let _ := len; let mut r := join fun i => (G[i]!).1; let mut z : Array Float := Array.mkArray (nb-1) 0; let mut Q := #[0]; Q := #[]
+  -- the longest column that is left goes first; near copies of those taken are left out
+  let mut cs : Array (FloatArray × Array Float) := (Array.range (nb-1)).map fun b => (join fun i => (G[i]!).2.1[b]!, (Array.mkArray (nb-1) 0.0).set! b 1.0)
+  let mut big := 0.0
+  for _ in [0:nb-1] do
+    let mut m := 0.0; let mut p := 0; for b in [0:cs.size] do { let n := dotF cs[b]!.1 cs[b]!.1; if n > m then m := n; p := b }
+    let n := Float.sqrt m; if big == 0 then big := n
+    if n < 1e-7 * big || n == 0 then break
+    let (c, h) := cs[p]!; let c := axpy (zeros c.size) (1/n) c; let h := h.map (· / n); Q := Q.push p
+    let s := dotF c r; r := axpy r (-s) c; z := Array.zipWith z h fun x y => x - s*y
+    for b in [0:cs.size] do
+      let (d, k) := cs[b]!; cs := cs.set! b (⟨#[]⟩, #[]); if b == p then cs := cs.set! b (zeros d.size, k) else { let s := dotF c d; cs := cs.set! b (axpy d (-s) c, Array.zipWith k h fun x y => x - s*y) }
+  IO.println s!"{nb-1} open numbers, {Q.size} of them change the gaps; the greatest taken is {z.foldl (fun (a : Float) x => max a x.abs) 0}"
+  for i in [0:G.size] do
+    let (g0, gs, best, old, nm) := G[i]!; let mut e := g0; for b in [0:nb-1] do { if z[b]! != 0 then e := axpy e z[b]! gs[b]! }
+    let mut d := (miss[i]!).1; for b in [0:nb-1] do { if z[b]! != 0 then d := axpy d z[b]! (miss[i]!).2[b]! }
+    IO.println s!"{if i < nf then "fit " else "test"} {nm}: law and thirds missed by {Float.sqrt (dotF d d)*1e9}e-9; squared gaps old {old}, by the rule {dotF e e}, least {best}: rule / least = {dotF e e / best}"

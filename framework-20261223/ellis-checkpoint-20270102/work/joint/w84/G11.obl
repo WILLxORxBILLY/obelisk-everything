@@ -1,0 +1,58 @@
+# G11. Who reads a ring of four? r1, r2, r3, r4: the places round a link, each other to the next. t1 .. t4: what each makes with the next.
+# 1 to 4: the four things of the ring are silent to each other, so no act joins any two of them.
+# 5: three of them together mean what the fourth means. 6: so they are silent to it, and no last act closes the ring.
+# 7: what the ring tells is if the fourth is the same as the three or its twin: to take the twin of one thing turns it, of two turns it back.
+# 8: the one ring that an act has of its own is p, q and [p, q]. Its sign is the order.
+model Ring {
+  port [r1, r2, r3, r4]
+  compare = [[0,1,0,1], [1,0,1,0], [0,1,0,1], [1,0,1,0]]
+}
+case res = [r1, r2, r3, r4]
+read none = [0, 0, 0, 0]
+t1 = other(r1, r2)
+t2 = other(r2, r3)
+t3 = other(r3, r4)
+t4 = other(r4, r1)
+case things = [t1, t2, t3, t4]
+read d1 = compare(t1, things)
+prove force(none, 0, d1, 0)
+read d2 = compare(t2, things)
+prove force(none, 0, d2, 0)
+read d3 = compare(t3, things)
+prove force(none, 0, d3, 0)
+read d4 = compare(t4, things)
+prove force(none, 0, d4, 0)
+three = other(other(t1, t2), t3)
+read d5 = other(compare(three, res), compare(t4, res))
+prove force(none, 0, d5, 0)
+case last = [t4]
+read one = [0]
+read d6 = compare(three, last)
+prove force(one, 0, d6, 0)
+w1 = word("XI")
+w2 = word("ZI")
+w3 = word("XX")
+w4 = word("ZX")
+a1 = enact(w1, w2)
+b1 = enact(w2, w1)
+a2 = enact(w2, w3)
+b2 = enact(w3, w2)
+a3 = enact(w3, w4)
+a4 = enact(w4, w1)
+p0 = enact(enact(a1, a2), a3)
+p1 = enact(enact(b1, a2), a3)
+p2 = enact(enact(b1, b2), a3)
+s0 = enact(p0, "sign")
+s1 = enact(p1, "sign")
+s2 = enact(p2, "sign")
+s4 = enact(a4, "sign")
+read turns = [other(other(s0, s4), other(s1, s4)), other(other(s0, s4), other(s2, s4))]
+read d7 = other(turns, [1, 0])
+read nil2 = [0, 0]
+prove force(nil2, 0, d7, 0)
+o1 = enact(a1, "sign")
+o2 = enact(b1, "sign")
+read d8 = other([other(o1, o2)], [1])
+prove force(one, 0, d8, 0)
+read d9 = [other(o1, o2)]
+refute force(one, 0, d9, 0)

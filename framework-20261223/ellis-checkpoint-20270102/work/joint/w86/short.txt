@@ -1,0 +1,13 @@
+/-- **6. No length has more things than the shortest.** In a grid that closes (the shifts X are a finite group), let g c = the number of ways with shift c, as many in both directions. Two of them, one after the other, make the shift l in this many ways: the sum over c of g c * g (l - c). That is never more than for the shift 0. So the nearer the two ends, the more things. -/
+theorem shortest_has_most {X : Type*} [Fintype X] [AddCommGroup X] (g : X → ℝ) (even : ∀ c, g (-c) = g c) (l : X) : ∑ c, g c * g (l - c) ≤ ∑ c, g c * g (0 - c) := by
+  have a : ∑ c, g (l - c) ^ 2 = ∑ c, g c ^ 2 := Equiv.sum_comp (Equiv.subLeft l) fun c => g c ^ 2
+  calc ∑ c, g c * g (l - c) ≤ ∑ c, (g c ^ 2 + g (l - c) ^ 2) / 2 := sum_le_sum fun c _ => by nlinarith [sq_nonneg (g c - g (l - c))]
+    _ = (∑ c, g c ^ 2 + ∑ c, g (l - c) ^ 2) / 2 := by rw [← sum_add_distrib, sum_div]
+    _ = ∑ c, g c ^ 2 := by rw [a]; ring
+    _ = _ := sum_congr rfl fun c _ => by rw [zero_sub, even, sq]
+/-- **7. A thing can be as deep as one likes and as small as a start thing.** Let j be other to what x means. Then [[x, j], j] means the same as x, and is two deeper. -/
+theorem small_again {I V : Type*} [Fintype I] [DecidableEq I] [AddCommGroup V] [Fintype V] [DecidableEq V] (μ : I → V) (b : V →+ V →+ ZMod 2) (two : ∀ v : V, v + v = 0) (self : ∀ v, b v v = 0) (n : ℕ) (v : V) (x : Th I) (h : x ∈ T μ (fun v w => decide (b v w = 1)) n v) (j : I) (o : b v (μ j) = 1) :
+    Th.act (.act x (.leaf j)) (.leaf j) ∈ T μ (fun v w => decide (b v w = 1)) (n + 2) v := by
+  have mx := mean_of_mem μ _ h
+  have e : mean μ x + μ j + μ j = v := by rw [add_assoc, two, add_zero, mx]
+  refine (act_mem μ _).2 ⟨by simpa [mean] using e, by simp [mean, mx, o, self], (act_mem μ _).2 ⟨rfl, by simp [mean, mx, o], by rw [mx]; exact h, (leaf_mem μ _).2 rfl⟩, (leaf_mem μ _).2 rfl⟩

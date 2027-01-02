@@ -1,0 +1,31 @@
+# W1. A pair goes in on one link of a cube, by two acts. b = p000 and c = p100 are linked. z and x are spare. z is other to b, c and x, and x to z only.
+# c is turned by z and then by x. The new end is no longer other to b, but to x. So there is the row b - z - x - c'. All six other places read c' as they read c.
+model Cube {
+  port [p000, p100, p010, p110, p001, p101, p011, p111, z, x]
+  compare = [[0,1,1,0,1,0,0,0,1,0], [1,0,0,1,0,1,0,0,1,0], [1,0,0,1,0,0,1,0,0,0], [0,1,1,0,0,0,0,1,0,0], [1,0,0,0,0,1,1,0,0,0], [0,1,0,0,1,0,0,1,0,0], [0,0,1,0,1,0,0,1,0,0], [0,0,0,1,0,1,1,0,0,0], [1,1,0,0,0,0,0,0,0,1], [0,0,0,0,0,0,0,0,1,0]]
+}
+case rest = [p010, p110, p001, p101, p011, p111]
+case row = [p000, z, x]
+read none6 = [0, 0, 0, 0, 0, 0]
+read none3 = [0, 0, 0]
+# the six others: before and after
+read before = compare(p100, rest)
+read after = compare(turn(x, turn(z, p100)), rest)
+read d1 = other(before, after)
+prove force(none6, 0, d1, 0)
+# the new end: silent to b and z, other to x
+read end = [0, 0, 1]
+read d2 = other(compare(turn(x, turn(z, p100)), row), end)
+prove force(none3, 0, d2, 0)
+# z is next to b and x, x is next to z
+read zr = [1, 0, 1]
+read d3 = other(compare(z, row), zr)
+prove force(none3, 0, d3, 0)
+read xr = [0, 1, 0]
+read d4 = other(compare(x, row), xr)
+prove force(none3, 0, d4, 0)
+# z and x are silent to all six others
+read d5 = compare(z, rest)
+prove force(none6, 0, d5, 0)
+read d6 = compare(x, rest)
+prove force(none6, 0, d6, 0)

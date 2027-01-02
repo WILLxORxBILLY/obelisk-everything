@@ -1,0 +1,5 @@
+undef $/; $_ = <STDIN>;
+s/thirty-second to eighty-eighth runs/thirty-second to eighty-ninth runs/ or die 1;
+s/\*\*The question to force now is: why four directions\?\*\*/**Four is squeezed from two sides (89, `closure\/four\/README.md`), and the squeeze has one hole.** With fewer than four directions in all, lengths have nothing of their own to tell. With more, two pasts go by each other without a touch, and then they are silent in all that they hold. In three directions of space 56 % of the pairs meet at each size, in four ever fewer, in five hardly any. But that holds if the start is made of links between points. If it is made of places, a past is a bush, and four directions of space hold as well as three. So the number four is out, in exchange for: lengths tell something of their own, pasts meet at each size, the start is made of links. **The question to force now is: is the start made of links or of places?**/ or die 2;
+s/(\| \| \| 88 \| `closure\/time\/README\.md` \|\n)/$1| | | 89 | `closure\/four\/README.md` |\n/ or die 3;
+print;

@@ -1,0 +1,21 @@
+section kept
+variable {V : Type*} [AddCommGroup V] [Module (ZMod 2) V] (B : V →ₗ[ZMod 2] V →ₗ[ZMod 2] ZMod 2)
+/-- **7. What stood there first is next to what stands there now, after any number of cuts.** s n = what stands at the end place after n cuts, a n = the new thing by which it is turned then. own: what stands there now is next to its newest own new thing and to none of the older ones. -/
+theorem old_self (alt : ∀ x, B x x = 0) (s a : ℕ → V) (turn : ∀ k, s (k+1) = s k + a k) (own : ∀ n k, k < n → B (s n) (a k) = if k + 1 = n then 1 else 0) (n : ℕ) (hn : 0 < n) : B (s n) (s 0) = 1 := by
+  have sum : ∀ n, s n = s 0 + ∑ k ∈ range n, a k := by
+    intro n; induction n with
+    | zero => simp
+    | succ n ih => rw [turn, ih, sum_range_succ, add_assoc]
+  have h0 := alt (s n)
+  nth_rewrite 2 [sum n] at h0
+  rw [map_add, map_sum, sum_congr rfl fun k hk => own n k (mem_range.1 hk), sum_eq_single (n-1)] at h0
+  · rw [if_pos (by omega)] at h0
+    generalize B (s n) (s 0) = z at h0 ⊢; revert z; decide
+  · intro k _ hk; rw [if_neg (by omega)]
+  · intro k; exact absurd (mem_range.2 (by omega)) k
+/-- **8. Five links, whatever the number of cuts.** From the newest place by the one end to the newest place by the other: by what stands at the end, what stood there first, what stood first at the other end, and what stands there now. The newest net has 3 ^ (n + 1) links between the same two. -/
+theorem five_links (alt : ∀ x, B x x = 0) (symm : ∀ x y, B x y = B y x) (s a t b : ℕ → V) (ts : ∀ k, s (k+1) = s k + a k) (tt : ∀ k, t (k+1) = t k + b k)
+    (os : ∀ n k, k < n → B (s n) (a k) = if k + 1 = n then 1 else 0) (ot : ∀ n k, k < n → B (t n) (b k) = if k + 1 = n then 1 else 0) (first : B (s 0) (t 0) = 1)
+    (n : ℕ) (hn : 0 < n) (sa : B (s n) (a n) = 1) (tb : B (t n) (b n) = 1) : B (a n) (s n) = 1 ∧ B (s n) (s 0) = 1 ∧ B (s 0) (t 0) = 1 ∧ B (t 0) (t n) = 1 ∧ B (t n) (b n) = 1 :=
+  ⟨by rw [symm]; exact sa, old_self B alt s a ts os n hn, first, by rw [symm]; exact old_self B alt t b tt ot n hn, tb⟩
+end kept

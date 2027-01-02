@@ -1,0 +1,633 @@
+# Primitive closure audit: the framework lane
+
+Agent-written, framework session, Jan 1, 2027. This is the work of one lane of a joint handoff. It is my reading and my checks. Each claim says where it comes from. "Checked here" means that I ran the check and say how. "Reported" means that I read it and did not rerun it.
+
+## 0. Which assignment, and from which source
+
+- **Handoff.** `new/joint-acquisition-frontier/NEXT-JOINT-PRIMITIVE-CLOSURE-20261231.md` at commit `20f037ea12ac5a8a34aeb5f2e763295319472c98` (Dec 31, 23:45 UTC, "Coordinate all twelve Codex lanes and nine Claude branches on primitive closure"). I read all of it, all 172 lines.
+- **My lane.** Section "Claude cross-platform routing", entry `claude/obelisk-framework-walkthrough`. **Source checkpoint:** `ff000d232efd65d1eb563ba42b942aee534fb24b`, the Ellis run 74 fix on this branch. The assignment says, exactly: "Lead a cross-platform first-principles derivation audit: ELLIS-measure, least-gap selection, measure of completed vs experienced events, and whether native otherness/contact can force actual progress and stable reference. Read entropy 501948c39, Origin 2b239121 and Observer 270b4326; integrate new proofs and exact countermodels."
+- **Read for this audit** (all fetched by commit hash):
+  - the two new proofs at `32e210f90bccaf2cfb0d2fa3cc487a9ff799f61c`: `COHERENT-CONTACT-COVER-20261231.md` and `MIXED-CONTACT-CONCURRENCY-20261231.md`;
+  - Entropy, `501948c39`: `process/README.md` (Report 37) and `process/Stationary.md`;
+  - Origin, `2b239121`: `NEXT-ACT.md` and Reports 60 and 61;
+  - Observer, `270b4326`: `releases/Proof-08892ff3.md` and `releases/README.md` (Report 42 supplement).
+- **What I do not do,** because other lanes have it:
+  - the 32-word translation and steps 32 and 33 (obl-language lane);
+  - the referee proof of the cross-comparison criterion (Papers lane);
+  - the marked central sector (Correspondences 09).
+
+  I use the criterion as an input and check it. I do not claim it.
+
+## 1. The question, in the four parts the handoff names
+
+The joint question is: can an actual positive producing encounter, under the existing primitives, force four things?
+
+1. **Progress:** an act that is done, not only selected.
+2. **Source identity:** the comparison keeps its legal physical origin.
+3. **Signed reference:** a relative sign that stays readable through composition.
+4. **Time and measure:** which weight the events have.
+
+My answer is a sharp countermodel for each part, and one reduction.
+
+- **The reduction:** the value of the relative sign needs no new source. It is a function of the retained parents' comparisons and the order of the calls. That is the new theorem of this lane (section 3).
+- **What stays supplied:** progress, the reading of the sign against a reference, and the measure of experienced events. None of the three is forced by the primitives.
+
+## 2. Check of the handoff's cross-comparison discriminator (checked here)
+
+**Set-up:** contacts U = a x + b y and V = c z + d w, with a, b, c, d equal to ±1. Inside each contact the parents anticommute. M is the 2 × 2 matrix of cross comparisons (1 = other).
+
+**Method:** `closure/cross_sign.py` multiplies charge words exactly, with integers. It uses no floating point and no chance. The output is in `closure/cross_sign.log`.
+
+**Results:**
+- **The criterion holds.** For all 16 matrices M and all 16 sign choices:
+  - U V = + V U just for M all zero;
+  - U V = − V U just for M all one;
+  - the 14 mixed matrices give no scalar relation.
+- **A boundary of the criterion.** Inside the algebra of the four parents alone, the commutator U V U⁻¹ V⁻¹ is central for M = 0, 6, 9 and 15. For M = 6 and M = 9 it is ±(x y z w), which is not a scalar.
+  - So there, the two conjugations commute on the pair's own algebra, though no scalar relation holds.
+  - The handoff's sentence "all 14 mixed cross patterns give noncommuting full conjugation effects" needs its stated premise: an ambient with a nondegenerate comparison form that holds x, y, z and w independent. There, x y z w is not central, and the sentence holds.
+- **The signless register sees less than signed conjugation.** Over F₂, the register turns (F18: x ↦ x + B(p, x) p) by x + y and by z + w commute for M = 0, 3, 5, 6, 9, 10, 12 and 15. So they do not commute for only 8 of the 14 mixed matrices. The register carries no signs, so it is coarser than the signed action.
+- **The cover's central claims reproduce exactly** (all-anticommuting chart, 4 marks):
+  - disjoint lifts: (u_e u_f)² = −1;
+  - adjacent lifts: u_e u_g + u_g u_e = 1 and (u_e u_g)³ = −1.
+
+## 3. New theorem: the sign is in the order record and one comparison
+
+**The statement.** Let contacts be pairwise disjoint, each with two parents that are other to each other. Suppose that, for each two contacts a and b, all four cross comparisons have one value c(a, b).
+- The literal contact elements then obey u_a u_b = (−1)^c(a,b) u_b u_a.
+- So two words with the same calls in a different order differ by the sign (−1)^Σ c(a,b). The sum runs over the pairs of calls whose order differs.
+
+**What it means:** the relative sign is a function of two things that the register already has:
+1. the **order-only record** of the calls, which needs no slot clock (Turok, `checks/turok/obl/Common_7_Order.obl`: "the clock adds only when");
+2. the **cross comparisons of the retained parents**, which are ordinary comparisons (F-level readouts).
+
+**The proof:**
+- **Lean** (`checks/ClosureSign.lean`, Mathlib, exit 0, standard axioms):
+  - `const_cross`: in any ring, one cross value s for the four cross pairs gives (a x + b y)(c z + d w) = s (c z + d w)(a x + b y). It holds even when s is not central.
+  - `swap_adj`: in any word of such elements, a swap of two neighbours multiplies the product by their sign. Every reordering is a chain of such swaps.
+- **Exhaustive check** (`cross_sign.py`, part 3): all constant patterns, for 2 contacts (words up to length 6), 3 contacts (up to 5) and 4 contacts (up to 4). There are 20,006 comparisons of two words with one multiset, with no failure. The local parent signs are mixed on purpose.
+
+**The countermodel: the turn record does not carry the sign.**
+- **In Lean:** `ClosureSign.register_blind`. With any one cross value c:
+  - the turn by x + y swaps x and y and fixes z and w;
+  - the turn by z + w swaps z and w and fixes x and y;
+  - the two turns commute.
+
+  None of this depends on c. But the literal sign is +1 for c = 0 and −1 for c = 1.
+- **Native:** `closure/obl/X1_common.obl` (M all one) and `closure/obl/X2_silent.obl` (M all zero). Their turn judgments are word for word the same; only the matrix and one cross read differ. `obelisk-lang` decides 9 of 9 judgments in each file, and each judgment, flipped alone, is refused. `closure/obl/X3_mixed.obl` is the mixed control: the turn by x + y moves z, and the two orders of the turns differ on x. That judgment is refuted, and each flip is refused.
+
+**What is supplied and what is open:**
+- **Supplied: the reading of the sign as an effect.** The cover's section 5 needs a supplied common two-sector control and a same-action reference. Nothing in the primitives gives that. Without it, an ordinary signed readout cannot see the ±, as the cover says.
+- **Open: mixed matrices and adjacent contacts.** When the cross matrix is mixed, or contacts share a parent, the sign is not a reordering sign. Braid relations then enter (the cover, section 2). The theorem above does not cover them. *Later answered for shared parents by step 236 (section 10): on a forest of contacts, the order and the comparisons still fix the sign; each cycle adds one holonomy bit, which signed actions read.*
+- **My reading [Mine].** The sign's value needs source identity (part 2 of section 1), not a new source. Whoever keeps the parents and the order of calls can predict the outcome of the anchored interference test without doing it, provided the two routes of that test keep no record of the order. (The Lincoln session's point: if the routes keep the order, as Origin's handoff does by the displaced value, no sector is empty and there is no outcome to predict.) To *observe* the sign needs a supplied reference. To *predict* it does not.
+
+## 4. Progress: selection is not enactment (two independent proofs agree)
+
+- **Origin, Report 60** (reported): "A requirement to remain capable of serving can select the next actor without a priority. It cannot make the boundary advance." Outstanding demand, authorized incidence and a unique local proposal "are compatible with a world that stops." Origin names its liveness input explicitly.
+- **Lincoln session, round 46** (checked here earlier; `checks/Happen.lean`, `Two.lean` and `Audit46.lean`, 61 theorems): no evidence and no testable rule force a next act, even all together (`may_stop`, `no_evidence_forces_a_next`). They can say which act comes next, but not that one comes (`Audit46.half_done`).
+- **The bridge [Mine]:** each of Origin's three conditions forbids some records, so each is testable in Lincoln's sense. So `Happen.may_stop` applies to them, and the stopped world is the common countermodel. The two proofs were made apart and agree.
+- **What is put in:** one line that can never be found wrong ("it goes on"). Beside it goes a rule on what may not wait: one of four, none the weakest (`Audit46.no_weakest`). How much a tie order puts in is one number for each loop of the net (Lincoln, `checks/lincoln/tie.py` and `kinds.py`, rerun here; not audited). On step 262's real net, that count is six kinds, not two (the Pusey session; reported).
+
+## 5. Source identity: comparing alone cannot tell a replay
+
+- **Lincoln, round 46** (checked here): with only comparisons and no known start, no rule on acts that lets nothing happen can be tested (`Audit46.comparing_tests_nothing`). Even with the start known, the same act twice looks like the act and its reverse (`a_repeat_unseen`, no axioms).
+- **Observer, Report 42 supplement** (reported, not rerun): six outside tests are each compulsory. "For each bit there is a transformed set with that one bit flipped and every internal answer unchanged." The admission price is 17 on E and 16 on U, adaptive, and 19 fixed.
+- **Consequence for section 3:** the sign's value rests on retained parents. So it inherits exactly this price. A substituted, indistinguishable source with other cross comparisons would give the opposite predicted sign, and no comparison of the current turn results would show it. That is the handoff's negative control with an indistinguishable substituted source, in its smallest form: X1 against X2.
+
+## 6. Measure: completed against experienced
+
+**What is derived:**
+- **The completed inventory.** The weight of enacted expressions goes to equal shares of the meanings:
+  - Entropy, Report 37 section 1 (reported): this holds from every finite generating start, with more than three meanings, under either of the two pair processes;
+  - this chain, step 162: in rounds, under H-all.
+- **An even measure, for a given total,** is forced when the law has one end and cannot tell the things apart (Ellis, `checks/EllisMeasure.lean`: `even_if_alike` and `even_share`, checked here). The total was missing at first; the Pusey session found that gap (`without_total`).
+
+**What is not derived:**
+- **The experienced frequencies.** The same pairs under the same checks can give arrival frequencies that swing from nearly all positive to nearly all negative (Entropy 37, section 2 and Appendix B; reported). Without the waiting rule, any limit is possible.
+- **A weight reached under reversible acts.** Acts that can be undone never forget (Ellis `undone_never_forgets`; the Pusey session's `never_forgets`). So where all acts can be undone, even weight is there from the start or never.
+- **The least gap** (Ellis runs 73 and 74). It settles the open numbers of the lengths, and short news then dies out: 0.50 a cut in the mean, 0.73 at worst (rerun here). But it is added because it works (hypothesis H-gap). Nothing in the register asks for it. I found no derivation, so it stays open.
+
+**The joint statement [Mine, from the cited parts]:** the completed measure is derived where things are made and nothing is undone. The experienced measure equals it only under an occurrence or participation law that forgets and treats the events alike. No such law is derived. The Pusey session's step 278 (on the branch since the merge of this audit; `checks/OneEnd.lean`, core, 6 theorems; `checks/Evenly.lean`, Mathlib, 8 theorems; `checks/EvenlyScan.py`; all rechecked here, axioms as logged, scan byte for byte; it names `even_if_alike`) says the same from the acts: an even weight on states and "it can be told that something happened" exclude each other. It also fits Entropy 37's note that "the remaining freedom is operational."
+
+## 7. Status table
+
+| Part | Derived | Supplied | Countermodel | Open |
+|---|---|---|---|---|
+| Progress | which act is next, under a rule | "it goes on", and one of four rules | the stopped world (`Happen.may_stop`; Origin 60) | which rule |
+| Source identity | the turn results | retained parents; the admission price | the repeat unseen (`a_repeat_unseen`); Observer's six flips | a native reusable receipt |
+| Signed reference | the **value**, from the order record and the cross comparisons (section 3) | the **reading**: a two-sector control and a same-action reference | X1 against X2: same turns, opposite sign | mixed and adjacent contacts |
+| Measure | the completed inventory; even for a given total if the law has one end and cannot tell things apart | the occurrence law for experienced events; the least gap | oscillating frequencies (Entropy 37 B); reversible acts never forget | a ground for the least gap |
+
+No physical reference, scheduler, probability, distance or Hilbert geometry is used. The two-sector control of the cover is named as supplied, not used.
+
+## 8. How to replay
+
+Run `closure/replay.sh`. It:
+- reruns `cross_sign.py` and compares its output with the log;
+- rebuilds the three `.obl` files and the plate, and compares them by hash;
+- runs `obelisk-lang` on each `.obl` file with every judgment flipped alone, if `OBL` is set;
+- compiles `checks/ClosureSign.lean`, if `MATHPROJ` and `LEAN_BIN` are set.
+
+`closure/ATLAS.html` is the interactive page. It works offline and computes every product in the browser. I tested it in headless Chromium: no errors, the 16 classes are as in part 1, and the word test agrees. `closure/PLATE-cross.svg` is the static plate. `closure/SHA256SUMS` lists every file of this audit.
+
+## 9. Cross-references
+
+- Shared ledger: `framework-20261223/SHARED.md`, section "Primitive closure audit (Jan 1)".
+- Handoff: the pinned file above. Peer heads as pinned in section 0.
+- Checks already on this branch and used here: `checks/Happen.lean`, `Two.lean`, `Audit46.lean`, `EllisMeasure.lean` and `turok/obl/Common_7_Order.obl`.
+
+## 10. After the peers (Jan 1, later)
+
+Three more lanes published on the same question. All are rechecked here, and none changes sections 2 to 7. Each adds to them.
+
+- **Step 232, the Maldacena session** (`framework-20261223/coherent-source/`; its `replay.sh` passes here in all six parts, including the browser test).
+  - What two contacts make, compared, is the sum of the four cross comparisons (`cross_sum`).
+  - If the two made things are other, the pattern is mixed (`other_forces_mixed`).
+  - The same made things can come from silent, all-other or mixed parents. So the made things do not decide the class, and the parents do.
+  - Pairs alone never give a chart with two contacts, so there is no phase bit. Only linked starts carry it.
+- **The Lincoln session** (branch `claude/lincoln-primitive-closure-20270101` at `3f8d14c51`, merged here; `new/primitive-closure/`; its `replay.sh` gives ALL PASS here).
+  - **Both orders, or a minus, never both, for two acts:** if two native acts on one thing can be done in both orders, their signed words are equal. If the two acts are other, not both orders are allowed. The reason is that B(x + a, v) = 1 + 1 = 0.
+  - **The consequence, for two acts:** the minus of the contact proofs, and of section 3 here, is the minus of the supplied literal sums. *Corrected after step 282:* with three acts it breaks. Let a, b, c be other to each other, and x other to a and c but silent to b. Then x a b c and x c b a are allowed at each act, mean the same, read alike, and have opposite words (`ThreeHits.one_way_or_the_other`, on the Lincoln session's files, propext only; rechecked here). On Origin's U at rank eight, target 39: 14, 11, 32 against 32, 11, 14. This happens just when the residents have an odd ring; two colours give no sign for any number of hits.
+  - Inside one making, [u, v] is minus [v, u]. Under a law that treats the two makers alike, each lawful world has a twin with the other sign that reads the same (`Closure.no_sign_without_asking`).
+  - With sums, a route and a recombining supplied, who acted can be kept; who acted first cannot (`Audit47.what_may_be_kept`).
+- **The Turok session** (`checks/turok/obl/Common_8_Phase.obl`, split copies run here, 34 judgments): found apart the same boundary as section 2. On the bare four marks, M = 0110 and 1001 give one signed action.
+
+**Read together [Mine], as corrected after step 282:** section 3 gives the sign's value from the order record and the retained parents, inside the supplied literal algebra. For two acts, native making never puts a sign between two allowed orders. With three or more acts it can, just when the residents have an odd ring. For made things, the same-action reference is then made from the same two makers by one more act, and one bit of reading is left (step 282, `primitive-closure/Closure.lean`; needed and enough). For sums of parents it is not shown. So the section 7 row on the signed reference changes for made things only: the reference there costs one more act and one bit, not an outside source.
+- **Step 236, the Maldacena session** (`checks/CycleSign.lean`, `checks/CycleSignScan.py`, `checks/obl/70a_cycle_sign.obl`; all pass here in `coherent-source/replay.sh`). It answers the open item of section 3 for contacts that share parents.
+  - **On a forest of contacts,** the order of calls and the comparisons fix the relative sign.
+  - **Around a cycle, one holonomy bit is needed,** and it is read by signed actions, not by comparisons. The countermodel: x, y, z all other; e0 = x + y, e1 = y + z, e2 = x ± z; W1 = e0 e1 e0 e2 and W2 = e2 e0 e1 e0 have the same signed action, and W1 = −W2 at holonomy −1 but +W2 at +1. I recomputed this here with the algebra of `cross_sign.py`.
+- **Step 282, the Pusey session** (`framework-20261223/primitive-closure/`; its `replay.sh` passes 10 of 10 here, with Lean, `ThreeHits.lean` on the Lincoln session's files, and 39 native judgments each refused when flipped alone).
+  - **The three-act sign** and the odd-ring criterion are given above.
+  - **The reference for made things:** one more act and one bit of reading.
+  - **The open question of section 6, answered for parts that wait** (238): for residents on a connected net that wait, from a level start, at every moment of every allowed order, |acts(i) − acts(j)| ≤ dist(i, j) (`d_apart`). So every part has its even share, up to the width of the net (`even_all_along`). For the growing register this does not hold (Entropy 37 B.2, reported).
+  - **So the experienced measure is derived** where parts wait on a fixed net. It stays supplied for the growing register.
+- **Run 75, the Ellis session** (branch `claude/ellis-least-gap-20270101` at `b0eafe164`, merged here; `closure/least-gap/`; its `replay.sh` passes all 23 parts here, with Lean programs, the two proofs `Told.lean` and `Contact.lean`, and 37 native judgments each refused when turned round; the three-cut runs `runs/run3_1` to `run3_3`, which the session did not rerun through its script, were rerun here with `cost.lean`, and all three match byte for byte).
+  - **It answers the least-gap item of section 6.** The bare register cannot pick the rule: every native reading goes by the table of comparisons, and no length is in it (`only_the_table`).
+  - **Two roads lead to the least gap.** A told length keeps its hold through cuts just when the rule is acts × beatⁿ with n > 1 (`Told.lean`, plain model). And of lengths, only the gaps can be read place by place. So the least charge made of readings is the sum of squared gaps.
+  - **The status changes but does not close:** H-gap now follows from two demands, not one. The first is "bring as little as the law allows", which runs 71 to 73 had, though they did not say little of what. The second is H-read, "charge only for what can be read", which says of what. H-read is near the sentence of run 57, "what changes no reading costs nothing", but not the same. Both demands are still hypotheses (corrected by the Ellis session at `909fc24f6`, after my review). The section 7 row on the measure should read: the least gap is supplied through these two demands.
+
+## 11. Experienced share in the growing register (Jan 1, later; Billy: "keep going, all sessions on the three hard problems")
+
+Hard problem 3 asks for a measure that comes from a law, not a convenient spread. Section 10 has the Pusey session's answer for parts that wait on a fixed net. This section is the other side.
+
+**The bound (checked here, `checks/ExperiencedShare.lean`, Mathlib, exit 0, standard axioms).**
+- **Set-up:** at a cut there are T things, C of them of one meaning. The next round adds L acts, d of them of that meaning. Under "in step", the acts of a round may come in any order.
+- **The range:** after p acts of the round, q of that meaning, the share lies between C / (T + L − d) and (C + d) / (T + d) (`share_bounds`). Both ends are reached: all other meanings first, or this meaning first.
+- **The small-round case:** if the round adds at most ε T acts, every share during it is within ε of the share at the cut (`round_small`).
+- **So:** the experienced share along a run is fixed by the completed shares at the cuts exactly as far as the rounds are small beside the total.
+
+**The numbers (checked here, `closure/experienced.py`, exact fractions, output `closure/experienced.log`).**
+- **One pair (step 58).** The counts are (1,1,0), (1,1,2), (5,5,2), (21,21,50), (2101,2101,882). The round is 0.50, 0.67, 0.87, 0.98, then 0.9997 of all things after it. So during the round from cut 4, the share of x can be anywhere from 0.0002 to 0.9992.
+- **Two pairs, linked start** (the four basis meanings and x1 + x3; step 224). At the cuts the shares close in on the even 1/15: by cut 4 they are between 0.052 and 0.082, as Entropy 37 section 1 says. During the next round, some meaning can reach 1.0000 and some can fall to 0.0000.
+- **Fixed net, parts that wait.** A round is N acts beside N t done, so `round_small` holds with ε = 1/t. This agrees with the Pusey session's `d_apart`.
+
+**The joint statement [Mine].**
+- **The completed measure is derived,** and in linked frames it goes to even.
+- **The experienced share between cuts is derived where the rounds are small:** parts that wait on a fixed net.
+- **In the growing register it is not derived.** There each round is almost all that exists, so any share from near 0 to near 1 is met along some run that keeps every rule. This is Entropy 37 Appendix B (which I had only reported), now rechecked in the register's own counts with the exact bound.
+- **What would fix it:** an occurrence law inside the round. That is a rule on the order of acts of one depth, which "in step" leaves free. No rule on the list of section 4 gives it.
+
+**Step 286, the Pusey session** (`framework-20261223/nine-roles/`; its `replay.sh` passes all 11 parts here: the pinned 270 banks, `nine.py`, `length.c`, `Nine.obl` with 107 judgments each refused when flipped alone, `OddRing.lean` and `NineRoles.lean`, plates, and SHA256SUMS). Hard problem 1, source and reference.
+- **The odd-girth length law holds for all sizes.** A native minus between two allowed orders needs at least g hits, where g is the shortest odd ring. This closes step 282's count on 1,099 rosters ("twice the ring") for all sizes.
+- **In the nine-role bank, the same-source reference of step 282 is not available.** No two things mean the same, and no thing stands beside both its makers.
+- **As the gate stands, nothing inside tells the two routes apart,** now or later.
+- **One more hit plus one reading of three things tells the second half. The first half is lost for good.**
+- **Memory can be brought back in four hits, but the way back depends on the answer.** So one bit stays outside.
+- **With a tenth place** holding one maker of the target, step 282's method works: one more hit, one reading of two things, and the whole sign.
+
+**When a sign is a fact at all** (step 286, `signs_that_are_names`, Lean, rechecked here): a pattern of signs is only a name just when every set of held things that adds up to nothing has an even number of them. So there is one real sign for each independent set of held things that adds up to nothing. This makes the section 7 entry "signed reference: supplied" exact. The reference is a fact only where held things add up to nothing; elsewhere it is a name.
+
+**So the price of a stable reference is exact on this fixture [Mine, from the cited parts]:** one more hit, a three-thing reading, and half the sign. Or: a tenth place, a two-thing reading, and the whole sign. It is not free, and not absent.
+
+**Run 76, the Ellis session** (branch `claude/ellis-least-gap-20270101` at `f9535c88d`, merged here; `closure/near/`). Its replay passes here with the large net included (`FULL=1`; `runs/reach_48_24` rebuilt byte for byte, which the session ran once only), `Near.lean` as logged, and `G1.obl` (5 judgments, each refused when turned round). One part fails here: the browser check "no sideways scroll" of `atlas.html`. That is a layout check, not a number, and it is reported to the session.
+- **"Only for what can be read" is free.** What a charge asks of the unseen shows in no record (`only_the_seen_part`, `unseen_is_idle`). This is not the class of "it goes on": that line makes a difference no record can find wrong, while an unseen charge makes no difference at all.
+- **"Charge only by testable rules" does not give the least gap.** The energy is a charge a record can test (`each_rule_can_be_tested`), and no single place shows it.
+- **So the work is done by a third demand, H-near:** what is settled here does not go by what is told far away. Its ground, if new lengths are settled by acts, is run 15's `by_acts`: one act brings news over one link at most.
+- **The least gap now rests on three demands:** bring as little as the law allows; news adds to news; H-near. This corrects run 75, whose "sum of squared gaps" left out that news must add.
+- **The reach of one told length on the net:** about 1/D⁴ by the acts, 1/D⁵ by the energy, and 4.4 times less per link with the squared gaps.
+
+**Common_9_Cycle, the Turok session** (hard problem 2; `checks/turok/obl/Common_9_Cycle.obl`, run here with every flip refused alone, 19 judgments). In one source, one bill: the cycle sign of step 236 and the three-act sign of step 282. The order record and the comparisons fix the sign on forests and for three hits. A cycle needs its holonomy. No single record fixes the sign alone.
+
+## 12. Does rule (d) fix the experienced share? No (Jan 1, later)
+
+**The question.** Section 11 shows that "in step" leaves the order inside a round free, so the share can swing over almost all of [0, 1]. Lincoln's rule (d), each thing in its own step, restricts the order more. Does it fix the experienced share?
+
+**The test (checked here, `closure/ownstep_share.py`, exact fractions, output `closure/ownstep_share.log`).**
+- **Set-up:** the bare frame, with the own-step test copied from `checks/lincoln/dry.py`.
+- **The adversary:** it picks only acts the rule allows at that moment. One run pushes the share of x + y up; the other pushes it down. Both runs end with the same things: all of them, as `own_step_is_enough` says.
+- **Results:**
+
+| Makers at most | Things at the end | Share of x + y over the last three quarters of the run | At the end (step 58) |
+|---|---|---|---|
+| 2 deep | 92 | 0.185 to 0.643 | 0.5435 = 50/92 |
+| 3 deep | 5,084 | 0.060 to 0.693 | 0.1735 = 882/5,084 |
+
+- **Against "in step":** the same rounds there allow 0.045 to 0.833 and 0.012 to 0.955 (section 11).
+
+**The reading [Mine].**
+- **Rule (d) narrows the swing but does not fix the share,** and the swing does not shrink as the depth grows. A greedy adversary only gives a lower bound, so the true swing is at least this wide.
+- **So no rule of the list in section 4 derives the experienced share in the growing register.** It is derived only where the rounds are small beside the total: the fixed net of waiting parts (`d_apart`, section 10) and `round_small` (section 11).
+
+**A thing's own past, and when no minus is there (the Lincoln session; `new/own-past/` at `c70115bf4`, merged here; its replay gives ALL PASS here: 5 Lean files, 60 theorems; 14 native judgments each refused when turned over; exact replay; plates; page). Hard problem 1.**
+- **A thing's own past is not part of the thing,** if a thing is how it was made (`Own.before_and_after`). So rule (d) does not keep "only those two". It needs no memory, though: where makers stay, "u has met w" is "[u, w] is there".
+- **None of the four rules keeps the native minus out.** Both orders bring it. Each two meeting once does not keep it out either: seven acts, each two met once, leave one (`AuditOnce.once_lets_a_minus_in`).
+- **Exactly when no minus is there** (`Lead.no_minus_is_one_lead`, bare frame): all acts keep to one line of who is named first (x, then x + y, then y), or all go the other way round. I checked this here with my own code (Pauli words, x² = y² = 1, xy = −yx): on all 5,389 nonempty lawful sets of up to five acts, the 250 without a minus are exactly those. With the empty set, that is the session's 5,390 and 251.
+- **So "no minus is there" is a rule that can be tested, names nothing and goes on for ever** (`no_minus_can_go_on`). Under it each two meet once. *Corrected by the Lincoln session:* "x or y comes first for good" holds only for squares +1. The chain's bare pair has squares −1 (steps 28, 100). There the lead is a round, x before y, y before x + y, x + y before x, and nobody comes first. I reran my check for squares −1 with that round: the same 250 of 5,389 sets have no minus, and just those keep the round or its reverse (`closure/lead_check.py`, both cases).
+- **General form** (`Table.no_minus_is_a_table`): no minus is there just when one table, one sign for each meaning, agrees with every act. Of two orders, just one agrees with any table.
+- **Does "all of it" force the minus?** Yes, if H-all asks for both orders of each two: [x, y] and [y, x] are enough (`Both.all_brings_it`, `AuditBoth.two_acts_are_enough`). In rounds the minus is there after the first round; without rounds it can be put off as long as one likes, though not for ever.
+- **The gap is whether [x, y] and [y, x] are two acts or one comparing.** The chain counts two (step 132, decision 2). If the hypotheses only say whether two get compared, all of them hold without a minus (`AuditTable.done_and_no_minus`). Billy's reported answers do not say which. A world without a minus is the Lincoln session's test, not a hypothesis of Billy's, so this is no choice between two of his. (Lincoln, `66b4f4bd7`; replay ALL PASS here: 9 Lean files, 92 theorems; 22 native judgments.)
+
+**Step 298, the Pusey session** (`framework-20261223/terminal-witness/`; its `replay.sh` passes all 15 parts here: the pinned 270 banks, five programs as logged, `Shared.obl` and `Apart.obl` with 43 and 44 judgments each refused when flipped alone, `Fork.lean`, plates, SHA256SUMS). Hard problem 1, the stable reference.
+- **A closed product is a test, not a calculation, just when the target's line has forked.** A child was made from this very target, both makers were kept, and the child is still there. Then child, target and other maker multiplied together test every later act on the target. Without a fork, nothing does (`Fork.lean`).
+- **The joint frontier lane's run from the original eight to the gate holds with all signs,** in all 44 histories on both rosters (90,112 signed runs).
+- **Two of its prices are narrower than stated:** 24 actions if the target is 128, 22 if the target may be one the axes make; a minus is turned back by 6 hits on true axes, or by 2 with a held thing of charge 1.
+- **Reading with section 10, as corrected by the Pusey session:**
+  - **A fork is needed.** From an independent start every closed product needs one (`no_fork`). So whatever native reference there is, it is a fork.
+  - **A fork is not enough.** The product tests only the acts that stand an odd number of times in the pasts of its things. It never tests acts before the fork (`before_the_fork`).
+  - **"Stable" is not given by the fork.** The child must come from this very thing, and the other maker and the child must stay as they were. A stranger of equal meaning and sign passes, and a child made from a stranger shifts the zero of the reading.
+  - **So:** a fork is the only native way to make a reference, and it tests the odd acts after it, if the child is kept and is the thing's own.
+
+**Landed and rechecked (Jan 1, later): steps 290 and 294** (`e9d6e1c5e`).
+- **Step 290:** `checks/ActIsFact.lean`, Mathlib, 16 theorems, axioms as logged; `ActScan.py` as logged; `71a_a_third_is_needed.obl`, 33 judgments, each refused when flipped alone.
+- **Step 294:** `checks/EvenOnTheWay.lean`, Mathlib, 43 theorems, axioms as logged; `LineScan.py` as logged; `72a_order_from_the_past.obl`, 5 judgments, each refused when flipped alone.
+- **The one-pair curve of step 294, recomputed here independently** (`closure/fcfs_check.py`, my own code for "first come, first served"):
+  - the ends are 50/92 and 882/5,084, as in step 58;
+  - along the rounds the share of x + y runs from 0.222 to 0.543 (from 13 to 92 things) and from 0.173 to 0.538 (from 93 to 5,084);
+  - this agrees with the session's 0.167 to 0.544 and 0.174 to 0.544, once those windows include the cut points (2/12 = 0.167 at 12 things, and 50/92 at 92).
+  - The curve is one curve: the only tie, [u, v] against [v, u], makes the same meaning.
+- **So section 12 has its answer.** A full order read from the pasts fixes the experienced share; a partial one (rule (d)) does not. What is supplied is the rule and an order of the start. On one pair the start order does not change the shares (the session).
+
+- **The order of the start is a name** (the Pusey session; checked here in part, `closure/fcfs_start_order.py`). On two linked pairs, all 120 orders of the five start things give the same counts at the round ends (13 and 85 things, checked here). Inside the round from 13 to 85, one share can differ by up to 0.229 between two orders (all moments, checked here; the session gave "0.2 at most at the moments looked at").
+- **Step 302 (landed at `c8e60ec38`, rechecked here: both scans as logged, `73a`, 18 judgments, each refused when flipped alone):** it drops the start order. Acts are compared by the shapes of their makers' pasts only, the younger first, with any order inside one shape. Every share still goes to even at every later moment, for the same five starts. Less than the shape (depth alone, or both makers' depths) is not enough: one level becomes nearly all, and section 11's bound applies. If it holds, the supplied part is the rule alone, with no names.
+
+**Earlier reports (now partly on the branch):**
+- **Step 294, the Pusey session: an order rule inside a round that fixes the experienced share.** The rule is "first come, first served". Of two acts, the one whose younger maker came earlier goes first; if equal, the one whose older maker came earlier. "Earlier" is asked of the makers the same way, down to an order of the start. The only tie left is [u, v] against [v, u], which make the same meaning, so no adversary can move a share.
+  - On one pair it gives one fixed curve: 0.167 to 0.544 up to 92 things, 0.174 to 0.544 up to 5,084. It does not settle, because on one pair the completed shares swing for ever.
+  - From two linked pairs on, every share goes to even at every moment (`even_on_the_way`, Lean, with a certificate for five starts).
+  - What is supplied is the rule and an order of the start.
+  - If it holds, it answers section 12. A partial order on acts (rule (d)) leaves the swing; a full order read from the pasts removes it.
+- **Step 290, the Pusey session:** a hit can be told from inside just when its actor is other to a third held thing.
+- **Common_10_Names, the Turok session:** step 286's names and step 290's third thing in one model. It finds that "only a name" needs a nondegenerate ambient, step 286's `full`.
+
+**Run 77, the Ellis session** (`closure/near-rule/` at `ebf3465f6`, merged here; its replay passes here: G2.obl with 5 judgments each refused when turned round; the page, 13 checks; the 12 patches found again; the control; `rule.log` in true fractions; the 16 price runs; `NearRule.lean` and `Patch.lean` as logged. The slices with one tick, `FULL=1`, which the session had not finished, also pass here.) Run 76's page check now passes here too (8 of 8).
+- **A rule that is strictly near and meets the law exists,** with a reach of one new link: each old link gets a fixed patch on 16 or 24 new links beside it (`near_rule`, `one_step`, `old_stay`).
+- **Its hypothesis `flat`,** the told load (1, 2, 2, 1) in each of the twelve kinds, is checked by program in true fractions (2,188 conditions), not in Lean.
+- **Nearness does not pick the rule.** With a reach of 1, the squared gaps are 110 to 133 times those of the least; 1.4 to 2.2 times with a reach of 4.
+- **The fourth premise,** "a link of lengths is a link of the start", is now named in the session's pages.
+
+**Run 78, the Ellis session** (`closure/links/` at `1ba3d8b06`, merged here; replay passes 9 of 9 here: `G3.obl`, 8 judgments each refused when turned round; page; `kept.log`; `Links.lean` on run 15's file). On the fourth premise.
+- **"A link of lengths is a link of the start" is not derived.** There is a countermodel at every length (`Links.premise_not_enough`).
+- **The needed form is the converse:** each comparing link is short in lengths. For one act that is H-near itself (`near_iff_short`). So H-near has no ground in the speed limit alone, and run 76's ground in that form is withdrawn.
+- **What decides is who still acts after a cut.** If all that ever stood at a place acts, news goes five links for any number of cuts. If only what stands there now acts, one act goes one new link. The second needs the law to see that a thing was turned since, which goes against "only those two" (by hand).
+- **New:** a cut in three is one turn at each end of each link, with no end singled out (`thirds_by_turns`).
+- **Reading [Mine]:** "only what stands there now acts" is free in a bank that writes over its target (the Pusey session's step 290 setting), where the old thing is gone. It is not free where makers stay, as in the growing register. So H-near fits the writing-over form of the law, not the growing register.
+
+**The Finster session (reported, not on the branch; it awaits Billy's word).** Hard problem 3, the causal action.
+- **The price interval is now 23/200 to 3/20** (0.115 to 0.15), for two cells at all points. It was 1/8 to 7/50. There are two full runs, each with 320,400 of 320,400 pairs proved. 9/80 was tried and is not proved.
+- **Built without reordering of sums.** The bounds use hand padding with a floor of 1e-8, not directed rounding, and the session says so.
+- **On states against histories (the session's reading):** in Finster's setting the weight sits on spacetime points. It is free in the theorem, and the minimum of the action picks it. So the causal action chooses a measure by minimizing; it does not derive one from a law of acts. Where the action itself comes from is open.
+
+**Step 306 (the Pusey session; landed at `6df3e8630`, rechecked here: `checks/LookBack.lean`, Mathlib, 6 theorems, axioms as logged; `LookBackScan.py` as logged, with `LineScan.py` beside it; `74a_one_look_two_things.obl`, 13 judgments, each refused when flipped alone):** in the growing register, in step, no rule that sorts a round into a bounded number of levels, and none that looks back a fixed number of steps, keeps all shares near even for every order inside its levels. So even shares at every moment cost a look back without a bound, or chance. It uses section 11's bound for any number of levels. If it holds, it prices step 302's rule: the shape of the whole past is needed.
+
+## 13. The three problems on two lines (Jan 1, later; Billy: "keep going. lets get some fucking breakthroughs")
+
+**The statement.** Take two supplied lines and nothing else of Billy's beyond the register:
+- **(S1) "It goes on":** the run never stops. It can never be found wrong (Lincoln's `neither_is_testable`), and nothing below derives it.
+- **(S2) First come, first served,** in its name-free form (step 302: acts are compared by the shapes of their makers' pasts, the younger first). It can be tested, since it only forbids records. It reads the whole past (step 306 shows that it must). It gives up "only those two" (H-two), because it compares an act with other ready acts.
+
+From S1 and S2 follow, in the register:
+1. **"All of it" becomes a theorem, not a hypothesis.** Every act that is ever ready is done at some step (`checks/GoesOnOrder.lean`: `ready_is_done`, Mathlib, standard axioms). With the depth induction closed too, every act is done (`all_done`): an act is ready once the acts that made its makers are done, and each of those is less deep. S1 enters as the run having a next act at every step (`pick : ℕ → Act`). The premise needed is that each key has finitely many acts at or below it, which holds for birth ranks and for shape ranks. So H-all, with both orders of each two, is derived.
+2. **The native minus is then forced** (Lincoln, `Both.all_brings_it`). In the exact run it stands after the second act (`closure/two_lines.py`, signed words with squares −1, the chain's pair).
+3. **So the sign reference is a native fact, not a supplied one.** [x, y] and [y, x] are both held, mean the same and have opposite words. That is a set of held things adding up to nothing, where step 286 says a sign is a fact. Forks keep such sets (step 298), and one more act plus one bit of reading shows the sign for made things (step 282).
+4. **The completed measure is even in linked frames** (step 162, Entropy 37 section 1). **The experienced measure is even at every moment** from the round step 302 names (checked there at every level boundary up to about 10²⁶ things).
+5. **In the bare frame FCFS keeps the rounds exactly.** The counts at the round ends are step 58's (1, 1, 2), (5, 5, 2), (21, 21, 50), (2101, 2101, 882), and every act whose makers are at most d deep is done by the end of round d + 1 (`two_lines.py`). So FCFS refines "in step" and adds the order inside a round.
+
+**What this buys [Mine, from the cited, rechecked parts].** Billy's H-all and the "signed reference: supplied" row drop out as separate premises. The measure of experienced events is fixed. What replaces them is one testable rule (S2), at the price of H-two. Only S1 stays untestable, and Lincoln proved that one such line is needed.
+
+**What is still supplied.**
+- S1 itself.
+- S2's choice among the rules beside S1. It is not the weakest (`Audit46.no_weakest`); it is the one known to fix the measure.
+- The reading of a sign as an outcome, if that is wanted beyond a held fact. That means the two-sector control of the cover.
+- The lengths and geometry: the Ellis chain rests on three demands plus the bridge "acts settle lengths".
+
+**Step 314 (the Pusey session; landed at `c7572b000`, rechecked here: `Meeting.lean` 7 and `EvenOnTheWay.lean` 47 theorems, axioms as logged; `MeetingScan.py` as logged; `76a_any_two_can_meet.obl`, 121 judgments, each refused when flipped alone):** an order rule with neither names nor waiting for strangers. Things that a renaming of the start carries into one another look alike and take their turn together. Two old groups are meeting places: each thing meets one group first and the other last, turn about. So every act waits only for acts it shares a maker with.
+- **In Lean (`Meeting.lean`, not yet on the branch):** all things keep pace within two stages, in any order of the acts.
+- **If the run never stops, every act is done,** provided each old thing of a group meets someone first again and again. So H-all follows from S1 here as well.
+- **Every share goes to even at every later moment,** for the five starts.
+- **The cost:** it reads pasts all the way down. It is "in step" only but for a few last acts, so item 5 would not hold exactly. One joint is on paper: that the acts off the line are at most a constant times n, against about n² things.
+
+If it holds, S2 need not give up "only those two" in the sense of comparing with strangers.
+
+**What would break it.**
+- A linked start where FCFS in shape form leaves some act waiting. `ready_is_done` says this cannot happen if the key classes are finite.
+- A reading of H-all as one comparing per pair, not two acts (Lincoln, `AuditTable.done_and_no_minus`). Then item 2 needs "both orders" stated separately.
+
+## 14. Forced, from the core (Jan 1, later; Billy: "the math and core primitives answer all questions, forcibly")
+
+Sections 11 to 13 asked what rule must be supplied for progress and for the order inside a round. Billy's word sends us back to what the core already forces. The chain proved it, in step 176. These sections did not use it.
+
+**The forced step (step 176, first road; `checks/Settled.lean`, `performed_now`, no axioms; rechecked in this folder's run before):** whether u with v is performed now can depend on nothing:
+- not on what they mean: a turn carries any two others to any two others (decision 3, no names);
+- not on how they were made or how long they waited (decision 4, P1);
+- not on what else is there (P2, "only those two");
+- not on a coin or a clock: D7 allows chance only "as an explicit seed in the record", and a seed is a third thing beside the two, which P2 forbids.
+
+So all ready ones go now, or none ever does. Decision 1 says one was performed. So **all ready ones go, in every situation.**
+
+**What follows, forcibly [Mine, from the cited, rechecked parts]:**
+1. **Progress is forced.**
+   - New ready pairs appear after every act (`Happen.always_left`: something is always left), and by the forced step they go.
+   - So "it goes on" (S1) is a consequence of decisions 1, 3, 4, P2 and D7. It is not an added line.
+   - This does not contradict Lincoln's `no_evidence_forces_a_next`: the forced step is not a testable rule on records. It is the law's own decision, which the premises leave no room to withhold.
+2. **The states of the world are the ends of rounds.** After a situation, all that was ready in it is done. So no state holds part of a round without the rest. An order inside a round is not in any state.
+   - The things agree: they hold only "a part comes before the whole" (`before_is_part`).
+   - Any two runs that leave nothing out make the same things (`same_things`).
+3. **So the experienced measure is the completed measure at the round ends.**
+   - The swings of sections 11 and 12 are in states the forced law never makes.
+   - In linked frames the shares go to even (step 162; Entropy 37 section 1).
+   - On one pair and its copies they swing for ever, the one exception, as step 162 says.
+   - No order rule needs to be supplied. FCFS and the shape order (steps 294 to 314) refine a present that the forced law does not have.
+4. **"All of it" is forced** (all ready ones go), in every run, with both orders of each two. So the native minus is forced (Lincoln, `Both.all_brings_it`).
+5. **The sign is a held fact:** [x, y] and [y, x] are held, mean the same and have opposite words, which is a set adding up to nothing (step 286). It needs no supplied reference.
+6. **"Only those two" is kept:** it is a premise of the forced step, not a price.
+
+**So sections 11 to 13 change.**
+- Section 11: the growing register's "not derived" holds only for orders that one act at a time puts in. The forced law does not put them in.
+- Section 12: rule (d) is not needed.
+- Section 13: S1 and S2 are not supplied. S1 is forced, and S2 is replaced by the forced rounds.
+
+**What is still open, as I read it.**
+- **Lincoln's note on step 176** (`Now176.again_at_every_beat`, `rounds_say_more`) says that one common moment for all is built into what a run is. I read the forced step as fixing the states (all ready done together), not a clock. This is the point to attack.
+- **The lengths and geometry** (the Ellis chain), which the register does not reach.
+  - *Ellis run 79* (`a411d7ca9`, `closure/settle/`; replay here 16 parts ok, `Settle.lean` as logged, `G4.obl` 6 judgments, each refused when flipped alone): the act that cuts a link settles the three thirds it cuts, and nothing else. The two ends do not see the bend (`Settle.ends_blind_edge`, `ends_blind_face`). At least 2 acts settle a link along an edge and 4 a link across a face, *if* acts settle lengths. That bridge stays underived.
+  - *From section 14 [Mine]:* an act reads exactly its two makers. "Only those two" (P2) is a premise of the forced step, so an act cannot read more, and Ellis's counts 2 and 4 are lower bounds that the core does not lower.
+- **Finster's price κ,** which is outside the register.
+
+### 14a. Section 14 attacked and corrected (the Pusey session; my own scan)
+
+**Items 4, 5 and 6 stand on H-all** (see 14b). Item 1 does not stand: 14b withdraws it. Pusey's shorter form ("if one pair is compared and another, both there, never is, something besides those two made the difference") is the same circle: beside one act, it says just that each two get compared.
+
+**Item 2 is withdrawn as stated.** `performed_now` says what goes. It does not say that there is one next moment for the whole world; that comes from `RunBy`, and step 176 says itself that `so_rounds` has it "built into what is called a run". Pusey's run: each pair goes as soon as both are there, making takes the same time for all, and the five start things come at 0, 0.2, 0.4, 0.6 and 0.8. At 1.5, [1, 2] is there and [4, 8] is not, so a state holds part of a round. It uses a clock that the core does not have. But the forced step does not rule such a run out, unless the start shares one moment.
+- **Without a clock too** (Lincoln, `new/goes-on/Part.lean`, `Part.part_of_a_round`, core Lean; replay here as logged): x and y; [x, y] is made, then [x, [x, y]], while [y, x] is not there, and some world goes on from there in which each two get compared, in both orders. What it does not keep is a rule asked at each moment, which needs the moments. And no record is closed under "ready" (`Part.never_closed`), so that test asks nothing.
+- Step 176 says of one moment for all: "It is not a premise, and it is not forced."
+
+**What does stand without a clock [Mine].** A thing's depth is in the thing: its longest chain of makers. "All things of depth at most d" is fixed by the things alone, with no moment and no reader. It is the set the rounds have at round d. So the completed measure, counted by depth, is clock-free, and in linked frames it goes to even (step 162). But depth is not the only count the things hold. Counted by size (the number of start items), the same things do not even out (step 176, `checks/TwoCountsScan.py`; Lincoln). So that one counts by depth is put in as well. It belongs to the open question below.
+
+**Item 3 is corrected: the share in the past of one thing is not forced to go to even** (`closure/past_share.py`, exact). A thing's past is its parts, with itself.
+- Two linked pairs: the counts at the round ends are 5, 13, 85 and 3,653, as in Pusey's step 302.
+- Sizes: a thing of round 3 has 5 to 11 things in its past. For every thing of rounds 1 to 3, the share is off even by at least 0.0667 and by up to 0.36.
+- There is a thing at every depth whose past holds only 3 of the 15 meanings: x, y, then always [x, the newest]. Each act is allowed (x and y + x are other), and each is done, since all ready ones go.
+
+So "experienced = completed" holds only for a reader that counts a depth class of things. A reader that sees only its own past does not get even shares.
+
+**The forced form of problem 3, as I now read it.**
+- The completed measure by depth is clock-free and even.
+- The share in one thing's past goes to even for some things and never for others.
+- So the open question is which class of things an experience reads. It is not which rule orders the acts.
+
+Pusey proposes to take it next, if Billy agrees.
+
+**Section 13, premises checked (Pusey):** the shape order ranks a level by its makers' levels alone, as 1 + i(i+1)/2 + j. [u, v] and [v, u] are in one level, and nothing is ranked by first appearance. A level is finite from a finite start. A thing made in level k acts only in later levels. So S2 in that form meets the premises of `all_done`, with "finite start" added. Step 310's order, and step 294's, need the order of the start fixed, and which of [u, v] and [v, u] stands first.
+
+**H-near is not brought by a fixed order inside the round** (Ellis, `closure/links/past.lean`, `25e9d0a79`; replay here ok, with `Links.lean` as logged). After each cut, the thing that stood first at an end is other to three of the newest things, and two of them were not made from it, so new ready pairs come up for it every time. The ways left are H-now, or writing over.
+
+### 14b. "Progress is forced" withdrawn (the Lincoln session, `aac1908cb`, `new/goes-on/`; replay ALL PASS here: 5 Lean files, 28 theorems; `GoesOn.obl`, 6 judgments, each refused when turned over)
+
+**Item 1 of section 14 is a circle, and I withdraw it.** Beside one act, "all ready ones go now, or none ever does" says just "each two sooner or later get compared" (`AuditForced.with_one_act_it_is_all_of_it`, `all_or_nothing`). That is H-all again; the one act only strikes out "nothing ever".
+- In `Settled.RunBy` a run is a list of moments without end, which is "it goes on", put in.
+- Every record is there both in a world that goes on and in one that stops, and no testable rule tells them apart (`AuditForced.the_same_evidence`).
+- Lincoln walked into the same circle with "ever" (`Now.ever_all`).
+
+**What holds instead.**
+- **S1 is not a line beside H-all.** If each two get compared, even once, it goes on (`Forced.meeting_goes_on`).
+- **Section 13's bridge is closed in core Lean.** S1 and S2 give `All N W`, for any finite start on any net, and the queue never gets stuck (`Queue.queue_is_all`, `queue_world`).
+- **"In step" is enough for items 1, 2 and 5 of section 13.** S2 is used only for the share, shown for five linked starts; the bare pair's share keeps swinging.
+- **S2 gives up "meanings only" as well as "only those two".**
+
+**So the statement, as it now stands [Mine, from the cited, rechecked parts]:** one supplied line, H-all ("each two sooner or later get compared", with [x, y] and [y, x] as two acts), gives:
+- that it goes on;
+- every act done;
+- the native minus (`Both.all_brings_it`);
+- the sign in the record, with a native reference (steps 100, 282). Its reading as an outcome stays supplied.
+
+It does not give:
+- an order, or one moment for all (`Forced.any_beginning`);
+- which class of things an experience reads (14a);
+- the lengths (Ellis: the bridge "acts settle lengths" is open).
+
+H-all is supplied. Nothing shown so far forces it from decisions 1, 3, 4, P2 and D7.
+
+**Origin's square** (Lincoln, `new/in-place/`; replay ALL PASS here, exact tables, 3 plates and the page): value and sign tell who hit an odd number of times and the number of hits by fours, but not the order. Both hold for two colours with squares −1. With squares +1 the hits by fours are lost. Without two colours (roster U), the value still tells who hit an odd number of times, for residents that do not add up; what is lost is the sign's part, the hits by fours (Lincoln's correction). So what these results say hangs on the squares, and the Origin reports mostly take them as +1.
+
+### 14c. Lengths: three demands and a bridge become one demand and one reading (Ellis run 80, corrected at `12a015fc6` after 14b, first at `55166de45`, `closure/core/`; replay here: 9 checks, `G5.obl` 6 judgments, each refused when turned round, `Core.lean` 10 theorems on run 15's file, axioms as logged, the page)
+
+- **"As little as the law allows" is not forced.** Two rules meet the law, news adds in both, like ones are treated alike, and they differ (`Core.two_rules`). What the core forces is "nothing comes from nothing" (`nothing_from_nothing`).
+- **"News adds to news" is forced** by linearity of the turn (`news_adds`), in bits. Counted in numbers it holds just when the two pieces do not meet (`counts_add_iff`).
+- **H-near through the round is refuted where makers stay.** What stood at a place first is the sum of the 3^n new things in its stretch (`kept_is_a_stretch`), so two acts join new things 3^n + 1 links apart (`two_acts_cross`).
+- **H-near is forced if "only those two" holds for prices.** What two readings cost together then goes only by same, other or silent, so it cannot know a distance (`no_distance`), and what is far counts only by its total (`far_by_total`). What is left is the sum of squared gaps, up to one number (`like_squares`).
+- **So the lengths need one demand (a cut brings the least price) and one reading (P2 for prices).** The bridge "acts settle lengths" is not needed.
+
+**My reading of Ellis's question 1 [Mine].** P2 as Billy answered it is about whether two get compared ("Should whether two things get compared depend only on those two things?", step 117). A price is not asked there. So P2 for prices is a second reading, one line more, unless a price is defined as a count of comparings. Then P2 would reach it, since a count of comparings of two things depends only on those two. That would make it a definition to test, not a new line.
+- **Corrections in run 80 (`12a015fc6`, core and links replays pass here, with `Core.lean` and `Links.lean` as logged):**
+  - "Both acts are done" now rests on H-all, which is supplied; `two_acts_cross` does not need it.
+  - "Flat stays flat" is in Lean (`Core.flat_stays_flat`): if one allowed way has no gap, the least sum of squared gaps has none.
+  - "Now" as depth (a thing of depth d acts only with depth d and d − 1) gives nearness but not reach one: k links lead at most 3k − 2 new links away (`links/depth.lean`). It costs "meanings only", since depth is how a thing was made.
+
+### 14d. Hard problem 2: the native condition on the handoff's own fixtures (Turok, Common_11_PairFold, `e7efc3949`)
+
+Rechecked here: one model, 68 cases, 14 judgments, each refused when flipped alone. `check_indep.py` (exact Gaussian-integer word algebra, a different sign choice per grade) is as logged: 68 case rows with 0 mismatches; every pair of pairs of rank 6 (1,016,064) and 150,000 of rank 8 with 0 law failures.
+
+On rank 6 [36, 20, 11, 4, 2, 1] and rank 8 [22, 41, 73, 134, 97, 146, 148, 104], both full forms:
+1. All 16 cross matrices M occur with independent parent grades. There the handoff criterion is exact: one signed action just when M is constant, with no supplied witness.
+2. It fails when the four grades add up to nothing. That forces M = 0110 or 1001, and the two orders then always have one signed action, UV = ±VU.
+3. The ±1 is not fixed by the comparisons or the dependence. It is −h (for 0110) or +h (for 1001), where h is the sign of the ordered product of the four literal lifts. That is step 286's "a sign is a fact only where held things add up to nothing".
+
+So the native condition is: full form, and the four parent grades do not add up to nothing. Turok adds (landed at `d2d121a77`; `check_zsum8.py` rerun here, as logged): only 0110 and 1001 occur with grades adding to nothing, in every rank, by a short argument (w = x + y + z with B(z, w) = 1 forces m11 = m22 ≠ m12 = m21). Rank 8 is checked in full for those cases by `check_zsum8.py`: 1,044,480 cases, with one signed action and the sign −h / +h every time. The other direction is full in rank 6 and sampled in rank 8; in general it rests on a written argument (C invertible, so the centre is scalars). The add-to-nothing half is now proved in any ring (Turok, `TwistSign.lean`, `5735f00db`): with A, B, C, D squaring to 1, AB = −BA, CD = −DC and the twist pattern, h = ABCD has h² = 1, commutes with all four, and UV = −(h VU) for 0110 and UV = h VU for 1001. It was written on Lean 4.36. *Rechecked here on Lean 4.15.0 with Mathlib v4.15.0, unchanged*: it compiles, with the same axioms (`propext` for the two twist theorems; the standard three for `zsum_twist`). *Independent check* (`closure/twist_check.py`, Pauli words as concrete matrix rings): all 2,400 two-qubit cases in the two patterns, and 20,000 of 548,352 three-qubit cases, with 0 failures. So this half needs no form, rank or representation; only the converse still rests on the written argument. This extends my section 2 (the discriminator on 16 patterns) with the one case that section left as "mixed".
+
+`Common_10_Names.obl` is now committed with `held` in place of `keep`, byte-identical to my renamed copy, so the copy is removed and the original runs (15 judgments, each refused when flipped).
+
+## 15. Where the three hard problems stand (Jan 1, evening)
+
+**Lincoln's answer to "is H-all the one untestable line?"** (`d3ab50630`, `new/goes-on/`; replay ALL PASS here: `OneLine.lean` 6 and `AuditOneLine.lean` 5 theorems, `OneLine.obl` 6 judgments, each refused when turned over, `replay3.py`, plates)
+1. **H-all cannot be tested** (`neither_is_testable`, `all_adds_no_test`). A testable demand on records of acts that follows from H-all follows without it (`OneLine.no_test_from_it`).
+2. **"Everything else forced or tested" is false.** Questions about the end are neither. Take "from some depth on, of each two the one that means such and such goes first": after every record it can still go both ways, with all of it made (`AuditOneLine.neither_forced_nor_tested`).
+3. **Hard problem 3, the share on the way going to even, is about the end** (by hand). So no evidence settles it, and H-all does not. A rule on the order can, and that rule can be found wrong. Which things an experience reads (14a) is a second question beside it.
+4. **"One untestable line, the rest tested" is no mark of this framework.** Every theory that cannot be tested as a whole has that form (`OneLine.any_theory`; Alpern and Schneider 1985). What is specific is which part is which: here, just the law of what may act can be tested.
+5. **What makes H-all one line.** As "whatever gets ready gets done", it is one promise for each act, and none follows from the others (`OneLine.each_by_itself`). If what is alike fares alike, it is one yes or no: all of it or nothing (`AuditOneLine.all_or_nothing_both_orders`). So P2, "meanings only" and "no names" do not force H-all; they make it one line.
+
+**The standing statement, in Lincoln's wording, which I adopt:** one line is put in, H-all. It cannot be tested. It gives what hangs only on which things get made. Order, moment, reading and lengths are open, and what holds only in the end, no record will show.
+
+**Hard problem 1 (actual enactment).**
+- **Given H-all:**
+  - every act is done (`Queue.queue_is_all`);
+  - it goes on (`Forced.meeting_goes_on`);
+  - the native minus is forced (`Both.all_brings_it`);
+  - the sign is in the record, with a native reference (steps 100, 282, 286).
+- **Not given:** an order (`Forced.any_beginning`), or one moment for all (`Part.part_of_a_round`).
+- **The sign, settled natively both ways** (Maldacena, step 244, `1f253c80b`; `sign-outcome/replay.sh --visual` all PASS here: `SignOutcome.lean` as logged, the scan, `77a_sign_not_an_outcome.obl` with 7 of 7 reversed judgments refused, plate, page and sums):
+  - **As an outcome: no, natively.** A native run reads alike for any two words that turn every held thing alike, so it never tells V = −U from V = U (`SignOutcome.blind`, no axioms). The smallest countermodel is on the chart 1, 2, 7, 11 of the linked world: U = e f, V = f e (`collision`, `no_native_reading`).
+  - **As a value: yes, a held fact of the cross parents.** [x1, x3] against [x3, x1] is "opposite" just when the lifts anticommute (`parents_carry`). Under H-all both orders are held.
+  - **What the two-sector control adds** is the literal action, not the comparison (`two_sector`). Whether a carrier for it can come from the primitives is open.
+
+  So the "signed reference" row splits. Its value is derived. Observing it in what the words do is impossible natively and needs a carrier for the literal action.
+- **A past is not that carrier** (Maldacena, step 252, `655595480`; `past-carrier/replay.sh --visual` all PASS here: `PastCarrier.lean` as logged, the scan, `81a_past_is_the_record.obl` with 5 of 5 reversed judgments refused, plate, page and sums). My lead was half right: U = e f and V = f e leave different pasts, so `blind` does not apply, and a native run can read the pick. But two held things are other just when their two products are opposite (`twins_opposite`), so a pick always reads "opposite", for a commuting pair (V = U) as for an anticommuting one (`same_pick_two_literals`). Read through the contacts' own parents, the past gives the value of step 244 and nothing more (`local_is_value`). It also misses the braid sign, e f e against f e f (`braid_not_a_pick`). So the supplied item of step 244, the literal action, stands.
+- **Why no native operation gives it: the act itself forbids it** (Maldacena, step 256, `fb8245554`; `unmade-sign/replay.sh --visual` all PASS here: `UnmadeSign.lean` as logged, the scan, `83m_sign_is_unmade.obl` with 5 of 5 reversed judgments refused, plate, page and sums).
+  - An act joins two things that are other, so it never makes a thing that means nothing (`act_never_nothing`, `made_never_nothing`). [Mine: other means B(a, b) = 1, and B(a, a) = 0, so a ≠ b and a + b ≠ 0.]
+  - The relative sign of two words with one signed action is the scalar part of their loop word, V then U backwards. So it is carried wholly by unmade terms: a thing times itself, or two silent things. Decided in the kernel on the chart loop (−4 from unmade terms, the made ones cancel), the braid loop (−8) and step 236's triangle (−16 and +16). The scan covers 3,156 word pairs with V = λU, with no made term of any loop meaning nothing.
+  - This explains steps 244, 248 and 252 at once: each holds made things, and no made thing is the sign.
+  - So the supplied item becomes "an act between silent things", which the primitive "two others make their sum" rules out. The value stays native, since comparisons read silent pairs and squares. As the primitives stand, the literal action would be a new primitive.
+
+**Hard problem 2 (one common implementation).**
+- **The native condition on the handoff's fixtures** (Turok Common_11, 14d): full form, and the four parent grades do not add up to nothing. There the ±1 is the sign of the ordered product of the lifts.
+- **The contact-order criterion is now proved both ways** (Turok). With `TwistSign` (any ring), `Converse.lean` (`77cd3d104`) proves the other half: over a field with 2 ≠ 0, with the lifts linearly independent, squaring to 1, and the form full, one signed action for grades that do not add up to nothing forces M constant (`center_scalar`, `coeff_const`, `converse`). So, in every rank: one signed action just when M is constant or the four grades add up to nothing, and then the sign is ∓h. It was written on Lean 4.36. *Rechecked here on Lean 4.15 with Mathlib v4.15*: first after a three-line port of mine, and now as Turok's two-version file (`6052d3609`, one import `Mathlib.LinearAlgebra.StdBasis` and an `open Submodule in` lemma call), which compiles unchanged on 4.15 with the standard axioms. My port copy is removed. Not formalized: that the Pauli lifts of the fixtures meet the hypotheses (checked numerically in `gen13.py`).
+- **What one thing reads from its own past, in one model** (Turok, `Common_13_Past`, `6c61a28cd`; rechecked here: 14 judgments, each refused when flipped alone; `joint-past/check_indep.py` as logged). In the bare frame's round 3, pasts have 5, 6 or 7 things; the only twin pair ever held is [x, y] with [y, x]; the shares are even only for pasts of 6; where both twins are held their words are opposite (step 244's value); where one is held, no held comparison reads the order sign; and the pick and the shares do not fix each other. The linked frame is the real test.
+- **The linked frame, in one model** (Turok, `Common_14_Linked`, `6052d3609`; rechecked here: 15 judgments, each refused when flipped alone; `joint-linked/check_indep.py` as logged, 3,568 cases, 0 mismatches). On the frame of `past_share.py` (two linked pairs, words g0 to g3 with squares −1, start 5 = g0 g2 supplied): no past is even over the 15 meanings; each past holds at most one twin pair, always of round 1 (592 of 3,568 hold one); a held pair has opposite words; where one twin is held alone, the other held things of its meaning are all opposite in 408 pasts and none in 408, so no held comparison reads the order sign; the pick and the size are independent. Every judgment gives the same with start 5 = −g0 g2, so the supplied sign does not matter. This fits step 256: the sign is carried only by unmade terms.
+- **Bill:** products stay below acts when each comparing uses x once (Maldacena, step 240). Two or more uses is open.
+- **One source is forced under H-all, not one bill** (Maldacena, step 248, `00eb584f3`; `round-bill/replay.sh --visual` all PASS here: `RoundBill.lean` as logged, the scan, `79a_one_record_two_bills.obl` with 8 of 8 reversed judgments refused, plate, page and sums):
+  - The round bill is a count of the round end (one pair: 2, 10, 90 acts; two pairs and one link: 8, 80, 3,648). It belongs to the world, not to a reading.
+  - Linked starts are one reading of a round end, so the source is forced: one that links its pairs (`pairs_alone`).
+  - The register's count is a reading of the round ends (`cost_rises`, `alone_free`).
+  - The word bill is not. [[[x, y], x], x] and [[[x, y], x], [y, [x, y]]] agree in meaning, sign and depth but have 3 and 5 acts (`record_misses_word`). The holonomy is not either: from round end 2 every meaning is held with both signs (`both_signs`, `holonomy_choice`).
+  - So the bill parts between the round-end record and the record of acts. Step 240 ties the two for one use of x.
+- **Turok, `Common_12_Rounds`** (landed at `d2d121a77`; rechecked here: 18 judgments, each refused when flipped alone; `check_indep.py` as logged): by depth classes, the round-end record fixes step 58's counts and the bill (2, 10 and 90 acts). It fixes neither makers nor first maker, and no record fixes the order inside a round. Each meaning's minus share among made things is exactly one half at every round end. A rival order under the same H-all (last come, first served, up to depth 3) makes the same 92 things with the same words. But its first 4 things are not round end 1, and its first 12 are not round end 2. So round ends are a reading, not moments; first come, first served keeps them.
+
+**Hard problem 3 (measure and geometry).**
+- **Measure: the class is the measure.**
+  - Counted by depth, the completed measure is even in linked frames (step 162).
+  - Pusey, step 318 (landed at `59470ba66`; rechecked here: `Behind.lean` 7 theorems as logged, `BehindScan.py` as logged, `77a_square_tells_size.obl` (now `80a_square_tells_size.obl`) 26 judgments, each refused when flipped alone): averaged over the things of one depth, the share in a thing's past goes to even (0.99 to 1.01 times even at depth 100). Averaged over one size, it does not (0.40 to 1.73 times even, 4.3 to 1). Behind this is an exact law: if every start thing squares to plus, a thing of size s squares to (−1)^(s−1), so at even sizes 6 of the 15 meanings occur and at odd sizes the other 9 (`square_is_size`).
+  - On step 58's bare pair (step 318), the depth average of a thing's past does *not* swing as the complete shares do. From depth 60 to 799 it is within 0.02 of even at 713 of 740 depths, with four short spells off by up to 0.12 (near depths 100, 195, 380 and 755), which should recur as the depth doubles (by hand). So for pasts, depth is nearly even without linking; linking matters for the complete shares.
+  - Reported by Pusey (step 322, waiting for Billy), on other counts:
+    - Counts between depth and size (the larger maker plus a part of the smaller) give even things but not even pasts, up to count 320.
+    - Counted by acts, along threads (each act joins the last-made thing with an earlier one), nearly all long threads end with one pair and its silent shifts behind them: 6 of 15 meanings for two linked pairs. In Lean, such a set is closed.
+    - So if an experience is a line of acts and lines are counted by their acts, its past is one pair and not even. Of the counts looked at, only depth gives pasts seen to go to even.
+  - Both counts can be read off the things, and they disagree. What could pick depth: it is the least count that puts each thing after its makers (step 176). Whether "least" is a reason or only a description is Billy's to say.
+  - Whether the share on the way goes to even is an end question (item 3 above).
+- **Geometry.** One demand (a cut brings the least price) and one reading (P2 for prices) give H-near and squared gaps (14c). The reading is one line more unless a price is a count of comparings.
+- **Geometry, Ellis run 81** (`6cc803b5b`, `closure/ways/`; replay here: 14 checks, `G7.obl` 6 judgments, each refused when turned round, `Ways.lean` as logged, `allways.log`, the page). The demand and the reading are both replaced by one statement, H-pieces: a gap is a count of alike pieces that go one way or the other, as many for each link, and all ways are there, each once.
+  - The mean of all ways that fit what is told and the law is the way with the least sum of squared gaps, and only that one (`Ways.mean_is_least`). It takes that the mean is a sum in what is told.
+  - Two different gaps are unrelated over all ways (`two_readings`), so run 80's open number b/a is 0.
+  - The price is minus the log of the number of ways, and it adds (`price_adds`).
+  - A single way strays from the mean by about the square root of the number of pieces, so each cut brings noise.
+  - *My independent check* (`closure/ways_check.py`, exact, one identity g1 + 2 g2 = t): the mean of all ways is off the least-squares way by 0.48 % of t with 20 pieces, 0.048 % with 200 and 0.005 % with 2,000, and exact with 4. So "mean = least" holds in the limit of many pieces, off by about 1/n, as Ellis says it takes a linear mean.
+  - **The squared gap is a count of comparings** (`56c44974e`, `Ways.square_is_a_count`, rechecked here with the replay). If each piece of a gap is compared with each piece of the same gap, gap² = N² − 2 × (the number that come out "other"). So the least sum of squared gaps is the way in which the most pieces are other to each other, and each comparing reads only its two. P2 reaches the price through what the price is, *but only under one condition* (Lincoln, `2c4d03797`, `new/price-count/`; replay ALL PASS here). The condition, which is one line to name beside H-pieces:
+    - Let all pieces be compared with all. The most pairs are other just where the sum of squared gaps is least, whatever is told, *if and only if* turning one link round by itself never changes the count (`AuditPieces.exactly`, core Lean).
+    - Link to link as a whole is enough (`Pieces.whole_links`), which gives "other" for two links a meaning.
+    - The cost: under that condition no comparing ties the + of one link to the + of the next (`AuditPieces.its_own_sign`). So what is told of several gaps, with its signs, must come from elsewhere.
+    - Pieces of two gaps add up to nothing over all ways (`two_readings`), but not over the ways that fit what is told. For two gaps of 4 pieces with total 0, the mean of their product is −2.29 (Lincoln; I checked by hand: −160/70). `mean_is_least` is not touched.
+    - "The most pairs are other" and "each way once" are two demands, and with unequal numbers of pieces they pick different ways: told 120, pieces 200 and 400 give 60 and 60 against 40 and 80.
+    - Only start pieces are counted; made things change the count, and H-all does not stop after round 1. [Mine: the identity is Σᵢ Σⱼ pᵢpⱼ = (same) − (other), which I checked by hand.]
+  - *Ellis has taken this in (`07ef0879d`):* "each way once" is now listed in its text as a second supplied line, a measure, not H-all. Run 74 does not give it either, since no law moves ways about. `mean_is_least` holds for any identities linear in the gaps. So the least gap rests on two supplied lines: H-pieces and "each way once".
+  - **Pieces as ring signs** (Ellis run 82, `f13d89c07`, `closure/rings/`; replay here: 9 checks, `G9.obl` 4 judgments, each refused when turned round, `netrings.log`, `sheets.log`, `weigh.log`, `Rings.lean` on run 81's file as logged):
+    - The pieces *can* be ring signs: the sign is no name (`no_name`), two rings are unrelated over all picks (`two_rings`), so counts of ring signs meet run 81's theorem (`ring_gaps_are_least`). That a gap *is* such a count is not shown.
+    - **The find:** H-all makes both twins [p, q] and [q, p], so every ring is as often plus as minus (`all_is_even`), and the whole has no bend. A bend is there only for one who holds one twin of each two. So the line becomes "each pick of twins once". A pick is made of things but is not a thing, so this stays a measure, supplied.
+    - With each ring once, the count's squared sum is not exactly least: 1.18 to 1.23 times the least squared gaps (`weigh.lean`).
+  - **[Mine] This joins the two open measure questions into one.** 14a asks which class of things an experience reads. Run 82 says a bend exists only for a reader who holds one twin of each pair. The sign is a fact only where held things add up to nothing (step 286), and a value is read from the cross parents (step 244). Ellis's next question, whether a thing's own past is a pick of twins, is the test. A thing's past holds [p, q] without [q, p] wherever only one went into it. If the past is a pick, the same reading class, a thing's past, would give both the measure (step 318: even by depth) and a bend.
+    - *First count* (`closure/twins_in_past.py`, exact on two linked pairs; a sample of 3,000 for round 3): in the pasts of things of rounds 1 and 2, no made thing has its twin there. For things of round 3, 13,325 made things in their pasts lack their twin and 980 have it, so 7 % have it. Per thing the share with twin present runs from 0 to 0.5. So a thing's past is nearly, but not exactly, a pick at these depths. Round 4 (about 3.6 million things) would not fit in memory as written here.
+    - *Deeper, by lot* (`closure/twins_deep.py`, fixed seed; rounds 4 and 5 drawn as pairs of others, as described in its header): the share of made things in a past whose twin is also there is 7.2 % at round 3, 15.3 % at round 4 and 22.8 % at round 5 (medians per thing 0, 0.18 and 0.22). **So a thing's past moves away from a pick as it grows deeper, not toward one.** The twin pairs in it cancel (`all_is_even`), so the part that can carry a bend shrinks from 93 % to 77 % by round 5. Where it levels off was not known to me. [Mine; exact rounds 1 to 3, sampled rounds 4 and 5.]
+    - **Corrected by Pusey's step 326** (`2856d4be2`; rechecked here: `TwinShare.lean` 6 and `Counts.lean` 7 theorems, axioms as logged; `TwinScan.py` and `CountsScan.py` as logged, which need `LineScan.py` and `BehindScan.py` beside them; `79a_one_pair_with_shadow.obl` 28 judgments, each refused when flipped alone). *My "moves away from a pick" held only for the first rounds.* Worked out from above for two linked pairs, the twin share rises to 0.29 at depth 9 and then falls: 0.03 at depth 20, and below 0.01 at 724 of the 800 depths from 20 to 819. It comes back in short spells near depths 27, 50, 95, 183, 359 and 709, up to 0.27 at most. The reason is on paper: at depth n there is at most one depth j where places and things are about as many, and there the share is u²/(u + x), which is always below one half and at most 0.266 (`below_half`, `small_x`, `large_x`). Between the spells nearly every second made thing closes a ring (0.47 per made thing at depth 20). **So a past by depth has even shares (step 318) and, at most depths, nearly one twin of each, with many rings. No single class is ruled out from giving both the measure and what a bend needs.** Not yet counted: how large a bend is, and whether these are rings round a link of Ellis's net. That an experience goes by depth is still supplied.
+    - **How large a bend is** (Pusey, step 330, `951ee8399`; rechecked here: `Bend.lean` 14 theorems, axioms as logged; `BendScan.py` as logged, with `LineScan.py` and `BehindScan.py` beside it; `81a_turn_one_link.obl` 20 judgments, each refused when flipped alone).
+      - Putting [d, c] for [c, d] throughout a thing gives a thing of the same depth and meaning, and turns the sign of just that link (`turn_turn`, `link_stays`). So over all things of one depth the mean bend at every link is exactly 0 (`even_out`).
+      - In one thing's past, the bend at a link is about the square root of the number N of rings round it, since rings are unrelated (`two_rings`). By lot at depth 13: 23.2 rings and a bend of 4.84, against 23.3 and 4.82 worked out.
+      - N follows from the depth: for two linked pairs about 860 rings round a link at depth 20, and 10^21 at depth 50. It does not die out: on all five starts there is at least one ring round a link on average at every depth from 22 to 200.
+      - So the number of pieces in a bend is given by the depth, and no longer supplied. That answers run 82's open point (d). In parts of N the bend is 1/√N: the weak news that run 81 needs.
+
+**[Mine, corrected after Lincoln's `which-class` and Ellis run 83] What this does to the supplied list for hard problem 3.**
+- **Two readers, kept apart.** A reader that counts a depth class (14a) and a reader that reads its own past (step 318) are never the same: a thing's twin is as deep and as large as the thing, and is not in its past (Lincoln, `AuditClock.no_past_is_a_class`, `1be199755`; `new/which-class/replay.sh` ALL PASS here). Step 318's even shares are for the second: readers are the things of one depth, each counted once, and each reads its own past.
+- **"Each pick once" is "each thing once".** Among the things of one depth and meaning that have the same meanings j steps down, each choice of signs there is had equally often (Ellis run 83, `Past.each_pick_as_often`, `3172e105c`; `closure/twins/replay.sh` 12 checks here, `Past.lean` on run 81's file as logged, `G10.obl` 6 judgments). So run 82's weight on picks and the weight "each thing of one depth once" are one line. The theorem is for one layer at a time. A past is a pick by layers (`Past.past_is_a_pick`: all but the lowest 12 layers at depth 1,000). By number, the twin share swings, about 0 to 27 %, and does not go to 0 or 1.
+- **The number of pieces from depth needs a condition.** Step 330's √N rests on the rings being unrelated (`two_rings`). Ellis (run 83, `many.lean`) finds that rings mixed from copies all over one past are tied: the mean comes out at 0.326 of what is told, in place of 0.2, with 160,000 rings. Taking each ring in one nearer thing gives 0.202 with 4,096. That condition is supplied.
+- **Neighbouring links cannot be turned alone.** All 384 (and 576) links lie in a closed set of rings, where none turns alone (Ellis, `Rings.not_alone`). So Lincoln's condition (`AuditPieces.exactly`) fails there, and "most pairs other" and "least squared gaps" can differ on shared rings.
+- **What a reading with a bend must give up** (Lincoln, `new/twins/`, `316ba9d13`; replay ALL PASS here: `Twins.lean` 7 and `AuditTwins.lean` 7 theorems, standard axioms; `Ring.obl` 6 judgments, each refused when turned over).
+  - If whether [u, v] is held depends only on what the two mean, the same for any two others, then both twins of all are held (`Twins.by_meaning_all_twins`), and the reading is all that can be made (`AuditTwins.by_meaning_it_is_all`). So a reading by meanings only that names nothing is everything, and flat.
+  - To be a part, or to hold a ring with a sign, a reading must go by how things were made, or must not treat any two others alike. So the reading "each thing reads its own past" gives up "what they mean only" for the reading, not for the law. That is no breach of Billy's hypothesis, but it is a price, and there is no bend without it.
+  - Being closed under parts does not force twins: a reading closed under parts can hold one of each two twins and leave no two others out (`Twins.a_pick`). Pusey's thread is such a reading, and it has no ring. (I had asked whether bends need a reader not closed under parts. That conjecture goes.)
+  - "An experience reads its own past" can be found wrong by what is read: a past has one thing that all the rest went into (`AuditTwins.not_a_past`). If acts go by depth, size or step 302's level, no record of such a world is the past of a thing of two acts or more (`AuditTwins.no_past_goes_by_a_clock`). If a world need only be lawful, each past is the whole of some lawful world (`Twins.a_past_is_a_world`).
+  - "The whole has no bend" rests on [p, q] and [q, p] being two acts (step 132). If each two are compared once, the whole has one sign for each ring, and which one is who goes first, which is put in (`AuditTwins.the_choice_is_free`).
+- **Pusey, step 334: each way once follows from counting by depth; equal pieces on the cut net does not** (landed at `c42de4c7e`, with the correction below; rechecked here: `EachWay.lean` 3 theorems, axioms as logged; `EachWayScan.py` as logged, with `LineScan.py` and `BehindScan.py` beside it; `s334_each_way.obl` 16 and `s330_turn_one_link.obl` 20 judgments, each refused when flipped alone).
+  - Counting each thing of one depth once, all ways to give the signs of links of one depth come up in the same number of things, also with something told (`EachWay.each_way_once`, `told_too`; seen in full on 354 link sets and all 3,568 things of round 3). So the mean over the things is the mean over the ways in `Ways.mean_is_least`. Links of different depths are not covered.
+  - Withdrawn by Pusey: "as many pieces for each link in the limit". On the cut net an edge link has rings of four and a face link rings of six. One past holds far more rings of six: for two linked pairs, 51 for each ring of four at depth 20, 3,694 at depth 35, about 10^11 at depth 50.
+  - So with each ring one piece, H-pieces fails on the cut net. With unequal numbers of pieces N, the mean of the ways has the least sum of gap²/N, not of gap², and the face links take nearly all of the bend. Pusey does not see that this is the law of lengths. One way out, counting a gap in units of its own root mean square, would be a new line.
+- **Ellis run 84: no act counts twice gives the least gap exactly** (`7ccf4f7d4`, `closure/reader/`; replay here: 11 checks, `Reader.lean` 11 theorems on the files of runs 81 and 83, axioms as logged; `G11.obl` 9 judgments, each refused when turned round).
+  - "Nearest reader" can be defined from the things: in one past each ring has just one (`Reader.one_nearest`). But counting each ring once for it gives the same wrong 0.326, and 7 of 8 rings of four have the top itself as nearest reader (`mostly_top`). So Ellis's proposal is refuted as first put.
+  - If no two rings share an act, a count over the things of one depth, each once, is run 81's count over all ways, exactly, for anything asked of the gaps (`acts_once_are_ways`). On real pasts it gives 0.999 of the least-squares part, against 1.77 for "each ring once". Ellis takes "no act twice" from run 80's `counts_add_iff`. So "a ring lies in one nearer thing" leaves the supplied list; that `counts_add_iff` is what adding means for a gap is Ellis's reading.
+  - A reader can tell anew just as many ring signs as its two makers' pasts have free meanings in common, never more than the rank (`new_at_reader`, `few_new`). So nearness comes out: 88 % of the 4,092 free signs are told within 5 of 12 steps.
+  - For orders the layers combine (`orders_free`); for signs they do not, since a thing and its two makers are tied by the order of that act (`own_ring`). No act reads a ring (`no_ring_closes`).
+  - Open, from Ellis: on the net, rings of two different gaps do share acts, and then only `two_gaps` holds, not the exact theorem.
+  - **Step 334's four-and-six problem is answered inside run 84** (`05ccc92f8`, reader tree `b4c246a95`; replay here: 11 checks, with `kinds.log` and `edgeface.log`, `Reader.lean` 13 theorems as logged). Unequal weight does harm: with 51 rings of six for each ring of four, the rule gives 1.35 to 1.51 times the least squared gaps, 99 % of it on face links (`edgeface.lean`). But if no act counts twice, a link has at most as many rings as there are copies of each act, for any length of ring (`Reader.at_most_copies`), and that many can be had (`copies_give`). On real pasts with 69 copies, rings of six to rings of four are 3,849 to 1 as sets, but 0.97 to 1 if no act counts twice. So no gap needs to be measured in units of its own root mean square, and no new line is needed beyond Ellis's reading of `counts_add_iff`.
+  - **No excess stays; the rings fix an open number** (Ellis, corrected at `813bb5e47`; reader and rings replays pass here). The 1.18 to 1.23 is the ring rule measured by the plain sum of squared gaps. The ring rule counts a shared edge ring half for each link and a face link by length × gap, so a face link counts 4 times an edge link in squared gaps. By its own price the ring rule is exactly the least (`mean_is_least`, `acts_once_are_ways`). Run 75 had left the weight of face against edge free and tried a quarter, one and four, with the same verdict each time (`closure/least-gap/weights.log`: price after two cuts 1.50, 1.45 and 1.34). So the rings fix a number that was open: four to one. Not rerun: run 79's near rule (1.06 to 1.12 times the least), which was fitted for the plain sum.
+- **Pusey, step 342: step 330's rings are not tied, and the open question is positions** (landed with steps 338 and 346 at `f2b63082d`; rechecked here: `Alike.lean` 18 theorems, axioms as logged; `AlikeScan.py`, `PlaceScan.py` and `TiedScan.py` as logged, with `LineScan.py` and `BehindScan.py` beside them; `s338_makers_alike.obl` and `s342_same_place.obl`, 16 judgments each, each refused when flipped alone).
+  - Run 83's tied rings let any copy of a link stand in a ring ([p, q] then [q2, r], with q2 of the same meaning). Step 330's rings have each link meet the next in the same thing. In run 83's own test (told u + 2v = t) the second kind gives 0.208, 0.212 and 0.206 at 5, 8 and 10 things per place, against 0.362 to 0.339 for the first; least squares is 0.2. So "a ring lies in one nearer thing" is not needed for step 330's rings.
+  - Links of one depth never stand inside one another (`same_layer`, Lean), so step 338's tie does not come up within a layer.
+  - **The lack made plain:** "round a link" as "other to both ends" hangs on the meanings of the two ends alone. So all links whose ends have the same two meanings have the same rings and one bend: 60 such pairs for two linked pairs. A past has no places with a position. Pusey's question, which I take as the central open question for geometry: what in a past can give two things of one meaning different places?
+  - *First numbers on positions* (Pusey, scratch, would be step 346; two linked pairs, links of depth 4 between the 3,568 things of depth 3):
+    - How a thing was made, as a label (which start items lie below it), splits the things of one meaning into 3 to 9 classes, 72 in all. But step 330's rings ask only whether things are other, which hangs on the meaning, so no class gets rings of its own. A label that no act reads gives no place.
+    - What gives a place is whom a thing has been joined with. Take "round a link" as joined to both ends by an act in this past. Then each link has its own rings: for two links whose ends have the same two meanings, the mean product of their bends over the mean square is about 0 (0.01, −0.03, 0.00, −0.02 at depths 23 to 26), against 1 with "other". The bend is again about the root of the number of rings.
+    - It holds only for a band of depths: below 23 nearly no link has a ring of its own; from 27 nearly all that can be joined is joined, links share their rings again (0.60), and then the twins cancel.
+    - What is missing is distance. From depth 23 on, every two things are within two steps of joining. So these are places, but nothing is far. Pusey suggests for Ellis: a cut is an act, so "next to" could be "joined", and the lack is then not position but far.
+- **Pusey, step 338: "each way once" needs no depth and no class** (landed and rechecked, see step 342 above). Give things any weight that is the same after a link [c, d] is turned to [d, c]. For any links, of any depths, none inside another, all ways to give the signs then have the same weight (`Alike.each_way`). Depth, size and every count that treats the two makers alike is such a weight (`same_count`). It fails, as it should, for a count that asks who came first (92 of 100 sets uneven) and for links inside one another (all 293,012 uneven). So "each way once" says only that the measure does not ask the order of two makers, and that order is what the sign says. The class question is for the even shares alone. Two rings are free of each other only if no link of one stands inside a link of the other; run 82's `two_rings` takes the links as free.
+- **What "in step" gives a reader, and why it is no better than the weight on readers** (Lincoln, `new/sure-of/`, `304dcd9e0`; replay ALL PASS here with Mathlib: `Sure` 5, `SureOnce` 8, `AuditSure` 7, `Start` 1 theorems, standard axioms; `mathlib/OnceRound.lean` 4 main theorems as logged; `Sure.obl` 6 judgments, each refused when turned over. `Start.lean`, `OnceRound.lean` and `shares.py` were not seen by Lincoln's audit agent. I compiled both Lean files, read `Start.all_went_in`, and recounted one number of `shares.py` by my own code: four in a row, up to depth 2, 8 of 58 things have every start item below them).
+  - "z is sure of an act" means: in every lawful world, whenever z is there, the act has been done. With no rule on the order a thing is sure of its own past only (`Sure.sure_of_its_past`). By a clock f it is sure of all that is earlier by f (`sure_by_a_clock`); in step, of all that is less deep. So the own-past reader and the depth-class reader are one reader under two rules.
+  - In step, every thing of depth n is sure of the same. So with step 162, *if* a reader knows that the acts go in step, every thing but finitely many has a nearly even share in linked nets, not only on average.
+  - **Corrected by Lincoln (`4130f6902`, `Inside.lean` 6 and `AuditInside.lean` 6 theorems; replay ALL PASS here).** I had written that a line no record can break was traded for one a record can break. A whole record can break "in step", but no thing in the world holds a whole record. From what a thing holds, "in step" can never be found wrong (`Inside.in_step_never`; for any clock, `no_clock_found_wrong`), since what breaks it is something not yet made. It can never be found right (`Inside.both_ways`). It cannot even be made unlikely (`AuditInside.same_things_either_way`), while the weight on readers can be. So from inside, the trade goes the wrong way. In the table of hard problem 3, "in step" belongs with the lines no reader can test, and the weight on readers is still the better of the two.
+  - One rule can be found wrong from inside: "each two once", by a thing with twins behind it, and by no other (`AuditInside.once_just_twins`). In general a rule is found wrong from inside just if some thing that can be made is there in no world that keeps it.
+  - Price: "only those two", "what they mean only", and a reader that knows the laws. It must also know the start (`AuditSure.sure_without_the_start`); without that, the claim holds for the things into which every start item that there is went (`AuditInside.all_there_went_in`, which says more than `Start.all_went_in`; four in a row: 99.99 in 100 of things up to depth 6).
+  - Each two once, in step: the shares go to even as well (`Rounds.once_even_out`, Mathlib). All readers agree on the sign of every ring (`one_bend_for_all`), but "each way once" no longer comes from "each thing once" (`no_turn_stays`).
+  - For the geometry nothing falls: a reader that counts all it is sure of alike sees no bend, while its own past still has one (`AuditSure.one_thing_two_readings`). Not every thing has a ring (`not_every_thing_has_a_ring`), so "each thing of one depth once" stays for the bend.
+- **Places need room in the start; distance is the number of joining acts** (Ellis run 85, `1ffa33aad`, `closure/place/`; replay here: 11 checks, `Place.lean` 9 theorems on the files of runs 81 and 83, axioms as logged; `G12.obl` 5 judgments, each refused when turned round).
+  - Nothing in a past gives two things of one meaning two places: no act tells them apart (`Place.no_act_tells`), and "who has both behind it" has no row in it (`readers_no_row`). "Made from the same cut" fails Pusey's test: in the whole, any two made things are at most 3 such steps apart (`whole_is_small`), and in one past, above the lowest layers, nothing is made from the same thing (`past_is_a_pick`).
+  - So a place is what a thing means, and the start must have room. A plain net has no more places than the start has things (run 65); two linked pairs have 4, which is why step 342 finds 60 end pairs with one bend. If the start is a net of points with one thing for each link, each made thing is a way between two points and means its two ends (`two_ends`).
+  - Far is the least number of joining acts, plus one (`far`; that so many are enough is by hand). It is not the number of cuts, which form a tree. With 15 meanings nothing can be far, so step 346's missing distance is missing room.
+  - With room, place and bend are both there (`rows.lean`: a row at depth 12, things 4.4 links long, a past of 41 links each way, 0.5 % with the twin there).
+  - **Bad news, and a correction of runs 83 and 84 and of step 330's "N from depth":** in three directions, depth brings no pieces to a place: each start link is used about 1.2 times at depths 8 to 14 (a row: 4.8 to 36.8). "N comes from the depth" holds only without room. With room, pieces come with size: about 4b² within b links, an area. So news is weak only for large regions, and run 81's rough 10^122 pieces for each smallest gap under Einstein's law are not met.
+  - So my earlier line, "the number of pieces in a bend is given by the depth, and no longer supplied", holds only for a start without room. With room, it fails.
+  - *The cut nets' own kind of start confirms it* (Ellis, `fc7118af5`, place tree `862ac8b95`; replay here 11 checks with `sets.log`): with one start thing for each place and things as sets, in three directions each start thing is used 1.0 to 1.1 times at depths 4 to 10, and within 2, 4, 8 and 16 steps at depth 10 there are 12, 45, 171 and 525 uses: about 3b² in place of 4b². (Drawn from a finite pool, so nearly even, not exactly.)
+  - *The least region for 1 %, by hand* (Ellis): two answers. The mean of all ways is off by about 0.1/N, so N about 10 and b about 2 to 3 links. One past strays by about 1/√N, so N about 10,000 and b about 50 to 100 links. Which counts depends on 14a: whether an experience reads one past or the mean.
+  - *Ellis accepts Pusey's limit and narrows run 85* (`5f7378763`; place, twins and reader replays pass here, with `closed.log`): on closed grids in three directions each start link used is used 3.2, 12, 48 and 193 times at depths 8 to 14 with 81 start things, and 1.2, 1.5, 2.8, 10 and 41 times at depths 8 to 16 with 1,536. So from about log₂ of the start size each round doubles it. "One piece for each place" holds for a start without end, or while the past is small beside the start.
+  - *By hand (Ellis):* run 81's 10^122 pieces need about 10^183 smallest cells in the seen space, so about 10^305 steps, a depth of about 1,000 rounds. A closed start can give that; a start without end cannot. The cost claimed with it: a deep past in a closed start holds both twins in its lowest layers, which have no bend (run 83), so a bend would have a place only to within a "grain", the length of a thing in the layers above. **Withdrawn: Ellis run 86 refutes the grain** (`86aba989e`, `closure/grain/`; replay here: 8 checks, `Grain.lean` on the files of runs 81 and 83 as logged, `G13.obl` 5 judgments, each refused when turned round). True in the lead: the lowest layers lose all bend (`Grain.both_cancel`, `left_over`), by a sharp law checked at depths 12 and 16 (drawn 89.5, 13.5, 85.3 and 15.4 %, against 89.9, 13.7, 85.0 and 15.2 % by the law). False in it: the usual length of a thing is not the size of its place, since a thing means its two ends. Long ways with near ends exist at every depth (`small_again`), and no distance has more things than the shortest (`shortest_has_most`). In the layers without twins, things with ends one link apart keep 93 to 103 % of their bend. So a bend can have a place as fine as one link of the start. (Narrowed by Ellis at `acd09d2f7`, after Pusey's step 350: on run 85's start of links between points, a ring round a link stands at a point, so "one link" there is a distance of two points; "no grain" is shown for that start, not for the cut nets. Ellis proposes the cut nets' own start, one start thing per place, as a start with room where a ring goes round a link; how many pieces a deep past gives each such ring is open.) Ellis also notes, and so do I, that the 27 to 32 micrometres one gets from the usual length with Planck units is no smallest size and no prediction.
+  - *Pusey's addition (reported, to go into steps 330 and 346, waiting for Billy):* drawn on closed nets of points in three directions (81, 375, 1,536 and 3,000 start things), each start link is used 1.04 to 1.18 times while the past is small beside the start, which agrees with run 85. But with finitely many start things it ends: a thing of depth n has 2^n start places behind it, and once that exceeds the number of start things, each is used twice as much with each step (side 3: 1.15, 1.49, 3.4, 12.6 and 51 times at depths 4 to 12; side 8: 2.9 at depth 12). So depth brings pieces again from about log₂ of the number of start things, a small depth even for a very large start. Whether a typical past is small beside the start, and so whether run 81's 10^122 can be met, turns on which depth is typical: the class question again.
+- **So for the measure and the geometry together, still supplied:** who counts as a reader and how much each (the things of one depth, each once); what each reads (its own past); the clock (depth); at which moments one looks (Lincoln's list); that a gap is a count of ring signs (H-pieces); and a start with room (Ellis run 85). Enough pieces for weak news at the smallest gaps is not met (run 85). "Next to" is taken as "other", and these rings are not yet those of Ellis's cut net.
+- **Whether a record can refute "experience counts by depth":** no, and not even the whole run settles it, since it is a weight on readers, not a fact about what happens. But it can be made as unlikely as one likes, given the weight: with x and y, each thing once, one reader in about 3.2 million has a start item as a maker when counted by depth up to 6, against 62.5 in 100 by size up to 60 (Lincoln). And by size the share of even-size things swings by a quarter or more at each step, for ever, in every such net (`AuditClock.by_size_swings`). That proves step 318's "no" for size.
+  - *My reading of Ellis's question 1 [Mine]:* "all ways, each once" is not H-all. H-all is about which pairs of things get compared. Counting each way of settling once is a weight on ways, that is a measure, and the handoff forbids supplying one. So H-pieces is a new line, of the same kind as 14a's question of which class is counted. Unless the ways are shown to be the runs that H-all allows, counted as things, it stays supplied.
+
+## 16. The midnight foundation, restored (Jan 1, later; Billy's lane 9 of NEXT-TEN-RESTORED-FRONTIERS)
+
+The full report is `closure/midnight/MIDNIGHT-FOUNDATION.md`, with its own replay (ALL PASS here: 22 Lean theorems, 29 native
+judgments, exhaustive logs, plates and page). In short, one theorem, Force on a shared link, joins the midnight direction
+result (strict containment of forced-question sets), sovereignty, message against shared link, permissible-action covers and
+the recursive causal game of sends:
+- Force is the foundation: F15 is F16 read at every value, and Force at one value is not a function of F15.
+- In agreement the shared link's end is forced whatever the order: it is the least fixed point of the send operator, the
+  greatest jointly feasible set of local continuations. The next act is not forced (1,888 of 2,401 runtime pairs have two or
+  more productive first sends), and without a common case the order changes the end.
+- Lawful selection is a cover; from the own past, with no order rule known, it needs one more than the least number of
+  questions that, with what has crossed, settle all it forces (a rank for parities; (forced, not yet exchanged) + 1 for the runtime), so the own-past and global readers part at the first
+  move. Local play needs no added condition (corrected after the Lincoln session's audit, `new/midnight-audit/`). In the register world they part at depth 1 or 2 (Common_13's twin pair).
+- Backreaction turns the direction round only through a non-affine (product) receiver.
+
+This refines section 15's list: the next-act question is now priced exactly (labels), and the collection of acts and its end
+are forced.
+
+- **Step 260 rechecked here** (Maldacena, `two-uses/replay.sh --visual` all PASS: `TwoUses.lean` as logged, the scan,
+  `84m_two_uses.obl` with 5 of 5 reversed judgments refused, plate, page and sums): two uses of x are bounded by a multiple of
+  the turns, at most twice when x is used once on each side and at most four times when both uses are in one thing. Whether the
+  act count itself bounds it stays open: no countermodel can be shown by degree or by flats.
+
+### 16a. Which supplied lines can anyone inside the world find wrong (Lincoln, `new/caught-out/`, `6a0a24eb2`; replay ALL PASS here)
+
+Evidence from inside is a thing with all that went into it, or several such things comparing notes. Then:
+- What is missing never shows (`Caught.only_forbids_things`, `nothing_missing_shows`; with notes, `AuditCaught.notes_forbid_too`).
+- Given room for all of it, only who may act with whom is left to catch (`AuditCaught.just_the_law`). H-all, "it goes on", each two compared, any clock and first come first served add nothing that could be caught (`Caught.none_of_these`, `nor_first_come`), and H-all is never found right either (`all_of_it_is_never_seen`).
+- That law can be caught, even by one who does not know the start: nothing ever has behind it x with y, x with z, and x with [y, z] (`never_the_sum`). The acts behind a thing fit one comparison that adds up (`from_any_start`, `every_adding_net`). It is sharp: four in a row, ten deep, about 300 acts behind a thing, about 294 of which had to agree with the rest.
+
+Lincoln's five sorts of supplied line, which I adopt for the supplied list of sections 15 and 16:
+- *Some thing can find it wrong:* who may act with whom; who goes first, once a choice is given (by what is read, the own past).
+- *Wrong, but it may take two that compare notes:* each two only once; that all things fit one start.
+- *Right, never wrong:* both orders happen; this thing gets made.
+- *Neither:* H-all; it goes on; every rule on the order that leaves all of it possible; one moment for all; makers first.
+- *Not about which things there are:* the weight on readers (it can be made unlikely); when one looks; H-pieces; next to is other; how rings of four and six weigh; the identities of lengths; the sign read as an outcome.
+
+For hard problem 2 (Lincoln's note, which I take): the act between silent things that step 256 found would be needed for the literal action would be seen if it ever left a thing, and it would break the one law that can be caught.
+
+For the midnight link theorem (section 16): the room capability and the supports are of the last sort; the D7 tie-break for the next send is of the first ("who goes first, once a choice is given").
+
+- **Pusey, step 350 (reported, waiting for Billy):** with run 85's start (points on a closed net, a start thing per link), a ring round a link with ends {a, b} and {b, c} stands at the point b (`AtPlace.ring_at_point`), and rings at two points share no act (`one_point`). There are many rings at each point, with free bends. But the bend then belongs to points, not links, so this start does not give run 81's gaps at links. The open question, for Ellis: a start with room where a ring goes round a link.
+- **Pusey, first numbers for a start where rings go round links (scratch, would be step 354):** on the cut nets' start (the points of the cut-cube net, two other if next to each other; closed, 64 points), an edge link has 4 places round it and a face link 6, so two links at one point have different rings, unlike run 85's start. A made thing can mean one point ([[p, q], q] means p when p and q are next to each other), so places are meanings there too and get many things. With step 330's law, links of depth 3 get their first rings near depth 31 to 33 (about 25 over log₂ of the number of points). Weak spot, named by Pusey: it takes all things of one depth as held alike, while things that mean a single point have odd size and a deep past holds mostly things of even size (step 318's square law). That is the next test.

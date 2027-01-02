@@ -1,0 +1,3 @@
+s/calc _ ≤ 2 \^ \(j \+ 1\) \* 2 \^ \(j \+ 1\) := Nat\.mul_le_mul \(by omega\) \(by omega\)\n          _ = 4 \^ \(j \+ 1\) := by rw \[← mul_pow\]/calc _ ≤ 2 ^ (j + 1) * 2 ^ (j + 1) := Nat.mul_le_mul (h1.trans (Nat.sub_le _ _)) (h1.trans (Nat.sub_le _ _))\n          _ = 4 ^ (j + 1) := by rw [← mul_pow]; norm_num/ or die 1;
+s/have len : a\.length = b\.length := by simpa using len\n/have len' : a.length = b.length := by simpa using len\n/ or die 2;
+s/exact ih b \(fun h => ne \(by rw \[h\]\)\) len p/exact ih b (fun h => ne (by rw [h])) len' p/ or die 3; s/exact ih b \(fun h => ne \(by rw \[h\]\)\) len q/exact ih b (fun h => ne (by rw [h])) len' q/ or die 4;

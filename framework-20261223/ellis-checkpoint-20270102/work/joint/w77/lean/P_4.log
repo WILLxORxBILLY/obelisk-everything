@@ -1,0 +1,10 @@
+P_4.lean:42:8: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  ?m.35744 ∈ List.range ?m.35745
+case refine_1
+a b x : ℤ
+h1 : a - 1 ≤ x
+h2 : x ≤ b + 1
+⊢ ↑(x - a + 1).toNat ∈ do
+    let a ← List.range (b - a + 3).toNat
+    pure ↑a
+exit 1

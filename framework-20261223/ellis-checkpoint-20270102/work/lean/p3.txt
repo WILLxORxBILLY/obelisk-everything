@@ -1,0 +1,12 @@
+
+/-- **5. A record is a map.** Two places hold L k · L' k = 1 and R k · R' k = 1 for k = 0, 1: every tie goes across. -/
+theorem comm_all (F : M K) [CharZero K] (h0 : F * L0 = L0 * F) (h1 : F * L1 = L1 * F) (g0 : F * R0 = R0 * F) (g1 : F * R1 = R1 * F) :
+    F = F 0 0 • (1 : M K) := by
+  have p := fun x y => congrFun (congrFun h0 x) y
+  have q := fun x y => congrFun (congrFun h1 x) y
+  have r := fun x y => congrFun (congrFun g0 x) y
+  have s := fun x y => congrFun (congrFun g1 x) y
+  have p00 := p 0 0; have r00 := r 0 0; have p01 := p 0 1; have r01 := r 0 1
+  simp only [Matrix.mul_apply, Fin.sum_univ_four] at p00 r00 p01 r01
+  simp [L0, R0] at p00 r00 p01 r01
+  sorry

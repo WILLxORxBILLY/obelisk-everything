@@ -1,0 +1,2 @@
+# Turns WAVES.md (3d029ca1) into the next one: perl -0pi fix_waves_4.pl WAVES.md
+s{Then only the four moves are free, and the longest link is held\. \[Program: `free\.lean`, seven shapes of box, 40 tries each\]}{Then only the four moves are free, and the longest link is held. [Program: `free.lean`, seven shapes of box, 40 tries each] But it is held only as firmly as the box leans. If the three leans add up to nothing, it is as good as loose, and then the lag of one shape jumps (`BOX.md`, section 7).};

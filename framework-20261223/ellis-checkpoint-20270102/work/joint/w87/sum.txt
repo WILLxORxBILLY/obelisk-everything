@@ -1,0 +1,51 @@
+/-- four directions: the one law of one place, in whole numbers. Then the sum over all places of (a number for each place) x (the law of that place): what law does it make? -/
+def sums : IO Unit := do
+  let D := 4; let z0 : V := Array.mkArray D 0; let ty := types D; let st := setup D; let tix := fun (v : V) => (ty.indexOf? v).elim 0 (·.val); let idx := index st
+  let mut cells : Array (Array V) := #[]
+  for c in chains D do for i in [0:D+1] do cells := cells.push (c.map fun x => vsub x c[i]!)
+  let linksOf := fun (c : Array V) => (List.range (D+1)).flatMap fun k => ((List.range (D+1)).filter (· > k)).map fun l => ((c[k]!, vsub c[l]! c[k]!) : Lk)
+  let mut ix : Std.HashMap Lk Nat := {}; let mut ls : Array Lk := #[]; let mut near : Array (Array Lk) := #[]
+  for c in cells do for f in linksOf c do if !ix.contains f then { ix := ix.insert f ls.size; ls := ls.push f; near := near.push #[] }
+  for c in cells do { let l := linksOf c; for f in l do { let i := (ix.get? f).getD 0; near := near.modify i fun s => l.foldl (fun s g => if s.contains g then s else s.push g) s } }
+  let rd := near.map (readings D id); let mut off := #[]; let mut n := 0; for r in rd do { off := off.push n; n := n + r.size }
+  let at_ := fun (i : Nat) (row : Row) (sgn : Bool) (g : Lk) => Id.run do { let mut row := row; let j := (near[i]!.indexOf? g).elim 0 (·.val); for k in [0:rd[i]!.size] do { let z := rd[i]![k]![j]!; row := row.modify (off[i]! + k) (ad · (if sgn then z else ne z)) }; return row }
+  let mut eqs : Array Row := #[]
+  for i in [0:ls.size] do for g in near[i]! do { let j := (ix.get? g).getD 0; if j > i then { let row := at_ j (at_ i (Array.mkArray n 0) true g) false ls[i]!; if row.any (· != 0) then eqs := eqs.push row } }
+  let k := kernel eqs n; let c := k[0]!
+  let mut L : Std.HashMap (Lk × Lk) UInt64 := {}; let mut unit_ : UInt64 := 0
+  for i in [0:ls.size] do for j in [0:near[i]!.size] do
+    let v := (List.range rd[i]!.size).foldl (fun s m => ad s (mu c[off[i]! + m]! rd[i]![m]![j]!)) 0
+    if v != 0 then { L := L.insert (ls[i]!, near[i]![j]!) v; if unit_ == 0 then unit_ := v }
+  let wholeBy := fun (m : Nat) (v : UInt64) => let y := mu (mu (iv unit_) m.toUInt64) v; if y < 1000000000 then Int.ofNat y.toNat else Int.ofNat y.toNat - 2147483647
+  -- the least unit in which all its numbers are whole and small
+  let m := (((List.range 48).map (· + 1)).find? fun m => L.fold (fun (b : Bool) _ v => b && (wholeBy m v).natAbs < 1000) true).getD 1
+  let whole := wholeBy m
+  let big := L.fold (fun m _ v => max m (whole v).natAbs) 0
+  IO.println s!"the law of one place in four directions: {k.size} of them; {L.size} numbers that are not 0, all whole and at most {big} in size"
+  -- the places p whose law has to do with both links a = (0, t) and f = (x, e): within 1 of both
+  let box := (List.range 81).map fun m => #[Int.ofNat (m % 3) - 1, Int.ofNat (m / 3 % 3) - 1, Int.ofNat (m / 9 % 3) - 1, Int.ofNat (m / 27) - 1]
+  let law := fun (phi : V → Int) => st.mapIdx fun a S => S.map fun (x, e) => box.foldl (fun s p => match L.get? ((vneg p, ty[a]!), (vsub x p, e)) with | some v => s + phi p * whole v | none => s) 0
+  let flat := fun (M : Array (Array Int)) => M.foldl (· ++ ·) #[]
+  let zero := fun (M : Array (Array Int)) => (flat M).all (· == 0)
+  IO.println s!"  the same number at each place: law 0: {zero (law fun _ => 1)}. Numbers that go up evenly in one direction: law 0: {(List.range D).map fun i => zero (law fun p => p[i]!)}"
+  -- Regge for the metric with the one number (m, k)
+  let tri := ty.foldl (fun (t : Array (V × V)) u => ty.foldl (fun t w => if (vadd u w).all (· ≤ 1) then t.push (u, w) else t) t) #[]
+  let rings := tri.map fun (u, w) => Id.run do
+    let mut S : Array Lk := #[]
+    for c in chains D do for i in [0:D+1] do for j in [i+1:D+1] do for m in [j+1:D+1] do if vsub c[j]! c[i]! == u && vsub c[m]! c[j]! == w then
+      for k in [0:D+1] do for l in [k+1:D+1] do { let f : Lk := (vsub c[k]! c[i]!, vsub c[l]! c[k]!); if !S.contains f then S := S.push f }
+    let r := readings D id S; let T := [z0, u, vadd u w]; let opp := ((Array.range S.size).filter fun i => let (x, e) := S[i]!; !(T.contains x) && !(T.contains (vadd x e)))[0]!
+    let z := iv r[0]![opp]!; return (u, w, S, r[0]!.map fun x => let y := mu z x; if y < 1000000 then Int.ofNat y.toNat else Int.ofNat y.toNat - 2147483647)
+  let mut ratios : List (Int × Int) := []; let mut same := true
+  for m in [0:D] do for k in [m:D] do
+    let g := fun (x y : V) => if m == k then x[m]! * y[m]! else x[m]! * y[k]! + x[k]! * y[m]!
+    let mut M := st.map fun S => (Array.mkArray S.size 0 : Array Int)
+    for (u, w, S, r) in rings do
+      let z := vadd u w
+      for (b, e, c) in [(z0, u, g (vneg z) (vneg w)), (u, w, g u z), (z0, z, g (vneg u) w)] do
+        let a := tix e; for i in [0:S.size] do { let (x, f) := S[i]!; match idx[a]!.get? (vsub x b, f) with | some j => M := M.modify a fun v => v.modify j (· + c * r[i]!) | none => same := false }
+    let A := flat M; let B := flat (law fun p => g p p)       -- the number at p = the squared distance of p from one place, by g
+    let i := ((Array.range A.size).filter fun i => A[i]! != 0)[0]!; let q := (B[i]!, A[i]!)
+    if (Array.range A.size).any fun i => B[i]! * q.2 != A[i]! * q.1 then same := false
+    let d := Int.ofNat (Int.gcd q.1 q.2); let q := if q.2 < 0 then (-q.1 / d, -q.2 / d) else (q.1 / d, q.2 / d); if !ratios.contains q then ratios := q :: ratios
+  IO.println s!"  squared distances at the places, for each of the 10 numbers of a metric: is the sum the law of Regge for that metric? {same}, always with the same factor: {ratios.length == 1} {ratios}"

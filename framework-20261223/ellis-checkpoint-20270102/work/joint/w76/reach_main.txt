@@ -1,0 +1,76 @@
+/- How far does a told length reach at a cut? The net of lengths at one moment, side 6, cut once in three. One coarse length is told anew, all others stay as told. The new lengths are the ones with the least charge. The charge is made of readings only: the sum over all pairs of gaps, gap x gap / (Laplace of the net)^((3 - n)/2). n = 3: the squared gaps, place by place. n = 1: as the energy. n = 0: as the acts. 2: between.
+   Printed: how great the gaps are that this makes in the small cells beside the old place D links away along an axis (D even).
+   Use: reach.bin NX NY PART PARTS : coarse places along the axis (half of them even), and across -/
+def main (args : List String) : IO Unit := do
+  let NX := args[0]!.toNat!; let NY := args[1]!.toNat!; let part := args[2]!.toNat!; let parts := args[3]!.toNat!; let pi := 3.141592653589793; let a : Int := 6
+  let kk := fun (u v : V) => let (u, v) := if first u v then (u, v) else (v, u); ((#[(u[0]!/a + u[1]!/a + u[2]!/a) % 2] : Array Int) ++ (subV v u).extract 0 3, u)
+  let pairs4 : Array (Nat × Nat) := #[(0,1),(0,2),(0,3),(1,2),(1,3),(2,3)]
+  let tets : Array (Array V) := (([#[0,0,0], #[a,0,0]] : List P).flatMap fun o => fiveCells o 1).toArray.map fun (p, q, r, s) => #[at_ p 0, at_ q 0, at_ r 0, at_ s 0]
+  let mut L : Array (Array Int) := #[]; for t in tets do for (i, j) in pairs4 do let (x, _) := kk t[i]! t[j]!; if !L.contains x then L := L.push x
+  let ix := fun (x : Array Int) => (L.findIdx? (· == x)).getD 99
+  let mut G3 : Array (Nat × Nat × V × Float) := #[]
+  for t in tets do
+    let id := pairs4.map fun (i, j) => kk t[i]! t[j]!; let s2 := pairs4.map fun (i, j) => Float.ofInt (len2 t[i]! t[j]!)
+    for e in [0:6] do let (x, u) := id[e]!; for f in [0:6] do let (y, v) := id[f]!; G3 := G3.push (ix x, ix y, subV v u, - dAngle s2 e f)
+  let dot := fun (k : Array Float) (v : V) => k[0]! * Float.ofInt v[0]! + k[1]! * Float.ofInt v[1]! + k[2]! * Float.ofInt v[2]!
+  -- the gaps as a 12 x 12 table, and the moves of the two places made upright, 6 columns
+  let gaps := fun (k : Array Float) => Id.run do
+    let mut r : Array C := Array.mkArray 144 (0,0); for (e, f, d, x) in G3 do let z := ex (dot k d); r := r.modify (e*12+f) fun t => (t.1 + x*z.1, t.2 + x*z.2)
+    return r
+  let moves := fun (k : Array Float) => Id.run do
+    let mut B : Array (Array C) := #[]
+    for o in [0:2] do for i in [0:3] do
+      let mut v : Array C := L.map fun y => let d : V := #[y[1]!, y[2]!, y[3]!, 0]; let odd := fun (n : Int) => n % 2 != 0; let here := (y[0]! != 0) == (o == 1); let there := (odd (y[0]! + (d[0]!+d[1]!+d[2]!)/6)) == (o == 1)
+        let x : Float := Float.ofInt (d[i]! : Int); let e := ex (dot k d); ca (if there then (x*e.1, x*e.2) else (0,0)) (if here then (-x, 0) else (0,0))
+      for _ in [0:2] do for w in B do let z := (Array.range 12).foldl (fun s j => ca s (cm (cc w[j]!) v[j]!)) ((0,0) : C); v := (Array.range 12).map fun j => cs v[j]! (cm z w[j]!)
+      let n := Float.sqrt (v.foldl (fun s z => s + z.1*z.1 + z.2*z.2) 0); B := B.push (v.map fun z => (z.1/n, z.2/n))
+    return B
+  let mul := fun (x y : Array C) => Id.run do
+    let mut r : Array C := Array.mkArray 144 (0,0)
+    for i in [0:12] do for k in [0:12] do
+      let a := x[i*12+k]!
+      if a.1 != 0 || a.2 != 0 then
+        for j in [0:12] do r := r.modify (i*12+j) fun t => ca t (cm a y[k*12+j]!)
+    return r
+  let star := fun (x : Array C) => (Array.range 144).map fun n => cc x[(n%12)*12 + n/12]!
+  let plus := fun (x y : Array C) => (Array.range 144).map fun n => ca x[n]! y[n]!
+  let both := fun (B : Array (Array C)) => (Array.range 144).map fun n => B.foldl (fun s w => ca s (cm w[n/12]! (cc w[n%12]!))) ((0,0) : C)   -- the table that keeps the moves only
+  let inv := fun (x : Array C) => Id.run do   -- by elimination with the greatest entry of each column
+    let mut a := x; let mut b : Array C := (Array.range 144).map fun n => if n/12 == n%12 then (1,0) else (0,0)
+    for c in [0:12] do
+      let mut p := c; let mut m := 0.0; for r in [c:12] do { let z := a[r*12+c]!; let y := z.1*z.1 + z.2*z.2; if y > m then m := y; p := r }
+      if p != c then for j in [0:12] do { let t := a[c*12+j]!; a := a.set! (c*12+j) a[p*12+j]!; a := a.set! (p*12+j) t; let t := b[c*12+j]!; b := b.set! (c*12+j) b[p*12+j]!; b := b.set! (p*12+j) t }
+      let d := a[c*12+c]!; for j in [0:12] do { a := a.modify (c*12+j) (cd · d); b := b.modify (c*12+j) (cd · d) }
+      for r in [0:12] do if r != c then { let f := a[r*12+c]!; if f.1 != 0 || f.2 != 0 then for j in [0:12] do { a := a.set! (r*12+j) (cs a[r*12+j]! (cm f a[c*12+j]!)); b := b.set! (r*12+j) (cs b[r*12+j]! (cm f b[c*12+j]!)) } }
+    return b
+  let far := NX/2; let mut out : Array C := Array.mkArray (4*far*12) (0,0); let told := ix #[0,6,0,0]
+  for qx in [0:NX] do for qy in [0:NY] do for qz in [0:NY] do if (qx*NY*NY + qy*NY + qz) % parts == part then
+    -- even places only: the places (x, y, z) with x + y + z even; waves by halves, so that 0 is not met
+    let q : Array Float := #[2*pi*(qx.toFloat+0.5)/NX.toFloat/6, 2*pi*(qy.toFloat+0.5)/NY.toFloat/6, 2*pi*(qz.toFloat+0.5)/NY.toFloat/6]
+    let Vc := both (moves q); let P := (Array.range 144).map fun n => cs (if n/12 == n%12 then (1,0) else (0,0)) Vc[n]!
+    let mut S : Array (Array C) := Array.mkArray 4 Vc; let mut keep : Array (Array (Array C)) := #[]; let mut kx : Array Float := #[]
+    for l0 in [0:3] do for l1 in [0:3] do for l2 in [0:3] do
+      let k : Array Float := #[(q[0]! + 2*pi/6*l0.toFloat)/3, (q[1]! + 2*pi/6*l1.toFloat)/3, (q[2]! + 2*pi/6*l2.toFloat)/3]
+      let G := gaps k; let W := mul (star G) G; let Vm := both (moves k); let c := k.map fun x => Float.cos (6*x); let f : Float := 1.0 - (c[0]!*c[1]! + c[1]!*c[2]! + c[2]!*c[0]!)/3.0
+      -- told = three fine lengths in a row
+      let A : Array C := Id.run do
+        let mut r : Array C := Array.mkArray 144 (0,0)
+        for i in [0:12] do let y := L[i]!; for m in [0:3] do
+          let u : V := #[y[1]!*Int.ofNat m, y[2]!*Int.ofNat m, y[3]!*Int.ofNat m, 0]; let p0 := (y[0]! + (u[0]!+u[1]!+u[2]!)/6) % 2; let j := ix #[p0, y[1]!, y[2]!, y[3]!]
+          -- if the canonical start has the other parity, the same link is listed from its first end
+          r := r.modify (i*12+j) fun t => ca t (ex (dot k u))
+        return r
+      let W1 := inv (plus W Vm); let As := star A; let GWA := mul (mul G W1) As; let AWA := mul (mul A W1) As
+      let mut ks : Array (Array C) := #[]
+      for n in [0:4] do
+        let g := Float.pow f ((3.0 - n.toFloat)/2.0)   -- the charge is W / g, so its inverse is W1 g on what can be read
+        S := S.modify n fun s => plus s ((mul (mul P AWA) P).map fun z => (z.1*g, z.2*g)); ks := ks.push (GWA.map fun z => (z.1*g, z.2*g))
+      keep := keep.push ks; kx := kx.push k[0]!
+    for n in [0:4] do
+      let Si := inv S[n]!; let lam := (Array.range 12).map fun i => (Array.range 12).foldl (fun s j => ca s (cm Si[i*12+j]! P[j*12+told]!)) ((0,0) : C)
+      let mut g : Array C := Array.mkArray 12 (0,0)
+      for (ks, x) in keep.zip kx do   -- a link that starts at an odd place is taken one small link further on
+        g := (Array.range 12).map fun i => let z := (Array.range 12).foldl (fun s j => ca s (cm ks[n]![i*12+j]! lam[j]!)) ((0,0) : C); ca g[i]! (if L[i]![0]! == 1 then cm (ex (6*x)) z else z)
+      for D in [0:far] do let z := ex (q[0]! * 6 * (2*D).toFloat); for i in [0:12] do out := out.modify ((n*far+D)*12+i) fun t => ca t (cm z g[i]!)
+  IO.println s!"links {L.size} told {told}"
+  for n in [0:4] do for D in [0:far] do for i in [0:12] do let z := out[(n*far+D)*12+i]!; IO.println s!"r {n} {2*D} {i} {(z.1*1e9)} {(z.2*1e9)}"

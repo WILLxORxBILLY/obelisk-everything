@@ -1,0 +1,38 @@
+# G19. Who reads? Six places: a - b - c - d in a row, e beside b, and f beyond e. A past knows a, b, c and d.
+# 1: a, b, c and d answer e just as they answer a. 2: and so does what they make: [b, c], [[b, c], d] and [a, b]. So to this past e looks like a. 3: f answers e with 1 and a with 0. The one who tells is not in that past.
+# 4: nobody reads how a thing was made: f answers [e, b] and [b, e] alike, as it answers e and b together. 5: what e has beyond a is silent to a, b, c and d. 6: it is not so that f answers e and a alike.
+# 7: one pair alone, a and b: to these two c looks like a as well. 8: and d, which they do not know, tells.
+model Six {
+  port [a, b, c, d, e, f]
+  compare = [[0,1,0,0,0,0], [1,0,1,0,1,0], [0,1,0,1,0,0], [0,0,1,0,0,0], [0,1,0,0,0,1], [0,0,0,0,1,0]]
+}
+case known = [a, b, c, d]
+case two = [a, b]
+case ca = [a]
+case cb = [b]
+case ce = [e]
+case cc = [c]
+case cf = [f]
+read four = [0, 0, 0, 0]
+read pair = [0, 0]
+read one = [0]
+read d1 = other(compare(e, known), compare(a, known))
+prove force(four, 0, d1, 0)
+read d2 = other(compare(other(b, c), ce), compare(other(b, c), ca))
+prove force(one, 0, d2, 0)
+read d2b = other(compare(other(other(b, c), d), ce), compare(other(other(b, c), d), ca))
+prove force(one, 0, d2b, 0)
+read d2c = other(compare(other(a, b), ce), compare(other(a, b), ca))
+prove force(one, 0, d2c, 0)
+read d3 = other(other(compare(f, ce), compare(f, ca)), [1])
+prove force(one, 0, d3, 0)
+read d4 = other(compare(other(e, b), cf), compare(other(b, e), cf))
+prove force(one, 0, d4, 0)
+read d5 = compare(other(e, a), known)
+prove force(four, 0, d5, 0)
+read d6 = other(compare(f, ce), compare(f, ca))
+refute force(one, 0, d6, 0)
+read d7 = other(compare(c, two), compare(a, two))
+prove force(pair, 0, d7, 0)
+read d8 = other(other(compare(d, cc), compare(d, ca)), [1])
+refute force(one, 0, d8, 0)

@@ -1,0 +1,3 @@
+s{  chains\(\)}{  // the finest way to part the world: cells that hang together by something sure
+  groups() { const R = this.G.map(g => g.slice()), N = this.N, up = [...Array(N).keys()], root = i => { while (up[i] !== i) i = up[i]; return i }; let row = 0; for (let c = 0; c < N && row < N; c++) for (const bit of [1, 2]) { const k = R.findIndex((g, i) => i >= row && g[c] & bit); if (k < 0) continue; const s = R[k]; R[k] = R[row]; R[row] = s; for (let i = 0; i < N; i++) if (i !== row && R[i][c] & bit) for (let d = 0; d < N; d++) R[i][d] ^= s[d]; row++ } for (const g of R) { let f = -1; for (let c = 0; c < N; c++) if (g[c]) { if (f < 0) f = c; else up[root(c)] = root(f) } } return up.map((_, i) => root(i)) }
+  chains()} or die;

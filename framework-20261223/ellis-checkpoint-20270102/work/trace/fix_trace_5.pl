@@ -1,0 +1,2 @@
+# Turns TRACE.md (8648fd54) into the next one: perl -0pi fix_trace_5.pl TRACE.md
+s{So all numbers here are for boxes with right angles, and the law does not say that they have them\.}{So all numbers here are for boxes with right angles. The law does not say that they have them, but the grounding rule does (`BOX.md`, 67). The only rival, with eight nearest neighbours, would give a limit of about 18 Planck lengths and not 16.};

@@ -1,0 +1,19 @@
+  -- the 8 coarse waves that can come: two sets, both beats, two shapes; made to carry one act each
+  let mut cw : Array (Array Float × Float × Array C) := #[]; let mut L3 : Array (Array Int) := #[]
+  for h in [0:2] do
+    let q := k.map fun x => x + pi/18*h.toFloat; let w := beat q 18
+    for sg in [-1.0, 1.0] do let (L, vs) := plainWaves st g1 18 q (sg*w); L3 := L; for v in vs do cw := cw.push (q, sg*w, v)
+  let raw := fun (l : Array Int) => cw.map fun (q, th, v) => val L3 18 q th 0 v l
+  let mut J3 : Array C := Array.mkArray 16 (0,0)
+  for c in before_ do
+    let K := st.look 1 c fun _ => cell g c (plainWaves.sizeOf4 c); let id := pairs5.map fun (i, j) => key k c[i]! c[j]!
+    for a in [0:10] do let (la, pa) := id[a]!; if !(la[3]! == 0 && la[7]! == 0) then for b in [0:10] do let (lb, pb) := id[b]!; if lb[3]! == 0 && lb[7]! == 0 then
+      let z := cm (cc pa) pb; let z : C := (K[a*10+b]! * z.1, K[a*10+b]! * z.2); let ua := raw la; let ub := raw lb
+      for m in [0:8] do for n in [0:2] do let n' := (m/2)*2 + n; let x := cm (cc ua[m]!) (cm z ub[n']!); let y := cm (cc (cm z ub[m]!)) ua[n']!; J3 := J3.modify (m*2+n) (ca · (cs x y))
+  let Hc := J3.map fun z => ((z.2, -z.1) : C)
+  let mut sgc : Array Float := #[]; let mut twc : Array (C × C) := #[]
+  for m in [0:4] do
+    let h00 := Hc[(2*m)*2]!.1; let h01 := Hc[(2*m)*2+1]!; let h11 := Hc[(2*m+1)*2+1]!.1
+    let n0 := 1 / Float.sqrt h00.abs; let r : C := (h01.1/h00, h01.2/h00); let n1 := 1 / Float.sqrt (h11 - (h01.1*h01.1 + h01.2*h01.2)/h00).abs
+    let s := if h00 > 0 then 1.0 else -1.0; sgc := (sgc.push s).push s; twc := (twc.push ((n0,0), (0,0))).push ((n1,0), (-n1*r.1, -n1*r.2))
+  let normIn := fun (u : Array C) => (Array.range 8).map fun m => let (a, b) := twc[m]!; if m % 2 == 0 then cm a u[m]! else ca (cm a u[m]!) (cm b u[m-1]!)

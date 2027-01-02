@@ -1,0 +1,8 @@
+model M {
+  port [s, t, a, b]
+  compare = [[0,1,1,1],[1,0,1,1],[1,1,0,1],[1,1,1,0]]
+}
+case row = [turn(s, a), a, b, turn(t, b)]
+read p = compare(turn(s, a), row)
+read z = [0, 1, 0, 0]
+prove force(z, 0, p, 0)

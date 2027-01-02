@@ -1,0 +1,62 @@
+def next (s : UInt64) : UInt64 := let s := s ^^^ (s <<< 13); let s := s ^^^ (s >>> 7); s ^^^ (s <<< 17)
+def toF (s : UInt64) : Float := (s >>> 11).toFloat / 9007199254740992.0
+/- What does it cost to shift a told length? The plain net with side 6. After J cuts a told link is 3^J fine links in a row. For a told wave q all fine waves k = (q + 2 pi l / 6) / 3^J can carry it (l in a box of 3^J on a side, and each with its second set).
+   sum(q, J, n) = over these waves, with one act each: |told lengths, without what moving the places does|^2 / beat^n. The price of shifting a told length, by acts x beat^n, is 1 / sum. All in units of the coarse net: a table of a cell of side r goes as 1 / r^2, a told s (length squared) as 3^J times the sum of the fine s, the beat as 3^J, the places as 27^J. -/
+def main (args : List String) : IO Unit := do
+  let J := args[0]!.toNat!; let seed := args[1]!.toNat!; let many := args[2]!.toNat!; let T := 0.33; let pi := 3.141592653589793; let a : Int := 6
+  let g1 : Array F := #[1,1,1,-36*T]; let mut st : Store := {}
+  let cells := ([#[0,0,0], #[a,0,0]] : List P).flatMap fun o => (fiveCells o 1).flatMap blocks
+  for c in cells do st := st.insert (shapeKey 0 c) (cell g1 c (plainWaves.sizeOf4 c))
+  let base := plainWaves st g1 a #[0.1,0.2,0.3] (-0.2); let L := (base.1).pop; let N := L.size; let ix := fun (x : Array Int) => (L.findIdx? (· == x)).getD 9999
+  let kk := fun (u v : V) => let (u, v) := if first u v then (u, v) else (v, u); ((#[(u[0]!/a + u[1]!/a + u[2]!/a) % 2] : Array Int) ++ subV v u, u)
+  -- the cells above the moment 0, with the numbers of their links
+  let ids := cells.toArray.map fun c => (st.look 0 c fun _ => #[], pairs5.map fun (i, j) => let (x, u) := kk c[i]! c[j]!; (ix x, u, c[i]![3]! == 0 && c[j]![3]! == 0))
+  -- the 12 told links of a pair of places: 6 along the axes, 6 across the faces, all from the even place 0
+  let D : Array P := #[#[6,0,0],#[-6,0,0],#[0,6,0],#[0,-6,0],#[0,0,6],#[0,0,-6],#[6,6,0],#[6,-6,0],#[6,0,6],#[6,0,-6],#[0,6,6],#[0,6,-6]]
+  let side := 3^J; let fs := Float.ofNat side
+  -- for each told link: its fine links in a row
+  let row : Array (Array (Nat × V)) := D.map fun d => (Array.range side).map fun i => let u := at_ (d.map (· * Int.ofNat i)) 0; let v := at_ (d.map (· * Int.ofNat (i+1))) 0; let (x, b) := kk u v; (ix x, b)
+  if row.any (·.any fun (i, _) => i == 9999) then IO.println "a link is missing"; return
+  let mut s : UInt64 := next (next (next (Nat.toUInt64 (88172645463325252 + 7919 * seed)))); let mut tot := Array.mkArray 6 0.0; let mut bad := 0.0; let mut least := 1e9
+  for _ in [0:many] do
+    let mut q : Array Float := #[]; for _ in [0:3] do { s := next s; q := q.push ((2 * toF s - 1) * pi / 6) }
+    let dot := fun (k : Array Float) (v : V) => k[0]! * Float.ofInt v[0]! + k[1]! * Float.ofInt v[1]! + k[2]! * Float.ofInt v[2]!
+    -- what moving the two places does to the told links: 6 columns, made upright to each other
+    let mut G : Array (Array C) := #[]
+    for o in [0:2] do for i in [0:3] do
+      let col := D.map fun (d : P) => let odd := (((d[0]! + d[1]! + d[2]! : Int) / 6) % 2 != (0 : Int) : Bool); let x := Float.ofInt d[i]!; let e := ex (dot q (at_ d 0))
+        let far : C := if (o == 1) == odd then (x*e.1, x*e.2) else (0,0); let near : C := if o == 0 then (-x, 0) else (0,0); ca far near
+      let mut v := col
+      for w in G do let z := (Array.range 12).foldl (fun s j => ca s (cm (cc w[j]!) v[j]!)) ((0,0) : C); v := (Array.range 12).map fun j => cs v[j]! (cm z w[j]!)
+      let n := Float.sqrt (v.foldl (fun s z => s + z.1*z.1 + z.2*z.2) 0); if n < least then least := n
+      if n > 1e-9 then G := G.push (v.map fun z => (z.1/n, z.2/n))
+    let mut sum := Array.mkArray 6 0.0
+    for l0 in [0:side] do for l1 in [0:side] do for l2 in [0:side] do for h in [0:2] do
+      let kq : Nat → Nat → Float := fun i l => (q[i]! + 2.0*pi/6.0 * l.toFloat) / fs + pi/6.0 * h.toFloat
+      let k : Array Float := #[kq 0 l0, kq 1 l1, kq 2 l2]; let sn := fun (x : Float) => Float.sin (x/2) * Float.sin (x/2)
+      let w := 2.0 * Float.asin (Float.sqrt (36.0*T/36.0 * (sn (k[0]!*6) + sn (k[1]!*6) + sn (k[2]!*6))))
+      let (L', vs) := plainWaves st g1 a k (-w); let rest := Float.ofInt (L'.back!)[0]! / 1e9; if rest > bad then bad := rest
+      let vs := vs.toArray; let th := -w
+      -- acts of the two shapes, a 2 x 2 table, through the moment 0
+      let val := fun (v : Array C) (i : Nat) (u : V) => cm v[i]! (ex (dot k u + th * Float.ofInt u[3]!))
+      let mut Q : Array C := Array.mkArray 4 (0,0)
+      for (K, id) in ids do
+        let v0 := id.map fun (i, u, _) => val vs[0]! i u; let v1 := id.map fun (i, u, _) => val vs[1]! i u; let vv := #[v0, v1]
+        for x in [0:10] do if id[x]!.2.2 then for y in [0:10] do if !id[y]!.2.2 then
+          let z : Float := K[x*10+y]!; if z != 0 then for m in [0:2] do for n in [0:2] do
+            let p := cm (cc vv[m]![x]!) vv[n]![y]!; let r := cm (cc vv[m]![y]!) vv[n]![x]!; Q := Q.modify (m*2+n) fun t => (t.1 + z*(p.1 - r.1), t.2 + z*(p.2 - r.2))
+      let H := Q.map fun z => ((z.2, -z.1) : C); let det := H[0]!.1*H[3]!.1 - (H[1]!.1*H[1]!.1 + H[1]!.2*H[1]!.2)
+      -- told lengths of the two shapes, without what moving the places does
+      let told := vs.map fun v => Id.run do
+        let mut t := row.map fun r => r.foldl (fun s (i, u) => ca s (val v i u)) ((0,0) : C)
+        for w in G do let z := (Array.range 12).foldl (fun s j => ca s (cm (cc w[j]!) t[j]!)) ((0,0) : C); t := (Array.range 12).map fun j => cs t[j]! (cm z w[j]!)
+        return t
+      let ip := fun (x y : Array C) => (Array.range 12).foldl (fun s j => ca s (cm (cc x[j]!) y[j]!)) ((0,0) : C)
+      let t00 := (ip told[0]! told[0]!).1; let t11 := (ip told[1]! told[1]!).1; let t10 := ip told[1]! told[0]!
+      -- trace of (told-table x inverse acts-table)
+      let x := ((t00*H[3]!.1 + t11*H[0]!.1 - 2.0*(H[1]!.1*t10.1 - H[1]!.2*t10.2)) / det).abs
+      for n in [0:6] do let wf : Float := w * fs; sum := sum.modify n (· + x / Float.pow wf n.toFloat)
+    sum := sum.map fun x => x * 2.0 / Float.ofNat (27^J)   -- both beats
+    IO.println s!"q {J} {q.foldl (fun s x => s + Float.sin (x*3) * Float.sin (x*3)) (0 : Float)} {sum.foldl (fun t x => t ++ s!" {x}") ""}"; (← IO.getStdout).flush
+    tot := (Array.range 6).map fun n => tot[n]! + sum[n]!
+  IO.println s!"all {J} {many} worst miss {bad} {(tot.map (· / many.toFloat)).foldl (fun t x => t ++ s!" {x}") ""}"

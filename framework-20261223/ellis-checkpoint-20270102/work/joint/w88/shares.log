@@ -1,0 +1,21 @@
+1. 16 starts in a row, 136 meanings, each layer made by itself. Even would be   0.7 %
+   0: shares from   0.0 to   6.3 %; told apart by % of the readers, ends 1 and 1 + k, k = 1, 2, 3, 4, 6, 8, 12, 15:  18.8   6.3  18.8  18.8  18.8  18.8  18.8  12.5
+   1: shares from   0.0 to   5.9 %; told apart by % of the readers, ends 1 and 1 + k, k = 1, 2, 3, 4, 6, 8, 12, 15:  17.6   7.0  19.5  21.1  21.1  21.1  21.1  14.1
+   2: shares from   0.0 to   5.5 %; told apart by % of the readers, ends 1 and 1 + k, k = 1, 2, 3, 4, 6, 8, 12, 15:  16.9   7.8  19.9  22.6  23.0  23.0  23.0  15.5
+   3: shares from   0.0 to   5.2 %; told apart by % of the readers, ends 1 and 1 + k, k = 1, 2, 3, 4, 6, 8, 12, 15:  16.4   8.7  20.1  23.7  24.7  24.7  24.7  16.9
+   4: shares from   0.0 to   4.9 %; told apart by % of the readers, ends 1 and 1 + k, k = 1, 2, 3, 4, 6, 8, 12, 15:  16.2   9.6  20.3  24.4  26.2  26.3  26.3  18.4
+   5: shares from   0.0 to   4.7 %; told apart by % of the readers, ends 1 and 1 + k, k = 1, 2, 3, 4, 6, 8, 12, 15:  16.1  10.6  20.6  25.0  27.5  27.8  27.7  19.9
+   6: shares from   0.0 to   4.4 %; told apart by % of the readers, ends 1 and 1 + k, k = 1, 2, 3, 4, 6, 8, 12, 15:  16.1  11.7  20.9  25.5  28.6  29.2  29.1  21.4
+   9: shares from   0.0 to   3.6 %; told apart by % of the readers, ends 1 and 1 + k, k = 1, 2, 3, 4, 6, 8, 12, 15:  16.5  15.4  22.4  26.7  31.0  32.6  32.6  26.0
+  12: shares from   0.0 to   2.8 %; told apart by % of the readers, ends 1 and 1 + k, k = 1, 2, 3, 4, 6, 8, 12, 15:  17.5  19.9  24.9  28.4  32.6  34.7  35.3  30.4
+2. each layer made by the starts
+   0: shares from   0.0 to   6.3 %; told apart by % of the readers, ends 1 and 1 + k, k = 1, 2, 3, 4, 6, 8, 12, 15:  18.8   6.3  18.8  18.8  18.8  18.8  18.8  12.5
+   1: shares from   0.0 to   5.9 %; told apart by % of the readers, ends 1 and 1 + k, k = 1, 2, 3, 4, 6, 8, 12, 15:  17.6   7.0  19.5  21.1  21.1  21.1  21.1  14.1
+   4: shares from   0.0 to   5.1 %; told apart by % of the readers, ends 1 and 1 + k, k = 1, 2, 3, 4, 6, 8, 12, 15:  15.8   8.9  20.4  24.7  25.6  25.6  25.6  17.5
+  16: shares from   0.0 to   3.7 %; told apart by % of the readers, ends 1 and 1 + k, k = 1, 2, 3, 4, 6, 8, 12, 15:  15.5  13.4  21.1  26.9  31.8  32.5  32.3  24.7
+  64: shares from   0.0 to   2.3 %; told apart by % of the readers, ends 1 and 1 + k, k = 1, 2, 3, 4, 6, 8, 12, 15:  18.0  22.0  25.4  28.7  33.9  37.1  37.9  34.3
+ 256: shares from   0.3 to   1.2 %; told apart by % of the readers, ends 1 and 1 + k, k = 1, 2, 3, 4, 6, 8, 12, 15:  20.9  32.8  33.5  34.4  36.1  37.5  39.0  39.1
+1024: shares from   0.7 to   0.8 %; told apart by % of the readers, ends 1 and 1 + k, k = 1, 2, 3, 4, 6, 8, 12, 15:  22.0  38.1  38.1  38.1  38.2  38.2  38.3  38.3
+3. news: one start has a share larger by a part in a million, the others less. Largest news on a link between two starts, in units of the first
+   layers made by the starts: 0: 0.93, 1: 1.03, 2: 1.10, 4: 1.16, 8: 1.14, 16: 0.96, 32: 0.66, 64: 0.40, 128: 0.26, 256: 0.13 (the bound: layers + 1, times 2)
+   layers made by themselves, depth 0 to 12: 0.93 1.03 1.10 1.13 1.14 1.13 1.10 1.05 0.99 0.92 0.85 0.78 0.70 (the bound doubles each time)

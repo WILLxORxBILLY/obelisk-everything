@@ -1,0 +1,21 @@
+/- Does a rule of who.bin meet the law? Another way of counting: the law of a whole round net, made link by link.
+   try.bin RULE WHAT NX NY NZ AX AY AZ SEED : an old wave that meets the old law is cut by the rule. Prints what is missed, and the squared gaps beside the least there can be. -/
+def main (args : List String) : IO Unit := do
+  let what := args[1]!.toNat!; let g := fun (i : Nat) => args[i+1]!.toInt!; let N : P := (g 1, g 2, g 3); let A := #[g 4, g 5, g 6]; let pi := 3.141592653589793
+  let mut rule : Std.HashMap (List P) Float := {}
+  for l in ((← IO.FS.readFile args[0]!).splitOn "\n").filter (· != "") do
+    let n := ((l.splitOn " ").map String.toInt!).toArray; rule := rule.insert [(n[0]!,n[1]!,n[2]!),(n[3]!,n[4]!,n[5]!),(n[6]!,n[7]!,n[8]!),(n[9]!,n[10]!,n[11]!)] (Float.ofInt n[12]! / Float.ofInt n[13]!)
+  let oldN := net N (fun _ => true) (0,0,0) N true; let N3 := scale 3 N; let new_ := net N3 (fun _ => true) (0,0,0) N3 true; let nO := oldN.ls.size; let nN := new_.ls.size
+  let rnd := fun (i : Nat) => let x := Float.sin (Float.ofInt (g 7) * 12.9898 + i.toFloat * 78.233) * 43758.5453; x - Float.floor x - 0.5
+  let kind := fun (l : L) => 9 * (((l.1.1 + l.1.2.1 + l.1.2.2) % 2).toNat) + ((l.2.1 + 1)*1 + (l.2.2.1+1)*3 + (l.2.2.2+1)*9).toNat
+  let Y0 : FloatArray := ⟨oldN.ls.map fun l => let m := add (add l.1 l.1) l.2; let a := pi * (Float.ofInt (A[0]!*m.1)/Float.ofInt N.1 + Float.ofInt (A[1]!*m.2.1)/Float.ofInt N.2.1 + Float.ofInt (A[2]!*m.2.2)/Float.ofInt N.2.2); rnd (2*kind l) * Float.cos a + rnd (2*kind l + 1) * Float.sin a⟩
+  let FO := chol oldN.law nO; let Y := axpy Y0 (-1) (mulT oldN.law nO (solve FO (mul oldN.law Y0))); let gO := mul oldN.G Y
+  let oldAt := fun (j : L) => let (a, b) := link (fdiv3 j.1) (fdiv3 j.2); 9 * Y.get! ((oldN.ix.get? ((a.1 % N.1, a.2.1 % N.2.1, a.2.2 % N.2.2), sub b a)).getD 0)
+  -- true squares of the old net (3 times as large) are 9 times Y. The numbers of the rule go with the true squares
+  let y : FloatArray := ⟨new_.ls.map fun (a, e) => let f : L := (a, add a e); (data what f).foldl (fun s j => match rule.get? (canon [f.1, f.2] [j.1, j.2]) with | some x => s + x * oldAt j | none => s) 0.0⟩
+  let wrap := fun (p : P) => (p.1 % N3.1, p.2.1 % N3.2.1, p.2.2 % N3.2.2); let at_ := fun (a e : P) => let (x, y) := link a (add a e); (new_.ix.get? (wrap x, sub y x)).getD 9999999
+  let nrm := fun (v : FloatArray) => Float.sqrt (dotF v v); let gap2 := fun (y : FloatArray) => let e := mul new_.G y; dotF e e
+  let mut sums : S := #[]; for m in [0:nO] do { let (a, e) := oldN.ls[m]!; sums := sums.push (#[0,1,2].map fun (i : Int) => (at_ (add (scale 3 a) (scale i e)) e, 1.0)) }
+  let want : FloatArray := ⟨(Array.range nO).map fun m => 3 * Y.get! m⟩
+  let C := new_.law ++ sums; let b : FloatArray := ⟨Array.mkArray new_.law.size 0 ++ want.data⟩; let (_, best, miss) := leastOf new_.G (zeros new_.G.size) C b nN 1500
+  IO.println s!"rule {args[0]!}, wave {A} in {N}: size of the squares {nrm y}; the new law is missed by {nrm (mul new_.law y)*1e9}e-9, the thirds by {nrm (axpy (mul sums y) (-1) want)*1e9}e-9. Squared gaps: old {dotF gO gO}, by the rule {gap2 y}, least {best} (not met {miss*1e9}e-9); rule / least = {gap2 y / best}"

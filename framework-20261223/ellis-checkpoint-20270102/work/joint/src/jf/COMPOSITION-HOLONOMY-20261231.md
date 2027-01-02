@@ -1,0 +1,69 @@
+# Higher composition obstruction: cyclic charge, full pair data, and exact reusable carrier
+
+31 December 2026. A cross-proof extension of D68 (group-record information), F09 (return defect), N27 (invisible signed orientation), D44/RX26–RX27 (effect versus order), and the common-realization program. Written proof and exact independent integer replay. The underlying signed incidence and projective frame theorems are established; the explicit matched coset example and the scoped compositional resource conclusion are the new in-session deductions, not assertions of worldwide first priority.
+
+## 1. A matched finite charge experiment
+
+Let G=S4, written by permutation arrays; multiplication a∘b has array a[b[i]]. Work over formal real or rational functions on the finite element set, with the counting inner product. For a subgroup A let P_A be the averaging projection whose image is the functions constant on cosets xA. Its signed involution T_A=2P_A−I is rational and squares to identity. The common image of several projections is the projection for the subgroup they generate. This is a supplied group/contact model, not a derivation of actual selection or probability from bare otherness. Uniform counting is used only for the stated entropy comparison.
+
+Hold H={0123,2301} and K={0123,1320,3021} literally fixed. The third contact is R_+={0123,2130,3102} or R_-={0123,0231,0312}. All three subgroups sit inside A4. H≅C2, K≅R_+≅R_-≅C3. In each model every distinct pair has trivial intersection and generates A4. The full joined subgroup is the same A4 and the common record therefore has dimension 2.
+
+**Theorem.** Both experiments match:
+- contact ranks 12,8,8; all pairwise full projection-angle spectra, every pairwise trace word in the projections or signed involutions; every ordinary joint entropy of the three coset labels (singletons log₂12, log₂8, log₂8, every joint observation with ≥2 distinct labels log₂24), and every pair common-record partition;
+- the individual subgroup abstract isomorphism types, the first two actual contact subgroups, and the full common record.
+
+Nevertheless:
+
+| Invariant | + experiment | − experiment |
+|---|---:|---:|
+| Number of hkr=1 words | 2 | 1 |
+| tr(P_H P_K P_R) | 8/3 | 4/3 |
+| rank(span of three actual coset records) | 24 | 18 |
+| smallest subspace containing ran P_H and invariant under all three T_A | 24 | 18 |
+| extra dimensions beyond the common initial 12-dimensional H-record | 12 | 6 |
+
+The triple word trace exactly distinguishes the two, and no word using at most two of the named contacts can distinguish them by trace. A compiler that receives only the stated pairwise summaries cannot infer the actual minimal common carrier. The lower bound is for preservation of the specified concrete linear experiment, including the full input record and every allowed signed continuation. It is not a claim that all hardware models with a weaker readout contract must have these dimensions.
+
+### Proof without guessing numerical spectra
+
+Use the ordinary permutation representation of A4 on four labels with the constant line removed. Its real three-dimensional summand W is irreducible, as can be verified by the degree-three character (identity 3, double transpositions −1, three-cycles 0); together with the three one-dimensional complex characters it gives the full regular decomposition. Counting dimensions or using character orthogonality shows that the regular S4 action restricted to A4 is two copies of the A4 regular action. Thus each one-dimensional character occurs twice and W occurs six times. Complexification leaves real ranks unchanged.
+
+In the three-dimensional summand the H-fixed line is u=(1,−1,1,−1); K fixes coordinate 2, so its fixed line is v₂=(−1,−1,3,−1). R_+ fixes coordinate 1, R_- fixes coordinate 0, giving v₁=(−1,3,−1,−1) and v₀=(3,−1,−1,−1). All v_i have squared norm 12; u has squared norm 4. All pair squared normalized overlaps involving u are 1/3, and those between distinct v_i are 1/9. Therefore each H/K or H/R pair has spectrum 1 (twice), 1/3 (six times), with all remaining eigenvalues zero on the full carrier. The K/R pair has spectrum 1 (twice), 1/9 (six times), remaining zero. These spectra and individual ranks determine all pair words: idempotence and cyclic trace reduce mixed words to alternating powers. Replacing P by 2P−I does not change this conclusion.
+
+The normalized signed cyclic product in W is +1/9 for (u,v₂,v₁) and −1/9 for (u,v₂,v₀). Only the trivial character contributes to the triple on the one-dimensional summands. Consequently the triple projection trace is 2+6/9=8/3 or 2−6/9=4/3. Equivalently, by regular translation trace, the two respective identity-word counts in H×K×R are 2 and 1 out of 18.
+
+The three normalized real lines have Gram determinants 1−1/3−1/3−1/9 ± 2/9=4/9 or 0. In the minus case the precise dependency is v₂+v₀=2u. In the plus case their span has dimension 3. All overlaps with u are nonzero, so applying the two other projections to the initial u-line generates the full line span; the two-dimensional/three-dimensional subspace is already invariant under each projection. H fixes the three scalar characters because the order-two element is in the kernel of every character of A4. Hence starting with the H record retains all six scalar dimensions and gives 6+6×3=24 or 6+6×2=18. Signed involutions give exactly the same invariant subspaces as projections. Entropies follow directly from equal coset intersections; no spectral result has been substituted for an entropy identity.
+
+## 2. Independent composition amplifies the hidden distinction
+
+For k independent copies, permit each of the three signed contacts on its own factor, with other factors idle. Start with the tensor product of H-records, dimension 12^k. The invariant linear span reached by allowed words equals the tensor product of the one-factor generated spans: one inclusion follows from invariance, the reverse from acting independently on each factor and taking linear combinations. Hence the exact minimal closed carrier dimensions are 24^k versus 18^k, ratio (4/3)^k. The same conclusion holds if all contact representations are interpreted over complex coefficients; no extra physical ancillas are being supplied.
+
+Every pair of the 3k local contact operators sees matching trace words (same-factor as above, distinct factors commute and traces factor). Every classical joint entropy of the local coset labels matches, because on each factor all subset entropies matched and factors are independent. The global signed resource gap persists and grows linearly in log-dimension. This proves that one cannot turn pairwise exact consistency or complete entropy data into a compositional resource theorem without more joint information.
+
+## 3. General combinatorial cycle obstruction, no metric postulate needed
+
+A direct signed-incidence construction exposes how large the missing arity can be. Take any finite simple graph Γ with no isolated vertices, vertices i, edges e, degree d_i. Assign signs s_e∈{−1,+1}. Define one integer row b_i on the edge list: at an oriented outgoing edge its entry is 1, at an incoming edge its entry is s_e, otherwise zero. Every incidence is explicitly constructed from a bit and a sign; the squared norm d_i is its incident-edge count. The projections P_i=b_i b_iᵀ/d_i and involutions T_i=2P_i−I have rational entries; no ambient angle or probability law is a parameter in the construction. This is an algebraic witness from a declared graph and sign assignment.
+
+Pairwise squared overlaps are 1/(d_i d_j) on edges and zero off edges, independent of signing. For any simple cycle i₁…i_m, the actual cyclic projection trace is
+tr(P_i₁…P_i_m) = (∏cycle s_e)/(∏cycle d_i).
+The signs of these traces are precisely the cycle products. Switching the sign representative of a row changes its incident s_e signs but leaves P_i unchanged; cycle products are invariant.
+
+Define b to be the number of connected components with ∏cycle(−s_e)=+1 for every cycle in that component. Then the joint minimal linear span of all b_i has dimension |V|−b. Proof: a linear dependency ∑a_i b_i=0 says a_i+s_e a_j=0 at each edge. In a connected component it determines every coefficient from a single root; a nonzero solution exists exactly when the propagation fixes that root on every cycle. Components decouple. On the normalized row vectors the same rank follows by invertible diagonal normalization. Starting from any one nonzero line in a connected component, projecting along a path of nonzero overlaps generates all its lines, hence the exact minimal invariant carrier from that seed has this joint span dimension.
+
+The **full family of signed projections on the span is determined, up to one simultaneous isometry**, by edge overlap magnitudes and cycle products. Indeed choose a spanning forest and row signs making its edge signs fixed; each non-tree edge sign is determined by its fundamental cycle. Equal resulting Gram matrices give a simultaneous isometry (map corresponding linear combinations; norm equality ensures well defined). This is a graph-specialized form of known projective unitary equivalence.
+
+Let β=|E|−|V|+c with c components. There are exactly 2^β switching classes, so β independent cycle bits are sufficient and necessary for complete recovery from pair summaries. For the weaker task of determining the invariant carrier rank, β binary **linear parity** cycle-product questions still suffice and are worst-case necessary: on the all-balanced signing a deterministic adaptive algorithm asking fewer than β independent parity questions has a nonzero vector in their common nullspace. Changing to the corresponding cycle-sign class reproduces the entire observed adaptive path but frustrates at least one component, increasing rank. An arbitrary nonlinear global predicate or a rank oracle may be cheaper; that is a different supplied interface. On this regular strictly finite declared family, the number of bits needed to certify a rank and the change in rank itself are separate resources.
+
+For a chordless cycle of length m≥3, pick s_e=−1 everywhere (balanced) or flip one edge (unbalanced). Every proper subset of the named lines induces a forest; hence there is an isometry matching the restricted projections even if all word-level tests on that proper subset are allowed. But the two full joint ranks are m−1 versus m, and the first distinguishing nonzero cyclic trace has length exactly m and values ±2^(-m) with the appropriate starting sign. Every shorter trace word lacks a vertex, so the equivalence applies. Thus **no fixed k-ary check below full cycle length guarantees actual common-carrier rank**, even when every checked subsystem is individually realizable. For independent copies with local contacts and one starting line per factor the exact carrier ratio is (m/(m−1))^k. The rank follows from integer comparisons of signed incidences, not a supplied metric model. These are actual line-projection examples; a native .obl implementation needs separate access/occurrence correspondence.
+
+## 4. Where this connects to the existing Obelisk work
+
+- D68/F09: pair information and signed-return spectra are necessary data but cannot carry a global cycle sign. A third charge relation can be missing even when exact pair defect spectra agree.
+- RX26–RX27/N27: ordering and braid orientation can hide behind pairwise comparison. Here the missed cyclic sign has a concrete, rational trace witness and an exact reusable carrier cost.
+- D74/H09 and F09: a static signed relation graph and its linear realization do not enact a crossing or choose a source. The provenance of each legal cycle question must be separately established.
+- Common-realization and .obl compiler: a shared carrier cannot in general be budgeted from pairwise correctness or even pairwise optimal implementations. The required additional interface is the native construction of enough cycle/ordered-word receipts to recover joint Gram information. The β-query statement applies only to the signed-incidence class, not arbitrary operator algebra.
+- Positive-fusion closure: can an admitted charge family imply the needed cycle signs or force a unique balancing class? Prove a native mapping or isolate the earliest countermodel. Distinguish comparing word signs, producing the necessary actor, and certifying an actual ordered occurrence.
+
+Prior art: the rank formula for signed incidence is standard, see [Germina–Hameed–Zaslavsky, signed graph incidence and Laplacian ranks](https://people.math.binghamton.edu/zaslav/Tpapers/cpl.pdf) and [Zaslavsky, Signed graphs (1982)](https://doi.org/10.1016/0166-218X(82)90033-6). Cycle products and projective Gram reconstruction are established by [Chien–Waldron, A characterization of projective unitary equivalence of finite frames](https://arxiv.org/abs/1312.5393). Group-characterizable entropy is established by [Chan–Yeung (2002)](https://www.mit.edu/~6.454/www_fall_2002/dslun/chan_yeung.pdf). We do not claim priority for these ingredients. The contribution here is the concrete matched group-contact witness, independently amplified exact resource separation, and explicit cycle-query converse in the specified model; worldwide priority not established.
+
+Replay: `node composition-holonomy-replay.js` independently counts alternating group words, checks joins, computes exact fraction-free ranks, extends the initial coset record under all projections, and checks all signings of complete graphs through five vertices (1,098), plus every proper subset of the paired chordless cycles from m=3 through 12. No imported script or native Lean build was needed. This is a source-pinned research result, not a claim of physically built coherent hardware.

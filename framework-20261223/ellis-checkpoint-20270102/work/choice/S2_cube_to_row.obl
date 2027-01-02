@@ -1,0 +1,33 @@
+# S2. The eight corners of a cube, next to each other along its twelve edges. Twelve acts, and the same things are a row of seven with one branch.
+# a = 000, b = 100, c = 010, d = 110, e = 001, f = 101, g = 011, h = 111
+model Cube {
+  port [a, b, c, d, e, f, g, h]
+  compare = [[0,1,1,0,1,0,0,0], [1,0,0,1,0,1,0,0], [1,0,0,1,0,0,1,0], [0,1,1,0,0,0,0,1], [1,0,0,0,0,1,1,0], [0,1,0,0,1,0,0,1], [0,0,1,0,1,0,0,1], [0,0,0,1,0,1,1,0]]
+}
+# the new choice: c, a by c, e, f, (d by a by c, e, f), (h by g, e, c, b', d), (g by h by g, e, c), b' = b by f, e
+case row = [c, turn(c, a), e, f, turn(f, turn(e, turn(turn(c, a), d))), turn(d, turn(turn(e, turn(f, b)), turn(c, turn(e, turn(g, h))))), turn(turn(c, turn(e, turn(g, h))), g), turn(e, turn(f, b))]
+read none = [0, 0, 0, 0, 0, 0, 0, 0]
+read p1 = [0, 1, 0, 0, 0, 0, 0, 0]
+read p2 = [1, 0, 1, 0, 0, 0, 0, 0]
+read p3 = [0, 1, 0, 1, 0, 0, 0, 1]
+read p4 = [0, 0, 1, 0, 1, 0, 0, 0]
+read p5 = [0, 0, 0, 1, 0, 1, 0, 0]
+read p6 = [0, 0, 0, 0, 1, 0, 1, 0]
+read p7 = [0, 0, 0, 0, 0, 1, 0, 0]
+read p8 = [0, 0, 1, 0, 0, 0, 0, 0]
+read r1 = other(compare(c, row), p1)
+read r2 = other(compare(turn(c, a), row), p2)
+read r3 = other(compare(e, row), p3)
+read r4 = other(compare(f, row), p4)
+read r5 = other(compare(turn(f, turn(e, turn(turn(c, a), d))), row), p5)
+read r6 = other(compare(turn(d, turn(turn(e, turn(f, b)), turn(c, turn(e, turn(g, h))))), row), p6)
+read r7 = other(compare(turn(turn(c, turn(e, turn(g, h))), g), row), p7)
+read r8 = other(compare(turn(e, turn(f, b)), row), p8)
+prove force(none, 0, r1, 0)
+prove force(none, 0, r2, 0)
+prove force(none, 0, r3, 0)
+prove force(none, 0, r4, 0)
+prove force(none, 0, r5, 0)
+prove force(none, 0, r6, 0)
+prove force(none, 0, r7, 0)
+prove force(none, 0, r8, 0)

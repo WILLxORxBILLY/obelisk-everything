@@ -1,0 +1,11 @@
+// Exact phase-only query character reachability and general fixed schedule solver.
+const assert=(c,m)=>{if(!c)throw Error(m||'assertion failed')};
+function canonical(w,quot){if(!quot)return w;let v=w.map(x=>(x+2)%4);return w.join('')<=v.join('')?w:v}
+function reach(d,dirs,quot){let S=new Map([['0'.repeat(d),Array(d).fill(0)]]),counts=[];for(let signs of dirs){let T=new Map(S);for(let w of S.values())for(let i=0;i<d;i++)for(let s of signs){let v=w.slice();v[i]=(v[i]+s+4)%4;v=canonical(v,quot);T.set(v.join(''),v)}S=T;counts.push(S.size)}return counts}
+let forward=reach(3,Array.from({length:5},()=>[1]),true),coherent=reach(3,Array.from({length:3},()=>[1,-1]),true);
+let fixed3=[],fixed4=[];for(let p=0;p<=3;p++)fixed3.push(reach(3,[...Array.from({length:p},()=>[1]),...Array.from({length:3-p},()=>[-1])],true).at(-1));for(let p=0;p<=4;p++)fixed4.push(reach(3,[...Array.from({length:p},()=>[1]),...Array.from({length:4-p},()=>[-1])],true).at(-1));
+assert(forward.join()==='4,10,20,29,32'&&coherent.join()==='7,22,32'&&fixed4.join()==='29,32,31,32,29');
+function minBack(p,a,b,c){let r=Math.min(a,p);p-=r;let s=Math.min(b,Math.floor(p/2));p-=2*s;let t=Math.min(c,Math.floor(p/3));return 3*(a-r)+2*(b-s)+(c-t)}
+function exactFixed(d,quot){let best=6*d,opts=[];for(let p=0;p<=3*d;p++){let q=0;for(let a=0;a<=d;a++)for(let b=0;b<=d-a;b++)for(let c=0;c<=d-a-b;c++){let z=d-a-b-c,x=minBack(p,a,b,c);if(quot)x=Math.min(x,minBack(p,c,z,a));q=Math.max(q,x)}if(p+q<best){best=p+q;opts=[[p,q]]}else if(p+q===best)opts.push([p,q])}return{best,opts}}
+let general=[];for(let m=3;m<=16;m++){let d=m-1,quot=m%2===0,ff=quot?2*d-1:3*d,cc=quot?d:2*d,{best,opts}=exactFixed(d,quot);if(m<=7){let size=4**d/(quot?2:1),a=reach(d,Array.from({length:ff},()=>[1]),quot),b=reach(d,Array.from({length:cc},()=>[1,-1]),quot);assert(a.at(-1)===size&&a.at(-2)<size&&b.at(-1)===size&&b.at(-2)<size);for(let p=0;p<=best;p++){let count=reach(d,[...Array.from({length:p},()=>[1]),...Array.from({length:best-p},()=>[-1])],quot).at(-1);assert((count===size)===opts.some(x=>x[0]===p))}}general.push({m,phaseBits:quot?2*d-1:2*d,forward:ff,fixedMixed:best,coherentChoice:cc,oneOptimalSchedule:opts[0]})}
+console.log(JSON.stringify({K4:{forward,fixed3,fixed4,coherent},general},null,2));

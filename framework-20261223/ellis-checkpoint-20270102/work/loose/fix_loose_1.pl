@@ -1,0 +1,3 @@
+# Turns LOOSE.md (dc613ec3) into the next one: perl -0pi fix_loose_1.pl LOOSE.md
+s{- \*\*How new places go into this net\.\*\* `WAY\.md` and `SEAM\.md` \(62, 63\) must be looked at again: a new place in the middle of a link meets other cells now\.}{- ~~How new places go into this net.~~ The next run shows it (`THIRDS.md`, 69): by pairs, in thirds, and the cells stay healthy.};
+s{That even and odd places are not alike now: an even one has 18 neighbours by links and diagonals, an odd one 6\. I found no trace of it in the news\.}{That the cut treats even and odd places alike: it does not. An even one has 18 neighbours by links and diagonals, an odd one 6. That is a property of the cut and not of the places, and I found no trace of it in the news.};

@@ -1,0 +1,51 @@
+theorem l_sq0 : L0 * L0 = -1 := by ext i j; fin_cases i <;> fin_cases j <;> simp [L0, Matrix.mul_apply, Fin.sum_univ_four, Matrix.one_apply]
+theorem l_sq1 : L1 * L1 = -1 := by ext i j; fin_cases i <;> fin_cases j <;> simp [L1, Matrix.mul_apply, Fin.sum_univ_four, Matrix.one_apply]
+theorem l_sq2 : L2 * L2 = -1 := by ext i j; fin_cases i <;> fin_cases j <;> simp [L2, Matrix.mul_apply, Fin.sum_univ_four, Matrix.one_apply]
+theorem l_01 : L0 * L1 = -(L1 * L0) := by ext i j; fin_cases i <;> fin_cases j <;> simp [L0, L1, Matrix.mul_apply, Fin.sum_univ_four]
+theorem l_02 : L0 * L2 = -(L2 * L0) := by ext i j; fin_cases i <;> fin_cases j <;> simp [L0, L2, Matrix.mul_apply, Fin.sum_univ_four]
+theorem l_12 : L1 * L2 = -(L2 * L1) := by ext i j; fin_cases i <;> fin_cases j <;> simp [L1, L2, Matrix.mul_apply, Fin.sum_univ_four]
+theorem r_sq : R0 * R0 = -1 := by ext i j; fin_cases i <;> fin_cases j <;> simp [R0, Matrix.mul_apply, Fin.sum_univ_four, Matrix.one_apply]
+theorem rl0 : R0 * L0 = L0 * R0 := by ext i j; fin_cases i <;> fin_cases j <;> simp [R0, L0, Matrix.mul_apply, Fin.sum_univ_four]
+theorem rl1 : R0 * L1 = L1 * R0 := by ext i j; fin_cases i <;> fin_cases j <;> simp [R0, L1, Matrix.mul_apply, Fin.sum_univ_four]
+theorem rl2 : R0 * L2 = L2 * R0 := by ext i j; fin_cases i <;> fin_cases j <;> simp [R0, L2, Matrix.mul_apply, Fin.sum_univ_four]
+/-- the three acts of the first witness -/
+def act : Fin 3 → M := ![L0, L1, L2]
+theorem act_sq : ∀ k, act k * act k = -1 := by
+  intro k; fin_cases k
+  · exact l_sq0
+  · exact l_sq1
+  · exact l_sq2
+theorem act_other : ∀ j k, j ≠ k → act j * act k = -(act k * act j) := by
+  intro j k h
+  fin_cases j <;> fin_cases k <;> first
+    | exact absurd rfl h
+    | exact l_01
+    | exact l_02
+    | exact l_12
+    | exact (neg_eq_iff_eq_neg.2 l_01).symm
+    | exact (neg_eq_iff_eq_neg.2 l_02).symm
+    | exact (neg_eq_iff_eq_neg.2 l_12).symm
+theorem kept_is_silent : ∀ k, R0 * act k = act k * R0 := by
+  intro k; fin_cases k
+  · exact rl0
+  · exact rl1
+  · exact rl2
+theorem with_kept (j k : Fin 3) : (act j * R0) * (act k * R0) = -(act j * act k) := by
+  calc _ = act j * (R0 * act k) * R0 := by simp only [Matrix.mul_assoc]
+    _ = (act j * act k) * (R0 * R0) := by rw [kept_is_silent]; simp only [Matrix.mul_assoc]
+    _ = _ := by rw [r_sq, Matrix.mul_neg, Matrix.mul_one]
+/-- **the place supplies the i:** keep one act of the second witness, R0. Then the first witness's three meanings, each done with it,
+square to 1 and are other to each other. (R0 is silent to all of them: `kept_is_silent`.) -/
+theorem place_supplies_the_i : (∀ k, (act k * R0) * (act k * R0) = 1) ∧
+    (∀ j k, j ≠ k → (act j * R0) * (act k * R0) = -((act k * R0) * (act j * R0))) :=
+  ⟨fun k => by rw [with_kept, act_sq, neg_neg], fun j k h => by rw [with_kept, with_kept, act_other j k h]⟩
+/-- **the i or the time, not both:** the kept act R0 leaves the fact P0 alone and undoes the fact P1 of the held translation -/
+theorem i_or_time : R0 * P0 = P0 * R0 ∧ R0 * P1 = -(P1 * R0) := by
+  constructor <;> ext i j <;> fin_cases i <;> fin_cases j <;> simp [R0, P0, P1, Matrix.mul_apply, Fin.sum_univ_four]
+/-- **both measures live on one place:** acts add four squares, readings give the light cone -/
+theorem two_measures (t : ℝ) (x : Fin 3 → ℝ) :
+    (t • (1 : M) + ∑ k, x k • act k) * (t • (1 : M) - ∑ k, x k • act k) = (t ^ 2 + ∑ k, x k ^ 2) • (1 : M) ∧
+    (t • (1 : M) + ∑ k, x k • (act k * R0)) * (t • (1 : M) - ∑ k, x k • (act k * R0)) = (t ^ 2 - ∑ k, x k ^ 2) • (1 : M) := by
+  constructor
+  · rw [sign_is_the_square act (-1) t x (fun k => by rw [act_sq, neg_one_smul]) act_other]; congr 1; ring
+  · rw [sign_is_the_square (fun k => act k * R0) 1 t x (fun k => by rw [one_smul]; exact place_supplies_the_i.1 k) place_supplies_the_i.2]; congr 1; ring

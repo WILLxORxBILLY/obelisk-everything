@@ -1,0 +1,20 @@
+# K1. What makes a body one kind: the table of who is other to whom. The body is u, v, w. u and v are silent to each other, and both are other to w. p comes from outside and is other to u and v.
+# 1 to 3: p turns all three. Each part reads the other parts as before. 4: p turns u only. Then u reads v, w and its old self as other: the table is broken.
+model Kind {
+  port [p, u, v, w]
+  compare = [[0,1,1,0], [1,0,0,1], [1,0,0,1], [0,1,1,0]]
+}
+case old = [u, v, w]
+case hit = [turn(p, u), turn(p, v), turn(p, w)]
+read none = [0, 0, 0]
+read ends = [0, 0, 1]
+read mid = [1, 1, 0]
+read broken = [1, 1, 1]
+read d1 = other(compare(turn(p, u), hit), ends)
+prove force(none, 0, d1, 0)
+read d2 = other(compare(turn(p, v), hit), ends)
+prove force(none, 0, d2, 0)
+read d3 = other(compare(turn(p, w), hit), mid)
+prove force(none, 0, d3, 0)
+read d4 = other(compare(turn(p, u), old), broken)
+prove force(none, 0, d4, 0)

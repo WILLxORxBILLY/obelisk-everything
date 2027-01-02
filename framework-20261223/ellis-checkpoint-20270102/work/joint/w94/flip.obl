@@ -1,0 +1,56 @@
+# G22. Writing it down, by two acts (step 438), in a net of places. c is a place. q, h and r are three places next to it: east, west and north. p is the place beyond q.
+# h is asked. p, q and r belong to the one who asks.
+# 1 to 3: c is other to q, h and r. 4 to 6: q, h and r are silent to each other. 7 to 9: p is other to q, and silent to h and r.
+# 10 to 13: q, h and r together can be made: r acts on c, h on what came, q on what came, and then c acts on all of it. Each act is between two others. 14: what comes is q + h + r.
+# 15: q + h + r is other to p + q, so the second act goes. 16: and what comes is p + h + r: h is written down. 17, 18: q + h + r is silent to h and to r, so both stay.
+# 19: and h is open to p: it is not so that c, which is other to h, answers h with nothing.
+model Places {
+  port [c, q, h, r, p]
+  compare = [[0,1,1,1,0], [1,0,0,0,1], [1,0,0,0,0], [1,0,0,0,0], [0,1,0,0,0]]
+}
+case cc = [c]
+case cq = [q]
+case ch = [h]
+case cr = [r]
+case cp = [p]
+case all = [c, q, h, r, p]
+read one = [0]
+read five = [0, 0, 0, 0, 0]
+read d1 = other(compare(c, cq), [1])
+prove force(one, 0, d1, 0)
+read d2 = other(compare(c, ch), [1])
+prove force(one, 0, d2, 0)
+read d3 = other(compare(c, cr), [1])
+prove force(one, 0, d3, 0)
+read d4 = compare(q, ch)
+prove force(one, 0, d4, 0)
+read d5 = compare(q, cr)
+prove force(one, 0, d5, 0)
+read d6 = compare(h, cr)
+prove force(one, 0, d6, 0)
+read d7 = other(compare(p, cq), [1])
+prove force(one, 0, d7, 0)
+read d8 = compare(p, ch)
+prove force(one, 0, d8, 0)
+read d9 = compare(p, cr)
+prove force(one, 0, d9, 0)
+read d10 = other(compare(c, cr), [1])
+prove force(one, 0, d10, 0)
+read d11 = other(compare(other(c, r), ch), [1])
+prove force(one, 0, d11, 0)
+read d12 = other(compare(other(other(c, r), h), cq), [1])
+prove force(one, 0, d12, 0)
+read d13 = other(other(other(compare(c, cc), compare(c, cr)), other(compare(c, ch), compare(c, cq))), [1])
+prove force(one, 0, d13, 0)
+read d14 = compare(other(other(c, other(other(other(c, r), h), q)), other(other(q, h), r)), all)
+prove force(five, 0, d14, 0)
+read d15 = other(other(compare(other(other(q, h), r), cp), compare(other(other(q, h), r), cq)), [1])
+prove force(one, 0, d15, 0)
+read d16 = compare(other(other(other(p, q), other(other(q, h), r)), other(other(p, h), r)), all)
+prove force(five, 0, d16, 0)
+read d17 = compare(other(other(q, h), r), ch)
+prove force(one, 0, d17, 0)
+read d18 = compare(other(other(q, h), r), cr)
+prove force(one, 0, d18, 0)
+read d19 = compare(c, ch)
+prove force(one, 0, d19, 0)

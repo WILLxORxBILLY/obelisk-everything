@@ -1,0 +1,34 @@
+# G5. What the core says of news. a, b: actors. x, y: two pieces of news. r0 to r4: a row of new things, each next to the next. What is kept from before the cut stands for r1, r2 and r3 together.
+# 1 and 2: two pieces of news together come out as the sum of what comes out of each, after one turn and after two. 3: that is so for what is acted on, and not for what acts. 4: what is kept is other to the two new things at its borders, r0 and r4, and to its own two ends; the middle is silent. 5: so two acts make one thing from r0 and r4. 6: without what is kept, r0 and r4 are silent to each other.
+model Core {
+  port [a, b, x, y, r0, r1, r2, r3, r4]
+  compare = [
+    [0,1,1,1,0,0,0,0,0],
+    [1,0,1,0,0,0,0,0,0],
+    [1,1,0,0,0,0,0,0,0],
+    [1,0,0,0,0,0,0,0,0],
+    [0,0,0,0,0,1,0,0,0],
+    [0,0,0,0,1,0,1,0,0],
+    [0,0,0,0,0,1,0,1,0],
+    [0,0,0,0,0,0,1,0,1],
+    [0,0,0,0,0,0,0,1,0]
+  ]
+}
+case all = [a, b, x, y, r0, r1, r2, r3, r4]
+case row = [r0, r1, r2, r3, r4]
+read none = [0, 0, 0, 0, 0, 0, 0, 0, 0]
+read none5 = [0, 0, 0, 0, 0]
+read d1 = compare(other(turn(a, other(x, y)), other(turn(a, x), turn(a, y))), all)
+prove force(none, 0, d1, 0)
+read d2 = compare(other(turn(b, turn(a, other(x, y))), other(turn(b, turn(a, x)), turn(b, turn(a, y)))), all)
+prove force(none, 0, d2, 0)
+read d3 = compare(other(turn(other(a, b), x), other(x, other(turn(a, x), turn(b, x)))), all)
+refute force(none, 0, d3, 0)
+read w4 = [1, 1, 0, 1, 1]
+read d4 = other(compare(other(r1, other(r2, r3)), row), w4)
+prove force(none5, 0, d4, 0)
+read d5 = compare(other(produce(produce(r0, other(r1, other(r2, r3))), r4), other(r0, other(r1, other(r2, other(r3, r4))))), all)
+prove force(none, 0, d5, 0)
+read w6 = [0, 1, 0, 0, 1]
+read d6 = other(compare(r0, row), w6)
+prove force(none5, 0, d6, 0)

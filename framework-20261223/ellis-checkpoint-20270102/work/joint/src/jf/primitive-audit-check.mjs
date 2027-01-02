@@ -1,0 +1,11 @@
+// Exact finite controls for primitive/refusal audit. Run: node primitive-audit-check.mjs
+const parity=n=>{let p=0;while(n){p^=1;n&=n-1}return p};
+const B=(x,y,r)=>{let z=0;for(let i=0;i<r;i+=2)z^=((x>>i)&1)*((y>>(i+1))&1)^((y>>i)&1)*((x>>(i+1))&1);return z};
+const result={symplectic:[],legal:[],record:[]};
+for(const r of [2,4,6,8]){const N=1<<r;let seen=new Set([1]),q=[1];for(let k=0;k<q.length;k++)for(let a=1;a<N;a++){const x=q[k]^(B(a,q[k],r)?a:0);if(!seen.has(x)){seen.add(x);q.push(x)}}if(seen.size!==N-1)throw Error('orbit');let invariant=[];for(let l=0;l<N;l++){if(q.every(x=>parity(l&x)===parity(l&1)))invariant.push(l)}if(invariant.length!==1||invariant[0]!==0)throw Error('diag');result.symplectic.push({r,orbit:seen.size,invariantDiagonalMasks:invariant})}
+let rays=[];for(let x=-1;x<=1;x++)for(let y=-1;y<=1;y++)for(let z=-1;z<=1;z++){let v=[x,y,z];if(v.find(t=>t!==0)===1)rays.push(v)}const edges=[];for(let i=0;i<13;i++)for(let j=i+1;j<13;j++)if(rays[i].reduce((s,v,k)=>s+v*rays[j][k],0)===0)edges.push([i,j]);
+const ans=(x,[u,v],complete)=>x===u?0:x===v?1:complete?2:-1;
+for(const t of [1,2,3]){const N=13**t;const tuples=Array.from({length:N},(_,k)=>Array.from({length:t},(_,j)=>Math.floor(k/13**j)%13));const sig=tuples.map(x=>x.flatMap(v=>edges.map(e=>ans(v,e,true))).join(''));if(new Set(sig).size!==N)throw Error('complete signatures');let conflicts=0;if(t<=2)for(let a=0;a<N;a++)for(let b=a+1;b<N;b++)if(tuples[a].some((u,j)=>edges.some(([x,y])=>u===x&&tuples[b][j]===y||u===y&&tuples[b][j]===x)))conflicts++;result.legal.push({t,N,completeSignatures:new Set(sig).size,completeConflicts:N*(N-1)/2,promisedConflicts:t<=2?conflicts:null,quantumPromisedDimension:3**t})}
+for(let n=1;n<=4;n++){// every binary output/refusal table with two requests, exact partition by joint outcomes
+ const N=3**(2*n);let distinct=0;for(let z=0;z<N;z++){let x=z;let s=[];for(let i=0;i<n;i++){s.push(x%9);x=Math.floor(x/9)}let keys=new Set(s);let pairs=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(s[i]!==s[j])pairs++;if(keys.size===n)distinct++;if(pairs===n*(n-1)/2&&keys.size!==n)throw Error('signature')}result.record.push({n,tables:N,allDistinct:distinct})}
+console.log(JSON.stringify(result,null,2));

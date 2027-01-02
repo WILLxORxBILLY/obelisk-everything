@@ -1,0 +1,2 @@
+# Turns PRICE.md (598a4146) into the next one: perl -0pi fix_price_25.pl PRICE.md
+s{and the news goes through it \(`BOUNCE\.md`, 70\)}{and the news goes through it (`BOUNCE.md`, 70). A cut needs a tick of its own. Then long news goes on. But each new place brings two numbers that no line settles (`MOMENT.md`, 71). With acts of a size they would cost energy without end, unless something settles them};

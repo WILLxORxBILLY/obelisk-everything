@@ -1,0 +1,4 @@
+s/rw \[card_filter, sum_product_right, sum_mul, mul_comm \(T μ B \(k \+ j\) e\.1\)\.card, ← smul_eq_mul \(T μ B \(k \+ j\) e\.2\)\.card, ← sum_const\]\n\s*refine sum_le_sum fun q _ => \?_/rw [card_filter, sum_product_right, sum_mul]\n        refine (sum_le_card_nsmul _ _ (T μ B (k + j) e.1).card fun q _ => ?_).trans (by rw [smul_eq_mul, mul_comm])/ or die 1;
+s/rw \[card_filter, sum_product, sum_mul, ← smul_eq_mul \(T μ B \(k \+ j\) e\.1\)\.card, ← sum_const\]\n\s*refine sum_le_sum fun q _ => \?_/rw [card_filter, sum_product, sum_mul]\n        refine (sum_le_card_nsmul _ _ (T μ B (k + j) e.2).card fun q _ => ?_).trans (by rw [smul_eq_mul])/ or die 2;
+s/^open Finset Matrix\n/open Finset Matrix\nset_option linter.unusedSectionVars false\nset_option linter.unnecessarySeqFocus false\n/m or die 3;
+s/\nend Past\n//;

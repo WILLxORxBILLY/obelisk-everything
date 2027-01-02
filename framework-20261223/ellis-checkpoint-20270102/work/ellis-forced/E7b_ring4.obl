@@ -1,0 +1,37 @@
+# E7b. A ring of four places (step 5's rule 2c - y lives here), 16 cases. Every view is not enough: one bit is left.
+model Ring4 {
+  case [c0]
+}
+read k0 = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+read k1 = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read k2 = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read k3 = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read one = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read d0_1 = other(k0, k1)
+read e0_1 = other(one, d0_1)
+read d0_2 = other(k0, k2)
+read e0_2 = other(one, d0_2)
+read d0_3 = other(k0, k3)
+read e0_3 = other(one, d0_3)
+read d1_2 = other(k1, k2)
+read e1_2 = other(one, d1_2)
+read d1_3 = other(k1, k3)
+read e1_3 = other(one, d1_3)
+read d2_3 = other(k2, k3)
+read e2_3 = other(one, d2_3)
+read iso0 = e1_3
+read iso1 = e0_2
+read iso2 = e1_3
+read iso3 = e0_2
+read u1 = change(e0_1, e1_2)
+read u2 = change(u1, e2_3)
+read uniform = u2
+read all1 = change(iso0, iso1)
+read all2 = change(all1, iso2)
+read all3 = change(all2, iso3)
+read every = all3
+prove force(iso0, 1, uniform, "free")
+prove force(every, 1, uniform, "free")
+# least repair: one comparison of two neighbours
+read near = change(every, e0_1)
+prove force(near, 1, uniform, 1)

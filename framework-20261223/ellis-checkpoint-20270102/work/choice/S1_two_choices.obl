@@ -1,0 +1,32 @@
+# S1. A row of five places a, b, c, d, e. Two choices of places among the same things, with one table. And a region is read at its ends.
+model Row {
+  port [a, b, c, d, e]
+  compare = [[0,1,0,0,0], [1,0,1,0,0], [0,1,0,1,0], [0,0,1,0,1], [0,0,0,1,0]]
+}
+case all = [a, b, c, d, e]
+read none = [0, 0, 0, 0, 0]
+# a and b are changed over by the turn by what they make
+read r1 = other(compare(turn(turn(b, a), a), all), compare(b, all))
+prove force(none, 0, r1, 0)
+read r2 = other(compare(turn(turn(b, a), b), all), compare(a, all))
+prove force(none, 0, r2, 0)
+# the same turn sends c to a + b + c, and leaves d and e
+read r3 = other(compare(turn(turn(b, a), c), all), compare(turn(c, turn(b, a)), all))
+prove force(none, 0, r3, 0)
+read r4 = other(compare(turn(turn(b, a), d), all), compare(d, all))
+prove force(none, 0, r4, 0)
+# the second choice b, a, a + b + c, d, e is a plain row too: the third is next to a and d, and silent to b and e
+read p = [1, 0, 1, 1, 0]
+read r5 = other(compare(turn(c, turn(b, a)), all), p)
+prove force(none, 0, r5, 0)
+# in the first choice that thing is the region a, b, c. It is read at its ends a and c and just outside at d, and is silent in its middle b
+case middle = [b, e]
+read nil = [0, 0]
+read r6 = compare(turn(c, turn(b, a)), middle)
+prove force(nil, 0, r6, 0)
+# d with e is read somewhere, but a and b are far from it, and there it is silent
+read r7 = compare(turn(e, d), all)
+refute force(none, 0, r7, 0)
+case away = [a, b]
+read r8 = compare(turn(e, d), away)
+prove force(nil, 0, r8, 0)

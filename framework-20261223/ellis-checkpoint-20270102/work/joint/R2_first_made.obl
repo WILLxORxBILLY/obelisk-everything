@@ -1,0 +1,117 @@
+# R2. One pair, x and y. t = [x, y] and s = [y, x] both mean x + y. W discloses t only, V discloses s only (step 102).
+model First {
+  port [x, y, t, s, W, V]
+  compare = [[0, 1, 1, 1, 0, 0], [1, 0, 1, 1, 0, 0], [1, 1, 0, 0, 1, 0], [1, 1, 0, 0, 0, 1], [0, 0, 1, 0, 0, 0], [0, 0, 0, 1, 0, 0]]
+}
+c = other(x, y)
+ct = other(c, t)
+b2 = other(ct, V)
+cs = other(c, s)
+a3 = other(cs, W)
+xt = produce(x, t)
+# the three sides of step 102: x and y; W and x+y+t+V; x+y+s+W and V
+case side1 = [x, y]
+case side2 = [W, b2]
+case side3 = [a3, V]
+# each side is other inside and silent to the rest
+read w_x_side1 = compare(x, side1)
+read v_x_side1 = [0, 1]
+read g_x_side1 = other(w_x_side1, v_x_side1)
+read z_x_side1 = [0, 0]
+prove force(z_x_side1, 0, g_x_side1, 0)
+read w_x_side2 = compare(x, side2)
+read v_x_side2 = [0, 0]
+read g_x_side2 = other(w_x_side2, v_x_side2)
+read z_x_side2 = [0, 0]
+prove force(z_x_side2, 0, g_x_side2, 0)
+read w_x_side3 = compare(x, side3)
+read v_x_side3 = [0, 0]
+read g_x_side3 = other(w_x_side3, v_x_side3)
+read z_x_side3 = [0, 0]
+prove force(z_x_side3, 0, g_x_side3, 0)
+read w_W_side1 = compare(W, side1)
+read v_W_side1 = [0, 0]
+read g_W_side1 = other(w_W_side1, v_W_side1)
+read z_W_side1 = [0, 0]
+prove force(z_W_side1, 0, g_W_side1, 0)
+read w_W_side2 = compare(W, side2)
+read v_W_side2 = [0, 1]
+read g_W_side2 = other(w_W_side2, v_W_side2)
+read z_W_side2 = [0, 0]
+prove force(z_W_side2, 0, g_W_side2, 0)
+read w_W_side3 = compare(W, side3)
+read v_W_side3 = [0, 0]
+read g_W_side3 = other(w_W_side3, v_W_side3)
+read z_W_side3 = [0, 0]
+prove force(z_W_side3, 0, g_W_side3, 0)
+read w_V_side1 = compare(V, side1)
+read v_V_side1 = [0, 0]
+read g_V_side1 = other(w_V_side1, v_V_side1)
+read z_V_side1 = [0, 0]
+prove force(z_V_side1, 0, g_V_side1, 0)
+read w_V_side2 = compare(V, side2)
+read v_V_side2 = [0, 0]
+read g_V_side2 = other(w_V_side2, v_V_side2)
+read z_V_side2 = [0, 0]
+prove force(z_V_side2, 0, g_V_side2, 0)
+read w_V_side3 = compare(V, side3)
+read v_V_side3 = [1, 0]
+read g_V_side3 = other(w_V_side3, v_V_side3)
+read z_V_side3 = [0, 0]
+prove force(z_V_side3, 0, g_V_side3, 0)
+read w_b2_side1 = compare(b2, side1)
+read v_b2_side1 = [0, 0]
+read g_b2_side1 = other(w_b2_side1, v_b2_side1)
+read z_b2_side1 = [0, 0]
+prove force(z_b2_side1, 0, g_b2_side1, 0)
+read w_b2_side3 = compare(b2, side3)
+read v_b2_side3 = [0, 0]
+read g_b2_side3 = other(w_b2_side3, v_b2_side3)
+read z_b2_side3 = [0, 0]
+prove force(z_b2_side3, 0, g_b2_side3, 0)
+# t is seen on all three sides, and so are s and [x, t]
+read w_t_side1 = compare(t, side1)
+read v_t_side1 = [1, 1]
+read g_t_side1 = other(w_t_side1, v_t_side1)
+read z_t_side1 = [0, 0]
+prove force(z_t_side1, 0, g_t_side1, 0)
+read w_t_side2 = compare(t, side2)
+read v_t_side2 = [1, 0]
+read g_t_side2 = other(w_t_side2, v_t_side2)
+read z_t_side2 = [0, 0]
+prove force(z_t_side2, 0, g_t_side2, 0)
+read w_t_side3 = compare(t, side3)
+read v_t_side3 = [1, 0]
+read g_t_side3 = other(w_t_side3, v_t_side3)
+read z_t_side3 = [0, 0]
+prove force(z_t_side3, 0, g_t_side3, 0)
+read w_s_side1 = compare(s, side1)
+read v_s_side1 = [1, 1]
+read g_s_side1 = other(w_s_side1, v_s_side1)
+read z_s_side1 = [0, 0]
+prove force(z_s_side1, 0, g_s_side1, 0)
+read w_s_side2 = compare(s, side2)
+read v_s_side2 = [0, 1]
+read g_s_side2 = other(w_s_side2, v_s_side2)
+read z_s_side2 = [0, 0]
+prove force(z_s_side2, 0, g_s_side2, 0)
+read w_s_side3 = compare(s, side3)
+read v_s_side3 = [0, 1]
+read g_s_side3 = other(w_s_side3, v_s_side3)
+read z_s_side3 = [0, 0]
+prove force(z_s_side3, 0, g_s_side3, 0)
+read w_xt_side1 = compare(xt, side1)
+read v_xt_side1 = [1, 0]
+read g_xt_side1 = other(w_xt_side1, v_xt_side1)
+read z_xt_side1 = [0, 0]
+prove force(z_xt_side1, 0, g_xt_side1, 0)
+read w_xt_side2 = compare(xt, side2)
+read v_xt_side2 = [1, 0]
+read g_xt_side2 = other(w_xt_side2, v_xt_side2)
+read z_xt_side2 = [0, 0]
+prove force(z_xt_side2, 0, g_xt_side2, 0)
+read w_xt_side3 = compare(xt, side3)
+read v_xt_side3 = [1, 0]
+read g_xt_side3 = other(w_xt_side3, v_xt_side3)
+read z_xt_side3 = [0, 0]
+prove force(z_xt_side3, 0, g_xt_side3, 0)

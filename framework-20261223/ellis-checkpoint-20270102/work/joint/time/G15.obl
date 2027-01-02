@@ -1,0 +1,28 @@
+# G15. Two-way, and yet an order. p and q: other to each other. r: other to p only.
+# 1: what p reads of q is what q reads of p. 2: so what the two make means the same in both orders, and no act tells which was first.
+# 3: but the sign does tell it: the two orders have opposite signs. 4: and the act can be taken back: q acting again on [p, q] gives what p means. So nothing in the meanings has an arrow. 5: the signs of the two orders are not the same.
+model Two {
+  port [p, q, r]
+  compare = [[0,1,1], [1,0,0], [1,0,0]]
+}
+case res = [p, q, r]
+case asp = [p]
+case asq = [q]
+read none = [0, 0, 0]
+read one = [0]
+read d1 = other(compare(p, asq), compare(q, asp))
+prove force(one, 0, d1, 0)
+read d2 = other(compare(other(p, q), res), compare(other(q, p), res))
+prove force(none, 0, d2, 0)
+wp = word("X")
+wq = word("Z")
+a = enact(wp, wq)
+b = enact(wq, wp)
+sa = enact(a, "sign")
+sb = enact(b, "sign")
+read d3 = other([other(sa, sb)], [1])
+prove force(one, 0, d3, 0)
+read d4 = other(compare(other(other(p, q), q), res), compare(p, res))
+prove force(none, 0, d4, 0)
+read d5 = [other(sa, sb)]
+refute force(one, 0, d5, 0)

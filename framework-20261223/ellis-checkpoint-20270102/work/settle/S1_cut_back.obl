@@ -1,0 +1,20 @@
+# S1. A cut takes itself back. The link a - b takes in the pair p1, p2: b is now read as b turned by p2 and p1.
+# 1: the cut is something, b reads otherwise to a, p1, p2 and itself. 2: the two turns again, the last first, give b as before, to all. 3: in the other order they do not. 4: the pair is still there and reads as before.
+model Back {
+  port [x, a, p1, p2, b]
+  compare = [[0,1,0,0,0], [1,0,1,0,0], [0,1,0,1,0], [0,0,1,0,1], [0,0,0,1,0]]
+}
+case all = [x, a, p1, p2, b]
+read none = [0, 0, 0, 0, 0]
+read was = [0, 0, 0, 1, 0]
+read cut = [0, 1, 1, 0, 1]
+read half = [0, 0, 1, 1, 1]
+read pair = [0, 1, 0, 1, 0]
+read d1 = other(compare(turn(p1, turn(p2, b)), all), cut)
+prove force(none, 0, d1, 0)
+read d2 = other(compare(turn(p2, turn(p1, turn(p1, turn(p2, b)))), all), was)
+prove force(none, 0, d2, 0)
+read d3 = other(compare(turn(p1, turn(p2, turn(p1, turn(p2, b)))), all), half)
+prove force(none, 0, d3, 0)
+read d4 = other(compare(p1, all), pair)
+prove force(none, 0, d4, 0)

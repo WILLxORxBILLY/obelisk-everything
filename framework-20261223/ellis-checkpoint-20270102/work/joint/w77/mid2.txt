@@ -1,0 +1,56 @@
+  ]
+theorem codes_are : ∀ k : Kind, codes.getD k [] = (patches.getD k default).2.map fun t => (codeL t.1 + 34636833, t.2) := by decide +kernel
+/-- look up a number, and add up, in the plainest steps: for the kernel -/
+def find (n : ℕ) : List (ℕ × ℤ) → ℤ
+  | [] => 0
+  | t :: l => bif Nat.beq n t.1 then t.2 else find n l
+def count (l : List (ℕ × ℤ)) (n : ℕ) : List (ℤ × ℕ) → ℤ
+  | [] => 0
+  | t :: r => match find (Nat.add n t.2) l with
+    | .ofNat 0 => count l n r
+    | v => t.1 * v + count l n r
+theorem count_is (l : List (ℕ × ℤ)) (n : ℕ) (r : List (ℤ × ℕ)) : count l n r = (r.map fun t => t.1 * find (n + t.2) l).sum := by
+  induction r with
+  | nil => rfl
+  | cons t r ih =>
+    rw [List.map_cons, List.sum_cons, ← ih]
+    show (match find (n + t.2) l with | .ofNat 0 => count l n r | v => t.1 * v + count l n r) = _
+    split
+    · next h => rw [h]; simp
+    · rfl
+def small (q : Pl) : Prop := (-16 ≤ q.1 ∧ q.1 < 16) ∧ (-16 ≤ q.2.1 ∧ q.2.1 < 16) ∧ (-16 ≤ q.2.2 ∧ q.2.2 < 16)
+instance (q : Pl) : Decidable (small q) := by unfold small; infer_instance
+theorem code_lt {q : Pl} (h : small q) : code q < 32768 := by unfold small at h; unfold code; omega
+theorem code_inj {q r : Pl} (h : small q) (h' : small r) (e : code q = code r) : q = r := by
+  unfold small at h h'; unfold code at e
+  refine Prod.ext (by omega) (Prod.ext (by omega) (by omega))
+theorem codeL_inj {f g : Pl × Pl} (h : small f.1 ∧ small f.2) (h' : small g.1 ∧ small g.2) (e : codeL f = codeL g) : f = g := by
+  have a := code_lt h.2; have b := code_lt h'.2; unfold codeL at e
+  exact Prod.ext (code_inj h.1 h'.1 (by omega)) (code_inj h.2 h'.2 (by omega))
+theorem small_ends : ∀ k : Kind, ∀ t ∈ (patches.getD k default).2, small t.1.1 ∧ small t.1.2 := by decide +kernel
+theorem find_is (k : Kind) {f : Pl × Pl} (h : small f.1 ∧ small f.2) : find (codeL f + 34636833) (codes.getD k []) = raw k f := by
+  have key : ∀ l : List ((Pl × Pl) × ℤ), (∀ t ∈ l, small t.1.1 ∧ small t.1.2) → find (codeL f + 34636833) (l.map fun t => (codeL t.1 + 34636833, t.2)) = (l.lookup f).getD 0 := by
+    intro l
+    induction l with
+    | nil => intro _; rfl
+    | cons a t ih =>
+      intro hl
+      have ha := hl a (List.mem_cons_self _ _)
+      have ht := ih fun x hx => hl x (List.mem_cons_of_mem _ hx)
+      obtain ⟨a1, a2⟩ := a
+      rw [List.map_cons, List.lookup_cons]
+      show (bif Nat.beq (codeL f + 34636833) (codeL a1 + 34636833) then a2 else find (codeL f + 34636833) (t.map fun t => (codeL t.1 + 34636833, t.2))) = _
+      rw [ht]
+      by_cases e : f = a1
+      · subst e; simp
+      · have e' : codeL f + 34636833 ≠ codeL a1 + 34636833 := fun c => e (codeL_inj h ha (by omega))
+        have e2 : Nat.beq (codeL f + 34636833) (codeL a1 + 34636833) = false := by
+          cases hb : Nat.beq (codeL f + 34636833) (codeL a1 + 34636833) with
+          | false => rfl
+          | true => exact absurd (Nat.eq_of_beq_eq_true hb) e'
+        rw [e2, beq_eq_false_iff_ne.2 e]; rfl
+  unfold raw
+  rw [codes_are k, key _ (small_ends k)]
+/-- the number of a step of at most one in each direction -/
+def stepC (q : Pl) : ℕ := ((q.1+1)*1024 + (q.2.1+1)*32 + (q.2.2+1)).toNat
+def starC (b : Bool) : List (ℤ × ℕ) := (star b).map fun t => (t.1, stepC t.2.1 * 32768 + stepC t.2.2)

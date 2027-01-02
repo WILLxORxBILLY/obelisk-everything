@@ -1,0 +1,19 @@
+../Observers.lean:131:48: error: unknown identifier 'finrank_span_singleton_le'
+../Observers.lean:101:120: error: unsolved goals
+u : Fin 9 → V
+sym : (Fin 10 → ℝ) →ₗ[ℝ] T4 :=
+  { toFun := fun x => !![x 0, x 1, x 2, x 3; x 1, x 4, x 5, x 6; x 2, x 5, x 7, x 8; x 3, x 6, x 8, x 9], map_add' := ⋯,
+    map_smul' := ⋯ }
+F : (Fin 10 → ℝ) →ₗ[ℝ] Fin 8 → ℝ :=
+  { toFun := fun x i => finds (sym x) (u i.succ) - finds (sym x) (u 0), map_add' := ⋯, map_smul' := ⋯ }
+symT : ∀ (x : Fin 10 → ℝ), (sym x)ᵀ = sym x
+hno : ∀ (S : T4), Sᵀ = S → (∀ (i : Fin 9), finds S (u i) = finds S (u 0)) → ∃ l, S = l • eta
+rk : Module.finrank ℝ ↥(LinearMap.range F) + Module.finrank ℝ ↥(LinearMap.ker F) = Module.finrank ℝ (Fin 10 → ℝ)
+r8 : Module.finrank ℝ ↥(LinearMap.range F) ≤ 8
+k1 : LinearMap.ker F ≤ Submodule.span ℝ {gen}
+⊢ False
+'Observers.comparison_is_trace_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observers.nine_fail' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Observers.lambda_is_one_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observers.einstein_with_lambda' depends on axioms: [propext, Classical.choice, Quot.sound]
+obs 1

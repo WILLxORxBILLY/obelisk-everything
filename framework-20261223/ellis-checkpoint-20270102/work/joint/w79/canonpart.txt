@@ -1,0 +1,45 @@
+def neg (p : P) : P := (-p.1, -p.2.1, -p.2.2)
+def ops : Array (P → P) := Id.run do
+  let perms : Array (P → P) := #[fun p => p, fun p => (p.2.1, p.1, p.2.2), fun p => (p.1, p.2.2, p.2.1), fun p => (p.2.2, p.2.1, p.1), fun p => (p.2.1, p.2.2, p.1), fun p => (p.2.2, p.1, p.2.1)]
+  let mut o : Array (P → P) := #[]; for a in [(1:Int),-1] do for b in [(1:Int),-1] do for c in [(1:Int),-1] do for q in perms do o := o.push fun p => let r := q p; (a*r.1, b*r.2.1, c*r.2.2)
+  return o
+/-- the even old step that brings p home -/
+def home (p : P) : P := let c := p.2.2.fdiv 3; let b := p.2.1.fdiv 3; let a := p.1.fdiv 3; let a := if (a+b+c) % 2 == 0 then a else a-1; (3*a, 3*b, 3*c)
+def lpt (a b : P) : Bool := lt a b
+def leL (a b : List P) : Bool := match a, b with | [], _ => true | _, [] => false | x :: r, y :: s => if x == y then leL r s else lt x y
+/-- the same for all turns, mirrors and even old steps: first the link or place, then the other -/
+def canon (f : List P) (x : List P) : List P := Id.run do
+  let mut best : List P := []; let so := fun (l : List P) => (l.toArray.qsort lt).toList
+  for o in ops do
+    let g := so (f.map o); let t := home g.head!; let k := (g.map (sub · t)) ++ so (x.map fun p => sub (o p) t); if best.isEmpty || !leL best k then best := k
+  return best
+def det3 (a b c : P) : Int := a.1*(b.2.1*c.2.2 - b.2.2*c.2.1) - a.2.1*(b.1*c.2.2 - b.2.2*c.1) + a.2.2*(b.1*c.2.1 - b.2.1*c.1)
+/-- twice the point, as parts of the corners of the old cell -/
+def parts (a : Array P) (p2 : P) : Array Int := let e1 := sub a[1]! a[0]!; let e2 := sub a[2]! a[0]!; let e3 := sub a[3]! a[0]!; let v := sub p2 (scale 2 a[0]!); let D := det3 e1 e2 e3; let s := if D < 0 then -1 else 1
+  let w1 := det3 v e2 e3; let w2 := det3 e1 v e3; let w3 := det3 e1 e2 v; #[s*(2*D - w1 - w2 - w3), s*w1, s*w2, s*w3]
+def olds (q : P) : List (Array P) := let o := fdiv3 q; (List.range 5).flatMap fun i => (List.range 5).flatMap fun j => (List.range 5).flatMap fun k => (cells (add o (Int.ofNat i - 2, Int.ofNat j - 2, Int.ofNat k - 2))).map fun c => c.map (scale 3 ·)
+def edges (c : List P) : List L := (c.flatMap fun a => (c.filter fun b => lt a b).map fun b => (a, b))
+def isOld (l : L) : Bool := let d := sub l.2 l.1; let n := dot d d; n == 9 || (n == 18 && even l.1)
+/-- all old links at an old place -/
+def atPlace (v : P) : List L := ((List.range 27).map fun n => (Int.ofNat (n/9) - 1, Int.ofNat (n/3%3) - 1, Int.ofNat (n%3) - 1)).filterMap fun (d : P) => let l := link v (add v (scale 3 d)); if isOld l then some l else none
+def dedup {A : Type} [BEq A] (l : List A) : List A := l.foldl (fun m x => if m.contains x then m else m ++ [x]) []
+def holds (f : L) : List (Array P) := (olds f.1).filter fun c => (parts c (scale 2 f.1)).all (· ≥ 0) && (parts c (scale 2 f.2)).all (· ≥ 0)
+def carrier (f : L) : List P := match holds f with | c :: _ => ((parts c (add f.1 f.2)).zip c).toList.filterMap fun (w, v) => if w > 0 then some v else none | [] => []
+def data (what : Nat) (f : L) : List L :=
+  let c := carrier f; let d0 := fun (_ : Unit) => edges c; let d1 := fun (_ : Unit) => dedup ((holds f).flatMap fun c => edges c.toList); let d2 := fun (_ : Unit) => dedup (c.flatMap atPlace)
+  let d9 := fun (_ : Unit) => let ec := edges c; dedup (d0 () ++ (olds f.1).flatMap fun x => let ex := edges x.toList; if ec.any ex.contains then ex else [])
+  -- 1000 and three figures: what a new length in an old link, in an old face, in an old cell goes by
+  if what ≥ 100 then (let t := if c.length == 2 then what/100%10 else if c.length == 3 then what/10%10 else what%10; if t == 0 then d0 () else if t == 1 then d1 () else if t == 2 then d2 () else d9 ()) else
+  match what with
+  | 0 => d0 () | 1 => d1 () | 2 => d2 ()
+  | 3 => dedup ((olds f.1).flatMap fun c => if (parts c (scale 2 f.1)).all (· ≥ 0) || (parts c (scale 2 f.2)).all (· ≥ 0) then edges c.toList else [])
+  | 4 => if c.length == 2 then d0 () else d1 ()
+  | 5 => if c.length == 2 then d2 () else d0 ()
+  | 6 => if c.length == 2 then d2 () else d1 ()
+  -- 7: as in run 77: f lies in an old cell, or in one that has an old link in common with a place at most one step from f
+  | 7 => let near := fun (e : L) => let t := fdiv3 (sub e.2 e.1); [0,1,2,3].any fun i => let s := add e.1 (scale i t); let n1 := fun (p : P) => let q := sub p s; max q.1.natAbs (max q.2.1.natAbs q.2.2.natAbs) ≤ 1; n1 f.1 && n1 f.2
+      let all := dedup ((olds f.1).flatMap fun c => edges c.toList); let es := all.filter fun e => [0,1,2,3].any fun i => let s := add e.1 (scale i (fdiv3 (sub e.2 e.1))); let n1 := fun (p : P) => let q := sub p s; (max q.1.natAbs (max q.2.1.natAbs q.2.2.natAbs)) ≤ 1; n1 f.1 && n1 f.2
+      let _ := near; dedup (d0 () ++ (olds f.1).flatMap fun c => let ec := edges c.toList; if ec.any es.contains then ec else [])
+  -- 8: the lengths of all old cells that touch the smallest thing of f. 9: those of all cells round an old link that f's smallest thing has
+  | 8 => dedup ((olds f.1).flatMap fun x => if c.any x.contains then edges x.toList else [])
+  | _ => let ec := edges c; dedup (d0 () ++ (olds f.1).flatMap fun x => let ex := edges x.toList; if ec.any ex.contains then ex else [])

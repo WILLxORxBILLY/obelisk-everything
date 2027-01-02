@@ -1,0 +1,40 @@
+# E3b. What a firing hides. The six ordered pairs of one pair that fire. The trace does not say who made it, to any comparison.
+# Keep one maker and nothing is lost.
+model OnePair {
+  port [a, b]
+  compare = [[0, 1], [1, 0]]
+}
+q0 = other(a, a)
+c = other(a, b)
+t1 = produce(a, b)
+t2 = produce(b, a)
+t3 = produce(a, c)
+t4 = produce(c, a)
+t5 = produce(b, c)
+t6 = produce(c, b)
+case first = [a, b, a, c, b, c]
+case second = [b, a, c, a, c, b]
+case trace = [t1, t2, t3, t4, t5, t6]
+read fa = compare(a, first)
+read fb = compare(b, first)
+read sa = compare(a, second)
+read sb = compare(b, second)
+read ta = compare(a, trace)
+read tb = compare(b, trace)
+read tc = compare(c, trace)
+refute covers([ta, tb, tc], fa)
+refute covers([ta, tb, tc], fb)
+refute covers([ta, tb, tc], sa)
+prove covers([ta, tb, fa, fb], sa)
+prove covers([ta, tb, fa, fb], sb)
+# the trace is the act that turns one maker into the other
+x1 = other(turn(t1, a), b)
+x2 = other(turn(t3, a), c)
+x3 = other(turn(t5, b), c)
+read z1 = x1
+read z2 = x2
+read z3 = x3
+read zero = q0
+prove force(zero, 0, z1, 0)
+prove force(zero, 0, z2, 0)
+prove force(zero, 0, z3, 0)

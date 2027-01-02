@@ -1,0 +1,5 @@
+457a458,461
+>       if args.length > 10 then   -- a wave of this length (in tenths of a link), direction by chance
+>         let mut n := 9.0; let mut u : Array Float := #[]
+>         while n > 1 || n < 0.01 do { u := #[]; for _ in [0:3] do { s := next s; u := u.push (2 * toF s - 1) }; n := u.foldl (fun (a x : Float) => a + x*x) (0 : Float) }
+>         th := u.map (· * (2.0*pi / (args[10]!.toNat!.toFloat / 10)) / Float.sqrt n)

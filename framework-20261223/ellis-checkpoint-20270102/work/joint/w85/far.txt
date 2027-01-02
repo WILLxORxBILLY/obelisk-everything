@@ -1,0 +1,58 @@
+/-- a way of just n start links from one point to another -/
+inductive Walk (μ : I → X → ZMod 2) : ℕ → X → X → Prop | nil (a) : Walk μ 0 a a | step {n a b c} : (∃ i, μ i = pt a + pt b) → Walk μ n b c → Walk μ (n + 1) a c
+theorem Walk.join {μ : I → X → ZMod 2} {n m : ℕ} {a c e : X} (h : Walk μ n a c) (g : Walk μ m c e) : Walk μ (n + m) a e := by
+  induction h with
+  | nil a => simpa using g
+  | @step n a b c l _ ih => have := Walk.step l (ih g); rwa [show n + m + 1 = n + 1 + m by omega] at this
+theorem Walk.turn {μ : I → X → ZMod 2} {n : ℕ} {a c : X} (h : Walk μ n a c) : Walk μ n c a := by
+  induction h with
+  | nil a => exact .nil a
+  | @step n a b c l _ ih => obtain ⟨i, hi⟩ := l; exact ih.join (.step ⟨i, by rw [hi, add_comm]⟩ (.nil a))
+/-- each thing comes with a way from its one end to the other, of as many start links as it has start things behind it -/
+theorem ends_and_way (μ : I → X → ZMod 2) (start : ∀ i, ∃ a c, a ≠ c ∧ μ i = pt a + pt c) (n : ℕ) (v : X → ZMod 2) (x : Th I) (h : x ∈ T μ (fun v w => decide (common v w = 1)) n v) : ∃ a c, a ≠ c ∧ mean μ x = pt a + pt c ∧ Walk μ (size x) a c := by
+  induction x generalizing n v with
+  | leaf i => obtain ⟨a, c, ac, e⟩ := start i; exact ⟨a, c, ac, e, .step ⟨i, e⟩ (.nil c)⟩
+  | act p q hp hq =>
+    cases n with
+    | zero => obtain ⟨m, _, e⟩ := mem_image.1 h; cases e
+    | succ n =>
+      have m := (act_mem μ _).1 h
+      obtain ⟨a, c, ac, ep, wp⟩ := hp n _ m.2.2.1; obtain ⟨d, e, de, eq, wq⟩ := hq n _ m.2.2.2
+      have o : common (mean μ p) (mean μ q) = 1 := by simpa using m.2.1
+      have dbl : ∀ z : X, pt z + pt z = 0 := fun z => by funext y; simp only [Pi.add_apply, Pi.zero_apply]; generalize pt z y = r; revert r; decide
+      rw [ep, eq, common_add_left, common_add_right, common_add_right, common_pt, common_pt, common_pt, common_pt] at o
+      simp only [mean, size]; rw [ep, eq]
+      by_cases h1 : a = d
+      · subst h1
+        by_cases h4 : c = e
+        · subst h4; simp [de, ac.symm] at o
+        · exact ⟨c, e, h4, by rw [show pt a + pt c + (pt a + pt e) = (pt a + pt a) + (pt c + pt e) by abel, dbl, zero_add], wp.turn.join wq⟩
+      · by_cases h2 : a = e
+        · subst h2
+          by_cases h3 : c = d
+          · subst h3; simp [h1, ac.symm] at o
+          · exact ⟨c, d, h3, by rw [show pt a + pt c + (pt d + pt a) = (pt a + pt a) + (pt c + pt d) by abel, dbl, zero_add], wp.turn.join wq.turn⟩
+        · by_cases h3 : c = d
+          · subst h3; exact ⟨a, e, h2, by rw [show pt a + pt c + (pt c + pt e) = (pt c + pt c) + (pt a + pt e) by abel, dbl, zero_add], wp.join wq⟩
+          · by_cases h4 : c = e
+            · subst h4; exact ⟨a, d, h1, by rw [show pt a + pt c + (pt d + pt c) = (pt c + pt c) + (pt a + pt d) by abel, dbl, zero_add], wp.join wq.turn⟩
+            · simp [h1, h2, h3, h4] at o
+/-- **7. Far is a number of acts.** A thing that joins the points a and c, made by any acts in any order, has a way of start links from a to c with one link more than it has acts behind it. So no fewer acts than the distance less one can join them. (A thing with s start things behind it has s - 1 acts behind it.) -/
+theorem far (μ : I → X → ZMod 2) (start : ∀ i, ∃ a c, a ≠ c ∧ μ i = pt a + pt c) (n : ℕ) (v : X → ZMod 2) (x : Th I) (h : x ∈ T μ (fun v w => decide (common v w = 1)) n v) (a c : X) (ac : a ≠ c) (e : mean μ x = pt a + pt c) : Walk μ (size x) a c := by
+  obtain ⟨a', c', _, e', w⟩ := ends_and_way μ start n v x h
+  have k : ∀ z, (if a = z then (1 : ZMod 2) else 0) + (if c = z then 1 else 0) = (if a' = z then 1 else 0) + (if c' = z then 1 else 0) := fun z => by
+    have := congrArg (fun f => common f (pt z)) (e.symm.trans e'); simpa only [common_add_left, common_pt] using this
+  have ka := k a; have kc := k c
+  rw [if_pos rfl, if_neg ac.symm, add_zero] at ka; rw [if_pos rfl, if_neg ac, zero_add] at kc
+  by_cases h1 : a' = a
+  · subst h1; rw [if_neg ac, zero_add] at kc
+    by_cases h2 : c' = c
+    · subst h2; exact w
+    · rw [if_neg h2] at kc; exact absurd kc (by decide)
+  · rw [if_neg h1, zero_add] at ka
+    by_cases h2 : c' = a
+    · subst h2; rw [if_neg ac, add_zero] at kc
+      by_cases h3 : a' = c
+      · subst h3; exact w.turn
+      · rw [if_neg h3] at kc; exact absurd kc (by decide)
+    · rw [if_neg h2] at ka; exact absurd ka (by decide)

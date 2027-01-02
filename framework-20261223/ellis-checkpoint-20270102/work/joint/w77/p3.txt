@@ -1,0 +1,64 @@
+  let (_, rows1) := build (before_ ++ cut) 0 (fun l => match kind l with | 0 => 2 | 1 => 0 | _ => 1) isRow fineAt (fun l => normIn (raw l)) (fun _ => ((0,0),(0,0))) 8 (pushes 2)
+  -- the gaps of a plain net with side a: for each of the 12 links a list (number in L, step, number)
+  let gapsOf := fun (a : Int) (L : Array (Array Int)) => Id.run do
+    let tets : Array (Array P) := (([#[0,0,0], #[a,0,0]] : List P).flatMap fun o => fiveCells o (a/6)).toArray.map fun (p, q, r, s) => #[p, q, r, s]
+    let pr : Array (Nat × Nat) := #[(0,1),(0,2),(0,3),(1,2),(1,3),(2,3)]
+    let kk := fun (u v : P) => let u : V := at_ u 0; let v : V := at_ v 0; let (u, v) := if first u v then (u, v) else (v, u); ((#[(u[0]!/a + u[1]!/a + u[2]!/a) % 2] : Array Int) ++ subV v u, u)
+    let mut cl : Array (Array Int) := #[]; let mut G : Array (Nat × Nat × V × Float) := #[]
+    for t in tets do for (i, j) in pr do let (x, _) := kk t[i]! t[j]!; if !cl.contains x then cl := cl.push x
+    for t in tets do
+      let id := pr.map fun (i, j) => kk t[i]! t[j]!; let s2 := pr.map fun (i, j) => Float.ofInt (len2 t[i]! t[j]!)
+      for e in [0:6] do let (x, u) := id[e]!; for f in [0:6] do let (y, v) := id[f]!; G := G.push ((cl.findIdx? (· == x)).getD 99, (L.findIdx? (· == y)).getD 999, subV v u, - dAngle s2 e f)
+    return (cl, G)
+  let (clF, GF) := gapsOf a2 L2; let (clC, GC) := gapsOf 18 L3
+  let ofWave := fun (G : Array (Nat × Nat × V × Float)) (q : Array Float) (v : Array C) => Id.run do
+    let mut r : Array C := Array.mkArray 12 (0,0)
+    for (e, y, d, x) in G do let z := cm v[y]! (ex (dotk q d)); r := r.modify e fun t => (t.1 + x*z.1, t.2 + x*z.2)
+    return r
+  let gF := md.map fun (q, _, v) => ofWave GF q v; let gC := cw.map fun (q, _, v) => ofWave GC q v
+  -- the 27 even places of the fine net in the piece that repeats
+  let mut xs : Array V := #[]
+  for i in [0:6] do for j in [0:3] do for l in [0:3] do if (i+j+l) % 2 == 0 then xs := xs.push (home #[a2*Int.ofNat i, a2*Int.ofNat j, a2*Int.ofNat l, 0]).1
+  -- what is read after the cut: 27 x 12 gaps at the moment 2, and as many one tick later. One row for each, one column for each fine wave
+  let nr := 2*27*12; let mut E : Array (Array C) := #[]; let mut pos : Array Float := #[]
+  for t in [0:2] do for x in xs do for e in [0:12] do
+    let y := clF[e]!; let s : V := if y[0]! == 1 then #[x[0]! + a2, x[1]!, x[2]!, 0] else x
+    E := E.push (norm (md.mapIdx fun m (q, th, _) => cm (gF[m]!)[e]! (ex (dotk q s + th * t.toFloat))))
+    for i in [0:3] do pos := pos.push ((Float.ofInt s[i]! + Float.ofInt (y[i+1]! : Int) / 2) / 18)
+  let mut old : Array C := #[]   -- 24 x 8: the 12 coarse gaps at the moment 0 and one tick before
+  for t in [0:2] do for e in [0:12] do
+    let y := clC[e]!; let s : V := if y[0]! == 1 then #[18, 0, 0, 0] else #[0, 0, 0, 0]
+    old := old ++ normIn (cw.mapIdx fun m (q, th, _) => cm (gC[m]!)[e]! (ex (dotk q s - th * t.toFloat)))
+    for i in [0:3] do pos := pos.push ((Float.ofInt s[i]! + Float.ofInt (y[i+1]! : Int) / 2) / 18)
+  pos := pos ++ sgc
+  -- columns made upright to each other: E = Q R. The conditions are turned round with it
+  let col := fun (X : Array (Array C)) (m : Nat) => X.map (·[m]!)
+  let dotC := fun (a b : Array C) => Id.run do { let mut x := 0.0; let mut y := 0.0; for i in [0:a.size] do { let (p, q) := a[i]!; let (r, s) := b[i]!; x := x + p*r + q*s; y := y + p*s - q*r }; return ((x, y) : C) }   -- conj a . b
+  let axpy := fun (a : Array C) (z : C) (b : Array C) => Id.run do { let mut a := a; for i in [0:a.size] do { let (r, s) := b[i]!; a := a.modify i fun t => (t.1 - (z.1*r - z.2*s), t.2 - (z.1*s + z.2*r)) }; return a }   -- a - z b
+  let scal := fun (a : Array C) (x : Float) => a.map fun z => ((z.1*x, z.2*x) : C)
+  let nC := rows1.size; let mut Qs : Array (Array C) := #[]; let mut Ms : Array (Array C) := #[]   -- Ms: columns of the turned conditions
+  for m in [0:nm] do
+    let mut v := col E m; let mut c : Array C := rows1.map fun (x, y, _, _) => (x.get! m, y.get! m)
+    for _ in [0:2] do for j in [0:Qs.size] do let z := dotC Qs[j]! v; v := axpy v z Qs[j]!; c := axpy c z Ms[j]!
+    let n := 1 / Float.sqrt (dotC v v).1; Qs := Qs.push (scal v n); Ms := Ms.push (scal c n)
+  -- the conditions as rows, conjugate; made upright, the greatest first
+  let mut rs : Array (Array C) := (Array.range nC).map fun r => Ms.map fun c => cc c[r]!
+  let mut fs : Array (Array C) := rows1.map fun (x, y, _, _) => (Array.range 8).map fun j => ((-(x.get! (nm+j)), -(y.get! (nm+j))) : C)
+  let mut done : Array Bool := Array.mkArray nC false; let mut U : Array (Array C) := #[]; let mut y0 : Array (Array C) := Array.mkArray 8 (Array.mkArray nm (0,0)); let mut last := 0.0
+  for _ in [0:nC] do
+    let mut m := 0.0; let mut p := 0; for r in [0:nC] do if !done[r]! then { let s := (dotC rs[r]! rs[r]!).1; if s > m then m := s; p := r }
+    if Float.sqrt m < eps then last := Float.sqrt m; break
+    let n := 1 / Float.sqrt m; let u := scal rs[p]! n; let f := scal fs[p]! n; done := done.set! p true; U := U.push u
+    for j in [0:8] do y0 := y0.modify j fun y => axpy y (-(f[j]!).1, -(f[j]!).2) u
+    for r in [0:nC] do if !done[r]! then
+      for _ in [0:2] do let z := dotC u rs[r]!; rs := rs.modify r fun v => axpy v z u; fs := fs.modify r fun v => axpy v (cc z) f
+  let mut miss := 0.0; for r in [0:nC] do if !done[r]! then miss := max miss (Float.sqrt (dotC fs[r]! fs[r]!).1)
+  -- what is left open: all that is upright to the conditions
+  let mut Pj : Array (Array C) := (Array.range nm).map fun m => U.foldl (fun v u => axpy v (cc u[m]!) u) ((Array.range nm).map fun i => if i == m then (1,0) else (0,0))
+  let mut Ks : Array (Array C) := #[]; let mut dn : Array Bool := Array.mkArray nm false
+  for _ in [0:nm - U.size] do
+    let mut m := 0.0; let mut p := 0; for r in [0:nm] do if !dn[r]! then { let s := (dotC Pj[r]! Pj[r]!).1; if s > m then m := s; p := r }
+    let u := scal Pj[p]! (1 / Float.sqrt m); dn := dn.set! p true; Ks := Ks.push u
+    for r in [0:nm] do if !dn[r]! then for _ in [0:2] do let z := dotC u Pj[r]!; Pj := Pj.modify r fun v => axpy v z u
+  let toRead := fun (y : Array C) => Id.run do { let mut g : Array C := Array.mkArray nr (0,0); for m in [0:nm] do { g := axpy g (-(y[m]!).1, -(y[m]!).2) Qs[m]! }; return g }
+  return ((y0.map toRead).foldl (· ++ ·) #[], (Ks.map toRead).foldl (· ++ ·) #[], old, pos, U.size, max miss last)

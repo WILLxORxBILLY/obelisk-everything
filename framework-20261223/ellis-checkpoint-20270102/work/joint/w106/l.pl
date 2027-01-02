@@ -1,0 +1,2 @@
+s/    rw \[map_add, LinearMap\.add_apply, map_add, LinearMap\.add_apply, self, sym v t', h, h', zero_add\] at k\n/    simp only [map_add, LinearMap.add_apply, self, sym v t', h, h', zero_add] at k\n/ or die 1;
+s/simp only \[add_mul, mul_sub, one_mul, mul_one, smul_mul_assoc, mul_smul_comm, smul_smul\]; abel/simp only [add_mul, mul_sub, one_mul, mul_one, smul_mul_assoc, mul_smul_comm, smul_add]; module/ or die 2;

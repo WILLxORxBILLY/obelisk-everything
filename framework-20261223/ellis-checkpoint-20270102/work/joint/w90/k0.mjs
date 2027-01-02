@@ -1,0 +1,11 @@
+// Are there only two kinds of start? All linked nets of up to 8 items. Node, whole numbers, no chance.
+// three sides: among all that is made there are three things that are all other to one, silent to each other, and told apart.
+// links: each item can be written as a pair of points, so that two items are other just when they have one point in common.
+const par = x => { let c = 0; while (x) { c ^= 1; x &= x - 1 } return c };
+const made = A => { const n = A.length, seen = new Set(), q = []; for (let i = 0; i < n; i++) { seen.add(1 << i); q.push(1 << i) } while (q.length) { const x = q.pop(); for (let i = 0; i < n; i++) if (par(x & A[i])) { const y = x ^ 1 << i; if (!seen.has(y)) { seen.add(y); q.push(y) } } } return [...seen] };   // acts by start things reach all that is made
+const row = (A, x) => { let r = 0; for (let i = 0; x >> i; i++) if (x >> i & 1) r ^= A[i]; return r };
+const three = A => { const M = [...new Map(made(A).map(x => [row(A, x), x])).values()], R = new Map(M.map(x => [x, row(A, x)])); { const Y = M.filter(y => par(y & A[0])); for (let i = 0; i < Y.length; i++) { const Z = Y.slice(i + 1).filter(y => !par(y & R.get(Y[i]))); for (let j = 0; j < Z.length; j++) for (let k = j + 1; k < Z.length; k++) if (!par(Z[k] & R.get(Z[j]))) return true } } return false };   // all made things are alike, so one x is enough (run 69, all_alike)
+const links = A => { const n = A.length, order = [0]; while (order.length < n) order.push([...Array(n).keys()].find(i => !order.includes(i) && order.some(j => A[i] >> j & 1))); const P = Array(n); P[0] = [0, 1]; return goFrom(A, order, P) };
+function goFrom(A, order, P) { const n = A.length, go = (t, used) => { if (t === n) return true; const i = order[t]; for (let a = 0; a < used; a++) for (let b = a + 1; b <= used; b++) { let ok = true; for (let s = 0; s < t && ok; s++) { const [c, d] = P[order[s]], k = (a === c || a === d) + (b === c || b === d); ok = (k === 1) === !!(A[i] >> order[s] & 1) } if (ok) { P[i] = [a, b]; if (go(t + 1, Math.max(used, b + 1))) return true } } return false }; return go(1, 2) }
+
+export { par, made, row, links };

@@ -1,0 +1,18 @@
+# U2. The box with four edges alike. Its four edges, one after the other, go from p over a, b and c back to p itself. The places a, b, c are other places.
+# Each of the four edges joins two that are other: no edge is a tick. Only all four together join a place to itself.
+model Ring {
+  port [p, a, b, c]
+  compare = [[0,1,0,1], [1,0,1,0], [0,1,0,1], [1,0,1,0]]
+}
+case ring = [p, a, b, c]
+read even = [0, 1, 0, 1]
+read odd = [1, 0, 1, 0]
+read none = [0, 0, 0, 0]
+read d1 = other(compare(p, ring), even)
+read d2 = other(compare(a, ring), odd)
+read d3 = other(compare(b, ring), even)
+read d4 = other(compare(c, ring), odd)
+prove force(none, 0, d1, 0)
+prove force(none, 0, d2, 0)
+prove force(none, 0, d3, 0)
+prove force(none, 0, d4, 0)

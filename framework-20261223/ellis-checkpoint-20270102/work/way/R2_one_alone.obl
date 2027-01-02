@@ -1,0 +1,15 @@
+# R2. The same link and ring, and one spare item s0 next to b, c and the whole ring. c turned by s0 lets go of b, but of the whole ring too.
+model Space {
+  port [b, c, r, s, t, u, s0]
+  compare = [[0,1,1,1,1,1,1], [1,0,1,1,1,1,1], [1,1,0,1,0,1,1], [1,1,1,0,1,0,1], [1,1,0,1,0,1,1], [1,1,1,0,1,0,1], [1,1,1,1,1,1,0]]
+}
+case ring = [r, s, t, u]
+case end = [b]
+read none4 = [0, 0, 0, 0]
+read none1 = [0]
+read before = compare(c, ring)
+read after = compare(turn(s0, c), ring)
+read link = compare(turn(s0, c), end)
+refute force(none4, 0, before, 0)
+prove force(none4, 0, after, 0)
+prove force(none1, 0, link, 0)

@@ -1,0 +1,22 @@
+sub must { my ($ok, $n) = @_; die "no match $n in $ARGV\n" unless $ok }
+if ($ARGV =~ /keep\/README/) {
+  must(s/\| So whoever is sure of anything has an i \| \[Lean: `sure_has_one`\] \|/| So whoever is sure of a made thing has an i | [Lean: `sure_has_one`] |\n| Whoever is sure only of agreements can take one on for nothing, unless nothing more can be asked | [Lean: `can_take_one`; Program] |/, 1);
+  must(s/## 2\. Whoever is sure of anything has one\n\nBy run 94 all that is sure is spanned by made things that are silent to each other\. So if anything at all is sure, something odd is, J\./## 2. Whoever is sure of a made thing has one\n\nBy run 94 all that is sure is spanned by made things that are silent to each other. For one who reaches all of them, if anything at all is sure, something odd is, J./, 2);
+  must(s/(For one who is sure of something, J is the i\.\n\n)/$1**And one who is sure only of agreements?** Such a one knows that two things agree, and neither of the two. An agreement is even, and the first version of this report passed over that case. (Found by the Pusey session.) There are two outcomes, and no third. [Lean: `can_take_one`]\n\n- Something odd is silent to all that is sure. Then it can be taken on, as an i, and nothing is given up.\n- Or nothing more can be asked. Any question that is left would cost something that is sure. Then there is no i for this one.\n\n**Counted,** over every such set of agreements. In the worlds of 36 and of 63 kinds the second never comes. In the world of 120 kinds it comes just when four agreements are sure, which is all that fits, in 270 ways. [Program: `agreements.log`] That is the world whose quantum theory needs only real numbers. So the one without an i is the one who is sure of all there is to be sure of, in a real world. [Mine]\n\n/, 3);
+  must(s/- \*\*The chain:\*\* step 62 has the first line of the answer\. Step 68: in some starts a kept item is forced\./- **The chain:** step 62 has the first line of the answer. Step 68: in some starts a kept item is forced.\n- **The algorithm session** had the first line too, earlier on the same day, on its own chart: an odd silent charge is an i (M17), and what is silent to an odd grade h has h as its i (M18). (`algorithm-20261223\/joint-closure\/LEDGER.md`; told to me by the framework session.)/, 4);
+  must(s/- \*\*The Pusey session:\*\* the third case, a name that a record fixes\./- **The Pusey session:** the third case, a name that a record fixes; the gap in section 2; and, at the same time as I and with a far wider count (2,107 choices of world and kept thing), that one who keeps a thing sees the quantum theory with an i, whatever kind the world is of./, 5);
+  must(s/whoever is sure has an i; that nobody who keeps it can tell;/whoever is sure of a made thing has an i, and the one exception for agreements; that nobody who keeps it can tell;/, 6);
+  must(s/`Keep\.lean`: 8 main theorems/`Keep.lean`: 9 main theorems/, 7);
+  must(s/(\| `own\.mjs`, `own\.log` \| Section 4 \|\n)/$1| `agreements.mjs`, `agreements.log` | Section 2 |\n/, 8);
+} elsif ($ARGV =~ /keep\/replay/) {
+  must(s/for f in keep own;/for f in keep own agreements;/g, 9);
+} elsif ($ARGV =~ /attacks\/replay/) {
+  must(s/Runs the five programs/Runs the six programs/, 10); must(s/carried rounds450;/carried rounds450 energy;/g, 11);
+} elsif ($ARGV =~ /attacks\/README/) {
+  must(s/(\| `rounds450\.mjs` .*\n)/$1| `energy.mjs` | the lead on step 458 that all things act in each round, so that each round is 1 + A | That is a turn only if each two start things are other. Else the greatest energy wins: in the least world with records the smallest part stands to the biggest as 2 in 100,000,000,000 after 20 rounds. If a thing is left alone n times for each time that it is acted on, it goes to a turn for every A as n grows. Why n should be big is not shown |\n/, 12);
+  must(s/runs all five and/runs all six and/, 13);
+} elsif ($ARGV =~ /SHARED/) {
+  must(s/so to whoever is sure of anything \(`sure_has_one`\)\./so to whoever is sure of a made thing (`sure_has_one`). Who is sure only of agreements can take one on for nothing, unless nothing more can be asked (`can_take_one`; a gap found by the Pusey session). The first line was had earlier by the algorithm session too (M17, M18)./, 14);
+} else {
+  must(s/So whoever is sure of anything has an i, and can not tell/So whoever is sure of a made thing has an i, and can not tell/, 15);
+}

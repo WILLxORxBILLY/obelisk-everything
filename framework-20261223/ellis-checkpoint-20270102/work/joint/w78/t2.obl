@@ -1,0 +1,9 @@
+model M {
+  port [s, t, a, b]
+  compare = [[0,1,1,1],[1,0,1,1],[1,1,0,1],[1,1,1,0]]
+}
+case all = [s, t, a, b]
+case all2 = [s, t]
+read p = other(compare(turn(s, a), [t, s]), compare(turn(s, a), [b, a]))
+read z = [0, 0]
+prove force(z, 0, p, 0)

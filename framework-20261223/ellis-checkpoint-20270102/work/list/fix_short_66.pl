@@ -1,0 +1,4 @@
+# Turns SHORT.md (eaa071ca) into the next one: perl -0pi fix_short_66.pl SHORT.md
+s{thirty-second to seventy-fifth runs}{thirty-second to seventy-sixth runs};
+s{So it follows from two demands: a cut brings as little as the law allows, and one charges only for what can be read \(H-read\)\. \*\*The question to force now is: does H-read follow from "exists without happening", or is it a demand of its own\?\*\*}{So it follows from: a cut brings as little as the law allows, news adds to news, and what is settled here does not go by what is told far away (H-near, 76). The last follows from the speed limit of the register if new lengths are settled by acts, and the least gap meets it nearly, not strictly. **The question to force now is: is there a rule that is near strictly and meets the law?**};
+s{\| \| \| 75 \| `closure/least-gap/README\.md` \|\n}{| | | 75 | `closure/least-gap/README.md` |\n| | | 76 | `closure/near/README.md` |\n};

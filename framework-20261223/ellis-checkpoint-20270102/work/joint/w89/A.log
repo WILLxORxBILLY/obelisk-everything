@@ -1,0 +1,45 @@
+import took 69.9s
+A.lean:21:21: error: unsolved goals
+case start.made
+S : Type u_1
+V : Type u_2
+inst✝¹ : AddCommGroup V
+inst✝ : Module (ZMod 2) V
+B : V →ₗ[ZMod 2] V →ₗ[ZMod 2] ZMod 2
+m : S → V
+s : S
+u v : Thing S
+hu : (∀ t ∈ behind u, (B (m s)) (m t) = 0) → (B (mean B m (Thing.start s))) (mean B m u) = 0
+hv : (∀ t ∈ behind v, (B (m s)) (m t) = 0) → (B (mean B m (Thing.start s))) (mean B m v) = 0
+hs : ∀ t ∈ behind (u.made v), (B (m s)) (m t) = 0
+⊢ (B (m s)) (mean B m u) + (B (mean B m v)) (mean B m u) • (B (m s)) (mean B m v) = 0
+A.lean:32:75: error: unsolved goals
+case refine_1
+G : Type u_1
+inst✝² : AddCommGroup G
+inst✝¹ : Fintype G
+inst✝ : DecidableEq G
+p q : Finset G
+x : G
+x✝ : x ∈ p
+a : G
+ha : a ∈ filter (fun i => x - i ∈ q) univ
+⊢ x - a ∈ q
+cumulative profiling times:
+	attribute application 0.0887ms
+	compilation 22.7ms
+	elaboration 90.1ms
+	fix level params 0.891ms
+	import 69.9s
+	initialization 24.3ms
+	instantiate metavars 0.737ms
+	interpretation 528ms
+	linting 7.09ms
+	parsing 6.8ms
+	process pre-definitions 11.5ms
+	share common exprs 3.16ms
+	simp 86.7ms
+	tactic execution 80.9ms
+	type checking 74.8ms
+	typeclass inference 1.26s
+exit 1

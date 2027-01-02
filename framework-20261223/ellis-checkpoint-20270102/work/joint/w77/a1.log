@@ -1,0 +1,21 @@
+A1.lean:45:3279: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+Use `set_option maxHeartbeats <num>` to set the limit.
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+A1.lean:47:29: error: function expected at
+  lit
+term has type
+  ?m.4936753
+cumulative profiling times:
+	attribute application 0.0114ms
+	compilation 0.431ms
+	elaboration 4.49ms
+	fix level params 0.0157ms
+	instantiate metavars 0.00903ms
+	interpretation 0.0181ms
+	linting 3.93ms
+	parsing 0.286ms
+	process pre-definitions 0.0676ms
+	share common exprs 0.0311ms
+	tactic execution 1.37ms
+	type checking 16.5ms
+	typeclass inference 4.69ms

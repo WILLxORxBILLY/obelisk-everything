@@ -1,0 +1,43 @@
+# G3. All four witnesses share one meaning (the first). Four facts that can be held together: one inside each place, one across, one of all four.
+# The shared meaning acts and leaves the three ties alone: it is the kept item, the i of step 62. But it undoes the fact of all four.
+# So the i and the last piece of the frame cannot be held together. Two whole ties leave no such act at all.
+model Places {
+  port [i1, i2, j1, j2, k1, k2, l1, l2]
+  compare = [[0, 1, 0, 0, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 0, 0, 1, 0]]
+}
+i3 = other(i1, i2)
+here = other(i1, j1)
+there = other(k1, l1)
+across = other(i1, k1)
+four = other(other(i2, j2), other(k2, l2))
+case facts = [here, there, across, four]
+read h = compare(here, facts)
+read t = compare(there, facts)
+read x = compare(across, facts)
+read f = compare(four, facts)
+read none = [0, 0, 0, 0]
+prove force(none, 0, h, 0)
+prove force(none, 0, t, 0)
+prove force(none, 0, x, 0)
+prove force(none, 0, f, 0)
+# the shared meaning is silent to the three ties and other to the fact of all four; the other two meanings of the witness undo a tie
+read s1 = compare(i1, facts)
+read s2 = compare(i2, facts)
+read s3 = compare(i3, facts)
+read last = [0, 0, 0, 1]
+prove force(last, 0, s1, 0)
+prove force(last, 1, s1, 1)
+prove force(last, 0, s2, "free")
+prove force(last, 0, s3, "free")
+# two whole ties across: no act of a witness is silent to them
+a1 = other(i1, k1)
+a2 = other(i2, k2)
+b1 = other(j1, l1)
+b2 = other(j2, l2)
+case ties = [a1, a2, b1, b2]
+read u1 = compare(i1, ties)
+read u2 = compare(i2, ties)
+read u3 = compare(i3, ties)
+refute force(none, 0, u1, 0)
+refute force(none, 0, u2, 0)
+refute force(none, 0, u3, 0)

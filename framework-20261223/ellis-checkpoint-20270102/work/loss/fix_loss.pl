@@ -1,0 +1,3 @@
+# Turns LOSS.md (0c694568) into the next one: perl -0pi fix_loss.pl LOSS.md
+s{Nothing in the repository was changed\.\n}{Nothing in the repository was changed. Corrected the same day, after a review: answer 1.\n};
+s{(does not fit\.) It does fit\. (What is kept does not change, and so by itself it has no time \(`CLOCK\.md`\)\.) Only a clock asks for more acts\.}{$1 With decision 2 it does fit. $2 **With decision 3 it does not.** By that decision, what is ready fires. Past the end two kept things can be other and so be ready, and the rule has no act for them. That is the price of line 4 in `PRICE.md`: elsewhere it slows a pair, and here it stops it.};

@@ -1,0 +1,13 @@
+/-- fractions -/
+structure Rat where
+  num : Int
+  den : Nat
+deriving BEq, Inhabited
+def mkRat (n : Int) (d : Nat) : Rat := let g := Nat.gcd n.natAbs d; if g == 0 then ⟨0, 1⟩ else ⟨n / (g : Int), d / g⟩
+instance : Coe Int Rat := ⟨fun n => ⟨n, 1⟩⟩
+instance (n : Nat) : OfNat Rat n := ⟨⟨n, 1⟩⟩
+instance : Inhabited Rat := ⟨0⟩
+instance : Add Rat := ⟨fun a b => mkRat (a.num * b.den + b.num * a.den) (a.den * b.den)⟩
+instance : Sub Rat := ⟨fun a b => mkRat (a.num * b.den - b.num * a.den) (a.den * b.den)⟩
+instance : Mul Rat := ⟨fun a b => mkRat (a.num * b.num) (a.den * b.den)⟩
+instance : Div Rat := ⟨fun a b => if b.num < 0 then mkRat (-(a.num * b.den)) (a.den * b.num.natAbs) else mkRat (a.num * b.den) (a.den * b.num.natAbs)⟩
