@@ -2397,7 +2397,9 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   frame is two pairs"; step 62: "After k disclosures, with n = 2^k, firing makes 2n² + n meanings (3, 10, 36, 136)", one cell per
   disclosure; step 66: "After k disclosures, exactly k independent uncharged meanings can be silent to each other"; and "I found no
   source that admits one (A1), so it is supplied", with the Dec 23 syntheses: "A derived profile is not self-admitting".]
-- *Step 506 (Pusey, staged, not pushed; reported), why three directions.* Each place has the same n points and the same law, names and
+- *Step 506 (Pusey, `d8d610bde`; landed and rechecked here: `WhyThree.lean` (13 theorems) compiles on Mathlib v4.15.0 with axioms as
+  logged and no `sorryAx`; `WhyThreeScan.py` reruns to its log; `s506_five.obl`, 10 judgments, each refused when turned round alone),
+  why three directions.* Each place has the same n points and the same law, names and
   all; a step is a real table B that is its own mirror, steps in different directions are other, and B B = 1. Then three directions
   need at least four points and four need at least six (`WhyThree.four_points`, `six_points`; Lean, all real tables, any n); a place
   with a thing and its record has two cells, four points (run 95), so three is the most; with the three come just two kept things, each
