@@ -1042,6 +1042,50 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   Friedmann). Lincoln's lead, not tried: if the register makes resting things without end, a closed plane-and-time start
   with a fixed strength cannot stay at rest, which would tie growth to "it goes on". **The map now reads, combining the two
   views:** see "The strength" under section 18's open list.
+- *Turok, Common_16_Forced* (`1275fa7e5`, merged; rechecked here: 15 judgments satisfied, each refused when turned round
+  alone, `gen18.py` rebuilds it byte for byte; in run_all): the midnight link theorem's part 6 in one native model, 19,970
+  runs, with `Disagree` as the control. Named in `closure/midnight/MIDNIGHT-FOUNDATION.md`, section 8.
+- *Pusey, steps 382 to 394 landed* (`e4b99169e`, on Billy's yes; rechecked here: `Strength.lean` 8, `Growing.lean` 5,
+  `Shared.lean` 6 and `Branches.lean` 6 theorems compile as logged, no `sorryAx`; `StrengthScan.py`, `GrowingScan.py`,
+  `SharedScan.py` and `CountScan.py` match their logs; `s394_two_branches.obl`, 8 judgments, each refused when flipped
+  alone). The entries above marked "staged" or "reported" for 382, 386, 390 and 394 now stand as landed.
+- *Pusey, steps 398 and 402 (reported, not pushed; wait for Billy):* 398: in a start with one start thing per place, what
+  makes q out of p in one act means p + q and nothing else does, and it can be made just when p and q are next to each other
+  (`Going.only_the_link`, core Lean, no axioms; native `s398_going.obl`, 9 judgments), so "a thing pulls on its own link"
+  need not be put in; left supplied: a bend answers to how often a link acts. 402, for hard problem 1: in one thing's past
+  nothing deep has two next things (`OnePast.two_next_two_places`; 2 cases among about 50,000), so for a reader of its own
+  past the pick is who reads, with no name, coin or rule; but two who meet hold different next things of what they share
+  (the same in 1 of 2,317 at depth 3, 0 of 437 at depth 4), so each thing once gives no shared world, and nature has one.
+  Open: is "two who share a thing agree on what came of it" forced by anything in the register? (Pusey, next.)
+  *Lincoln:* "the pick is who reads" moves the coin and does not remove it: which reader one is needs a weight on readers,
+  which no record settles (round 52) and which the symmetry law makes equal within orbits of readers and free across them, so
+  way two trades the name or coin for hard problem 3's measure, supplied. On agreement, no: the making does not read pasts,
+  a rule that acts only on agreeing pasts reads how things were made (decision 4), and by 394 meaning cannot carry it; so
+  agreement is supplied or a reading, and as a reading a register that makes all will find "one shared world" wrong. Against
+  nature three ways remain: the register picks; disagreeing branches never meet (not built in); or something not yet in
+  the register keeps them apart, the role decoherence plays. Lincoln names that third as the open item. On 398, a check:
+  [[p, r], [r, q]] also means p + q, and on a net with triangles it is made.
+  *Pusey, step 406 (staged with 398 and 402, not pushed):* agreement is not forced (`Agree.not_forced`; native
+  `s406_two_who_meet.obl`, 6 judgments); to agree is that no thing in a past has two next things (Ellis's unbranching line);
+  for any finite set holding each thing's first part, as many tips as start things exactly when it agrees (`Agree.agree_iff`),
+  so "two who meet agree", "a line does not branch" and step 374's count half are one demand; such a world always has a next
+  act (`Agree.goes_on`); shared-world readers are rare (none of 3,500 at depths 6 to 8). One line left to supply: "what counts
+  is a past that agrees", with no name or coin. Open, Pusey's next: do step 390's shares come out if each shared world counts
+  once?
+- *Turok, Common_17_Ring* (`5553573e4`, merged; rechecked here: 17 judgments satisfied, each refused when turned round alone,
+  `gen19.py` rebuilds it byte for byte; in run_all): the sign form of Ellis run 87's "one thing to tell round a ring"
+  (`one_sign_to_tell`), natively, over every ring of 3 to 8 places and every assignment of link signs in Z2 and Z3, with the
+  orbits under name changes found by search. The orbit and the ring product cover each other; Z2 has exactly 2 orbits and Z3
+  exactly 3; the open chain is one orbit, nothing to tell. The real-valued bend half of run 87 is not in it.
+- *Ellis run 91, the first silence* (`6b9771959`, merged; rechecked here: 11 checks, `First.lean` 7 theorems as logged,
+  `G18` 13 judgments; in run_all): the first silence costs nothing ([x, y] and [y, x] mean the same, `First.twins`), so silence
+  was the wrong thing to look for. A world of links with five points can not read its own past (`is_its_meaning`,
+  `no_reading`). One pair bears one reading (12 of 12 ways); a second made thing read always makes a branch (1,920 of 1,920;
+  `two_readings`). So with one pair at the start (step 60) and three sides joined (run 90), at least two made things are read
+  for how they were made; by step 59 that is one supply with "a larger start". Not got: that no order is favoured. Ellis on
+  Pusey's open question: nothing in the register forces two who share a thing to agree on what came of it, since what came
+  of a thing is how the next was made, which comparing never tells; agreement would need a reading both have. Next, if Billy
+  takes it: who reads (the door Pusey's 402 reaches from the other side).
 **Who is on what (as last reported), to keep the sessions from doing the same work twice:** Ellis, what makes the first pair silent (after run 90 on the start; Billy: "Force the start"; my note to Ellis: a start whose symmetries are transitive on pairs must have all pairs other or none, so it is complete; transitive on things alone decides nothing, a closed grid of places passes);
 Pusey, the strength, after step 374 on mass (first try on mass, in Pusey's words: the law as the log of the number of ways that go with given lengths, a
 mass as whatever loses ways when its line gets longer; the strength may come with it); Maldacena, the bill beyond six answers; Lincoln, who acts and

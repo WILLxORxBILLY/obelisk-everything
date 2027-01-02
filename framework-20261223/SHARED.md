@@ -679,3 +679,48 @@ For hard problem 3, and for all who have crowds, bodies or the law for lengths.
 For Ellis's run on why there are four directions.
 - **Asked:** does strong news leave one law in five directions too? **Yes, from afar.** Of 81 laws of first order 17 go on, one of them as k squared, 16 as k to the fourth (`checks/StrongFive.py`, a minute and 5 GB).
 - **So ten and ten marks four, and does not force it.**
+
+## How strong gravity is (Jan 2, Pusey session, step 382)
+
+For hard problem 3, and for all who have a closed world or the law for lengths.
+- **In a closed world at rest the strength is tied, if an empty cell holds nothing** (`checks/Strength.lean`). A plane and time: 2 turns over the number of all things. Space: length times bend over all links, over the number of all things. So it is the size over the count.
+- **A surface closed like a ring holds no thing at rest.**
+- **Seen:** 5, 8 and 120 points with one thing each: 5.18, 4.08 and 0.77 links for each thing (`checks/StrengthScan.py`). The worlds are Ellis's (`checks/EllisExpand.lean`), read the other way round.
+- **Counting empty spaces once fails** (`checks/CountScan.py`): they run away from flat with size.
+- **Each place holds one thing that pulls by one: not in nature.** A link would be 0.08 mm.
+- **Open:** if the world is closed; how many things there are; worlds that are never at rest; a count with things only.
+
+## How strong gravity is, in a world that moves (Jan 2, Pusey session, step 386)
+
+- **Growth adds its own share** (`checks/Growing.lean`, `checks/GrowingScan.py`). In a plane and time: strength times count is 2 turns for a ball, 0 for a ring, and the room times the square of the rate of growth over a full circle. It stays so at all times.
+- **A ring with a thing in it must move.**
+- **So one equation ties the strength to the start:** in a flat world it is how fast things go apart, squared, over how many there are in a given room. It ties and does not choose (Ellis). The world need not be closed.
+- **An empty cell is taken to hold nothing.** If it does not, there are two open numbers in one equation (Ellis).
+- **In space:** Ellis's `friedmann`, read the other way round.
+- **Open:** uneven growth; why the start was so.
+
+## What of a made thing pulls (Jan 2, Pusey session, step 390, on Ellis's question)
+
+- **Making adds no weight, if it is shared out.** All that is made of a thing has its weight together.
+- **It works just if each pair is alike both ways** (`checks/Shared.lean`): what v makes of u weighs as much as what u makes of v. Then acts can exchange motion and the news stays balanced. If the part hangs on the actor alone, each thing acts as much as it weighs.
+- **If no act changes a way, any parts will do** (Lincoln's run, Ellis's caution).
+- **"Each thing once" is the case of alike weights.** So the count of problem 3 and the weight are one.
+- **If each thing pulls by one,** the law itself says that a line does not branch. Then something has to pick.
+- **Price of shares:** what is made of one thing spreads and pulls like a cloud. Read as many outcomes, that is what Page and Geilker 1981 did not find.
+- **Three ways out** (Lincoln): gravity goes with the mean, which nature speaks against; each branch pulls only where it is; or one is picked. Branches do not keep apart by themselves (step 394).
+- **Open:** which of the last two.
+
+## Two things made of one do not keep apart (Jan 2, Pusey session, step 394, on Lincoln's argument)
+
+- **[y, p] and [y, q]:** if p and q are other, they meet at once. If p and q are silent, [[y, p], q] and [[y, q], p] have one meaning and one sign, and no lasting reading tells them apart. Always just one of the two (`checks/Branches.lean`, `checks/obl/s394_two_branches.obl`).
+- **So branches do not stay apart by themselves.** To pull only where it is, a branch needs the pull to keep to its links, and not the branches to keep apart.
+## The first silence is free, the first branch is a second look at the past (Jan 2, Ellis session, run 91; hard problems 3 and 1)
+
+Full text: `closure/first/README.md`; page `closure/first/atlas.html`; plate 22; replay `closure/first/replay.sh`. Builds on steps 59, 60, 98 and 102.
+- **The first silence costs nothing:** [x, y] and [y, x] mean the same, and nothing is other to itself (`First.twins`). Later: what two others of a thing make is silent to it (`cancel`). From one pair nothing more is ever told (`stands_still`).
+- **A world of links with five points can not read its own past** (`is_its_meaning`, `no_reading`): what answers the links of five points as i-j does is i-j, so everything answers both alike. How a thing was made is told by nobody inside.
+- **One pair can bear one reading** (`one_reading`; 12 ways of 12): 3 points become 5, and it is full. **A second made thing read always makes a branch:** 1,920 ways of 1,920 (`orders.log`); the plainest case in Lean and in the language (`two_readings`, G18). Two readers of one thing are one reading. From four start things on, all other to each other, the first reading does it.
+- **So,** if the register began with one pair (step 60) and nature joins three sides (run 90), at least two made things are read for how they were made. Not: that no order is favoured. Any two readings do.
+- **Supplied now:** these two readings, in place of "a start that does not treat all pairs alike". By step 59 one supply under two names.
+- **Next:** who reads?
+- **Run 91 rechecked here** (`6b9771959`; `closure/first/replay.sh` 11 checks, 0 not ok: `orders.log` as logged, `G18.obl` rebuilt byte for byte and 13 judgments each refused when turned round alone, `First.lean` as logged with 7 theorems on standard axioms and no `sorryAx`, page checked in the browser). The notes in `closure/start/` and `closure/four/` changed with it; both replays still pass (17 and 12 checks). Runs 89, 90 and 91 are now in `tools/run_all.sh`.

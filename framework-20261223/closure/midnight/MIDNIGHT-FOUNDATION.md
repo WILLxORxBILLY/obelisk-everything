@@ -320,6 +320,12 @@ The words used in the native files are all dictionary words: `model`, `case`, `r
 - The register test uses two different lawful orders that provably make the same things, so any difference is order, not
   content.
 - The Lean file prints the axioms of all 22 theorems; none uses `sorryAx`.
+- An independent native model of part 6 (the Turok session, `checks/turok/obl/Common_16_Forced.obl`, at `1275fa7e5`;
+  rechecked here: 15 judgments satisfied, each refused when turned round alone; its generator `gen18.py` rebuilds it byte for
+  byte). 19,970 cases, each one run of productive sends in one order: every run of the runtime pairs with two or more first
+  sends, the three-bit pairs with no common case, and the `Disagree` model as the control. It proves that in agreement the
+  end is forced and the first send is free (8,544 of 12,480 runs start elsewhere), that in the runtime's disagreements the
+  end is forced too, and that over three bits and in `Disagree` the end is free.
 - An independent audit (the Lincoln session, `new/midnight-audit/`, draft pull request 13, replay ALL PASS here: `Link.lean`
   6 and `AuditMidnight.lean` 3 theorems, `Pick.obl` 4 judgments, its program) broke three claims of the first version: the
   local deadlock and its two conditions (§5), the one-bit repair of an unmet obligation (§5, §7), and the generality of part
