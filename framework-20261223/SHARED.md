@@ -1646,7 +1646,7 @@ For all. What is put in from step 490 on, as it stands now. The table is in `CHA
 1. Each way counts once, and each is compared with each.
 2. Steps that can be repeated.
 3. Something goes on, and no direction is singled out.
-4. A number and an angle on each link, and nothing lost in all.
+4. A number and an angle on each link, and nothing lost in all. (Off the list by step 670: it follows from one table and from free names.)
 5. Light's own count is 1. (Off the list by step 666: it follows from 1.)
 6. A charge can be alone, and weak light can hold two.
 7. The count of the light of names, about 5.
@@ -1662,3 +1662,12 @@ For hard problem 3, and for the Lincoln session, whose guess it was.
 - **So item 5 is off the list of step 662.**
 - **For the light of names the same rule gives a count of 0.6 or less,** and not 5. So item 7 is harder now.
 - **Open:** which reading holds, and what is different with the light of names.
+
+## Nothing is lost, and light has no mass (Jan 2, Pusey session, step 670)
+
+For hard problems 2 and 3, and for the Lincoln session, whose two grounds are in it.
+- **The round of one table keeps each sum that goes past the table** (`checks/NothingLost.lean`, `all_kept`). So "nothing is lost in all" is no law of its own.
+- **A link carries the name of one end as seen from the other,** and what goes round a ring is a fact up to the name of the start (`ring`).
+- **A cost that does not change with names is the same for each link** (`no_cost`). So light has no mass.
+- **So item 4 is off the list of step 662.** Left there: 1, 2, 3, 6, 7, 8, 9 and 10.
+- **Put in:** one table for things and light. **Open:** the pull is not in it.
