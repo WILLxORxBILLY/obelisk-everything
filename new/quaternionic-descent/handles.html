@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obelisk · The physical handles</title>
+<style>
+:root{--paper:#f5f3ed;--card:#fffefa;--ink:#182c35;--quiet:#52646c;--blue:#275d99;--sea:#007361;--sun:#ad501f;--edge:#d6dcd6;--wash:#e7eeeb;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.52 system-ui,sans-serif}header{color:#f6f3e9;background:#112f3c}main,.wrap{margin:auto;max-width:1140px;padding:24px clamp(14px,4vw,42px)}h1,h2,h3,p{margin:0}h1,h2,.value,.reading{font:normal 42px/1.08 Georgia,serif;letter-spacing:-1px}h1{font-size:clamp(34px,5.6vw,64px);margin:16px 0 9px}h2{font-size:clamp(26px,3vw,36px)}h3{font-size:17px}small,.micro{font:600 12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:1.1px}header small{color:#b0e3d4}header p{color:#d0dfdf;max-width:71ch}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}nav{margin-top:24px;display:flex;gap:5px;flex-wrap:wrap}button,select,input{color:inherit;font:inherit;accent-color:var(--sea);cursor:pointer}button,select{border:1px solid #b8c4c2;background:var(--card);border-radius:7px;padding:8px 12px}button:hover,select:hover{border-color:var(--sea)}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e69c38;outline-offset:2px}nav button{background:transparent;border-color:#56727a;font-size:15px;padding:10px 15px}nav button[aria-pressed=true],nav button:hover{color:var(--ink);background:#c7ecde;border-color:#c7ecde}nav b{font:13px var(--mono);margin-right:7px}
+section{display:grid;gap:18px}section[hidden],[hidden]{display:none!important}.panel{display:grid;gap:17px;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr)}article{background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:clamp(15px,2.6vw,27px);min-width:0}article>*+*{margin-top:17px}.lead{color:var(--quiet);margin-top:8px;max-width:74ch}label{font-size:14px;font-weight:620}label>select{display:block;width:100%;margin-top:6px;font-weight:430}.control{display:block}.control+.control{margin-top:18px}select{max-width:100%}input[type=range]{display:block;width:100%;margin:12px 0 5px}.help,.limits,.legend{color:var(--quiet);font-size:14px;line-height:1.5}.limits{font:12px var(--mono);display:flex;justify-content:space-between}output,code{font:600 15px/1.4 var(--mono);font-variant-numeric:tabular-nums}.teal{color:var(--sea)}.ochre{color:var(--sun)}.blue{color:var(--blue)}.value{color:var(--sea);font-size:clamp(36px,4.5vw,50px);font-variant-numeric:tabular-nums}.reading{font-size:32px}.rule{padding-top:16px;border-top:1px solid var(--edge)}.note{background:var(--wash);border-radius:8px;padding:14px;font-size:15px}.note strong{color:#09493e}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:12px}.twocol>*{min-width:0}.results{background:#f0f5f3;padding:14px;border-radius:10px}.results small{display:block;margin-bottom:6px}.results code{display:block;margin-top:6px}.bar{height:14px;overflow:hidden;background:#e3e8e6;border-radius:5px;margin-top:6px}.bar i{display:block;height:100%;background:var(--sea)}.bar i.alt{background:var(--blue)}.bar i.warn{background:var(--sun)}.barline{font-size:14px}.barline strong{font-family:var(--mono)}.pills{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.pills button{font-size:14px;padding:8px 3px}.pills button[aria-pressed=true],#sockets button[aria-pressed=true]{color:white;background:var(--sea);border-color:var(--sea)}.bands{display:flex;gap:3px;min-height:53px;flex-wrap:wrap}.bands div{padding:10px 8px;border-radius:5px;flex-grow:1;text-align:center;background:#dcece5;color:#06574b;display:grid;place-content:center;font:600 14px var(--mono)}.bands div+div{background:#e4ebf4;color:#245285}.bands div:nth-child(3){background:#f8e8da;color:#90411a}.bits{display:flex;justify-content:center;gap:3px;flex-wrap:nowrap;padding:2px 0 7px}.bits b{font:600 clamp(12px,1.5vw,18px)/1 var(--mono);border-radius:4px;display:grid;place-items:center;color:#4b626e;background:#e5ebe9;width:min(8%,32px);height:36px}.bits b.on{background:#057260;color:white}.bits b.break{margin-left:8px}#sockets{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}#sockets button{font:600 14px var(--mono);padding:11px 0}#sockets button:last-child{font-size:12px}.grade{display:flex;align-items:end;gap:10px}.grade label{flex:1}.grade button{padding:8px 13px}.check{display:flex;align-items:start;gap:9px}.check input{width:18px;height:18px;flex-shrink:0;margin:2px 0 0}.stroke{display:inline-block;width:12px;height:12px;border-radius:2px;background:currentColor;margin-right:6px}.plot{display:block;width:100%;height:auto;overflow:visible}svg text{font:13px var(--mono);fill:var(--quiet)}.axis{stroke:#cbd5d4;stroke-width:1;fill:none}.tie{color:var(--quiet);font-size:14px;padding:12px 0 0;border-top:1px solid var(--edge)}a{color:#075e52}footer{color:var(--quiet);padding:22px 0;font-size:14px}.symbol{display:inline-flex;align-items:center;gap:11px}.symbol svg{height:32px;width:32px}.tag{font:600 13px var(--mono);background:#e7efec;border-radius:5px;padding:5px 9px;color:#204a42}.light{background:#163743;color:white}.light .value{color:#acf1d7}.light .help{color:#cce3df}.light .micro{color:#b5d4d8}.light a{color:#b5e7d6}.light .rule{border-color:#46646b}.hint{font:13px var(--mono);color:var(--quiet);overflow-wrap:anywhere}.mini{font:14px/1.5 var(--mono);background:#f2f2ec;color:#344b52;padding:10px 12px;border-radius:7px;overflow-wrap:anywhere}.step{padding-left:12px;border-left:3px solid #7cb6a7}.step p{margin-top:5px}
+@media(max-width:760px){.panel{grid-template-columns:1fr}.wrap{padding-top:18px}nav{display:grid;grid-template-columns:1fr 1fr}nav button{text-align:left;font-size:14px;padding:9px 7px}.legend{font-size:13px}main{padding-top:18px}.row{gap:8px}.micro,small{font-size:11px}.bits{gap:2px}.bits b.break{margin-left:5px}.twocol{gap:8px}.results{padding:11px}.results .value{font-size:31px}.results small{letter-spacing:0}.reading{font-size:26px}.symbol{gap:7px}.symbol svg{width:25px;height:25px}#sockets{gap:5px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="row"><small class="symbol"><svg aria-hidden="true" viewBox="-1 -1 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 1L29 9V23L15 30L1 23V9ZM1 9L15 16L29 9M15 16V30M8 5L22 12V26M22 5L8 12V26"/></svg>Obelisk · 16 levels</small><small>Theory lab</small></div>
+<h1>Are both handles on the same system?</h1>
+<p>Even perfect agreement on every native cross sign can hide a second physical factor. Try an independent probe, then test whether local frames fit together.</p>
+<nav aria-label="Experiments"><button aria-pressed="true">01　Probe the factor</button><button aria-pressed="false">02　Close a loop</button></nav>
+</div></header>
+<main>
+<section>
+<div class="panel">
+<article>
+<h2>What can hide?</h2>
+<label class="control">Physical arrangement<select id="case">
+<option value="twist">Fair hidden choice</option>
+<option value="partial">Partial hidden choice</option>
+<option value="same">Same factor · rotated</option>
+<option value="split">Split factors</option>
+<option value="moved">Moved probe</option>
+</select></label>
+<p class="help" id="story"></p>
+<div id="twist"><label class="row" for="g">Hidden grade g <output id="grade"></output></label>
+<input type="range" min="1" max="255" value="1" id="g"></div>
+<div class="rule">
+<div class="row"><strong>Cross signs</strong><code id="signs"></code></div>
+<div class="bar"><i id="agree"></i></div></div>
+<p class="help" id="signText"></p>
+<div class="twocol">
+<div class="results"><small>True overlap p</small><div class="reading" id="overlap"></div></div>
+<div class="results"><small>Mean rejection</small><div class="reading" id="mean"></div></div></div>
+<p class="note" id="decision" aria-live="polite"></p>
+<label class="row" for="n">Fresh trials <output id="trials"></output></label>
+<input type="range" id="n" min="1" max="32" value="4">
+<div class="row"><strong>Chance of any rejection</strong><code id="chance"></code></div>
+<div class="bar"><i class="alt" id="repeat"></i></div>
+<p id="miss" class="help"></p>
+</article>
+<article>
+<h2>255 private settings</h2>
+<p class="help">The rows and columns give the high and low hexadecimal digits of y. Select a square to inspect a single grade. Grade 00 is excluded.</p>
+<svg id="grid" class="plot" viewBox="0 0 342 342" aria-label="Setting by setting rejection map"></svg>
+<div class="row legend"><span><i class="stroke" style="color:#dce5e2"></i>0</span><span><i class="stroke" style="color:#4380ac"></i>3/4</span><span><i class="stroke teal"></i>1</span><strong id="hits"></strong></div>
+<label class="row" for="y">Probe grade y <output id="probe"></output></label>
+<input type="range" id="y" min="1" max="255" value="2">
+<p class="mini" id="details"></p>
+</article>
+</div>
+<article><h3>How the probe works</h3>
+<p>Prepare a random basis vector on the first four qubits. Pair the four complementary qubits with four private Bell references. Invoke the second handle once at a uniform nonzero grade and check the Bell pairs. This replaces the old payload. Keeping every input reversibly through the call costs eight extra qubits at the same optimum.</p>
+<p class="help">The calculation assumes a fixed handle, a complete 16-level complement, fresh private choices and an isolated detector. With anchored controls the mean rejection is 256(1 − p)/255. A finite run of passes cannot certify equality. <a href="HANDLES.md">Cross signs</a> · <a href="MIXER.md">Sharp bound</a> · <a href="MIXER-CIRCUIT.md">Circuit</a></p></article>
+</section>
+<section hidden>
+<div class="panel">
+<article><h2>One frame per vertex</h2>
+<p class="help">Hold each physical handle fixed across its incident links on one specimen. Give every edge the same angular error bound.</p>
+<label class="row" for="edges">Links in the loop <output id="length"></output></label>
+<input id="edges" type="range" min="3" max="20" value="3">
+<label class="control">Reading<select id="mode"><option value="grade">Dominant grade</option><option value="central">Calibrated signed lift</option></select></label>
+<label class="row" for="angle">Error per link <output id="degrees"></output></label>
+<input id="angle" type="range" min="0" max="150" value="100">
+<div class="row"><span class="help">0 to 150% of cutoff</span><button id="exact">At equality</button></div>
+<p id="reading" class="note"></p>
+<p id="limits" class="help"></p>
+</article>
+<article>
+<h2 id="title"></h2>
+<svg id="ring" viewBox="0 0 310 215" class="plot" aria-label="Links and accumulated angular bound"></svg>
+<div id="status" class="note" aria-live="polite"></div>
+<p id="example" class="help"></p>
+</article></div>
+<article><h3>Flip a single closing lift</h3>
+<div class="row"><div id="product" class="reading"></div><button id="flip" aria-pressed="false">Flip J₃</button></div>
+<p class="help">The three grades always XOR to zero. The ordered multiplication carry changes the signed verdict. Only a common phase reference for the full transports can test this sign. It says nothing by itself about fermion parity or source occurrence. <a href="LOOP.md">Loop proof</a> · <a href="loop.obl">Native test</a></p></article>
+</section>
+<footer>Obelisk · Calculations from eight original comparison rows. No experimental readings. <a href="boundary.html">Replacement boundary</a> · <a href="README.md">Research index</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),put=(id,s)=>$(id).textContent=s,num=id=>+$(id).value
+const rows=[22,41,73,134,97,146,148,104], V=Array.from({length:256},(_,i)=>i)
+function parity(x){let p=0;while(x){p^=1;x&=x-1}return p}
+const profile=x=>rows.reduce((r,a,i)=>x>>i&1?r^a:r,0),B=(x,y)=>parity(profile(x)&y)
+const eta=(x,y)=>rows.reduce((r,a,i)=>x>>i&1?r^parity(y&((a&((1<<i)-1))|(1<<i))):r,0)
+const gcd=(a,b)=>b?gcd(b,a%b):a
+function frac(a,b){let d=gcd(a,b);return d===b?''+a/b:a/d+'/'+b/d}
+const hex=x=>x.toString(16).toUpperCase(),pct=x=>(100*x).toFixed(3)+'%'
+const stories={
+twist:'The complement secretly chooses between I and Jg on equal halves of its 16 basis states.',
+partial:'Only four of the 16 hidden states turn on Jg. The other twelve leave the frame unchanged.',
+same:'The second handle rotates the first by R₁. A fixed orientation can disagree with the original signs on the same algebra.',
+split:'A swap sends the action to the complementary factor and restores the routing. The handles commute.',
+moved:'The fair hidden twist redirects the Bell preparation and readout too. This violates the independent physical anchoring assumption.'}
+function scenario(kind,g){
+ let hidden=['twist','partial','moved'].includes(kind),split=kind==='split',moved=kind==='moved'
+ let q=kind==='partial'?3:4
+ let scores=V.map(y=>!y||moved?0:split?4:hidden?q*B(g,y):0)
+ let sum=scores.reduce((a,b)=>a+b), bad=hidden?0:split?V.reduce((n,x)=>n+(profile(x)?128:0),0):V.reduce((n,x)=>n+B(1,x)*128,0)
+ return {scores,sum,bad,hidden,p:moved?'1/2':frac(1024-sum,1024)}
+}
+function draw(){
+ let kind=$('case').value,g=num('g'),y=num('y'),n=num('n'),{scores,sum,bad,hidden,p}=scenario(kind,g)
+ put('story',stories[kind]);$('twist').hidden=!hidden;put('grade',g)
+ put('signs',(65536-bad).toLocaleString('en-US')+' / 65,536')
+ $('agree').style.width=pct(1-bad/65536)
+ put('signText',hidden?'All aligned cross signs hold as operator identities. An extra sign on the complement commutes with every first-handle action.':'Expected agreement over all grade pairs on tracial input. A mismatch tests the alignment of the frames.')
+ put('overlap',p);put('mean',frac(sum,1020))
+ put('decision',kind==='moved'?'False appearance of p = 1. The redirected probe cancels the defect.':kind==='same'?'The complementary probe always accepts the common factor.':kind==='split'?'Every nonzero grade breaks the Bell return.':'On a hit, a fraction '+(kind==='partial'?'1/4':'1/2')+' of the hidden entries reverse sign. Squaring the mean sign gives the Bell return probability.')
+ let miss=(1-sum/1020)**n
+ put('trials',n);put('chance',miss>0&&miss<.00001?'>99.999%':pct(1-miss));$('repeat').style.width=pct(1-miss)
+ put('miss','Probability of no rejection = ('+frac(1020-sum,1020)+')^'+n+' ≈ '+Number(miss.toPrecision(5)))
+ put('probe',y+' · '+hex(y).padStart(2,'0'));put('hits',scores.filter(Boolean).length+' active')
+ put('details',(hidden?'Mask '+profile(g).toString(2).padStart(8,'0')+' · B('+g+','+y+') = '+B(g,y)+' · ':'')+'Reject '+frac(scores[y],4))
+ let labels=V.slice(0,16).map(i=>'<text x="'+(32+i*20)+'" y="14" text-anchor="middle">'+hex(i)+'</text><text x="7" y="'+(36+i*20)+'" text-anchor="middle">'+hex(i)+'</text>')
+ $('grid').innerHTML=labels.join('')+V.slice(1).map(i=>'<rect data-y="'+i+'" x="'+(23+i%16*20)+'" y="'+(23+(i>>4)*20)+'" width="17" height="17" rx="3" fill="'+(scores[i]===4?'#007361':scores[i]?'#4380ac':'#dce5e2')+'" stroke="'+(i===y?'#df661a':'none')+'" stroke-width="3" style="cursor:pointer"><title>Grade '+i+' · reject '+frac(scores[i],4)+'</title></rect>').join('')
+}
+$('grid').onclick=e=>{if(e.target.dataset.y){$('y').value=e.target.dataset.y;draw()}}
+function cycle(){
+ let L=num('edges'),grade=$('mode').value==='grade',a=num('angle'),limit=grade?90:180,t=a*limit/100
+ let theta=Math.PI/(2*L),m=Math.cos(theta)**2,w=1-Math.sin(2*theta)**2/2
+ put('length',L);put('degrees',(t/L).toFixed(3)+'°')
+ put('title',grade?'Grade closure':'Central sign')
+ put('reading',grade?'Proposed grade mass ≥ '+pct(Math.cos(t*Math.PI/180/L)**2):'Real normalized overlap ≥ '+Math.cos(t*Math.PI/180/L).toFixed(6)+' with each specified signed lift.')
+ put('limits',grade?'Require mass > cos²(π/2L) ≈ '+pct(m)+' or p − 2δ > '+pct(w)+' on every link. '+(L===3?'Exact cutoffs are 3/4 and 5/8. ':'')+'δ measures cross-sign failure. The scalar tests guarantee existence without naming grades.':'First verify that the grade XOR vanishes. Then require total signed angle below 180°. This needs calibrated relative phases on every edge.')
+ let color=a<100?'#007361':'#ad501f',dots=V.slice(0,L).map(i=>[155+90*Math.sin(i*2*Math.PI/L),106-90*Math.cos(i*2*Math.PI/L)])
+ $('ring').innerHTML='<polygon fill="#edf3ee" stroke="'+color+'" stroke-width="2" points="'+dots.join(' ')+'"/>'+dots.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+color+'"/>').join('')+'<text x="155" y="100" text-anchor="middle" style="font:26px Georgia;fill:'+color+'">'+Number(t.toFixed(2))+'°</text><text x="155" y="121" text-anchor="middle">of '+limit+'°</text>'
+ put('status',a<100?(grade?'All proposed grades close.':'The negative center is excluded if the grades close.'):a===100?'Equality allows a counterexample. The inequality must be strict.':'The bound alone cannot certify closure. The actual product may still close.')
+ put('example',grade?'At equality, rotate by π/(2L) around J₁ per step. The last transport is −J₁ times this rotation. The rounded grades are zero except for a final 1.':'At equality, rotate by π/L around J₁. Propose I on every link except a final −I. Every true frame is consistent, yet the proposed lifts multiply to −I.')
+}
+function product(){let s=Number($('flip').getAttribute('aria-pressed')==='true');put('product','J₁ J₂ '+(s?'(−J₃)':'J₃')+' = '+((eta(1,2)^eta(3,3)^s)?'−I':'+I'))}
+$('flip').onclick=()=>{$('flip').setAttribute('aria-pressed',$('flip').getAttribute('aria-pressed')!=='true');product()}
+$('exact').onclick=()=>{$('angle').value=100;cycle()}
+document.querySelectorAll('section').forEach((s,i)=>s.oninput=i?cycle:draw)
+const nav=document.querySelectorAll('nav button')
+nav.forEach((button,i)=>button.onclick=()=>nav.forEach((b,j)=>{b.setAttribute('aria-pressed',i===j);document.querySelectorAll('section')[j].hidden=i!==j}))
+draw();cycle();product()
+</script>
+</body></html>
