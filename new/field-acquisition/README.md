@@ -1,0 +1,37 @@
+# From comparison to rational joint reads
+
+[Proof and prices](THEOREM.md) · [Sibling handoff](HANDOFF.md) · [Execution ledger](EXECUTION.md) · [Sources](SOURCES.md) · [Offline explorer](explorer.html) · [Vector plate](plate.svg)
+
+Starting with admitted differences and requested answers, the compiler returns a collision witness for each essential linear repair. It then constructs either a clean panel or a protected one and realizes it using rational folds. A local-row criterion classifies all positive odd partners coprime to the data. Exact height can require three leaves. On the original six primes the minimum possible peak integer ratio in the strict ten-read menu is **114,841**. With all odd outside primes and inverse leaves the optimum falls to **449**. The wider menu has different control costs.
+
+The public Blueprint instance adds a separate test. The live delta task needs **9 clean or 13 protected fixed linear reads**, versus **8 or 12 unrestricted**. The same claims do not automatically hold for a different domain or for adaptive height. The real source, prime-finding time, access to a norm test, and implementation of a physical carrier are additional obligations.
+
+![Four views of the six-prime panel](plate.png)
+
+## Replay
+
+Use the release ZIP for a self-contained copy of the public interpreter sources, or this folder in the full base repository. The ZIP omits the toolchains and third-party Cargo packages. The public archive lacks obelisk-v8's crate. build.sh copies the documented obelisk-core-stand-in into a temporary tree without modifying the historical interpreter, and requires byte equality with the archived dictionary receipt. This verifies the selected dictionary, not full v8 equivalence. No private v6 sources are required.
+
+Run from the extracted field-acquisition folder. Tested on Linux x86-64 with Python 3.12.14, rustc and Cargo 1.91.1, Lean 4.36.0 (611c117b), Node 24.22.3 for the separate historical JS comparison. Cargo needs its locked crates available or a working registry. Set TMPDIR to a writable absolute scratch directory if needed. The script prints the temporary directory and leaves it available for inspection.
+
+```sh
+sha256sum -c MANIFEST.txt   # ZIP only
+sh reproduce.sh
+# Optional plot rebuild and headless UI tests, Matplotlib 3.10.8 and Playwright plus Chromium
+VISUALS=1 sh reproduce.sh
+python3 bundle.py
+```
+
+With an already built absolute interpreter path B, the runner skips compilation. The pure Python independent finite audits need neither Rust nor Lean.
+
+```sh
+python3 verify.py
+python3 verify_live.py
+B=/absolute/path/to/obelisk-lang python3 uniform.py example.json Example.obl
+```
+
+The JSON format uses bit 0 for the first prime, integer row masks, and explicit pairs of state and flipped index (−1 for no fault). Use `sec: false` with clean samples only. Each emitted input lane is explicit, so the generator does not require a full exponential truth table. To inspect prices run `python3 bridge.py`. To reproduce the canonical receipts use replay.py then consumer.py with B set. Open explorer.html locally, with no network dependencies.
+
+## Checks and scope
+
+All main commands in the fresh replay exited zero on the recorded versions. Six .obl files carry 239 judgments including deliberate refutations. One flipped claim per file is required to fail. The provisional failed discoveries supply the required repair collisions. Lean checks six components independently, see lean.txt. The verifier uses independent prime sieving and local tests, not an independent proof of the local-global theorem. The run includes no physical measurements, Diophantine search, or universal speed comparison.

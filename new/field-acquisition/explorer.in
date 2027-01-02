@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rational folds · acquisition lab</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f3ee;color:#183346;margin:0;font:16px/1.55 system-ui,sans-serif}main{width:min(1100px,94%);margin:auto;padding:32px 0}h1,h2,p{margin:.2em 0 .7em}h1{font:clamp(32px,5vw,56px)/1.12 Georgia,serif;letter-spacing:-1.5px}h2{font-size:1.23rem}small,.k{letter-spacing:.12em;font-weight:700;color:#17645d;font-size:.8em}section{background:white;border:1px solid #d4dfdc;border-radius:12px;padding:clamp(14px,2.7vw,28px);min-width:0;margin:14px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid section{margin:0}button,select{font:inherit;background:#edf2f4;border:1px solid #b8c7cb;color:#183346;padding:7px 10px;min-width:44px;border-radius:6px;cursor:pointer}button[aria-pressed=true]{color:white;background:#145e59}button.bad{background:#aa4128;color:white}button:focus-visible,select:focus-visible{outline:3px solid #ed9824}#faults,#bits,#asks,.flex{display:flex;gap:6px;flex-wrap:wrap;align-items:center}#faults button{flex:1;font-size:14px;padding:6px;min-width:65px}select{max-width:100%}output{display:block;min-height:36px;margin-top:12px}strong{color:#125e59}code{font-size:.98rem;overflow-wrap:anywhere}svg{width:100%;height:auto}#answer,#geo{overflow-wrap:anywhere}.warn{color:#aa4128;font-weight:700}details{margin:16px 0}summary{cursor:pointer}.cap{color:#47616e;font-size:.94rem}input{vertical-align:middle;max-width:100%}table{width:100%;text-align:right;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:5px;border-bottom:1px solid #e5eaea}a{color:#145e59}@media(max-width:760px){.grid{display:block}.grid section{margin:12px 0}main{padding-top:17px}td,th{font-size:13px;padding:4px}}
+</style><main><div class=k>OBELISK &nbsp; / &nbsp; FIELD ACQUISITION</div><h1>From a collision to a rational fold</h1>
+<p>Toggle prime factors to change the hidden state. Choose a joint question, then corrupt a returned bit. Everything runs locally.</p>
+<section><div class=flex><label for=menu>Read menu</label><select id=menu><option value=original>Historical ten</option><option value=strictInteger>S · integer</option><option value=strictFraction>S · fraction</option><option value=oddInteger>O · integer</option><option value=oddFraction>O · fraction</option></select><button id=reset>Reset</button></div>
+<p class=cap>S admits new primes congruent to 1 mod 8. O admits all odd primes outside the data. Fractions allow inverse leaves. Each optimized panel minimizes peak ratio height at ten parity reads.</p>
+<div class=k>01 &nbsp; DATA PRIME FACTORS</div><div id=bits></div><output id=data></output>
+<label for=kept>Reliable low bits kept</label> <input id=kept type=range min=0 max=6 value=1><output id=fiber></output></section>
+<div class=grid><section><h2>02 &nbsp; Ask a parity</h2><div id=asks></div><p id=answer aria-live=polite></p><p id=local></p><p class=cap>Each failing place blocks the norm. For two matched S primes the data places cancel. Their common parity survives at the new primes.</p><button id=odd>Try the 199 exception</button></section>
+<section><h2>03 &nbsp; Fold the ratio</h2><div id=geo></div><svg id=axis viewBox="0 0 440 98" role=img aria-label="Logarithmic positions of the panel depths and the selected mask"></svg>
+<label for=eta>Absolute error bits</label> <input id=eta type=range min=0 max=36 value=16><output id=precision></output></section></div>
+<section><h2>04 &nbsp; Flip received bits</h2><p class=cap>Each button shows the mask above its received answer. The decoder compares all 64 possible clean records. One flip is guaranteed correctable.</p><div id=faults></div><output id=result aria-live=polite></output><button id=clear>Clear flips</button>
+<details><summary>Inspect every setting in this panel</summary><table><thead><tr><th>Mask</th><th>Ratio</th><th>Reduced h</th><th>Sent</th><th>Read</th></tr></thead><tbody id=rows></tbody></table></details></section>
+<p class=cap>Settings are exact. The plot alone uses floating point. Faults affect answers after acquisition. No physical noise model is assumed. Read THEOREM.md for proofs and costs.</p></main>
+<script>
+const D=__DATA__, P=D.primes, $=id=>document.getElementById(id), states=Array.from({length:64},(_,i)=>i)
+let s=3,a=3,err=0
+const parity=x=>{let b=0;while(x){b^=x&1;x>>=1}return b}, at=(x,i)=>(x>>i)&1
+const gcd=(x,y)=>y?gcd(y,x%y):x, frac=(u,v)=>{let d=gcd(u,v);return v==d?String(u/d):u/d+'/'+(v/d)}
+function leg(x,p){let t=1;for(let i=0;i<(p-1)/2;i++)t=t*(x%p)%p;return t===p-1}
+function buttons(id,labels,cb){$(id).replaceChildren();labels.forEach((x,i)=>{let b=document.createElement('button');b.textContent=x;b.onclick=()=>{cb(i);draw()};$(id).appendChild(b)})}
+buttons('bits',P,i=>s^=1<<i);buttons('asks',P,i=>a^=1<<i);buttons('faults',Array(10).fill(''),i=>err^=1<<i)
+function draw(){
+let k=$('menu').value,bank=D[k=='original'?'strictInteger':k].bank, panel=D[k].best||D[k], rows=panel.rows
+for(let [id,x] of [['bits',s],['asks',a]])Array.from($(id).children).forEach((b,i)=>b.setAttribute('aria-pressed',!!at(x,i)))
+let d=P.reduce((m,p,i)=>at(s,i)?m*p:m,1)
+$('data').innerHTML='State <strong>'+s+'</strong> · data ratio '+d+' · h = '+frac(2,d+1)
+let l=+$('kept').value, z=s&((1<<l)-1)
+$('fiber').textContent=l+' kept · '+(1<<(6-l))+' possible states · '+(l===6?'closure':('collision '+z+' and '+(z+(1<<l))+' · '+(6-l)+' more clean reads for full recovery'))
+let [u,v,fs]=bank[a], bad=P.filter((p,i)=>at(s,i)&&leg(u*v,p)).concat(fs.filter(p=>leg(d,p)))
+if((u*v)%4==3&&d%4==3)bad.push(2)
+$('answer').innerHTML='Mask '+a+' · XOR = <strong>'+parity(a&s)+'</strong> · '+(bad.length?'norm blocked':'norm exists')
+$('local').textContent='Failing places — '+(bad.join(', ')||'none')+'. '+(fs.length===2&&k.indexOf('odd')<0?'With only the first prime, support OR = '+Number(!!(a&s))+'.':'')
+$('geo').innerHTML='Leaves &nbsp; <code>'+(fs.map(p=>u%p?'1/'+p:p).join(' × ')||'1')+'</code><br>Q = '+frac(u,v)+' &nbsp; · &nbsp; H = '+u+'<br>x = '+frac(u-v,u+v)+' &nbsp; · &nbsp; h = '+frac(2*v,u+v)
+const X=i=>{let [p,q]=bank[i];return 22+49*(8+Math.log10(2*q/(p+q)))}
+$('axis').innerHTML='<path d="M22 48H414" stroke="#567"/>'+[0,2,4,6,8].map(i=>'<text x="'+(414-i*49)+'" y="82" text-anchor="middle" font-size="14">'+(i?'1e−'+i:'1')+'</text>').join('')+rows.map(i=>'<circle fill="#145e59" cx="'+X(i)+'" cy="48" r="5"><title>Mask '+i+'</title></circle>').join('')+'<path stroke="#c34621" stroke-width="3" d="M'+X(a)+' 17v40"/><text x="22" y="13" font-size="13">h · ten settings and selected mask</text>'
+let b=+$('eta').value
+$('precision').innerHTML='b = '+b+' · '+(b>=panel.absolute_error_bits?'<strong>separable</strong>':'<span class=warn>overlap</span>')+' for the ten settings. Minimum b = '+panel.absolute_error_bits+'.'
+let send=t=>rows.reduce((w,r,i)=>w|(parity(t&r)<<i),0),w=send(s)^err,dist=states.map(t=>(send(t)^w).toString(2).split('1').length-1),m=Math.min(...dist),near=states.filter(t=>dist[t]===m)
+$('rows').innerHTML=rows.map((r,i)=>{let [p,q]=bank[r],btn=$('faults').children[i];btn.innerHTML='m'+r+'<br><b>'+at(w,i)+'</b>';btn.className=at(err,i)?'bad':'';btn.setAttribute('aria-pressed',!!at(err,i));return '<tr>'+[r,frac(p,q),frac(2*q,p+q),parity(s&r),at(w,i)].map(x=>'<td>'+x+'</td>').join('')+'</tr>'}).join('')
+$('result').innerHTML='Distance '+m+' · nearest state'+(near.length>1?'s ':' ')+near.join(', ')+(err&(err-1)?' · <span class=warn>outside guarantee</span>':' · <strong>recovered</strong>')
+}
+$('menu').onchange=()=>{err=0;draw()};$('kept').oninput=$('eta').oninput=draw;$('clear').onclick=()=>{err=0;draw()};$('odd').onclick=()=>{$('menu').value='oddInteger';s=1;a=21;err=0;draw()};$('reset').onclick=()=>{s=a=3;err=0;$('menu').value='original';$('kept').value=1;$('eta').value=16;draw()};draw()
+</script></html>
