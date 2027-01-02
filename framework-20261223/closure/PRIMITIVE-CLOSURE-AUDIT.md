@@ -2444,6 +2444,19 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   the kept J and Pusey's resting sums, in a complete place J alone ("only J lasts"). So the attack point becomes: how many things does
   every act leave alone? Each is a lasting fact and needs its own cell. Line: "the core keeps makings (no room) and acts undo facts (no
   room); room is needed for what every act leaves alone, one cell each".
+- *"Force the three" (Billy, in the Ellis session; run 105 under way, not a result).* Ellis takes the cell of an act and things without
+  mass; Pusey keeps the nets (506); `just_three` and `StepLike` are named as Finster's. Ellis's lead: (1) steps are acts, and going y takes
+  x to x + y if they are other, so if after a step the same steps are there as before, the set of steps is closed under its own acts
+  and x + y is a step, which would derive Finster's closing condition; (2) then one or three, never two, never four or more; (3) anything m
+  is other to none or to two of x, y, x + y (Lincoln's parity), so nothing can give a mass to what has closing steps, and for D steps each
+  two other something is other to all of them except just when D is odd and all D together are nothing, so things that can never get a
+  mass need D odd and (D − 1)/2 cells, with one cell three; (4) if x + y + z is something kept, k, a mass is other to k; (5) one direction
+  alone is out (run 94; Pusey's rest). [Checked here by hand: (1) the act by y takes x to x + B(x, y) y = x + y; (3) the parity is
+  B(m, x) + B(m, y) + B(m, x + y) = 0, and the comparing table of D vectors each two other (1 off the diagonal, 0 on it) is invertible
+  for D even and for D odd has only the sum of all rows as its dependence, so the D are independent, and some m is other to all, unless
+  D is odd and their sum is nothing, when Σ B(m, e_i) = 0 rules it out; (4) B(m, k) = 1 + 1 + 1 = 1. The count under (3) is already in
+  `closure/judge/Judge.lean` (`at_most`, m ≤ 2k + 1) and `checks/FinsterBridge.lean` (`mutually_other_le`); (1) and the full (3) I found
+  in no file.]
 - *Lincoln: the next act fixes which of the three is time (by hand, not audited).* The turns keeping a record line act on its three
   points as all six permutations, so for a meaning-reading law which is time is a name of log₂ 3 bits per record; but every act is
   other to none or exactly two of h, r, h + r (ω(v, h) + ω(v, r) + ω(v, h + r) is even) [checked here by hand], so the first act that
