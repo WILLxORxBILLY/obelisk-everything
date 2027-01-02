@@ -1894,5 +1894,18 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   *Step 466 landed (Pusey, `f6e6a2fcf`) and is rechecked here:* `OneMotion.lean` (8 theorems) compiles on Mathlib v4.15.0 with axioms
   as logged and no `sorryAx`; `OneMotionScan.py` reruns to its log; `s466_who_acts_first.obl`, 8 judgments, all satisfied, each
   refused when turned round alone.
+- *"Force the time": two proposals (reported, not pushed, not rechecked here).* **Finster:** no single way can be marked by the record
+  (`Twin.twin`, every register: with h, r silent and x other to h + r, the turn by the one of h, r that is other to x gives x a twin
+  that every sure thing leaves alike; 540 cases), so the 2 + 2 is as far as it goes; but one time can come as all four ways together:
+  with the ways alike and each lightlike, the table of squares has one positive direction, their sum (`AnyLaw.one_time`, in FIFTEEN),
+  and with only the two exchanges kept the table is 1 + 3 exactly when d f > 0 and 4e² > d f (`Twin.in_squares`; 20,000 drawn tables
+  otherwise 2 + 2); put in: each way lightlike, each way with a before and an after (`AnyLaw.no_order_no_table`), and that such a
+  table is there. **Ellis** (`Corner.lean`, scratch): a full record makes just one of five each two other sure, in every world
+  (`marks_one`; 3,240 of 3,240 in E6, 4,800 of 4,800 in bigger worlds; with seven it can miss); the three pairings of the four open
+  corners are words silent to the sure corner w and each two other (`three_axes`), step 27's X, Y, Z with w as the 1, so space is the
+  three pairings and time the way to w, with an arrow from open to sure; the sign from step 27's cone and run 88. [`three_axes`
+  checked here by hand: e₁ + e₂, e₁ + e₃, e₁ + e₄ are silent to e₅ and each two other.] Ellis's weak spots: five things as a cell of
+  space and time is read in; the two grounds for the sign must speak of one length; each record has its own time, with nothing yet
+  joining them.
 - *The repository is public on purpose* (Billy, Jan 2, in answer to the question raised by the Ellis session).
 
