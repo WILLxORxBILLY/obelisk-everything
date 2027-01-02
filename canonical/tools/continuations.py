@@ -48,13 +48,14 @@ def sample_tables():
             if (Path(tmp)/'replay.csv').read_bytes() != expected:
                 raise ValueError('Different numeric table '+name)
             print('PASS', name, 'exact CSV bytes')
-    with tempfile.TemporaryDirectory() as tmp:
-        program = git('cat-file', 'blob', pins['core-xcix-replay.py']['blob'])
-        expected = git('cat-file', 'blob', pins['core-xcix-replay.txt']['blob'])
-        result = subprocess.check_output([sys.executable, '-I', '-'], input=program, cwd=tmp)
-        if result != expected:
-            raise ValueError('Different grouped-width replay')
-        print('PASS core-xcix-replay exact output bytes')
+    for name in ('core-xcix-replay', 'core-c-replay'):
+        with tempfile.TemporaryDirectory() as tmp:
+            program = git('cat-file', 'blob', pins[name+'.py']['blob'])
+            expected = git('cat-file', 'blob', pins[name+'.txt']['blob'])
+            result = subprocess.check_output([sys.executable, '-I', '-'], input=program, cwd=tmp)
+            if result != expected:
+                raise ValueError('Different output for '+name)
+            print('PASS', name, 'exact output bytes')
 
 
 def modules(mathlib=None, panels=None):
@@ -86,12 +87,21 @@ def modules(mathlib=None, panels=None):
             source = git('cat-file', 'blob', entry['blob'])
             if re.findall(r'^import ([\w.]+)', source.decode(), re.M) != entry['imports']:
                 raise ValueError('Changed imports '+name)
+            context = entry.get('context', '')
+            prefix = context+'_' if context else ''
+            if context and (not re.fullmatch('[A-Za-z0-9]+', context) or not name.startswith(prefix)):
+                raise ValueError('Invalid build context '+name)
+            module = name.removeprefix(prefix)
             for dep in entry['imports']:
-                visit(dep, stack | {name})
+                resolved = prefix+dep if prefix+dep in records else dep
+                visit(resolved, stack | {name})
             if mathlib:
-                (out/(name+'.lean')).write_bytes(source)
-                log = subprocess.check_output(['lean','-j1','-s65536','-o',name+'.olean',name+'.lean'],
-                                              env=env, cwd=out, text=True)
+                folder = out / context
+                folder.mkdir(exist_ok=True)
+                local = dict(env, LEAN_PATH=os.pathsep.join([str(folder), env['LEAN_PATH']]))
+                (folder/(module+'.lean')).write_bytes(source)
+                log = subprocess.check_output(['lean','-j1','-s65536','-o',module+'.olean',module+'.lean'],
+                                              env=local, cwd=folder, text=True)
                 reports = re.findall(r"^'.*?' (?:depends on axioms: \[[^\]]*\]|does not depend on any axioms)", log, re.M)
                 if sorted(reports) != sorted(entry['axiom_lines']) or 'sorryAx' in log:
                     raise ValueError('Axiom report mismatch '+name)

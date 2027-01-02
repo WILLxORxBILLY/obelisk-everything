@@ -129,16 +129,16 @@ for item in companions.values():
         raise SystemExit('Unpinned companion '+item['path'])
     entries.add((item['path'],item['blob']))
 start = pins['anchors']['U31']['commit']
-end = pins['anchors']['C99']['commit']
+end = pins['anchors']['C100']['commit']
 folder = 'new/joint-acquisition-frontier/core-concordance-v1'
 delta = git('diff','--no-renames','--name-status',start,end,'--',folder).decode().splitlines()
-if len(delta) != 18:
+if len(delta) != 21:
     raise SystemExit('Unexpected continuation delta')
 for change in delta:
     code, path = change.split('\t')
     if code != 'A' or (path, git('rev-parse', end+':'+path).decode().strip()) not in entries:
         raise SystemExit('Missing continuation '+path)
-print('PASS 18 Core XCI through XCIX reports and companions')
+print('PASS 21 Core XCI through C reports and companions')
 
 if (PINS/'advances.json').is_file():
     delta=json.loads((PINS/'advance-native.json').read_bytes())

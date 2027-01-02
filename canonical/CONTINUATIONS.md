@@ -73,7 +73,7 @@ The last command compares the embedded Python and complete JSON results. It also
 python3 -B canonical/tools/continuations.py --mathlib "$MATHLIB" --panels "$PANELS"
 ```
 
-Each fresh build compares the printed axiom reports. The ledger covers the names requested by each source. Tail and Budget34 use compiler-backed native decisions, whose extra axioms are retained verbatim. The earlier Budget uses the separate [controller replay](RECEIVERS.md). Passing a numerical lemma does not verify the search that supplied its input.
+Each fresh build compares the printed axiom reports. The ledger covers the names requested by each source. Tail, Budget34, Budget40 and Exclusion40 use compiler-backed native decisions, whose extra axioms are retained verbatim. The earlier Budget uses the separate [controller replay](RECEIVERS.md). Passing a numerical lemma does not verify the search that supplied its input.
 
 
 For XCVI use Python with SymPy and a C++17 compiler. The optional large run adds the slow 15–17 dimensional matrices. The two following controls use the Python standard library.
@@ -86,7 +86,7 @@ python3 -I canonical/tools/pairfold.py
 
 The large compass replay matched every pinned witness and rank trace through dimension 17 after trimming outer whitespace. The nullity-two calculation uses rational arithmetic. The second modular construction covers 4–14 and nine seeds in dimension seven. The general observer conjecture is still open.
 
-For the original XCVII and XCVIII numerical tables, run `python3 -B canonical/tools/continuations.py --tables` with NumPy and SciPy installed. Both scripts use the filename `replay.csv`. The checker runs them in separate temporary directories and compares each complete file against its [pinned output](registry/companions.json). It also compares the complete XCIX grouped-width output.
+For the original XCVII and XCVIII numerical tables, run `python3 -B canonical/tools/continuations.py --tables` with NumPy and SciPy installed. Both scripts use the filename `replay.csv`. The checker runs them in separate temporary directories and compares each complete file against its [pinned output](registry/companions.json). It also compares the complete outputs for XCIX and C.
 
 ## What can be combined at a single visit?
 
@@ -95,3 +95,9 @@ The [grouped decoder](GROUPED.md) uses several bits from one returned probe. [Di
 Run `python3 -I canonical/tools/sweeps.py` for the [J8 sweep](registry/THEOREMS.md#n62). The 40,320 orders reduce to 38 successful field actions and 19 partitions. A before-and-after comparison yields the charge without identifying every step. The [first occurrence criterion](registry/THEOREMS.md#r56) still needs evidence excluding periodic alternatives.
 
 For the [dimension-twelve result](registry/THEOREMS.md#k30), the 143 allowance replaces the earlier 139 lower test. Combining the outside cost and silent correction on each admissible pair is essential. The Lean replay checks absorption and the conditional arithmetic. Run `python3 -B canonical/tools/join_receipts.py` to compare the 73 requested layers, both aggregate counts, 725 progress checkpoints and the final row. The reported 310,235,099-pair exhaustive join was not independently regenerated here. Its search program requests 2³¹ unsigned counters before layer storage, and its intermediate keys alone exceed the available workspace disk.
+
+## Can a verifier also discover the frame?
+
+[Core C](CANDIDATES.md) starts with a candidate. Its filter stays fixed across settings and rejects misses. A grouped answer of width log₂ n plus a constant suffices under that contract. [Core XCIX](GROUPED.md) recovers the whole frame at width 2 log₂ n plus a constant. The verifier depends on the proposed column. Using it for discovery would also require a way to supply candidates within the stated resource bound. Run `python3 -I canonical/tools/candidates.py` to check the small-frame control.
+
+The two versions of Indicial.lean illustrate a related proof issue. The historical Weyl calculation imports the original revision, while the later Indices proof uses the expanded one with the residual image theorem. The continuation checker builds the later pair under its own module directory and keeps Pivot shared. Replacing the old dependency would change what was actually verified.
