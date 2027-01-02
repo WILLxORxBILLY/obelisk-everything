@@ -26,7 +26,7 @@ try{
 }catch(e){gl=null;host.innerHTML='WebGL unavailable. The exact comparison records and plates remain available.';$('png').disabled=true}
 const val=id=>+$(id).value,put=(id,h,z)=>$(id).innerHTML=svg(950,h,z)
 const bit=(x,i)=>x>>i&1, par=x=>x?1^par(x&(x-1)):0
-const P=[2,7,10,5,0],Y=R(11).map(j=>[0]),target=j=>bit(1181,j)*1181
+let word=W,P=[2,7,10,5,0],Y=R(11).map(j=>[0]),target=j=>bit(1181,j)*1181
 W.forEach((i,k)=>Y.forEach((p,j)=>p.push(p[k]^(((i===j)^par(A[i]&p[k]))<<i))))
 ck(W.length===159&&Y.map((p,j)=>(p[159]!==target(j))<<j).reduce((a,b)=>a+b)===832)
 options("col",[["All",-1],["Five projected",-2],...R(11).map(i=>[i,i])],-1)
@@ -43,7 +43,7 @@ if(gl){
 }
 function trace(){
  let t=val('step'),sel=val('col'),bad=[],vis=j=>sel===-1||sel===j||(sel===-2&&P.includes(j))
- $('price').textContent=t+' / 159'+(t?'   ·   actor '+W[t-1]:'')
+ $('price').textContent=t+' / '+word.length+(t?'   ·   actor '+word[t-1]:'')
  let z=txt(22,28,'Full displacement',ink,18,'start',700)+txt(355,28,'Required',ink,18,'start',700)+txt(690,28,'Difference   /   XOR',ink,18,'start',700)
  for(let j of R(11)){
   let x=Y[j][t],r=target(j),c=P.includes(j)?g:u
@@ -63,7 +63,7 @@ function trace(){
  $('mismatch').textContent='Guards across · actors down    /    '+bad.filter(vis).length+' visible failures    /    all failed guards  '+(bad.join(', ')||'none')
 }
 $('step').oninput=$('col').onchange=trace
-for(let [id,v] of [['home',0],['end',159],['minus',-1],['plus',1]])$(id).onclick=()=>{$('step').value=Math.abs(v)===1?val('step')+v:v;trace()}
+for(let [id,v] of [['home',0],['end',999],['minus',-1],['plus',1]])$(id).onclick=()=>{$('step').value=Math.abs(v)===1?val('step')+v:v;trace()}
 $('flat').onclick=()=>reset(true);$('iso').onclick=()=>reset()
 $('png').onclick=()=>{render();let a=document.createElement('a');a.download='trace-'+val('step')+'.png';a.href=gl.domElement.toDataURL();a.click()}
 function menu(){
@@ -232,3 +232,37 @@ function design(){
  put('design',467,z)
 }
 $('first').oninput=$('second').oninput=design;design()
+function graph(){
+ let {b,rows,summary:[m,count,big,best]}=window.DATA.stats[val('budget')]
+ let top=rows.length-1
+ $('radius').max=top
+ let i=val('radius'),x=k=>55+510*k/top,y=v=>315-27*Math.log10(v)
+ let z=txt(20,27,'Budget '+b,ink,18,'start',700)+txt(187,27,'Ball',u)+txt(261,27,'Requested',g)+txt(395,27,'Full matrices',o)
+ for(let j of [0,2,4,6,8,10])z+=line(55,315-j*27,570,315-j*27,f,2)+txt(49,320-j*27,j?'10^'+j:1,ink,13,'end')
+ for(let a of [0,10,20,30,40,50,60,top])z+=txt(x(a),338,a,ink,14,'middle')
+ z+=line(x(i),43,x(i),315,ink,1)
+ for(let [s,c] of [[2,u],[5,o],[4,g]]){
+  for(let j=1;j<=top;j++)z+=line(x(j-1),y(rows[j-1][s]),x(j),y(rows[j][s]),c,2.5)
+  z+=dot(x(i),y(rows[i][s]),4,c)
+ }
+ z+=rect(599,14,339,333,'#f3f8f6')+txt(619,44,'Layer '+i,ink,19,'start',700)
+ for(let [j,[a,k]] of [['New states',1],['Ball',2],['Opposite pairs',3],['Requested',4],['Full matrices',5],['Largest list',6]].entries())z+=txt(619,77+27*j,a)+txt(917,77+27*j,fmt(rows[i][k]),ink,16,'end',700)
+ z+=line(614,230,918,230,'#bbcfc9')+txt(619,258,'Final meetings')+txt(917,258,fmt(m),ink,16,'end')+txt(619,290,'Lift pairs')+txt(917,290,fmt(count),ink,16,'end')+txt(619,323,'Minimum completed',g)+txt(917,323,best,g,21,'end',700)
+ put('join',368,z)
+ $('joinval').textContent='Largest endpoint list  '+big+'   ·   retained correction minimum  '+summaryAt(val('budget'))+'   ·   outside budget  '+b
+}
+function summaryAt(i){return window.DATA.stats[i].summary[4]}
+$('budget').onchange=()=>{$('radius').max=window.DATA.stats[val('budget')].rows.length-1;$('radius').value=$('radius').max;graph()}
+$('radius').oninput=graph;graph()
+
+$('trial').onchange=()=>{
+ word=val('trial')?w169:W
+ Y=R(11).map(j=>[0])
+ word.forEach((i,k)=>Y.forEach((p,j)=>p.push(p[k]^(((i===j)^par(A[i]&p[k]))<<i))))
+ if(val('trial'))ck(Y.every((p,j)=>p[169]===target(j)))
+ for(let [j,a] of trails.entries()){
+   a.pts=Y[j].map((x,t)=>new T.Vector3(t*82.68/word.length-41,wt(x)*3-13,(j-5)*5))
+   a.path.geometry.dispose();a.path.geometry=new T.BufferGeometry().setFromPoints(a.pts)
+ }
+ $('step').max=word.length;$('step').value=word.length;trace()
+}

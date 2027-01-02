@@ -2,7 +2,7 @@
 
 ## Adaptivity strictly saves normalized reads
 
-Use the [existing length-169 tree witness](../20/trees.txt) on Sparse A. "Optimal" here includes its established seven-leaf tree optimum. Demand identification of an unknown nonzero live guard among all 1,023. One trial returns the sign at a chosen cyclic offset of this one template. Trials start in the same guard and only their specified bit is available. This is a different oracle from the twelve-call quantum bank. No physical permission for the sign read is inferred.
+Use the [existing length-169 tree witness](../20/trees.txt) on Sparse A. The [final join](Join.md) certifies optimality over all words. Demand identification of an unknown nonzero live guard among all 1,023. One trial returns the sign at a chosen cyclic offset of this one template. Trials start in the same guard and only their specified bit is available. This is a different oracle from the twelve-call quantum bank. No physical permission for the sign read is inferred.
 
 **Result for the normalized algebra.** Eleven trials are necessary and sufficient adaptively. No eleven fixed trials suffice. The displayed adaptive protocol also minimizes total leaf depth, equal to 10,356. The latter is an unweighted sum over labels. Interpreting it as an average requires specifying the uniform distribution separately.
 

@@ -1,4 +1,4 @@
-# One extremizer, three possible prices
+# The reduction to three candidate lengths
 
 ## The common mask and the 139 join
 
@@ -52,7 +52,7 @@ By [Guard.allowance](Guard.lean), $p'+s\le b$ iff both the old bound with contin
 
 Starting at the full 121-bit target, undo one complete round at a time. Keep a suffix only if the corresponding projected prefix minimum plus the suffix cost fits. Check the cyclic suffix bounds too when used. At a fixed depth the same full matrix with a cheaper admissible suffix dominates, since any common prefix still works and all crossing constraints become weaker. This recursion never requires that the chosen history actually use the cheapest projected prefix. At depth zero demand the full zero matrix. A projected terminal flag by itself proves nothing.
 
-## Results and the unresolved lengths
+## Results before the final join
 
 [Anchored 163](anchor163.txt) reaches projected targets at 18 and 19 rounds. [Perfect 163](perfect163.txt) reaches them at 19–22. Neither produces a single full return. Thus **all 45 missing-eight configurations and the perfect case are excluded through 163**. With [the ceiling and strict competitor gap](Ceiling.md),
 $$
@@ -62,4 +62,4 @@ All extremizers have the Sparse A comparison graph up to relabeling. The asserti
 
 [No-memo control](full159.txt) counts 6,256,000 and 39,168 actual projected histories at 20 and 21 rounds. The latter includes the illustrated false positive. [Lean](Guard.lean) checks all eleven columns and [Obelisk](Trial.obl) propagates all eleven rows. Both failure sets are $\{6,8,9\}$ in this example. The [unanchored mixed run](mixed159.txt) uses all eight choices even at the end. The [159](exact159.txt) and [161](exact161.txt) perfect controls omit the swapped pair bounds. The [projected run](round159.txt) is a deliberately weaker baseline.
 
-[Perfect 167](perfect167.txt) excludes that entire schedule independently of any silent cap. The 139 join alone gives only cap 25 at 165 and cap 27 at 167. The larger caps admit different local lists. [The strengthened exclusion](Remaining.md) handles all 45 strings through 167 and reduces the larger caps to fixed residual targets. These tests alone leave the numerical maximum open.
+[Perfect 167](perfect167.txt) excludes that entire schedule independently of any silent cap. The 139 join alone gives only cap 25 at 165 and cap 27 at 167. The larger caps admit different local lists. [The strengthened exclusion](Remaining.md) handles all 45 strings through 167 and reduces the larger caps to fixed residual targets. The [143 join](Join.md) eliminates both remaining shorter lengths and proves 169.
