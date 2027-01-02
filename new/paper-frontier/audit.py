@@ -5,7 +5,7 @@ from functools import lru_cache
 
 def git(*args):
     return subprocess.check_output(['git',*args],cwd=Path(__file__).resolve().parents[2])
-pins={row.split()[0] for ledger in ('heads.txt','01/upstream.txt','02/upstream.txt','03/upstream.txt','04/upstream.txt','05/upstream.txt','05/latest.txt','06/upstream.txt','07/upstream.txt','08/upstream.txt','09/upstream.txt','10/upstream.txt','11/upstream.txt','12/upstream.txt','13/upstream.txt','14/upstream.txt','15/upstream.txt','16/upstream.txt','17/upstream.txt','18/upstream.txt','19/upstream.txt','20/upstream.txt','21/upstream.txt','22/upstream.txt','23/upstream.txt','24/upstream.txt') for row in Path(ledger).read_text().splitlines()}
+pins={row.split()[0] for ledger in ('heads.txt','01/upstream.txt','02/upstream.txt','03/upstream.txt','04/upstream.txt','05/upstream.txt','05/latest.txt','06/upstream.txt','07/upstream.txt','08/upstream.txt','09/upstream.txt','10/upstream.txt','11/upstream.txt','12/upstream.txt','13/upstream.txt','14/upstream.txt','15/upstream.txt','16/upstream.txt','17/upstream.txt','18/upstream.txt','19/upstream.txt','20/upstream.txt','21/upstream.txt','22/upstream.txt','23/upstream.txt','24/upstream.txt','25/upstream.txt') for row in Path(ledger).read_text().splitlines()}
 for h in pins: assert git('cat-file','-t',h)==b'commit\n'
 @lru_cache(None)
 def blob(h,f):
