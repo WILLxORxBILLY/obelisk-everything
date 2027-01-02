@@ -82,7 +82,7 @@ When files arrive, rerun `checks/run_all.py` and `checks/obl_eval2.py` over the 
    - Report 19's and Blueprint 20's figures are now all checked (ledger sections E and F).
    - The native battery is done (ledger section K). The actual fixtures do not embed the independent four-mark model through their receipts. What remains is a signed structure that the fixtures themselves supply: resident uniformity leaves only two, and neither works.
    - Is there a native operation, short of a supplied reference, that makes the literal sign a function of the state? The ledger's countermodel says the present words have none.
-   - Answered Jan 2, 2027 (ledger M8 to M11, ALGORITHM section 1.23): the controlled contact set is universal in encoded form. Its closure is exactly USp or SO of 2^(k+1), because the literal layer is real. With one non-real phase it is SU(2^(k+1)). Still open: an explicit efficient encoding and compile cost for k logical qubits, and odd numbers of marks, where the product of all Majoranas commutes with every gate.
+   - Answered Jan 2, 2027 (ledger M8 to M11, ALGORITHM section 1.23): the controlled contact set is universal in encoded form. Its closure is exactly USp or SO of 2^(k+1), because the literal layer is real. With one non-real phase it is SU(2^(k+1)). The compile cost is answered too (ledger M12 and M13, ALGORITHM section 1.24): O(log(1/ε)^1.45) gates per logical 2-qubit gate, at least Ω(log 1/ε), on 2L + 1 qubits, from the all-zero start. Still open: explicit constants or exact synthesis on the 8-mark set, a layout-aware cost, and odd numbers of marks, where the product of all Majoranas commutes with every gate.
 
 ## 5. How to resume in a new session
 

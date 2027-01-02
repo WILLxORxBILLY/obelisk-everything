@@ -124,7 +124,7 @@ for k, (cl, title, sub) in enumerate(rungs):
     body.append(text(56, y + 43, sub, 12, fg))
     if k < len(rungs) - 1: body.append(f'<line x1="380" y1="{y + 56}" x2="380" y2="{y + 72}" stroke="{INK2}" stroke-width="2"/>')
     y += 72
-cap, yend = para(24, y + 12, 'The first step beyond classical simulation is the premise this lane found missing: coherent control of contact words whose native endpoints differ. The literal layer is real (every coefficient is +1 or -1), so all of SU needs one more supplied phase (quantum_frontier.py, universality.py; ledger section M).')
+cap, yend = para(24, y + 12, 'The first step beyond classical simulation is the premise this lane found missing: coherent control of contact words whose native endpoints differ. The literal layer is real (every coefficient is +1 or -1), so all of SU needs one more supplied phase. Compile cost: O(log(1/eps)^1.45) gates per logical 2-qubit gate (quantum_frontier.py, universality.py, compile_cost.py; ledger section M).')
 body += cap
 out['plate-frontier.svg'] = svg(760, yend + 14, body, 'The quantum frontier')
 ok = True
