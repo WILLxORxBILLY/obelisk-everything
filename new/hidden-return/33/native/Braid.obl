@@ -1,0 +1,58 @@
+model Braid {
+port [p1,p2,p4,p8,p16,p32,p64,p128]
+compare = [[0,1,1,0,1,0,0,0],[1,0,0,1,0,1,0,0],[1,0,0,1,0,0,1,0],[0,1,1,0,0,0,0,1],[1,0,0,0,0,1,1,0],[0,1,0,0,1,0,0,1],[0,0,1,0,1,0,0,1],[0,0,0,1,0,1,1,0]]
+}
+p3 = produce(p1,p2)
+p5 = produce(p1,p4)
+p17 = produce(p1,p16)
+p10 = produce(p2,p8)
+p34 = produce(p2,p32)
+p12 = produce(p4,p8)
+p136 = produce(p8,p128)
+p192 = produce(p64,p128)
+p7 = produce(p2,p5)
+p39 = produce(p5,p34)
+p42 = produce(p8,p34)
+p27 = produce(p10,p17)
+p46 = produce(p12,p34)
+p224 = produce(p32,p192)
+p41 = produce(p3,p42)
+p104 = produce(p136,p224)
+case lstart = [p1,p1,p1,p1,p1,p1,p1,p1,p2,p2,p2,p2,p3,p3,p3,p3]
+case rstart = [p7,p8,p32,p41,p46,p39,p27,p104,p104,p27,p39,p46,p46,p39,p27,p104]
+read start = other(compare(p1,lstart),compare(p1,rstart))
+case laba = [turn(p1,turn(p2,turn(p1,p1))),turn(p1,turn(p2,turn(p1,p1))),turn(p1,turn(p2,turn(p1,p1))),turn(p1,turn(p2,turn(p1,p1))),turn(p1,turn(p2,turn(p1,p1))),turn(p1,turn(p2,turn(p1,p1))),turn(p1,turn(p2,turn(p1,p1))),turn(p1,turn(p2,turn(p1,p1))),turn(p1,turn(p2,turn(p1,p2))),turn(p1,turn(p2,turn(p1,p2))),turn(p1,turn(p2,turn(p1,p2))),turn(p1,turn(p2,turn(p1,p2))),turn(p1,turn(p2,turn(p1,p3))),turn(p1,turn(p2,turn(p1,p3))),turn(p1,turn(p2,turn(p1,p3))),turn(p1,turn(p2,turn(p1,p3)))]
+case raba = [turn(p1,turn(p2,turn(p1,p7))),turn(p1,turn(p2,turn(p1,p8))),turn(p1,turn(p2,turn(p1,p32))),turn(p1,turn(p2,turn(p1,p41))),turn(p1,turn(p2,turn(p1,p46))),turn(p1,turn(p2,turn(p1,p39))),turn(p1,turn(p2,turn(p1,p27))),turn(p1,turn(p2,turn(p1,p104))),turn(p1,turn(p2,turn(p1,p104))),turn(p1,turn(p2,turn(p1,p27))),turn(p1,turn(p2,turn(p1,p39))),turn(p1,turn(p2,turn(p1,p46))),turn(p1,turn(p2,turn(p1,p46))),turn(p1,turn(p2,turn(p1,p39))),turn(p1,turn(p2,turn(p1,p27))),turn(p1,turn(p2,turn(p1,p104)))]
+read aba = other(compare(p1,laba),compare(p1,raba))
+case lbab = [turn(p2,turn(p1,turn(p2,p1))),turn(p2,turn(p1,turn(p2,p1))),turn(p2,turn(p1,turn(p2,p1))),turn(p2,turn(p1,turn(p2,p1))),turn(p2,turn(p1,turn(p2,p1))),turn(p2,turn(p1,turn(p2,p1))),turn(p2,turn(p1,turn(p2,p1))),turn(p2,turn(p1,turn(p2,p1))),turn(p2,turn(p1,turn(p2,p2))),turn(p2,turn(p1,turn(p2,p2))),turn(p2,turn(p1,turn(p2,p2))),turn(p2,turn(p1,turn(p2,p2))),turn(p2,turn(p1,turn(p2,p3))),turn(p2,turn(p1,turn(p2,p3))),turn(p2,turn(p1,turn(p2,p3))),turn(p2,turn(p1,turn(p2,p3)))]
+case rbab = [turn(p2,turn(p1,turn(p2,p7))),turn(p2,turn(p1,turn(p2,p8))),turn(p2,turn(p1,turn(p2,p32))),turn(p2,turn(p1,turn(p2,p41))),turn(p2,turn(p1,turn(p2,p46))),turn(p2,turn(p1,turn(p2,p39))),turn(p2,turn(p1,turn(p2,p27))),turn(p2,turn(p1,turn(p2,p104))),turn(p2,turn(p1,turn(p2,p104))),turn(p2,turn(p1,turn(p2,p27))),turn(p2,turn(p1,turn(p2,p39))),turn(p2,turn(p1,turn(p2,p46))),turn(p2,turn(p1,turn(p2,p46))),turn(p2,turn(p1,turn(p2,p39))),turn(p2,turn(p1,turn(p2,p27))),turn(p2,turn(p1,turn(p2,p104)))]
+read bab = other(compare(p1,lbab),compare(p1,rbab))
+case lshorter = [turn(p1,turn(p2,p1)),turn(p1,turn(p2,p1)),turn(p1,turn(p2,p1)),turn(p1,turn(p2,p1)),turn(p1,turn(p2,p1)),turn(p1,turn(p2,p1)),turn(p1,turn(p2,p1)),turn(p1,turn(p2,p1)),turn(p1,turn(p2,p2)),turn(p1,turn(p2,p2)),turn(p1,turn(p2,p2)),turn(p1,turn(p2,p2)),turn(p1,turn(p2,p3)),turn(p1,turn(p2,p3)),turn(p1,turn(p2,p3)),turn(p1,turn(p2,p3))]
+case rshorter = [turn(p1,turn(p2,p7)),turn(p1,turn(p2,p8)),turn(p1,turn(p2,p32)),turn(p1,turn(p2,p41)),turn(p1,turn(p2,p46)),turn(p1,turn(p2,p39)),turn(p1,turn(p2,p27)),turn(p1,turn(p2,p104)),turn(p1,turn(p2,p104)),turn(p1,turn(p2,p27)),turn(p1,turn(p2,p39)),turn(p1,turn(p2,p46)),turn(p1,turn(p2,p46)),turn(p1,turn(p2,p39)),turn(p1,turn(p2,p27)),turn(p1,turn(p2,p104))]
+read shorter = other(compare(p1,lshorter),compare(p1,rshorter))
+case lab = [turn(p2,turn(p1,p1)),turn(p2,turn(p1,p1)),turn(p2,turn(p1,p1)),turn(p2,turn(p1,p1)),turn(p2,turn(p1,p1)),turn(p2,turn(p1,p1)),turn(p2,turn(p1,p1)),turn(p2,turn(p1,p1)),turn(p2,turn(p1,p2)),turn(p2,turn(p1,p2)),turn(p2,turn(p1,p2)),turn(p2,turn(p1,p2)),turn(p2,turn(p1,p3)),turn(p2,turn(p1,p3)),turn(p2,turn(p1,p3)),turn(p2,turn(p1,p3))]
+case rab = [turn(p2,turn(p1,p7)),turn(p2,turn(p1,p8)),turn(p2,turn(p1,p32)),turn(p2,turn(p1,p41)),turn(p2,turn(p1,p46)),turn(p2,turn(p1,p39)),turn(p2,turn(p1,p27)),turn(p2,turn(p1,p104)),turn(p2,turn(p1,p104)),turn(p2,turn(p1,p27)),turn(p2,turn(p1,p39)),turn(p2,turn(p1,p46)),turn(p2,turn(p1,p46)),turn(p2,turn(p1,p39)),turn(p2,turn(p1,p27)),turn(p2,turn(p1,p104))]
+read ab = other(compare(p1,lab),compare(p1,rab))
+case lbc = [turn(p4,turn(p2,p1)),turn(p4,turn(p2,p1)),turn(p4,turn(p2,p1)),turn(p4,turn(p2,p1)),turn(p4,turn(p2,p1)),turn(p4,turn(p2,p1)),turn(p4,turn(p2,p1)),turn(p4,turn(p2,p1)),turn(p4,turn(p2,p2)),turn(p4,turn(p2,p2)),turn(p4,turn(p2,p2)),turn(p4,turn(p2,p2)),turn(p4,turn(p2,p3)),turn(p4,turn(p2,p3)),turn(p4,turn(p2,p3)),turn(p4,turn(p2,p3))]
+case rbc = [turn(p4,turn(p2,p7)),turn(p4,turn(p2,p8)),turn(p4,turn(p2,p32)),turn(p4,turn(p2,p41)),turn(p4,turn(p2,p46)),turn(p4,turn(p2,p39)),turn(p4,turn(p2,p27)),turn(p4,turn(p2,p104)),turn(p4,turn(p2,p104)),turn(p4,turn(p2,p27)),turn(p4,turn(p2,p39)),turn(p4,turn(p2,p46)),turn(p4,turn(p2,p46)),turn(p4,turn(p2,p39)),turn(p4,turn(p2,p27)),turn(p4,turn(p2,p104))]
+read bc = other(compare(p1,lbc),compare(p1,rbc))
+case lcb = [turn(p2,turn(p4,p1)),turn(p2,turn(p4,p1)),turn(p2,turn(p4,p1)),turn(p2,turn(p4,p1)),turn(p2,turn(p4,p1)),turn(p2,turn(p4,p1)),turn(p2,turn(p4,p1)),turn(p2,turn(p4,p1)),turn(p2,turn(p4,p2)),turn(p2,turn(p4,p2)),turn(p2,turn(p4,p2)),turn(p2,turn(p4,p2)),turn(p2,turn(p4,p3)),turn(p2,turn(p4,p3)),turn(p2,turn(p4,p3)),turn(p2,turn(p4,p3))]
+case rcb = [turn(p2,turn(p4,p7)),turn(p2,turn(p4,p8)),turn(p2,turn(p4,p32)),turn(p2,turn(p4,p41)),turn(p2,turn(p4,p46)),turn(p2,turn(p4,p39)),turn(p2,turn(p4,p27)),turn(p2,turn(p4,p104)),turn(p2,turn(p4,p104)),turn(p2,turn(p4,p27)),turn(p2,turn(p4,p39)),turn(p2,turn(p4,p46)),turn(p2,turn(p4,p46)),turn(p2,turn(p4,p39)),turn(p2,turn(p4,p27)),turn(p2,turn(p4,p104))]
+read cb = other(compare(p1,lcb),compare(p1,rcb))
+case lbb = [turn(p2,turn(p2,p1)),turn(p2,turn(p2,p1)),turn(p2,turn(p2,p1)),turn(p2,turn(p2,p1)),turn(p2,turn(p2,p1)),turn(p2,turn(p2,p1)),turn(p2,turn(p2,p1)),turn(p2,turn(p2,p1)),turn(p2,turn(p2,p2)),turn(p2,turn(p2,p2)),turn(p2,turn(p2,p2)),turn(p2,turn(p2,p2)),turn(p2,turn(p2,p3)),turn(p2,turn(p2,p3)),turn(p2,turn(p2,p3)),turn(p2,turn(p2,p3))]
+case rbb = [turn(p2,turn(p2,p7)),turn(p2,turn(p2,p8)),turn(p2,turn(p2,p32)),turn(p2,turn(p2,p41)),turn(p2,turn(p2,p46)),turn(p2,turn(p2,p39)),turn(p2,turn(p2,p27)),turn(p2,turn(p2,p104)),turn(p2,turn(p2,p104)),turn(p2,turn(p2,p27)),turn(p2,turn(p2,p39)),turn(p2,turn(p2,p46)),turn(p2,turn(p2,p46)),turn(p2,turn(p2,p39)),turn(p2,turn(p2,p27)),turn(p2,turn(p2,p104))]
+read bb = other(compare(p1,lbb),compare(p1,rbb))
+
+prove covers(aba,bab)
+prove covers(bab,aba)
+prove covers(aba,ab)
+refute covers(shorter,aba)
+refute covers(aba,shorter)
+prove force(aba,0,bab,0)
+refute force(aba,0,shorter,0)
+prove force(bab,1,aba,1)
+prove covers(bc,cb)
+prove covers(cb,bc)
+refute covers([aba,shorter],bc)
+prove covers(start,bb)
+prove covers(bb,start)
