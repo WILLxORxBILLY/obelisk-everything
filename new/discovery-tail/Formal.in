@@ -1,0 +1,85 @@
+import Std
+namespace Tail
+
+def decode (s : String) : Array Nat :=
+  ((s.splitOn " ").map String.toNat!).toArray
+
+def code := decode "@CODE@"
+def weights := decode "@PI@"
+def count := weights.size
+def norm : Nat := @DEN@
+def freq : Nat := @NUM@
+def rate : Nat := @GAIN@
+def unit : Nat := @UNIT@
+
+-- Column j of layer t is the count exiting at type j after t turns.
+def amt (row t j : Nat) : Nat := (row >>> (9*(t*count+j))) % 512
+def layers (row t : Nat) : Nat :=
+  (List.range count).foldl (fun s j => s + amt row t j) 0
+
+def validate (program : Array Nat) (numerator : Nat) : Bool := Id.run do
+  if count != 88 || program.size % 3 != 0 || norm == 0 || unit == 0 then return false
+  let mut pool : Array (Nat × Nat) := #[(0,0)]
+  let mut rows : Array Nat := #[]
+  for i in [:program.size/3] do
+    let tag := program[3*i]!
+    let a := program[3*i+1]!
+    let b := program[3*i+2]!
+    if tag != 0 && tag != 4 && (a == 0 || a > i) then return false
+    if tag >= 2 && (b == 0 || b > i) then return false
+    match tag with
+    | 0 =>
+      if a >= count || b >= 270 then return false
+      pool := pool.push (1 <<< (9*a),1)
+    | 1 =>
+      let (x,n) := pool[a]!
+      if b == 0 || b > 8 then return false
+      pool := pool.push (x <<< (9*b*count),n)
+    | 2 =>
+      let (x,n) := pool[a]!
+      let (y,m) := pool[b]!
+      if n+m > 270 then return false
+      pool := pool.push (x+y,n+m)
+    | 3 =>
+      if pool[a]! != pool[b]! then return false
+      pool := pool.push pool[a]!
+    | 4 =>
+      let (x,n) := pool[b]!
+      if a != rows.size || n != 270 || x >>> (9*9*count) != 0 then return false
+      rows := rows.push x
+      pool := pool.push (0,0)
+    | _ => return false
+  if rows.size != count || weights.toList.sum != norm then return false
+  let mut total := 0
+  let mut marked := 0
+  let mut balance := (List.replicate count 0).toArray
+  for i in [:count] do
+    let row := rows[i]!
+    let w := weights[i]!
+    if w == 0 then return false
+    let mut sum := 0
+    for t in [:9] do
+      let mut n := 0
+      for j in [:count] do
+        let k := amt row t j
+        n := n+k
+        balance := balance.set! j (balance[j]! + w*k)
+      total := total + w*n*t
+      if t == 8 then marked := marked + w*n
+      sum := sum + n
+    if sum != 270 then return false
+  if balance != weights.map (fun w => 270*w) then return false
+  return total*unit == rate*270*norm && marked*@FDEN@ == numerator*270*norm
+
+theorem equalChoicesAndFrequency : validate code freq = true := by native_decide
+theorem wrongFrequency : validate code (freq+1) = false := by native_decide
+theorem damagedLeaf : validate (code.set! 1 count) freq = false := by native_decide
+
+theorem tightSplit (x y l r : Nat) (a : l ≤ x) (b : r ≤ y)
+    (eq : x+y = l+r) : x=l ∧ y=r := by omega
+
+end Tail
+#print axioms Tail.equalChoicesAndFrequency
+#print axioms Tail.wrongFrequency
+#print axioms Tail.damagedLeaf
+#print axioms Tail.tightSplit
