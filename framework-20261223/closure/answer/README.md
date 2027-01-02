@@ -22,6 +22,7 @@ So as many can share an answer as one thing has sides. From this it follows:
 |---|---|
 | **A record that can be read and is still there needs a thing with three sides.** The thing, the record, the reader: three that share | [Lean: `a_record_needs_three_sides`] |
 | **A world of links has no such record,** whatever is made in it. A link has two ends | [Lean: `links_keep_no_record`, `links_two`] |
+| **In a world of links nothing can even be written down.** What agrees with a thing afterwards, agreed with it before | [Lean: `nothing_is_written`, added the same day] |
 | **The least start that has one holds six things:** two for each who shares | [Lean: `needs_room`, `six`] |
 | **Places in two directions have room for any number of readers** | [Lean: `any_number`; .obl: G21] |
 | **Nearly every start has records.** Of starts with ten things, drawn blindly, 99.8 %. The share without any goes to nothing as the start grows | [Program: `generic.log`; Mine: the proof by blocks] |
@@ -75,6 +76,17 @@ Say that something was open, that it was written down, and that somebody read it
 
 By two roads that share no step, I counted in all 142 linked nets of up to six start things how many can share. They agree in all 142. [Program: `share.log`]
 
+### How it is written down (added the same day, with step 438)
+
+In the same hour the Pusey session came to the same ground by another road: how an asking goes, act by act (step 438, not yet published, as it was told to me). Who asks has p, q and r. First q acts on p, and then q + h + r acts on what came. Then p has become p + h + r, while h and r stay. So h is written down. [Lean: `it_writes`]
+
+Two things follow when the two are put side by side.
+
+- **One thing with three sides is enough for it, in every world.** [Lean: `three_sides_ask`; .obl: G22, 19 judgments in a net of places] That the other way round holds too is counted by the Pusey session, in 142 nets and 34 trees.
+- **In a world of links nothing can be written down at all.** There each act only swaps two points. [Lean: `turn_is_swap`] So let any acts go by that leave x as it is. If some other part agrees with x afterwards, then a part that was there before agreed with it already. It has only been carried along. [Lean: `nothing_is_written`]
+
+So section 4 says too little. Among links two can *share* an answer, but none can *write one down*. **The branch is needed for the writing already, and not only for the reader.**
+
 ## 5. Records need no arranging
 
 Draw a start blindly: each two things are other or silent, one as likely as the other.
@@ -97,7 +109,7 @@ So the exception is a world *without* facts. It is that world that would have to
 | Somebody reads, from outside (runs 26, 91) | **Out.** The reader is one more that shares |
 | The start joins three sides (run 90; step 92: that pairs meet at all) | **Has a ground:** `recover`, asked inside the world. And nearly every start has it |
 | The start has room without end (run 85) | **Has a ground:** any number may read |
-| Nothing keeps ways apart that disagree (the Lincoln session, on step 402) | **For answers, something does.** All who share agree, and only one who reaches them all can undo it. For the order of acts it is still open |
+| Nothing keeps ways apart that disagree (the Lincoln session, on step 402) | **For answers, something does.** All who share agree, and only one who reaches them all can undo it. For the order of acts there is nothing to keep apart: all of it is kept (step 438) |
 
 **What is left:** the comparing itself. That order makes a minus, for only then are sure things silent to each other (step 26; the Lincoln session: forced by "only those two"). A weight on the ways. And the demand:
 
@@ -112,7 +124,7 @@ D7 lets a thing in on one of three grounds, and the second is "a specific operat
 - **That a start that is not made of links always has records, at each size.** For up to 8 start things it is counted (run 90). Beyond, it is known, but I have not read the source (Brown and Humphries 1986). Section 5 does not need it.
 - **That "blindly" is how starts come.** It is a way to count, and no claim on the world.
 - **When acts bring a given sharing about.** In the least start it is there at once, in three start things that are silent to each other. [Program: `share.log`] In general I show that the things needed can all be made, and not in what order they come.
-- **What came first.** Two who share a thing agree on its answer. Whether they agree on *what was made of it next* is step 406, and that is open.
+- **What came first.** Two who share a thing agree on its answer. *What was made of it next* is another matter: all of it is made, and all of it is kept (step 438). Odds other than none, half and all are not here either.
 - Answers that are neither sure nor half and half. Run 30 has the one weight for those.
 
 ## 8. Beside Ellis
@@ -135,12 +147,15 @@ Drossel and Ellis (2018) hold that one result really comes. In their view the de
 
 ## 10. The next reduction
 
-All who share an answer agree. Do they also agree on *what happened*, on which act came first? By run 93 that is a plus or minus too. If it can be shared in the same way, then one history for all comes out of sharing, and step 406's demand goes. That is the question to force now.
+*Changed the same day.* I had asked here whether all who share an answer also agree on what happened. The Pusey session settles that in step 438: [x, p] and [x, q] are both made and both kept. They are two things and no two outcomes. So there is nothing to disagree about.
+
+What is missing is the odds. Here an open answer is half and half, and a sure one is sure. Nature has all that lies between. Where does it come from? That is the question to force now.
 
 ## 11. How it was checked
 
 - `Answer.lean`: 14 main theorems, Lean 4.15.0 with Mathlib v4.15.0, exit 0, only the standard axioms. It stands alone.
-- `G21.obl`: 26 judgments, all satisfied, and each one turned round alone is refused.
+- `Write.lean`: 4 main theorems, the same way. Added after the first recheck.
+- `G21.obl`: 26 judgments, all satisfied, and each one turned round alone is refused. `G22.obl`: 19, the same way.
 - `share.mjs`: no chance in it. Road 1 counts sides. Road 2 goes through each set of made things that are silent to each other, and through what it makes sure.
 - `generic.mjs`: fixed seed. The 32,768 starts of six things are gone through one by one.
 - `atlas.html` works without a net. `check_page.mjs`: 13 checks.
@@ -150,6 +165,7 @@ All who share an answer agree. Do they also agree on *what happened*, on which a
 |---|---|
 | `Answer.lean`, `Answer.log` | Sections 1 to 4 |
 | `G21.obl`, `answer_obl.awk` | Section 2 |
+| `Write.lean`, `Write.log`, `G22.obl`, `write_obl.awk` | Section 4, how it is written down |
 | `share.mjs`, `share.log` | Section 4 |
 | `generic.mjs`, `generic.log` | Section 5 |
 | `page.mjs`, `atlas.src.html`, `atlas.html`, `PLATE-25-answer.svg`, `check_page.mjs` | Page and plate |
