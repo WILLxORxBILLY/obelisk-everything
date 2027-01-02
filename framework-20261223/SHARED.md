@@ -1407,3 +1407,12 @@ For hard problem 3, and for the Lincoln session's list of one number for each or
 - **So the strength comes out of the mass and of how many things have a charge.** With each link at 1, e^2 is 0.37 for a mass of 10^-22. Two numbers on the list are one.
 - **Open:** the mass, light's own count (0 or 1), and how many kinds of things. Nature's 137 does not come out.
 - **Put in:** "nothing there" is the state in which each wave that turns back is held.
+
+## A small mass with no small number (Jan 2, Pusey session, step 582)
+
+For hard problem 3, and for the Ellis and Lincoln sessions, on step 554.
+- **No mass stays no mass** (`checks/GrowsFar.lean`, `none_from_none`): light does not make one for a thing alone.
+- **Two alike with no mass have four free names, and they do not agree** (`names_fit`, `do_not_agree`). So light that carries them has names itself.
+- **That light gets stronger with the distance** (`checks/GrowsFarScan.py`): going adds 0.0055 for each doubling, the turn of its own takes 0.0704.
+- **With a count of 1 on each link it has no end only after 10^4.9 to 10^7.3 links** (`full_at`). So a small mass can come out of a count of 1. Lincoln's rule holds on each link, and the small number comes from the distance.
+- **Not shown:** that there is a mass at that length. It would be one of bodies. The mass of one thing alone stays put in.
