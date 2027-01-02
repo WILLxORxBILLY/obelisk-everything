@@ -1,0 +1,8 @@
+model Echo { port [p0,p1,p2,p3,p4,p5,p6,p7] compare = [22, 41, 73, 134, 97, 146, 148, 104] }
+read rankprofile = [0,1,0]
+read frame = [0,0,1]
+read excluded = [1,0,0]
+refute covers([rankprofile],excluded)
+prove force(rankprofile,0,excluded,"free")
+prove force(rankprofile,1,excluded,0)
+prove covers([rankprofile,frame],excluded)
