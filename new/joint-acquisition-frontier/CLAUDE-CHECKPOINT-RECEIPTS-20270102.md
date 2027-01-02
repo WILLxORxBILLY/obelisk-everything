@@ -40,3 +40,9 @@ Eleven distinct checkpoint receipts, including framework and Pusey separately. A
 - [Language handoff 9aeabd2d](https://github.com/WILLxORxBILLY/obelisk-everything/blob/9aeabd2d4c4781660b46754b95873f3574130d9a/obl-20261223/HANDOFF.md): Reviewer B arrived and its findings are recorded (roughly 900,000 lexer comparisons and 23,200 compiler-judged cases reported, zero differences; test coverage and validation issues remain). Both review reports now preserved in text, not independently rechecked and raw reviewer scratch still absent.
 
 No newly verified distinct session checkpoint on this pass. Algorithm, collection, and Maldacena still outstanding individually.
+
+## 17:24 UTC — algorithm walkthrough checkpoint
+
+- [Algorithm M20 handoff 1475e4a1](https://github.com/WILLxORxBILLY/obelisk-everything/blob/1475e4a11c57b94db32cf903e258cd79c440ddac/algorithm-20261223/HANDOFF.md): published research M1–M20, native Clifford/Majorana/Pfaffian signatures, real SO/USp closure, conditional SU synthesis, Arf law, count boundary and quaternionic split. Both last research full suites reported ALL SAME, with archived logs; no live jobs. Scratch scripts/notes/logs saved by Git blob deduplication. Replay instructions, exact chart vectors and other source pins preserved. Omitted extracted collection copies, build objects, compiled binaries, numpy arrays, regenerable screenshots and one PDF; raw transcript not verified. Sector selection, actual signed receipts, explicit synthesis costs and odd-mark cases remain open. The quoted deep-pass delivery concern is superseded by separately verified deep-pass handoffs above.
+
+Twelve distinct checkpoint receipts now verified (framework and Pusey counted separately). Collection organization and the distinct Maldacena scratch still not independently attested.
