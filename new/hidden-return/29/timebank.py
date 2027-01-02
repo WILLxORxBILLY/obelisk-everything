@@ -110,3 +110,16 @@ if __name__=='__main__':
         assert abs(t@J).sum()*225==2*8*450**2
         assert abs((m//2)@L@J).sum()*1125==2*1792*10*450**2
     print('Both triple channels positive, every basis path valid, exact variation 1/225 and 1/1125.')
+    t=np.array([(x in data["late"][0])-(x in data["late"][1])for x in even]);m=L@t
+    swap=np.array([[int(i^j==1) for j in O]for i in O],np.int64)
+    signs=1-2*A[O,:]
+    assert swap.sum()==56 and (swap@swap@swap==swap).all()
+    assert ((signs*(swap@signs)).sum(0)==56*(1-2*A[1])).all()
+    W=[]
+    for x in even:
+        seq=[x]
+        for a in data['pair']['first']['word']:seq.append(turn(a,seq[-1]))
+        v=1-2*B[1][seq[-1]]
+        W.append(np.outer(law(seq[2]),[15+7*v,15-7*v]).ravel())
+    assert abs(t@W).sum()*225==2*8*450*30*7
+    assert abs((m//2)@L@W).sum()*1125==2*1792*10*450*30*7

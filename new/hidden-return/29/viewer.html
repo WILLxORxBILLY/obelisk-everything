@@ -1,0 +1,271 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Six turns to see the missing fifty · Obelisk 29</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#112f42;background:#f5f4ec;font:15px/1.5 system-ui,sans-serif;--sea:#00695d;--ink:#102f42;--rust:#ae4021;--line:#cbd8d5;--mono:ui-monospace,'DejaVu Sans Mono',monospace}
+main{max-width:1480px;margin:auto;padding:18px 3vw}
+header,nav,.row,.top,.rail,.command,footer{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+header,.top,footer{justify-content:space-between}
+header,.tag,output,footer{font:600 12px/1.5 var(--mono);letter-spacing:.07em;color:var(--sea);text-transform:uppercase}
+header{border-bottom:1px solid var(--line);padding-bottom:13px}
+h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,serif;letter-spacing:-.035em;font-weight:400;line-height:1.08}h1{font-size:clamp(34px,4.7vw,76px);margin:18px 0 6px}h2{font-size:clamp(25px,2.1vw,36px);margin:8px 0 14px}h3{font-size:17px}
+p{color:#425d68;max-width:84ch}b{font-weight:650}
+button,select,input{accent-color:#00746b;color:inherit;cursor:pointer;font:600 14px system-ui;border-radius:6px;min-width:0}
+button,select{padding:8px 13px;background:#fff;border:1px solid #b5c8c8}
+button:hover,select:hover{border-color:#249384;color:var(--sea)}button.on{color:white;background:var(--ink);border-color:var(--ink)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d46922}
+nav{border-bottom:1px solid var(--line);gap:2px;margin:18px 0}
+nav button{border:0;background:none;border-bottom:3px solid transparent;padding:10px 14px;border-radius:0}
+nav button.on{color:var(--sea);background:#e2ede8;border-bottom-color:var(--sea)}
+.rail,.command{padding:11px 14px;background:#e2eae6;border-radius:9px;margin:12px 0}
+.rail input{flex:1}.rail button{min-width:50px}.rail output{min-width:84px;text-align:center}
+.split{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(350px,1fr);gap:16px}
+article,aside{padding:clamp(14px,1.6vw,26px);background:#fffefa;border:1px solid var(--line);border-radius:13px;min-width:0}
+aside{display:flex;flex-direction:column;justify-content:space-between;gap:13px}
+.dark{background:#0c2637;color:#fbfaf3}.dark .tag,.dark p{color:#a2d7d0}.dark button{background:#173a4b;border-color:#567481;color:white}
+.call{border-left:3px solid var(--sea);background:#e8f3eb;padding:12px 14px;color:#164e44;margin-top:10px}.warn{border-color:var(--rust);background:#faece0;color:#833317}
+svg{display:block;width:100%;height:auto;overflow:visible}svg text{font:14px var(--mono)}
+#orb{touch-action:none;cursor:grab}#orb:active{cursor:grabbing}
+.num{font:500 clamp(22px,2.4vw,36px)/1.36 var(--mono);letter-spacing:-.04em;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td{border-bottom:1px solid var(--line);padding:7px 0}td:last-child{text-align:right;font-family:var(--mono)}
+#tape{overflow:auto;padding:3px 2px 8px;display:flex;gap:3px}#tape button,.bit{flex:0 0 auto;border-radius:4px;background:#dcece6;color:#075d54;font:600 14px var(--mono);padding:7px 8px;border:1px solid transparent}
+#tape .b,.bit.b{background:#f6dfce;color:#993612}#tape .past{box-shadow:inset 0 -3px #4c7579}#tape .here{background:#17374e;color:white}#tape button:hover{border-color:#127870}
+details{margin:14px 0 0}summary{cursor:pointer;font-weight:600;color:var(--sea)}details p{margin:6px 0}
+code{font-family:var(--mono);overflow-wrap:anywhere}
+.legend{font-size:13px;color:#4b6270;display:flex;gap:12px;flex-wrap:wrap;margin:8px 0}
+.stack{display:grid;gap:7px}.stage{display:grid;grid-template-columns:48px auto;align-items:center;gap:10px;padding:12px;background:#edf2ee;border-radius:8px}.stage .num{color:var(--sea)}.stage.hot{background:#fbebd9}
+footer{border-top:1px solid var(--line);margin-top:20px;padding:14px 0;font-size:11px}
+#legacy{width:100%;height:86vh;border:0}label{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media(max-width:880px){.split{grid-template-columns:1fr}main{padding:11px 3vw}nav button,button,select{padding:8px 10px;font-size:13px}.rail input{order:5;flex-basis:100%}.rail output{margin-left:auto}.rail,.command{padding:9px}#orb{margin:15px 0}svg text{font-size:17px}.scroll{overflow-x:auto}.scroll svg{min-width:500px}td{font-size:13px}}
+h2{font-size:clamp(26px,3vw,42px);margin:8px 0}article h3{margin:7px 0}
+#canvas{margin-top:10px}#canvas svg{max-height:570px}.dark svg{max-height:485px}
+.hot{color:#ad411e}td{padding:6px 3px}input[type=range]{width:100%;max-width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:4px;margin:8px 0}
+.grid button{font:14px var(--mono)}button.sel{background:#f1cb8b;color:#0d2d3a}.muted{color:#567775}
+.bar{display:block;background:#cfe6df;height:9px;border-radius:3px;margin:3px 0}.stat{display:flex;gap:26px;flex-wrap:wrap}
+</style>
+<main>
+<header><span>OBELISK &nbsp; / &nbsp; HIDDEN RETURN &nbsp; 29</span><button onclick="save()">Save exact data ↓</button></header>
+<h1>Six turns to see the missing fifty</h1>
+<p>One detector reads a moving pair. Follow two preparations that agree on every possible five-turn experiment, then compare their sixth answer with what the same noisy hardware can reveal.</p>
+<nav id="tabs" aria-label="Experiments"></nav>
+<div id="bar" class="rail"><button id="play" onclick="play()">Play</button><button onclick="step(-1)" aria-label="Back one">−</button><button onclick="step(1)" aria-label="Forward one">+</button><input aria-label="Cut" id="cut" type="range" min="0" max="6" value="6" oninput="seek(+value)"><output id="clock"></output></div>
+<div id="out"></div><iframe title="Previous study" hidden id="legacy"></iframe>
+<footer><span>Exact binary arithmetic · display probabilities rounded</span><span>Offline study &nbsp; / &nbsp; no external requests</span></footer>
+</main>
+<script>
+'use strict'
+const data=/*DATA*/, {panel:F,controller:C,cells:U,deadline:D}=data
+const $=i=>document.getElementById(i), E=Array.from({length:8},(_,k)=>2**k)
+const B=(i,x)=>E.reduce((v,a,j)=>v^(i&a?par(F.rows[j]&x):0),0),par=x=>{let v=0;for(;x;x&=x-1)v^=1;return v}
+const turn=(a,x)=>x^(B(a,x)*a),range=n=>Array.from({length:n},(_,j)=>j)
+const ink='#112e43',sea='#007466',red='#af431d',violet='#655092',fog='#dce8e5',ice='#a2ebe0',sand='#ffbb7a',gold='#ffd580'
+const text=(x,y,s,c=ink,a='middle',sz=16)=>`<text x="${x}" y="${y}" fill="${c}" text-anchor="${a}" style="font-size:${sz}px">${s}</text>`
+const box=(x,y,w,h,c,r=4)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`
+const line=(a,b,c,w=1)=>`<path d="M${a} L${b}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`
+const svg=(w,h,t,id='')=>`<svg viewBox="0 0 ${w} ${h}" id="${id}">${t}</svg>`
+const row=xs=>`<table>${xs.map(x=>'<tr>'+x.map(y=>'<td>'+y+'</td>').join('')+'</tr>').join('')}</table>`
+const btn=(s,f,on)=>`<button class="${on?'on':''}" onclick="${f}">${s}</button>`
+const group=s=>'<div class="row">'+s+'</div>'
+const opts=(name,vals,v)=>group(vals.map((x,i)=>btn(x,`${name}=${i};draw()`,i===v)).join(''))
+const split=(l,r,dark=false)=>`<div class="split"><article class="${dark?'dark':''}">${l}</article><aside>${r}</aside></div>`
+let tab=0,n=6,max=6,timer=null,mode=0,law=0,gate=0,ix=0,full=0,chart=0,yaw=.6,pitch=.47,scope=0,recipe=0,start=2,v0=2,legacy=false
+const pages=['01  Deadline','02  Observability','03  Moving cells','04  Live source','05  Memory','06  Report 28']
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+function seek(t){stop();n=Math.max(0,t);draw()}
+function step(k){seek(n+k)}
+function play(){if(timer)return stop();if(n===max)n=0;draw();$('play').textContent='Pause';timer=setInterval(()=>{n++;draw();if(n>=max)stop()},720)}
+function go(j){tab=j;seekReset()}
+function seekReset(){stop();n=[6,5,3,0,2,0][tab];draw()}
+function save(){let a=document.createElement('a');a.download='return-29.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+function steps(w,a=[]){return '<div id="tape">'+['in',...w].map((x,i)=>`<button class="${i===n?'here':i<n?'past':''} ${a.includes(i)?'b':''}" onclick="seek(${i})">${x}${a.includes(i)?' •':''}</button>`).join('')+'</div>'}
+function path(x,w){let t=[x];for(let a of w)t.push(x=turn(a,x));return t}
+function deadline(){
+ let w=mode?[2,4]:D.pair.first.word, l=mode?U.trade:D.late,[a,b]=mode?[0,2]:[2,6]
+ max=w.length;n=Math.min(n,max)
+ let x=l.flat(),p=x.map(v=>path(v,w)),bits=p.map(t=>t.map(z=>B(1,z)))
+ let t='',r=385/(1+w.length)
+ for(let j=0;j<=max;j++){
+   let X=90+j*r
+   t+=text(X+r/2,20,j?'T'+w[j-1]:'in',[a,b].includes(j)?red:ink)
+   if(j===n)t+=box(X,28,r-1,396,'#ffe3b8')
+ }
+ for(let i=0;i<16;i++){
+   let y=41+i*23+(i>7?11:0),c=i<8?sea:red
+   if(i===ix)t+=box(1,y-4,85,24,'#f1cc8b')
+   t+=text(14,y+14,i<8?'A':'B',c)+text(76,y+14,x[i],ink,'end')
+   for(let j=0;j<=max;j++){
+     let h=bits[i][j],color=h?c:'#e4eceb'
+     t+=box(93+r*j,y,r-7,18,j>n?'#f5f3ea':color,2)+text(90+r*(j+.5),y+14,j>n?'·':h,h&&j<=n?'white':ink)
+   }
+   t+=text(510,y+14,n<b?'·':bits[i][a]^bits[i][b],c)
+ }
+ t+=text(510,20,'XOR',red)
+ let tv=n===max&&law!==2?1/((law===1?5:1)*(gate===2?225/7:gate?225:1)):0
+ let j=bits[ix],title=mode?'First possible contrast':'The last collision'
+ let record=p[ix].slice(0,n+1)
+ let p0=F.odd.find(z=>F.odd.includes(z^x[ix]))
+ let u=path(p0,w)[n],v=u^p[ix][n]
+ return split(`<div class="tag">Detector 1 &nbsp;/&nbsp; ideal bit on every actual position</div><h2>${title}</h2>
+ ${steps(w,[a,b])}<div class="scroll">${svg(538,433,t)}</div>
+ <p>Each row is one possible initial difference. Dark cells denote a hit. Dots above the tape mark the two readings used. The orange column tracks the active cut.</p>`,
+ `${group(btn('Six turns','mode=0;seek(6)',!mode)+btn('Two turns','mode=1;seek(2)',mode))}
+ <div><div class="tag">Preparation and detector</div>${opts('law',['Eight positions','Whole charts','Redraw each tap'],law)}${opts('gate',['Ideal','Three noisy outcomes','Stronger second'],gate)}</div>
+ <div><div class="tag">Best two-tap separation · total variation</div><div class="num">${tv?(tv===1?'1':gate===2?'7 / '+Math.round(7/tv):'1 / '+Math.round(1/tv)):'0'}</div><div style="background:#eee"><div class="bar" style="width:${100*tv}%;background:${sea}"></div></div>
+ Equal-prior success &nbsp; <b>${(50+50*tv).toFixed(4)}%</b></div>
+ <div class="call ${tv===0?'warn':''}">${law===2?'Resetting the position erases the correlation.':n<b?'All complete tapes through this cut have equal laws.':gate?'All output pairs remain possible. An added terminal comparison on the same 120 coordinates raises the contrast sevenfold.':law?'Chart mixing keeps one fifth of the position contrast.':'The two marginal bits are fair. Their XOR reveals the preparation.'}</div>
+ <div class="tag">Inspect a position · selected lift</div>
+ <div class="grid">${x.map((z,i)=>`<button class="${i===ix?'sel':''}" onclick="ix=${i};draw()">${i<8?'A':'B'} ${z}</button>`).join('')}</div>
+ <p>Pair (${u}, ${v}) · x = ${u^v} · bit ${j[n]}<br><code>${record.join(' → ')}</code></p>
+ <p>The rows show ideal trajectories. The score uses the selected law. Whole charts average ten slots inside each of 1,792 possible charts per side.</p>`)
+}
+function observ(){
+ max=6;n=Math.min(n,6)
+ let rows=full?D.tape.table:D.pair.table, [d,N,e,r,s]=rows[n]
+ let t=''
+ for(let j of [0,45,90,135]){
+  let y=310-1.9*j;t+=line([55,y],[570,y],fog)+text(43,y+5,j,ink,'end')
+ }
+ for(let [i,,,,q]of rows){
+  let x=70+73*i
+  t+=box(x,310-q*1.9,42,q*1.9,i===n?red:sea)+text(x+21,300-q*1.9,q)+text(x+21,336,i)
+ }
+ t+=text(304,370,'Maximum shared turns')
+ let j=0
+ for(let x of [1,84,50]){
+  t+=box(20+j*4,418,x*4,29,x===50?violet:x===1?ink:sea,0);j+=x
+ }
+ t+=text(20,404,'1 constant + 84 visible + 50 blind',ink,'start')
+ return split(`<div class="tag">Exact rank on 135 positions</div><h2>What the tape can recover</h2>${svg(580,466,t)}<p>The bars are ranks of the entire family of legal transcripts. The strip decomposes the space by visibility to all 120 one-time questions.</p>`,
+ `${opts('full',['At most two taps','Every cut'],full)}
+ <div class="num">${135-s} hidden</div>${row([['Product labels',N],['Nonzero even labels',e],['Recovered within blind space',r+' / 50'],['Rank including mass',s+' / 135']])}
+ <div class="call">The same ranks hold under fresh conditional noise. Estimating a two-score product now costs a factor 50,625 in its second moment.</div>
+ <h3>Why these fifty?</h3><p>The same eigenvectors are invisible to charged marginals, annihilated by five-against-five chart contrasts and needed by the calibrated first answer.</p>
+ ${row([['Subspace','Rank','Charged Gram','Field Gram'],['Constant',1,72,0],['Visible',84,192,1440],['Blind',50,0,0]])}
+ <p>At six turns, one constant, 84 means and 50 products suffice. The saved data include the 135 actual command paths.</p>`)
+}
+const xyz=x=>[(x&7)-3.5,((x>>3)&7)-3.5,(x>>6)-1.5]
+function project(x){
+ let [a,b,c]=xyz(x),p=Math.cos(yaw)*a-Math.sin(yaw)*b,q=Math.sin(yaw)*a+Math.cos(yaw)*b
+ return [307+47*p,238-47*(c*Math.cos(pitch)-q*Math.sin(pitch)),q*Math.cos(pitch)+c*Math.sin(pitch)]
+}
+function render3(){
+ let t='',prev=U.witness[chart],word=U.witness[2],q=prev.map(x=>path(x,word))
+ let cur=q.map(h=>h[n]),hits=cur.filter(x=>B(1,x)).length
+ for(let i=0;i<8;i++)for(let a of [1,2,4])if(!(i&a)){
+   let corner=k=>project((k&1?7:0)+(k&2?56:0)+(k&4?192:0)).slice(0,2)
+   t+=line(corner(i),corner(i^a),'#426272')
+ }
+ for(let x of F.even)if(x){let [a,b]=project(x);t+=`<circle cx="${a}" cy="${b}" r="2.2" fill="#658290"/>`}
+ let pp=cur.map(project),c=cur.map((x,i)=>!i||B(cur[0],x)?ice:sand)
+ for(let i=0;i<10;i++)for(let j=0;j<i;j++)if(B(cur[i],cur[j]))t+=line(pp[i].slice(0,2),pp[j].slice(0,2),c[i]+'a8',1.6)
+ for(let i of range(10).sort((i,j)=>pp[i][2]-pp[j][2])){
+  let [a,b]=pp[i],h=B(1,cur[i])
+  if(n>0 && q[i][n-1]!==cur[i])t+=line(project(q[i][n-1]).slice(0,2),[a,b],'#f5efdd65',3)
+  t+=`<circle cx="${a}" cy="${b}" r="14" fill="${h?c[i]:ink}" stroke="${c[i]}" stroke-width="2"/>`+text(a,b+4,cur[i],h?ink:c[i],'middle',12)
+ }
+ $('orb').innerHTML=t
+}
+function moving(){
+ max=4;n=Math.min(n,max)
+ let [a,b,w]=U.witness,seq=s=>range(5).map(i=>s.reduce((r,x)=>r+B(1,path(x,w)[i]),0))
+ let x=seq(a),y=seq(b)
+ return split(`<div class="tag">Drag to rotate · two perpendicular five-sets</div>
+ <h2>Ten moving cases</h2>${svg(614,480,'','orb')}
+ <p>Filled nodes answer 1. Edges show B = 1. Faint trails show the last displacement. The 8 × 8 × 4 display packs bits 0–2, 3–5 and 6–7 into three axes. Distances have no physical meaning.</p>`,
+ `${opts('chart',['Chart I','Chart II'],chart)}${steps(w,[4])}
+ <div class="num">${x[n]} vs ${y[n]} hits</div>
+ ${row([['Cut','I','II','Future classes'],...U.depth.map(([i,k,m])=>[i===n?'▶ '+i:i,x[i],y[i],m.toLocaleString('en-US')])])}
+ <div class="call">Even the complete locality profiles agree through three turns. A fourth turn makes one actor local in just one chart. Any pair can be separated within four.</div>
+ <p>A detector carried with the chart would keep its original answer. Here detector 1 stays fixed in the original comparison frame.</p>
+ <label>Tilt<input type="range" aria-label="Tilt" min="-1.45" max="1.45" step=".01" value="${pitch}" oninput="pitch=+value;render3()"></label>
+ ${btn('Home view','yaw=.6;pitch=.47;draw()')}`,true)
+}
+function drag(){
+ let z=$('orb'),p=null;render3()
+ z.onpointerdown=e=>{z.setPointerCapture(e.pointerId);p=[e.clientX,yaw,e.clientY,pitch]}
+ z.onpointermove=e=>{if(p){yaw=p[1]+(e.clientX-p[0])/130;pitch=Math.min(1.45,Math.max(-1.45,p[3]+(e.clientY-p[2])/150));render3()}}
+ z.onlostpointercapture=()=>p=null
+}
+function act([u,v],j){
+ if(j==='P')return [turn(1,u),v]
+ if(j==='L')return [u,turn(u,v)]
+ if(j==='R')return [turn(v,u),v]
+ return [turn(j,u),turn(j,v)]
+}
+function adaptive(u){
+ let m=C.tree,w=[],x=u
+ while(Array.isArray(m)){let [a]=m;w.push(a);m=m[a==='P'?1+B(1,x):1];x=turn(a==='P'?1:a,x)}
+ if(m!==u)throw Error('decoder')
+ return w
+}
+function source(){
+ let pair=recipe>=2?[1,2]:[start,v0],w=[adaptive(start),C.fixed,['L','R','L'],['R','L','R']][recipe],h=w.length,route=w.concat(w.slice().reverse())
+ max=route.length;n=Math.min(n,max)
+ let hist=[pair],cand=F.odd.filter(x=>F.odd.includes(x^pair[0]^pair[1])).map(x=>[x,x^pair[0]^pair[1]]),count=[cand.length],tap=''
+ for(let [i,a] of route.entries()){
+  let p=hist[i],r=act(p,a);hist.push(r)
+  if(i<n&&i<h){
+   let k=p[0]^p[1]^r[0]^r[1]
+   cand=cand.map(v=>act(v,a)).filter(v=> (v[0]^v[1])===(r[0]^r[1]))
+   if(a==='P')tap+=k
+  }
+  count.push(cand.length)
+ }
+ let [u,v]=hist[n],t='',dx=525/max
+ for(let [i,[a,b]] of hist.entries()){
+  let x=62+i*dx
+  for(let j=0;j<8;j++)for(let [k,y] of [a,b,a^b].entries())t+=box(x,29+119*k+12*j,dx-1,11,(y>>j)&1?[sea,red,violet][k]:fog,1)
+  if(i<=n&&recipe<2)t+=box(x,455-65*count[i]/120,dx-1,65*count[i]/120,sea,0)
+ }
+ t+=line([62+h*dx,13],[62+h*dx,457],red,1.6)
+ t+=line([62+(n+.5)*dx,16],[62+(n+.5)*dx,457],ink,2)
+ for(let [i,s]of ['u','v','x'].entries())t+=text(31,80+119*i,s)
+ t+=text(20,375,recipe<2?'Surviving left grades · initial difference known':'No tap during the reciprocal turns',ink,'start')
+ t+=text(66,483,'Start',ink,'start')+text(325,483,'Reverse order',red)+text(585,483,'Restored',ink,'end')
+ let sel=(key,k)=>`<select aria-label="${key}" onchange="${key}=+value;seek(0)">${F.odd.map(x=>`<option ${x===k?'selected':''}>${x}</option>`).join('')}</select>`
+ return split(`<div class="tag">Actual command path · low bit at top</div><h2>Move, observe, restore</h2>${svg(608,498,t)}${steps(route,[h])}<p>Shared commands turn both grades. P turns the left grade only, using actor 1. Black marks the current cut and red the switch to rollback.</p>`,
+ `${group(['Adaptive','Fixed','LRL','RLR'].map((s,i)=>btn(s,`recipe=${i};seek(0)`,recipe===i)).join(''))}
+ ${recipe<2?group('Left '+sel('start',start)+' Right '+sel('v0',v0)):'<p>Both paths start at (1, 2) and reach (2, 1) after three turns.</p>'}
+ <div class="num">(${u}, ${v}) → ${u^v}</div>
+ ${row([['Latest command',route[n-1]??'Write'],['B(2, x)',B(2,u^v)],['Executed offers',route.slice(0,n).reduce((v,x)=>v+(typeof x==='number'?2:1),0)],['Outbound tap word',tap||'—'],['Known candidates',recipe<2?count[n]:'—']])}
+ <div class="call">${recipe<2?'The taps disclose real changes of the difference. The inverse restores the pair. A retained record of the read is a separate obligation.':'Both paths swap the endpoints. Inspect cut one to see which endpoint acted. The terminal pair cannot tell you.'}</div>
+ <p>Across 14,400 pairs, the best adaptive worst case is 7 taps and 12 shared moves. A fixed word requires one more tap. Both use a supplied controller.</p>`)
+}
+function memory(){
+ max=4;n=Math.min(max,n)
+ let t='',b=[120,255,256,256],names=['Staged','Same effect','Hard stop','Classical stop']
+ let ys=[n?b[n-1]:1,n===1?120:n?256:1,n===0?1:n===1?121:376+256*(n-2),1+n*256]
+ for(let i=0;i<4;i++){
+   let y=34+68*i
+   t+=text(8,y,names[i],ink,'start')+box(8,y+8,440,27,fog)+box(8,y+8,440*ys[i]/ys[3],27,i===1?red:sea)+text(505,y+28,ys[i],ink,'end')
+ }
+ let m=[1,120,255,...Array(Math.max(0,n-2)).fill(256)].slice(0,n+1),left=10
+ for(let [i,q]of m.entries()){
+   let w=480*q/ys[2]
+   t+=box(left,325,w,44,[red,sea,violet,ink,sea][i],0)
+   if(w>38)t+=text(left+w/2,353,q,'white')
+   left+=w
+ }
+ t+=text(10,305,'Hard stop · one block per quota',ink,'start')
+ return split(`<div class="tag">Common turns · persistent state count</div><h2>Who remembers the stage?</h2>
+ ${svg(520,390,t)}<p>The first three rows are quantum dimensions. A private stop adds orthogonal quota spaces, including one exhausted state. Two staged answers require an external distinction. Without it a 255-level reader fails.</p>`,
+ `<div class="tag">Change the prelude menu</div>${opts('scope',['Shared','Reciprocal','Unilateral'],scope)}
+ <div class="num">${[256,6856,14400][scope]} classes</div>
+ ${row([['Releases','1','2','3','4'],['Lower bound',...C.bounds[scope]]])}
+ <p>The selected release budget gives a quantum lower bound of <b>${n?C.bounds[scope][n-1]:1}</b> before any internal stop is charged. Four releases already force the complete deterministic quotient.</p>
+ <div class="call">The optimal two-stage split is 255 → 120 retained coordinates. Its discarded factor needs at least 135. The explicit product space has 16,200 coordinates.</div>
+ <p>A second identical effect closes the one-dimension gap even with arbitrary private postprocessing. The tolerance proved here is 10⁻⁸.</p>`)
+}
+async function old(){if(legacy)return;let raw=Uint8Array.from(atob('/*PREV*/'),c=>c.charCodeAt(0));$('legacy').srcdoc=await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).text();legacy=true}
+function draw(){
+ $('tabs').innerHTML=pages.map((s,j)=>btn(s,'go('+j+')',tab===j)).join('')
+ $('bar').hidden=$('out').hidden=tab===5;$('legacy').hidden=tab!==5
+ if(tab===5){stop();old();return}
+ $('out').innerHTML=[deadline,observ,moving,source,memory][tab]()
+ $('cut').max=max;$('cut').value=n;$('clock').textContent=n+' / '+max+(tab===4?' releases':' turns')
+ if(tab===2)drag()
+ if(tab===3){let y=$('tape'),b=y.children[n];y.scrollLeft=b.offsetLeft-y.offsetLeft-y.clientWidth/2}
+}
+draw()
+</script></html>
