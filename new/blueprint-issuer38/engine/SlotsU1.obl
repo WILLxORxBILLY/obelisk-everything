@@ -1,0 +1,24 @@
+model Generate {
+ port [p0,p1,p2,p3,p4,p5,p6,p7]
+ compare = [230,217,185,118,110,157,155,103]
+}
+g5 = produce(p0,p2)
+g10 = produce(p1,p3)
+g29 = produce(p1,p4)
+g39 = produce(p3,p5)
+g80 = produce(p4,p6)
+g192 = produce(p6,p7)
+g8 = produce(p1,g5)
+g224 = produce(p5,g192)
+g119 = produce(g39,g80)
+g124 = produce(p2,g119)
+g232 = produce(g8,g224)
+t1 = turn(p2,p0)
+w1 = other(g232,t1)
+h1 = produce(p0,w1)
+u1 = other(p2,h1)
+z1 = turn(u1,p0)
+a1 = compare(p2,p0)
+b1 = compare(p0,w1)
+c1 = compare(u1,p0)
+e1 = compare(p2,u1)

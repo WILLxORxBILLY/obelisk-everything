@@ -1,0 +1,25 @@
+dictionary: model port line case word bit read compare other change branch turn braid produce witness compose compile enact covers force switch perp cancel derive reuse reversible build encode decide perp_inf prove refute
+SlotsE1.obl native stdout SHA256 f414d7bb6eb06a207f0621cdd4c5b772591e5dc77285bf73809b7ebfc79d0657
+  inner/product/final/age 1010 inversions 0
+  post coords [3] turn nodes 2 binary products incl setup 13
+SlotsE6.obl native stdout SHA256 d0581c803800fc40291f96228a9cbfa1c9d0e2094729ded2dd7cd99a58f5c5a3
+  inner/product/final/age 1010 1101 1101 1101 1101 1101 0111 1010 inversions 8
+  post coords [3, 3, 3, 3, 3, 3, 4, 4] turn nodes 16 binary products incl setup 20
+SlotsU1.obl native stdout SHA256 c125acefd780fc4b9fd9a98c1a1452d00a530a9355b39a56a1460269c26dcd2d
+  inner/product/final/age 1010 inversions 0
+  post coords [5] turn nodes 2 binary products incl setup 12
+SlotsU6.obl native stdout SHA256 22c93e15d7faecdb07f7145f0035ace00209c4fa0af31999411b0a2adfbfd6e6
+  inner/product/final/age 1010 1101 1101 1101 1101 1101 0111 1010 inversions 8
+  post coords [5, 5, 5, 5, 5, 5, 33, 33] turn nodes 16 binary products incl setup 19
+  selected panel probe p1 [1, 0, 0, 1, 0, 1, 0, 0]
+GraphE.obl turn nodes 4 last hot 0 native stdout SHA256 f5d01fbb6187aa4e085719f17da784847b9533beb4b2018d27878753bf62f3b8
+  selected panel probe p2 [1, 0, 0, 1, 1, 1, 0, 1]
+GraphU.obl turn nodes 4 last hot 1 native stdout SHA256 21b8a4d816670892eff38ca4984ff7d57ef5403bfc0a8e63f29dda7029dca29c
+self.obl type/semantic error at 5:13: unbound identifier 'x'
+command.obl parse error at 5:5: unknown operator 'issue' (only the 32 closed dictionary words are callable operators)
+portcast.obl type/semantic error at 5:10: cannot implicitly cast Profile to Port[Generate]: graph turn requires original boundary Port participants
+branchport.obl type/semantic error at 5:10: turn(actor, recipient, graph) expects Port at arg 1, got Reading
+readgraph.obl type/semantic error at 5:10: turn(actor, recipient, graph) expects Port at arg 1, got Reading
+readprofile.obl type/semantic error at 5:5: turn(a, x) expects Port/Profile operands, got Reading and Port("Generate")
+eager.obl evaluation error: NoIdleState: zero port direction [0, 0]
+dispatch.obl type/semantic error at 5:11: enact(...) expects SignedWord operands (or 1-arg curried transform), got Transform("Generate")
