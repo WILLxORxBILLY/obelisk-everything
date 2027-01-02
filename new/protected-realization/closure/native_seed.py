@@ -1,6 +1,10 @@
 """Rebuild a read circuit in the original language and replay both polarities."""
 from group import *
 import subprocess,json,hashlib
+if len(sys.argv)>3:
+    from nine import short as g
+    mark=4
+else:mark=112
 exe=Path(sys.argv[1]).resolve()
 out=Path(sys.argv[2])
 out.mkdir(parents=True,exist_ok=True)
@@ -40,10 +44,10 @@ for a in g:
 jout=test(x)
 jointly=mul(jin,jout)
 ans=mul(jointly,hit(6,y))
-src+=['read target = '+str([int(a==112) for a in A])]
+src+=['read target = '+str([int(a==mark) for a in A])]
 goals=[f'prove force({ans},1,target,1)',f'prove force({ans},0,target,0)',f'refute covers({jointly},target)']
 for bad in (False,True):
-    f=out/('Wrong.obl' if bad else 'Selective.obl')
+    f=out/(('Wrong' if bad else 'Selective')+str(mark)+'.obl')
     lines=[('refute' if u.startswith('prove') else 'prove')+' '+u.split(' ',1)[1] for u in goals] if bad else goals
     f.write_text('\n'.join(src+lines)+'\n')
     r=subprocess.run([exe,'run',f],capture_output=True)

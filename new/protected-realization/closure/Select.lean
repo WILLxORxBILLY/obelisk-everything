@@ -30,6 +30,24 @@ theorem unique : ∀ i : Fin 256,
 
 theorem witness : helper 112 = (112,193) ∧ charge 112 = true := by decide
 
+def original (x : V) :=
+  let p0 := step 2 (fun v => b v 0 ^^ b v 3 ^^ b v 5) (x,6)
+  let p1 := step 32 (fun v => b v 1 ^^ b v 4 ^^ b v 7) p0
+  let p2 := condK p1
+  let p3 := step 64 (fun v => b v 2 ^^ b v 4 ^^ b v 7) p2
+  let p4 := step 16 (fun v => b v 0 ^^ b v 5 ^^ b v 6) p3
+  p4
+
+set_option maxRecDepth 40000 in
+set_option maxHeartbeats 8000000 in
+theorem uniqueFour : ∀ i : Fin 256,
+    let x := BitVec.ofFin i
+    charge x = true →
+    ((joint x && joint (original x).1 && c6 (original x).2) = true ↔ x = 4) := by
+  decide +kernel
+
+theorem witnessFour : original 4 = (2,33) ∧ charge 4 = true := by decide
+
 -- Sign of the X read, then feed-forward on the two controls.
 theorem erase (j d m : Bool) :
     ((m && (j && d)) ^^ (m && j && d)) = false := by
@@ -51,3 +69,5 @@ end Selective
 #print axioms Selective.erase
 #print axioms Selective.obstruction
 #print axioms Selective.diagonalSign
+#print axioms Selective.uniqueFour
+#print axioms Selective.witnessFour
