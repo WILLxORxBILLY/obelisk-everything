@@ -33,3 +33,10 @@ Ten distinct checkpoint receipts verified; algorithm, collection organization, a
 - [claude/obl-language-walkthrough (4937ad65)](https://github.com/WILLxORxBILLY/obelisk-everything/blob/4937ad658ac43e002b68f202ea943e5744cdfa55/obl-20261223/HANDOFF.md): Language: reviewer A arrived and eight specific findings now recorded verbatim in handoff (not independently verified); reviewer B still not confirmed. No rerun. Prior completed code and proof counts unchanged.
 
 Eleven distinct checkpoint receipts, including framework and Pusey separately. Algorithm and collection organization still unchanged; Maldacena individual scratch/raw transcript remains unconfirmed.
+
+## 17:09 UTC — final Beal runs, language reviewer B
+
+- [Beal final sweep commit 2e0f96d0](https://github.com/WILLxORxBILLY/obelisk-everything/commit/2e0f96d0edaef5b2a8d1be61f0f87c78b9535115): the three formerly running m+3 jobs produced their complete JSON and final logs. Verified 80 unique lengths 81–160, every recorded leaves count matches expected, zero modular-zero flags, aggregate 123,785,873,568 leaf evaluations. The three files and logs are retrievable; this is a finite certificate report, not the universal conjecture. No further rerun needed to preserve these jobs.
+- [Language handoff 9aeabd2d](https://github.com/WILLxORxBILLY/obelisk-everything/blob/9aeabd2d4c4781660b46754b95873f3574130d9a/obl-20261223/HANDOFF.md): Reviewer B arrived and its findings are recorded (roughly 900,000 lexer comparisons and 23,200 compiler-judged cases reported, zero differences; test coverage and validation issues remain). Both review reports now preserved in text, not independently rechecked and raw reviewer scratch still absent.
+
+No newly verified distinct session checkpoint on this pass. Algorithm, collection, and Maldacena still outstanding individually.
