@@ -276,6 +276,7 @@ def build_claims(recs, rnds):
         return lvl[i]
 
     nodes = []
+    solid = jload(os.path.join(HERE, 'algebra_notes.json'))['exhibits']        # which solid object shows a claim, stands on it, or is limited by it
     hist, eds = history()
     first = {n['id'] for n in eds[0]['dag']['nodes']}
     replies = [k for k in dag if k.endswith('replies')]
@@ -286,6 +287,7 @@ def build_claims(recs, rnds):
         nodes.append(dict(n, short=x.get('short') or '', tex=x.get('tex', ''), recheck=rk, recheck_why=x.get('why', ''), round=rnd, also=later, level=level(n['id']), changes=len({c['version'] for c in hist['nodes'].get(n['id'], [])}),
                           premises=sorted(s for s in up(n['id']) if byid[s]['status'] == 'supplied'), cites=cites(n['sources'], n['evidence'], n['checked_here']),
                           releases=[r for r in OrderedDict.fromkeys(REL.findall(n['sources'])) if r in rel_ids],
+                          solid=[[i, x['name'], how] for i, x in solid.items() for how, l in (('shows', x['claims']), ('limited', x['limits']), ('stands', [q for q, _ in x['conditions'] if q])) if n['id'] in l],
                           at='%s:%d' % (rel(os.path.join(AUDIT, 'dag.json')), lineno(raw, '"id": "%s"' % n['id'], raw.index('"nodes"'))),
                           built_at='%s:%d' % (rel(os.path.join(AUDIT, 'build_dag.py')), lineno(builder, "('%s', '" % n['id']) or 0)))
     edges = []

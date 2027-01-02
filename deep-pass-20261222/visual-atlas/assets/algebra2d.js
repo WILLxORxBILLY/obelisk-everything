@@ -74,6 +74,30 @@
     return `<g transform="translate(${x} ${y}) scale(${k})" data-squares="${n[0]}" data-white="${n[1]}">${S.join('')}</g>`;
   };
 
+  /* the five ways to hold the two acts of the real lap, and the words themselves: the pattern, the parents, what one lap leaves, and the words of the source */
+  A.lapCases = function (x, y, col, body) {
+    const E = X.exhibits.lap, t = (px, py, s, o) => `<text x="${f(px)}" y="${f(py)}" font-size="${(o && o.s) || 11.6}" fill="${col((o && o.c) || 'ink')}"${o && o.w ? ` font-weight="${o.w}"` : ''}>${s}</text>`, S = [];
+    S.push(t(x + 46, y, '32 held by', { c: 'ink-2', s: 10.6 }), t(x + 124, y, '64 held by', { c: 'ink-2', s: 10.6 }), t(x + 204, y, 'one lap leaves', { c: 'ink-2', s: 10.6 }), t(x + 312, y, 'in the words of the source', { c: 'ink-2', s: 10.6 }));
+    [...E.held, null].forEach((q, i) => {
+      const yy = y + 12 + 40 * i, m = yy + 21;
+      if (q) S.push(`<g transform="translate(${x} ${yy}) scale(0.78)" data-hold="${q.m}">${A.crossMini(q.m, col('ink'), '#a6a6a6')}</g>`);
+      S.push(t(x + 46, m, q ? q.u.join(', ') : '32 itself'), t(x + 124, m, q ? q.v.join(', ') : '64 itself'));
+      if (q && q.sign) S.push(`<rect x="${x + 204}" y="${m - 13}" width="17" height="17" rx="4.5" fill="#808080"/><circle cx="${x + 212.5}" cy="${m - 4.5}" r="5" fill="${q.sign > 0 ? '#ffffff' : '#000000'}"/>`);
+      S.push(t(x + 204 + (q && q.sign ? 23 : 0), m, q ? (q.sign ? (q.sign > 0 ? '+1' : MINUS + '1') : `the word ${q.word}`) : `+1 or ${MINUS}1`, { w: 600 }));
+      body(q ? `${q.says} (line ${q.line})` : 'Kept as words, with equal squares, Origin\u2019s lap is hidden from the sign too. And: If the two squares differ, the lap of four shows (record R36-29)', x + 312, m - 6, 218, 4, 10.4);
+    });
+    return S.join('');
+  };
+
+  /* the fifteen meanings as operators on two qubits: row, the first one; column, the second one. The lap is the block in the middle */
+  A.lapGrid = function (x, y, col) {
+    const E = X.exhibits.lap, N = ['I', 'X', 'Y', 'Z'], show = (c) => (c === 'I' ? '1' : c), w = 58, r = 30, S = [], t = (px, py, s, o) => `<text x="${px}" y="${py}" font-size="${o.s || 12.5}" text-anchor="middle" fill="${col(o.c || 'ink')}"${o.w ? ` font-weight="${o.w}"` : ''}>${s}</text>`;
+    N.forEach((c, i) => S.push(t(x + 30 + w * (i + 0.5), y, show(c), { c: 'ink-2' }), t(x + 12, y + 29 + r * i, show(c), { c: 'ink-2' })));
+    N.forEach((a, i) => N.forEach((b, j) => { const p = E.points.find((q) => q.op === a + b), on = p && E.round.includes(p.v); S.push(`<rect x="${x + 30 + w * j}" y="${y + 9 + r * i}" width="${w}" height="${r}" fill="none" stroke="${col('ink-3')}" stroke-width="0.6"/>`, t(x + 30 + w * (j + 0.5), y + 29 + r * i, p ? String(p.v) : '0', { w: on ? 700 : 0, c: on ? 'ink' : 'ink-2' })); }));
+    S.push(`<rect x="${x + 30 + w}" y="${y + 9 + r}" width="${2 * w}" height="${2 * r}" fill="none" stroke="${col('ink')}" stroke-width="2"/>`);
+    return `<g data-grid="${E.points.length}">${S.join('')}</g>`;
+  };
+
   /* what to write beside the parts of each drawing */
   A.objectLabels = function (id) {
     const E = X.exhibits[id];
@@ -82,6 +106,7 @@
     if (id === 'turns') { const L = E.D; return [[[-L, -L - 21, L + 12], `x\u00b2 = ${MINUS}1`, 0, 26], [[L, -L - 21, L + 12], 'x\u00b2 = +1', 0, 30], [[-L - 24, -L, L], `y\u00b2 = ${MINUS}1`, -4, 0], [[-L - 24, L, L], 'y\u00b2 = +1', -4, 0]]; }
     if (id === 'band') return [0, 1].flatMap((b) => [[E.bands[b].at[0], 'start: +1', 12, 5, { a: 'start' }], ...(E.bands[b].lap < 0 ? [[[E.bands[b].at[6][0], E.bands[b].at[6][1], E.bands[b].at[6][2]], `after one lap: ${MINUS}1`, 0, 20]] : []), [[E.centres[b][0], -15, 44], b ? 'opposite shared signs' : 'equal shared signs', 0, 26]]);
     if (id === 'charts') return [...E.marks.map((p, i) => [p, String(i + 1), 0, p[1] > 0 ? -16 : 24, { size: 13 }]), ...E.axes.flatMap((pr, a) => pr.map((e, j) => { const p = [0, 0, 0]; p[a] = (j ? 1 : -1) * E.half * 1.02; return [p, e.join(''), a === 0 ? (j ? 13 : -13) : a === 2 ? (j ? -6 : 8) : 0, a === 1 ? (j ? -5 : 15) : 4, { size: 11.5 }]; }))];
+    if (id === 'lap') return [...E.points.map((p) => { const d = sub(p.at, E.centre), l = len(d); return [p.at, String(p.v), l < 1 ? 15 : p.sum.length === 3 ? 0 : d[0] * 0.42, l < 1 ? 14 : d[1] > 1 ? -12 : d[1] < -1 ? 21 : 17, { size: p.sum.length > 2 ? 10 : 12 }]; }), ...E.groups.find((g) => g.name === 'a mark of the free chart').data.map((p, i) => [p, String(i + 1), 0, p[1] > 0 ? -13 : 21, { size: 12 }])];
     return [...E.sizes['5'].map((p, i) => [p.map((v) => v * 1.17), String(i + 1), 0, 4]), [[0, 0, 0], 'the thing', 14, -10, { a: 'start' }]];
   };
 })();

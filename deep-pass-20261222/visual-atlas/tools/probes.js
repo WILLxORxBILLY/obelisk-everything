@@ -47,6 +47,8 @@ window.PROBES = {
       /* every line of the kind "agrees" says whether its two sides are independent */
       out.agree = C.edges.map((e, i) => [e, i]).filter(([e]) => e.kind === 'agrees').map(([e, i]) => { v.openEdge(i); const s = [...document.querySelectorAll('#drawer section')].find((x) => /independent/.test(x.querySelector('h3').textContent)); return [e.source, e.target, s ? s.querySelector('b').textContent : '']; });
       v.select(null);
+      out.solid = C.nodes.filter((n) => n.solid.length).map((n) => { v.select(n.id); return [n.id, [...document.querySelectorAll('#drawer a[href^="algebra.html#e="]')].map((a) => a.getAttribute('href').slice(15))]; });
+      v.select(null);
       return out;
     })();
   },
@@ -54,7 +56,7 @@ window.PROBES = {
   /* every exhibit: what is drawn, and whether what it says is what the algebra says */
   algebra() {
     const V = atlasView, E = ATLAS.algebra.exhibits, out = { stats: {}, parts: {} };
-    for (const id of ['charts', 'ring', 'band', 'turns', 'cross', 'cover']) { V.select(id, true); V.stage.settle(); out.stats[id] = V.stage.stats(); out.parts[id] = V.made[id].count(); }
+    for (const id of ['lap', 'charts', 'ring', 'band', 'turns', 'cross', 'cover']) { V.select(id, true); V.stage.settle(); out.stats[id] = V.stage.stats(); out.parts[id] = V.made[id].count(); }
     /* cover: every word of up to five contacts on the chain, against the shortest word to the same signed act */
     const c = V.made.cover.test, X = E.cover, ch = X.chainOf, words = [[]];
     for (let i = 0; i < words.length; i++) if (words[i].length < 5) for (const k of ch) words.push([...words[i], k]);
@@ -92,8 +94,25 @@ window.PROBES = {
     V.select('band', true);
     out.band = [0, 1].map((b) => [0, 6, 12].map((k) => V.made.band.test.at(b, k)[0]));
     out.charts = this.charts();
+    out.lap = this.lap();
     V.select('cover', true);
     V.stage.settle();
+    return out;
+  },
+
+  /* the real lap: what is drawn and said in each case, where the mirror puts each meaning, the rods of each bead, and the grid */
+  lap() {
+    const V = atlasView, E = ATLAS.algebra.exhibits.lap, out = { cases: [], pane: 0, cone: 0, tried: 0, rods: [] }, way = [...E.round, E.round[0]], far = (a, b) => Math.hypot(...a.map((v, i) => v - b[i]));
+    V.select('lap', true);
+    const X = V.made.lap, t = X.test, P = new Map(E.points.map((p) => [p.v, p])), hit = (a, x) => (P.get(x).other.includes(a) ? x ^ a : x);
+    for (let held = 0; held <= E.held.length; held++) for (const same of held === E.held.length ? [true, false] : [true]) for (const reuse of [true, false]) { const say = t.set({ mode: 'sign', held, same, reuse, k: 4 }); V.stage.settle(); const c = X.count(); out.cases.push([held, same, reuse, c.coin, c.rods, c.bars, say]); }
+    for (let k = 1; k <= 4; k++) { t.set({ held: 0, same: true, reuse: true, k }); V.stage.settle(); for (const v of P.keys()) { out.tried++; out.pane = Math.max(out.pane, far(t.mirror(t.at(v)), P.get(hit(E.acts[k - 1], v)).at)); } const a = t.here(), b = t.at(way[k]); out.cone = Math.max(out.cone, Math.abs(a[0] - b[0]), Math.abs(a[2] - b[2])); }
+    out.grid = [...document.querySelectorAll('.g4 button')].map((b) => [+b.textContent, b.getAttribute('aria-label').slice(-2)]);
+    for (const v of P.keys()) { t.set({}); t.state.sel = v; X.draw(); V.stage.settle(); out.rods.push(X.count().rods); }
+    t.set({ mode: 'chart' }); V.stage.settle();
+    const c = X.count();
+    out.chart = [c.beads, c.arcs, c.heads, c.free, c.links, c.rods];
+    t.set({ mode: 'sign' }); V.stage.settle();
     return out;
   },
 
@@ -114,6 +133,7 @@ window.PROBES = {
     out.read = read;
     t.blocks((i, top, low, mt, ml) => { const p = t.place(i); m.fromArray(mt); const a = m.elements.slice(12, 15); m.fromArray(ml); const b = m.elements.slice(12, 15); out.off = Math.max(out.off, Math.abs(a[0] - p[0] * E.pitch), Math.abs((a[1] + b[1]) / 2 - p[1] * E.pitch), Math.abs(a[2] - p[2] * E.pitch), a[1] > b[1] ? 0 : 99); seen.add(p.join()); if (top !== 1 || low !== (hides(i) ? 2 : 1)) out.tone++; });
     out.places = seen.size;
+    t.step(4); V.stage.settle();
     let s = 7;
     for (let k = 0; k < 40; k++) { s = (s * 16807) % 2147483647; const i = s % n; t.choose(i); V.stage.settle(); const ch = t.chart(i), d = t.drawn(); if (d.length !== ch.length || ch.some((c, j) => d[j][0] !== (c.s[0] > 0 ? 1 : 2) || d[j][1] !== (c.s[1] > 0 ? 1 : 2) || d[j][2] > 1e-3)) out.drawn++; }
     t.choose(null); t.step(4); V.stage.settle();

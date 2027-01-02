@@ -89,6 +89,8 @@ FAULTS = [
     ('one contact of the cover leads to the wrong act', edit('algebra.js', misstep), 'contact steps that agree'),
     ('a hidden sign is claimed at rank two', edit('algebra.js', lambda o: o['exhibits']['cross']['rows'][9].update(first=[8, 'UV', 'VU'])), 'hidden sign exactly at rank one'),
     ('one sign chart gets the wrong group', edit('algebra.js', lambda o: o['exhibits']['charts'].update(cells=o['exhibits']['charts']['cells'][:7812] + 'd' + o['exhibits']['charts']['cells'][7813:])), 'rule of the source gives another answer'),
+    ('one way to hold the acts of the real lap gets a sign that it does not have', edit('algebra.js', lambda o: o['exhibits']['lap']['held'][1].update(sign=-1, word=0)), 'what it leaves in each of the five cases'),
+    ('a bead of the real lap stands at another place', edit('algebra.js', lambda o: o['exhibits']['lap']['points'][9]['at'].__setitem__(1, 6.0)), 'in the middle of its parents'),
     ('a CAD file is older than the geometry', edit('algebra.js', lambda o: o['exhibits']['ring']['groups'][0]['data'][0].__setitem__(0, 1.5)), 'made from the present geometry'),
     ('a condition is dropped from an exhibit', edit('algebra.js', lambda o: o['notes']['ring'].update(conditions=[])), 'names its conditions'),
     ('the face of a twin world tells something else', edit('twins.js', lambda o: o['pairs']['O2']['face']['rows'][2].__setitem__(1, 'a')), 'they are the face on the page'),

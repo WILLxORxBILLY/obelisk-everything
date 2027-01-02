@@ -1,14 +1,14 @@
 /* The algebra exhibits. Agent-written. Data: data/algebra.js, computed exactly by tools/algebra.py, which also gives the CAD files.
-   One grammar for all six (tools/encodings.json, view 'algebra'): grey has no sign; white is +1 and black is -1 against a named reference;
+   One grammar for all seven (tools/encodings.json, view 'algebra'): grey has no sign; white is +1 and black is -1 against a named reference;
    a black rod joins two things that are other; a thin track is one contact; a coin is the sign of going round once. */
 (function () {
   'use strict';
   const A = window.Atlas, D = window.ATLAS, X = D.algebra, EX = X.exhibits, NOTE = X.notes, MOD = D.models || {}, h = A.h, K = window.Kit, T = K.THREE;
-  const q = new URLSearchParams(location.search), still = q.get('still') === '1', IDS = ['cover', 'cross', 'turns', 'band', 'ring', 'charts'];
+  const q = new URLSearchParams(location.search), still = q.get('still') === '1', IDS = ['cover', 'cross', 'turns', 'band', 'ring', 'charts', 'lap'];
   const TONES = ['grey', 'white', 'black', 'hair', 'supplied'], tone = (m) => TONES.indexOf(m), GREY = 0, WHITE = 1, BLACK = 2;
   const MINUS = '\u2212', DOT = '\u00b7', V = (p) => new T.Vector3(p[0], p[1], p[2]), sgn = (s) => (s > 0 ? '+1' : MINUS + '1');
   A.bar('algebra', { key: () => A.openKey(['contract:algebra', 'roles', 'evidence', 'words'], h('p', { class: 'note' }, 'Every mark here stands for one fact of the algebra. What is free in a drawing, because it carries no fact, is listed in the panel of each object.')) });
-  A.$('#sub').textContent = `Six objects, computed exactly and built from one geometry file, in the browser and as CAD. Nothing here is derived from the primitives alone: each object stands on supplied premises. ${A.builtFrom()}.`;
+  A.$('#sub').textContent = `Seven objects, computed exactly and built from one geometry file, in the browser and as CAD. Nothing here is derived from the primitives alone: each object stands on supplied premises. ${A.builtFrom()}.`;
 
   /* ---------------------------------------------------------------- stage and parts */
   const host = A.$('#stage'), stage = new K.Stage(host, { label: 'The object in 3D. Every control below it works without the picture, and the table holds the same facts. Arrow keys turn, shift and arrow keys move, plus and minus zoom, zero shows all.', shadowSize: 2048 });
@@ -564,6 +564,97 @@
     };
   }
 
+  /* ================================================================ 7. the lap that the handoff names */
+  function lap() {
+    const E = EX.lap, own = [], AT = new Map(E.points.map((p) => [p.v, V(p.at)])), INFO = new Map(E.points.map((p) => [p.v, p])), VALS = E.points.map((p) => p.v), C = V(E.centre), H = E.half, way = [...E.round, E.round[0]], SELF = E.held.length;
+    const S = { mode: 'sign', held: 0, same: true, reuse: true, k: 4, a: 4, sel: null };
+    const arcs = fromSpec(own, E, (g) => g.kind === 'arc').map((p) => p.c), FRAME = E.groups.find((g) => g.kind === 'slab'), dashes = [0, 1].map((k) => { const l = FRAME.data.filter((d) => d[0] < -20 === !k), c = crowd(own, 'slab', FRAME.r, l.length); l.forEach((d, i) => { PUT.slab(c, i, d); c.paint(i, tone(FRAME.mat)); }); return c; }); // one frame for each object
+    const group = (n) => E.groups.find((g) => g.name === n), FREE = group('a mark of the free chart').data.map(V), LINK = group('other: two marks of the free chart').data;
+    const free = crowd(own, 'ball', 2.9, 4), link = crowd(own, 'rod', 0.95, 6), beads = crowd(own, 'ball', 2.9, VALS.length), bars = crowd(own, 'rod', 0.8, 4), rods = crowd(own, 'rod', 0.95, 8), hairs = crowd(own, 'rod', 0.3, 3), heads = crowd(own, 'cone', 2.3, 4), here = crowd(own, 'cone', 2.7, 1), coin = crowd(own, 'coin', 8, 1, [0, 0, 0, 0, 0, 0, 1.2]), pick = new K.Picker(stage);
+    FREE.forEach((p, i) => free.put(i, p.x, p.y, p.z, 1)); LINK.forEach((d, i) => { along(link, i, V(d), V(d.slice(3))); link.paint(i, BLACK); });
+    VALS.forEach((v, i) => { const p = AT.get(v); beads.put(i, p.x, p.y, p.z, 1); });
+    group('axis: two meanings that are silent, and their sum 96 between them').data.forEach((d, i) => { along(hairs, i, V(d), V(d.slice(3))); hairs.paint(i, tone('hair')); });
+    for (let i = 0; i < 8; i++) rods.paint(i, BLACK);
+    const round = (a) => C.clone().add(new T.Vector3(-H * Math.cos((a * Math.PI) / 2), 0, H * Math.sin((a * Math.PI) / 2)));
+    for (let i = 0; i < 4; i++) { const p = round(i + 0.5), d = round(i + 0.51).sub(round(i + 0.49)); heads.put(i, p.x, p.y, p.z, 1, toY(d)); }
+    coin.put(0, C.x, C.y, C.z, 1);
+    pick.add(beads.mesh, VALS.map((v) => ({ v })), 1.6);
+    /* the mirror of an act: a pane of glass through the middle */
+    const glass = new T.Mesh(new T.PlaneGeometry(2.5 * H, 2.3 * H), new T.MeshStandardMaterial({ color: new T.Color(0.3, 0.3, 0.3), transparent: true, opacity: 0.2, roughness: 0.2, side: T.DoubleSide, depthWrite: false }));
+    glass.position.copy(C); glass.renderOrder = 5; stage.scene.add(glass);
+    let seen = true, paneOn = false;
+    own.push({ show: (on) => { seen = on; glass.visible = on && paneOn; } });
+    const other = (x, y) => INFO.get(x).other.includes(y), hit = (a, x) => (other(a, x) ? x ^ a : x), self = () => S.held === SELF, hold = () => E.held[S.held], result = () => (self() ? (S.same ? 1 : -1) : hold().sign) * (S.reuse ? 1 : -1);
+    const swaps = (a) => VALS.filter((x) => x < hit(a, x)).map((x) => `${x} with ${hit(a, x)}`).join(', ');
+    function place() {
+      const sign = S.mode === 'sign', h1 = sign && !self() ? hold() : null, act = S.k ? E.acts[S.k - 1] : 0, on = new Set(sign ? [...E.round, ...E.acts, ...(h1 ? [...h1.u, ...h1.v] : [])] : E.round);
+      if (seen) { for (const c of [free, link, dashes[0]]) c.show(!sign); for (const c of [hairs, here]) c.show(sign); }
+      VALS.forEach((v, i) => { const p = AT.get(v); beads.put(i, p.x, p.y, p.z, sign || on.has(v) ? 1 : 0); beads.fade(i, S.sel != null ? (v === S.sel || other(S.sel, v) ? 1 : 0.38) : on.has(v) ? 1 : 0.38); });
+      const bar = h1 && S.sel == null ? [[h1.u[0], 32], [h1.u[1], 32], [h1.v[0], 64], [h1.v[1], 64]] : [];
+      for (let i = 0; i < 4; i++) if (bar[i]) along(bars, i, AT.get(bar[i][0]), AT.get(bar[i][1])); else bars.put(i, 0, 0, 0, 0);
+      const black = S.sel != null ? INFO.get(S.sel).other.map((v) => [S.sel, v]) : !sign ? E.round.map((v, i) => [v, way[i + 1]]) : h1 ? h1.u.flatMap((a) => h1.v.filter((b) => other(a, b)).map((b) => [a, b])) : [];
+      for (let i = 0; i < 8; i++) if (black[i]) along(rods, i, AT.get(black[i][0]), AT.get(black[i][1])); else rods.put(i, 0, 0, 0, 0);
+
+      const home = sign && S.k === 4, r = result();
+      coin.put(0, C.x, C.y, C.z, home && r ? 1 : 0); if (r) coin.paint(0, r > 0 ? WHITE : BLACK);
+      for (let i = 0; i < 4; i++) { const done = !sign || i < S.k ? 1 : 0.38; heads.fade(i, done); arcs.forEach((c) => c.fade(i, done)); }
+      paneOn = sign && !!act; glass.visible = seen && paneOn;
+      if (act) glass.quaternion.setFromUnitVectors(new T.Vector3(0, 0, 1), V(E.mirror[act]).normalize());
+      lab.clear();
+      if (!sign) FREE.forEach((p, i) => pill(String(i + 1), p.clone().sub(V(E.left[0])).multiplyScalar(1.22).add(V(E.left[0])).toArray(), { size: 13 }));
+      for (const v of VALS) { const p = AT.get(v), d = p.clone().sub(C), full = S.sel != null ? v === S.sel || other(S.sel, v) : on.has(v); if (full || sign) pill(String(v), p.clone().add(d.length() < 1 ? new T.Vector3(0, 0, 0) : d.normalize().multiplyScalar(6.4)).toArray(), { size: full ? 13 : 11, alpha: full ? 1 : 0.5, off: d.length() < 1 ? [0, 17] : [0, 0] }); }
+      if (!sign) { pill('the free chart', [E.left[0][0], -33, 0], { size: 12.5, token: 'ink-2' }); pill('the lap', [C.x, -33, 0], { size: 12.5, token: 'ink-2' }); }
+      point(); lab.touch(); stage.invalidate();
+    }
+    function point() { const p = round(S.a); here.put(0, p.x, p.y + 9.5, p.z, 1, new T.Quaternion().setFromUnitVectors(UP, new T.Vector3(0, -1, 0))); }
+    const says = () => {
+      const r = result(), h1 = hold();
+      if (!S.reuse) return [h('b', {}, r ? `Now one lap leaves ${sgn(r)}. ` : `The word ${h1.word} only changes its sign. `), self() ? `At its second act, 32 has the opposite sign. That turns the sign of the lap. No mark shows it.` : `At the second act of 32, both its parents have the opposite sign. That turns the sign of the lap. The act is still the same mirror, so no mark shows it.`, ' So \u201cthe same signs on reuse\u201d is a premise, and it is supplied.'];
+      if (self()) return [h('b', {}, `Kept as words, one lap leaves ${sgn(r)}. `), `A thing is then the product of its makers. 32 and 64 are silent to each other, so the two words commute. What is left is the product of their squares. That is ${S.same ? '+1, for the squares are equal' : MINUS + '1, for the squares have opposite signs'}. The squares are supplied too.`];
+      if (r < 0) return [h('b', {}, `One lap leaves ${MINUS}1. `), `Each parent of 32 is other to each parent of 64. So swapping the two acts costs ${MINUS}1, and 32, 64, 32, 64 is ${MINUS}1, for all 16 choices of the signs.`];
+      if (r > 0) return [h('b', {}, 'One lap leaves +1. '), 'No parent of 32 is other to a parent of 64. So the two acts commute, and nothing is left, for all 16 choices of the signs.'];
+      return h1.word === 32 ? [h('b', {}, 'One lap leaves no number, but the word 32. '), 'Some parents of the two acts are other and some are silent. Every meaning comes home as a value. But 7 comes back with the other sign, for 7 is other to 32.'] : [h('b', {}, 'One lap leaves no number, but the word 96. '), 'The two acts share the parent 39. 7 comes back with its sign, for 96 is silent to the whole lap. But 3, 35, 4 and 68 come back with the other sign.'];
+    };
+    /* the same fifteen as operators on two qubits: row, the first one; column, the second one. Each act swaps X and Y on one of them */
+    const grid = () => h('div', { class: 'g4', role: 'group', 'aria-label': 'The fifteen meanings as operators on two qubits' }, h('span', { class: 'hd' }, ''), ['1', 'X', 'Y', 'Z'].map((t) => h('span', { class: 'hd' }, t)), ['I', 'X', 'Y', 'Z'].map((a) => [h('span', { class: 'hd' }, a === 'I' ? '1' : a), ['I', 'X', 'Y', 'Z'].map((b) => { const p = E.points.find((q) => q.op === a + b); return p ? h('button', { 'data-v': p.v, 'data-lap': String(E.round.includes(p.v)), 'aria-pressed': String(S.sel === p.v || (S.sel == null && way[S.k] === p.v)), 'aria-label': `${p.v}, operator ${p.op}`, onclick: () => { S.sel = S.sel === p.v ? null : p.v; draw(); } }, String(p.v)) : h('span', { class: 'zero' }, '0'); })]));
+    const left = (i) => (i === SELF ? 'the product of two squares' : E.held[i].sign ? sgn(E.held[i].sign) : `the word ${E.held[i].word}`);
+    function draw() {
+      const sign = S.mode === 'sign', act = S.k ? E.acts[S.k - 1] : 0, h1 = sign && !self() ? hold() : null;
+      const opt = (i) => { const q = E.held[i], me = i === SELF; return h('button', { class: 'hv', role: 'radio', 'aria-checked': String(S.held === i), onclick: () => { S.held = i; S.sel = null; draw(); } }, h('span', { html: me ? '' : `<svg viewBox="0 0 44 44" width="30" height="30" aria-hidden="true">${A.crossMini(q.m, 'var(--ink)', 'var(--ink-3)')}</svg>` }), h('span', {}, me ? '32 itself' : q.u.join(', ')), h('span', {}, me ? '64 itself' : q.v.join(', ')), h('span', { class: 'rs' }, !me && q.sign ? dot(q.sign) : null, left(i))); };
+      con.replaceChildren(
+        h('div', { class: 'ctl' },
+          row('Look at', pair([['sign', 'The sign after one lap'], ['chart', 'The lap and the free chart']], S.mode, (v) => { const was = S.mode; S.mode = v; S.sel = null; draw(); if (was !== v) aimAt(); })),
+          sign ? h('div', { class: 'held', role: 'radiogroup', 'aria-label': 'What holds the two acts' }, h('div', { class: 'hv hd' }, h('span', {}, ''), h('span', {}, '32 is held by'), h('span', {}, '64 is held by'), h('span', {}, 'One lap leaves')), Array.from({ length: SELF + 1 }, (_, i) => opt(i))) : null,
+          sign && self() ? row('Squares', pair([[true, 'Equal'], [false, 'Opposite']], S.same, (v) => { S.same = v; draw(); })) : null,
+          sign ? row('Lap', h('span', { class: 'seg' }, way.map((v, i) => h('button', { 'aria-pressed': String(i === S.k), 'aria-label': i ? `After act ${i}: ${v}` : `Start: ${v}`, onclick: () => { S.k = i; S.sel = null; draw(); stage.invalidate(); } }, String(v))))) : null,
+          sign ? row('Second use of 32', pair([[true, 'Same signs'], [false, 'Signs turned']], S.reuse, (v) => { S.reuse = v; S.sel = null; draw(); })) : null),
+        h('div', { class: sign ? 'out two' : 'out' }, h('div', { class: 'out' }, ...(S.sel != null ? [h('div', { class: 'say' }, h('b', {}, `${S.sel} is other to eight of the fifteen. `), `${list(INFO.get(S.sel).other)}. To the six others it is silent.`), h('div', { class: 'note' }, `${S.sel} = ${INFO.get(S.sel).sum.join(' + ')}, added bit by bit. As an operator on two qubits: ${INFO.get(S.sel).op}.`), h('div', { class: 'row' }, btn('Back to the lap', () => { S.sel = null; draw(); }))]
+          : sign ? [h('div', { class: 'say' }, ...says()),
+            h('div', { class: 'note' }, act ? `Act ${S.k}: ${act} hits ${way[S.k - 1]}, and ${way[S.k - 1]} + ${act} = ${way[S.k]}. The act is a mirror. It swaps ${swaps(act)}.` : 'Start at 7. Step through the four acts.'),
+            h('div', { class: 'note' }, 'In all six cases the four acts move the marks in the same way, and every mark comes home. So the marks alone do not tell which case it is.'),
+            h1 ? h('div', { class: 'note' }, 'The source calls this case \u201c' + h1.says + '\u201d: ', h('code', {}, `${E.held_at.split(':')[1]}:${h1.line}`), `, commit ${E.held_at.slice(0, 8)}.`) : h('div', { class: 'note' }, 'Record R36-29 says: \u201cKept as words, with equal squares, Origin\u2019s lap is hidden from the sign too.\u201d And: \u201cIf the two squares differ, the lap of four shows.\u201d')]
+          : [h('div', { class: 'say' }, h('b', {}, 'The lap is not the free chart. '), 'So a result that needs the free chart says nothing about these four marks.'),
+            h('table', {}, h('tbody', {}, h('tr', {}, h('th', {}, ''), h('th', { scope: 'col' }, 'Free chart'), h('th', { scope: 'col' }, 'The lap')), ...[['Its four marks', 'are independent', '7 + 39 + 103 + 71 = 0, so only three are'], ['Neighbours', 'other', 'other'], ['Opposite marks', 'other', 'silent: 7 and 103, 39 and 71'], ['Shape', 'a tetrahedron', 'a flat square']].map((r) => h('tr', {}, h('th', { scope: 'row' }, r[0]), h('td', {}, r[1]), h('td', {}, r[2]))))),
+            h('div', { class: 'note' }, 'Several lanes say this. They had read each other, so it counts once.')])), sign ? h('div', { class: 'out' }, h('div', { class: 'note' }, 'As operators on two qubits'), grid(), h('div', { class: 'note nar' }, 'The lap is the block in the middle. The act 32 swaps X and Y on the first qubit, the act 64 on the second.')) : null)
+      );
+      place();
+    }
+    return {
+      id: 'lap', own, draw, show: (on) => own.forEach((c) => c.show(on)), floor: () => -47.4, pick: (x, y) => (S.mode === 'sign' ? pick.at(x, y) : null),
+      home: () => (S.mode === 'sign' ? [new T.Box3(new T.Vector3(C.x - 50, -52, -46), new T.Vector3(C.x + 50, 46, 50)), { yaw: 0.07, pitch: 0.36, persp: 1 }] : [new T.Box3(new T.Vector3(-92, -52, -44), new T.Vector3(90, 30, 52)), { yaw: 0.1, pitch: 0.36, persp: 1 }]),
+      tick: (dt) => { if (S.a === S.k) return false; const more = tick(S, 'a', S.k, dt, 7); point(); return more; },
+      tip: (t) => ({ h: `${t.v} = ${INFO.get(t.v).sum.join(' + ')}`, m: `Other to ${list(INFO.get(t.v).other)}`, c: `Operator ${INFO.get(t.v).op}. Click to see its rods` }),
+      click: (t) => { S.sel = t && t.v !== S.sel ? t.v : null; draw(); },
+      table: () => ({ cap: 'The fifteen sums of the parents 3, 35, 4 and 68, compared by the table of the roster. Added bit by bit.', head: ['Meaning', 'Sum of', 'Part in the lap', 'Operator', 'Other to'], rows: E.points.map((p) => [p.v, p.sum.join(' + '), E.round.includes(p.v) ? 'a mark of the lap' : E.acts.includes(p.v) ? 'acts' : p.sum.length === 1 ? 'parent' : '', p.op, p.other.join(', ')]) }),
+      count: () => { const m = new T.Matrix4(), n = (c) => c.goal.reduce((s, _, i) => { c.mesh.getMatrixAt(i, m); return s + (c.mesh.visible && m.getMaxScaleOnAxis() > 0.01 ? 1 : 0); }, 0); return { beads: n(beads), free: n(free), links: n(link), arcs: arcs.reduce((s, c) => s + n(c), 0), heads: n(heads), rods: n(rods), bars: n(bars), coin: n(coin) ? (coin.tone.array[0] === WHITE ? 1 : -1) : 0 }; },
+      test: {
+        state: S, set: (o) => { Object.assign(S, { sel: null }, o); S.a = S.k; draw(); return con.querySelector('.say').textContent; }, at: (v) => AT.get(v).toArray(), here: () => round(S.a).toArray(),
+        /* the image of a point in the pane that is shown */
+        mirror: (p) => { const n = new T.Vector3(0, 0, 1).applyQuaternion(glass.quaternion), q = V(p).sub(C); return q.addScaledVector(n, -2 * q.dot(n)).add(C).toArray(); }, pane: () => glass.visible
+      }
+    };
+  }
+
   /* ---------------------------------------------------------------- the panel: what it shows, on what terms, from which records */
   const drawer = A.drawer(A.$('#drawer'), () => A.$('#info').setAttribute('aria-pressed', 'false'));
   const MB = (b) => (b > 1e6 ? (b / 1e6).toFixed(1) + ' MB' : Math.round(b / 1e3) + ' kB');
@@ -586,7 +677,7 @@
   }
 
   /* ---------------------------------------------------------------- choosing an exhibit */
-  const MAKE = { cover, cross, turns, band, ring, charts }, made = {}, twin = A.$('#twin');
+  const MAKE = { cover, cross, turns, band, ring, charts, lap }, made = {}, twin = A.$('#twin');
   let cur = null;
   const ground = () => { const [b] = cur.home(), c = b.getCenter(new T.Vector3()), r = b.getSize(new T.Vector3()).length() / 2; floor.position.set(c.x, cur.floor(), c.z); floor.scale.set(r * 12, 1, r * 12); stage.radius = r * 7; stage.aim(new T.Vector3(-0.55, 1.35, 0.75), r * 1.25, c); };
   const aimAt = (now) => { const [b, v] = cur.home(); stage.rig.go(stage.rig.frame(b, v, 1.02), now); ground(); };

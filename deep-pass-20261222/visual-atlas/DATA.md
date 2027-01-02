@@ -41,12 +41,12 @@ The claim graph of the joint audit, with its records, its history and the audits
 | `evidence` | map, 4 entries | For each obligation, whether the countermodels were rechecked by the deep pass in full, in part or not, in the words of the verdict |
 | `open` | text | What AUDIT.md says is open |
 | `novelty` | list, 10 entries | The novelty section of AUDIT.md |
-| `nodes` | list, 93 entries | The claims: id, obligation, role, label, sources, evidence, round, recheck, conditions, changes by later rounds, corrections |
+| `nodes` | list, 93 entries | The claims: id, obligation, role, label, sources, evidence, round, recheck, conditions, changes by later rounds, corrections, and the solid objects that show it, stand on it or are limited by it |
 | `edges` | list, 89 entries | The relations: source, target, kind (rests, restricts, refines, agrees, analogy), and the line in dag.json |
 | `releases` | list, 15 entries | The releases of other lanes that the audit took in |
 | `replies` | list, 115 entries | The replies of other lanes, each with its quote |
 | `history` | map, 4 entries | Every committed edition of dag.json, and what changed from one to the next |
-| `records` | map, 336 entries | The reader records that claims cite, in full |
+| `records` | map, 341 entries | The reader records that claims cite, in full |
 | `findings` | map, 13 entries | The audit findings that touch a claim |
 | `unresolved` | list, 0 entries | Sources of dag.json that no record answers to. It must be empty |
 
@@ -210,7 +210,7 @@ Every document of the deep pass through all its editions, passage by passage, an
 
 ## `data/algebra.js`
 
-The six objects of the algebra, as geometry.
+The seven objects of the algebra, as geometry.
 
 - **Made by:** `tools/algebra.py`
 - **From:** exact integer arithmetic; texts from `tools/algebra_notes.json`
@@ -218,13 +218,13 @@ The six objects of the algebra, as geometry.
 
 | Field | Shape | Meaning |
 |---|---|---|
-| `exhibits` | map, 6 entries | Each object: its parts with their places and sizes, and the algebra behind them |
+| `exhibits` | map, 7 entries | Each object: its parts with their places and sizes, and the algebra behind them |
 | `materials` | map, 5 entries | Colour, roughness and edge of each material |
-| `notes` | map, 6 entries | The words for each object: what it shows, what it stands on, which claims it belongs to |
+| `notes` | map, 7 entries | The words for each object: what it shows, what it stands on, which claims it belongs to |
 
 ## `data/models.js`
 
-The CAD files of the six objects.
+The CAD files of the seven objects.
 
 - **Made by:** `tools/models.py`
 - **From:** `data/algebra.js`
@@ -238,6 +238,7 @@ The CAD files of the six objects.
 | `band` | map, 5 entries | For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes |
 | `ring` | map, 5 entries | For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes |
 | `charts` | map, 5 entries | For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes |
+| `lap` | map, 5 entries | For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes |
 
 ## `data/twins.js`
 

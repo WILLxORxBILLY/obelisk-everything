@@ -56,7 +56,7 @@
     "evidence": "For each obligation, whether the countermodels were rechecked by the deep pass in full, in part or not, in the words of the verdict",
     "open": "What AUDIT.md says is open",
     "novelty": "The novelty section of AUDIT.md",
-    "nodes": "The claims: id, obligation, role, label, sources, evidence, round, recheck, conditions, changes by later rounds, corrections",
+    "nodes": "The claims: id, obligation, role, label, sources, evidence, round, recheck, conditions, changes by later rounds, corrections, and the solid objects that show it, stand on it or are limited by it",
     "edges": "The relations: source, target, kind (rests, restricts, refines, agrees, analogy), and the line in dag.json",
     "releases": "The releases of other lanes that the audit took in",
     "replies": "The replies of other lanes, each with its quote",
@@ -164,7 +164,7 @@
   },
   "algebra.js": {
    "key": "algebra",
-   "what": "The six objects of the algebra, as geometry.",
+   "what": "The seven objects of the algebra, as geometry.",
    "by": "`tools/algebra.py`",
    "from": "exact integer arithmetic; texts from `tools/algebra_notes.json`",
    "fields": {
@@ -175,7 +175,7 @@
   },
   "models.js": {
    "key": "models",
-   "what": "The CAD files of the six objects.",
+   "what": "The CAD files of the seven objects.",
    "by": "`tools/models.py`",
    "from": "`data/algebra.js`",
    "fields": {
@@ -184,7 +184,8 @@
     "turns": "For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes",
     "band": "For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes",
     "ring": "For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes",
-    "charts": "For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes"
+    "charts": "For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes",
+    "lap": "For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes"
    }
   },
   "twins.js": {

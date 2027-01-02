@@ -18,8 +18,9 @@ One grammar for every exhibit (tools/encodings.json, view 'algebra'):
   turns   the eight one-bit rules for a pair that is other, on a cube of three questions
   band    two contacts that share a mark: the strip of twin acts closes with half a twist, or without one
   ring    residents round a ring and the thing they hit
-  charts  all 15,625 ways to put signed contacts on four marks, each at its own place, and the 153 that hide no sign"""
-import itertools, math, os, sys
+  charts  all 15,625 ways to put signed contacts on four marks, each at its own place, and the 153 that hide no sign
+  lap     the lap 7, 39, 103, 71 that the handoff names, among the fifteen sums of four parents, and what one lap leaves"""
+import functools, itertools, math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
 import palette
@@ -681,8 +682,116 @@ def charts():
                 hidden=len(hidden), classes=classes, totals=[sum(v[0] for v in size.values()), sum(v[1] for v in size.values())], steps=steps, kinds=kinds, any=marks)
 
 
+# ------------------------------------------------------------------------------------------------ 7. the lap that the handoff names
+TABLE8 = (22, 41, 73, 134, 97, 146, 148, 104)                             # who is other to whom among the residents 1, 2, 4, 8, 16, 32, 64 and 128: one bit each. The premises of record R23-12 name this table
+STAR = (3, 35, 4, 68)                                                     # four parents, every two other: record R25-06
+ROUND, ACTS = (7, 39, 103, 71), (32, 64, 32, 64)
+HELD = [[(3, 35), (4, 68), 37], [(3, 35), (39, 103), 38], [(7, 39), (39, 103), 39], [(3, 35), (36, 100), 40], [(67, 99), (36, 100), 41]]      # the parents that hold the acts 32 and 64, and the line of the source
+HELD_AT = 'e0c7d2751f906a07ff362965fd1d04007704363f:new/relational-origin/REPORT-62.md'
+HELD_SAYS = ['Unique positive-closure star', 'Independent mixed, using the actual next endpoints if committed', 'Shared grade, four-independent test inapplicable', 'True silence, requires going beyond positive closure',
+             'Competing star after changing the supplied witness']
+
+
+def other8(x, y):
+    """the comparison of two meanings by the real table: 1 for other, 0 for silent"""
+    return sum(bin(TABLE8[i] & y).count('1') for i in range(8) if x >> i & 1) % 2
+
+
+def operators():
+    """the fifteen meanings that the four parents add up to, as products of Pauli matrices on two qubits: {meaning: (name, 4 x 4 matrix)}. Gaussian integers as Python complex numbers"""
+    one, X, Y, Z = [[1, 0], [0, 1]], [[0, 1], [1, 0]], [[0, -1j], [1j, 0]], [[1, 0], [0, -1]]
+    P = dict(I=one, X=X, Y=Y, Z=Z)
+    full = {a + b: [[u * v for u in r for v in q] for r in P[a] for q in P[b]] for a in P for b in P}
+    name = dict(zip(STAR, ('XI', 'YI', 'ZX', 'ZY')))                       # as in Terms.obl of the source: REPORT-62.md:49
+    for r in (2, 3, 4):
+        for c in itertools.combinations(STAR, r):
+            M, g = full['II'], 0
+            for x in c:
+                M, g = mat(M, full[name[x]]), g ^ x
+            name[g] = next(n for n, N in full.items() if any(M == scale(f, N) for f in (1, -1, 1j, -1j)))
+    return {g: (n, full[n]) for g, n in name.items()}, full['II']
+
+
+mat = lambda A, B: [[sum(a * b for a, b in zip(r, c)) for c in zip(*B)] for r in A]
+scale = lambda s, A: [[s * a for a in r] for r in A]
+plus = lambda A, B: [[a + b for a, b in zip(r, q)] for r, q in zip(A, B)]
+
+
+def lap():
+    op, one = operators()
+    M = {g: m for g, (_, m) in op.items()}
+    assert len(M) == 15 and len({n for n, _ in op.values()}) == 15 and all(mat(m, m) == one for m in M.values())
+    assert all((mat(M[x], M[y]) == scale(-1, mat(M[y], M[x]))) == (other8(x, y) == 1) for x in M for y in M if x != y)         # other is: the two operators anticommute
+    hit = lambda a, x: x ^ a if other8(a, x) else x                         # what the act of a resident does to a meaning
+    way = [ROUND[0]]
+    for a in ACTS:
+        way.append(hit(a, way[-1]))
+    assert way == [*ROUND, ROUND[0]] and functools.reduce(lambda a, b: a ^ b, ROUND) == 0
+    assert [other8(ROUND[i], ROUND[(i + 1) % 4]) for i in range(4)] == [1] * 4 and not other8(7, 103) and not other8(39, 71) and not other8(32, 64) and all(other8(a, x) for a in (32, 64) for x in ROUND)
+    held = []
+    for (p, q, line), says in zip(HELD, HELD_SAYS):
+        assert p[0] ^ p[1] == 32 and q[0] ^ q[1] == 64
+        swap, left = set(), set()
+        for s in itertools.product((1, -1), repeat=4):                     # every choice of the four signs
+            U, V = plus(scale(s[0], M[p[0]]), scale(s[1], M[p[1]])), plus(scale(s[2], M[q[0]]), scale(s[3], M[q[1]]))         # times the root of 2
+            UV, VU = mat(U, V), mat(V, U)
+            swap.add(1 if UV == VU else -1 if UV == scale(-1, VU) else 0)
+            W = mat(VU, VU)                                                # times 4: the acts 32, 64, 32, 64, the last one on the left
+            assert mat(mat(V, scale(-1, U)), VU) == scale(-1, W)           # both parents of 32 turned at its second act: the lap turns its sign, and the mirror is the same
+            left.add(next((g, 1 if f == 1 else -1 if f == -1 else 0) for g, N in [(0, one), *M.items()] for f in (1, -1, 1j, -1j) if W == scale(4 * f, N)))
+            for a, L in ((32, U), (64, V)):                                # on the meanings each act is the same mirror, whoever holds it
+                assert all(mat(mat(L, M[x]), L) in (scale(2, M[hit(a, x)]), scale(-2, M[hit(a, x)])) for x in M)
+        g = {x for x, _ in left}
+        assert len(swap) == 1 and len(g) == 1 and (g != {0} or len(left) == 1)
+        cross = [other8(a, b) for a in p for b in q]
+        held.append(dict(u=list(p), v=list(q), cross=cross, m=cross[0] | cross[1] << 1 | cross[2] << 2 | cross[3] << 3, swap=swap.pop(), word=min(g), sign=min(s for _, s in left) if g == {0} else 0, says=says, line=line))
+    assert [(h['word'], h['sign']) for h in held] == [(0, -1), (32, 0), (96, 0), (0, 1), (0, -1)]
+    # kept as words: the residents themselves. They commute, so one lap is the product of their two squares
+    assert mat(M[32], M[64]) == mat(M[64], M[32])
+    # the drawing. On the left the free chart of four marks, on the right the fifteen sums of the four parents: a corner for one parent, the middle of an edge for two, of a face for three, of the whole for four
+    S = Spec('lap', 'The lap 7, 39, 103, 71 among the sums of four parents, beside the free chart')
+    H, R0, c, left0, r0 = 34.0, 2.9, [40, 0, 0], [-62, 0, 0], 21.0
+    corner = {3: (-1, 1, -1), 35: (1, 1, 1), 4: (-1, -1, 1), 68: (1, -1, -1)}
+    at, made = {}, {}
+    for r in (1, 2, 3, 4):
+        for t in itertools.combinations(STAR, r):
+            g = functools.reduce(lambda a, b: a ^ b, t)
+            at[g], made[g] = add3(c, *[mul3(H / r, corner[x]) for x in t]), list(t)
+    near = lambda a, b: math.dist(a, b) < 1e-9
+    mirror = {32: (1, 0, 1), 64: (1, 0, -1)}                                # the normal of each mirror, not of length 1
+    flip = lambda p, n: add3(p, mul3(-dot3(add3(p, mul3(-1, c)), n), n))    # n has the square 2
+    assert all(near(flip(at[x], mirror[a]), at[hit(a, x)]) for a in (32, 64) for x in at)                                    # the act is the mirror, for all fifteen
+    straight = [t for t in itertools.combinations(at, 3) if near(cross3(add3(at[t[1]], mul3(-1, at[t[0]])), add3(at[t[2]], mul3(-1, at[t[0]]))), [0, 0, 0])]
+    zero = [t for t in itertools.combinations(at, 3) if t[0] ^ t[1] ^ t[2] == 0]
+    assert len(zero) == 35 and len(straight) == 25 and set(straight) <= set(zero)          # three beads on a straight line always add up to zero
+    free = [add3(left0, mul3(r0, v)) for v in corner.values()]
+    for i in range(4):
+        S.ball('grey', 'a mark of the free chart', free[i], R0, i + 1)
+    for i, j in itertools.combinations(range(4), 2):
+        S.rod('black', 'other: two marks of the free chart', free[i], free[j], .95, [i + 1, j + 1])
+    what = lambda g: 'a mark of the lap' if g in ROUND else 'a resident that acts' if g in (32, 64) else 'a parent' if g in STAR else 'another sum of the parents'
+    for g in [*ROUND, 32, 64, *STAR, *(x for x in at if x not in (*ROUND, 32, 64, *STAR))]:
+        S.ball('grey', what(g), at[g], R0, g)
+    for a, b in ((7, 103), (39, 71), (32, 64)):
+        S.rod('hair', 'axis: two meanings that are silent, and their sum 96 between them', at[a], at[b], .3, [a, b])
+    for i in range(4):
+        a = -math.pi / 2 + i * math.pi / 2
+        S.arc('grey', 'one act of the lap', c, [0, 0, 1], [1, 0, 0], H, .6, a, a + math.pi / 2, [ROUND[i], ACTS[i], ROUND[(i + 1) % 4]])
+    for p, res in ((HELD[0][0], 32), (HELD[0][1], 64)):
+        for x in p:
+            S.rod('grey', 'this parent helps to hold the act', at[x], at[res], .8, [x, res])
+    for a in HELD[0][0]:
+        for b in HELD[0][1]:
+            S.rod('black', 'other: a parent of one act and a parent of the other', at[a], at[b], .95, [a, b])
+    S.coin('black', 'once round the lap: -1', c, [0, 1, 0], 8.0, 1.2, -1)
+    S.frame(-90, -34, -30, 30, -47)
+    S.frame(-6, 86, -46, 46, -47)
+    return dict(S.d, table=TABLE8, parents=STAR, round=ROUND, acts=ACTS, held=held, held_at=HELD_AT, centre=c, half=H, left=[left0, r0], mirror={str(k): v for k, v in mirror.items()}, lines=[len(straight), len(zero)],
+                points=[dict(v=g, at=[round(x, 3) for x in at[g]], sum=made[g], op=op[g][0], other=[y for y in at if other8(g, y)]) for g in at])
+
+
 def main():
-    o = dict(cover=cover(), cross=cross(), turns=turns(), band=band(), ring=ring(), charts=charts())
+    o = dict(cover=cover(), cross=cross(), turns=turns(), band=band(), ring=ring(), charts=charts(), lap=lap())
     notes = jload(os.path.join(HERE, 'algebra_notes.json'))['exhibits']
     recs = {r['id'] for _, f in readers() for r in jsonl(f)}
     lost = sorted({c for n in notes.values() for c in n['cites'] if c not in recs})
@@ -697,6 +806,7 @@ def main():
     print('ring: %s' % o['ring']['check'])
     c = o['charts']
     print('charts: %d in all, %d hide a sign, %d do not; steps %s; totals %s; %d classes; any number of marks %s' % (len(c['cells']), c['hidden'], c['steps'][-1], c['steps'], c['totals'], c['classes'], c['any']))
+    print('lap: %s' % [(h['u'], h['v'], h['sign'] or 'word %d' % h['word']) for h in o['lap']['held']])
     for k, x in o.items():
         print('  %-5s %4d parts, %s' % (k, sum(len(g['data']) for g in x['groups']), sorted({g['mat'] for g in x['groups']})))
 

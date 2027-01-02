@@ -2,6 +2,13 @@
 
 Agent-written. Newest first.
 
+## 20. The real lap: the marks come home, and do not tell the sign
+- **A new object on the algebra page: [The real lap](algebra.html#e=lap).** The handoff names one lap of real meanings: 7, 39, 103, 71 and back to 7. The residents 32 and 64 act in turn. The object shows all fifteen sums of the four parents 3, 35, 4 and 68. A parent stands at a corner of a tetrahedron, a sum of two in the middle of an edge, a sum of three in the middle of a face. So three beads on a straight line always add up to zero. Each act is a mirror, and a pane of glass shows it.
+- **Why the lap is not the free chart.** Its four marks add up to zero, and opposite marks are silent. So they lie in a flat square, and not at the corners of a tetrahedron.
+- **Why the marks do not tell the sign.** The source names five ways to hold the two acts, and the page shows each one. One lap leaves −1 in two of them, +1 in one, and no number in two. Kept as words, it leaves the product of two squares. And if the parents of one act change sign at one use only, the sign of the lap changes, and no mark shows it. All of this is supplied, and the page says so.
+- The five cases agree with the source line by line. Two computations agree: one with matrices, one with signs on bit masks. The object is in the CAD files, in the path-traced picture, and on the print plate, which has a fourth row now.
+- **Each claim in the graph leads to its solid objects:** those that show it, stand on it, or are limited by it.
+
 ## 19. Why exactly 153, and what merging does
 - **A new object on the algebra page: [All sign charts](algebra.html#e=charts).** Four marks have six contacts, and each contact is missing or has a sign at each end. That makes 15,625 charts, and each is one block now. A block stands in the direction of its contacts, between the four marks. Take away what hides a sign, step by step: 15,625, 5,625, 2,025, 729, 153. So one sees why exactly 153 charts hide no sign: 1 + 24 + 96 + 32. For n marks the same count gives 1 + 4·n(n−1)/2 + 32·n(n−1)(n−2)/6; that formula is new here. The object is in the CAD files, in the path-traced picture and on the print plate, where the 729 charts also lie flat.
 - **A new proposition in [GAUSSIAN.md](GAUSSIAN.md): merging two parties** never raises the multi-entropy of fermions, for every pure state of fixed parity. An AI referee found the proof, and confirmed Theorem 10. Theorem 10 has an upper bound now, and the note says why the signs in it are the only possible ones.

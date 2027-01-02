@@ -54,6 +54,19 @@
 .sv .n { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
 .sv .b i { display: block; height: 9px; min-width: 1px; background: var(--ink-3); }
 .sv[aria-checked='true'] { color: var(--ink); border-color: var(--ink); } .sv[aria-checked='true'] .b i { background: var(--ink); }
+.held { display: grid; gap: 1px; }
+.hv { display: grid; grid-template-columns: 34px 84px 84px minmax(0, 1fr); gap: 8px; align-items: center; min-height: 33px; padding: 1px 8px 1px 5px; border: 1px solid transparent; border-radius: 7px; background: none; font: inherit; font-size: 13px; line-height: 1.25; color: var(--ink-2); text-align: left; cursor: pointer; }
+.hv svg { display: block; } .hv.hd { min-height: 20px; cursor: default; font-size: 12px; } .hv .rs { color: var(--ink); } .hv:not(.hd):hover { background: var(--surface-2); }
+.hv[aria-checked='true'] { color: var(--ink); border-color: var(--ink); }
+.out.two { grid-template-columns: minmax(0, 1fr) 196px; gap: 8px 26px; }
+.g4 { display: grid; grid-template-columns: 18px repeat(4, 41px); gap: 2px; align-content: start; }
+.g4 .hd { font-size: 11.5px; color: var(--ink-2); text-align: center; align-self: center; }
+.g4 button, .g4 .zero { height: 24px; padding: 0; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); color: var(--ink-2); font: inherit; font-size: 12.5px; text-align: center; font-variant-numeric: tabular-nums; }
+.g4 button { cursor: pointer; } .g4 button[data-lap='true'] { color: var(--ink); font-weight: 650; border-color: var(--ink-3); } .g4 button[aria-pressed='true'] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.g4 .zero { border-style: dotted; line-height: 22px; color: var(--ink-3); }
+.out .nar { max-width: 196px; }
+@media (max-width: 1500px) { .out.two { grid-template-columns: minmax(0, 1fr); } }
+.out code { font-family: var(--mono); font-size: 11.5px; overflow-wrap: anywhere; }
 .why .lk { border: 0; padding: 0; background: none; font: inherit; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .why .lk[aria-pressed='true'] { font-weight: 650; }
 .picked { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: start; }

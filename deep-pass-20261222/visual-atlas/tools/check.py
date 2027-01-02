@@ -784,10 +784,12 @@ def algebra_checks():
         lap.append(-1 if P == [[-8 * v for v in r] for r in one] else 1 if P == [[8 * v for v in r] for r in one] else 0)
     same('half twist: one lap of six contacts, by the matrices', [b['lap'] for b in X['band']['bands']], lap)
     chart_checks(X['charts'], log, g, mul, one, minus, red, plus)
+    lap_checks(X['lap'])
     k = X['ring']['check']
     ok('ring: the start condition holds on all 680 starts and no even ring has opposite orders (R35-31)', k == dict(starts=680, fit=336, failures=0, even_rings_with_opposite_orders=0) and k['starts'] == sum(2 ** n for n in (3, 5, 7, 9)), k)
     nodes = {n['id'] for n in read_js('claims.js')['nodes']}
     ok('every claim and record that an exhibit cites exists', all(i in nodes for n in A['notes'].values() for i in n['claims'] + n['limits'] + [q for q, _ in n['conditions'] if q]) and all(i in read_js('claims.js')['records'] for n in A['notes'].values() for i in n['cites']))
+    same('claims: the solid objects that the panel of a claim leads to, and what the exhibits say they show, stand on and are limited by', sorted((n['id'], i, how) for n in read_js('claims.js')['nodes'] for i, _, how in n['solid']), sorted((c, i, how) for i, n in A['notes'].items() for how, l in (('shows', n['claims']), ('limited', n['limits']), ('stands', [q for q, _ in n['conditions'] if q])) for c in l))
     ok('every exhibit names its conditions, what is free in it, and says that the recomputation raises no role', all(n['conditions'] and n['free'] and n['recomputed'] for n in A['notes'].values()) and 'It does not raise the evidence role of any claim' in read(os.path.join(ATLAS, 'assets', 'algebra.js')))
     tone = {k: v[0] for k, v in A['materials'].items()}
     ok('materials: pure greys, and the one colour of a supplied premise', all(len(set(v)) == 1 for k, v in tone.items() if k != 'supplied') and palette.hexof(palette.oklab(tone['supplied'])) == palette.colours('light')['supplied'])
@@ -797,7 +799,7 @@ def algebra_checks():
     spec = {i: hashlib.sha256(json.dumps(x['groups'], sort_keys=True).encode()).hexdigest() for i, x in X.items()}
     M = {r['id']: r for r in jload(os.path.join(ATLAS, 'models', 'index.json'))}
     ok('the CAD files were made from the present geometry', {i: r['spec'] for i, r in M.items()} == spec)
-    pieces = dict(cover=1 + 14, cross=17 + 2 * 9, turns=8, band=2 + 2, ring=1, charts=153 + 4)
+    pieces = dict(cover=1 + 14, cross=17 + 2 * 9, turns=8, band=2 + 2, ring=1, charts=153 + 4, lap=1 + 1 + 4 + 1)     # the lap: the free chart, the tetrahedron with the ring, four beads in the faces, the middle with its coin
     for i, x in X.items():
         n, r = sum(len(q['data']) for q in x['groups']), M[i]
         b = open(os.path.join(ATLAS, 'models', i + '.glb'), 'rb').read()
@@ -813,6 +815,7 @@ def algebra_checks():
     t = read(os.path.join(ATLAS, 'plates', 'algebra.svg'))
     m = re.search(r'data-squares="(\d+)" data-white="(\d+)"', t)
     same('algebra.svg: the flat map of the charts in which every two contacts share a mark, all and white', [int(v) for v in m.groups()], [X['charts']['steps'][3], X['charts']['steps'][4]])
+    same('algebra.svg: the five ways to hold the two acts of the real lap, and the fifteen operators', [[int(v) for v in re.findall(r'data-hold="(\d+)"', t)], int(re.search(r'data-grid="(\d+)"', t).group(1))], [[h['m'] for h in X['lap']['held']], len(X['lap']['points'])])
     same('algebra.svg: parts drawn of each object', {m.group(1): int(m.group(2)) for m in re.finditer(r'data-object="(\w+)" data-parts="(\d+)"', t)}, {i: sum(len(q['data']) for q in x['groups']) for i, x in X.items()})
 
 
@@ -875,6 +878,77 @@ def chart_checks(c, log, g, mul, one, minus, red, plus):
     same('sign charts: one whole group of each size again with matrices, and whether it holds -1', good, len(size))
 
 
+def lap_checks(L):
+    """the real lap again with other means: products of four generators as bit masks with a power of i, no matrices. Then the places, and the words of the source"""
+    P, unit = [3, 35, 4, 68], [1, 1j, -1, -1j]
+    of = {}
+    for m in range(1, 16):
+        g = 0
+        for i in range(4):
+            g ^= P[i] * (m >> i & 1)
+        of[g] = m
+    fit = lambda m: int(bin(m).count('1') in (2, 3))                          # a product of two or of three generators takes a factor i, so that its square is one
+    power = lambda a, b: (2 * sum(bin(a >> i + 1).count('1') for i in range(4) if b >> i & 1) + fit(a) + fit(b) - fit(a ^ b)) % 4
+
+    def prod(A, B):
+        out = {}
+        for a, x in A.items():
+            for b, y in B.items():
+                out[a ^ b] = out.get(a ^ b, 0) + x * y * unit[power(a, b)]
+        return {m: v for m, v in out.items() if v}
+    other = lambda x, y: power(of[x], of[y]) != power(of[y], of[x])
+    hit = lambda a, x: x ^ a if other(a, x) else x
+    name = {m: g for g, m in of.items()} | {0: 0}
+    pts = {p['v']: p for p in L['points']}
+    same('the real lap: fifteen meanings, each the sum of its parents, and who is other to whom', {v: (sorted(p['sum']), sorted(p['other'])) for v, p in pts.items()}, {g: (sorted(P[i] for i in range(4) if m >> i & 1), sorted(y for y in of if other(g, y))) for g, m in of.items()})
+    form = lambda x, y: sum(bin(L['table'][i] & y).count('1') * (x >> i & 1) for i in range(8)) % 2 == 1
+    ok('the real lap: the table of the roster gives the same comparisons', all(form(x, y) == other(x, y) for x in of for y in of))
+    way = [7]
+    for a in (32, 64, 32, 64):
+        way.append(hit(a, way[-1]))
+    ok('the real lap: 32, 64, 32, 64 lead 7 to 39, 103, 71 and home; the four add up to zero; neighbours are other, opposite ones silent', way == [7, 39, 103, 71, 7] == L['round'] + [7] and 7 ^ 39 ^ 103 ^ 71 == 0 and all(other(way[i], way[i + 1]) for i in range(4)) and not other(7, 103) and not other(39, 71) and not other(32, 64))
+    got, mirror = [], 0
+    for h in L['held']:
+        left = set()
+        for s in itertools.product((1, -1), repeat=4):
+            U, V = {of[p]: e for p, e in zip(h['u'], s)}, {of[p]: e for p, e in zip(h['v'], s[2:])}
+            VU = prod(V, U)
+            W = prod(VU, VU)
+            turned = prod(prod(V, {m: -e for m, e in U.items()}), VU)
+            (m, e), = W.items()
+            assert abs(e) == 4 and turned == {m: -e}
+            left.add((name[m], e / 4))
+            mirror += sum(list(prod(prod(A, {of[x]: 1}), A)) != [of[hit(a, x)]] for a, A in ((32, U), (64, V)) for x in of)
+        word, = {w for w, _ in left}
+        got.append([[int(other(a, b)) for a in h['u'] for b in h['v']], word, int(next(iter(left))[1].real) if word == 0 and len(left) == 1 else 0])
+    same('the real lap: what it leaves in each of the five cases, for all 16 choices of the signs', [[h['cross'], h['word'], h['sign']] for h in L['held']], got)
+    same('the real lap: the cases are -1, a word, a word, +1, -1', [(w, s) for _, w, s in got], [(0, -1), (32, 0), (96, 0), (0, 1), (0, -1)])
+    same('the real lap: meanings that an act takes elsewhere when other parents hold it', mirror, 0)
+    words = lambda i: prod(prod({of[64]: 1}, {of[32]: i}), prod({of[64]: 1}, {of[32]: i}))
+    same('the real lap: kept as words, with equal and with opposite squares', [words(1), words(1j)], [{0: 1}, {0: -1}])
+    at = lambda v: pts[v]['at']
+    gap = lambda a, b: math.dist(a, b)
+    ok('the real lap: each meaning stands in the middle of its parents, and the parents at the corners of a regular tetrahedron', all(gap(at(v), [sum(at(q)[i] for q in p['sum']) / len(p['sum']) for i in range(3)]) < 2e-3 for v, p in pts.items()) and len({round(gap(at(a), at(b)), 2) for a, b in itertools.combinations(P, 2)}) == 1)
+    flat = lambda a, b, c: gap([0, 0, 0], [(b[i] - a[i]) * (c[j] - a[j]) - (b[j] - a[j]) * (c[i] - a[i]) for i, j in ((1, 2), (2, 0), (0, 1))]) < .2
+    line = [t for t in itertools.combinations(pts, 3) if flat(*map(at, t))]
+    ok('the real lap: three beads on a straight line add up to zero', len(line) == L['lines'][0] == 25 and all(a ^ b ^ c == 0 for a, b, c in line) and L['lines'][1] == 35, '%d lines drawn straight, of 35' % len(line))
+    c = L['centre']
+    ok('the real lap: the act is the mirror image in space, for all fifteen and both acts', all(gap([p - 2 * sum((q - r) * m for q, r, m in zip(at(x), c, n)) * k / sum(m * m for m in n) for p, k in zip(at(x), n)], at(hit(a, x))) < 3e-3 for a, n in ((32, L['mirror']['32']), (64, L['mirror']['64'])) for x in pts))
+    free = next(g['data'] for g in L['groups'] if g['name'] == 'a mark of the free chart')
+    ok('the real lap is a flat square and the free chart a regular tetrahedron', len({round(gap(a, b), 2) for a, b in itertools.combinations(free, 2)}) == 1 and len({round(gap(at(way[i]), at(way[i + 1])), 2) for i in range(4)}) == 1 and abs(gap(at(7), at(103)) - gap(at(39), at(71))) < .01 and flat(at(7), at(103), L['centre']) and flat(at(39), at(71), L['centre']))
+    rec = {r['id']: re.sub(r'[*`]', '', r['claim']).replace('\u2019', "'") for _, p in readers() for r in jsonl(p) if r['id'] in ('R26-15', 'R36-29', 'R21-07', 'R23-12')}
+    page = read(os.path.join(ATLAS, 'assets', 'algebra.js')).replace('\\u2019', "'") + read(os.path.join(ATLAS, 'assets', 'algebra2d.js')).replace('\\u2019', "'")
+    ok('the real lap: the words of record R36-29 on the page and on the plate are in the record', all(q in rec['R36-29'] and page.count(q) >= 2 for q in ("Kept as words, with equal squares, Origin's lap is hidden from the sign too.", 'If the two squares differ, the lap of four shows')) and 'no sign if they are kept as words, and minus one if they are kept as sums of parents' in rec['R26-15'])
+    lg = os.environ.get('ATLAS_LANES_GIT')
+    if lg:
+        show = lambda s: subprocess.run(['git', '-C', lg, 'show', s], capture_output=True, text=True).stdout.splitlines()
+        src = show(L['held_at'])
+        same('the real lap: the five ways to hold the acts, as the source has them, line by line', [src[h['line'] - 1] for h in L['held']], ['| %d,%d | %d,%d | %s | %s |' % (*h['u'], *h['v'], ''.join(map(str, h['cross'])), h['says']) for h in L['held']])
+        ok('the real lap: the table of the roster stands in the file that record R23-12 names', any('B_8=(%s)' % ','.join(map(str, L['table'])) in l for l in show('c81cebcb7cc2a973c47df31e82aa25c7dcf1ac4c:new/correspondences/10/Contacts.md')))
+    else:
+        skip('the five ways to hold the acts of the real lap, in the words of the source', 'set ATLAS_LANES_GIT to a clone that holds the lanes\' branches')
+
+
 def page_checks(dag):
     say()
     say('5. Pages, opened from file:// in Chromium with the network off')
@@ -916,6 +990,7 @@ def page_checks(dag):
     home_page(P['home'])
     stills_check()
     g = read_js('lanes.js')['agree']
+    same('claims: the panel of a claim leads to its solid objects', e['solid'], [[n['id'], [i for i, _, _ in n['solid']]] for n in read_js('claims.js')['nodes'] if n['solid']])
     same('claims: each line of the kind "agrees" says whether its two sides are independent', [(a, b, t.startswith('Not independent')) for a, b, t in e['agree']], [(a['source'], a['target'], a['verdict'] != 'none') for a in g])
     c = P['claims']['probe']['counts']
     for k, w in (('nodes2d', 'nodes'), ('nodes3d', 'nodes'), ('rows', 'nodes'), ('edges2d', 'edges'), ('edges3d', 'edges')):
@@ -1585,6 +1660,15 @@ def algebra_page(p):
     same('algebra: blocks whose tone or whose sentence disagrees with the exact groups', [v['tone'], v['say']], [0, 0])
     same('algebra: a chosen chart is drawn on the marks with its contacts and signs', v['drawn'], 0)
     same('algebra: the parts of 153 that one can pick out', v['only'], [1, 24, 96, 32])
+    L, v = X['lap'], q['lap']
+    ones = [sum(h['cross']) for h in L['held']]
+    same('algebra: the real lap in 3D, beads, acts and arrows; and the free chart', [[d['lap'][k] for k in ('beads', 'arcs', 'heads', 'free', 'links')], v['chart']], [[15, 4, 4, 0, 0], [4, 4, 4, 4, 6, 4]])
+    want = [[h, sq, re_, (L['held'][h]['sign'] if h < 5 else 1 if sq else -1) * (1 if re_ else -1), ones[h] if h < 5 else 0, 4 if h < 5 else 0] for h in range(6) for sq in ([True, False] if h == 5 else [True]) for re_ in (True, False)]
+    same('algebra: the real lap, in each case the coin, the black rods and the bars to the parents', [c[:6] for c in v['cases']], want)
+    ok('algebra: the real lap, the sentence says the sign of the coin, or the word', all((('leaves \u22121' in c[6]) == (c[3] == -1)) and (('leaves +1' in c[6]) == (c[3] == 1)) and (c[3] or 'the word %d' % L['held'][c[0]]['word'] in c[6].replace('The word', 'the word')) for c in v['cases']), len(v['cases']))
+    ok('algebra: the real lap, in the pane each meaning is seen where its act puts it, and the cone stands above the mark', v['pane'] < 1e-3 and v['cone'] < 1e-3 and v['tried'] == 60, '%.1e, %.1e' % (v['pane'], v['cone']))
+    same('algebra: the real lap, each bead shows its eight rods', v['rods'], [8] * 15)
+    same('algebra: the real lap, the grid of operators', v['grid'], [[p['v'], p['op']] for a in 'IXYZ' for b in 'IXYZ' for p in L['points'] if p['op'] == a + b])
     v = q['cover']
     ok('algebra: every word of up to five contacts against the shortest word to the same act: sign, number of faces between, and the sentence all agree', v['pairs'] == 364 and v['opposite'] > 50 and not (v['faces'] or v['paint'] or v['bad']), '%d pairs, %d with opposite signs' % (v['pairs'], v['opposite']))
     ok('algebra: bars turned at random never leave a face with an even number of crossings, and never fewer than seven crossings', v['gauge']['odd'] == [14] and v['gauge']['least'] >= 7 and v['after'] == 7, v['gauge'])

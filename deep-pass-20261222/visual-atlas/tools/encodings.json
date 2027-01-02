@@ -440,7 +440,7 @@
    },
    {
     "look": "Black rod between two beads",
-    "fact": "The two are other: swapping them costs minus one. No rod: they are silent.",
+    "fact": "The two are other: swapping them costs minus one. No rod: they are silent. In the real lap only the rods of the chosen case, or of the chosen bead, are drawn",
     "map": "one relation, one rod"
    },
    {
@@ -502,6 +502,31 @@
     "look": "Length of a bar beside a step",
     "fact": "How many charts are left after that step",
     "map": "the length is proportional to the number"
+   },
+   {
+    "look": "Place in the tetrahedron of the real lap",
+    "fact": "Which of the parents 3, 35, 4 and 68 add up to this meaning: one at a corner, two in the middle of an edge, three in the middle of a face, all four in the middle",
+    "map": "one place for each sum, so three beads on a straight line add up to zero"
+   },
+   {
+    "look": "Place in the grid of operators",
+    "fact": "Row: the operator on the first qubit. Column: on the second. The lap is the block in the middle",
+    "map": "one cell for each of the fifteen, and 0 for the unit"
+   },
+   {
+    "look": "Two grey bars that meet at a resident",
+    "fact": "The two parents that hold its act",
+    "map": "parent, resident, parent"
+   },
+   {
+    "look": "Cone above a bead",
+    "fact": "The mark that the lap has reached",
+    "map": "one mark at a time"
+   },
+   {
+    "look": "Pane of glass",
+    "fact": "The last act, as a mirror: it swaps the meanings on its two sides",
+    "map": "the mirror image of a place is the place of the meaning after the act"
    },
    {
     "look": "Dashed amber frame under an object",
