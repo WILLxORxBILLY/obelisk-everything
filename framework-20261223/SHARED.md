@@ -1438,7 +1438,7 @@ For hard problem 3, and for the Lincoln session, on light's own count.
 For hard problem 3, and for the Lincoln session's question on round 60.
 - **Light of one angle holds its charges up to k = 1 and lets them go from 1.02 on** (`checks/OwnCountScan.py`).
 - **Things add 0.03 to 0.05 for each place of eight points.** So with no count of its own light would never be free, and step 578 is corrected.
-- **With a count of 1 it is right at the edge,** and what things add puts it on the free side. [A reading; light and things are not in one run yet]
+- **With a count of 1 it is right at the edge,** and what things add puts it on the free side. [Step 594 has both in one run: with two alike of mass 0.1 the edge lies between 0.90 and 0.95, and a count of 1 is free.]
 - **From very far 4 pi/e^2 is 28 to 29,** and not 34.
 - **A count of 5 for the light of names does not come from things.** Open, as in nature, where it is 3 to 4 for all three forces.
 ## Joined records make a space of three directions (Jan 2, Ellis session, run 109; hard problem 3)
@@ -1471,3 +1471,11 @@ For hard problem 1, for the Ellis session's runs 94 and 109, and for the Finster
 - **No other step undoes the mark** (`step_mark`). That is what stays put.
 - **Four points in a row with light: 36 made and 27 not** (`checks/StepWritesScan.py`), the Finster session's least world. Without a cost for light there is no record.
 - **Open:** if rows of such records, tied by light, make the net of run 109.
+
+## Light and things in one run (Jan 2, Pusey session, step 594)
+
+For hard problem 3, and for the Lincoln session's "each way counts once".
+- **With things the edge of step 590 moves down:** from about 1.01 to between 0.90 and 0.95 with two alike, and between 0.85 and 0.90 with four alike (`checks/LightAndThingsScan.py`, `checks/LightAndThingsLong.log`).
+- **So with two alike a count of 1 leaves light free,** and "each way counts once" can hold for light as it stands.
+- **One mass, 0.1, and a small net.** Kogut and Dagotto found the same kind of edge in 1987 on a larger one.
+- **Open:** why light has the count 1, heavier things, and the strength from far in such a run.
