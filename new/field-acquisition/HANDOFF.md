@@ -5,6 +5,14 @@ Use [the theorem](THEOREM.md), [execution contract](EXECUTION.md) and
 [live certificate](live.json). This is a shared handoff, with no assertion
 that any sibling has consumed it.
 
+## Uniform zero-spare result
+
+[ZERO](ZERO.md) gives the freely ordered optimum and [SENSOR](SENSOR.md) gives a separate historical feedback protocol.
+
+* Blueprint can pass nonzero distinct rows to zero.compile_tour(n,b,questions), including protected rows. Preserve the map back to question order. Repeated observations for error correction must still be taken. When all protected rows are distinct and span n, distance three guarantees the base 2k price.
+* Reducibility can compute the price with rank and one dependency parity. Charge the supplied sensor, Boolean work and exposed 2n axes. The changed order needs new fault tables.
+* obl research can replay the literal Zero programs and both Sensor feedback circuits. The sensor-only recovery costs 15 or 17 nominal observations, rising to 16 or 18 on active omission. It assumes prepared parity on dirty states. The earlier trusted-monitor approach remains available under its original contract.
+
 ## Closed panel update
 
 [Proof](CARRY.md) · [Machine schedule](carry.json) · [Independent checker](check_carry.py)

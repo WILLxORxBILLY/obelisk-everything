@@ -44,6 +44,15 @@ diff -qr carry-native "$here/carry-native"
 python3 check_carry.py
 lean Carry.lean > carry-lean.txt
 cmp carry-lean.txt "$here/carry-lean.txt"
+python3 sensor_only.py > sensor-only.json
+cmp sensor-only.json "$here/sensor-only.json"
+python3 zero_native.py
+cmp zero.json "$here/zero.json"
+diff -qr zero-native "$here/zero-native"
+python3 check_zero.py > zero-check.json
+cmp zero-check.json "$here/zero-check.json"
+lean Zero.lean > zero-lean.txt
+cmp zero-lean.txt "$here/zero-lean.txt"
 if [ "${VISUALS:-0}" = 1 ]; then
     python3 visuals.py
     cmp explorer.html "$here/explorer.html"
@@ -54,5 +63,9 @@ if [ "${VISUALS:-0}" = 1 ]; then
     python3 carry_view.py
     cmp carry.html "$here/carry.html"
     python3 carry_test.py
+    python3 zero_view.py
+    cmp zero.html "$here/zero.html"
+    cmp zero.svg "$here/zero.svg"
+    python3 zero_ui.py
 fi
 echo PASS
