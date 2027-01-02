@@ -878,6 +878,15 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   x and y alone are of the links kind, so F2's third line cannot give what three photons ask; something more is supplied or
   disclosed. [mine: in the symmetry law's terms, a start that joins three sides singles out pairs, so it carries a supplied
   distinction.]
+- *Lincoln, the start fork* (`new/start-fork/`, pull request 15, head `318be64bb`; replay ALL PASS here). Nothing in the core
+  picks the start, but what is made tells the two apart. From a start of links only ways between two points are made
+  (`Fork.ways_stay_ways`). The square net of places has the six-thing pattern E6 at every place (`e6_at_every_place`; 121
+  places tried). No start of links has E6, even with links that share both ends (`fork.py`, a complete search up to twelve
+  points). By step 116, a start whose tree holds E6 makes every charged meaning that is not silent: 36 from six start things,
+  against 21 for a row of six links. Silence shows as an act (`silence_shows`), so "the start is of links" can be found wrong
+  by E6 and never shown right by a finite past. **The claw test does not work:** links that share both ends are silent to each
+  other, so a start of links can join three sides, and by step 110 a claw start turns into a start of links with the same 12
+  meanings. [This bears on run 90's points 1 and 2, which use the claw; passed to Ellis.]
 - *Pusey, step 374 (reported, not pushed; waits for Billy): what a mass is.* Put in: a thing that goes by the way w in one
   beat pulls by one on the square of the link (w, 1), and on no other. Lean: news is balanced iff acts keep the number of
   things and the sum of their ways (`Mass.balanced_iff`); a law alike both ways and blind to moves of points answers only

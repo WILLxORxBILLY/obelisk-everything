@@ -198,6 +198,8 @@ report "closure/symmetry/replay.sh (the symmetry law of selection)" $rc "$(echo 
 MLP=$(cd "$ML" && lake env sh -c 'echo $LEAN_PATH' | tr ':' '\n' | sed "s|^\./\./|$ML/|; s|^\./|$ML/|" | paste -sd:)
 out=$(OBL="$OBL" LEAN="$WORK/lean-4.15.0-linux/bin/lean" MATHLIB_LEAN_PATH="$MLP" bash "$FW/../new/who-acts/replay.sh" 2>&1); rc=$?
 report "new/who-acts/replay.sh (Lincoln: who acts; the price of one act at a time)" $rc "$(echo "$out" | tail -1)"
+out=$(OBL="$OBL" LEAN="$WORK/lean-4.15.0-linux/bin/lean" bash "$FW/../new/start-fork/replay.sh" 2>&1); rc=$?
+report "new/start-fork/replay.sh (Lincoln: the start fork; E6 tells places from links)" $rc "$(echo "$out" | tail -1)"
 out=$(OBL="$OBL" LEAN_BIN="$WORK/lean-4.15.0-linux/bin" MATHPROJ="$ML" bash "$FW/closure/forced/replay.sh" 2>&1); rc=$?
 report "closure/forced/replay.sh (Ellis run 87: one thing to tell round a ring; the laws)" $rc "$(echo "$out" | grep -c '^ok') ok lines"
 out=$(OBL="$OBL" LEAN_BIN="$WORK/lean-4.15.0-linux/bin" MATHPROJ="$ML" bash "$FW/closure/time/replay.sh" 2>&1); rc=$?
