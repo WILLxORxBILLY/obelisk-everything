@@ -1,0 +1,242 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The hidden carrier · Obelisk 30</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#112f42;background:#f5f4ec;font:15px/1.5 system-ui,sans-serif;--sea:#00695d;--ink:#102f42;--rust:#ae4021;--line:#cbd8d5;--mono:ui-monospace,'DejaVu Sans Mono',monospace}
+main{max-width:1480px;margin:auto;padding:18px 3vw}
+header,nav,.row,.top,.rail,.command,footer{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+header,.top,footer{justify-content:space-between}
+header,.tag,output,footer{font:600 12px/1.5 var(--mono);letter-spacing:.07em;color:var(--sea);text-transform:uppercase}
+header{border-bottom:1px solid var(--line);padding-bottom:13px}
+h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,serif;letter-spacing:-.035em;font-weight:400;line-height:1.08}h1{font-size:clamp(34px,4.7vw,76px);margin:18px 0 6px}h2{font-size:clamp(25px,2.1vw,36px);margin:8px 0 14px}h3{font-size:17px}
+p{color:#425d68;max-width:84ch}b{font-weight:650}
+button,select,input{accent-color:#00746b;color:inherit;cursor:pointer;font:600 14px system-ui;border-radius:6px;min-width:0}
+button,select{padding:8px 13px;background:#fff;border:1px solid #b5c8c8}
+button:hover,select:hover{border-color:#249384;color:var(--sea)}button.on{color:white;background:var(--ink);border-color:var(--ink)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d46922}
+nav{border-bottom:1px solid var(--line);gap:2px;margin:18px 0}
+nav button{border:0;background:none;border-bottom:3px solid transparent;padding:10px 14px;border-radius:0}
+nav button.on{color:var(--sea);background:#e2ede8;border-bottom-color:var(--sea)}
+.rail,.command{padding:11px 14px;background:#e2eae6;border-radius:9px;margin:12px 0}
+.rail input{flex:1}.rail button{min-width:50px}.rail output{min-width:84px;text-align:center}
+.split{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(350px,1fr);gap:16px}
+article,aside{padding:clamp(14px,1.6vw,26px);background:#fffefa;border:1px solid var(--line);border-radius:13px;min-width:0}
+aside{display:flex;flex-direction:column;justify-content:space-between;gap:13px}
+.dark{background:#0c2637;color:#fbfaf3}.dark .tag,.dark p{color:#a2d7d0}.dark button{background:#173a4b;border-color:#567481;color:white}
+.call{border-left:3px solid var(--sea);background:#e8f3eb;padding:12px 14px;color:#164e44;margin-top:10px}.warn{border-color:var(--rust);background:#faece0;color:#833317}
+svg{display:block;width:100%;height:auto;overflow:visible}svg text{font:14px var(--mono)}
+#orb{touch-action:none;cursor:grab}#orb:active{cursor:grabbing}
+.num{font:500 clamp(22px,2.4vw,36px)/1.36 var(--mono);letter-spacing:-.04em;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td{border-bottom:1px solid var(--line);padding:7px 0}td:last-child{text-align:right;font-family:var(--mono)}
+#tape{overflow:auto;padding:3px 2px 8px;display:flex;gap:3px}#tape button,.bit{flex:0 0 auto;border-radius:4px;background:#dcece6;color:#075d54;font:600 14px var(--mono);padding:7px 8px;border:1px solid transparent}
+#tape .b,.bit.b{background:#f6dfce;color:#993612}#tape .past{box-shadow:inset 0 -3px #4c7579}#tape .here{background:#17374e;color:white}#tape button:hover{border-color:#127870}
+details{margin:14px 0 0}summary{cursor:pointer;font-weight:600;color:var(--sea)}details p{margin:6px 0}
+code{font-family:var(--mono);overflow-wrap:anywhere}
+.legend{font-size:13px;color:#4b6270;display:flex;gap:12px;flex-wrap:wrap;margin:8px 0}
+.stack{display:grid;gap:7px}.stage{display:grid;grid-template-columns:48px auto;align-items:center;gap:10px;padding:12px;background:#edf2ee;border-radius:8px}.stage .num{color:var(--sea)}.stage.hot{background:#fbebd9}
+footer{border-top:1px solid var(--line);margin-top:20px;padding:14px 0;font-size:11px}
+#legacy{width:100%;height:86vh;border:0}label{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media(max-width:880px){.split{grid-template-columns:1fr}main{padding:11px 3vw}nav button,button,select{padding:8px 10px;font-size:13px}.rail input{order:5;flex-basis:100%}.rail output{margin-left:auto}.rail,.command{padding:9px}#orb{margin:15px 0}svg text{font-size:17px}.scroll{overflow-x:auto}.scroll svg{min-width:500px}td{font-size:13px}}
+h2{font-size:clamp(26px,3vw,42px);margin:8px 0}article h3{margin:7px 0}
+#canvas{margin-top:10px}#canvas svg{max-height:570px}.dark svg{max-height:485px}
+.hot{color:#ad411e}td{padding:6px 3px}input[type=range]{width:100%;max-width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:4px;margin:8px 0}
+.grid button{font:14px var(--mono)}button.sel{background:#f1cb8b;color:#0d2d3a}.muted{color:#567775}
+.bar{display:block;background:#cfe6df;height:9px;border-radius:3px;margin:3px 0}.stat{display:flex;gap:26px;flex-wrap:wrap}
+</style>
+<main>
+<header><span>OBELISK &nbsp; / &nbsp; HIDDEN RETURN &nbsp; 30</span><button onclick="save()">Save exact data ↓</button></header>
+<h1>The hidden carrier</h1>
+<p>Follow a singular position, compare its two quantum encodings and test the gap between six turns of evidence and a law that keeps working.</p>
+<nav id="tabs" aria-label="Experiments"></nav>
+<div id="bar" class="rail"><button id="play" onclick="play()">Play</button><button onclick="step(-1)" aria-label="Back one">−</button><button onclick="step(1)" aria-label="Forward one">+</button><input aria-label="Cut" id="cut" type="range" min="0" max="6" value="6" oninput="seek(+value)"><output id="clock"></output></div>
+<div id="out"></div><iframe title="Previous study" hidden id="legacy"></iframe>
+<footer><span>Exact binary arithmetic · display probabilities rounded</span><span>Offline study &nbsp; / &nbsp; no external requests</span></footer>
+</main>
+<script>
+'use strict'
+const data=/*DATA*/, {carrier:F,short:C,lift:U}=data
+const $=i=>document.getElementById(i), E=Array.from({length:8},(_,k)=>2**k)
+const B=(i,x)=>E.reduce((v,a,j)=>v^(i&a?F.comparison[j][x]:0),0)
+const turn=(a,x)=>x^(B(a,x)*a),range=n=>Array.from({length:n},(_,j)=>j)
+const ink='#112e43',sea='#007466',red='#af431d',violet='#655092',fog='#dce8e5',ice='#a2ebe0',sand='#ffbb7a',gold='#ffd580'
+const text=(x,y,s,c=ink,a='middle',sz=16)=>`<text x="${x}" y="${y}" fill="${c}" text-anchor="${a}" style="font-size:${sz}px">${s}</text>`
+const box=(x,y,w,h,c,r=4)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`
+const line=(a,b,c,w=1)=>`<path d="M${a} L${b}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`
+const svg=(w,h,t,id='')=>`<svg viewBox="0 0 ${w} ${h}" id="${id}">${t}</svg>`
+const row=xs=>`<table>${xs.map(x=>'<tr>'+x.map(y=>'<td>'+y+'</td>').join('')+'</tr>').join('')}</table>`
+const btn=(s,f,on)=>`<button class="${on?'on':''}" onclick="${f}">${s}</button>`
+const group=s=>'<div class="row">'+s+'</div>'
+const opts=(name,vals,v)=>group(vals.map((x,i)=>btn(x,`${name}=${i};draw()`,i===v)).join(''))
+const split=(l,r,dark=false)=>`<div class="split"><article class="${dark?'dark':''}">${l}</article><aside>${r}</aside></div>`
+let tab=0,n=2,max=6,timer=null,legacy=false,pos=106,yaw=.7,pitch=.37,scheme=0,mix=20,signal=0,plane=0,horizon=6,seed=0,tap=1
+const pages=['01  Frames','02  Conditional reader','03  Calibration','04  Seven filters','05  Closure','06  Report 29']
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+function seek(t){stop();n=Math.max(0,t);draw()}
+function step(k){seek(n+k)}
+function play(){if(timer)return stop();if(n===max)n=tab===3?1:0;draw();$('play').textContent='Pause';timer=setInterval(()=>{n++;draw();if(n>=max)stop()},720)}
+function go(j){tab=j;seekReset()}
+function seekReset(){stop();n=[2,6,2,7,0,0][tab];draw()}
+function save(){let a=document.createElement('a');a.download='return-30.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+function steps(w,a=[]){return '<div id="tape">'+['in',...w].map((x,i)=>`<button class="${i===n?'here':i<n?'past':''} ${a.includes(i)?'b':''}" onclick="seek(${i})">${x}${a.includes(i)?' •':''}</button>`).join('')+'</div>'}
+let w=[8,4,64,32,4,2]
+const state=(v=pos,h=n)=>w.slice(0,h).reduce((x,a)=>turn(a,x),v)
+const names=['Return','Other','Disagree']
+const profile=x=>F.first.map(z=>z[1-B(1,x)])
+const choose=()=>group('Initial position <select aria-label="Position" onchange="pos=+value;draw()">'+F.even.map(x=>`<option ${x===pos?'selected':''}>${x}</option>`).join('')+'</select>'+btn('Late A','pos=106;draw()',pos===106)+btn('Late B','pos=107;draw()',pos===107))
+const dot=(x,y)=>x.reduce((s,a,i)=>s+a*y[i],0)
+const weighted=(i,j)=>i===j?40:B(i,j)?-5:4
+const axis=(k)=>range(8).map(j=>Math.cos(Math.PI*(2*j+1)*k/16)/(k?2:Math.sqrt(8)))
+function project(v){
+ let [a,b,c]=[axis(plane),axis(plane+2),axis(plane+5)].map(p=>dot(p,v))
+ const h=a*Math.cos(yaw)-b*Math.sin(yaw),t=a*Math.sin(yaw)+b*Math.cos(yaw)
+ return [290+230*h,244+230*(Math.sin(pitch)*t-c*Math.cos(pitch)),t*Math.cos(pitch)+c*Math.sin(pitch)]
+}
+function circle(x,y,r,c){return `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`}
+function paint(){
+ let x=state(),root=U.root[1],t='',rows=[]
+ const unit=r=>r.map(v=>v/Math.sqrt(dot(r,r)))
+ for(let [k,f]of Object.entries(U.norm4))for(let r of f){
+   let p=project(unit(r)),q=project(unit(r).map(j=>-j))
+   if(+k!==x){for(let a of [p,q])t+=circle(a[0],a[1],1.05,'#80a6bf50');continue}
+   let c=dot(r,root)?sand:ice
+   rows.push([p,q,c])
+ }
+ for(let [i,[p,q,c]]of rows.entries()){
+   t+=line(p.slice(0,2),q.slice(0,2),c,1.9)+circle(...p.slice(0,2),4.4,c)+circle(...q.slice(0,2),3,c)+text(p[0]+9,p[1]-7,i+1,c,'start',12)
+ }
+ let a=project(unit(root)),b=project(unit(root).map(z=>-z))
+ t+=line(a.slice(0,2),b.slice(0,2),'#fff',3)+circle(...a.slice(0,2),6,'white')+text(24,22,'x = '+x+'   /   actor 1',ice,'start')
+ $('orb').innerHTML=t
+}
+function drag(){
+ paint();let last,z=$('orb')
+ z.onpointerdown=e=>{z.setPointerCapture(e.pointerId);last=[e.clientX,e.clientY,yaw,pitch]}
+ z.onpointermove=e=>{if(last){yaw=last[2]+(e.clientX-last[0])/135;pitch=last[3]+(e.clientY-last[1])/135;paint()}}
+ z.onlostpointercapture=()=>last=null
+}
+function rootFrames(){
+ let x=state(),b=B(1,x),f=U.norm4[x],t=''
+ return split(`<div class="tag">E₈ · drag the projection to rotate</div><h2>One of 135 moving frames</h2>${steps(w,[2,6])}
+ ${svg(580,490,t,'orb')}
+ <p>Gold lines meet the detector root in white. Mint lines are perpendicular. The cloud contains the other norm-four directions. Orthogonal projection into three cosine coordinates can hide angles and coincidences.</p>
+ <div style="margin-top:10px">${group(range(3).map(j=>btn('View '+(j+1),`plane=${j};draw()`,plane===j)).join('')+btn('Home','yaw=.7;pitch=.37;draw()'))}</div>`,
+ `${choose()}<div><div class="tag">Actual coordinates × 2  /  squared overlaps</div>${svg(385,201,f.map((r,i)=>text(14,26+i*23,i+1)+r.map((v,j)=>box(36+j*29,10+i*23,27,21,v<0?red:v>0?sea:fog,2)+text(49+j*29,26+i*23,v,v?'white':ink,'middle',13)).join('')+text(321,26+i*23,dot(r,U.root[1])**2+' /128',ink,'middle',13)).join(''))}</div>
+ <div class="num">${b?'Hit':'Silent'} · x = ${x}</div>
+ ${row([['Fourth moment',b?'1 / 8':'1 / 2'],['Minus weight',b?'1 / 4':'1 / 7'],['Root weight',b?'0':'3 / 49'],['Other agreement',profile(x)[1]+' / 225']])}
+ <div class="call">The diagonal subspace of this frame stores one answer in 35 levels. A second answer needs the additional information that all one-time tests miss.</div>`,true)
+}
+function heat(x,y,mode=0){
+ let t=''
+ for(let [i,z] of F.even.entries()){
+  let r=weighted(x,z),xx=8+35*(i%15),yy=5+33*Math.floor(i/15)
+  let c=r===40?violet:r<0?red:sea
+  t+=box(xx,yy,32,30,c,3)+text(xx+16,yy+20,mode?(r===40?'515':r<0?'-4':'-1'):z,'white','middle',12)
+  if(z===y)t+=`<rect x="${xx-1}" y="${yy-1}" width="34" height="32" style="stroke:#e4b346;fill:none;stroke-width:3"/>`
+ }
+ return svg(540,311,t)
+}
+function channel(){
+ let x=state(),s=state(pos,2),q=profile(x),p=profile(s)
+ let rows=names.map((a,i)=>[a,...names.map((b,j)=>(p[i]*q[j]).toLocaleString('en-US'))])
+ return split(`<div class="tag">50-level carrier · the 135 frame labels</div><h2>One row of the inverse</h2>${steps(w,[2,6])}
+ ${opts('scheme',['Position labels','Inverse × 189'],scheme)}
+ ${heat(x,s,scheme)}
+ <p>Violet is the current position. The brass outline locates the position at tap one. Green and red mark the two kinds of unequal pair. Each row is ordered by position number.</p>
+ <div class="call">The decoder uses 515, −1 and −4 to compile 405 positive preparations. A negative coefficient cannot be sampled as a probability.</div>`,
+ `${choose()}
+ <div><span class="tag">Exact outcome law · current cut</span><div class="num">${q.join(' · ')} / 225</div></div>
+ ${row(names.map((s,i)=>[s,q[i],`<span class="bar" style="width:${q[i]/225*110}px;background:${[violet,sea,red][i]}"></span>`]))}
+ <h3>${n<2?'First read pending':'Joint counts out of 50,625'}</h3>
+ ${n>=2?row([['First ↓','Return','Other','Disagree'],...rows]):'<p>Advance to cut two. Then bring the second reading to any later cut, or repeat it there.</p>'}
+ ${opts('tap',names,tap)}
+ <p>${n>=2?'Given '+names[tap].toLowerCase()+' at cut two, divide row '+(tap+1)+' by '+(225*p[tap])+'. The current conditional law remains exactly the same.':'The first reading is scheduled at cut two.'}</p>
+ <div class="call">The first instrument forgets its internal frame label. The second receives a mixed state with weight 1/5 on the moving line. The scheduler selects the release stage.</div>`)
+}
+function curve(){
+ let t='',r=mix/100
+ let floor=p=>Math.min(...F.raw.map(([l],i)=>((1-p)*l/50-4*p*2.7*Math.max(...F.first[i]))/l))
+ let term=p=>Math.min(...[111,113].flatMap((a,j)=>F.first[j+1].map(x=>(a+(x-a)*8/(3*p))/225)))
+ let x=p=>47+500*p
+ for(let [k,name,fn]of [[0,'Uniform positivity bound · relative scale',floor],[1,'Smallest terminal weight · other or disagree',term]]){
+    let y=v=>140+k*190-Math.max(-1,Math.min(1,v/(k?.52:.08)))*53
+    t+=text(44,37+k*190,name,ink,'start')+line([44,y(0)],[550,y(0)],ink)
+    for(let j=2;j<=100;j++){
+      let h=j/100,u=fn(h),c=u>=0?sea:red
+      t+=line([x(h-.01),y(fn(h-.01))],[x(h),y(u)],c,3)
+    }
+    t+=line([x(r),k*190+59],[x(r),k*190+194],violet,1.2)+circle(x(r),y(fn(r)),6,ink)
+    for(let j of [0,20,50,100])t+=text(x(j/100),k*190+209,j+'%',ink,'middle',13)
+ }
+ let ok=term(r)>=0&&floor(r)>=0
+ return split(`<div class="tag">Instrument design · sufficient certificate</div><h2>How much mixing is enough?</h2>
+ ${svg(590,422,t)}
+ <p>Green lies above the zero line. Red means the bound or a probability is negative. Vertical values are clipped at ±0.08 and ±0.52. A failed bound alone cannot disprove positivity.</p>`,
+ `<div class="num">${mix}% line weight</div>
+ <input type="range" id="mix" aria-label="Line weight" min="1" max="100" value="${mix}" onchange="mix=+value;draw()">
+ ${group([10,20,100].map(i=>btn(i+'%',`mix=${i};draw()`,i===mix)).join(''))}
+ ${row([['Relative lower bound',floor(r).toFixed(6)],['Least variable weight',term(r).toFixed(6)],['Transfer gain',(8/(3*r)).toFixed(3)]])}
+ <div class="call ${ok?'':'warn'}">${ok?'Both tests certify the instrument.':term(r)<0?'A negative terminal probability makes this design impossible.':mix===100?'The unpadded return matrix has an explicit negative direction.':'The uniform lower bound no longer certifies positivity. The exact matrix may still pass.'}</div>
+ <p>At 20% the terminal probabilities in units of 1/675 are given below.</p>
+ ${row([['Outcome','Hit','Silent'],...F.second.map((v,i)=>[names[i],...v])])}`)
+}
+function filters(){
+ let z=C.tests[n-1],t=''
+ for(let [j,v] of C.survive.entries()){
+  let y=25+j*44,len=385*Math.log(v+1)/Math.log(5506)
+  t+=text(59,y+19,j?'P'+j:'start',ink,'end',15)+box(72,y,390,24,fog)+box(72,y,len,24,j===n?red:j<n?sea:'#a4b5c1')+text(542,y+18,v,ink,'end',16)
+ }
+ t+=text(72,397,'Survivors  /  logarithm of count + 1',ink,'start',15)
+ let mat=''
+ z.example.flatMap((v,i)=>Array(v).fill(i)).forEach((k,i)=>{
+  for(let j=0;j<4;j++){
+   const v=k>>j&1
+   mat+=box(54+i*24,30+j*25,22,22,v?red:fog,2)+text(65+i*24,46+j*25,v?'−':'+',v?'white':ink,'middle',13)
+  }
+ })
+ C.side.forEach((a,j)=>mat+=text(47,46+j*25,a,ink,'end',15))
+ return split(`<div class="tag">Finite test · twelve-level candidates</div><h2>Seven rank inequalities</h2>
+ ${svg(560,420,t)}
+ <p>All four gates on this side of the cube must commute in twelve dimensions. The twelve simultaneous eigenvectors can have only 5,505 different sign histograms.</p>`,
+ `<div class="tag">Reject a real candidate · filter ${n}</div>
+ <div class="num">${z.score} &lt; ${z.rank}</div>
+ <p>This arrangement survives to this step. Its conjugation action has too few modes to reproduce the required test rows.</p>
+ ${svg(370,145,mat)}
+ ${row([['Mask terms',z.poly.join(', ')],['Active characters',z.masks.join(', ')],['Eliminated now',C.survive[n-1]-C.survive[n]]])}
+ <div class="call">Rows name the four actual actors. Set bits in a mask select their product. A negative coefficient subtracts two experiments in the analysis.</div>
+ <p>${n===7?'No twelve-level register survives. The argument leaves thirteen open.':'Step forward to see the next exclusion.'}</p>`)
+}
+function closure(){
+ let t='',h=horizon===6?6:Math.round(horizon)
+ const bound=Math.min(50,Math.max(13,Math.floor(Math.sqrt(h+128))+1))
+ const same=Math.max(bound,Math.min(70,Math.floor(Math.sqrt(Math.max(0,h/2-134)))+1))
+ for(let i=0;i<4;i++){
+   let lo=[13,bound,50,same][i],hi=i===3?100:50,y=i*100+32
+   t+=text(24,y,['Six turns · addressed','Selected horizon · addressed','Stationary · addressed','Selected horizon · shared'][i],ink,'start',18)
+   t+=box(24,y+15,490,20,fog)+box(24,y+15,lo*4.9,20,sea)
+   if(lo<hi)t+=box(24+lo*4.9,y+15,(hi-lo)*4.9,20,'#edc584',0)
+   t+=text(24+lo*4.9,y+57,lo,ink)
+   if(hi-lo>=7)t+=text(24+hi*4.9,y+57,hi,ink)
+ }
+ t+=line([337.6,46],[337.6,370],violet)+text(338,17,'64',violet)
+ return split(`<div class="tag">Two requests · stage memory</div><h2>Where the gap closes</h2>${svg(563,414,t)}
+ <p>Teal reaches the proved lower bound. Ochre marks the unresolved interval up to the working construction. The vertical line marks six qubits. The longer tests use sufficient cutoffs.</p>`,
+ `<label>Maximum turns <output>${h}</output><input id="h" type="range" min="6" max="9790" value="${h}" onchange="horizon=+value;draw()"></label>
+ ${group([6,2273,8460,9790].map(k=>btn(k,`horizon=${k};draw()`,k===h)).join(''))}
+ <div class="tag">Addressed</div><div class="num">${bound} ${bound===50?'exact':'to 50'} levels</div>
+ <div class="tag">Shared instrument</div><div class="num">${same} to 100 levels</div><p>The physical test span starts with at least 135 dimensions. Every enlargement by prepending a turn must keep growing until it becomes invariant. A plateau with correct next answers forces all 50 levels.</p>
+ <div class="call warn">Six turns alone cannot certify stationarity. A private counter can first change the response on turn seven. That example costs 400 levels.</div>
+ <p>With no stage signal, two copies suffice. By turn 9,790 a smaller shared device below 70 would have to store 84 commuting directions on 50 levels. Seven qubits are then optimal.</p>`)
+}
+async function old(){if(legacy)return;let raw=Uint8Array.from(atob('/*PREV*/'),c=>c.charCodeAt(0));$('legacy').srcdoc=await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).text();legacy=true}
+function draw(){
+ $('tabs').innerHTML=pages.map((s,j)=>btn(s,'go('+j+')',tab===j)).join('')
+ $('bar').hidden=$('out').hidden=tab===5;$('legacy').hidden=tab!==5
+ if(tab===5){stop();old();return}
+ max=tab===3?7:6;$('cut').min=tab===3?1:0;n=Math.max(tab===3?1:0,Math.min(max,n));$('bar').hidden=tab===2||tab===4
+ $('out').innerHTML=[rootFrames,channel,curve,filters,closure][tab]()
+ $('cut').max=max;$('cut').value=n;$('clock').textContent=n+' / '+max+(tab===3?' filters':' turns')
+ if(tab===0)drag()
+}
+draw()
+</script></html>

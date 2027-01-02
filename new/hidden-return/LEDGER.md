@@ -168,3 +168,5 @@ Fifteen of nineteen masks now forbid a uniform period. Uniform bounds for 36789,
 [Report](28/Report-28.pdf) · [Evidence](28/LEDGER.md) · [Forced Gram](28/FRAME.md) · [One-write prices](28/PRICE.md) · [Polygon reduction](28/PORTS.md) · [BM-010 and arithmetic](28/DESIGN.md) · [Handoff](28/HANDOFF.md). The actual eight turns force the optimal first-layer Gram. Adding an exclusive one-gate alternative costs 120 quantum, 512 mixed classical or 768 deterministic classical points in the closed one-write game. The regular rule is necessary near both angle endpoints at each fixed state count. A general middle proof and unrestricted arithmetic height remain open.
 
 **Report 29** · [Proof and sources](29/LEDGER.md) · [Six-turn deadline](29/CELLS.md) · [Conditional reuse](29/RELEASE.md) · [Optimal acquisition](29/ACTIONS.md) · [Noise transfer](29/TRANSFER.md) · [Shared obligations](29/HANDOFF.md)
+
+**Report 30** · [Evidence](30/LEDGER.md) · [Thirteen through fifty](30/SHORT.md) · [Instrument](30/CARRIER.md) · [Stationary optimum](30/WEYL.md) · [Seven-qubit obstruction](30/UNTAGGED.md) · [Handoff](30/HANDOFF.md)
