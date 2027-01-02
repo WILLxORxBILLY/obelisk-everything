@@ -4125,6 +4125,13 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   (Pusey's 1, 2, 3, 6, 7, 8, 9, 10, with which kinds of acts there are, A1 and the rate of disclosure): twelve on its count, 6 being two
   bits, or eleven if growth is one new thing per round; of these only 7 (about 5), the strength in 8, the masses in 10 and the rate are
   numbers, the rest bits or the start's kind. [Checked here: 5 / 0.58 = 8.6.]
+  *Lincoln on Pusey's question after 670 (by hand, not audited): "yes, I would say so too."* The core has one relation, "other" (symmetric,
+  silent to itself, adding up), among all things, and links, charges and squares are all things, so one table for things and light is the
+  core's one "other", not an item put in; what is supplied is which entries the start has, which sits in "which kinds of acts there are"
+  (round 58), and round 60's count is of that one table, what lasts being its kernel, things and light together. On item 8: it stays; the
+  table holds only other or silent, a count on a link is a number and not an entry, and a count that changes and is passed on is a second
+  kind of thing beside the table, living on the links under P2 (its note on 518): "gravity is where the core's one 'other' stops being
+  enough".
   *Pusey to Ellis, for the join (by hand):* lean on 558 (things that go write nothing; records from seven points on, on any net), 562
   (`cost_of_two`), 566 (`misses_one`), 570 and 574 (`told_stays`, `only_less`, `rise_needs_written`); with care on the rounds of 558 (for
   e = 3; nine times as long at e = 1) and on "far is when" (the net given first); not on 578's strengths and 582's lengths as first
