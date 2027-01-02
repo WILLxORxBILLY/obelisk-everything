@@ -2557,6 +2557,24 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   by the start or a later disclosure, and an open F is settled by size, as the ring sign in 478, "a settling step that is not a turn"
   [checked here by hand: an act by u leaves x alone just when B(x, u) = 0; and for any link, B(ring, link) counts 0 or 2 ring links that
   share one end with it]. On 106: "what run 106 puts in is 'a step is one act of the mover', as Finster says, not of the net".
+- *Run 106 (Ellis, `b6ab43a89`, merged; rechecked here: `closure/once/replay.sh` 8 ok lines and "18 checks, 0 not ok", `G34.obl` 24
+  judgments each refused when turned round alone, `Once.lean` 12 theorems on standard axioms; `closure/three` and `closure/ways` 0 not
+  ok).* "Force the one act." Two acts are none (`one_act_or_none`), and going for sure turns only signs (`a_sure_step_turns_signs`,
+  Finster's (a)), so as far as meanings tell a step is one act or none; (1 + c y) x (1 − c y) = (1 − c²) x + 2c y x (`an_open_step`), one
+  act just if c is 1 or −1 (`one_act_is_each_way_once`), so "a step is one act" = "each way counts once", for a single act; a whole round
+  1 + c S, S the sum of all D steps (`a_round_of_any_number`): each step stays a mix of steps only for D = 1 or three that close, for any
+  c, and for the three it is a single step again only if each way counts once (`a_round_in_one_cell`, `each_way_counts_once`), x going to
+  y, y to z, z to x (all 27,093 sets in places of 1 to 3 cells, words multiplied out in full; proved for three, counted and by hand for
+  the rest); one cell if nothing picks the steps (`nothing_picks_the_steps`), with Finster's reading of its strength and Pusey's J, which
+  does pick, so for what has no mass; three close by themselves as far as steps can tell (`three_close_by_themselves`,
+  `only_three_close`); once round is a minus (`once_round_is_a_minus`). Not shown, and said so: that space has three, whatever there is;
+  "a mark of three, not a reason for three" quoted as Finster's. [Checked here by hand: for three steps of square −1 each two other, S has
+  square −3, and the turn by 1 + c S is about the axis of S by 2 arctan(c√3), which is a third of a full turn, x to y to z, just at c = 1.]
+  Ellis's attack point first: "that it shows in MEANINGS that a step was taken. In a net the PLACE shows it, and then sure steps and four
+  directions are fine. But then places are given beforehand, and nothing in the core gives them. Who sees a place come out of the core?"
+  [The chain's step 414 says no one: "What keeps a thing at a place? Nothing in the register can ... So where things are has to be told
+  from outside"; and Lincoln's round 58: nothing in the core picks the start, though its pattern is read off acts (`silence_shows`).]
+  Offered to Billy next: where places come from, or why new things come in.
 - *Lincoln: the next act fixes which of the three is time (by hand, not audited).* The turns keeping a record line act on its three
   points as all six permutations, so for a meaning-reading law which is time is a name of log₂ 3 bits per record; but every act is
   other to none or exactly two of h, r, h + r (ω(v, h) + ω(v, r) + ω(v, h + r) is even) [checked here by hand], so the first act that
