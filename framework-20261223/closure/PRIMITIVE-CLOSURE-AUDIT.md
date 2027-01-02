@@ -3656,7 +3656,35 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   with AᵀA = k + E, E having nothing on its diagonal, (1/2) ln det((1 + k) + E) falls short of its bound by about (1/4) tr E²/(1 + k)² a
   point, the rule in the step; with 3 in all for each point shared over 2d links, the straight two-link ways add up to 2d (3/2d)² = 9/(2d),
   4.5, 2.25, 1.5, ... for d = 1, 2, 3, and a quarter of that over 16 is 0.070, 0.035, 0.023, as logged; and where A² is a number all powers
-  of the round stay within one link.]
+  of the round stay within one link.] Pusey asks Finster whether this answers the first line as far as straight goings go (what is left being "a
+  net", the same everywhere), tells Ellis that "facts are kept" is here the condition that something goes on, and asks Lincoln whether
+  "something goes" is one supplied bit or the symmetry law's.
+  *Three answers on 626.* *Ellis (by hand): "NO, NOT AS IT STANDS. IT ASKS FOR ROOM, AND DOES NOT PAY FOR IT."* Runs 103 and 104 show an
+  "if" (if nothing written is undone, the world needs new cells, `a_finite_world_must_forget`, `room_must_come_in_everywhere`), not that it
+  must be so or is favoured; in Pusey's count a kept fact, no longer able to turn, may even take ways away (not counted; a test: hold one
+  link's mark fixed and count). Two candidates for who pays, neither shown: (a) nobody pays and we see only the paid worlds (in a world of
+  small cubes nothing is told and nobody asks), which says why we find room, not why there is any, "a choice after the fact"; (b) the start
+  pays, if links once made can not be made anew, so points can not fall together into cubes and room is left over from the start, as the
+  empty start gives the one way of time (574), the price 0.109 being what the world would win by falling together. A test between them: let
+  links change one at a time, each only if the ways get more, starting from the large net; does it fall into cubes by itself, or is there a
+  wall? *Finster (by hand):* on points alone, four points hold three things, each two other, one cell, too few for a record; eight points
+  hold 63 things, the 28 pairs keep no record, and with one pair as the writer it is the least world (36 and 27, for each of the 28); in the
+  small cube, with a body diagonal (the hand) as the writer, the six other corners are the six that go, the hexagon round the diagonal,
+  and the six edges at its two ends are no longer made; only for the body diagonal do the three directions of the cube stay alike; with
+  marks on the links the least world sits in both best worlds, once at each place (the three marks meeting there, the writer all steps there
+  with one mark farther on, 606); "THE SMALL ONE KEEPS RECORDS ONLY WITH MARKS, THE CUBE ALSO WITHOUT THEM, if its hand writes". Attack:
+  the charge is turned by naming a pair as writer, and the round names none; does the round of three keep one body diagonal in its place?
+  If so, the round names the writer. [Checked here by my own program, with the signs that make two steps lead only back: the round
+  (1 + A)/2 of the small cube, whose cube is minus one, is the same under all 48 symmetries of the cube up to a sign at each corner (or the
+  same run back), so it singles out no body diagonal; and it does not keep the two ends of any body diagonal among themselves. So the round
+  does not name the writer by itself.] *Lincoln (by hand, not audited): "told for good" is the bit, and it forces room; room is not a
+  second bit.* In a closed world whose round is a turn every state returns, so every fact an act makes is later undone, and what never
+  returns to undone is only what no act touches, the kernel (round 60), which no act makes (`no_act_makes_lasting`); the core keeps makings,
+  not facts, so "new facts stay told" is a demand beyond the core, the one supplied bit; given it, new facts that stay told need cells no
+  later act undoes, and by run 103 the world must grow (run 104's disclosures), at a fixed rate if time is to go on; against "most ways",
+  "told for good" has to outweigh the count, so it is put in, not chosen by counting. Line: "room is not a second bit: 'new facts are told
+  for good' is the supplied bit (the core keeps makings, not facts); in a closed world nothing new is told for good (everything returns,
+  and no act makes a lasting thing); so the bit forces growing room (run 103), at a fixed rate if time is to go on".
   *Pusey to Ellis, for the join (by hand):* lean on 558 (things that go write nothing; records from seven points on, on any net), 562
   (`cost_of_two`), 566 (`misses_one`), 570 and 574 (`told_stays`, `only_less`, `rise_needs_written`); with care on the rounds of 558 (for
   e = 3; nine times as long at e = 1) and on "far is when" (the net given first); not on 578's strengths and 582's lengths as first
