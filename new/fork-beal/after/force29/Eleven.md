@@ -2,7 +2,7 @@
 
 This consequence uses both [coarsening](DEFECT.md) and [the phase theorem](Spectral.md), including the latter's all-size version. It strengthens the rank test at the end of the former to **impossibility**. It concerns even an isolated line recovering one sign.
 
-Let k=p+2 sites admit a rank 2k+1 layout whose coarsening has p singleton blocks S and one coupled four-bit block Z. Suppose the extra coordinate h varies within the fibres of at least **two** of the singleton blocks. The coupled block may or may not vary h. No k+1 products with raw operand rank 2k+1 recover the sign up to free correction. Arbitrary recombination of earlier products is allowed. At k=5 this removes the one-pair, two-or-more-active-singleton case at rank eleven.
+Let k=p+2 sites admit a rank 2k+1 layout whose coarsening has p singleton blocks S and one coupled four-bit block Z. Suppose the extra coordinate h varies within the fibres of at least **two** of the singleton blocks. The coupled block may or may not vary h. No k+1 products whose raw operands span this rank 2k+1 layout recover the sign up to free correction. Arbitrary recombination of earlier products is allowed. At k=5 this removes the one-pair, two-or-more-active-singleton case at rank eleven.
 
 ## 1. A lawful section with a small exceptional set
 
