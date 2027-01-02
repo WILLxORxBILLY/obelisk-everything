@@ -1,0 +1,71 @@
+P 6 symbolic schedules Counter({6: Fraction(1, 2), 14: Fraction(1, 4), 8: Fraction(1, 4)})
+T 6 symbolic schedules Counter({6: Fraction(1, 2), 10: Fraction(1, 2)})
+worst, mean, worst mass (42, Fraction(51, 2), Fraction(1, 64)) (38, Fraction(197, 8), Fraction(1, 32))
+18 1/8 1/8
+20 3/16 0
+22 3/32 3/8
+24 1/64 3/16
+26 3/16 1/32
+28 3/16 0
+30 3/64 3/16
+32 0 1/16
+34 3/32 0
+36 3/64 0
+38 0 1/32
+42 1/64 0
+min promised fraction at 37 (Fraction(9, 16), 2, 0)
+min promised fraction at 38 (Fraction(63, 128), 2, 1)
+PPT 63 states, root [0, 4, 8] depth histogram [(3, 16), (4, 23), (5, 24)]
+0000 (3, 11) (0, 0)
+00010 (12, 13) (0, 0)
+00011 (6, 7) (0, 0)
+0010 (6, 7) (0, 0)
+0011 (9, 11) (0, 0)
+01000 (11, 13) (1, 0)
+01001 (11, 13) (0, 0)
+01010 (6, 7) (0, 0)
+01011 (9, 11) (0, 1)
+01100 (11, 13) (1, 1)
+01101 (6, 7) (0, 0)
+01110 (5, 13) (0, 1)
+01111 (5, 13) (0, 0)
+100 (6, 7) (0, 0)
+101 (2, 3) (0, 0)
+1100 (5, 11) (0, 0)
+11010 (12, 13) (0, 0)
+11011 (6, 7) (0, 0)
+1110 (12, 13) (0, 0)
+1111 (1, 5) (0, 0)
+remove clause 3 misses 21
+remove clause 12 misses 20
+remove clause 112 misses 9
+local (2, 2, 2) frame offset 0 accepted sign/tag pairs 256
+local (2, 2) frame offset 0 accepted sign/tag pairs 32
+local (3, 2) frame offset 0 accepted sign/tag pairs 64
+local (3,) frame offset 0 accepted sign/tag pairs 8
+local (2,) frame offset 0 accepted sign/tag pairs 4
+32 final frames corrected
+E 5 judgments, omitted triangle input rejected
+U 5 judgments, omitted triangle input rejected
+'Tri.decoder' depends on axioms: [propext]
+'Tri.capacity' depends on axioms: [propext, Quot.sound]
+'Ten.cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ten.singleton' depends on axioms: [propext]
+'Deadline.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deadline.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deadline.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deadline.trimmed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deadline.matchExists' does not depend on any axioms
+'Deadline.cap' does not depend on any axioms
+'Deadline.triad' does not depend on any axioms
+'Deadline.escape' does not depend on any axioms
+both parity frames, inverse flips, Bell repair and destructive sign read
+XOR fusion: 16 tags x 4 occupations, 8 even tags preserve both signs, 8 odd tags corrected with spectator and output phase
+return: 64 basis/record pairs, 32 nonzero, common +32, all wrong-exchange controls rejected
+k 4 orientation 0 branches 16 max pair products 4 basis-branches 64 all wrong-record controls failed
+k 4 orientation 1 branches 16 max pair products 4 basis-branches 64 all wrong-record controls failed
+k 6 orientation 0 branches 64 max pair products 6 basis-branches 512 all wrong-record controls failed
+k 6 orientation 1 branches 64 max pair products 6 basis-branches 512 all wrong-record controls failed
