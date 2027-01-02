@@ -1514,4 +1514,18 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   answers where both sides pay, 34 are read with at most turns products (shaped SAT search, each circuit checked by evaluation) and
   28 are not settled; no pure chain of one product per paid step exists for many even at 4 to 6 answers (exact), so a proof is not
   a pure chain. Open; Maldacena's own words: "not the breakthrough asked for".
+- *Pusey, step 454 (staged with 426 to 450, 43 files, not pushed), behind the three rules.* 446 now says plainly that the sum of
+  ways, the adding reading and the rule of odds are put in there (after Lincoln); 450 now says the weight lies on "a thing is its
+  line" (F19, step 69), with both ifs in the Bell sentence (after Ellis). Step 454 has no sums: a thing has a finite list of ways,
+  each a signed word; to read is to compare, 1 on a fact, −1 on its opposite, 0 on a name; each way is compared with each way, and
+  one counts. The pairs, plus less minus, are a sum of squares over kinds of ways, so n alike ways make n times n pairs
+  (`EachWithEach.squares`, every group, every list); the share of plus lies between 0 and 1 and is half of 1 plus the reading, a
+  count and no rule by itself (`plus_and_minus`, `a_share`); three lists do nothing together that two do not (`no_three`; measured
+  below 1 in 100, Sinha and others, 2010). Two alike give S = 14/5 by hand; knowing who asked which way takes the odds in between
+  away (S = 6/5); each way with itself only is a mix, and S stays at 2 (`Between.mix_stops_at_two`); 5,280 lists and questions
+  agree with the vectors. Why each with each: else a reader must read how each way came about, which nobody does (run 92); that
+  is a reading, and what was measured says the same without it. Ellis's run 30 is in as a second way to the squares, and
+  Lincoln's two leads. Put in now: a thing is its line; to read is to compare each way with each way; how often is a share of
+  pairs, or no message; and what 438 puts in. Pusey's weakest spots: a thing is its line; and that the two things compared are the
+  same list of ways twice.
 
