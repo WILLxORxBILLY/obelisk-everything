@@ -1,0 +1,13 @@
+model SlowDigits { case [s00,s01,s10,s11] }
+read eighth = [0,0,1,1]
+read sixteenth = [0,1,0,1]
+read inner = [0,0,1,1]
+read outer = [0,1,0,1]
+prove covers([eighth],inner)
+refute covers([eighth],outer)
+refute covers([sixteenth],inner)
+prove covers([sixteenth],outer)
+prove covers([eighth,sixteenth],inner)
+prove covers([eighth,sixteenth],outer)
+prove force([eighth],0,outer,"free")
+prove derive([eighth,sixteenth],other(inner,outer))

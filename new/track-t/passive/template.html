@@ -69,6 +69,7 @@ const label=(x,y,t,a='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'">'
 function bounds(k){
  const {n,N,prefix,latest,deficit}=d,top=Math.min(N,n+k*(n-1));
  const lower=Math.max(n+Math.min(k,prefix)*(n-1)+Math.max(0,k-prefix),
+   N-d.terminal+(k>=n+1?k-n-1:(k-n-1)*(n-1)),
    n*n-deficit+(k>=n?k-n:(k-n)*(n-1)));
  return [n===9?top:Math.min(top,lower),top];
 }
@@ -91,7 +92,7 @@ function bars(){
  $('ri').value=i;
  $('bars').innerHTML=label(43,24,m,'end')+label(43,181,0,'end')+label(55,198,0)+label(420,198,n-1)+label(240,209,'Radial index i')+overlaps.map((u,j)=>'<rect x="'+(52+w*j)+'" y="'+(177-155*u/m)+'" width="'+w*.86+'" height="'+(2+155*u/m)+'" fill="'+(i===j?rust:blue)+'"/>').join('');
  $('overlap').textContent='Lengths '+i+' and '+(n-1-i)+' · '+overlaps[i]+' shared nodes';
- $('binary').textContent=n%2?'At order n, binary rank falls short of n² by exactly '+d.d+'. Rational rank can be higher.':'At order n, the proof bounds the rational shortfall from n² by '+d.deficit+'. The odd-size equality for binary rank does not apply.';
+ $('binary').textContent=n%2?'At order n, binary rank falls short of n² by exactly '+d.d+'. At order n+1, the proved rational kernel bound is '+d.terminal+'.':'At order n, the proof bounds the rational shortfall from n² by '+d.deficit+'. The odd-size equality for binary rank does not apply.';
 }
 function support(){
  const q=+$('divisor').value,n=d.n;

@@ -16,6 +16,7 @@ with sync_playwright() as pw:
     assert '12 required' in p.inner_text('#contradiction')
     p.click('[data-n="31"]')
     assert 'order 31' in p.inner_text('#scope')
+    assert 'bound is 5' in p.inner_text('#binary')
     p.click('[data-n="64"]')
     assert 'order 62' in p.inner_text('#scope')
     assert 'No odd' in p.inner_text('#contradiction')

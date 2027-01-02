@@ -25,10 +25,14 @@ python3 passive/test_unit.py "$@"
 python3 passive/test_wall.py "$@"
 python3 passive/residue.py "$@"
 python3 passive/recovery.py "$@"
+python3 passive/period.py "$@"
+python3 passive/quotient.py "$@"
+python3 passive/digits.py "$@"
 python3 passive/wedge.py "$@"
 python3 passive/lift.py "$@"
 python3 passive/line.py "$@"
 lean passive/Passive.lean
+lean passive/Loop.lean
 python3 passive/plate.py
 python3 passive/test_atlas.py
 sh native.sh "$repo" "$(mktemp -d "$PWD/.runtime.XXXXXXXX")"

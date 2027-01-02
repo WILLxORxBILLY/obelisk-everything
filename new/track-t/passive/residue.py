@@ -12,8 +12,9 @@ def data(n):
     deficit=d+(K+n//2-1 if n%2==0 else 0)
     binary=(1 if n==2 else n-max(2,b//2)) if n%2==0 else n-max(overlaps[:n//2])
     prefix=binary+int(n%2 and binary<n)
-    return dict(n=n,odd=b,overlaps=overlaps,d=d,binary=binary,deficit=deficit,prefix=prefix,
-                latest=min(n+n+deficit,n*n-(n//2)*(n-2)),N=n*(n+1))
+    terminal=1+d+((n+1)//8 if n!=7 else 0) if n%2 else n+deficit-1
+    return dict(n=n,terminal=terminal,odd=b,overlaps=overlaps,d=d,binary=binary,deficit=deficit,prefix=prefix,
+                latest=min(n+1+terminal,n*n-(n//2)*(n-2)),N=n*(n+1))
 def test(n):
     h=H.Cone3D(n);A,R=exact(h)
     D=s.diag(*[s.Rational(4*n*h.vol[v]) for v in h.sites])

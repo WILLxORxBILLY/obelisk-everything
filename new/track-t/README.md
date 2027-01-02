@@ -4,7 +4,7 @@
 
 [Passive interactive atlas](passive/atlas.html) · [Publication plate](passive/passive.pdf) · [Staircase bounds](passive/STAIRS.md) · [Complementary path inverse](passive/LIFT.md) · [Sibling handoff](HANDOFF.md)
 
-The sharp rank formula is proved through order n on every odd prime grid, with an arithmetic prefix for odd composites. The complete all-size staircase is open. The new finite certificates establish the whole formula at every odd prime through 53 and at the nine-ring composite.
+The sharp rank formula is proved through order n on every odd prime grid, with an arithmetic prefix for odd composites. The complete all-size staircase is open. The new finite certificates establish the whole formula at every odd prime through 53 and at 97, 257 and the nine-ring composite. See [the order n+1 bound and quotient test](passive/PERIOD.md), [binary first loss](passive/BINARY.md) and [rational recovery](passive/RECOVERY.md).
 
 ## Earlier work with exchange
 

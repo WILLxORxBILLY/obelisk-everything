@@ -18,6 +18,10 @@ The one-sheet results and exact stationary test are inputs from [the original v6
 
 The [irregular ascending counterexamples](../COUNTEREXAMPLE.md) survive. The argument here uses their missing arithmetic premise. It also leaves the separate sheet spectral separation question open.
 
+## The last two orders
+
+[The period proof](PERIOD.md) bounds the rational order-(n+1) kernel by 1+D+e(n) at every odd n. D is the noncentral binary overlap count and e(n) is floor((n+1)/8) except e(7)=0. The proof uses a repeating subgroup state, with a 32-ring induction step. The [higher precision quotient](quotient.py) gives full staircase certificates at 41, 43, 97 and 257. The atlas shows the general bounds and highlights the separate n=9 certificate.
+
 ## What the staircase still needs
 
 Since an incomplete stall is now impossible, the proposed staircase holds exactly when the order-(n+1) kernel has dimension one. In particular the last step from one dimension to zero is forced. For odd prime n the rows of orders 2 through n+1 already determine every off-diagonal coordinate once the 2n diagonal coordinates are given. [LIFT](LIFT.md) constructs the inverse using reflected depth paths and reduces the final question to a (2n−1) by 2n matrix. Its nonvanishing for all primes is unproved. For general n see [STAIRS §4](STAIRS.md).
@@ -26,6 +30,9 @@ Since an incomplete stall is now impossible, the proposed staircase holds exactl
 
 | Check | What was tested |
 |---|---|
+| [period.py](period.py) | All odd residue classes of the repeating state, counter increments and both boundary regions. |
+| [Loop.lean](Loop.lean) | Counter splice, arithmetic induction from the checked premises, and nullity accounting. [Axioms](loop.txt). |
+| [quotient.py](quotient.py) | Quotient dimensions with arbitrary higher terms. [Exact results](quotient.json). |
 | [test_unit.py](test_unit.py) | Actual half-diagonal link corrections and the reflecting recurrence at n=3…13, pairing and scaled power arithmetic |
 | [test_wall.py](test_wall.py) | 187 rational transfer profiles at n=3…13, including exact zero coefficients and restarted profiles. An independent constant-row subtraction reconstructs the data. Both checkerboard choices, every forced stencil and the predicted congruences are checked. The alternating sum bound is tested at even n through 130. |
 | [recovery.py](recovery.py) | Binary first loss on the full host through 22, paired slow tests through 41 and the small polynomial bases. |
@@ -36,6 +43,19 @@ Since an incomplete stall is now impossible, the proposed staircase holds exactl
 | [test_atlas.py](test_atlas.py) | Offline controls, widths 360, 768 and 1280, support and all eight preparations. |
 
 All actual arena inputs pass the previous hash pin for [hosts.py and evaluate.py](../arena.py). The [original source ledger](../LEDGER.md) records the earlier results, classical eigenvector criterion and limitations. The paired-support proof tests the observed vector within the actual two-sheet eigenspace. No attempt to separate the polynomials by their root valuations is made.
+
+## Native 35-ring precision test
+
+Here the two sparse pairs are (10,24) and (3,31). [digits.py](digits.py) prepares four positive density vectors with baseline 32 and two integer directions from the lifted slow graph. The initial pooled readings agree **modulo 32**. With Y and clock units as in STAIRS, let q and r denote the slopes summed over the first and second pair respectively. Summing the actual rational host currents gives
+
+| bits | q | r |
+|---|---:|---:|
+| 00 | 0 | 0 |
+| 01 | −96 | 20656 |
+| 10 | 12312 | −46080 |
+| 11 | 12216 | −25424 |
+
+The residues q/8 and r/16 modulo two recover the bits. In particular reducing both slopes at the first precision misses the second distinction. [Exact directions](digits_data.json), [native comparisons](digits.obl), [Rust receipt](digits.json). The historical interpreter checks eight judgments on the attained table. The calculation of the currents and the supplied exact residue comparisons are external. These are arithmetic probes of a proof step. The full initial read can already distinguish preparations in characteristic zero.
 
 ## Native nine-ring replay
 
@@ -54,10 +74,14 @@ python3 passive/test_unit.py
 python3 passive/test_wall.py
 python3 passive/residue.py
 python3 passive/recovery.py
+python3 passive/period.py
+python3 passive/quotient.py
+python3 passive/digits.py
 python3 passive/wedge.py
 python3 passive/lift.py
 python3 passive/line.py
 lean passive/Passive.lean
+lean passive/Loop.lean
 python3 passive/plate.py
 python3 passive/test_atlas.py
 sh native.sh . "$(mktemp -d "$PWD/.runtime.XXXXXXXX")"

@@ -2,6 +2,8 @@
 
 ## Passive g=0 update
 
+* **Order n+1.** [PERIOD](passive/PERIOD.md) proves dim ker ≤ 1+D+e(n) for all odd n. The 32-ring loop is for a fixed-precision obstruction. The stronger quotient test absorbs all higher rows in both modules and passes at 41, 43, 97 and 257. A uniform proof of quotient dimension n−1 would finish odd primes. Composite grids also require controlling the fast defect D. [The 35-ring read](passive/README.md#native-35-ring-precision-test) illustrates the two distinct residue precisions.
+
 * **New timing bound.** [BINARY](passive/BINARY.md) locates the first binary loss exactly at every size. [RECOVERY](passive/RECOVERY.md) excludes every first-loss relation over the rationals for odd composites. The guaranteed order is n−(n/p−1)/2+1 there, and n−max(2,(b−1)/2) at even sizes ≥4 with odd part b. At the next step a multiple X H_i can hide from the low-order test.
 
 * **Joint frontier.** Use [JOINT](passive/JOINT.md) on the actual r_i=2i+1 grid for every n≥2. The support obstruction and checkerboard argument exclude a joint blind eigenvector directly. Treat this as an all-size hand proof with [component checks](passive/README.md). SheetsDisjoint remains a separate open statement.

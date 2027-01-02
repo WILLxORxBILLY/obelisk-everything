@@ -22,7 +22,7 @@ def smith(M,mod):
         M=(M[1:,1:]-(M[1:,:1]//q*a%mod)@M[:1,1:])%mod
     return ans
 
-def slow(n,p):
+def slow(n,p,fixture=False):
     mod=2**(p+2)
     host=H.Cone3D(n)
     # Use only the original rational host links. Order diagonal first.
@@ -72,6 +72,7 @@ def slow(n,p):
     assert not np.any((X@G-W-C@X)%mod)
     B=(Y[:,:d]+Y[:,d:]@X)%mod
     assert not np.any(G%2)
+    if fixture:return B,G,X,sites
     return B,G
 
 def test(n,p=14):
