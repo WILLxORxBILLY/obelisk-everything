@@ -3698,7 +3698,8 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   and a fourth costs ways and is not needed (Pusey's reading), with no word on the strength of light (622). Why the same everywhere: on
   the closed net of 6 by 6 by 6, of some 19,000 pairs of links joined the other way by lot and 1,000 close by, none gives more ways (least
   loss 0.26 in the logarithm of all ways; one sign turned, 0.40), so the net with no fault is best in its neighbourhood, a fault not ruled
-  out but costing. A rolled-up direction adds the square of its count to E² (`heavy`), a mass, the partner of 502 and the pair of 542, so
+  out but costing [Narrowed by Pusey in step 638, and 634 says so now: the net without fault is the best near by, not the best of all; a
+  large change, a block of 64 places closed on itself, gains in the end]. A rolled-up direction adds the square of its count to E² (`heavy`), a mass, the partner of 502 and the pair of 542, so
   what runs away in 554, points pairing off, and a direction rolling up are one thing: "The count of ways would have all things heavy and
   the world small"; light things are those with nothing rolled up, why any is 554's question again. Put in: that a place keeps a record by
   itself (618); that the reader is where the ways are, among such worlds (402); that links are plain, two for each open direction. Not said:
@@ -3769,7 +3770,11 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   each link counts 1; the signs. Not said: changes of a few links far apart (only two-link changes all tried); the least wall; what light
   and things do to it; how a net with room comes to be. Known, from memory: the rule for drops and crystals, gain with the inside and loss
   with the border. [Checked here by hand: a place closed on itself gains (1/2) ln 7 − 0.9354 = 0.0375, so blocks of 8, 64 and 216 gain
-  0.30, 2.40 and 8.10, the log's 0.3, 2.4 and 8.11; and e^1.4 = 4.1.]
+  0.30, 2.40 and 8.10, the log's 0.3, 2.4 and 8.11; and e^1.4 = 4.1.] Pusey: "The height is that of one way, and not the least one. Who finds a lower one breaks the number."
+  *Lincoln, after Finster's attack on 634 (by hand, not audited):* "my count gains its reserve item back. It is now nine, or eight if
+  growth is one new thing per round. Item 9 is what picks three directions of places: a mark on kinds (the parity of their moment, 614),
+  or Finster's candidate, that a record's three facts are independent as goings and not only in comparing, if that can be shown from the
+  core. Until one of them is shown, 'three directions of places' stays on the list as supplied." 
   *Pusey to Ellis, for the join (by hand):* lean on 558 (things that go write nothing; records from seven points on, on any net), 562
   (`cost_of_two`), 566 (`misses_one`), 570 and 574 (`told_stays`, `only_less`, `rise_needs_written`); with care on the rounds of 558 (for
   e = 3; nine times as long at e = 1) and on "far is when" (the net given first); not on 578's strengths and 582's lengths as first
