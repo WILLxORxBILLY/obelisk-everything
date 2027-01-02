@@ -1,0 +1,12 @@
+model Joint { case [standard,flex,split] }
+read labels = [1,1,1]
+read thin = [1,1,1]
+read thick = [1,1,0]
+read star = [1,1,0]
+read full = [1,0,0]
+read observed = [labels,thin,thick,star]
+refute covers(labels,thick)
+refute covers(thin,star)
+refute covers(observed,full)
+refute force(thick,1,full,1)
+prove force(full,1,star,1)
