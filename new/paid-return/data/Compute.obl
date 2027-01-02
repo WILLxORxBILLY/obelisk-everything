@@ -1,0 +1,12 @@
+model Source { port [p0,p1,p2,p3,p4,p5,p6,p7]
+compare = [22,41,73,134,97,146,148,104] }
+case old = [other(other(p0,p1),p3),other(other(other(p0,p4),p6),p7),other(other(p0,p1),p3),other(other(other(p0,p4),p6),p7),other(other(p0,p1),p3),other(other(other(p0,p4),p6),p7),other(other(p0,p1),p3),other(other(other(p0,p4),p6),p7)]
+case new = [turn(turn(other(other(p0,p1),p2),other(other(other(p0,p2),p6),p7)),other(other(p0,p1),p3)),turn(turn(other(other(p0,p1),p2),other(other(other(p0,p2),p6),p7)),other(other(other(p0,p4),p6),p7)),turn(turn(other(other(p0,p1),p2),other(other(p0,p3),p5)),other(other(p0,p1),p3)),turn(turn(other(other(p0,p1),p2),other(other(p0,p3),p5)),other(other(other(p0,p4),p6),p7)),turn(turn(other(other(other(other(other(p0,p1),p4),p5),p6),p7),other(other(other(p0,p2),p6),p7)),other(other(p0,p1),p3)),turn(turn(other(other(other(other(other(p0,p1),p4),p5),p6),p7),other(other(other(p0,p2),p6),p7)),other(other(other(p0,p4),p6),p7)),turn(turn(other(other(other(other(other(p0,p1),p4),p5),p6),p7),other(other(p0,p3),p5)),other(other(p0,p1),p3)),turn(turn(other(other(other(other(other(p0,p1),p4),p5),p6),p7),other(other(p0,p3),p5)),other(other(other(p0,p4),p6),p7))]
+read delta = other(compare(p1,new),compare(p1,old))
+read charged = [0,0,0,0,1,1,1,1]
+read yes = [0,0,1,1,0,0,1,1]
+read gap = other(delta,change(charged,yes))
+read z = [0,0,0,0,0,0,0,0]
+prove force(z,0,gap,0)
+refute covers([delta],yes)
+refute covers([yes],delta)
