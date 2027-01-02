@@ -1,0 +1,49 @@
+model Path { port [p0,p1,p2,p3,p4] compare = [18,5,10,20,9] }
+case whole = [p0,p1,p2,p3,p4]
+read nil = [0]
+read zero = [0,0,0,0,0]
+case c0 = [p0]
+case c1 = [p1]
+case c2 = [p2]
+case c3 = [p3]
+case c4 = [p4]
+e5 = produce(p0,p1)
+e6 = produce(p0,p4)
+e7 = produce(p1,p2)
+e8 = produce(p2,p3)
+e9 = produce(p3,p4)
+prove force(zero,0,compare(produce(p0,e5),whole),0)
+prove force(zero,0,compare(produce(p0,e6),whole),0)
+prove force(zero,0,compare(produce(p0,e7),whole),0)
+prove force(zero,0,compare(produce(p0,e8),whole),0)
+prove force(zero,0,compare(produce(p0,e9),whole),0)
+prove force(zero,0,compare(produce(p1,e5),whole),0)
+prove force(zero,0,compare(produce(p1,e6),whole),0)
+prove force(zero,0,compare(produce(p1,e7),whole),0)
+prove force(zero,0,compare(produce(p1,e8),whole),0)
+prove force(zero,0,compare(produce(p1,e9),whole),0)
+prove force(zero,0,compare(produce(p2,e5),whole),0)
+prove force(zero,0,compare(produce(p2,e6),whole),0)
+prove force(zero,0,compare(produce(p2,e7),whole),0)
+prove force(zero,0,compare(produce(p2,e8),whole),0)
+prove force(zero,0,compare(produce(p2,e9),whole),0)
+prove force(zero,0,compare(produce(p3,e5),whole),0)
+prove force(zero,0,compare(produce(p3,e6),whole),0)
+prove force(zero,0,compare(produce(p3,e7),whole),0)
+prove force(zero,0,compare(produce(p3,e8),whole),0)
+prove force(zero,0,compare(produce(p3,e9),whole),0)
+prove force(zero,0,compare(produce(p4,e5),whole),0)
+prove force(zero,0,compare(produce(p4,e6),whole),0)
+prove force(zero,0,compare(produce(p4,e7),whole),0)
+prove force(zero,0,compare(produce(p4,e8),whole),0)
+prove force(zero,0,compare(produce(p4,e9),whole),0)
+prove force(zero,0,compare(produce(e5,e6),whole),0)
+prove force(zero,0,compare(produce(e5,e7),whole),0)
+prove force(zero,0,compare(produce(e5,e8),whole),0)
+prove force(zero,0,compare(produce(e5,e9),whole),0)
+prove force(zero,0,compare(produce(e6,e7),whole),0)
+prove force(zero,0,compare(produce(e6,e8),whole),0)
+prove force(zero,0,compare(produce(e6,e9),whole),0)
+prove force(zero,0,compare(produce(e7,e8),whole),0)
+prove force(zero,0,compare(produce(e7,e9),whole),0)
+prove force(zero,0,compare(produce(e8,e9),whole),0)

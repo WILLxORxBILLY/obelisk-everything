@@ -1,0 +1,72 @@
+model Path { port [p0,p1,p2,p3,p4,p5,p6] compare = [66,5,10,20,40,80,33] }
+case whole = [p0,p1,p2,p3,p4,p5,p6]
+read nil = [0]
+read zero = [0,0,0,0,0,0,0]
+case c0 = [p0]
+case c1 = [p1]
+case c2 = [p2]
+case c3 = [p3]
+case c4 = [p4]
+case c5 = [p5]
+case c6 = [p6]
+e7 = produce(p0,p1)
+e8 = produce(p0,p6)
+e9 = produce(p1,p2)
+e10 = produce(p2,p3)
+e11 = produce(p3,p4)
+e12 = produce(p4,p5)
+e13 = produce(p5,p6)
+e14 = produce(p0,e9)
+e15 = produce(p0,e13)
+e16 = produce(p1,e8)
+e17 = produce(p1,e10)
+e18 = produce(p2,e11)
+e19 = produce(p3,e12)
+e20 = produce(p4,e13)
+read d66 = [0,1,0,0,0,0,1]
+read d5 = [1,0,1,0,0,0,0]
+read d10 = [0,1,0,1,0,0,0]
+read d20 = [0,0,1,0,1,0,0]
+read d40 = [0,0,0,1,0,1,0]
+read d80 = [0,0,0,0,1,0,1]
+read d33 = [1,0,0,0,0,1,0]
+read d71 = [1,1,1,0,0,0,1]
+read d99 = [1,1,0,0,0,1,1]
+read d15 = [1,1,1,1,0,0,0]
+read d30 = [0,1,1,1,1,0,0]
+read d60 = [0,0,1,1,1,1,0]
+read d120 = [0,0,0,1,1,1,1]
+read d113 = [1,0,0,0,1,1,1]
+read d77 = [1,0,1,1,0,0,1]
+read d51 = [1,1,0,0,1,1,0]
+read d102 = [0,1,1,0,0,1,1]
+read d27 = [1,1,0,1,1,0,0]
+read d54 = [0,1,1,0,1,1,0]
+read d108 = [0,0,1,1,0,1,1]
+read d89 = [1,0,0,1,1,0,1]
+prove force(zero,0,other(compare(p0,whole),d66),0)
+prove force(zero,0,other(compare(p1,whole),d5),0)
+prove force(zero,0,other(compare(p2,whole),d10),0)
+prove force(zero,0,other(compare(p3,whole),d20),0)
+prove force(zero,0,other(compare(p4,whole),d40),0)
+prove force(zero,0,other(compare(p5,whole),d80),0)
+prove force(zero,0,other(compare(p6,whole),d33),0)
+prove force(zero,0,other(compare(e7,whole),d71),0)
+prove force(zero,0,other(compare(e8,whole),d99),0)
+prove force(zero,0,other(compare(e9,whole),d15),0)
+prove force(zero,0,other(compare(e10,whole),d30),0)
+prove force(zero,0,other(compare(e11,whole),d60),0)
+prove force(zero,0,other(compare(e12,whole),d120),0)
+prove force(zero,0,other(compare(e13,whole),d113),0)
+prove force(zero,0,other(compare(e14,whole),d77),0)
+prove force(zero,0,other(compare(e15,whole),d51),0)
+prove force(zero,0,other(compare(e16,whole),d102),0)
+prove force(zero,0,other(compare(e17,whole),d27),0)
+prove force(zero,0,other(compare(e18,whole),d54),0)
+prove force(zero,0,other(compare(e19,whole),d108),0)
+prove force(zero,0,other(compare(e20,whole),d89),0)
+prove force(zero,0,other(compare(produce(p1,e7),whole),d66),0)
+prove force(zero,0,other(compare(produce(p6,e8),whole),d66),0)
+prove force(zero,0,other(compare(produce(e9,e14),whole),d66),0)
+prove force(zero,0,other(compare(produce(e13,e15),whole),d66),0)
+prove force(zero,0,other(compare(produce(e17,e20),whole),d66),0)

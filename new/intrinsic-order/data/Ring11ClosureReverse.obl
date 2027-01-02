@@ -1,0 +1,178 @@
+model Path { port [p0,p1,p2,p3,p4,p5,p6,p7,p8,p9,p10] compare = [1026,5,10,20,40,80,160,320,640,1280,513] }
+case whole = [p0,p1,p2,p3,p4,p5,p6,p7,p8,p9,p10]
+read nil = [0]
+read zero = [0,0,0,0,0,0,0,0,0,0,0]
+case c0 = [p0]
+case c1 = [p1]
+case c2 = [p2]
+case c3 = [p3]
+case c4 = [p4]
+case c5 = [p5]
+case c6 = [p6]
+case c7 = [p7]
+case c8 = [p8]
+case c9 = [p9]
+case c10 = [p10]
+e11 = produce(p0,p1)
+e12 = produce(p0,p10)
+e13 = produce(p1,p2)
+e14 = produce(p2,p3)
+e15 = produce(p3,p4)
+e16 = produce(p4,p5)
+e17 = produce(p5,p6)
+e18 = produce(p6,p7)
+e19 = produce(p7,p8)
+e20 = produce(p8,p9)
+e21 = produce(p9,p10)
+e22 = produce(p0,e13)
+e23 = produce(p0,e21)
+e24 = produce(p1,e12)
+e25 = produce(p1,e14)
+e26 = produce(p2,e15)
+e27 = produce(p3,e16)
+e28 = produce(p4,e17)
+e29 = produce(p5,e18)
+e30 = produce(p6,e19)
+e31 = produce(p7,e20)
+e32 = produce(p8,e21)
+e33 = produce(e11,e14)
+e34 = produce(e11,e21)
+e35 = produce(e12,e13)
+e36 = produce(e12,e20)
+e37 = produce(e13,e15)
+e38 = produce(e14,e16)
+e39 = produce(e15,e17)
+e40 = produce(e16,e18)
+e41 = produce(e17,e19)
+e42 = produce(e18,e20)
+e43 = produce(e19,e21)
+e44 = produce(p0,e37)
+e45 = produce(p0,e43)
+e46 = produce(p1,e36)
+e47 = produce(p1,e38)
+e48 = produce(p2,e34)
+e49 = produce(p2,e39)
+e50 = produce(p3,e35)
+e51 = produce(p3,e40)
+e52 = produce(p4,e41)
+e53 = produce(p5,e42)
+e54 = produce(p6,e43)
+read d1026 = [0,1,0,0,0,0,0,0,0,0,1]
+read d5 = [1,0,1,0,0,0,0,0,0,0,0]
+read d10 = [0,1,0,1,0,0,0,0,0,0,0]
+read d20 = [0,0,1,0,1,0,0,0,0,0,0]
+read d40 = [0,0,0,1,0,1,0,0,0,0,0]
+read d80 = [0,0,0,0,1,0,1,0,0,0,0]
+read d160 = [0,0,0,0,0,1,0,1,0,0,0]
+read d320 = [0,0,0,0,0,0,1,0,1,0,0]
+read d640 = [0,0,0,0,0,0,0,1,0,1,0]
+read d1280 = [0,0,0,0,0,0,0,0,1,0,1]
+read d513 = [1,0,0,0,0,0,0,0,0,1,0]
+read d1031 = [1,1,1,0,0,0,0,0,0,0,1]
+read d1539 = [1,1,0,0,0,0,0,0,0,1,1]
+read d15 = [1,1,1,1,0,0,0,0,0,0,0]
+read d30 = [0,1,1,1,1,0,0,0,0,0,0]
+read d60 = [0,0,1,1,1,1,0,0,0,0,0]
+read d120 = [0,0,0,1,1,1,1,0,0,0,0]
+read d240 = [0,0,0,0,1,1,1,1,0,0,0]
+read d480 = [0,0,0,0,0,1,1,1,1,0,0]
+read d960 = [0,0,0,0,0,0,1,1,1,1,0]
+read d1920 = [0,0,0,0,0,0,0,1,1,1,1]
+read d1793 = [1,0,0,0,0,0,0,0,1,1,1]
+read d1037 = [1,0,1,1,0,0,0,0,0,0,1]
+read d771 = [1,1,0,0,0,0,0,0,1,1,0]
+read d1542 = [0,1,1,0,0,0,0,0,0,1,1]
+read d27 = [1,1,0,1,1,0,0,0,0,0,0]
+read d54 = [0,1,1,0,1,1,0,0,0,0,0]
+read d108 = [0,0,1,1,0,1,1,0,0,0,0]
+read d216 = [0,0,0,1,1,0,1,1,0,0,0]
+read d432 = [0,0,0,0,1,1,0,1,1,0,0]
+read d864 = [0,0,0,0,0,1,1,0,1,1,0]
+read d1728 = [0,0,0,0,0,0,1,1,0,1,1]
+read d1409 = [1,0,0,0,0,0,0,1,1,0,1]
+read d1049 = [1,0,0,1,1,0,0,0,0,0,1]
+read d774 = [0,1,1,0,0,0,0,0,1,1,0]
+read d1548 = [0,0,1,1,0,0,0,0,0,1,1]
+read d387 = [1,1,0,0,0,0,0,1,1,0,0]
+read d51 = [1,1,0,0,1,1,0,0,0,0,0]
+read d102 = [0,1,1,0,0,1,1,0,0,0,0]
+read d204 = [0,0,1,1,0,0,1,1,0,0,0]
+read d408 = [0,0,0,1,1,0,0,1,1,0,0]
+read d816 = [0,0,0,0,1,1,0,0,1,1,0]
+read d1632 = [0,0,0,0,0,1,1,0,0,1,1]
+read d1217 = [1,0,0,0,0,0,1,1,0,0,1]
+read d1073 = [1,0,0,0,1,1,0,0,0,0,1]
+read d195 = [1,1,0,0,0,0,1,1,0,0,0]
+read d390 = [0,1,1,0,0,0,0,1,1,0,0]
+read d99 = [1,1,0,0,0,1,1,0,0,0,0]
+read d780 = [0,0,1,1,0,0,0,0,1,1,0]
+read d198 = [0,1,1,0,0,0,1,1,0,0,0]
+read d1560 = [0,0,0,1,1,0,0,0,0,1,1]
+read d396 = [0,0,1,1,0,0,0,1,1,0,0]
+read d792 = [0,0,0,1,1,0,0,0,1,1,0]
+read d1584 = [0,0,0,0,1,1,0,0,0,1,1]
+read d1121 = [1,0,0,0,0,1,1,0,0,0,1]
+refute force(zero,0,other(compare(p0,whole),d1026),0)
+refute force(zero,0,other(compare(p1,whole),d5),0)
+refute force(zero,0,other(compare(p2,whole),d10),0)
+refute force(zero,0,other(compare(p3,whole),d20),0)
+refute force(zero,0,other(compare(p4,whole),d40),0)
+refute force(zero,0,other(compare(p5,whole),d80),0)
+refute force(zero,0,other(compare(p6,whole),d160),0)
+refute force(zero,0,other(compare(p7,whole),d320),0)
+refute force(zero,0,other(compare(p8,whole),d640),0)
+refute force(zero,0,other(compare(p9,whole),d1280),0)
+refute force(zero,0,other(compare(p10,whole),d513),0)
+refute force(zero,0,other(compare(e11,whole),d1031),0)
+refute force(zero,0,other(compare(e12,whole),d1539),0)
+refute force(zero,0,other(compare(e13,whole),d15),0)
+refute force(zero,0,other(compare(e14,whole),d30),0)
+refute force(zero,0,other(compare(e15,whole),d60),0)
+refute force(zero,0,other(compare(e16,whole),d120),0)
+refute force(zero,0,other(compare(e17,whole),d240),0)
+refute force(zero,0,other(compare(e18,whole),d480),0)
+refute force(zero,0,other(compare(e19,whole),d960),0)
+refute force(zero,0,other(compare(e20,whole),d1920),0)
+refute force(zero,0,other(compare(e21,whole),d1793),0)
+refute force(zero,0,other(compare(e22,whole),d1037),0)
+refute force(zero,0,other(compare(e23,whole),d771),0)
+refute force(zero,0,other(compare(e24,whole),d1542),0)
+refute force(zero,0,other(compare(e25,whole),d27),0)
+refute force(zero,0,other(compare(e26,whole),d54),0)
+refute force(zero,0,other(compare(e27,whole),d108),0)
+refute force(zero,0,other(compare(e28,whole),d216),0)
+refute force(zero,0,other(compare(e29,whole),d432),0)
+refute force(zero,0,other(compare(e30,whole),d864),0)
+refute force(zero,0,other(compare(e31,whole),d1728),0)
+refute force(zero,0,other(compare(e32,whole),d1409),0)
+refute force(zero,0,other(compare(e33,whole),d1049),0)
+refute force(zero,0,other(compare(e34,whole),d774),0)
+refute force(zero,0,other(compare(e35,whole),d1548),0)
+refute force(zero,0,other(compare(e36,whole),d387),0)
+refute force(zero,0,other(compare(e37,whole),d51),0)
+refute force(zero,0,other(compare(e38,whole),d102),0)
+refute force(zero,0,other(compare(e39,whole),d204),0)
+refute force(zero,0,other(compare(e40,whole),d408),0)
+refute force(zero,0,other(compare(e41,whole),d816),0)
+refute force(zero,0,other(compare(e42,whole),d1632),0)
+refute force(zero,0,other(compare(e43,whole),d1217),0)
+refute force(zero,0,other(compare(e44,whole),d1073),0)
+refute force(zero,0,other(compare(e45,whole),d195),0)
+refute force(zero,0,other(compare(e46,whole),d390),0)
+refute force(zero,0,other(compare(e47,whole),d99),0)
+refute force(zero,0,other(compare(e48,whole),d780),0)
+refute force(zero,0,other(compare(e49,whole),d198),0)
+refute force(zero,0,other(compare(e50,whole),d1560),0)
+refute force(zero,0,other(compare(e51,whole),d396),0)
+refute force(zero,0,other(compare(e52,whole),d792),0)
+refute force(zero,0,other(compare(e53,whole),d1584),0)
+refute force(zero,0,other(compare(e54,whole),d1121),0)
+refute force(zero,0,other(compare(produce(p1,e11),whole),d1026),0)
+refute force(zero,0,other(compare(produce(p10,e12),whole),d1026),0)
+refute force(zero,0,other(compare(produce(e13,e22),whole),d1026),0)
+refute force(zero,0,other(compare(produce(e21,e23),whole),d1026),0)
+refute force(zero,0,other(compare(produce(e25,e33),whole),d1026),0)
+refute force(zero,0,other(compare(produce(e32,e36),whole),d1026),0)
+refute force(zero,0,other(compare(produce(e37,e44),whole),d1026),0)
+refute force(zero,0,other(compare(produce(e43,e45),whole),d1026),0)
+refute force(zero,0,other(compare(produce(e47,e54),whole),d1026),0)

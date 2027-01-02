@@ -1,0 +1,37 @@
+model Path { port [p0,p1,p2,p3,p4] compare = [18,5,10,20,9] }
+case whole = [p0,p1,p2,p3,p4]
+read nil = [0]
+read zero = [0,0,0,0,0]
+case c0 = [p0]
+case c1 = [p1]
+case c2 = [p2]
+case c3 = [p3]
+case c4 = [p4]
+e5 = produce(p0,p1)
+e6 = produce(p0,p4)
+e7 = produce(p1,p2)
+e8 = produce(p2,p3)
+e9 = produce(p3,p4)
+read d18 = [0,1,0,0,1]
+read d5 = [1,0,1,0,0]
+read d10 = [0,1,0,1,0]
+read d20 = [0,0,1,0,1]
+read d9 = [1,0,0,1,0]
+read d23 = [1,1,1,0,1]
+read d27 = [1,1,0,1,1]
+read d15 = [1,1,1,1,0]
+read d30 = [0,1,1,1,1]
+read d29 = [1,0,1,1,1]
+refute force(zero,0,other(compare(p0,whole),d18),0)
+refute force(zero,0,other(compare(p1,whole),d5),0)
+refute force(zero,0,other(compare(p2,whole),d10),0)
+refute force(zero,0,other(compare(p3,whole),d20),0)
+refute force(zero,0,other(compare(p4,whole),d9),0)
+refute force(zero,0,other(compare(e5,whole),d23),0)
+refute force(zero,0,other(compare(e6,whole),d27),0)
+refute force(zero,0,other(compare(e7,whole),d15),0)
+refute force(zero,0,other(compare(e8,whole),d30),0)
+refute force(zero,0,other(compare(e9,whole),d29),0)
+refute force(zero,0,other(compare(produce(p1,e5),whole),d18),0)
+refute force(zero,0,other(compare(produce(p4,e6),whole),d18),0)
+refute force(zero,0,other(compare(produce(e7,e9),whole),d18),0)

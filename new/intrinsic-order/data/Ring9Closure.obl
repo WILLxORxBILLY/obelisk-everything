@@ -1,0 +1,119 @@
+model Path { port [p0,p1,p2,p3,p4,p5,p6,p7,p8] compare = [258,5,10,20,40,80,160,320,129] }
+case whole = [p0,p1,p2,p3,p4,p5,p6,p7,p8]
+read nil = [0]
+read zero = [0,0,0,0,0,0,0,0,0]
+case c0 = [p0]
+case c1 = [p1]
+case c2 = [p2]
+case c3 = [p3]
+case c4 = [p4]
+case c5 = [p5]
+case c6 = [p6]
+case c7 = [p7]
+case c8 = [p8]
+e9 = produce(p0,p1)
+e10 = produce(p0,p8)
+e11 = produce(p1,p2)
+e12 = produce(p2,p3)
+e13 = produce(p3,p4)
+e14 = produce(p4,p5)
+e15 = produce(p5,p6)
+e16 = produce(p6,p7)
+e17 = produce(p7,p8)
+e18 = produce(p0,e11)
+e19 = produce(p0,e17)
+e20 = produce(p1,e10)
+e21 = produce(p1,e12)
+e22 = produce(p2,e13)
+e23 = produce(p3,e14)
+e24 = produce(p4,e15)
+e25 = produce(p5,e16)
+e26 = produce(p6,e17)
+e27 = produce(e9,e12)
+e28 = produce(e9,e17)
+e29 = produce(e10,e11)
+e30 = produce(e10,e16)
+e31 = produce(e11,e13)
+e32 = produce(e12,e14)
+e33 = produce(e13,e15)
+e34 = produce(e14,e16)
+e35 = produce(e15,e17)
+read d258 = [0,1,0,0,0,0,0,0,1]
+read d5 = [1,0,1,0,0,0,0,0,0]
+read d10 = [0,1,0,1,0,0,0,0,0]
+read d20 = [0,0,1,0,1,0,0,0,0]
+read d40 = [0,0,0,1,0,1,0,0,0]
+read d80 = [0,0,0,0,1,0,1,0,0]
+read d160 = [0,0,0,0,0,1,0,1,0]
+read d320 = [0,0,0,0,0,0,1,0,1]
+read d129 = [1,0,0,0,0,0,0,1,0]
+read d263 = [1,1,1,0,0,0,0,0,1]
+read d387 = [1,1,0,0,0,0,0,1,1]
+read d15 = [1,1,1,1,0,0,0,0,0]
+read d30 = [0,1,1,1,1,0,0,0,0]
+read d60 = [0,0,1,1,1,1,0,0,0]
+read d120 = [0,0,0,1,1,1,1,0,0]
+read d240 = [0,0,0,0,1,1,1,1,0]
+read d480 = [0,0,0,0,0,1,1,1,1]
+read d449 = [1,0,0,0,0,0,1,1,1]
+read d269 = [1,0,1,1,0,0,0,0,1]
+read d195 = [1,1,0,0,0,0,1,1,0]
+read d390 = [0,1,1,0,0,0,0,1,1]
+read d27 = [1,1,0,1,1,0,0,0,0]
+read d54 = [0,1,1,0,1,1,0,0,0]
+read d108 = [0,0,1,1,0,1,1,0,0]
+read d216 = [0,0,0,1,1,0,1,1,0]
+read d432 = [0,0,0,0,1,1,0,1,1]
+read d353 = [1,0,0,0,0,1,1,0,1]
+read d281 = [1,0,0,1,1,0,0,0,1]
+read d198 = [0,1,1,0,0,0,1,1,0]
+read d396 = [0,0,1,1,0,0,0,1,1]
+read d99 = [1,1,0,0,0,1,1,0,0]
+read d51 = [1,1,0,0,1,1,0,0,0]
+read d102 = [0,1,1,0,0,1,1,0,0]
+read d204 = [0,0,1,1,0,0,1,1,0]
+read d408 = [0,0,0,1,1,0,0,1,1]
+read d305 = [1,0,0,0,1,1,0,0,1]
+prove force(zero,0,other(compare(p0,whole),d258),0)
+prove force(zero,0,other(compare(p1,whole),d5),0)
+prove force(zero,0,other(compare(p2,whole),d10),0)
+prove force(zero,0,other(compare(p3,whole),d20),0)
+prove force(zero,0,other(compare(p4,whole),d40),0)
+prove force(zero,0,other(compare(p5,whole),d80),0)
+prove force(zero,0,other(compare(p6,whole),d160),0)
+prove force(zero,0,other(compare(p7,whole),d320),0)
+prove force(zero,0,other(compare(p8,whole),d129),0)
+prove force(zero,0,other(compare(e9,whole),d263),0)
+prove force(zero,0,other(compare(e10,whole),d387),0)
+prove force(zero,0,other(compare(e11,whole),d15),0)
+prove force(zero,0,other(compare(e12,whole),d30),0)
+prove force(zero,0,other(compare(e13,whole),d60),0)
+prove force(zero,0,other(compare(e14,whole),d120),0)
+prove force(zero,0,other(compare(e15,whole),d240),0)
+prove force(zero,0,other(compare(e16,whole),d480),0)
+prove force(zero,0,other(compare(e17,whole),d449),0)
+prove force(zero,0,other(compare(e18,whole),d269),0)
+prove force(zero,0,other(compare(e19,whole),d195),0)
+prove force(zero,0,other(compare(e20,whole),d390),0)
+prove force(zero,0,other(compare(e21,whole),d27),0)
+prove force(zero,0,other(compare(e22,whole),d54),0)
+prove force(zero,0,other(compare(e23,whole),d108),0)
+prove force(zero,0,other(compare(e24,whole),d216),0)
+prove force(zero,0,other(compare(e25,whole),d432),0)
+prove force(zero,0,other(compare(e26,whole),d353),0)
+prove force(zero,0,other(compare(e27,whole),d281),0)
+prove force(zero,0,other(compare(e28,whole),d198),0)
+prove force(zero,0,other(compare(e29,whole),d396),0)
+prove force(zero,0,other(compare(e30,whole),d99),0)
+prove force(zero,0,other(compare(e31,whole),d51),0)
+prove force(zero,0,other(compare(e32,whole),d102),0)
+prove force(zero,0,other(compare(e33,whole),d204),0)
+prove force(zero,0,other(compare(e34,whole),d408),0)
+prove force(zero,0,other(compare(e35,whole),d305),0)
+prove force(zero,0,other(compare(produce(p1,e9),whole),d258),0)
+prove force(zero,0,other(compare(produce(p8,e10),whole),d258),0)
+prove force(zero,0,other(compare(produce(e11,e18),whole),d258),0)
+prove force(zero,0,other(compare(produce(e17,e19),whole),d258),0)
+prove force(zero,0,other(compare(produce(e21,e27),whole),d258),0)
+prove force(zero,0,other(compare(produce(e26,e30),whole),d258),0)
+prove force(zero,0,other(compare(produce(e31,e35),whole),d258),0)
