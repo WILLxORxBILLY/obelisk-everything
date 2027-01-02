@@ -1,0 +1,52 @@
+model SandwichE8 { port [p0,p1,p2,p3,p4,p5,p6,p7] compare = [22, 41, 73, 134, 97, 146, 148, 104] }
+read x = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read z = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read h = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read sector = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+read one = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read Xbar = other(one,x)
+read Zbar = other(one,z)
+read phase = other(x,z)
+read t0 = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read misst0 = other(x,t0)
+prove force(one,1,misst0,0)
+read t1 = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read misst1 = other(h,t1)
+prove force(one,1,misst1,0)
+read t2 = [1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+read misst2 = other(Xbar,t2)
+prove force(one,1,misst2,0)
+read t3 = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read misst3 = other(z,t3)
+prove force(one,1,misst3,0)
+read t4 = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read misst4 = other(h,t4)
+prove force(one,1,misst4,0)
+read t5 = [1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]
+read misst5 = other(Zbar,t5)
+prove force(one,1,misst5,0)
+read t6 = [1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]
+read misst6 = other(Zbar,t6)
+prove force(one,1,misst6,0)
+read t7 = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read misst7 = other(h,t7)
+prove force(one,1,misst7,0)
+read t8 = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read misst8 = other(z,t8)
+prove force(one,1,misst8,0)
+read t9 = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read misst9 = other(x,t9)
+prove force(one,1,misst9,0)
+read t10 = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read misst10 = other(h,t10)
+prove force(one,1,misst10,0)
+read t11 = [1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+read misst11 = other(Xbar,t11)
+prove force(one,1,misst11,0)
+read row = other(h,sector)
+read marked = [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0]
+read second = [0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0]
+read diff = other(marked,phase)
+read bad = other(row,second)
+prove force(one,1,diff,0)
+prove force(one,1,bad,0)
