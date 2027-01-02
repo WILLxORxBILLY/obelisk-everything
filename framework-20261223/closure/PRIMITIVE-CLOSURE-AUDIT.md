@@ -1916,5 +1916,19 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   pairs (m = −1), and 'sure is sure' cannot tell which": what is put in is that the reading does not care whether a way and its
   opposite have been taken out, one demand in place of two. 462's answer stands for lists as made; its reason moves from "never is
   share 0" to "a way with its opposite reads as nothing".
+- *Finster on Lincoln's "J as time" (reported, not pushed):* the test holds (`KeptTime.kept_time`, any real algebra: with J² = −1
+  commuting with a_i that square to −1 and swap with a minus, (tJ + X)(tJ − X) = −(t² − Σ x_i²); in 8 × 8 matrices det(tJ + X) =
+  (t² − Σ x_i²)^4 over 600 draws), but for any n, one time and not three, and beside J alone up to five made things each two other;
+  three come from keeping two: with J kept and the record r sure, one cell is left with just three kinds each two other, 1 + 3 with
+  nothing to pick (17,280 of 17,280 in the 32 least worlds that keep records, `keptwo.py`), the cell of the thing. Finster's cautions:
+  tJ + X = J(t − JX) is step 27's cone times J; the minus comes from the determinant, not derived; real t and x mixing is put in;
+  "sure of two" is a reading, before the thing is read; not shown to be the same as the four lightlike ways, so not to be added up as
+  one result.
+- *Lincoln prices step 466 (counted there, not audited; references checked in OpenAlex):* who acts first is one name fixed once, at
+  most log₂ N bits (orders are conjugate: H. and K. Eriksson, "Conjugacy of Coxeter elements", Electron. J. Combin. 16(2), 2009);
+  "one motion" with doubling holds only when a leaf is doubled (an inner node doubled makes a ring of 4: flip classes 3 or 7 in E6);
+  "once each" is at most log₂ 3 bits per orbit, about 6.3 bits for E6; the quarter turn per act is supplied unless each way counts
+  once. Net, in Lincoln's words: 466 turns 458's "who chooses the rounds" (a program without bound) into a few bits fixed once, for
+  starts without rounds.
 - *The repository is public on purpose* (Billy, Jan 2, in answer to the question raised by the Ellis session).
 
