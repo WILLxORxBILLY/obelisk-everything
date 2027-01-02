@@ -1,0 +1,101 @@
+model Echo { port [p0,p1,p2,p3,p4,p5,p6,p7] compare = [22, 41, 73, 134, 97, 146, 148, 104] }
+a = turn(p0,p2)
+b = turn(a,p6)
+d = turn(b,p7)
+cold = produce(p7,a)
+case actions = [a,b,d,cold,turn(p7,turn(b,turn(p7,p0))),turn(d,p0),turn(b,turn(p7,turn(b,p0))),turn(p7,turn(b,turn(p7,p1))),turn(d,p1),turn(b,turn(p7,turn(b,p1))),turn(p7,turn(b,turn(p7,p2))),turn(d,p2),turn(b,turn(p7,turn(b,p2))),turn(p7,turn(b,turn(p7,p3))),turn(d,p3),turn(b,turn(p7,turn(b,p3))),turn(p7,turn(b,turn(p7,p4))),turn(d,p4),turn(b,turn(p7,turn(b,p4))),turn(p7,turn(b,turn(p7,p5))),turn(d,p5),turn(b,turn(p7,turn(b,p5))),turn(p7,turn(b,turn(p7,p6))),turn(d,p6),turn(b,turn(p7,turn(b,p6))),turn(p7,turn(b,turn(p7,p7))),turn(d,p7),turn(b,turn(p7,turn(b,p7)))]
+read zero = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read exp0 = [1, 1, 1, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1]
+read diff0 = other(compare(p0,actions),exp0)
+prove force(zero,0,diff0,0)
+read exp1 = [1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1]
+read diff1 = other(compare(p1,actions),exp1)
+prove force(zero,0,diff1,0)
+read exp2 = [1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0]
+read diff2 = other(compare(p2,actions),exp2)
+prove force(zero,0,diff2,0)
+read exp3 = [1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1]
+read diff3 = other(compare(p3,actions),exp3)
+prove force(zero,0,diff3,0)
+read exp4 = [1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0]
+read diff4 = other(compare(p4,actions),exp4)
+prove force(zero,0,diff4,0)
+read exp5 = [0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0]
+read diff5 = other(compare(p5,actions),exp5)
+prove force(zero,0,diff5,0)
+read exp6 = [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1]
+read diff6 = other(compare(p6,actions),exp6)
+prove force(zero,0,diff6,0)
+read exp7 = [0, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1]
+read diff7 = other(compare(p7,actions),exp7)
+prove force(zero,0,diff7,0)
+j0 = word("XIIIIIII","ZIIIIIII")
+j1 = word("IXIIIIII","ZZIIIIII")
+j2 = word("IIXIIIII","ZIZIIIII")
+j3 = word("IIIXIIII","IZZZIIII")
+j4 = word("IIIIXIII","ZIIIZIII")
+j5 = word("IIIIIXII","IZIIZZII")
+j6 = word("IIIIIIXI","IIZIZIZI")
+j7 = word("IIIIIIIX","IIIZIZZZ")
+ja = enact(j0,j2)
+jb = enact(ja,j6)
+jd = word(j0,j2,j6,j7)
+right = enact(jb,j7)
+wrong = enact(j7,jb)
+face = enact(enact(j7,"inv"),jb)
+read signed = [enact(right,"sign"),enact(wrong,"sign")]
+read blind = [0,0]
+read truth = [0,1]
+refute covers(blind,truth)
+prove force(blind,0,truth,"free")
+prove force(truth,0,signed,0)
+prove force(truth,1,signed,1)
+read now = [enact(face,"sign"),enact(jd,"sign")]
+prove force(blind,0,now,0)
+prove covers(signed,truth)
+read va = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read vb = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read vc = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read vd = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read ve = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read vf = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+read one = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read ac = other(va,vc)
+read be = other(vb,ve)
+read ab = other(va,vb)
+read lossA = change(va,vb)
+read lossB = change(vc,vd)
+read lossC = change(ve,vf)
+read good = change(other(one,lossA),change(other(one,lossB),other(one,lossC)))
+read early = other(vd,change(va,other(vb,vd)))
+read middle = other(vf,change(vb,other(va,vf)))
+read apart = other(vf,change(va,other(vd,vf)))
+read late = other(va,change(ab,other(apart,va)))
+read later = other(late,change(be,other(middle,late)))
+read result = other(later,change(ac,other(early,later)))
+prove force(good,1,result,0)
+prove force(good,0,result,"free")
+read omitAB = other(one,change(other(one,lossA),other(one,lossB)))
+prove force(omitAB,0,result,"free")
+read omitBC = other(one,change(other(one,lossB),other(one,lossC)))
+prove force(omitBC,0,result,"free")
+read omitCA = other(one,change(other(one,lossC),other(one,lossA)))
+prove force(omitCA,0,result,"free")
+read same = [0,0]
+read identity = [0,1]
+refute covers([same],identity)
+prove force(same,0,identity,"free")
+prove force(same,1,identity,"infeasible")
+read rr = [0, 0, 0, 0, 1, 1, 1, 1]
+read ss = [0, 0, 1, 1, 0, 0, 1, 1]
+read tt = [0, 1, 0, 1, 0, 1, 0, 1]
+read rs = other(rr,ss)
+read st = other(ss,tt)
+read rt = other(rr,tt)
+read gap = change(rs,st)
+read miss = other(rs,change(rs,other(other(st,change(st,other(rt,st))),rs)))
+prove force(gap,1,rt,0)
+prove force(gap,1,rs,1)
+prove force(rs,1,miss,0)
+prove force(rs,0,miss,0)
+prove force(rs,1,st,"free")
