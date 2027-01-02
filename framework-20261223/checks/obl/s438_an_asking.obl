@@ -1,0 +1,41 @@
+# Step 438. An asking, by acts on a start alone. c joins h, qA, rA, qB and rB, d joins x, qC and rC; pA is other to qA, pB to qB, pC to qC, and h to x. A and B ask h, C asks x. turn(y, x) is what y makes of x.
+model Ask {
+  port [c, h, x, qA, rA, pA, qB, rB, pB, d, qC, rC, pC]
+  compare = [[0, 1, 0, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0], [1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0], [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1], [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0]]
+}
+case all = [c, h, x, qA, rA, pA, qB, rB, pB, d, qC, rC, pC]
+zero = other(c, c)
+read none = compare(zero, all)
+# what A needs is made in four acts: h + qA + rA. And then A's record in two: pA + h + rA
+yA = turn(c, turn(rA, turn(qA, turn(c, h))))
+read a1 = compare(other(yA, other(h, other(qA, rA))), all)
+prove force(none, 0, a1, 0)
+RA = turn(yA, turn(qA, pA))
+read a2 = compare(other(RA, other(pA, other(h, rA))), all)
+prove force(none, 0, a2, 0)
+# h stays as it was, and x, which is other to h, does not
+read a3 = compare(other(turn(yA, turn(qA, h)), h), all)
+prove force(none, 0, a3, 0)
+read a4 = compare(other(turn(yA, turn(qA, x)), other(x, yA)), all)
+prove force(none, 0, a4, 0)
+# B asks h too. The two records are silent to each other, and with pA, rA, pB and rB they cancel: A and B agree, and that is a fact
+yB = turn(c, turn(rB, turn(qB, turn(c, h))))
+RB = turn(yB, turn(qB, pB))
+read a5 = [compare(RA, RB), compare(RA, pA), compare(RA, rA), compare(RB, pB), compare(RB, rB), compare(RA, h), compare(RB, h)]
+read b5 = [0, 0, 0, 0, 0, 0, 0]
+prove force(a5, 0, b5, 0)
+read a6 = compare(other(other(RA, RB), other(other(pA, rA), other(pB, rB))), all)
+prove force(none, 0, a6, 0)
+# now C asks x in between. h is no longer as it was. B asks h as it is then: what is left over is yC
+yC = turn(d, turn(rC, turn(qC, turn(d, x))))
+RC = turn(yC, turn(qC, pC))
+h2 = turn(yC, turn(qC, h))
+yB2 = turn(c, turn(rB, turn(qB, turn(c, h2))))
+RB2 = turn(yB2, turn(qB, pB))
+read a7 = compare(other(other(other(RA, RB2), other(other(pA, rA), other(pB, rB))), yC), all)
+prove force(none, 0, a7, 0)
+# and yC is other to the record of C: who holds that record can not hold what would tell if A and B agree
+read a8 = [compare(yC, RC)]
+read b8 = [1]
+prove force(a8, 1, b8, 1)
+prove force(b8, 1, a8, 1)
