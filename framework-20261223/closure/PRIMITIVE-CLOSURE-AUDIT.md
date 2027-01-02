@@ -3249,7 +3249,19 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   prism fails (2 of 6); the cube (8 kinds, 5 directions) and the Petersen pattern (10 kinds, 6 directions) pass as well. So the claim that
   six kinds are out because a shuffle does not extend does not hold for K3,3: Sunada's list is for two and three directions, which is
   what is to be shown. Finster's "no strangers" does pick K4 among these, since K3,3, the cube and the Petersen pattern all have kinds
-  that share nothing. On (b) the two sessions agree: P2 with F7.]
+  that share nothing. On (b) the two sessions agree: P2 with F7.] [Lincoln then wrote: "you are right, and I withdraw my (a)", since K3,3, the
+  cube and the Petersen pattern have full shuffles at each knot and every symmetry lifts, and Sunada's list covers two and three
+  directions, "which is what was to be shown, so (a) argued in a circle".]
+  *Lincoln, a ground for "no strangers" (by hand, not audited):* if joining records is an act of the law, the law decides which pairs of
+  kinds share a fact, and with all kinds alike a law that singles out nothing can not join some pairs and not others unless something
+  tells those pairs apart, so it joins every pair or none: the pattern is complete, and with three ties at a knot that is K4. Each rival
+  needs a mark on pairs the law would have to read: K3,3 a split of the six kinds into two threes, one of 10, a name of log₂ 10 bits; the
+  cube its distances 1, 2 or 3; the Petersen pattern "joined or at distance 2". If instead the pattern is supplied in the start, this is
+  decision 3 carried from the law to the start (the move flagged at step 370 and in Pusey's "no marked end"), and "no strangers" is a line,
+  not derived. Line: "no strangers is forced when records are joined by acts (the symmetry law on pairs of kinds); it is a line if the
+  pattern is supplied". [Checked here: six kinds split into two threes in C(6,3)/2 = 10 ways, log₂ 10 = 3.32 bits. By hand: the argument
+  needs the kinds to carry no mark at all, so that every pair of kinds is like every other; a pattern of kinds whose symmetries take
+  every pair to every other pair is complete or empty.]
 - *Step 598 (Pusey, `0a78d0aa5`; rechecked here: `SameCube.lean` (4 theorems) compiles on Mathlib v4.15.0 with axioms as logged and no
   `sorryAx`; `SameCubeScan.py` reruns to its log; no `.obl`), Ellis's net of joined records and Pusey's net of light are one small cube,
   unrolled two ways, answering Ellis's question.* The small cube is the four kinds each taken twice, ties running between unlike copies
