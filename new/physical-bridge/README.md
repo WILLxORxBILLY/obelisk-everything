@@ -1,0 +1,13 @@
+# Does a return carry evidence of an act?
+
+**First checkpoint.** Use the fixed ten-case witness from [Core concordance](https://github.com/WILLxORxBILLY/obelisk-everything/blob/1f86809486d83a35fc0c2828353fcb285ba6edd9/new/joint-acquisition-frontier/core-concordance-v1/STATE-GEOMETRY-THEOREM.md). Interpret its signed grades as operations on sixteen real wave amplitudes. There is a sharp change from two equal-strength banks to three. The same eight actors can be completely silent on an input in one device and leave an unambiguous trace in another.
+
+## Exact result
+
+In the real basis constructed by [bridge.py](bridge.py), write C(K) = (2I − K)⁻¹(2I + K) for a skew sum of the eight charged matrices. Split the eight positive unit contributions among banks, each used once per circuit. Observe ten local normalized energies at one cross-section each lap. A frame has ten real values. No within-bank or intermediate measurements.
+
+* For two banks A,B, (2I−B)(C(B)C(A)−I)(2I−A) = 4(A+B). The equal sum has rank ten, so every split fixes a six-plane. On symmetric matrices this gives 21 fixed directions plus at least five more from orthogonal planes on the complement. Removing trace gives at least 25. Ten readings leave at least 15 stationary directions hidden forever. The split (1,8) then the rest attains rank 120 of 135 after twelve frames. Its eleven successive differences have rank 110, hence capture all change.
+* Partition into sizes 2,3,3 with exactly one interacting pair per bank. The first route is (1,2) → (4,32,64) → (8,16,128). Every one of 48 ordered routes reaches 135 in fourteen frames including launch. The first thirteen have rank 130. Differences reach 128, the maximum since an orthogonal map in SO(16) preserves at least eight plane weights including total trace. Thus a flat fourteen-frame record certifies stationary covariance. Thirteen cannot in general, since twelve differences carry at most 120 numbers. The trace-one positive cone has interior, so the linear ambiguities occur in physical covariances by small perturbations of I/16.
+* These are conditional statements about a specified passive linear device. They supply neither the hardware nor the initial pulse, and a static covariance can conceal moving amplitudes.
+
+Run source.py with OBL set to the historical Rust obelisk-lang executable, then run exact.py. The native force outcomes and evaluated native charge formula feed the construction. [Certificate](data/certificate.json) gives exact modular lower bounds, rational controls and finite-state separations. Native Ask intentionally contains failed judgments for zero contacts.
