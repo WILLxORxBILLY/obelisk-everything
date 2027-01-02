@@ -120,6 +120,69 @@
   ]
  },
  {
+  "id": "worlds",
+  "page": "worlds.html",
+  "stills": [
+   {
+    "w": 1680,
+    "h": 720,
+    "query": "w=6-4153&r=3",
+    "out": 1680
+   }
+  ],
+  "plates": [
+   {
+    "name": "worlds",
+    "page": "plate.html?p=worlds"
+   }
+  ],
+  "probe": "PROBES.worlds()",
+  "hues": [
+   "atlasView.choose('6-4153',true)",
+   "(atlasView.choose('6-4153',true),atlasView.until(4),atlasView.settle())",
+   "(atlasView.choose('4-13',true),atlasView.click(1))",
+   "(atlasView.click(null),atlasView.askFor('equal'))"
+  ],
+  "keys": [
+   {
+    "focus": ".tiles button[aria-pressed=\"true\"]"
+   },
+   {
+    "press": "ArrowRight",
+    "wait": 250,
+    "name": "An arrow key goes to the next world",
+    "read": "document.querySelector('#run h2').textContent"
+   },
+   {
+    "press": "r",
+    "wait": 900,
+    "name": "R does a round",
+    "read": "document.querySelector('.now').textContent.slice(0, 60)"
+   },
+   {
+    "press": "u",
+    "wait": 250,
+    "name": "U takes it back",
+    "read": "document.querySelector('.now').textContent.slice(0, 60)"
+   },
+   {
+    "focus": "[data-ask=\"one\"]"
+   },
+   {
+    "press": "Enter",
+    "wait": 200,
+    "name": "Enter on a question lights up its worlds",
+    "read": "document.querySelector('.why b').textContent"
+   },
+   {
+    "press": "f",
+    "wait": 250,
+    "name": "F shows the front",
+    "read": "document.querySelector('#cam [aria-pressed=\"true\"]').textContent"
+   }
+  ]
+ },
+ {
   "id": "claims",
   "page": "claims.html",
   "stills": [

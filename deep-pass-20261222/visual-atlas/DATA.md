@@ -13,8 +13,8 @@ What the atlas was built from.
 | Field | Shape | Meaning |
 |---|---|---|
 | `primitives` | list, 4 entries | The words of F1 and F2, each with its place |
-| `sheets` | list, 17 entries | The print sheets in `plates/`: the view, the name of the file, and whether there is an SVG beside the PDF, from `tools/views.json` |
-| `tour` | list, 11 entries | The reading path: the page, the state and the words of each step, from `tools/tour.json` |
+| `sheets` | list, 18 entries | The print sheets in `plates/`: the view, the name of the file, and whether there is an SVG beside the PDF, from `tools/views.json` |
+| `tour` | list, 12 entries | The reading path: the page, the state and the words of each step, from `tools/tour.json` |
 | `deep_pass_commit` | text | The newest commit that touches the files the atlas reads |
 | `deep_pass_version` | whole number | The newest numbered version of the deep pass at that commit |
 | `deep_pass_subject` | text | The first line of that commit message |
@@ -22,6 +22,22 @@ What the atlas was built from.
 | `readers` | list, 74 entries | Each reader file with its number of records |
 | `record_count` | whole number | All reader records |
 | `sources` | list, 12 entries | Each source file with its sha256 |
+
+## `data/worlds.js`
+
+Every world with up to six things, and where each of them ends.
+
+- **Made by:** `tools/worlds.py`
+- **From:** nothing but counting: all tables of otherness on two to six things, with exact integers. Words from `tools/worlds_notes.json`
+- **On a page:** `window.ATLAS.worlds`
+
+| Field | Shape | Meaning |
+|---|---|---|
+| `ends` | list, 8 entries | The eight sets of meanings in which the worlds end: the places in the cube, their parts, how many worlds end there and what their shares do, and for each part the numbers of the strongly regular graph and how much a round shrinks the gap to equal shares |
+| `fates` | map, 6 entries | What the shares do in the long run, in words |
+| `worlds` | list, 202 entries | Each world: the number of things, the pairs that are other as bits, the set in which it ends, the place of the meaning of each thing, what its shares do, how many pairs every symmetry leaves in place, and how many renamings change nothing |
+| `asks` | list, 5 entries | Five questions, with the number of worlds of which each is true |
+| `refs` | list, 6 entries | The works that the page names, each with its DOI |
 
 ## `data/claims.js`
 
@@ -412,7 +428,7 @@ The encoding contract: what every colour and every mark stands for.
 | `colour` | map, 9 entries | For each evidence role: hue, name, meaning |
 | `neutral` | map, 2 entries | What the greys stand for |
 | `ties` | map, 3 entries | What ink, dash and weight stand for |
-| `views` | map, 11 entries | For each view: each mark, its fact and its map |
+| `views` | map, 12 entries | For each view: each mark, its fact and its map |
 | `hex` | map, 2 entries | The colours, light and dark |
 | `words` | list, 33 entries | The special words in the claims: the word, the pattern that finds it, its meaning, and the record or statement that the meaning comes from |
 

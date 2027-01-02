@@ -41,6 +41,7 @@
     { id: 'home', href: 'index.html', title: 'Atlas' },
     { id: 'results', href: 'results.html', title: 'Results' },
     { id: 'papers', href: 'papers.html', title: 'Papers' },
+    { id: 'worlds', href: 'worlds.html', title: 'Worlds' },
     { id: 'claims', href: 'claims.html', title: 'Claims' },
     { id: 'ledger', href: 'ledger.html', title: 'Premises' },
     { id: 'twins', href: 'twins.html', title: 'Twins' },
@@ -54,6 +55,7 @@
 
   /* the views, for the home page. One without href is planned and shown as such */
   A.VIEWS = (C, M) => [
+    { id: 'worlds', href: 'worlds.html', big: true, title: 'Every world with up to six things', text: 'Two hundred and two small worlds, each a few things and which of them are other. Nothing happens in them until you act. Let them run: each one fills a part of the same cube of meanings, and nearly all end in one of five families. Every number is exact, and counted twice.', count: 'All 202 worlds, five families, exact numbers', alt: 'A cube of four by four by four places. Six dark balls are the meanings of the start, and light balls of many sizes are meanings that came by acts.' },
     { id: 'twins', href: 'twins.html', big: true, title: 'Twin worlds', text: 'For each obligation, two models that keep the same rules. They show the same face, equal down to the pixel. Turn them: the face comes off, and the fact that it does not show comes into view. Then add a reading or a rule, and see what it takes to tell them apart.', count: 'Four pairs of worlds, computed exactly', alt: 'Two boxes with the same words on their faces. The faces are taken off. Inside the left box two strands run straight. Inside the right box they wind round each other.' },
     { id: 'claims', href: 'claims.html', title: 'What rests on what', text: 'The claim graph as a building. Supplied premises are the floor, drawn hollow. Results stand on them. Countermodels carry the verdict across all four obligations. Withdraw a premise and see which claims lose it.', count: `${C.nodes.length} claims, ${C.edges.length} relations, 3D and plate linked`, alt: 'The claim graph in 3D: three sheets, one per reading round, crossed by a solid verdict beam and an open beam above it' },
     { id: 'join', href: 'join.html', title: 'Which supplies were tried together', text: 'Each obligation must be supplied. Does one contract supply all four? That is open. Every trial on record is one strand between the obligations it joins: whole if the supplies fit, broken if they do not. The middle is empty, because nobody has joined all four.', count: 'Forty trials, each with its record', alt: 'A tetrahedron with the four obligations at its corners. Bundles of whole and broken strands run between the corners. A thin empty ring marks its middle.' },
@@ -326,7 +328,7 @@
     return d;
   };
 
-  /* ------------------------------------------------------------------ the reading path: eleven steps, one view each. ?tour=3 shows step 3 */
+  /* ------------------------------------------------------------------ the reading path: twelve steps, one view each. ?tour=3 shows step 3 */
   A.tourHref = (k) => { const s = D.meta.tour[k - 1]; return `${s.page}?tour=${k}${s.at ? '#' + s.at : ''}`; };
   /* the numbers in a step are counted here, from the data that the page has loaded */
   A.tourText = (s) => s.text.replace(/\{(\w+)\}/g, (m, k) => { const C = D.corrections || {}, n = { claims: D.claims && D.claims.nodes.length, trials: D.join && D.join.cases.length, results: D.ledger && D.ledger.results.length, alone: D.ledger && D.ledger.results.filter((r) => !r.needs.length).length, lanes: D.lanes && D.lanes.lanes.length, audits: C.audits && C.audits.length, findings: C.findings && C.findings.length }[k]; return n ? n.toLocaleString('en') : m; });

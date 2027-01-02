@@ -2,6 +2,7 @@
  "intro": "Every page reads its data from these files and from nothing else. Each file is written by a script from files of this repository. No file is edited by hand. Times never enter them as part of the theory. A module ends in `.js`, so that a page can load it with a plain script tag when it is opened from a folder: it is one line of JSON behind `window.ATLAS.<name>=`.",
  "order": [
   "meta.js",
+  "worlds.js",
   "claims.js",
   "claims-layout.js",
   "editions.json",
@@ -42,6 +43,19 @@
     "readers": "Each reader file with its number of records",
     "record_count": "All reader records",
     "sources": "Each source file with its sha256"
+   }
+  },
+  "worlds.js": {
+   "key": "worlds",
+   "what": "Every world with up to six things, and where each of them ends.",
+   "by": "`tools/worlds.py`",
+   "from": "nothing but counting: all tables of otherness on two to six things, with exact integers. Words from `tools/worlds_notes.json`",
+   "fields": {
+    "ends": "The eight sets of meanings in which the worlds end: the places in the cube, their parts, how many worlds end there and what their shares do, and for each part the numbers of the strongly regular graph and how much a round shrinks the gap to equal shares",
+    "fates": "What the shares do in the long run, in words",
+    "worlds": "Each world: the number of things, the pairs that are other as bits, the set in which it ends, the place of the meaning of each thing, what its shares do, how many pairs every symmetry leaves in place, and how many renamings change nothing",
+    "asks": "Five questions, with the number of worlds of which each is true",
+    "refs": "The works that the page names, each with its DOI"
    }
   },
   "claims.js": {

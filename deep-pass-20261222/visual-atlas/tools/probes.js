@@ -197,6 +197,33 @@ window.PROBES = {
     return out;
   },
 
+  /* all small worlds: each at its start, some of them run, the law by hand, the volumes, the questions */
+  worlds() {
+    const A = Atlas, X = ATLAS.worlds, W = A.worlds, V = atlasView, T = Kit.THREE, m = new T.Matrix4(), q = (s) => document.querySelector(s), all = (s) => [...document.querySelectorAll(s)], out = { starts: [], runs: [], volume: 0, hand: [], asks: {} };
+    out.sub = q('#sub').textContent;
+    V.askFor('one'); V.askFor('one');
+    for (const w of W) { V.choose(w.id, true); const c = atlasCounts(); out.starts.push([w.id, c.balls, c.dots, c.sticks, c.bars]); }
+    const text = (s) => [...s.cnt.entries()].sort((a, b) => a[0] - b[0]).map(([c, n]) => `${c}:${n}`).join(' ');
+    const sound = () => { const sum = A.worldTotal(V.S.s); let v = 0; for (let c = 0; c < 64; c++) { const r = V.goal[c] / 24.5; v += r ** 3; out.volume = Math.max(out.volume, Math.abs(r ** 3 - (V.S.s.cnt.has(c) ? Number((V.S.s.cnt.get(c) * 10n ** 15n) / sum) / 1e15 : 0))); } out.volume = Math.max(out.volume, Math.abs(v - 1)); };
+    for (let k = 0; k < W.length; k += 9) { const r = 3 + ((k / 9) % 5); V.choose(W[k].id, true); sound(); V.until(r); sound(); out.runs.push([W[k].id, r, text(V.S.s)]); }
+    /* where the balls are drawn. The comparison is read from the places alone */
+    V.choose('6-4153', true); V.until(10); V.settle();
+    const at = X.ends[V.S.w.end].places.map((c) => { const p = V.at(c); return [c, [p.x, p.y, p.z].map((v) => Math.round(v / 50 + 1.5))]; }).map(([c, [x, y, z]]) => [c, [x, y, 3 - z]]), every = new Set();
+    for (let c = 0; c < 64; c++) { const p = V.at(c); every.add([p.x, p.y, p.z].map((v) => v.toFixed(1)).join()); }
+    let wrong = 0; for (const [a, p] of at) for (const [b, r] of at) { const n = p.filter((v, k) => v && r[k] && v !== r[k]).length & 1; if (n !== A.worldOther(a, b)) wrong++; }
+    out.places = [every.size, wrong];
+    /* by hand, in the smallest world: two that are other make a third. Then the same pair once more, and a world with two silent pairs */
+    V.choose('2-1', true); out.still = [V.S.s.acts === 0n, q('.now b').textContent];
+    const n = () => Number(A.worldTotal(V.S.s));
+    V.click(1); V.click(2); out.hand.push(n()); V.click(1); V.click(2); out.hand.push(n());
+    V.choose('3-1', true); V.click(1); V.click(0); out.hand.push(n()); V.undo(); V.choose('2-1', true); V.click(1); V.click(1); out.hand.push(n());
+    for (const a of X.asks) { V.askFor(a.id); out.asks[a.id] = atlasCounts().lit; V.askFor(a.id); }
+    V.panel(); out.panel = q('#drawer').textContent; q('#info').click();
+    q('#table').click(); out.rows = all('#twin tbody tr').length; q('#table').click();
+    V.choose('6-4153', true);
+    return out;
+  },
+
   /* what each result costs: do the towers hold what the data says, and does refusing a premise take down just what needs it? */
   ledger() {
     const A = Atlas, X = ATLAS.ledger, R = X.results, V = atlasView, T = Kit.THREE, m = new T.Matrix4(), q = (s) => document.querySelector(s), all = (s) => [...document.querySelectorAll(s)], flat = (t) => A.plain(t.replace(/\*\*/g, '')), out = { falls: {}, crosses: {}, grants: [], premises: [], results: [], grey: [] };

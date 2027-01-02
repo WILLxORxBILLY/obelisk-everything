@@ -21,11 +21,12 @@ Billy, 1 January 2027: "ALL COLORS AND REPRESENTATIONS MUST HAVE MATHEMATICAL OR
 ## The views
 | Page | What it shows |
 |---|---|
-| `index.html?tour=1` | The reading path for a newcomer: eleven steps, one view and a few sentences each |
+| `index.html?tour=1` | The reading path for a newcomer: twelve steps, one view and a few sentences each |
 | `index.html` | The two primitives, the four questions, what each one adds first, the views, the key, and what it was all built from |
 | `results.html` | The results in standard mathematics: definitions, statements, proofs, references, and what Lean, the tests and the referees cover |
 | `gaussian.html` | Sharp bounds for the Rényi-2 genuine multi-entropy of fermionic Gaussian states: two definitions and seven statements with complete proofs, and two figures. Both main bounds are proved in Lean too |
 | `papers.html` | The three papers of 19 December, each claim with two verdicts and its source. All states of three single modes as one solid, the 24 states as the middles of 24 edges in four dimensions, and the Bell tables |
+| `worlds.html` | Every world with up to six things, all 202. Choose one, let its things act by hand or in rounds, and see where it ends. Each meaning has its place in a cube of 4 by 4 by 4 |
 | `claims.html` | The claim graph, in 3D and as a plate. What rests on what. Withdraw a premise and see which claims lose it |
 | `ledger.html` | What each result costs, and who supplied it. Each result of the deep pass stands on a tower of hollow cages, one for each premise that was supplied. Grant or refuse a premise and see what stands |
 | `twins.html` | Twin worlds. For each of the four obligations, two models that keep the same rules, with the same face and a different inside, and what it takes to tell them apart |

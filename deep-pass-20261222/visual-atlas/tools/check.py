@@ -4,6 +4,7 @@ usage: python3 tools/check.py [--no-pages] [--labels-read]
 Some checks need more than the repository: ATLAS_LANES_GIT, a read-only clone that holds the lanes' branches. Without it they are listed as not run."""
 import datetime, hashlib, itertools, json, math, os, random, re, shutil, struct, subprocess, sys, tempfile
 from collections import Counter
+from fractions import Fraction
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
 import palette
@@ -668,6 +669,102 @@ def join_checks():
     ok('join: the claims that lead to this view exist, and each leads to a trial that exists', set(links) <= set(X['claims']) <= nodes and all(not v or v in {c['id'] for c in X['cases']} for v in links.values()), links)
 
 
+def worlds_checks():
+    """all small worlds, counted again: own code, apart from tools/worlds.py and the page, and the census logs of the deep pass beside it"""
+    say()
+    say('4d4. Every world with up to six things')
+    X = read_js('worlds.js')
+    W, ends = X['worlds'], X['ends']
+    fact = lambda n: 1 if n < 2 else n * fact(n - 1)
+    edges = {n: list(itertools.combinations(range(n), 2)) for n in range(2, 7)}
+    P = {n: list(itertools.permutations(range(n))) for n in range(2, 7)}
+    def burnside(n):                                    # how many tables are there, up to the names of the things? The mean, over all renamings, of the tables that stay the same
+        total = 0
+        for p in P[n]:
+            left, rings = set(edges[n]), 0
+            while left:
+                e = left.pop()
+                rings += 1
+                f = tuple(sorted((p[e[0]], p[e[1]])))
+                while f != e:
+                    left.discard(f)
+                    f = tuple(sorted((p[f[0]], p[f[1]])))
+            total += 2 ** rings
+        return total // fact(n) - 1
+    same('worlds: how many there are with two, three, four, five and six things, by the formula of Burnside', [sum(w[0] == n for w in W) for n in range(2, 7)], [burnside(n) for n in range(2, 7)])
+    pairs = [[e for i, e in enumerate(edges[w[0]]) if w[1] >> i & 1] for w in W]
+    sets = [{frozenset(e) for e in p} for p in pairs]
+    keep = [sum(all(frozenset((p[a], p[b])) in s for a, b in q) for p in P[w[0]]) for w, q, s in zip(W, pairs, sets)]
+    same('worlds: renamings that change nothing', [w[6] for w in W], keep)
+    same('worlds: with these numbers the worlds cover every table exactly once', [sum(fact(n) // w[6] for w in W if w[0] == n) for n in range(2, 7)], [2 ** len(edges[n]) - 1 for n in range(2, 7)])
+    def shape(n, s):                                    # a name that two tables share exactly if one is the other with its things renamed
+        return min(tuple(sorted(tuple(sorted((p[a], p[b]))) for a, b in map(tuple, s))) for p in P[n])
+    small = [(w[0], shape(w[0], s)) for w, s in zip(W, sets)]
+    ok('worlds: no two are the same up to names', len(set(small)) == len(W), len(W))
+    form = lambda u, v: sum((u >> 2 * k & 1) * (v >> 2 * k + 1 & 1) + (u >> 2 * k + 1 & 1) * (v >> 2 * k & 1) for k in range(3)) & 1   # the symplectic form, with two bits for each axis
+    bad = [i for i, (w, s) in enumerate(zip(W, sets)) if any(form(w[3][a], w[3][b]) != (frozenset((a, b)) in s) for a, b in edges[w[0]]) or any(bool(c) != any(j in e for e in s) for j, c in enumerate(w[3]))]
+    same('worlds: the places of the things have the comparisons of the table, and only what is other to nothing is silent', bad, [])
+    def reach(codes):
+        got, new = set(), [c for c in codes if c]
+        while new:
+            c = new.pop()
+            if c not in got:
+                new += [c ^ d for d in got if form(c, d)]
+                got.add(c)
+        return sorted(got)
+    same('worlds: what each can reach is the set of places of its group', [i for i, w in enumerate(W) if reach(w[3]) != ends[w[2]]['places']], [])
+    log = read(os.path.join(DEEP, 'tools', 'whole_fibre_check.log'))
+    theirs = [[a == 'True', int(b), c, int(d), int(e)] for a, b, c, d, e in re.findall(r'^  (True|False)\s+(\d+)\s+([\d.]+|None)\s+(\d+)\s+(\d+)$', log, re.M)]
+    good = lambda e: e['fates'].get('all/equal', 0) + e['fates'].get('tie/equal', 0)
+    same('worlds: the census of the deep pass (whole_fibre_check.log): hangs together, meanings, how the gap shrinks, worlds, and how many end equal', [[len(e['parts']) == 1, len(e['places']), (str(round(e['shrink'][0][0] / e['shrink'][0][1], 4)) if len(e['parts']) == 1 else '-'), e['worlds'], good(e)] for e in sorted(ends, key=lambda e: (len(e['parts']) > 1, len(e['places'])))], [[a, b, c if a else '-', d, e] for a, b, c, d, e in theirs])
+    log = read(os.path.join(DEEP, 'tools', 'sequential_forcing_check.log'))
+    one, none = re.search(r'forced steps \{0: (\d+), 1: (\d+)\}', log).groups()[::-1]
+    step, go = re.search(r"forced steps, over 202 starts: \{0: \d+, 1: (\d+), 'never stops \(30 checked\)': (\d+)\}", log).groups()
+    no, several = re.search(r"\(0, 'no act fixed'\): (\d+), \(0, 'several acts fixed'\): (\d+), \(1,", log).groups()
+    fixed = [sum(all(frozenset((p[a], p[b])) == frozenset((a, b)) for p in P[w[0]] if all(frozenset((p[c], p[d])) in s for c, d in q)) for a, b in q) for w, q, s in zip(W, pairs, sets)]
+    same('worlds: pairs that every symmetry leaves in place', [w[5] for w in W], fixed)
+    same('worlds: the log on single acts (sequential_forcing_check.log): one act only, symmetry leaves none, exactly one, several', [sum(len(q) == 1 for q in pairs), sum(k == 0 for k in fixed), sum(k == 1 for k in fixed), sum(k > 1 for k in fixed)], [int(one), int(no), int(step) + int(go), int(several)])
+    # the law, thing by thing: every pair of things acts once, in two rounds. And the long run, from exact fractions
+    def by_things(codes, many):
+        things, done, out = list(codes), set(), []
+        for _ in range(many):
+            new = [(i, j) for i in range(len(things)) for j in range(i) if form(things[i], things[j]) and (i, j) not in done]
+            done |= set(new)
+            things += [things[i] ^ things[j] for i, j in new]
+            out.append(Counter(things))
+        return out
+    import worlds as wo
+    off = [i for i, w in enumerate(W) if w[0] < 6 and [Counter(x) for x in wo.rounds(w[3], 3)[1:]] != by_things(w[3], 3)]
+    same('worlds: the numbers of things after three rounds, against a count of single things (all worlds with up to five things)', off, [])
+    def long_run(w):                                     # how far apart are the largest and the smallest share of a leading part? After four more rounds the gap is less than half, or it is the same
+        e, run = ends[w[2]], wo.rounds(w[3], 13)
+        new = [{c: run[r][c] - run[r - 1].get(c, 0) for c in e['places']} for r in (9, 13)]
+        size = [sum(new[1][c] for c in p) for p in e['parts']]
+        top = [p for p, z in zip(e['parts'], size) if z == max(size)]
+        gap = [[float(Fraction(max(n[c] for c in p), min(n[c] for c in p)) - 1) for n in new] for p in top]
+        flat = all(b <= a / 2 for a, b in gap)
+        if not flat and not all(a > 0.02 and abs(b / a - 1) < 0.01 for a, b in gap):
+            return 'neither: %s' % gap
+        return ('all' if len(e['parts']) == 1 else 'tie' if len(top) > 1 else 'one') + ('/equal' if flat else '/swing')
+    same('worlds: what the shares do, from the exact numbers of rounds nine and thirteen', [i for i, w in enumerate(W) if long_run(w) != w[4]], [])
+    same('worlds: how many of each group do what', [e['fates'] for e in ends], [dict(sorted(Counter(w[4] for w in W if w[2] == k).items())) for k, e in enumerate(ends)])
+    asks = dict(one=sum(len(q) == 1 for q in pairs), alone=sum(k == 1 for k in fixed), equal=sum(good(e) for e in ends), swing=sum(w[4].endswith('swing') for w in W), parts=sum(len(ends[w[2]]['parts']) > 1 for w in W))
+    same('worlds: the numbers beside the questions', {a['id']: a['worlds'] for a in X['asks']}, asks)
+    def srg(p):
+        k = {sum(form(a, b) for b in p) for a in p}
+        both = [{sum(form(a, c) * form(b, c) for c in p) for a in p for b in p if a < b and form(a, b) == t} for t in (1, 0)]
+        return [len(p)] + [sorted(x) for x in [k] + both]
+    same('worlds: the numbers of the regular graph of each part', [[[v, [k], [l], [m] if v > 3 else []] for v, k, l, m in e['regular']] for e in ends], [[srg(p) for p in e['parts']] for e in ends])
+    ok('worlds: every work that the page names has a DOI', len(X['refs']) >= 6 and all(re.fullmatch(r'10\.\d{4,}/\S+', r['doi']) for r in X['refs']), len(X['refs']))
+    t = read(os.path.join(ATLAS, 'plates', 'worlds.svg'))
+    drawn = [(w, g) for w, g in re.findall(r'<g data-world="([\d-]+)">(.*?)</g>', t)]
+    same('worlds.svg: every world once, in the order of its number, with its things and pairs', [[w, g.count('<circle'), g.count('M')] for w, g in drawn], [['%d-%d' % (w[0], w[1]), w[0], len(q)] for w, q in zip(W, pairs)])
+    same('worlds.svg: the places of each group', [[i, sorted(map(int, re.findall(r'data-place="(\d+)"', g)))] for i, g in re.findall(r'<g data-end="([^"]+)">(.*?)</g>', t)], [[e['id'], e['places']] for e in ends])
+    runs = re.findall(r'<g data-run="(\d-\d+)/(\d+)">(.*?)</g>', t)
+    codes = {'%d-%d' % (w[0], w[1]): w[3] for w in W}
+    same('worlds.svg: the balls of the worlds that run', [sorted(map(int, re.findall(r'data-ball="(\d+)"', g))) for _, _, g in runs], [sorted(wo.rounds(codes[i], int(r))[-1]) for i, r, _ in runs])
+
+
 def ledger_checks():
     """what each result costs: every premise and every sentence where it stands, and no premise too many or too few. Own code, apart from tools/ledger.py"""
     say()
@@ -1144,6 +1241,7 @@ def page_checks(dag):
     lanes_page(P['lanes'])
     join_page(P['join'])
     ledger_page(P['ledger'])
+    worlds_page(P['worlds'])
     twins_page(P['twins'])
     shares_page(P['shares'])
     results_page(P['results'])
@@ -1819,6 +1917,34 @@ def join_page(p):
         ok('join, keyboard: ' + k['name'], w in str(k['got']), k['got'])
 
 
+def worlds_page(p):
+    import worlds as wo
+    X, q, c = read_js('worlds.js'), p['probe'], p['counts']
+    W, ends = X['worlds'], X['ends']
+    ids = ['%d-%d' % (w[0], w[1]) for w in W]
+    same('worlds: on the page, small pictures and groups', [c['worlds'], c['groups']], [len(W), len(ends)])
+    meanings = [set(w[3]) - {0} for w in W]
+    links = [sum(wo.OTHER[a][b] for a, b in itertools.combinations(sorted(m), 2)) for m in meanings]
+    same('worlds: each world at its start: balls, dots for what it can still reach, sticks, bars', q['starts'], [[i, len(set(w[3])), len(ends[w[2]]['places']) - len(m), n, len(m)] for i, w, m, n in zip(ids, W, meanings, links)])
+    want = {}
+    for i, r, _ in q['runs']:
+        want[i] = ' '.join('%d:%d' % kv for kv in sorted(wo.rounds(W[ids.index(i)][3], r)[-1].items()))
+    same('worlds: the exact numbers after some rounds, as the page counts them', {i: t for i, _, t in q['runs']}, want)
+    ok('worlds: the volumes of the balls add up to the same total at every step, and each is the share', q['volume'] < 1e-5, 'largest difference %.0e' % q['volume'])
+    ok('worlds: each ball stands at its own place, and two are other exactly if an odd number of axes has two that are awake and differ', q['places'] == [64, 0], q['places'])
+    same('worlds: by hand: two that are other make a third, two that are silent do nothing, and a pair acts once', q['hand'], [3, 3, 3, 2])
+    same('worlds: the worlds that a question lights up', q['asks'], {a['id']: a['worlds'] for a in X['asks']})
+    ok('worlds: nothing moves before someone acts', q['still'] == [True, 'Nothing has happened. '], q['still'])
+    loose = sum(not w[4].startswith('all') for w in W)
+    ok('worlds: the sentences of the page have the right numbers', 'there are %d.' % len(W) in q['sub'] and 'one of five families' in q['sub'] and '%d of them reach one of five families, of 3, 10, 15, 21 or 36 meanings. The other %d fall into parts' % (len(W) - loose, loose) in q['panel'] and sum(len(e['parts']) == 1 for e in ends) == 5, q['sub'][:200])
+    same('worlds: rows of the table', q['rows'], len(W))
+    s = c['stats']
+    ok('worlds: drawing budget', s['calls'] <= 90 and s['triangles'] <= 900000, '%d draw calls, %d triangles' % (s['calls'], s['triangles']))
+    first = ids.index('6-4153')
+    for k, w in zip(p['keys'], ('World %d of %d' % (first + 2, len(W)), 'Round 1. ', 'Nothing has happened.', '5 of %d.' % len(W), 'Front')):
+        ok('worlds, keyboard: ' + k['name'], w in str(k['got']), k['got'])
+
+
 def ledger_page(p):
     X, q, c = read_js('ledger.js'), p['probe'], p['counts']
     R, need = X['results'], [(r['id'], i) for r in X['results'] for i in r['needs']]
@@ -1965,7 +2091,7 @@ def main():
     if os.environ.get('ATLAS_READS'):
         sys.addaudithook(watch)
     dag = part(data_checks)
-    for f in (headline_checks, encoding_checks, algebra_checks, twins_checks, shares_checks, join_checks, ledger_checks, places_checks, lanes_checks, results_checks, gaussian_checks, figure3_check, figure4_check, papers_checks, islands_checks,
+    for f in (headline_checks, encoding_checks, algebra_checks, twins_checks, shares_checks, join_checks, ledger_checks, worlds_checks, places_checks, lanes_checks, results_checks, gaussian_checks, figure3_check, figure4_check, papers_checks, islands_checks,
               corrections_checks, pictures_check, print_check, words_check):
         part(f)
     if '--quick' not in sys.argv:

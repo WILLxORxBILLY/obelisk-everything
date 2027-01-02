@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>All small worlds · Obelisk visual atlas</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/katex.css">
+<link rel="stylesheet" href="assets/atlas.css">
+<style>
+.work { flex: 1 1 0; min-width: 0; display: flex; min-height: 0; }
+.play { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; }
+.play .pane { flex: 1 1 0; min-height: 0; }
+.run { flex: none; display: grid; grid-template-columns: 92px minmax(0, 1fr) minmax(250px, 40%); gap: 14px 18px; background: var(--surface); border-top: 1px solid var(--line); padding: 12px 18px 13px; align-items: start; }
+.run h2 { font-size: 15px; margin: 0 0 3px; } .run p { margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--ink-2); } .run p b { color: var(--ink); font-weight: 620; }
+.run .btns { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 9px; }
+.run .now { min-height: 39px; }
+.bars text { font-size: 10.5px; fill: var(--ink-2); } .run .btn[disabled] { opacity: 0.38; cursor: default; }
+.all { flex: 0 0 min(540px, 40%); overflow: auto; background: var(--surface); border-left: 1px solid var(--line); padding: 12px 16px 20px; }
+.all .asks { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 7px; }
+.all .asks button { font: inherit; font-size: 12.5px; border: 1px solid var(--line-2); background: none; color: var(--ink); border-radius: 15px; padding: 3px 10px; cursor: pointer; } .all .asks button:hover { background: var(--surface-2); } .all .asks button[aria-pressed='true'] { background: var(--ink); color: var(--surface); border-color: var(--ink); } .all .asks b { font-weight: 640; margin-left: 4px; }
+.all .why { font-size: 13px; line-height: 1.45; color: var(--ink-2); margin: 0 0 4px; min-height: 38px; } .all .why b { color: var(--ink); font-weight: 620; }
+.end { display: grid; grid-template-columns: 62px 1fr; gap: 3px 12px; border-top: 1px solid var(--line); padding: 9px 0 10px; align-items: start; }
+.end h3 { font-size: 13.5px; margin: 0; } .end h3 span { font-weight: 400; color: var(--ink-2); margin-left: 5px; } .end .pic { grid-row: span 2; display: grid; place-items: center; min-height: 40px; border: 0; background: none; padding: 0; }
+.tiles { display: flex; flex-wrap: wrap; gap: 1px; }
+.tiles button { width: 27px; height: 27px; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 5px; line-height: 0; } .tiles button:hover { background: var(--surface-2); } .tiles button[aria-pressed='true'] { background: var(--surface-2); box-shadow: 0 0 0 2px var(--ink); position: relative; } .tiles button.dim { opacity: 0.16; }
+.lead2 { font-size: 14px; line-height: 1.52; } .lead2 + .lead2 { margin-top: 9px; }
+#drawer .src { margin: 2px 0 9px; } ul.free { margin: 0; padding-left: 17px; font-size: 13px; color: var(--ink-2); display: grid; gap: 5px; }
+@media (max-width: 1500px) { .main.open .all { display: none; } }
+@media (max-width: 980px) { .work { flex-direction: column; overflow: auto; } .play { flex: none; } .play .pane { flex: 0 0 400px; } .run { grid-template-columns: 78px 1fr; } .run > div:nth-child(n+3) { grid-column: 1 / -1 !important; } .all { flex: none; border-left: 0; border-top: 1px solid var(--line); overflow: visible; } .main.open .all { display: block; } .tiles button { width: 32px; height: 32px; } }
+</style>
+</head>
+<body>
+<main class="view" id="main">
+  <div class="head">
+    <div class="t">
+      <h1>Every world with up to six things</h1>
+      <p class="sub" id="sub"></p>
+    </div>
+    <div class="tools" role="group" aria-label="View controls">
+      <div class="seg" id="cam" role="group" aria-label="Direction of view"><button data-v="angle" title="Key A">Angle</button><button data-v="front" title="Key F">Front</button></div>
+      <button class="btn" id="info" aria-pressed="false">What it shows</button>
+      <button class="btn" id="table" aria-pressed="false">Table</button>
+    </div>
+  </div>
+  <div class="main">
+    <div class="work">
+      <div class="play">
+        <section class="pane stage" id="stage" aria-label="The meanings of the chosen world as balls, each at its place in a cube of four by four by four"><div class="hint" id="hint">Choose two balls that are other, and they act. Drag to turn</div></section>
+        <section class="run" id="run" aria-label="The chosen world, its acts and its shares"></section>
+      </div>
+      <section class="all" id="all" aria-label="All 202 worlds, in groups by where they end"></section>
+    </div>
+    <div class="twin" id="twin" hidden></div>
+    <aside id="drawer"></aside>
+  </div>
+</main>
+<script src="data/encodings.js"></script>
+<script src="data/meta.js"></script>
+<script src="data/worlds.js"></script>
+<script src="assets/katex.js"></script>
+<script src="assets/font-msdf.js"></script>
+<script src="assets/kit.js"></script>
+<script src="assets/atlas.js"></script>
+<script src="assets/worlds2d.js"></script>
+<script src="assets/worlds.js"></script>
+</body>
+</html>
