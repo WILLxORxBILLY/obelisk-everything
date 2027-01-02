@@ -11,7 +11,8 @@
      later receipts (one_port), both by construction; the middle receipt, a step-35 meeting image of the start, reaches
      1111 by one own turn of (r, h), 96 by 36 giving 68, 48 by 10 giving 58 (middle_1111). With real turns, where the turn
      by 36 is live, the lift after it is nilpotent (96 is even: RealTurns.lean silent_pair_needs_i, own_turn_real;
-     realturn_checks.py line 4); the route needs the phase i, or one reserved pair (SparePair.lean).
+     realturn_checks.py line 4); the route needs the phase i; with the shared i-wire its lift is real where 36 is even
+     (SparePair.lean silent_lift_real), and the 36-odd case is open.
    - The held pair R = (3, 35) of Report 58, an actual hit: tables of rank one with (39, 103) and (71, 7) (R_one_port); one own turn of R
      gives 1111 with each, but not the same turn: 3 by 35 gives (35, 32), line 3, with (39, 103); 35 by 3 gives (3, 32),
      line 35, with (71, 7); each line is silent to the other contact's line 64 (R_turns).

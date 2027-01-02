@@ -4,16 +4,17 @@
 # the fixture's own Python generator is not run. See replay/CONCORDANCE.md.
 # Inputs: Concordance.obl and PortConcordance.obl from new/joint-acquisition-frontier/core-concordance-v1/ at 98bd9bd4
 # (unchanged at 5126de60), checked here by SHA-256. Run: python3 -I concordance_replay.py <obelisk-lang> <folder with both>.
-# The archived Python evaluator accepts three forms that the 32-word dictionary does not; each is rewritten to the
-# dictionary's form, with the dictionary's own text as the authority:
+# The archived Python evaluator accepts three forms that the Rust checker refuses; each is rewritten to a form the checker
+# accepts, and the evaluator's own reading of each form (obl_eval2.py at e5cac119) shows the meaning is unchanged:
 #  a several `model` statements in one file: the dictionary's `model` "isolates carrier, port set, ordered cases, and
 #    declared laws; forbids implicit cross-model casts", so each scope is run as its own program (no name crosses scopes);
 #  b `enact` with more than three arguments: the dictionary's signature is enact(L, W, R | Dual), so the ordered product is
 #    written as nested enact;
 #  c `derive` or `perp` given one bare reading: the dictionary's signatures are derive(reads, q) and perp(S), lists of
 #    readings, so the reading is wrapped in a list.
-# Lines: 0 the inputs are the pinned files; 1 per scope, the compiler accepts it and every judgment is satisfied, with no
-# name used in a scope that is bound only in another; 2 PortConcordance as given; 3 the totals.
+# Lines: 0 the inputs are the pinned files; 1 per scope, the compiler accepts it and every judgment is satisfied (each scope
+# runs alone, so it has no unbound name); 2 PortConcordance as given; 3 the totals; 4 own recomputation of the fixture's
+# numbers (J8, q_S, the dual and its blocks), with the ten cases read from the pinned file.
 import hashlib, json, os, re, subprocess, sys, tempfile, shutil
 B, SRC = sys.argv[1], sys.argv[2]
 PIN = {'Concordance.obl': 'd583cfcdcb3ef3e722bda87ccf6191bbab13e7bb01fe5226234c299f7492d31f', 'PortConcordance.obl': '8b5fd54d63019b3f6a761f42c5524d107b6919149b2175a0c7770664e1f9cdde'}
@@ -26,7 +27,7 @@ def split_args(s):
         else: cur += ch
     out.append(cur.strip()); return out
 def fix_enact(line):
-    """enact with more than 3 arguments -> the nested ordered product (the dictionary allows 1..3)"""
+    """enact with more than 3 arguments -> the nested ordered product (the Rust checker allows 1..3; the evaluator reads n arguments as the ordered product)"""
     i = 0; res = ''
     while True:
         mm = re.compile(r'(?<![A-Za-z0-9_])enact\(').search(line, i)

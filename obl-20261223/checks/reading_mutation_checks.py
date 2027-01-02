@@ -15,9 +15,11 @@
 #    by its comparisons with all eight axis words, and the probes' table is claimed;
 #  4 what the claims do not fix, stated: in the program text, the first conjugation by u or y in place of z gives the same
 #    word (both are other to the root's charge) and passes; the words alone do not say which contact the root met. In the
-#    generator, the receipt's word is one constant used by both runs, and the generator accepts only the receipt's parents z
-#    and y: set to any other of the named words, it stops (swept over all of them); set to y it runs, which needs no
-#    catching: the root still meets the receipt, and 35 against 39 is also -1 on the 1111 table.
+#    generator, the conjugating word must have the row of 103 or 39 against the eight axis words, and every question word is
+#    pinned to its grade: the receipt's word set to each named word runs only for the words of grade 103 or 39 (g103, g39,
+#    s39, y, z: the receipt's parents), and z built from each named word
+#    runs only for g103 (both swept over all names); y needs no catching: the root still meets the receipt, and 35 against 39
+#    is also -1 on the 1111 table.
 import os, re, shutil, subprocess, sys, tempfile
 B = sys.argv[1]; HERE = os.path.dirname(os.path.abspath(__file__))
 L = open(os.path.join(HERE, '..', 'obl', '57-Reading.obl')).read().split('\n')
@@ -87,8 +89,10 @@ try:
     swap_gen = gen_stops("RECEIPT = 'z'", "RECEIPT = 'u'") and GEN.count("RECEIPT = 'z'") == 1
     y_runs = gen_runs("RECEIPT = 'z'", "RECEIPT = 'y'")
     runs = [n for n in sorted(defs) if gen_runs("RECEIPT = 'z'", f"RECEIPT = '{n}'")]
-    swap_gen &= runs == ['y', 'z']
+    swap_gen &= runs == ['g103', 'g39', 's39', 'y', 'z']     # exactly the words of grade 103 or 39: the receipt's parents
+    base = [n for n in sorted(defs) if gen_runs("question('z', 'g103', False)", f"question('z', '{n}', False)")]
+    swap_gen &= base == ['g103']      # what z is built from: only the receipt's parent 103 passes (its row is pinned)
     print('4 the conjugating word swapped for u or y in the program text: accepted, the same words (stated):', swap_text,
-          '; the receipt\'s word set to each of the', len(defs), 'named words in the generator: runs only for z and y:', swap_gen, '; set to y: runs and is accepted (harmless, stated):', y_runs)
+          '; in the generator, the receipt\'s word set to each of the', len(defs), 'named words runs only for the receipt\'s parents (grade 103 or 39), and z built from each runs only for g103:', swap_gen, '; set to y: runs and is accepted (harmless, stated):', y_runs)
 finally:
     shutil.rmtree(tmp, ignore_errors=True)

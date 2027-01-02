@@ -64,7 +64,9 @@ def chart(tag, J, n):
         for c in 'XZ':
             nm = f'{tag}p{c}{k}'; lit(nm, (0, tuple(int(c == 'X' and t == k) for t in range(m)), tuple(int(c == 'Z' and t == k) for t in range(m)))); probes.append(nm)
     say('# the probes\' comparison table (X_k other to Z_k only)')
+    n0 = len(SEEN)
     for a_, b_ in itertools.combinations(probes, 2): claim(comm(a_, b_), PB(V[a_], V[b_]))
+    expect(len(SEEN) - n0, len(probes) * (len(probes) - 1) // 2)
     expect([PB(V[a_], V[b_]) for a_ in probes for b_ in probes], [int(a_[-2] != b_[-2] and a_[-1] == b_[-1]) for a_ in probes for b_ in probes])
     expect([V[f'{tag}p{c}{k}'] for k in range(m) for c in 'XZ'], [(0, tuple(int(c == 'X' and t == k) for t in range(m)), tuple(int(c == 'Z' and t == k) for t in range(m))) for k in range(m) for c in 'XZ'])
     say('# the axis words of the chart; every comparison between them is claimed, so the words have the chart\'s comparisons. Each axis')
@@ -73,7 +75,9 @@ def chart(tag, J, n):
         x, z = phi(1 << i); w = (0, x, z)
         if mul(w, w)[0] == 0: w = (1, x, z)  # i X^x Z^z squares to -1 when X^x Z^z squares to +1
         lit(f'{tag}e{i}', w); claim(f'enact(enact({tag}e{i}, {tag}e{i}), "sign")', 1)
+    n0 = len(SEEN)
     for i, j in itertools.combinations(range(n), 2): expect(other(f'{tag}e{i}', f'{tag}e{j}'), B(1 << i, 1 << j))
+    expect(len(SEEN) - n0, n * (n - 1) // 2)
     return B, m, probes
 def g(tag, v, n): return product(f'{tag}g{v}', [f'{tag}e{i}' for i in range(n) if v >> i & 1])
 def scalar(d, probes):
@@ -102,7 +106,7 @@ def shape(J, n):   # symmetric, zero on the diagonal, nondegenerate over F2
         piv = next((v for v in vs if v >> bit & 1), None)
         if piv is None: continue
         vs = [v ^ piv if v >> bit & 1 else v for v in vs if v != piv]; rk += 1
-    return sym and rk == n
+    return sym and rk == n and all(0 <= v < (1 << n) for v in J)
 expect((shape(J8, 8), shape(J6, 6)), (True, True))
 def project(B, t, x, y): return t ^ (x if B(t, y) else 0) ^ (y if B(t, x) else 0)
 RP8 = (project(Bf(J8), 35, 7, 39), 7 ^ 103)   # Report 20's (r, h): r = the witness 35 projected off (7, 39); h = x + z
@@ -166,12 +170,15 @@ claim('enact(enact(au32d, au32d), "sign")', 0); expect(mul(V['au32d'], V['au32d'
 expect(other(g3, 'au32'), 1)
 expect(table('a7b', 'a71', g3, 'au32'), (1, 1, 1, 1))
 product('alR2', [g3, 'au32']); product('alS2', ['a7b', 'a71']); expect(other('alR2', 'alS2'), 0)
+def pin8(nm, v): expect(tuple(other(nm, f'ae{i}') for i in range(8)), tuple(B8(v, 1 << i) for i in range(8)))
+for nm, v in (('alR', 3), ('alS', 64), ('alR2', 35), ('alS2', 64)): pin8(nm, v)   # the lines pinned to their grades
 expect(table('a7b', 'a71', g35, 'at32') != (1, 1, 1, 1), True)
 say('# the declared charge (every axis odd): the parents are products of odd axis words, and their squares are claimed as')
 say('# they come, with no phase chosen afterwards: R\'s three charges (3, 35 and the real turn 32) and the receipts\' parents all')
 say('# square to -1, so both lifts of each R case are invertible; the grade 9 is even and squares to +1 (control)')
 RC = (g35, g3, 'at32', 'au32', 'ae5', 'a103', 'ag39', 'a71', 'a7b')
 for nm in RC: claim(f'enact(enact({nm}, {nm}), "sign")', 1 if mul(V[nm], V[nm])[0] == 2 else 0)
+expect(all(f'prove force(zero, 0, [enact(enact({nm}, {nm}), "sign")], 1)' in SEEN for nm in RC), True)   # every square claimed (some earlier)
 expect(tuple(mul(V[nm], V[nm])[0] for nm in RC), (2,) * len(RC))
 g9 = g('a', 9, 8); claim(f'enact(enact({g9}, {g9}), "sign")', 0); expect(mul(V[g9], V[g9])[0], 0)
 expect(tuple(other(g9, f'ae{i}') for i in range(8)), tuple(B8(9, 1 << i) for i in range(8)))   # the control pinned to grade 9
@@ -204,12 +211,13 @@ for nm, v in ((h3, 3), (h35, 35)): expect(tuple(other(nm, f'be{i}') for i in ran
 for (p_, q_) in (('bg39', 'b55'), ('b23', 'b7b')): expect(table(p_, q_, h3, h35), (1, 0, 0, 1))
 say('# ==== PairFold on the cube chart, which is J8: the receipts (1, 2) and (4, 8) ====')
 c1, c2, c4, c8 = 'ae0', 'ae1', 'ae2', 'ae3'
+for nm, v in ((c1, 1), (c2, 2), (c4, 4), (c8, 8)): pin8(nm, v)
 expect(other(c1, c2), 1); expect(other(c4, c8), 1); independent([c1, c2, c4, c8], pr8)
 say('# their table is 1001 (rank two, two ports)')
 claim(comm(c1, c4), 1); claim(comm(c1, c8), 0); claim(comm(c2, c4), 0); claim(comm(c2, c8), 1)
 expect((PB(V[c1], V[c4]), PB(V[c1], V[c8]), PB(V[c2], V[c4]), PB(V[c2], V[c8])), (1, 0, 0, 1))
 say('# the fusion 15 of the two lines is silent to all four parents; an outside word is other to it')
-product('cd', [c1, c2, c4, c8])
+product('cd', [c1, c2, c4, c8]); pin8('cd', 15)
 for a in (c1, c2, c4, c8): expect(other('cd', a), 0)
 o = next(p for p in pr8 if PB(V['cd'], V[p]) == 1); expect(other('cd', o), 1)
 print('\n'.join(out))

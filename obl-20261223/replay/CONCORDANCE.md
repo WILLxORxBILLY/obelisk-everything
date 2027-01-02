@@ -65,7 +65,7 @@ The Lean chunking is described above. It is not automated here, because the inpu
 
 | Claim | Status |
 |---|---|
-| All 2,959 judgments hold in the original Rust compiler, after three rewrites into the dictionary's forms | derived (replay script and log) |
+| All 2,959 judgments hold in the original Rust compiler, after three rewrites into forms the Rust checker accepts, each matching the archived evaluator's reading | derived (replay script and log) |
 | 2,958 of them were Lean-checked in this session; one `reversible` claim exceeds memory | checked in this session (results in `replay/concordance_lean.log`, chunk programs not saved); the one claim is open here |
 | The three rewrites change no judgment's meaning | by the archived evaluator's own reading of each form, cited above |
 | The fixture's J8, q_S and dual blocks | recomputed with own code (the numbers, not §1's bound or §3's classification) |

@@ -1,12 +1,12 @@
-/- Agent-written, 2027-01-02. The phase i is a spare pair (DERIVATION step 39; contact/SPAREPAIR.md).
+/- Agent-written, 2027-01-02, revised after review. Every signed program in real words, on the shared i-wire (DERIVATION step 39;
+contact/SPAREPAIR.md; the i-wire itself is the shared-i work, START items 27 to 29).
 In any ring, let J square to -1 and commute with the words a, b, g, x of the other wires (J is X Z of a spare wire).
 1. Sending i to J keeps products and squares: (J a)(J b) = -(a b) and (J a)(J a) = -(a a) (spare_product, spare_square);
    it keeps every comparison: if b a = s (a b) with s central, then b (J a) = s ((J a) b) (spare_compare).
 2. Both orientations work: -J squares to -1 and commutes with the same words (orientation).
-3. With J, an even actor (g g = 1) has a live real turn: (J g)(J g) = -1, so (1 + J g)(1 - J g) = 2 (even_actor_live), and
-   it turns a word x other to g: (1 + J g) x (1 - J g) = 2 (J g x) (spare_turn_acts).
-4. The silent pair's route becomes real: for a a = 1, b b = 1, a b = -(b a), the lift of (a, J a b) squares to 2
-   (silent_lift_real). -/
+3. For even g (g g = 1), the odd actor J g has a live real turn: (J g)(J g) = -1, so (1 + J g)(1 - J g) = 2 (even_actor_live),
+   and it turns a word x other to g: (1 + J g) x (1 - J g) = 2 (J g x) (spare_turn_acts); g's own turn stays dead.
+4. For a, b even and other (a a = 1, b b = 1, a b = -(b a)), the lift of (a, J a b) squares to 2 (silent_lift_real). -/
 set_option autoImplicit false
 open Lean.Grind
 namespace SparePair

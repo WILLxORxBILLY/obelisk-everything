@@ -81,13 +81,17 @@ for k in range(N):
     for c in 'XZ':
         nm = f'p{c}{k}'; lit(nm, (0, tuple(int(c == 'X' and t == k) for t in range(N)), tuple(int(c == 'Z' and t == k) for t in range(N)))); PROBES.append(nm)
 say('# the probes: X and Z of each wire; their comparison table is claimed (X_k other to Z_k only)')
+n0 = len(SEEN)
 for a_, b_ in itertools.combinations(PROBES, 2): claim(comm(a_, b_), PB(V[a_], V[b_]))
+expect(len(SEEN) - n0, len(PROBES) * (len(PROBES) - 1) // 2)    # every probe pair claimed
 expect([PB(V[a_], V[b_]) for a_ in PROBES for b_ in PROBES], [int(a_[1] != b_[1] and a_[2:] == b_[2:]) for a_ in PROBES for b_ in PROBES])
 expect([V[f'p{c}{k}'] for c in 'XZ' for k in range(N)], [(0, tuple(int(c == 'X' and t == k) for t in range(N)), tuple(int(c == 'Z' and t == k) for t in range(N))) for c in 'XZ' for k in range(N)])
 say('# the axis words of J8; every comparison is claimed')
 for i in range(8):
     x, z = phi(1 << i); lit(f'e{i}', ext((0, x, z))); claim(f'enact(enact(e{i}, e{i}), "sign")', 0); expect(mul(V[f'e{i}'], V[f'e{i}'])[0], 0)
+n0 = len(SEEN)
 for i, j in itertools.combinations(range(8), 2): expect(other(f'e{i}', f'e{j}'), B8(1 << i, 1 << j))
+expect(len(SEEN) - n0, 28)                                         # every axis pair claimed
 def gw(v):
     nm = f'g{v}'; product(nm, [f'e{i}' for i in range(8) if v >> i & 1]); return nm
 def pin_grade(nm, v):
@@ -124,6 +128,7 @@ def question(name, base, phase):
     claim(f'enact(enact({name}, {name}), "sign")', 0); expect(mul(V[name], V[name])[0], 0)
     defw(name + 'g', f'enact({name}, enact({base}, "inv"))', mul(V[name], inv(V[base]))); scalar_up_to_phase(name + 'g')
 question('x', g35, False); question('u', 't32', True); question('z', 'g103', False); question('y', g39, True)
+for nm, v in (('x', 35), ('u', 32), ('z', 103), ('y', 39)): pin_grade(nm, v)
 expect(other('x', 'u'), 1); expect(other('z', 'y'), 1)
 expect(tuple(other(a, b) for a in ('x', 'u') for b in ('z', 'y')), (1, 1, 1, 1))
 lit('xr', (0, (0,) * 4 + (1,), (0,) * 5)); lit('zr', (0, (0,) * 5, (0,) * 4 + (1,)))
@@ -155,7 +160,8 @@ def conj(tag, g, zn):
 def root(p, xn, zn):
     """the root meets the contact of xn: xn branch-conditioned, conjugation by zn, xn again, conjugation by zn; it reads xn
     against zn. Names: p0 (first block), p1 (first conjugation), p2 (second block), p3 (second conjugation), pd (reading)"""
-    expect(zn in ('z', 'y'), True)                # the conjugating word is a parent of the receipt (103, 39)
+    row = tuple(other(zn, f'e{i}') for i in range(8))   # the conjugating word must have the row of 103 or 39: a receipt parent
+    expect(row in (tuple(B8(103, 1 << i) for i in range(8)), tuple(B8(39, 1 << i) for i in range(8))), True)
     e = other(xn, zn)
     g = branch(xn, 'xr', p + '0'); pin(g, ['xr', xn], p + '0')
     expect(other(g, zn), e)
@@ -175,7 +181,7 @@ say('# the root reads -1: x and z are other; with the 1111 table and all four pa
 say('# sign between the two orders of the lifts of R after its own turn and the receipt')
 say('# control: the same protocol with 3 in place of 35 (R as given, whose table with (103, 39) is 0011) reads +1: the reading')
 say('# depends on the parent compared with 103')
-question('w', g3, True)
+question('w', g3, True); pin_grade('w', 3)
 expect(root('c', 'w', RECEIPT), 0)
 say('# the reading does not use R\'s own turn: the root compares 35 with 103, which are other with R as given too; the turn')
 say('# enters only through the 1111 table (claimed above) that makes this comparison the sign between the orders')

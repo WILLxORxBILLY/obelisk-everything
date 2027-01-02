@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Agent-written, 2027-01-02. The phase i as a spare pair (DERIVATION step 39; contact/SPAREPAIR.md). Own code.
+"""Agent-written, 2027-01-02. Every signed program in real words, on the shared i-wire (DERIVATION step 39;
+contact/SPAREPAIR.md). Own code.
 
 Every signed word of .obl is i^p X^x Z^z, written with the letters I, X, Z, J (= X Z) and Y (= i X Z) and a leading phase.
 This maps it to a real word on one more wire: the power of i (the leading phase, plus one for each Y) goes to the spare
@@ -22,11 +23,12 @@ def real_word(lit, orient=1):
 def realify(text, orient=1):
     """refuses programs it cannot carry: `dual` (it swaps X and Z on the spare wire too), and any word( form other than one
     quoted literal"""
-    if '"dual"' in text: raise SystemExit('realify: the program uses dual, which the map does not keep')
-    out = re.sub(r'word\("([^"]*)"\)', lambda m: f'word("{real_word(m.group(1), orient)}")', text)
-    rest = re.findall(r'word\s*\((?!"[IXZJ-]*")[^)]*\)', out)
-    if rest: raise SystemExit(f'realify: a word form the map does not rewrite: {rest[0]}')
-    return out
+    if '\\' in text: raise SystemExit('realify: a backslash in the program (an escape could hide dual or a phase)')
+    if re.search(r'"\s*dual\s*"', text): raise SystemExit('realify: the program uses dual, which the map does not keep')
+    forms = re.findall(r'\bword\s*\(([^()]*)\)', text)
+    bad = [f for f in forms if not re.fullmatch(r'"(-i|-|i)?[IXZJY]+"', f.strip()) and not re.fullmatch(r'(enact|word)?', f.strip())]
+    if bad: raise SystemExit(f'realify: a word form the map does not rewrite: word({bad[0]})')
+    return re.sub(r'\bword\("([^"]*)"\)', lambda m: f'word("{real_word(m.group(1), orient)}")', text)
 
 if __name__ == '__main__':
     sys.stdout.write(realify(open(sys.argv[1]).read(), int(sys.argv[2]) if len(sys.argv) > 2 else 1))

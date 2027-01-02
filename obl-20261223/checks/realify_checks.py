@@ -1,5 +1,5 @@
-# Agent-written, 2027-01-02. Checks for contact/SPAREPAIR.md and SparePair.lean (DERIVATION step 39): the phase i of .obl
-# is one spare pair. Own code. Run with the compiler's path: python3 -I realify_checks.py <obelisk-lang>. Each program made
+# Agent-written, 2027-01-02. Checks for contact/SPAREPAIR.md and SparePair.lean (DERIVATION step 39): every signed program
+# in real words, on the shared i-wire of the shared-i work. Own code. Run with the compiler's path: python3 -I realify_checks.py <obelisk-lang>. Each program made
 # here is written to a temporary folder (removed at the end) and run by the compiler; a claim counts as holding when the
 # compiler's receipt marks it satisfied. Every line below is listed here:
 #  0 the map on single words: i^p and Y (= i X Z) go to the spare wire as J (or -J); the image has phase +1 or -1 only, and
@@ -11,8 +11,11 @@
 #    programs (44, 55, 56, 57), and their claims are counted; in the other 7 the two images are the same;
 #  3 the control: drop the spare J (keep i i = -1 on the same wires, so odd powers lose their J): claims fail in exactly
 #    44-TwoSides, 55-Contact, 56-Square and 57-Reading, and the number that fail is given; at least these need i i = -1;
-#  4 58-RealReading.obl is 57-Reading's real image, line for line after its header, followed by claims that every named word
-#    commutes with the spare wire's J (the spare wire is reserved), with no phase i and no Y in any word.
+#  4 58-RealReading.obl is 57-Reading's real image, line for line after its header, followed by the spare-wire claims: i1 and
+#    mi1 pinned to +J and -J of the spare wire, every named word other than i1 commuting with i1 (each exactly once), and every
+#    exact scalar of 57 commuting with X and Z of the spare wire; no phase i and no Y in any word;
+#  5 contact/realify.py refuses what it cannot carry: `dual` (also written with an escape), a word with two arguments, and a
+#    word whose argument is not one quoted literal; it accepts all 58 programs of obl/.
 import itertools, json, os, re, shutil, subprocess, sys, tempfile
 B = sys.argv[1]; HERE = os.path.dirname(os.path.abspath(__file__)); OBL = os.path.join(HERE, '..', 'obl')
 LIT = re.compile(r'word\("([^"]*)"\)')
@@ -101,9 +104,25 @@ try:
     r58 = open(os.path.join(OBL, '58-RealReading.obl')).read().split('\n'); k58 = next(i for i, l in enumerate(r58) if not l.startswith('#'))
     mark = next(i for i, l in enumerate(r58) if l.startswith('# the spare wire is reserved'))
     ok4 = [l.replace('model RealReading {', 'model Reading {') for l in r58[k58:mark]] == [mapped(l, real_word) for l in src[k:]][:mark - k58]
-    ok4 &= len(src[k:]) - (mark - k58) <= 1 and all(l.startswith('prove force(zero, 0, [enact(enact(enact(') and ', i1)' in l for l in r58[mark + 1:] if l)
+    ok4 &= len(src[k:]) - (mark - k58) <= 1
+    names57 = [m.group(1) for m in (re.match(r'word (\w+) = ', l) for l in src) if m]
+    tail = [l for l in r58[mark:] if l.startswith('prove')]
+    withi1 = [m.group(1) for m in (re.match(r'prove force\(zero, 0, \[enact\(enact\(enact\((\w+), i1\)', l) for l in tail) if m]
+    ok4 &= sorted(withi1) == sorted(n for n in names57 if n != 'i1') and len(withi1) == len(set(withi1))
+    pins = [f'prove force(zero, 0, [enact(enact(enact(i1, {s_}), enact(enact({s_}, i1), "inv")), "sign")], 1)' for s_ in ('sX', 'sZ')]
+    pins += ['prove force(zero, 0, [enact(i1, "sign")], 0)', 'prove force(zero, 0, [enact(enact(i1, i1), "sign")], 1)',
+             'word sX = word("IIIIIX")', 'word sZ = word("IIIIIZ")',
+             'prove force(zero, 0, [enact(enact(enact(sd, sX), enact(enact(sX, sd), "inv")), "sign")], 0)']
+    ok4 &= all(p_ in r58 for p_ in pins)
     ok4 &= not any(re.match(r'(-?i)', m) for m in LIT.findall('\n'.join(r58))) and 'Y' not in ''.join(LIT.findall('\n'.join(r58)))
-    print('4 58-RealReading.obl is 57-Reading\'s real image line for line, then claims that every named word commutes with the spare J;',
-          'no phase i and no Y in any word:', ok4)
+    print('4 58-RealReading.obl is 57-Reading\'s real image line for line, then i1 pinned to the spare J, every named word commuting',
+          'with it once, and the exact scalars (the reading among them) commuting with X and Z of the spare wire; no phase i, no Y:', ok4)
+    RF = os.path.join(HERE, '..', 'contact', 'realify.py')
+    def refuses(text):
+        p = os.path.join(tmp, 'r.obl'); open(p, 'w').write(text)
+        return subprocess.run([sys.executable, '-I', RF, p], capture_output=True).returncode != 0
+    ok5 = all(refuses(t_) for t_ in ('word a = enact(word("X"), "dual")\n', 'read q = "du\\al"\n', 'word a = word("X", "iZ")\n', 'word a = word(b)\n'))
+    ok5 &= not any(refuses(open(os.path.join(OBL, f)).read()) for f in os.listdir(OBL) if f.endswith('.obl'))
+    print('5 realify.py refuses dual (also escaped), a two-argument word and a non-literal word, and accepts all 58 programs:', ok5)
 finally:
     shutil.rmtree(tmp, ignore_errors=True)

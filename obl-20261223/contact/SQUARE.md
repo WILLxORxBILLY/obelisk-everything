@@ -84,7 +84,7 @@ From `obl-20261223`:
 ```
 python3 -I checks/square_checks.py           # 9 lines, all True (log: checks/square_checks.log), under 1 s
 lean checks/Square.lean                      # 11 theorems (log: checks/Square.log)
-python3 -I contact/emit_square.py > obl/56-Square.obl   # byte for byte, also with python3 -O (382 claims); check.py compares it
+python3 -I contact/emit_square.py > obl/56-Square.obl   # byte for byte, also with python3 -O (428 claims); check.py compares it
 python3 -I obl/check.py                      # runs it, each claim turned round
 ```
 
