@@ -270,10 +270,58 @@ lawplate=r"""
 """
 
 
+bridgeplate=r"""
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,text=ink,draw=ink,font=\sffamily]
+\draw[sea,line width=1.4pt] (0,0)--(14.4,0);
+\node[anchor=west,text=sea,font=\sffamily\bfseries] at (0,-.48)
+  {07\quad THE TWO PIVOTS};
+\node[anchor=west,font=\LARGE] at (0,-1.4) {Every positive order has a second witness};
+\node[anchor=west] at (0,-2.15) {Heights are the six exponents of the ratio monomial, padded by zeros.};
+\foreach \i in {0,1,2,3}{
+ \draw[ink!18] (1.1,-6.35+1.02*\i)--(13.5,-6.35+1.02*\i);
+ \node at (.62,-6.35+1.02*\i) {\small \i};
+}
+\foreach \i/\h in {0/0,1/0,2/2,3/1,4/3,5/1,6/0,7/0}{
+  \draw[ink!25] (1.32+1.68*\i,-6.35) -- (1.32+1.68*\i,-6.35+1.02*\h);
+  \node at (1.32+1.68*\i,-6.85) {$m_{\i}$};
+}
+\draw[ink!45,line width=1pt] (1.32,-6.35)--(3,-6.35)--(4.68,-4.31)--(6.36,-5.33)
+  --(8.04,-3.29)--(9.72,-5.33)--(11.4,-6.35)--(13.08,-6.35);
+\draw[rust,line width=2pt] (3,-6.35)--(4.68,-4.31);
+\draw[sea,line width=2pt] (9.72,-5.33)--(11.4,-6.35);
+\foreach \i/\h in {0/0,1/0,2/2,3/1,4/3,5/1,6/0,7/0}
+  \fill[ink] (1.32+1.68*\i,-6.35+1.02*\h) circle (.082);
+\node[text=rust,fill=white] at (3.03,-4.19) {First rise};
+\node[text=sea,fill=white] at (11.37,-4.93) {Last fall};
+\node[anchor=west] at (0,-7.69) {Omit site 1 and site 5 still detects this coefficient. Omit 5 and site 1 does.};
+\draw[ink!30] (0,-8.24)--(14.4,-8.24);
+\node[anchor=west,font=\Large] at (0,-9.04) {Which labels admit a consistent repair?};
+\node[anchor=west] at (0,-9.82) {Filled circles are vacua. Orange edges join two vacua.};
+\foreach \y/\lab in {11/Legal path,13/Failed comparisons,15/Incorrect endpoints}{
+ \draw[ink!35,line width=1.3pt] (.55,-\y)--(8.95,-\y);
+ \node[anchor=west] at (9.65,-\y) {\lab};
+}
+\draw[rust,line width=2pt] (2.95,-13)--(5.35,-13) (.55,-15)--(8.95,-15);
+\foreach \i in {0,...,7}{
+ \foreach \y in {11,13,15}\draw[sea,fill=white] (.55+1.2*\i,-\y) circle(.175);
+ \fill[sea] (.55+1.2*\i,-15) circle(.175);
+}
+\foreach \i in {1,3,5}\fill[sea] (.55+1.2*\i,-11) circle(.175);
+\foreach \i in {2,3,4}\fill[sea] (.55+1.2*\i,-13) circle(.175);
+\node[text=rust] at (2.95,-13.57) {$-1$};
+\node[text=rust] at (5.35,-13.57) {$+1$};
+\node[anchor=west] at (0,-16.23) {The bracket sees changes in adjacent products. The first and last rows};
+\node[anchor=west] at (0,-16.86) {both have constant products. Only the first starts with an active label.};
+\draw[sea,line width=1.4pt] (0,-17.65)--(14.4,-17.65);
+\end{tikzpicture}
+\end{center}
+"""
+
 def build(folder):
     note='# The nine-strand obstruction\n\nArbitrary constituent braids on the three-column Fibonacci grid at fixed vacuum. Under the represented cell inclusion the complete index is **six at every word length**.\n\n'+raw(plate)
     note+='The index follows on the three-pair fixed locus. A separate transport proof identifies the whole algebra diagram. The audit includes the classification of finite subgroups, an independent residue argument and tests of the sharp curvature bound.\n'
-    for name in ['NINE','THICKENING','GLOBAL','SCREENS','BLOWUP','COVER-TREES','VARIATION','METRIC','POLAR','PERIOD','YANG-AUDIT','SEWING','PIVOT','FORCE','EXCHANGE','HARMONIC','AUDIT','NINE-CHECKS','REFEREE']:note+=raw(r'\clearpage' if name!='NINE-CHECKS' else r'\medskip')+(raw(orbitplate+r'\clearpage') if name=='PERIOD' else raw(jetplate+r'\clearpage') if name=='SEWING' else raw(lawplate+r'\clearpage') if name=='FORCE' else '')+read(name)
+    for name in ['NINE','THICKENING','GLOBAL','SCREENS','BLOWUP','COVER-TREES','VARIATION','METRIC','POLAR','PERIOD','YANG-AUDIT','SEWING','PIVOT','FORCE','BRIDGE','EXCHANGE','HARMONIC','AUDIT','NINE-CHECKS','REFEREE']:note+=raw(r'\clearpage' if name!='NINE-CHECKS' else r'\medskip')+(raw(orbitplate+r'\clearpage') if name=='PERIOD' else raw(jetplate+r'\clearpage') if name=='SEWING' else raw(lawplate+r'\clearpage') if name=='FORCE' else raw(bridgeplate+r'\clearpage') if name=='BRIDGE' else '')+read(name)
     note=note.replace('## Reproduction\n',raw(r'\clearpage')+'## Reproduction\n')+raw(closing)
     (folder/'header.tex').write_text(header)
     cmd=['pandoc','--from=markdown+tex_math_dollars','--to=latex','--standalone','-H','header.tex','-V','geometry:margin=23mm','-V','fontsize=11pt','-V','papersize=a4','-o','proof.tex']

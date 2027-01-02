@@ -34,7 +34,7 @@ assert n==14
 assert Path('Reference.receipt.json').read_bytes()==r.stdout
 print('Native: 14 judgments, 14 individual sign reversals refused. Receipt and fusion support agree.')
 
-for name,count in [('Diagonals',4),('Path',11),('Fields',8),('Nine',17),('Boundary',11),('Cluster',10),('Jet',10),('Primary',11),('Indicial',12)]:
+for name,count in [('Diagonals',4),('Path',11),('Fields',8),('Nine',17),('Boundary',11),('Cluster',10),('Jet',10),('Primary',11),('Indicial',12),('Bracket',25)]:
     source=Path(name+'.obl')
     r=run(source)
     assert r.returncode==0 and source.with_suffix('.receipt.json').read_bytes()==r.stdout
@@ -51,6 +51,14 @@ for name,count in [('Diagonals',4),('Path',11),('Fields',8),('Nine',17),('Bounda
         for (a,b,c,e),tot in zip(cases,zip(*v['totals'])):
             # With precisely two active leaves, the double must itself fuse to tau.
             assert tot==(a or b,c or e,a or c,b or e)
+    elif name=='Bracket':
+        from modes import jumps
+        rows=list(product(range(2),repeat=6))
+        assert list(zip(*v['bits']))==rows
+        assert list(zip(*v['jumps']))==[tuple(map(abs,jumps(w))) for w in rows]
+        assert v['hit']==[int(not any(jumps(w))) for w in rows]
+        assert sum(v['hit'])==21
+        assert len({tuple(v['hit'][i^j] for j in range(64)) for i in range(64)})==64
     elif name=='Indicial':
         from law import cases,residual
         data=list(cases())

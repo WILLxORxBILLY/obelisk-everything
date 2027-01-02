@@ -94,7 +94,7 @@ SHA-256 of the consulted primary texts, in the order of the Huang references in 
 - math/0502533v2 · 353fd0c0a3fd41234b60455f866818da6f424924f2db5f4cac9fafad21f60632
 - hep-th/9308079v1 · e2ab9a7ead0e4fc2a4819a1afdf890a4d08d084c320266f4b0955ceec3fb72ed
 
-The [scalar evaluator](PIVOT.md) uses the same two Virasoro null relations as S. It takes the three-point normalization from T. The choice of equation and coarse polydisk bound are derived here. [Pivot](Pivot.lean) verifies the integer inequalities and rational majorant, with the differential equations and geometric summation remaining analytic arguments. The interval test is performed in exact rational arithmetic in [pivot.py](pivot.py). No benchmark or claim of optimal convergence radius is involved.
+The [scalar evaluator](PIVOT.md) uses the same two Virasoro null relations as S. It takes the three-point normalization from T. The choice of equation and coarse polydisk bound are derived here. [Pivot](Pivot.lean) verifies the integer inequalities and rational majorant, with the full formal action and series summation now supplied by W. The interval test is performed in exact rational arithmetic in [pivot.py](pivot.py). No benchmark or claim of optimal convergence radius is involved.
 
 ## U, direct continuation and polarization from a single comb
 
@@ -115,3 +115,12 @@ SHA-256 of the consulted sources for the commutation and harmonic arguments foll
 - Martirosyan and Wenzl 2001.11440v1 · 61c04410ce71c7806c86fbe7b1cde757ce226a1a9fc11b8ba0fb26560d0610f7
 
 [Theorem V](FORCE.md) uses the same two null equations. The leading powers are classified within the specified monomial series ansatz. The all-length test for illegal paths is on the normalized coefficient system with the constant failures deliberately erased. [Integer matrices](test_radial.py) check arbitrary truncated arrays independently of the construction of any particular solution.
+
+## Theorem W and release checks
+
+The survey from d7e0bd0 saw 99 remote heads, including Master fab79751, joint acquisition 6d1422c6 and quaternionic descent cdec5d27. The foundational route and primary sources of U and V above apply. In particular BPZ supplies the differential setting and Dubédat gives the second-order commutation precedent. The contribution claimed here is the formal coefficient realization, corrected arbitrary-label criterion, two-pivot recovery and machine-checked local construction. No literature priority claim is made for the differential identities.
+
+* 4ce736d and ca28f75 construct the actual rational operator algebra and identify the normalized bracket. 8835a0e treats origin translation. 4b59ad1 proves the analytic bound, equivariant comb germ and immersion. ff2c08b proves the scaled mixed identity, third-order closure and one-omission theorem. [W](BRIDGE.md) gives hypotheses and the proof map.
+* [Jet checks](test_radial.py), [mode checks](modes.py) and [mixed checks](mixed.py) are independent finite arithmetic controls. Corrected brackets include illegal paths. The mixed control changes one cubic pole. [Explorer tests](test_roots.py) include all endpoint labels and every nonempty binary cut support, legal channel and single omission at nine.
+* [Native replay](native.py) uses the same recorded historical Rust interpreter and core stand-in described above. In [Bracket](Bracket.obl) the input ports encode the six labels. The native comparison and change operations compute edge differences modulo two. The externally supplied target is legality. The 64-state lower bound concerns future closure under the specified toggles only. The fixture adds 25 judgments, each with a rejected reversal, bringing the suite to 133 across 11 programs.
+* [Formal boundary](REFEREE.md) tracks the analytic and geometric interfaces. No physical implementation or speed comparison is inferred.

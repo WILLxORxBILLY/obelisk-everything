@@ -143,7 +143,7 @@ $$
 $$
 at this index. Only the diagonals on the left can see the current residuals. Every term on the right sees smaller total degree. At the first positive entry of m the pivot is strictly positive. Subtract $R_i/\Delta_i$ from the provisional coefficient. This kills **every** residual, independently of the chosen nonzero pivot. Other terms of this degree are unaffected. The constant seed one already solves every equation at degree zero by legality. Induction gives existence and uniqueness at all orders. The large-slope choice and majorant of Pivot therefore apply to the simultaneously solved equations. Convergence follows without invoking a sewing theorem.
 
-[Closure](Closure.lean) proves existence and uniqueness by constructing the successive repairs. [Radial](Radial.lean) instantiates the exact rational coefficient equations, triangularity, pivot and the implication from the scaled bracket. The bracket itself is established by the normal-symbol computation and the expansion argument above. The link from differential operators to formal series is outside the Lean kernel.
+[Closure](Closure.lean) proves existence and uniqueness by constructing the successive repairs. [Radial](Radial.lean) instantiates the exact rational coefficient equations, triangularity, pivot and the implication from the scaled bracket. The bracket itself is established by the normal-symbol computation and the expansion argument above. [Theorem W](BRIDGE.md) now derives this bracket directly on the formal series in Lean, using the Euler product rules.
 
 ## 4. The omitted site and the missing simple pole
 

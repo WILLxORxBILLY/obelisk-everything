@@ -8,9 +8,9 @@ def jets(d,n):
     else:
         for i in range(n+1):
             for rest in jets(d-1,n-i): yield (i,)+rest
-def generate(bits,n,fault=0):
+def generate(bits,n,fault=0,grade=0,ends=(0,0)):
     d=len(bits)
-    b=(0,*bits,0)
+    b=(ends[0],*bits,ends[1])
     T=tuple(jets(d,n))
     assert len(T)==comb(d+n,d)
     ids={m:i for i,m in enumerate(T)}
@@ -18,7 +18,7 @@ def generate(bits,n,fault=0):
     A=[[{} for m in T] for i in range(N)]
     K={(i,j):[{} for m in T] for i,j in combinations(range(N),2)}
     for col,m in enumerate(T):
-        M=(0,*m,0)
+        M=(grade,*m,0)
         for i in range(N):
             v=M[i+1]-M[i]
             e=b[i+1]+1-b[i]
@@ -32,8 +32,9 @@ def generate(bits,n,fault=0):
                 A[i][r][col]=2*(dj+p-1)+fault
                 A[j][r][col]=2*(p+1-di)
     return A,K
-def check(bits,n,fault=0):
-    A,K=generate(bits,n,fault)
+def check(bits,n,fault=0,grade=0,ends=(0,0),correct=False):
+    A,K=generate(bits,n,fault,grade,ends)
+    b=(ends[0],*bits,ends[1])
     for (i,j),Kij in K.items():
         # (Aᵢ+K)Aⱼ = (Aⱼ+K)Aᵢ
         for k in range(len(Kij)):
@@ -43,6 +44,9 @@ def check(bits,n,fault=0):
                     for s,z in D.items():
                         for m,y in A[r][s].items():
                             diff[m]+=sign*z*y
+            if correct:
+                for m,y in Kij[k].items():
+                    diff[m]+=2*(b[i]*b[i+1]-b[j]*b[j+1])*y
             if any(diff.values()):return (i,j,k,next((m,v) for m,v in diff.items() if v))
     return None
 if __name__=='__main__':
@@ -56,3 +60,11 @@ if __name__=='__main__':
     print(len(bad)-len(holes),'illegal paths rejected, exceptions:',holes)
     assert check(ok[0],3,1) is not None
     print('perturbed forward coefficient first discrepancy:',check(ok[0],3,1))
+
+    for b in product(range(2),repeat=6):
+        e=[x*y for x,y in zip(b,b[1:])]
+        for l in (0,2,3):
+            args=(b[1:-1],3,0,l,(b[0],b[-1]))
+            assert (check(*args) is None)==(len(set(e))==1)
+            assert check(*args,correct=True) is None
+    print('Corrected bracket and constant-edge criterion passed for all 64 padded four-bit paths at three shifts.')

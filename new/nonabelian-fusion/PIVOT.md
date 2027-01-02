@@ -41,7 +41,7 @@ $$
  d\sum_{p\ge1}(d+2+2p)K^{-p}
  =d\left(\frac{d+2}{K-1}+\frac{2K}{(K-1)^2}\right)\le1 .
 $$
-This proves the estimate. [Pivot](Pivot.lean) checks the diagonal identity, both pivot inequalities, uniqueness from the triangular dependence, the multiplier and final rational estimate. The Euler equations, passage to the series and analytic comparison remain on paper.
+This proves the estimate. [Pivot](Pivot.lean) checks the diagonal identity, both pivot inequalities, uniqueness from the triangular dependence, the multiplier and final rational estimate. [Theorem W](BRIDGE.md) verifies the Euler action, coefficient estimate and convergence to an analytic germ in Lean. Matching the unscaled pointwise derivatives and continuing the germ remain paper steps.
 
 After factoring out the leading monomial, let $\rho=K\max_i|t_i|<1$. Truncation after total order N has absolute error at most
 $$

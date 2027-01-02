@@ -57,7 +57,41 @@ with sync_playwright() as pw:
         vals=p.evaluate('Array.from({length:400},(_,i)=>{$("ratio").value=i+101;return showBound()})')
         for i,(a,b) in enumerate(vals,101):
             assert F(a,b)==max(map(abs,residual(*optimal(F(i,100)))))
+        p.click('#falsePass')
+        assert 'False pass' in p.inner_text('#runStatus')
+        p.locator('#bitKeys button').first.click()
+        assert 'Conflict at 1 of' in p.inner_text('#runStatus')
+        p.click('#legalWord')
+        assert '21 nine-point' in p.inner_text('#whyRun')
+        controls=p.evaluate('Array.from({length:256},(_,i)=>renderPath(i))')
+        for b,(e,j,passed,legal) in zip(product(range(2),repeat=8),controls):
+            assert e==[x*y for x,y in zip(b,b[1:])]
+            assert j==[x-y for x,y in zip(e,e[1:])]
+            assert legal==(not any(e)) and passed==(legal or all(b))
+        p.click('#seedCut')
+        assert 'No pivot' in p.inner_text('#pivotRead')
+        p.click('#oneCut')
+        p.select_option('#dropSite','1')
+        assert 'Use site 2' in p.inner_text('#pivotRead')
+        p.select_option('#dropSite','2')
+        assert 'Use site 1' in p.inner_text('#pivotRead')
+        p.click('#manyCuts')
+        assert p.evaluate("""()=>{
+          const words=Array.from($('legalCode').options,k=>k.value);
+          if(words.length!==21)return false;
+          for(let k=1;k<64;k++)for(let w of words)for(let j=0;j<7;j++){
+            const m=[0,...k.toString(2).padStart(6,'0').split('').map(Number),0];
+            const a=pivotData(m,w,j);
+            if(a.length!==2||a[0][0]>=a[1][0]||!a.some(r=>r[2]))return false;
+            for(let [i,v,b] of a){
+              const x=Number(w[i+1])-Number(w[i]);
+              if(v!==(m[i]?2-x:2+x)||b!==(i!==j))return false;
+            }
+          }
+          return true;
+        }""")
+        assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
         assert not errors,errors
         p.close()
     browser.close()
-print('Root explorer passed at 375 and 1280 px, all 125 rotation triples, all 28 moving edges, six modular orbit tests 261 stable shapes, 32 laws and 400 exact error bounds.')
+print('Root explorer passed at 375 and 1280 px, all 125 rotation triples, all 28 moving edges, six modular orbit tests, 261 stable shapes, 32 laws, 400 exact error bounds, 256 bracket masks and 9261 pivot tests.')

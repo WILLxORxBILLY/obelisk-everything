@@ -3,7 +3,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f3ec;color:#15343e;font:16px/1.5 system-ui}main{margin:auto;max-width:1060px;padding:30px 16px}header{border-top:4px solid #006961;padding:18px 0 12px}small{letter-spacing:2px;font-weight:700;color:#006961}h1,h2{line-height:1.1;font-family:Georgia,serif;margin:.5em 0;font-weight:500}h1{font-size:clamp(36px,6vw,60px)}h2{font-size:30px}article{padding:22px;background:white;border:1px solid #d5d9d5;border-radius:8px}section{display:grid;grid-template-columns:1fr 1fr;gap:18px}p{max-width:70ch}label{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:9px 0}select,button{font:inherit;background:#ecf7f4;color:#005950;border:1px solid #8bbab4;padding:6px 12px;border-radius:5px;cursor:pointer}button[aria-pressed=true]{background:#006961;color:white}button{margin:3px 2px}select:focus-visible,button:focus-visible{outline:3px solid #a3391b}svg{display:block;width:100%}svg text{font:600 16px system-ui;fill:#15343e;text-anchor:middle}.read{background:#f4f6f6;font:16px/1.7 ui-monospace,monospace;padding:12px;border-left:3px solid #006961}b{color:#923719}table{border-collapse:collapse;width:100%;text-align:center}th,td{border-bottom:1px solid #ddd;padding:5px}th{font-size:14px}a{color:#006961}@media(max-width:780px){section{grid-template-columns:1fr}article{padding:15px}}
 </style><main><header><small>OBELISK &nbsp; / &nbsp; GEOMETRY</small>
-<h1>Fifth roots, one edge at a time</h1><p>Explore the boundary calculation in Q, the obstruction in R and period jets in S and T, and the five local comparisons in U. All arithmetic runs locally.</p></header>
+<h1>Fifth roots, one edge at a time</h1><p>Explore the boundary calculation in Q, the obstruction in R and period jets in S and T, the five comparisons in U, the path test in V and the two pivots in W. All arithmetic runs locally.</p></header>
 <section><article><small>01 &nbsp; NAMED ROTATIONS</small><h2>Which pair sees the parent?</h2>
 <p>The outer cluster has no uncovered leaf. Each pair in a single child sees the sum of two rotations. A pair across the children sees the parent alone.</p>
 <svg viewBox="0 0 400 200" role="img" aria-label="Parent cluster 1234 has two children 12 and 34. The bridge between 2 and 3 reads only the parent. Leaf 5 is outside.">
@@ -61,6 +61,33 @@
 <svg role="img" id="deltaGraph" viewBox="0 0 410 238" aria-label="Least possible normalized residual at fixed ratio, approaching zero at one and vanishing at two"></svg>
 <div id="deltaValue" class="read" aria-live="polite"></div>
 <p>The curve minimizes the largest of the five absolute errors. A small error can also mean two nearly coincident exponents. The open circle at one marks an excluded case.</p>
+</div></section></article>
+<article id="bracket" style="margin-top:18px"><small>06 &nbsp; WHEN DO ALL ORDERS AGREE?</small>
+<h2>One run of vacua, two failed comparisons</h2>
+<p>Toggle a label in the chain. A 1 denotes vacuum. An orange edge joins two consecutive vacua. Each interior label compares the edges on its left and right.</p>
+<section><div>
+<svg viewBox="0 0 400 148" id="runPlot" role="img" aria-label="Eight labels, seven edge products and six signed differences"></svg>
+<div id="bitKeys" style="display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:2px"></div>
+<p><button id="legalWord">Legal path</button><button id="runWord">One run</button><button id="falsePass">All vacuum</button></p>
+<p>Only the six inner labels vary on the native fixture. Changing an endpoint here tests the role of the boundary assumption.</p>
+</div><div>
+<p class="read" id="runStatus" aria-live="polite"></p>
+<table><thead><tr><th>Reading</th><th>Value</th></tr></thead><tbody id="edgeRead"></tbody></table>
+<p id="whyRun"></p>
+</div></section></article>
+<article id="pivots" style="margin-top:18px"><small>07 &nbsp; ONE EQUATION CAN BE OMITTED</small>
+<h2>Which pivot survives?</h2>
+<section><div>
+<p>Change the six exponents of a monomial. The outside cuts stay at zero. Each segment represents one moving equation.</p>
+<svg viewBox="0 0 400 214" id="pivotPlot" role="img"></svg>
+<div id="cutKeys" style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px"></div>
+<p><button id="oneCut">One cut</button><button id="manyCuts">Several cuts</button><button id="seedCut">Constant</button></p>
+</div><div>
+<label>Omit site <select id="dropSite"></select></label>
+<label>Legal channel <select id="legalCode"></select></label>
+<div class="read" id="pivotRead" aria-live="polite"></div>
+<table><thead><tr><th>Witness</th><th>Site</th><th>Diagonal</th><th>Use</th></tr></thead><tbody id="witness"></tbody></table>
+<p>At positive order, the first rise and last fall always have positive diagonals. One missing equation leaves at least one witness. The bracket guarantees consistency with all other equations.</p>
 </div></section></article>
 <footer><p><a href="nine.pdf">Read the proof</a> &nbsp;·&nbsp; <a href="nine.html">Explore the nine-strand test</a></p></footer></main>
 <script>
@@ -222,4 +249,78 @@ function showBound(){
  return [p/g,q/g];
 }
 $('ratio').oninput=showBound;showBound();
+let pathCode=56;
+function renderPath(code){
+ pathCode=code;
+ const bits=Array.from({length:8},(_,i)=>(code>>(7-i))&1);
+ const e=bits.slice(1).map((v,i)=>bits[i]*v),j=e.slice(1).map((v,i)=>e[i]-v);
+ const legal=!e.some(Boolean),pass=!j.some(Boolean),active=!(bits[0]||bits[7]);
+ const ink='#15343e',sea='#006961',rust='#a3391b',x=i=>25+50*i;
+ let svg='<text x="200" y="16">Adjacent products</text>';
+ e.forEach((v,i)=>{
+   svg+='<path stroke="'+(v?rust:'#9db2ae')+'" stroke-width="'+(v?6:2)+'" d="M'+x(i)+' 65h50"/><text x="'+(x(i)+25)+'" y="48">'+v+'</text>';
+ });
+ bits.forEach((v,i)=>{
+   svg+='<circle cx="'+x(i)+'" cy="65" r="15" fill="'+(v?sea:'white')+'" stroke="'+sea+'" stroke-width="2"/><text x="'+x(i)+'" y="71" style="fill:'+(v?'white':ink)+'">'+v+'</text>';
+   const key=$('bitKeys').children[i];
+   key.textContent=v;key.setAttribute('aria-pressed',String(Boolean(v)));
+ });
+ j.forEach((v,i)=>svg+='<text x="'+x(i+1)+'" y="106" style="fill:'+(v?rust:ink)+'">'+(v>0?'+1':v<0?'−1':'0')+'</text>');
+ $('runPlot').innerHTML=svg+'<text x="200" y="140">Left minus right</text>';
+ $('runPlot').setAttribute('aria-label','Bits '+bits.join(' ')+'. Edges '+e.join(' ')+'. Jumps '+j.join(' '));
+ const status=$('runStatus');
+ status.textContent=pass?(legal?'All orders agree.':'False pass for fusion. All edge products are one.'):'Conflict at '+j.filter(Boolean).length+' of six comparisons.';
+ status.style.borderLeftColor=legal?sea:rust;
+ $('edgeRead').innerHTML=[['Both ends active',active?'Yes':'No'],['Separated labels',legal?'Yes':'No'],['Normalized bracket',pass?'Holds':'Fails'],['Minimum first-order error',pass?'0':'2/25']].map(w=>'<tr><td>'+w[0]+'</td><td>'+w[1]+'</td></tr>').join('');
+ $('whyRun').textContent=pass?(legal?(active?'This is one of the 21 nine-point paths. Its unique series converges for maximum ratio below 1/73.':'The normalized recurrence is consistent. The endpoints differ from the active-output calculation.'):'The normalized test sees differences only. All vacuum has no differences, but violates the fusion rule. Fixing the first label to zero removes this exception.'):(active?'The six signed differences sum to zero. Omit any two tests and a run from the first omitted position to the second escapes detection.':'With altered endpoints, even a single failed comparison is possible.');
+ return [e,j,pass,legal];
+}
+for(let i=0;i<8;i++){
+ const key=document.createElement('button'); key.style.padding='6px 0';
+ key.setAttribute('aria-label','Vacuum at position '+i);
+ key.onclick=()=>renderPath(pathCode^(128>>i));
+ $('bitKeys').appendChild(key);
+}
+$('legalWord').onclick=()=>renderPath(84);$('runWord').onclick=()=>renderPath(56);
+$('falsePass').onclick=()=>renderPath(255);renderPath(pathCode);
+function pivotData(m,word,omit){
+ const first=m.findIndex(a=>a>0)-1,last=m.findLastIndex(a=>a>0);
+ if(last<0)return [];
+ return [first,last].map(i=>{
+   const u=m[i+1]-m[i],e=1+Number(word[i+1])-Number(word[i]);
+   return [i,u*(5*u+2*e-3)/2-m[i],i!==omit];
+ });
+}
+function showCuts(data){
+ const keys=Array.from($('cutKeys').children);
+ if(data)keys.forEach((k,i)=>k.value=data[i]);
+ const m=[0,...keys.map(k=>Number(k.value)),0],omit=val('dropSite');
+ const w=pivotData(m,$('legalCode').value,omit);
+ const x=i=>25+50*i,y=i=>164-31*m[i];
+ let pic='';
+ for(let j=0;j<5;j++)pic+='<path stroke="#ced8d4" d="M25 '+(164-j*31)+'h350"/>';
+ for(let i=0;i<7;i++){
+   const col=i===omit?'#a3391b':w.some(a=>a[0]===i)?'#006961':'#82999a';
+   pic+='<line x1="'+x(i)+'" y1="'+y(i)+'" x2="'+x(i+1)+'" y2="'+y(i+1)+'" stroke="'+col+'" stroke-width="4" '+(i===omit?'stroke-dasharray="6 4"':'')+'/><text x="'+(x(i)+25)+'" y="199" style="fill:'+col+'">'+(i===omit?'×':i)+'</text>';
+ }
+ m.forEach((a,i)=>pic+='<circle cx="'+x(i)+'" cy="'+y(i)+'" r="5" fill="#15343e"/><text x="'+x(i)+'" y="'+(y(i)-13)+'">'+a+'</text>');
+ $('pivotPlot').innerHTML=pic;
+ $('pivotPlot').setAttribute('aria-label','Cuts '+m.join(' ')+'. Site '+omit+' omitted.');
+ $('witness').innerHTML=w.map(([i,v,k],j)=>'<tr><td>'+(j?'Last fall':'First rise')+'</td><td>'+i+'</td><td>'+v+'</td><td>'+(k?'Keep':'Omit')+'</td></tr>').join('');
+ $('pivotRead').textContent=w.length?'Degree '+m.reduce((a,b)=>a+b)+'. Use site '+w.find(a=>a[2])[0]+' to determine this coefficient.':'Degree zero. No pivot. Set the constant to one.';
+}
+opts('dropSite',0,6);$('dropSite').value=1;
+for(let k=0;k<64;k++){
+ const word='0'+k.toString(2).padStart(6,'0')+'0';
+ if(!word.includes('11'))$('legalCode').add(new Option(word,word));
+}
+for(let i=1;i<=6;i++){
+ const k=document.createElement('select');k.id='expo'+i;k.style.cssText='min-width:0;padding:5px 0';
+ k.setAttribute('aria-label','Exponent '+i);$('cutKeys').appendChild(k);opts(k.id,0,4);
+}
+$('pivots').onchange=()=>showCuts();
+$('oneCut').onclick=()=>showCuts([0,1,0,0,0,0]);
+$('seedCut').onclick=()=>showCuts([0,0,0,0,0,0]);
+$('manyCuts').onclick=()=>showCuts([0,2,1,3,1,0]);
+$('manyCuts').onclick();
 </script></html>
