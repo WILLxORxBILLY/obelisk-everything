@@ -1,0 +1,5 @@
+model Clash { case 2 }
+read transcript = [0,0]
+read sameChart = [1,0]
+refute covers([transcript],sameChart)
+prove force(transcript,0,sameChart,"free")

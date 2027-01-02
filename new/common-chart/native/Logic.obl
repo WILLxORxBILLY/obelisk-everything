@@ -1,0 +1,24 @@
+model Logic { case 32 }
+read va = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read vb = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+read vc = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read vd = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read ve = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read nil = other(va,va)
+read g = change(va,vb)
+read h = change(vc,other(vb,vd))
+read leftarg = other(g,other(va,ve))
+read rightarg = other(h,other(other(vb,vc),other(vd,ve)))
+read bad = other(change(leftarg,rightarg),other(vb,ve))
+read s = other(vb,vd)
+read j = change(va,s)
+read k = change(vc,vd)
+read q = other(other(vb,vc),other(j,k))
+read l = other(other(va,s),j)
+read r = other(other(vc,vd),k)
+read u = other(other(l,r),change(l,r))
+read alarm = other(q,change(other(vb,ve),other(q,u)))
+read expectedbad = [0, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 1, 1, 1, 0, 0, 1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0]
+prove force(nil,0,other(bad,expectedbad),0)
+read expectedalarm = [0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+prove force(nil,0,other(alarm,expectedalarm),0)
