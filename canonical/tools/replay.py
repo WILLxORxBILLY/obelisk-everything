@@ -106,7 +106,7 @@ def concordance():
                 data = result(path)
                 n = len(data['judgments'])
                 totals[0] += n
-                if path.name.startswith(('CoreXX','core36-','core37-')):
+                if path.name.startswith(('CoreXX','core36-','core37-','core38-')):
                     totals[1] += invert(path,data)
                 print(path.name,n,'accepted')
                 continue
@@ -126,7 +126,7 @@ def concordance():
                         totals[2] += n
                         print('  block',i+1,n,'accepted')
     print('Whole-file judgments, reversed and rejected, separate-block judgments:',totals)
-    require(totals==[3810,446,314],totals)
+    require(totals==[3834,470,314],totals)
     sp.run(['python3','-I',CORE/'core25-replay.py'],check=True)
 
 

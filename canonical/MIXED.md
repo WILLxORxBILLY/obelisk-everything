@@ -21,3 +21,13 @@ Use the full reachable pair of 119-dimensional binary spaces in XXIX. Each resid
 The sixteen invocations for eight separately cleaned logical calls remain a valid construction. The task of implementing a reusable clean oracle is different from identifying the residual. A calibrated phase removes the independent Fourier variables in step 2 and permits the eight-call result. A global phase shared by all x is insufficient for this lower bound. A nominal repeat need not implement the adjoint. A changing residual invalidates the upper bound.
 
 [The replay](tools/acquisition.py) tests the rank obstruction for every alternating constraint in dimensions three and four, checks the counting inequality through sixteen, recomputes the actual menu and deletion witnesses, and verifies the two archived control programs. These tests support the written proof. They do not simulate an arbitrary quantum algorithm or certify a physical phase reference.
+
+## A hyperplane suffices in both regimes
+
+[Core XXXVIII](registry/THEOREMS.md#c38) realizes D = ker(63·x) by three independent placement changes. Assume that every linear combination inside D can be prepared. Its eight-query result uses clean phases. With the nuisance phases above **exactly fourteen** settings still suffice and are necessary. Restricting inputs cannot evade the lower bound. For the matching upper bound use the decimal low vectors
+
+    3  5  9  17  33  64  128  512  1024  2048  4096  8192  16384  32768
+
+They form a basis of the common kernel of 63 and 256 under ordinary binary dot product. In each chart the only possible nonzero alternating difference vanishing on that subspace is 63∧256. Its contraction with the inverse comparison form is one, so it violates the residual constraint. Thus no indistinguishable nonzero difference remains. Deleting any setting loses two bits per chart. [The rank test](tools/installation.py) selects the second covector from the actual inverse forms and verifies all 28 deletions.
+
+In fact the argument works for **any** hyperplane. Given a nonzero defining covector z, the two conditions pairing a new covector y to one with z in the two inverse forms are nonzero linear equations. If identical they are consistent. Otherwise the two functionals have rank two and again admit a solution. Alternation excludes y in the span of z. The annihilator of z and y gives the same construction. This price assumes synthesizable linear combinations. The fourteen vectors above are not asserted to be individually charged catalogue entries. Their number cannot be multiplied by a standalone rotation tariff to infer installation cost.
