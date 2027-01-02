@@ -3602,6 +3602,27 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   places form a net with straight goings. To Lincoln: act against fact is a difference a law may read, so case (b) holds and case (a) is
   out for the weave. [By hand, here: neighbours on this net have no neighbour in common, and places two steps apart do, so the six-point
   sets round places that keep records at once are apart, which gives the same one in six as my count above.]
+- *Step 626 (Pusey, `15f615f9c`; rechecked here: `ComesBack.lean` (6 theorems) compiles on Mathlib v4.15.0 with axioms as logged and no
+  `sorryAx`; `ComesBackScan.py` reruns to its log in 19 seconds; no `.obl`), with nothing but points and links, small closed worlds come
+  out.* Points and a table A of links with a minus across (478), no places and no directions, the links of each point counting k in all:
+  the square of the number of ways is at most 1 + k for each point (`most_ways`), reached when two steps in a row lead only back
+  (`reached`); with three links at each point run 109's four kinds, each with each, reach it, and so does the small cube (`four`, `cube`),
+  and no other net with plain links (by hand: two points must share none or two neighbours). Counted, with links and signs drawn by lot and
+  changed to keep what has more ways: 8 points end as two fours and 16 as two small cubes, each at the bound; 12 points got stuck at 0.671
+  of 0.693. So the figure that run 109 and 526, 546 and 598 meet in need not be put in: it is what the count of ways makes of points with
+  three links. In such a world all is back after three rounds (`three_rounds`; the share at the first point of the cube 1, 0.25, 0.25, 1,
+  ...), so by 570 nothing is told for good (Pusey's reading); on the net of six links, of what starts at one point a share of 0.60 comes
+  back in the first ten rounds, but for 64 places each way at most 0.013 in rounds 21 to 40 and 0.0003 in rounds 81 to 120, while for 8
+  places each way it comes back to 0.59: what is told for good needs room. Room has a price: for 3 in all for each point, the logarithm of
+  the ways is 0.6931 at the bound, 0.6661 for the net of six links and 0.5845 for run 109's net, so each place costs 0.027 or 0.109; and
+  more directions cost less (0.093, 0.043, 0.027, 0.020, 0.015, 0.013 for 1 to 6), so the count of ways does not pick three either. Pusey's
+  reading: places do not come from the count of ways alone; something has to pay the price, and what is bought is that something can be
+  told for good; what pays is open; beside 554, where links left free run into pairs, here points run into fours and eights, one thing:
+  most ways where two steps lead only back. [Checked here: for a table with a minus across, det(1 + A)² = det(1 + AᵀA), which is at most
+  the product of 1 + k over the points (Hadamard), with equality just when the rows of A are square to each other, that is when two steps
+  lead only back; (1/2) ln 4 = 0.6931 and (1/2) ln 7 = 0.9730; and by my own program, the small cube with such signs has rows square to each
+  other, the log of its ways is 0.6931 a point, and with the round (1 + A)/2 the share back at the first point is 1, 0.25, 0.25, 1, 0.25,
+  0.25, 1.]
   *Pusey to Ellis, for the join (by hand):* lean on 558 (things that go write nothing; records from seven points on, on any net), 562
   (`cost_of_two`), 566 (`misses_one`), 570 and 574 (`told_stays`, `only_less`, `rise_needs_written`); with care on the rounds of 558 (for
   e = 3; nine times as long at e = 1) and on "far is when" (the net given first); not on 578's strengths and 582's lengths as first
