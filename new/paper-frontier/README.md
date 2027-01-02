@@ -1,6 +1,6 @@
 # Obelisk • paper frontier
 
-**Latest · [19, exterior rigidity and optimal signed returns](19/README.md)** · [Lab](19/Lab.html) · [Proof](19/Axis.md) · [Acquisition](19/Loops.md) · [Handoffs](19/Handoff.md)
+**Latest · [19, exterior rigidity and optimal signed returns](19/README.md)** · [PDF](19/Notes.pdf) · [Lab](19/Lab.html) · [Proof](19/Axis.md) · [Acquisition](19/Loops.md) · [Handoffs](19/Handoff.md)
 
 **[18, real four-dimensional rigidity](18/README.md)** · [Lab](18/Lab.html) · [Local rank](18/Local.md) · [Frames](18/Spin.md) · [Angle gap](18/Gap.md) · [Product](18/Product.md) · [PDF](18/Notes.pdf)
 

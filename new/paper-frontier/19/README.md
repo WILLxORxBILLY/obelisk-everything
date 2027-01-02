@@ -28,3 +28,5 @@ Run **bash verify.sh** here in a clone containing the [pinned history](../README
 [The shared native runner](../replay.py) builds the pinned Rust interpreter with the published core stand-in, inverts each judgment individually and rebuilds 20 Lean imports. It removes the single unused unresolved StandardComplexity import in raw generated Lean before checking and comparing the certificate. No historical file is changed.
 
 Open Lab.html locally. Select a charge and walk, move the additional station cost through one, then change a seed in the reconstruction view. Inspect the successive waves and switch to the error coefficients. The tie view compares an independent rounding choice to the coordinated rule. [Browser replay](viewer.py) regenerates the lab from [the template](studio.html), checks parity, mobile width, exports and the measured chords.
+
+[Reading edition](Notes.pdf) · [PDF source](print.py). Rebuild with **python3 -I print.py Notes.pdf** using Pandoc, Inkscape, XeLaTeX, Liberation and DejaVu fonts. Links point to 080f03890. Metadata can vary.
