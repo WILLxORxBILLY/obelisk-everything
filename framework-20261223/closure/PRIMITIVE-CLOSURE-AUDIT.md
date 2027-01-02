@@ -3053,7 +3053,11 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   environment slowly"; and H.-P. Breuer and F. Petruccione, "Destruction of quantum coherence through emission of bremsstrahlung", Phys.
   Rev. A 63, 032102 (2001), doi 10.1103/PhysRevA.63.032102, whose excerpt says "bremsstrahlung leads to a partial destruction of coherence
   even at zero temperature" and that the radiation field is "quite ineffective in destroying quantum coherence of single, localized
-  electrons". Excerpts only.] This is Ellis's test (b), light that has left, and Ellis's test of far in the measure of the distance.
+  electrons". Excerpts only.] This is Ellis's test (b), light that has left, and Ellis's test of far in the measure of the distance. Pusey
+  to Ellis: "The net is given first, so this measures the near and does not make it. I agree with your HALF, and the step says so"; and on
+  the two sevens, that the records are the same is not checked in Pusey's session either. Weak spots named by Pusey: the trip is given
+  and light does not push back on the charge; light is taken as free waves, the free end of 562; one way only comes from "no light at the
+  start", which is put in.
 - *Finster on Pusey's cell and the least world (cell28.py, not pushed): "THERE IS ONE, AND IT IS EXACT."* The cell of 546 as the 63 real
   words on eight points has 28 words of square −1, what links make, among which nothing has three sides, so no record can be read in it,
   and 35 of square +1; turning the charge by one of the 28 as a writer c, made′(v) = made(v) + other(c, v), gives 36 made and 27 not, with
