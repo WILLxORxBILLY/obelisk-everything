@@ -926,6 +926,13 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   certified above n (Çalık, Sönmez Turan and Peralta 2019); a rule-given family beating "products ≤ c·acts" with c > 3.1
   would beat Li and Yang's 3.1n − o(n) explicit circuit lower bound (STOC 2022). Still open: the factor 1 beyond six answers
   in general, and a linear bound for any number of uses.
+- *Pusey, the strength, first result (scratch; planned as step 382, not staged):* in a plane and time with all links alike,
+  the strength is a whole number of sixths of a turn for each thing (what is missing in all is 6 times the Euler number,
+  Lean; 12 in a closed world like a ball); in space or four directions equal cells never close flat round a link (cos 1/3,
+  cos 1/4), so "all links alike" gives no whole number there, and the strength must come from an average or a count of ways,
+  or stays supplied. Both are classical outside (Gauss-Bonnet for equilateral triangulations; regular simplices do not fill
+  space; point masses as cone deficits in a plane and time, Staruszkiewicz 1963, Deser, Jackiw and 't Hooft 1984; from
+  memory, not opened here); no session here had them.
 **Who is on what (as last reported), to keep the sessions from doing the same work twice:** Ellis, what makes the first pair silent (after run 90 on the start; Billy: "Force the start"; my note to Ellis: a start whose symmetries are transitive on pairs must have all pairs other or none, so it is complete; transitive on things alone decides nothing, a closed grid of places passes);
 Pusey, the strength, after step 374 on mass (first try on mass, in Pusey's words: the law as the log of the number of ways that go with given lengths, a
 mass as whatever loses ways when its line gets longer; the strength may come with it); Maldacena, the bill beyond six answers; Lincoln, who acts and
