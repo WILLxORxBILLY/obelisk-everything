@@ -5431,3 +5431,93 @@ Six supplied ports with three specified turns and the mask encoding of the finit
 The target and response cover each other. The mask record fails reuse. A compilation with eight classes succeeds and seven fails. This finite obstruction does not construct a period map.
 
 Depends on [J14](#j14), [F22](#f22).
+
+## R35
+
+**observer-rigidity** · reported · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/b38bbf4b5e0810a244b0318f0fef177d733b35aa/new/observer-composition/endure/Rigidity.md) · Exact theorem and positive history
+
+Original E or U, one value per encountered grade. A competing interpretation in any binary alternating space must satisfy delivered turn triples. Allow constant interpretations and degeneracy.
+
+The minimum history forcing constancy or a linear isometric embedding has 35 invocations, attainable by 14 changes and 21 stationary calls. With changes alone the minimum counts 35 distinct positive triples, attainable by 70 calls. Stationary occurrences must actually be supplied.
+
+Depends on [N22](#n22), [R23](#r23), [C89](#c89).
+
+## R36
+
+**unknown-receiver** · reported · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/b38bbf4b5e0810a244b0318f0fef177d733b35aa/new/observer-composition/endure/Quotients.md) · Positive operation and stationary equations
+
+All positive equations on the original E charged support. A single deterministic partial operation on image symbols must fit each delivered triple. No receiver linearity is assumed.
+
+Compatible identifications are equality modulo a binary subspace on the support. To force injectivity or constancy needs eight additional silent equations, or six with visible changes required on every hit. The receiver assumptions differ from R35.
+
+Depends on [R35](#r35), [N25](#n25).
+
+## R37
+
+**silent-alias** · lean-replay · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/b38bbf4b5e0810a244b0318f0fef177d733b35aa/new/observer-composition/endure/formal/Endure.lean) · Endure54.silent_alias and lines_bound
+
+One stationary and one positive input pair have the same two images. The positive image operation adds with left cancellation at zero as specified.
+
+The actor image must vanish. The arithmetic bound follows from the given generator and direction inequalities. This checks local steps in the rigidity argument.
+
+Depends on [R36](#r36).
+
+## R38
+
+**unordered-exchange** · lean-replay · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/b38bbf4b5e0810a244b0318f0fef177d733b35aa/new/observer-composition/endure/orbit/Unordered.lean) · Unordered54.both, right, left and same_answer
+
+Three binary mask generators, initial list 1,2,4, specified alternating tables and positive calls in consecutive reversed pairs.
+
+The three listed sequences reach 1,3,4 for parameter pairs (1,1), (0,1), (1,0). Equal records with a shared decoder must return equal answers.
+
+Depends on [R35](#r35).
+
+## N33
+
+**unmatched-letter** · reported · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/19ab8cc41297a5f9447aee1e7796eae5e630b2e0/new/vacuum-continuum/descent/UNMATCHED.md) · J8 theorem and rigidity at equality
+
+Eight named letters, deterministic right appends with no midpoint signal. On doubled words whose half has zero, one or two unmatched names, answer whether any is unmatched.
+
+The reported minima are 32 states for the promise alone and 512 with rejection of nonclosed inputs. Both minima have 512 word transformations and force the odd square rule on the whole machine. Full prepend access distinguishes the two contracts.
+
+Depends on [N24](#n24), [N25](#n25), [N26](#n26).
+
+## N34
+
+**echo-packing** · lean-replay · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/19ab8cc41297a5f9447aee1e7796eae5e630b2e0/new/vacuum-continuum/descent/Echo.lean) · Echo.packing and sharpJ8
+
+Natural r,m,s with 9 times 2^r at most 256, 256m at most s times 2^r, m≥2, s≤32.
+
+The inequalities force s=32, 2^r=16 and m=2. Obtaining the orbit and packing inequalities from the machine is a separate step.
+
+Depends on [N33](#n33).
+
+## U26
+
+**temporal-probes** · finite-acquisition · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/19ab8cc41297a5f9447aee1e7796eae5e630b2e0/new/vacuum-continuum/descent/PROBES.md) · Fixed and adaptive bounds and tools/temporal_probes.py
+
+Four adjacent unequal-bit swaps from mask 85 back to 85. The signal and each probe range over the same returns. Observe the parity of the three intermediate XOR charges.
+
+The 109 signals require exactly eight nonadaptive questions or seven adaptive answers in the worst case. An independent search rejects all seven-column subsets and constructs a depth-seven decision tree. This prices replies, excluding implementation costs.
+
+Depends on [N27](#n27), [F22](#f22).
+
+## U27
+
+**native-temporal-columns** · finite-rust · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/19ab8cc41297a5f9447aee1e7796eae5e630b2e0/new/vacuum-continuum/descent/data/Returns.obl) · Returns.obl, native coverage and deletion tests
+
+Supplied signed words for the fixed eight probes on the encoded returns.
+
+Seven index-bit cover requests pass and all eight single-deletion counterexamples hold. These checks alone do not rule out another seven-column menu.
+
+Depends on [U26](#u26), [N33](#n33).
+
+## U28
+
+**cancelled-history** · finite-rust · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/19ab8cc41297a5f9447aee1e7796eae5e630b2e0/new/vacuum-continuum/descent/data/Lost.obl) · Lost.obl, two opposing requests
+
+Use the displayed pooled record and fine target. Submit a refutation and then an intentional false assertion of coverage.
+
+Rows 0 and 1 collide. The refutation is satisfied and the assertion fails on the same record. This explains the deliberate disagreement in the recent native ledger.
+
+Depends on [N27](#n27), [U27](#u27).

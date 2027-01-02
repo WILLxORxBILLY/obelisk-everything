@@ -330,3 +330,19 @@ done
 ```
 
 The eight-port frontier has one pair, (14,9). The sixteen-port frontier has three. The matrix replay reports five declarations with at most propext, Classical.choice and Quot.sound. The four E/U native panels have independent entries in the [recent native ledger](registry/current/native.json). See [J08](registry/THEOREMS.md#j08) for the distinct controller assumptions.
+
+### Four-hit return experiment and Observer 54
+
+Run `python3 -I canonical/tools/temporal_probes.py` in the sparse checkout. This derives the paths, complete response table, fixed lower bound and adaptive policy without loading a supplied tree. For the unchanged local lemmas use Lean 4.36.0 and the following Git objects.
+
+```sh
+set -e
+work=$(mktemp -d)
+observer=b38bbf4b5e0810a244b0318f0fef177d733b35aa:new/observer-composition/endure
+git show "$observer/formal/Endure.lean" > "$work/Endure.lean"
+git show "$observer/orbit/Unordered.lean" > "$work/Unordered.lean"
+git show 19ab8cc41297a5f9447aee1e7796eae5e630b2e0:new/vacuum-continuum/descent/Echo.lean > "$work/Echo.lean"
+for file in Endure Unordered Echo; do lean "$work/$file.lean"; done
+```
+
+The three files print 14, four and twelve axiom reports. Their lists use at most propext, Classical.choice and Quot.sound. [R35](registry/THEOREMS.md#r35), [R36](registry/THEOREMS.md#r36) and [N33](registry/THEOREMS.md#n33) retain separate paper arguments. The 23 native paths in those two updates contain 22 new distinct inputs. Across 4,396 requests the single unsatisfied assertion is the [deliberate collision control](registry/THEOREMS.md#u28).
