@@ -1,3 +1,9 @@
+# Report 48 · When an encounter supplies its own reference
+
+[Theorem](../REPORT-48.md) · [Proof edition](Obelisk-48.pdf) · [Acquisition lab](../attachment/index.html) · [Graph-only lab](../attachment/anonymous/index.html) · [Replayed ZIP](obelisk-attached-5c32ef6c.zip) · [Receipt](Receipt-5c32ef6c.md)
+
+Extract the ZIP with hidden files. Run **bash REPLAY.sh** in the extracted root. The [log](offline-5c32ef6c.log) records a fresh build and offline replay. The [atlas](../attachment/ATLAS.md) separates exact finite results and supplied access. The [print script](Edition-5c32ef6c.py) builds the combined PDF separately.
+
 # Report 47 · A nonreal comparison from the eight
 
 [Main theorem](../REPORT-47.md) · [Orientation proof](../relative/Continuity.md) · [Exact 17/19 tradeoff](Proof-32e6b3d1.md) · [Print edition](Obelisk-47.pdf) · [Interactive geometry](../relative/index.html) · [64 histories](../relative/seam.html) · [Source receipt](Receipt-32e6b3d1.md)
