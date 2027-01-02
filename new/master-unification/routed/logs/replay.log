@@ -1,0 +1,44 @@
+3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ] 2.3.5 1.14.0
+v24.22.3
+git version 2.56.1
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
++ lean -DwarningAsError=true Logged.lean
++ diff logs/lean.log -
++ python3 discover.py /workspace/scratch/n-build /tmp/tmp.GuQ0PvBSGo/gen
++ diff logs/discovery.log -
++ python3 transport.py /tmp/tmp.GuQ0PvBSGo/gen
++ diff logs/transport.log -
++ diff -r generated /tmp/tmp.GuQ0PvBSGo/gen
++ cd native
++ lean -DwarningAsError=true Route.lean
++ diff lean.log -
++ python3 -IB route.py /workspace/scratch/n-build /tmp/tmp.GuQ0PvBSGo
++ diff replay.log -
++ cmp Route.obl /tmp/tmp.GuQ0PvBSGo/Route.obl
++ cd branches
++ python3 ledger.py --check
+Head comparisons 52 changed 5 commits 18 changed paths across commits 92
+17 nodes and 17 edges
++ bash closing.sh
++ diff closing.log -
++ python3 audit.py /workspace/scratch/n-build/obelisk-lang
++ diff audit.log -
++ lean -DwarningAsError=true Record.lean
++ diff Record.log -
++ cd late
++ python3 check.py /workspace/scratch/n-build/obelisk-lang
++ diff test.log -
++ diff sharp.log -
++ python3 spectrum.py
++ cd december
++ bash lean.sh
++ diff lean.log -
++ python3 loss.py /workspace/scratch/n-build/obelisk-lang
++ diff loss.log -
++ python3 scanner.py
++ diff scanner.log -
++ test 1 = 1
++ python3 census.py
++ diff census.log -
++ set +x
+PASS • Master II mathematics, native positives and negatives, branches, December and Lean

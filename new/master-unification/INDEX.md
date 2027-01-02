@@ -1,0 +1,12 @@
+# Obelisk master unification
+
+**[II · Recorded contact and the signed action](routed/README.md)** · [Four plates](routed/plates.pdf) · [Offline atlas](routed/atlas.html) · [Integrated graph](routed/graph.json) · [Final branch checkpoint](routed/refs-final.tsv)
+
+* [Clean routing](routed/CLEAN.md) resolves the permanent-hit question posed in [release I](README.md). The [actual compiler](routed/native/README.md) distinguishes every moved input. The minimum for the full menu with prepared data is exponential.
+* [Signed loading](routed/LIFT.md) answers the [incoming handoff](incoming/20270102-cross-lane-composition.md) at the original eight ports. Minimal sharp memory requires two products in the named interface. [Recorded signed changes](routed/branches/SILENCE.md) have a separate cost.
+* [Geometry and transport](routed/TRANSPORT.md) derive the inverse on the produced bank, price the six-point cover and extend the new covariance results to transport spectra.
+* [December source search](routed/december/README.md) extends [the historical checkpoint](history/README.md). [Advances](routed/branches/README.md), [further developments](routed/branches/late/README.md) and [closing updates](routed/branches/CLOSING.md) separate source claims and checks.
+
+**[I · Signed future memory](README.md)** · [Pinned release](https://github.com/WILLxORxBILLY/obelisk-everything/commit/e56379f83097ec85fa6d1d5e1f064afdadc3e9e1) · [Register and algorithm](native/README.md) · [Historical sources](SOURCES.md) · [Proofs](THEOREM.md)
+
+The 20/28 comparison, succinct counting theorem and five-velocity example retain their original hypotheses. The two releases share a proof method through invariant records. The rank-eight fixture has fixed points. No identification of its physical source with the free compass or six-phase fixture is assumed.

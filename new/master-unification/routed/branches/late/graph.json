@@ -1,0 +1,135 @@
+{
+ "nodes": [
+  {
+   "id": "late-register",
+   "title": "Selection depends on the state model",
+   "statement": "Under the stated start symmetries, no single ready act is fixed. After [1,2] the stabilizer is trivial and all 13 ready acts are fixed. Symmetry alone fixes no continuation bill.",
+   "status": "Argument read and seven native tests replayed",
+   "source": "https://github.com/WILLxORxBILLY/obelisk-everything/blob/c145f534e9464162d9fe1728abe3c0485a08703a/framework-20261223/no-names/README.md#L5-L20"
+  },
+  {
+   "id": "late-round",
+   "title": "Within-round observations",
+   "statement": "For mixing families the round-end shares approach equality. Under a fixed-depth cut-shape ranking with free order inside ties, any prescribed share vector can occur as a subsequential limit within rounds.",
+   "status": "Theorem 5 statement and proof plus Theorem 7 read, Mathlib project not rebuilt",
+   "source": "https://github.com/WILLxORxBILLY/obelisk-everything/blob/4812f4df96c74c7aa147b8f60a82d9960c593e92/deep-pass-20261222/visual-atlas/RESULTS.md#L221-L274"
+  },
+  {
+   "id": "late-ring",
+   "title": "Odd ring order sign",
+   "statement": "For the cycle of n pairwise-neighbour anticommuting hits, a nonzero even-weight initial hit vector gives two lawful orders up to commuting exchanges. The two products differ by (−1)^n.",
+   "status": "Theorem 12 and Proposition 13 read",
+   "source": "https://github.com/WILLxORxBILLY/obelisk-everything/blob/4812f4df96c74c7aa147b8f60a82d9960c593e92/deep-pass-20261222/visual-atlas/RESULTS.md#L327-L365"
+  },
+  {
+   "id": "late-projection",
+   "title": "Two class axes under saturation",
+   "statement": "When the k-site axis has exactly k projected wire directions modulo free readings, the n-product compressed calculation must satisfy ℓ ≤ 2(n−k). At k=ℓ=5 a seven-product alternative must instead have ranks 6 and 6.",
+   "status": "Written argument read, complete unrestricted lower bound open",
+   "source": "https://github.com/WILLxORxBILLY/obelisk-everything/blob/a7e2b928f8db846e4e3a10b7dbd3afedf550d9b0/new/fork-beal/after/fives26/saturated/README.md#L5-L54"
+  },
+  {
+   "id": "late-cut",
+   "title": "Four-key linear obstruction",
+   "statement": "On the 231 active keys, full delta rank is 53. Free pins lower the auxiliary feature minimum to 47. The idle-plus-pin span is one direction short, witnessed by keys 67,76,115,124.",
+   "status": "Raw ranks and parity recomputed, native 512 readouts replayed",
+   "source": "https://github.com/WILLxORxBILLY/obelisk-everything/blob/702ab9a4b6679660895520fb8dc9e8699cb82d89/new/discovery-free/WITNESS.md#L3-L11"
+  },
+  {
+   "id": "late-cost",
+   "title": "New circuit points",
+   "statement": "The revised controller uses 181 products and 989 XORs. The 179-product version needs 1,101 XORs in this implementation. Direct feature decoding has a different cost model.",
+   "status": "Source constructions and host timing reports, no rerun of optimizer or host benchmarks",
+   "source": "https://github.com/WILLxORxBILLY/obelisk-everything/blob/702ab9a4b6679660895520fb8dc9e8699cb82d89/new/discovery-free/README.md#L3-L17"
+  },
+  {
+   "id": "late-hidden",
+   "title": "Arithmetic condition on attainment",
+   "statement": "The hidden-return forecast study reduces finite rational classical and quantum attainment to membership of m in a class of uniformly exponentially decaying rational prefix sums along a fixed Fibonacci address. Actual membership is open.",
+   "status": "Statement, selected necessity and sufficiency arguments read, inherited extremal hypotheses unaudited",
+   "source": "https://github.com/WILLxORxBILLY/obelisk-everything/blob/292eeaa8f85c2ddddd39be7b4eb807572df905c1/new/hidden-return/26/EXTRACTION.md#L1-L38"
+  },
+  {
+   "id": "late-rigid",
+   "title": "Single covariant reference",
+   "statement": "At the historical rank-eight form, original-basis covariance of a single support pair per direction forces all 256 sectors, even allowing direction-independent affine shifts per actor.",
+   "status": "Proof read and linear singleton price checked",
+   "source": "https://github.com/WILLxORxBILLY/obelisk-everything/blob/bef1b7a27f7d4b98d89b624a8b63f7fe6eb1a231/new/joint-acquisition-frontier/AFFINE-REFERENCE-RIGIDITY-20270102.md#L3-L19"
+  },
+  {
+   "id": "late-relations",
+   "title": "Multiple covariant references",
+   "statement": "Translation-only support has undominated (pair count, sector count) choices (255,256), (3900,121), (7140,120) under the eight given covariance permutations.",
+   "status": "Independent orbit closure and all 225 feasible unions checked",
+   "source": "https://github.com/WILLxORxBILLY/obelisk-everything/blob/bef1b7a27f7d4b98d89b624a8b63f7fe6eb1a231/new/joint-acquisition-frontier/COVARIANT-RELATION-PARETO-20270102.md#L3-L36"
+  }
+ ],
+ "edges": [
+  {
+   "from": "advance-gram",
+   "to": "late-register",
+   "type": "unresolved",
+   "claim": "A compatible abstract action does not specify a productive equivariant selector."
+  },
+  {
+   "from": "late-register",
+   "to": "late-round",
+   "type": "resource",
+   "claim": "Fixing rounds still leaves the within-round observation order and clock to specify."
+  },
+  {
+   "from": "late-ring",
+   "to": "advance-event",
+   "type": "unresolved",
+   "claim": "An algebraic order sign does not by itself implement the signed transition with protected tags."
+  },
+  {
+   "from": "advance-bank",
+   "to": "late-projection",
+   "type": "resource",
+   "claim": "The projected lower bound rules out improvements under saturation of either axis only."
+  },
+  {
+   "from": "advance-controller",
+   "to": "late-cost",
+   "type": "construction",
+   "claim": "Retain circuit scope and revise the advertised XOR construction from 997 to 989."
+  },
+  {
+   "from": "advance-rank",
+   "to": "late-cut",
+   "type": "resource",
+   "claim": "The direct 47-feature quotient no longer requires the earlier product interface."
+  },
+  {
+   "from": "late-cut",
+   "to": "late-cost",
+   "type": "unresolved",
+   "claim": "Linear feature count cannot decide the minimum scalar product count."
+  },
+  {
+   "from": "advance-gram",
+   "to": "late-hidden",
+   "type": "unresolved",
+   "claim": "Finite pure history Gram feasibility does not establish rational stochastic or CPTP attainment for an infinite forecast language."
+  },
+  {
+   "from": "advance-cover",
+   "to": "late-rigid",
+   "type": "counterexample",
+   "claim": "The original eight covariances remove unconstrained sign selection at rank eight."
+  },
+  {
+   "from": "late-rigid",
+   "to": "late-relations",
+   "type": "resource",
+   "claim": "Let each direction retain multiple pairs, still requiring covariance of the entire relation."
+  },
+  {
+   "from": "late-relations",
+   "to": "advance-event",
+   "type": "unresolved",
+   "claim": "Translation-only support costs do not price the enlarged sharp covariance service or certify a safe leaked pair identity."
+  }
+ ]
+}

@@ -1,0 +1,144 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Obelisk II · The cost of a recorded act</title>
+<style>
+*{box-sizing:border-box}body{--ink:#112f34;--green:#006e66;--red:#a62f14;--line:#b8cdc5;color:var(--ink);background:#fafaf6;font:16px/1.5 system-ui,sans-serif;margin:0}main{max-width:1210px;margin:auto;padding:24px 4.5%}
+header,nav,.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+header{border-bottom:1px solid;padding-bottom:13px}header,small,h3{font:600 12px/1.5 monospace;letter-spacing:1.15px;text-transform:uppercase;color:var(--green)}
+header b{font-size:17px;letter-spacing:3px;color:var(--ink)}h1,h2,.price{font:normal 40px/1.12 Georgia,serif;letter-spacing:-.035em;margin:18px 0}
+h1{font-size:clamp(35px,6vw,65px)}h2{font-size:31px}h3{margin:14px 0 5px}p{margin:9px 0 15px;max-width:86ch}
+button,input,select{cursor:pointer;border:1px solid var(--line);font:inherit;padding:6px 10px;background:transparent;color:inherit;max-width:100%;border-radius:3px;accent-color:var(--green)}input{vertical-align:middle}button:hover{background:#e1ece7}
+nav{justify-content:start;border-bottom:1px solid;margin:25px 0 22px}nav button{border:none;border-bottom:3px solid transparent;border-radius:0;padding:12px 0}nav .on{border-color:var(--red);font-weight:600}
+.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:26px;align-items:start}.grid>*{min-width:0}
+.box{padding:15px;background:#eff4ec;border:1px solid var(--line)}.price,strong{color:var(--red)}.price{font-size:34px;margin:8px 0}.small,footer{font-size:14px;color:#476365}svg{display:block;width:100%;font:14px monospace;fill:var(--ink)}
+a{color:var(--green)}.break{border-top:1px solid var(--line);margin-top:20px;padding-top:10px}
+#tiles{display:grid;grid-template-columns:repeat(16,1fr);gap:2px;margin-top:10px}
+#tiles button{display:block;width:100%;padding:0;aspect-ratio:1;font:11px monospace;border:0}
+#list{max-height:445px;overflow:auto}#search{width:100%;margin-bottom:10px}#list button,.edge{padding:9px;text-align:left;width:100%;border:none;border-bottom:1px solid var(--line)}#proof{overflow-wrap:anywhere}small{display:block}
+table{width:100%;border-collapse:collapse}td,th{text-align:right;padding:7px 2px;border-bottom:1px solid var(--line);font-size:14px}td:first-child,th:first-child{text-align:left}
+@media(max-width:780px){.grid{grid-template-columns:1fr;gap:15px}nav{gap:10px;font-size:14px}h2{font-size:26px}header{font-size:10px}#list{max-height:160px}.box{padding:10px}#tiles button{font-size:9px}}
+@media print{body{background:white;font-size:15px}main{padding:0 30px}nav,h1,footer,#intro{display:none}header{margin-bottom:20px}h2{margin-top:10px}a{color:var(--ink);text-decoration:none}input,label:has(input[type=checkbox]){display:none}.grid{grid-template-columns:1.1fr 1fr}#tiles{max-width:420px}}
+</style></head><body><main>
+<header><b>◢ OBELISK &nbsp; II</b><span id="plate">MASTER UNIFICATION &nbsp; / &nbsp; RECORDED CONTACT</span></header>
+<h1>The cost of a recorded act</h1>
+<p id="intro">Which distinctions can survive a calculation without spoiling its next use? Follow the actual comparison records through a gate, a charge panel and a signed transport.</p>
+<nav><button>01 &nbsp; Cleanup</button><button>02 &nbsp; Production</button><button>03 &nbsp; Order</button><button>04 &nbsp; Transport</button><button>05 &nbsp; Proof map</button></nav>
+<section>
+<h2>The cleaner reveals the missing bit</h2>
+<p>The original 82-turn word has 12 hit records. Its finest safe audit merges two moving pairs. Keeping the next 82 cleaner hits alongside that audit distinguishes all 16 inputs.</p>
+<div class="grid"><article class="box"><div class="row"><small>First 17 cleaner slots</small><label>Pair <select id="pair"><option value="5">5 and 13</option><option value="7">7 and 15</option><option value="0">0 and 8</option></select></label></div><div id="trace"></div><div id="contrast"></div></article>
+<article><h3>Logical labels &nbsp; / &nbsp; n = 4</h3><div id="auditbars"></div>
+<p class="small">A perfect 16-way irreversible copy costs 15/16 worst-case half diamond distance for the full channel. A gate-only spectral service already fails on one separated moving pair.</p></article></div>
+<div class="break"><div class="row"><h3>Clean prepared bank &nbsp; / &nbsp; entire reversible menu</h3><label>Logical width <input id="n" type="range" min="3" max="50" value="8"><b id="width"></b></label></div>
+<div class="row" id="costs"></div><p class="small">Every elementary comparison hits. Each resident encodes one nonempty proper monomial. Loading the nonlinear bank is an additional resource. <a href="CLEAN.md">Proof and resource contracts</a></p></div>
+</section>
+<section hidden><h2>From eight questions to a two-distance panel</h2>
+<p>Keep one copy of each new positive production. Select a generation and inspect any difference mask. Each square is a difference d in increasing mask order. Its number counts the questions that distinguish that difference.</p>
+<div class="grid"><article class="box"><div class="row"><small>16 × 16 difference masks</small><select id="depth"><option>0 · 8 questions</option><option>1 · 20 questions</option><option>2 · 68 questions</option><option selected>3 · 120 questions</option><option>Full · 255 questions</option></select></div><div id="tiles"></div></article>
+<article><h3>Distance &nbsp; / &nbsp; frequency among 255 nonzero masks</h3><div id="hist"></div><div class="box" id="metric"></div>
+<p class="small">The uniform full panel is a separate control. It flattens all nonzero distances. On the 120-charge panel, the signed overlaps are ±1/15. Both give the same equal-weight entropy. <a href="TRANSPORT.md">Inverse proof</a></p></article></div></section>
+<section hidden><h2>Same final grade, opposite orientation</h2>
+<p>The two grade turns commute. An extra comparison distinguishes the orders on every prepared row. The table begins with the actual case and advances through both native commands.</p>
+<div class="row"><label>Grade <select id="grade"></select></label><label><input id="sheet" type="checkbox"> Reverse starting sheet</label><label><input id="inside" type="checkbox"> Internal bit 1 on jointly silent grades</label></div>
+<div id="order" class="grid break"></div>
+<div class="grid"><article><h3>What the recorder keeps</h3><p id="flags"></p><p class="small">The first slot is the actual grade comparison. The other four hit regardless of data. Their record is safe for the specified spectral service.</p>
+<h3>Same order law, same 152 signed dimensions</h3><table><tr><th>Boolean loading</th><th>Sharp dimension</th></tr><tr><td>Affine alone</td><td>Impossible</td></tr><tr><td>One product, two choices</td><td>16 or 14</td></tr><tr><td>Two products, shown above</td><td><strong>12</strong></td></tr></table></article>
+<article><h3>Different prices for different demands</h3><div id="liftbars"></div><p class="small">The negative sheet sector is a conditional linear representation. A physical interference test still needs a reference. <a href="LIFT.md">Construction and obstruction</a></p></article></div>
+</section>
+<section hidden><h2>Sharp transport changes the optimum</h2>
+<p>Each dot represents a minimal two-orbit choice on the historical bank. Select which sharp spectra must be readable. The actor menu and the retained source relation stay fixed.</p>
+<div class="grid"><article class="box"><select id="service"><option>Translations only</option><option selected>Translations and transports</option></select><div id="frontier"></div></article>
+<article><h3>Exact comparison &nbsp; / &nbsp; common reference to all odd pairs</h3><table><thead><tr><th>Pairs</th><th>Translation</th><th>Both</th></tr></thead><tbody id="front"></tbody></table><div class="price" id="champ"></div><p id="rule"></p>
+<p class="small">These values count total Hilbert dimension for sharp tests on arbitrary inputs. A binary implementation of the ordered endpoints and one orientation bit takes exactly 17 prepared residents with uniform logs and affine orientation read. <a href="TRANSPORT.md">Proof and exact ranks</a></p></article></div>
+</section>
+<section hidden><h2>Claims, sources and dependencies</h2><p id="total"></p><div class="grid"><article><input id="search" type="search" placeholder="Search a statement, ID or historical program" aria-label="Search claims"><div id="list"></div></article><article id="proof"></article></div></section>
+<footer class="break">OBELISK II &nbsp; · &nbsp; <a href="README.md">Release and replay</a> &nbsp; · &nbsp; <a href="../atlas.html">Release I atlas</a> &nbsp; · &nbsp; <a href="december/README.md">December review</a></footer>
+</main>
+<script>
+const [graph,records,rows,panel,banks,lift]=/*DATA*/;
+const el=id=>document.getElementById(id),buttons=[...document.querySelectorAll('nav button')],sections=document.querySelectorAll('section')
+buttons.forEach((b,i)=>b.onclick=()=>{sections.forEach((s,j)=>s.hidden=i!==j);buttons.forEach((e,j)=>e.classList.toggle('on',i===j))})
+buttons[0].click()
+const teal='#076d68', rust='#ac381a',ink='#15373a',line='#b6cbc3',nfmt=n=>n.toLocaleString('en-US')
+const svg=(w,h,body)=>'<svg viewBox="0 0 '+w+' '+h+'">'+body+'</svg>'
+function text(x,y,s,c=ink){return '<text x="'+x+'" y="'+y+'" style="fill:'+c+'">'+s+'</text>'}
+function rect(x,y,w,h,c){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>'}
+function bars(pairs,m){return svg(470,pairs.length*37+6,pairs.map(([s,n,c],i)=>text(1,i*37+22,s)+rect(182,i*37+7,230*n/m,18,c||teal)+text(426,i*37+22,n)).join(''))}
+function clean(){
+ let a=+el('pair').value,b=a+8,i=rows[a][5].split('').findIndex((x,k)=>x!=rows[b][5][k]),z=''
+ for(let k=0;k<17;k++){let x=48+26*k
+ z+=text(x+3,29,k+1,i===k?rust:ink)
+ ;[a,b].forEach((v,j)=>z+=rect(x,45+j*40,23,32,k===i?rust:rows[v][5][k]==1?teal:'#d5e2de')+text(x+7,66+j*40,rows[v][5][k],k===i||rows[v][5][k]==1?'white':ink))}
+ el('trace').innerHTML=svg(500,144,text(6,66,a)+text(6,106,b)+z)
+ el('contrast').innerHTML='First differing cleaner hit &nbsp; <strong>'+ (i+1)+'</strong><p>Rows '+a+' and '+b+' share safe label '+rows[a][3]+'. Their cleaner histories differ.</p>'
+}
+el('pair').onchange=clean;clean()
+el('auditbars').innerHTML=bars([['Original trace',12],['Safe quotient',10],['After cleaner',16,rust]],16)
+function scale(){let n=+el('n').value,N=2**n;el('width').textContent=n
+el('costs').innerHTML=[['Minimum residents',N-2],['Loading products',N-2-n],['Constructed CCX slots',2*N-4]].map(([t,v])=>'<div><small>'+t+'</small><div class="price">'+nfmt(v)+'</div></div>').join('')}
+el('n').oninput=scale;scale()
+let selected=6
+function layer(){
+ let i=el('depth').selectedIndex, c=i===4?{dist:Array.from({length:256},(_,i)=>i?128:0),size:255,spectrum:[[128,255]]}:panel.layers[i],mx=Math.max(...c.dist)
+ let board=el('tiles')
+ board.replaceChildren()
+ c.dist.forEach((d,n)=>{
+ let b=document.createElement('button')
+ b.textContent=d;b.style.backgroundColor='hsl(173,45%,'+(95-69*d/mx)+'%)';b.style.color=d/mx>.63?'white':ink
+ b.title='Difference '+n+' · '+d+' distinctions';b.setAttribute('aria-label',b.title)
+ if(n===selected)b.style.outline='3px solid '+rust
+ b.onclick=()=>{selected=n;layer()};board.append(b)})
+ let counts=c.spectrum, h=Math.max(...counts.map(e=>e[1]))
+ el('hist').innerHTML=svg(468,counts.length*23+15,counts.map(([d,n],i)=>text(0,19+i*23,d)+rect(48,5+i*23,355*n/h,16,d===c.dist[selected]?rust:teal)+text(410,19+i*23,n)).join(''))
+ let d=c.dist[selected]
+ el('metric').innerHTML='<small>Mask '+selected+' &nbsp; / &nbsp; charge '+panel.charge[selected]+'</small><div class="price">'+d+' distinctions</div>Normalized signed count &nbsp; <strong>'+(c.size-2*d)+' / '+c.size+'</strong>'
+}
+el('depth').onchange=layer;layer()
+el('grade').innerHTML=panel.actors.map(g=>'<option>'+g+'</option>').join('')
+function orders(){
+ let x=+el('grade').value,[ha,hc,f]=panel.profiles[x]
+ el('inside').disabled=Boolean(ha||hc)
+ let e=+el('sheet').checked,t=ha||hc?0:+el('inside').checked
+ let r=lift.source.findIndex(([g,b])=>g===x&&b[3]===e&&(ha||hc||b[1]===(t^f)))
+ el('order').innerHTML=[0,1].map(a=>{
+ let j=lift.actions[a][r],k=lift.actions[1-a][j],cmd=['A','C']
+ return '<article class="box"><small>Issue '+cmd[a]+' then '+cmd[1-a]+'</small><table><tr><th>Step</th><th>Grade</th><th>θ</th><th>i</th><th>j</th><th>e</th></tr>'+[r,j,k].map((m,l)=>{
+ let [g,b]=lift.source[m];return '<tr><td>'+['Initial',cmd[a],cmd[1-a]][l]+'</td><td>'+g+'</td>'+b.map(q=>'<td>'+q+'</td>').join('')+'</tr>'}).join('')+'</table><div class="price">e = '+lift.source[k][1][3]+'</div></article>'}).join('')
+ el('flags').innerHTML='A leaves <strong>'+ha+'1111</strong>. C leaves <strong>'+hc+'1111</strong>. Initial comparison f = '+f+'.'
+}
+for(let k of ['grade','sheet','inside'])el(k).onchange=orders
+orders()
+el('liftbars').innerHTML=bars([['Oriented cases',304],['Signed dimension',152],['Sharp minimum',12,rust]],304)
+let best=banks.filter(r=>[255,3900,7140].includes(r[0]))
+function costs(){
+ let joint=el('service').selectedIndex,j=1+joint,win=best[joint?0:2],max=joint?25000:280,s=''
+ for(let i=0;i<=4;i++){let y=300-65*i;s+=rect(70,y,373,1,line)+text(3,y+4,nfmt(max*i/4))}
+ for(let i=0;i<=4;i++)s+=text(65+i*90,324,nfmt(i*4000))
+ for(let r of banks){
+ let x=70+r[0]/45,y=300-260*r[j]/max,c=win===r?rust:best.includes(r)?teal:'#92a9a4'
+ s+='<circle cx="'+x+'" cy="'+y+'" r="'+(win===r?8:5)+'" fill="'+c+'"><title>'+r[0]+' pairs · D '+r[j]+'</title></circle>'
+ }
+ el('frontier').innerHTML=svg(486,365,text(70,18,'Carrier dimension')+s+text(185,352,'Retained pairs'))
+ el('front').innerHTML=best.map(r=>'<tr>'+r.slice(0,3).map((n,i)=>'<td>'+(r===win&&i===j?'<strong>'+nfmt(n)+'</strong>':nfmt(n))+'</td>').join('')+'</tr>').join('')
+ el('champ').textContent='Minimum D = '+win[j]
+ el('rule').textContent=joint?'An aligned reference uniquely minimizes this enlarged service. Each transport moves the partner space as well as the character.':'The odd panel attains 120 sectors. All 28 odd pairs per direction are required by the covariance rule.'
+}
+el('service').onchange=costs;costs()
+const map=new Map(graph.nodes.map(v=>[v.id,v]));
+const all=graph.nodes.concat(records),div=el('list');
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+el('total').textContent=graph.nodes.length+' statement nodes · '+graph.edges.length+' typed edges · '+records.length+' additional source rows, kept separate by ledger. Select a linked claim to follow the proof.';
+function show(v){
+let links=graph.edges.filter(e=>e.from===v.id||e.to===v.id),p=el('proof');
+p.innerHTML='<small>'+esc(v.status)+'</small><h2>'+esc(v.title)+'</h2><p>'+esc(v.statement)+'</p>';
+let a=document.createElement('a');a.href=v.source;a.textContent='Open source';a.target='_blank';a.rel='noopener noreferrer';p.append(a);
+if(links.length){
+let h=document.createElement('h3');h.textContent='Connected statements';p.append(h)}
+for(let e of links){
+let out=e.from===v.id,other=map.get(out?e.to:e.from);
+let b=document.createElement('button');b.className='edge';b.innerHTML='<small>'+esc(e.type)+'</small><b>'+(out?'→ ':'← ')+esc(other.title)+'</b><br>'+esc(e.claim);b.onclick=()=>show(other);p.append(b)}
+for(let b of div.children)b.classList.toggle('chosen',b.dataset.id===v.id)}
+function filter(){
+let q=el('search').value.toLowerCase(),vs=all.filter(v=>(v.id+' '+v.title+' '+v.statement).toLowerCase().includes(q));
+div.replaceChildren();for(let v of vs){let b=document.createElement('button');b.dataset.id=v.id;b.innerHTML='<small>'+esc(v.id)+'</small>'+esc(v.title);b.onclick=()=>show(v);div.append(b)}
+if(!vs.length)el('proof').textContent='No match in these indexed statements.';else show(q?vs[0]:map.get('uniform'))}
+el('search').oninput=filter;filter()
+</script></body></html>

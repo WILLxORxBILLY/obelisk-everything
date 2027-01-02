@@ -1,0 +1,32 @@
+model Contact {
+port [p1,p2,p4,p8,p16,p32,p64,p128]
+compare = [[0, 1, 1, 0, 1, 0, 0, 0], [1, 0, 0, 1, 0, 1, 0, 0], [1, 0, 0, 1, 0, 0, 1, 0], [0, 1, 1, 0, 0, 0, 0, 1], [1, 0, 0, 0, 0, 1, 1, 0], [0, 1, 0, 0, 1, 0, 0, 1], [0, 0, 1, 0, 1, 0, 0, 1], [0, 0, 0, 1, 0, 1, 1, 0]]
+}
+read unitcol = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read a0 = [1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read b0 = other(unitcol,a0)
+read goal0 = [0,0,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read a1 = [0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read b1 = other(unitcol,a1)
+read goal1 = [0,0,0,1,1,1,1,1,1,1,1,1,1,1,1]
+read a2 = [0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read b2 = other(unitcol,a2)
+read goal2 = [1,1,1,0,0,0,0,0,1,1,1,1,0,0,0]
+read a3 = [0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read b3 = other(unitcol,a3)
+read goal3 = [1,1,1,0,1,1,1,0,0,0,0,0,0,0,0]
+read k1 = change(b3,b2)
+read k2 = change(k1,other(a0,a1))
+read k3 = change(b1,b0)
+read k4 = change(other(b3,k1),k3)
+read v0 = other(unitcol,k2)
+read v1 = other(unitcol,k1)
+read v2 = other(b2,other(k3,k4))
+read v3 = other(b3,k4)
+prove force(unitcol,1,other(v0,goal0),0)
+prove force(unitcol,1,other(v1,goal1),0)
+prove force(unitcol,1,other(v2,goal2),0)
+prove force(unitcol,1,other(v3,goal3),0)
+prove covers([a0,a1,a2,a3],[v0,v1,v2,v3])
+refute covers([a0,a1,a2],[v0,v1,v2,v3])
+refute covers(v0,[v1,v2,v3])
