@@ -20,6 +20,7 @@ if [ "${MATHLIB_OFFLINE:-0}" != 1 ]; then
    Mathlib/Topology/Homotopy/Contractible.lean Mathlib/Topology/MetricSpace/ProperSpace.lean \
    Mathlib/Analysis/Normed/Module/FiniteDimension.lean Mathlib/Topology/VectorBundle/Basic.lean \
    Mathlib/Analysis/Complex/RemovableSingularity.lean Mathlib/Analysis/Complex/AbsMax.lean Mathlib/Analysis/Complex/Liouville.lean \
+   Mathlib/Analysis/Complex/CauchyIntegral.lean Mathlib/Analysis/SpecialFunctions/Complex/LogDeriv.lean \
    Mathlib/Analysis/SpecialFunctions/Complex/Log.lean Mathlib/Analysis/Analytic/IsolatedZeros.lean \
    Mathlib/Analysis/Calculus/Deriv/Pow.lean Mathlib/Analysis/Calculus/Deriv/Mul.lean \
    Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean Mathlib/Data/Finset/Max.lean \
@@ -34,6 +35,6 @@ for file in Components Path Nine Audit Grading Analytic Support; do
   lean -DwarningAsError=true -o "$obj/$file.olean" "$file.lean"
 done
 lp=$(cd "$MATHLIB_DIR" && lake env printenv LEAN_PATH)
-for file in Root Degree Geometry Blocks Index Connect Hodge Skein Curvature Maximum Chern Flow Transport Realization Assembly NineLink Charts Cluster Fibers Horizon Global Skeleton Removable Bundles; do
+for file in Root Degree Geometry Blocks Index Connect Hodge Skein Curvature Maximum Chern Flow Transport Realization Assembly NineLink Charts Cluster Fibers Horizon Global Skeleton Removable Bundles Kummer Compact Atlas Polar MetricExtension; do
   LEAN_PATH="$obj:$lp" lean -DwarningAsError=true -o "$obj/$file.olean" "$file.lean"
 done
