@@ -1019,6 +1019,22 @@ Billy: "Yes rigorously". Step 272.
 
 ---
 
+### Run AU. The bill's two open questions: the factor 1 beyond six answers, and a linear bound
+
+Billy: "Start bill questions". Step 276.
+
+**Collision.** Steps 264 and 268 left two questions about least numbers of products. Degree and flats cannot refute either (step 260's barrier).
+
+**Report.**
+1. *Paid turns on one side: products <= paid + floor(fixed/2) <= turns.* [on paper; built and checked]
+2. *118 random comparings with 7 or 8 answers each read with at most as many products as turns; 2 not settled.* [circuits checked by evaluation]
+3. *A countermodel to the factor 1 is a function with more products than answers.* [from `answers_used`; none certified in the literature I checked]
+4. *A countermodel family to a linear bound with c > 3.1 would beat the best explicit circuit lower bound.* [with Li and Yang, 2022]
+
+**Outcome.** Progress, not settled. The factor 1 holds for a whole class and on every settled test. A refutation would be a new result about circuits.
+
+---
+
 ## Where each earlier result stands
 
 | Result | Register | In `.obl` | Supplied or outside |

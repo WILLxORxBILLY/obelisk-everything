@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Step 276: the bill's open questions</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#1d2433;--mute:#5b6577;--line:#d6dbe4;--bg:#fbfbfd;--card:#fff}
+body{font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg);margin:0;padding:24px;max-width:980px}
+h1{font-size:21px;margin:0 0 4px}h2{font-size:16px;margin:0 0 8px}p.sub{color:var(--mute);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 14px}
+table{border-collapse:collapse;font-size:13px;width:100%}td,th{border:1px solid var(--line);padding:4px 8px;text-align:left}
+code{font-size:12px;word-break:break-all}#verdict{font-weight:600}select,button{font:inherit;font-size:13px}
+</style></head><body>
+<h1>Step 276: the factor 1 and a linear bound, where they stand</h1>
+<p class="sub">Proved: when every paid turn is on one side, products ≤ paid turns + ⌊fixed turns / 2⌋ ≤ turns. Checked beyond six answers: every comparing below is read with at most as many products as turns. Open, with the reason: a countermodel must be a function with more products than answers.</p>
+<div class="card"><h2>Comparings with 7 and 8 answers, and their circuits</h2>
+<label>comparing <select id="pick"></select></label> <button id="run">check this circuit in the browser</button>
+<p id="info"></p><p id="open" class="sub"></p><p id="verdict"></p><p class="sub">The two trees (x is the input; a number is a fixed thing; [s, t] is s turning t):</p><code id="trees"></code></div>
+<div class="card"><h2>Paid turns on one side: products of the Horner chain</h2><table id="side"></table></div>
+<script src="data.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+CERT.forEach((c,i)=>{if(c.circuit)$('pick').add(new Option(`${i+1}: ${c.N} answers, ${c.turns} turns, ${c.uses} uses`,i))});
+const OPEN=CERT.filter(c=>!c.circuit);
+const deg=(N,tt)=>{const a=[];for(let r=0;r<1<<N;r++)a.push(Number((BigInt(tt)>>BigInt(r))&1n));for(let i=0;i<N;i++)for(let r=0;r<1<<N;r++)if((r>>i)&1)a[r]^=a[r^(1<<i)];let d=-1;a.forEach((v,r)=>{if(v){let k=0,x=r;while(x){k+=x&1;x>>=1}d=Math.max(d,k)}});return d};
+function show(){const c=CERT[+$('pick').value];$('info').textContent=`${c.N} answers, ${c.turns} turns, ${c.uses} uses of x; degree ${deg(c.N,c.tt)}, so at least ${deg(c.N,c.tt)-1} products; the stored circuit has ${c.circuit.length}.`;
+ $('trees').textContent=c.P+'   compared with   '+c.Q;$('verdict').textContent=''}
+function runCheck(){const c=CERT[+$('pick').value],N=c.N,T=BigInt(c.tt);let ok=0;
+ for(let r=0;r<1<<N;r++){const g=[];const val=L=>(L[0]+L[1].reduce((s,j)=>s+((r>>j)&1),0)+L[2].reduce((s,k)=>s+g[k],0))&1;
+  for(const [A,B] of c.circuit)g.push(val(A)&val(B));if(val(c.out)===Number((T>>BigInt(r))&1n))ok++}
+ $('verdict').textContent=`The circuit agrees with the reading on ${ok} of ${1<<N} inputs`+(ok===(1<<N)?', with '+c.circuit.length+' products for '+c.turns+' turns.':'.')}
+$('open').textContent=`Not settled (the search did not finish): ${OPEN.length} comparings, `+OPEN.map(c=>`seed ${c.seed}, instance ${c.n}: ${c.N} answers, ${c.turns} turns, degree ${deg(c.N,c.tt)}`).join('; ')+'.';
+$('pick').onchange=show;$('run').onclick=runCheck;show();
+const by={};for(const [p,f,a,d] of ONESIDE){const k=p+f;(by[k]=by[k]||[]).push([a,p+Math.floor(f/2),d])}
+let h='<tr><th>turns</th><th>comparings</th><th>most products</th><th>bound paid + ⌊fixed/2⌋ (largest)</th><th>count = degree − 1 (least possible)</th></tr>';
+for(const k of Object.keys(by).map(Number).sort((a,b)=>a-b)){const v=by[k];h+=`<tr class="row"><td>${k}</td><td>${v.length}</td><td>${Math.max(...v.map(x=>x[0]))}</td><td>${Math.max(...v.map(x=>x[1]))}</td><td>${v.filter(x=>x[0]===Math.max(x[2]-1,0)).length}</td></tr>`}
+$('side').innerHTML=h;
+</script></body></html>
