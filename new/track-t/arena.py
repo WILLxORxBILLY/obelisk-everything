@@ -1,5 +1,5 @@
 """Exact cross-tests on pinned v6, fixtures and floating visualization data."""
-import sys, json, itertools, math, subprocess
+import sys, json, itertools, math, hashlib
 from fractions import Fraction as F
 from pathlib import Path
 import sympy as s
@@ -9,12 +9,15 @@ from scipy.optimize import brentq
 from certify import system
 
 root=Path(__file__).resolve().parent
-v6=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else root.parents[2]/'obelisk-v6'
-pin='5ef91bb9c3c6b99046c3fd0d788605ac82b76e89'
-arena=v6/'engine/arena'
-for name in ['hosts.py','evaluate.py']:
-    assert (arena/name).read_bytes()==subprocess.check_output(
-        ['git','-C',v6,'show',pin+':engine/arena/'+name])
+arena=root/'snapshot/v6/engine/arena'
+if not arena.exists():
+    v6=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else root.parents[2]/'obelisk-v6'
+    arena=v6/'engine/arena'
+for name,digest in {
+    'hosts.py':'f43a9cef0e74055520070a4007307e157011ed852d68b331f6023551f2460665',
+    'evaluate.py':'0a1e50558a86732be5c87ca306487f3299817cac6d66475ffc6d6e8a685c2627'
+}.items():
+    assert hashlib.sha256((arena/name).read_bytes()).hexdigest()==digest
 sys.path.insert(0,str(arena))
 import hosts as H, evaluate as E
 
@@ -34,7 +37,7 @@ def exact(h):
     return s.Matrix(E.generator(h)),s.Matrix(E.fine_pooled(h))
 
 def staircase(L,R):
-    Y=R; P=R; ranks=[]; witnesses=[]
+    Y=R; P=R; ranks=[]
     while True:
         rk=len(Y.to_DM().rref_den()[2])
         if ranks and rk==ranks[-1]:break

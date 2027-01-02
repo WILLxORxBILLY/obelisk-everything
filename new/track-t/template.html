@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Track T · The pooled sensor</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:#162f42;font:16px/1.5 system-ui,sans-serif}main{max-width:1200px;margin:auto;padding:3vw}header{padding:16px 0 26px}
+small,.k{color:#006e67;letter-spacing:.12em;text-transform:uppercase;font-weight:700;font-size:.76rem}
+h1{font:normal clamp(36px,5vw,64px)/1.1 Georgia;margin:12px 0}p{margin:.6em 0;color:#485d6b}header p{max-width:76ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:18px}
+section{background:white;border-top:4px solid #183449;padding:clamp(14px,2.4vw,26px);min-width:0}
+h2{font-size:1.3rem;margin:4px 0 12px}select,button{font:inherit;background:white;color:inherit;padding:6px 9px;border:1px solid #aec1c4;border-radius:5px;max-width:100%;cursor:pointer}
+label,.line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}input{accent-color:#00786e;min-width:0;flex:1}output{font-variant-numeric:tabular-nums;font-weight:650}
+svg{width:100%;height:auto;display:block;overflow:visible}svg text{fill:#455e70;font:13px system-ui}strong{color:#00786e}.red{color:#b44627}button:hover{background:#eef9f6}.result{padding:12px;background:#eff6f3;font-variant-numeric:tabular-nums;border-radius:4px}footer{font-size:.9em;margin-top:20px}summary{cursor:pointer;font-weight:700}
+</style>
+<main><header><small>Track T &nbsp; / &nbsp; transport atlas &nbsp; • &nbsp; g = 0</small>
+<h1>What survives a pooled measurement?</h1>
+<p>A half cell on each side of the diagonal. A sensor that splits every amount between radius and depth. Test what a longer record can resolve, and what happens when the two sheets decay at the same rate.</p></header>
+<div class="grid">
+<section><div class="k">01 / Exact ranks</div><h2>One missing direction</h2>
+<label>Host <select id="host" aria-label="Transport host"><option value="grid">Standard grid</option><option value="blind" selected>Certified averaged collision</option></select></label>
+<label>Rings <input id="rings" type="range" min="2" max="8" value="4"><output id="rn"></output></label>
+<div id="rank"></div>
+<label>Derivative order <input type="range" id="order" min="0" value="6" max="6"><output id="kn"></output></label>
+<div class="result" aria-live="polite" id="stat"></div>
+<p id="scope"></p></section>
+<section><div class="k">02 / Numerical branches</div><h2>A crossing that stays visible</h2>
+<div class="line"><strong>Exterior</strong> · <strong class="red">Interior</strong> <button id="cross">Jump to shared rate</button></div>
+<label>Taper ε <input id="taper" type="range" min=".53" max=".76" step="any" value=".644497060673"><output id="en"></output></label>
+<div id="spectra"></div>
+<div class="result" id="rates"></div>
+<p>Four rings. At the certified v6 crossing the normalized sensor vectors are about 79.9° apart. Drag to interpolate nearby rates from 151 numerical samples. The dots show the selected taper.</p></section>
+<section><div class="k">03 / Two normalized traces</div><h2>Separate angle from decay</h2>
+<div class="line"><button id="pair">Visible crossing</button><button id="hide">Blind crossing</button><button id="near">Near miss</button></div>
+<label>Angle θ <input id="theta" type="range" min="0" max="90" step="any"><output id="tn"></output></label>
+<label>Rate b / a <input id="ratio" type="range" min=".2" max="3" step=".001" value="1"><output id="bn"></output></label>
+<label>Window aT <input id="time" type="range" min="-2" max="2" step=".01" value="0"><output id="wn"></output></label>
+<div id="angle"></div><div class="result" id="metric" aria-live="polite"></div>
+<p>Each column has unit space-time norm on its own window. The chart sweeps angle with rates held fixed. Gain measures the largest recovered error per unit of additive noise.</p></section>
+<section><div class="k">04 / Numerical Gram spectrum</div><h2>Fine inversion amplifies noise</h2>
+<p>Standard grid. <strong class="red">T = 1</strong> and <strong>T = 5</strong> in generator units.</p>
+<label>Rings <input id="size" type="range" min="2" max="8" value="6"><output id="sn"></output></label>
+<div id="amplify"></div><div class="result" id="noise"></div>
+<p>Full-state inverse, including stationary modes. Noise is measured in L² over bins and time. State norm is weighted by inverse volumes. Both precision runs agreed to ten relative decimal places.</p>
+<details><summary>What can a low-order measurement do?</summary><p>At n = 4 the arena preparations agree at orders zero and one. The second derivative of their four-bin difference is (−1/15, 1/12, 1/30, −1/20). This distinguishes the two controlled alternatives without reconstructing all 20 amounts.</p></details></section>
+</div><footer>Offline atlas · exact rank and root certificates, numerical spectra and analytic overlap model. The counterexamples have unequal ring increments. All-size closure on the standard grid remains open. See TRANSPORT.md, COUNTEREXAMPLE.md and STABILITY.md in the bundle.</footer></main>
+<script>
+'use strict';
+const d=/*DATA*/;
+const $=id=>document.getElementById(id), val=id=>+$(id).value,put=(id,t)=>$(id).textContent=t;
+const green='#00786e',red='#c5512e',ink='#172c40',gray='#93a6b2';
+function chart(id,series,xt,yt,label,xpick,marks=[],fmt=x=>x){
+ const X=x=>52+380*(x-xt[0])/(xt.at(-1)-xt[0]),Y=y=>192-171*(y-yt[0])/(yt.at(-1)-yt[0]);
+ let a='<svg viewBox="0 0 456 250" role="img" aria-label="'+label+'">';
+ for(let y of yt)a+='<path stroke="#e0e8ec" d="M52 '+Y(y)+'H432"/><text x="44" text-anchor="end" y="'+(Y(y)+4)+'">'+fmt(y)+'</text>';
+ for(let x of xt)a+='<text text-anchor="middle" x="'+X(x)+'" y="213">'+x+'</text>';
+ a+='<text text-anchor="middle" x="240" y="239">'+label+'</text><path stroke="'+gray+'" stroke-dasharray="3 3" d="M'+X(xpick)+' 20V192"/>';
+ for(let [arr,col,dash] of series)a+='<polyline stroke="'+col+'" fill="none" stroke-width="2.7" stroke-dasharray="'+(dash||'none')+'" points="'+arr.map(([x,y])=>X(x)+','+Y(y)).join(' ')+'"/>';
+ for(let [x,y,col] of marks)a+='<circle r="4.8" stroke="white" fill="'+col+'" cx="'+X(x)+'" cy="'+Y(y)+'"/>';
+ $(id).innerHTML=a+'</svg>'
+}
+function rank(){
+ let host=$('host').value,grid=host=='grid',blind=host=='blind',r=$('rings');
+ r.disabled=!grid&&!blind;r.min=blind?3:2;r.max=blind?6:8;
+ if(r.disabled)r.value=4;
+ let n=+r.value, [N,ys]=r.disabled?d.rivals[host]:[n*(n+1),d.ranks[n].slice()];
+ if(blind)ys[ys.length-1]--;
+ let max=Math.max(n+2,ys.length);while(ys.length<=max)ys.push(ys.at(-1));
+ $('order').max=max;let k=val('order');put('rn',n);put('kn',k);
+ let rows=ys.map((y,x)=>[x,y]);
+ chart('rank',[[rows.map(([x])=>[x,Math.min(n+x*(n-1),N)]),gray,'5 4'],[rows,blind?red:green]],rows.map(v=>v[0]),[0,Math.round(N/2),N],'Order k   /   cumulative rank',k,[[k,ys[k],ink]]);
+ put('stat',ys[k]+' of '+N+' independent rows · '+(N-ys[k])+' unseen · +'+(ys[k]-(ys[k-1]||0))+' at this order');
+ put('scope',(blind?'Real root certified in a rational box. The last direction stays hidden forever.':grid?'Exact rational ranks at the selected size.':'Rival at four rings. Host dimensions differ.')+' Dashed line shows the conservation ceiling.')
+}
+function taper(){
+ let x=val('taper'),t=d.taper,v=(x-.53)/.23*150,j=Math.min(149,Math.max(0,Math.floor(v)));
+ let [a,b]=[1,2].map(i=>Math.abs(x-t.eps)<1e-10?t.rate:t.curve[j][i]*(1-v+j)+t.curve[j+1][i]*(v-j));
+ put('en',x.toFixed(6));chart('spectra',[1,2].map(i=>[t.curve.map(r=>[r[0],r[i]]),i==1?green:red]),[.53,.59,.65,.71,.76],[4.05,4.10,4.15,4.20],'Taper ε   /   decay rate',x,[[x,a,green],[x,b,red]]);
+ put('rates','Rates '+a.toFixed(6)+' and '+b.toFixed(6)+' · gap '+Math.abs(a-b).toPrecision(3))
+}
+function angle(){
+ let t=val('theta'),b=val('ratio'),w=10**val('time'),h=x=>-Math.expm1(-w*x)/x,base=b===1?1:Math.min(1,h(1+b)/Math.sqrt(h(2)*h(2*b)));
+ let rho=x=>Math.cos(x*Math.PI/180)*base,gain=x=>1/Math.sqrt(1-rho(x)),y=x=>Math.min(6,Math.log10(gain(x)));
+ put('tn',t.toFixed(2)+'°');put('bn',b.toFixed(3));put('wn',w.toPrecision(3));
+ chart('angle',[[Array.from({length:361},(_,i)=>[i/4,y(i/4)]),green]],[0,15,30,45,60,75,90],[0,2,4,6],'Angle (degrees)   /   log₁₀ gain, capped at 6',t,[[t,y(t),red]]);
+ put('metric','Determinant '+(1-rho(t)**2).toPrecision(4)+' · finite gain '+(isFinite(gain(t))?gain(t).toPrecision(5):'∞')+' · infinite-window gain '+(1/Math.sqrt(1-Math.cos(t*Math.PI/180)*2*Math.sqrt(b)/(1+b))).toPrecision(4))
+}
+function noise(){
+ let n=val('size');put('sn',n);let pts=i=>Object.entries(d.gain).map(([k,g])=>[+k,Math.log10(g[i])]);
+ chart('amplify',[[pts(0),red],[pts(1),green]],[2,3,4,5,6,7,8],[3,6,9,12,15],'Rings n   /   log₁₀ inverse gain',n,[[n,pts(0)[n-2][1],red],[n,pts(1)[n-2][1],green]]);
+ put('noise','T = 1   × '+d.gain[n][0].toExponential(3)+'   ·   T = 5   × '+d.gain[n][1].toExponential(3))
+}
+for(let k in d.rivals)$('host').add(new Option(k+' · n = 4',k));
+for(let [ids,f] of [['host rings order',rank],['taper',taper],['theta ratio time',angle],['size',noise]])for(let id of ids.split(' '))$(id).oninput=f;
+$('cross').onclick=()=>{$('taper').value=d.taper.eps;taper()};
+for(let [id,t,b] of [['pair',Math.acos(d.taper.cos)*180/Math.PI,1],['hide',0,1],['near',0,1.01]])$(id).onclick=()=>{$('theta').value=t;$('ratio').value=b;angle()};
+rank();$('cross').click();$('pair').click();noise()
+</script></html>

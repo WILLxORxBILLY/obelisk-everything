@@ -1,0 +1,15 @@
+#!/bin/sh
+# From new/track-t or inside the unpacked track-t directory
+set -eu
+export PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 SOURCE_DATE_EPOCH=1798848000
+if [ -f SHA256SUMS ]; then sha256sum -c SHA256SUMS; fi
+python3 certify.py
+python3 independent.py
+python3 rational.py "$@"
+python3 arena.py "$@"
+python3 noise.py "$@"
+python3 plots.py
+python3 test_atlas.py
+lean Components.lean
+if [ -d snapshot/everything ]; then repo=.; else repo=../..; fi
+sh native.sh "$repo" "$(mktemp -d "$PWD/.runtime.XXXXXXXX")"

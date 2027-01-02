@@ -58,6 +58,9 @@ def verify(n,center):
     assert all(v>1+rho for v in c[N:N+n-1]) and c[N+n-1]<-rho
     assert all(abs(v)>rho for v in c[:N])
     assert abs((R[:,:N//2]*c[:N//2,:])[0])>N*rho
+    if n==3:
+        # Fix the sign of the native bin-zero signature for E only.
+        assert (R[:,:N//2]*c[:N//2,:])[0]>N*rho
     # Penultimate block: prove N-1 independent rows survive in the box.
     # Each column rate uses at most two variable radial departures with
     # opposite diagonal updates. A row has <=2 incoming and <=2 outgoing.
