@@ -21,6 +21,24 @@ for j in range(101):
             b+=8*(.5*(1+e*d**.5)-.36*(1+10*z+z*z))
         assert a>=b-1e-8 and b>18.8
     D['prices'].append([round(x,10) for x in (a/20 if j else .94,b/20 if j else .94,.94-.24*z+.14*z*z)])
+a=2.25
+z=1.2475
+g2=z*z-.01
+U=3.2525
+D['arc']=(U-(U**2-2*(9.0325-4*(1+g2**.5)))**.5)/a
+D['axes']=[v for v in product((1,-1),repeat=3) if np.prod(v)==1]
+D['circles']=[]
+for i in range(420,641):
+    b=i/100000
+    cost=.01+((U-a*b)**2+(a*b)**2/2-z*z)/4+.14*g2
+    D['circles'].append([i,cost])
+def pure(i,j):
+    if i//5!=j//5:return .01
+    return round((U-.0064*a*(1-np.cos((i-j)*2*np.pi/5)))**2+.01-z*z,12)
+D['pure']=[[pure(i,j) for j in range(20)] for i in range(20)]
+from fractions import Fraction as F
+l=F(1,10000)
+D['repairs']=[float(F(7,50)*(1-6*l+l*l)+1/(k/(8+12*l)+(10-k)/(8+6*l))-F(47,50)) for k in range(6)]
 p=Path('data.json')
 p.write_text(json.dumps(D,separators=(',',':'))+'\n')
 s=Path('template.html').read_text()

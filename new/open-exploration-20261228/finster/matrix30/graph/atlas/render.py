@@ -11,12 +11,12 @@ with sync_playwright() as p:
  q.set_content(Path('Population.html').read_text())
  for w in (1360,320):
     q.set_viewport_size(dict(width=w,height=890))
-    for k in range(5):
+    for k in range(8):
         q.locator('nav button').nth(k).click()
         if w==1360:
             q.locator('main').screenshot(path=f'{229+k}.png')
             print(229+k,q.locator('h1').inner_text())
-        if k==0:
+        if k in (0,6):
             a=q.evaluate('cv.toDataURL()')
             q.locator('canvas').press('ArrowRight')
             assert a!=q.evaluate('cv.toDataURL()')

@@ -1,0 +1,117 @@
+--- stationary
+row tilt PASS, exact ascending coefficients
+0 -130143/9800 + 9669*sqrt(2)/980
+1 110949/1960 - 60357*sqrt(2)/1400
+2 61011/392 - 128529*sqrt(2)/1225
+3 380511/1960 - 189369*sqrt(2)/1400
+4 19107/98 - 67419*sqrt(2)/490
+5 -43461/70 + 215127*sqrt(2)/490
+sharp threshold bracket and determinant identity PASS
+'Payments.rowPay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Payments.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Payments.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- counter
+Two split shapes | iid price, diagonal surplus after reserve: 10072373/2000000 11439/80000
+Tilted collision from one 9/16 carrier atom alone: 81/256
+Separate loss, joint Schur slack: -27/62500 5235493149889/156250000000000
+Signed row length, actual iid price: 10 47/50
+Signed row length, actual iid price: 16 47/50
+Six-label virtual floor (not an iid price): 121/150
+Ten equal tilted labels, center norm squared below: 1537/3125
+Report 199 | infeasible, Schur, cap, tangent, mixed: 27772 14075 926 1193159 92286 depth 41
+Complete tree 1328218 b4c612027844478d471095d44768d0405bcadca85638df5e663207f11dda0a0a
+independent 0 count 27772 minimum 1
+independent 1 count 14075 minimum 3525284433261158290787381081423880476218787161/1427642046330364747327862334051731423880476218787161
+independent 2 count 926 minimum 299388540181062736701355025225472547982469139/379059396807424962303037500000000000000000000000
+independent 3 count 1193159 minimum 16496486329428249010862325035221221571617/17238000313539982942460450000000000000000000000000
+independent 4 count 92286 minimum 12055734607783545926105138034129778204297636195861/251352954990005932277716179050308078683308941277128383361
+Unsplit tangent impostor rejected
+Truncated coverage rejected
+'Payment199.rankOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Payment199.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Payment199.tangentSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Payment199.tangentLarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Payment199.schur' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Payment199.scaledContact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Payment199.tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Payment199.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- operator
+400 exact products by contacts [(0, 20), (1, 20), (2, 20), (3, 20), (4, 160), (5, 160)]
+400 scalar projections and 960 tilt coordinate cancellations
+480 split compression identities
+floor, clipping, shifted polynomial and determinant signs: pass
+sharp one-edge reconstruction: pass; altered coordinate leaks to two contacts
+rational Schur, determinant, price and exclusion constants: pass
+arbitrary-mass exclusion band: pass
+200b matching capacities and 243 signed thresholds: pass
+'OperatorPayment.amgm4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatorPayment.payment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatorPayment.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatorPayment.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatorPayment.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatorPayment.fake' depends on axioms: [propext, Classical.choice, Quot.sound]
+Report 200 verified
+--- graph
+Encoder.obl 9 passed and individually reversed
+32 words and 32 live records x2. Signed counts [3, 3, 3, 3, 3, 3, 3, 3, 4, 4] iid 381/400 same draw 407/50
+Four fixed sample sizes. Positive integral obstructions confirmed.
+'Five.tube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- floor
+rational contact certificate PASS 13 Bernstein rectangles
+independent interpolation and complete cover PASS 13
+--- profiles
+11-label pairwise-only control 77/100 23/1000 2809/2500 115913/125000
+pure index 20 at epsilon=1/100 by the two parity blocks
+variable orientation strict test 3009750885797505301/320128019201280032 2979754104697560297/2561024153610240256
+balanced radial debit 1/2
+'Profiles.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Profiles.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Profiles.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Profiles.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Profiles.mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- fractional
+Hermitian support PASS, C5 edges alone, fractional 10 integral 12
+circle q, threshold strictly between .0044355 and .0044356 802403/100000000 200601/25000000
+b, pure minimum, crossing minimum 21/5000 7200929363/3200000000 7893652163/3200000000
+b, pure minimum, crossing minimum 4/625 56057119/25000000 491752127/200000000
+'Cover.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover.cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover.equalWeights' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- contacts
+4-contact control [(0, 4), (2, 6), (8, 12), (10, 14)] 4
+iid lower table 117514100040021/125015000000000 gap 40021/125015000000000
+4-contact control [(0, 4), (4, 8), (8, 12), (12, 16)] 2
+iid lower table 940114899060189/1000135000000000 gap -12000939811/1000135000000000
+4-contact control [(0, 4), (0, 8), (0, 12), (0, 16)] 1
+iid lower table 1880231896860399/2000285000000000 gap -36003139601/2000285000000000
+4-contact control [(0, 4), (0, 5), (1, 4), (1, 5)] None
+threshold and polynomial identities PASS
+'Repair.hessian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Repair.minority' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Repair.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Repair.critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- blocks
+order 1 subsets 20 upper off-diagonal sum 0
+order 2 subsets 190 upper off-diagonal sum 16
+order 3 subsets 1140 upper off-diagonal sum 20
+five panels, spectrum, reciprocal optimum and signs PASS
+rank-one PSD threshold control PASS
+--- readout
+m, length, exact counts 1 1 [(0, 2), (1, 2)]
+m, length, exact counts 2 0 [(2, 1)]
+m, length, exact counts 2 2 [(0, 96), (1, 120), (2, 40)]
+m, length, exact counts 2 3 [(0, 1920), (1, 1776), (2, 400)]
+fresh 10, fresh 5, grouped 10 23/5 18/5 33893/31775
+five compatible relabeling costs PASS
+--- graph/atlas
+229 Two populations reach the same price
+230 How far can the second block split?
+231 From five exact planes to five angular neighborhoods
+232 A false saving hides an actual linear cost
+233 A fixed number of fair bits cannot balance ten labels
+234 Twenty sites, ten units of cover
+235 When the cover stops working
+236 Four contacts can close the gap
+Offline rendering and all controls OK at 1360px, 320px.
+198–208 verification complete.
