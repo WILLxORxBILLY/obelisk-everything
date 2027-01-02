@@ -2708,6 +2708,15 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   row is a corner of the cube and each fact a face; 135 = 3 · 5 · 9 full silent sets in three cells, and 30 = 8!/|AGL(3, 2)| = 40,320/1,344,
   the full silent sets whose seven facts are all four-sets; the doubt: for d ≠ 0, exactly 4 of the 7 nonzero facts have f(d) = 1. So the
   distance depends on a basis of three written facts, not on their span.]
+  **Lincoln on the doubt (by hand, not audited):** in makings there is a ground, since facts are silent and an act joins only two that
+  are other, so a sum of written facts is never made from them (as round 60's `no_act_makes_lasting`); but that is a fact of makings,
+  which P1 and run 92 (`Who.nobody`) forbid reading, so left there the basis is a name, 28 unordered bases, about log₂ 28 ≈ 4.8 bits per
+  cube. In meanings: count only the facts of least reach (how many things a fact is other to, read by comparing alone); in the cube a
+  one-cell fact is other to 2 things, a two-cell sum to 4, the three-cell sum to 6, so least reach picks the three one-cell facts with no
+  name, and far is then the cube's own distance; it fails where several bases share the least reach. Line: "'written' is not readable
+  (makings, P1, run 92); count the facts of least reach (a meaning). In the cube that picks one fact per cell." [Checked here by hand:
+  28 = 168/3!, log₂ 28 = 4.81; the reach counts hold against the nine things of the three cells, so least reach rests on the cells' own
+  ways, which the chain fixes from the start and the disclosures (`CellsForced`).]
 - *Step 296 in progress (Maldacena, `d2c6be6c4`, "circuits so far, native file, search programs"; partly rechecked here).*
   `BothPayHalfScan.py` runs to "ALL OK" (no log committed yet): of the 28 comparings with 7 answers where both sides pay that step 284
   left open, 6 are now read with at most as many products as turns, all by the half-linear search, each rebuilt from its two walks and
