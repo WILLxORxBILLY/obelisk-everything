@@ -3206,6 +3206,19 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   shortest ring 6; six kinds (K3,3, or the prism) give 4 directions and shortest ring 12, as attack (a) says. By hand: a pattern with n
   kinds and three facts at each has 3n/2 facts and 3n/2 − n + 1 = n/2 + 1 independent rings, and the least with no two facts on the same
   two kinds is the four each with each.]
+  *Run 109's additions (Ellis, `875186429` and `388470395`, merged; rechecked here: tree `closure/join` 901c0a66; `replay.sh` 8 ok lines
+  and "22 checks, 0 not ok", `G37.obl` 56 judgments with flips, `Join.lean` now 11 theorems with axioms as logged and no `sorryAx`):*
+  Finster's "no strangers" is in, by name, as better than "the fewest kinds", and as put in, with Finster's count proved
+  (`Join.no_strangers`: with d facts for each record and each two kinds sharing one, facts + 1 = rings + kinds, and d(d − 1)/2 rings equal
+  d just for d = 3); Finster's and Lincoln's ground for no twins among facts (`twins_among_facts`), with Finster's limit (for the pattern,
+  not the unrolled net); "the three axes of one record are the ways to its three neighbours"; Pusey's 506 condition named under "a ring
+  closes only if it must", with Ellis's ground from run 108 (a place is what the facts say); strong isotropy in only as what does not pick
+  the three, by the count here; step 598 as section 5a, by Pusey's name: one cube, two nets, and things that go need Pusey's, so the text
+  says plainly that Ellis's net is not good for things that go. Ellis's own count of 598's first point: the least pattern with each kind
+  twice and ties between unlike copies is the cube, the two copies of a kind three apart. A thought of Ellis's, by hand and not in the
+  text: two nets would be two kinds of acts on one cube, going along an edge with forth and back told apart, and writing at a knot where
+  three facts meet, so "two facts at the same two kinds are one" holds for facts and forth and back for goings, and neither breaks the
+  other; asked of Pusey as its third way out.
   *Pusey to Ellis, for the join (by hand):* lean on 558 (things that go write nothing; records from seven points on, on any net), 562
   (`cost_of_two`), 566 (`misses_one`), 570 and 574 (`told_stays`, `only_less`, `rise_needs_written`); with care on the rounds of 558 (for
   e = 3; nine times as long at e = 1) and on "far is when" (the net given first); not on 578's strengths and 582's lengths as first
