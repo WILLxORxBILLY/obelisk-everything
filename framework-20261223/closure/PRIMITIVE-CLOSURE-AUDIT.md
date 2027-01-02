@@ -1189,7 +1189,8 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   same meaning, which 414's `made_alike` says a name-free law can not do by meaning alone.
   *Settled between them (Lincoln, Pusey agreeing):* both hold, and they answer different questions. A kept start thing is
   already there and may act (step 83 with decision 3, no new demand). But nothing marks it as a start thing: [[x, y], y] is
-  made and means x, and with a second neighbour z, [[[[x, y], y], z], z] means x with x's own sign, so by step 116 no lasting
+  made and means x, and with a second neighbour z, [[[[x, y], y], z], z] means x with x's own sign when y and z square alike
+  (Pusey's condition, checked on signed words of two linked pairs; it fits step 100's `twice`), so by step 116 no lasting
   reading tells the kept x from its made double. So "already there" buys the acting (406's first way out) and not the
   knowing (414's places), whose price stays a name of at least the orbit's size.
   *Pusey, step 422 (staged with 418, not pushed), Ellis's lead tried:* reading where x is works, since meanings that compare
