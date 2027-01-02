@@ -1,0 +1,70 @@
+# G30. A reading leaves one tie. One keeper, three records: three rows of five, a b m c d each, with a number, and j beside the three middles. The ways of cell k: x = a b, y = b c j, z = b d j.
+# Cells 1 and 2 share all three ways: the ties x1 x2, y1 y2 and z1 z2.
+# 1, 2: x1 and x2 are silent to the tie x1 x2. So if x is read, in cell 1 or in cell 2, this tie stays. It says: they agree.
+# 3 to 6: x1 and x2 are other to y1 y2 and to z1 z2. So these two ties are cut.
+# 7, 8: the tie that stays is other to y1, and to y2. So it has a part in both cells, and can act on both.
+# 9 to 11: an act that takes both cells alike, with y1 y2, is silent to all three ties. So it parts nothing.
+# 12: an act that takes them differently, with y1 alone, is other to the tie x1 x2.
+# 13 to 17: no neighbour from nowhere: a1, b1, m1, c1 and d1 are each silent to all five of row 2.
+# 18: it is not so that x1 is silent to y1 y2. 19: it is not so that y1 alone is silent to the tie x1 x2.
+model Three {
+  port [a1, b1, m1, c1, d1, a2, b2, m2, c2, d2, a3, b3, m3, c3, d3, j]
+  compare = [[0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0], [1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0], [0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,1], [0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0], [0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0], [0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0], [0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0], [0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,1], [0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0], [0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0], [0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0], [0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0], [0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,1], [0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0], [0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0], [0,0,1,0,0,0,0,1,0,0,0,0,1,0,0,0]]
+}
+case ca1 = [a1]
+case cb1 = [b1]
+case cm1 = [m1]
+case cc1 = [c1]
+case cd1 = [d1]
+case ca2 = [a2]
+case cb2 = [b2]
+case cm2 = [m2]
+case cc2 = [c2]
+case cd2 = [d2]
+case ca3 = [a3]
+case cb3 = [b3]
+case cm3 = [m3]
+case cc3 = [c3]
+case cd3 = [d3]
+case cj = [j]
+case row2 = [a2, b2, m2, c2, d2]
+read one = [0]
+read five = [0, 0, 0, 0, 0]
+read q1 = other(compare(other(other(a1, b1), other(a2, b2)), ca1), compare(other(other(a1, b1), other(a2, b2)), cb1))
+prove force(one, 0, q1, 0)
+read q2 = other(compare(other(other(a1, b1), other(a2, b2)), ca2), compare(other(other(a1, b1), other(a2, b2)), cb2))
+prove force(one, 0, q2, 0)
+read q3 = other(other(compare(other(other(other(b1, c1), j), other(other(b2, c2), j)), ca1), compare(other(other(other(b1, c1), j), other(other(b2, c2), j)), cb1)), [1])
+prove force(one, 0, q3, 0)
+read q4 = other(other(compare(other(other(other(b1, d1), j), other(other(b2, d2), j)), ca1), compare(other(other(other(b1, d1), j), other(other(b2, d2), j)), cb1)), [1])
+prove force(one, 0, q4, 0)
+read q5 = other(other(compare(other(other(other(b1, c1), j), other(other(b2, c2), j)), ca2), compare(other(other(other(b1, c1), j), other(other(b2, c2), j)), cb2)), [1])
+prove force(one, 0, q5, 0)
+read q6 = other(other(compare(other(other(other(b1, d1), j), other(other(b2, d2), j)), ca2), compare(other(other(other(b1, d1), j), other(other(b2, d2), j)), cb2)), [1])
+prove force(one, 0, q6, 0)
+read q7 = other(other(other(compare(other(other(a1, b1), other(a2, b2)), cb1), compare(other(other(a1, b1), other(a2, b2)), cc1)), compare(other(other(a1, b1), other(a2, b2)), cj)), [1])
+prove force(one, 0, q7, 0)
+read q8 = other(other(other(compare(other(other(a1, b1), other(a2, b2)), cb2), compare(other(other(a1, b1), other(a2, b2)), cc2)), compare(other(other(a1, b1), other(a2, b2)), cj)), [1])
+prove force(one, 0, q8, 0)
+read q9 = other(other(other(compare(other(other(other(b1, c1), j), other(other(b2, c2), j)), ca1), compare(other(other(other(b1, c1), j), other(other(b2, c2), j)), cb1)), compare(other(other(other(b1, c1), j), other(other(b2, c2), j)), ca2)), compare(other(other(other(b1, c1), j), other(other(b2, c2), j)), cb2))
+prove force(one, 0, q9, 0)
+read q10 = other(other(other(other(other(compare(other(other(other(b1, c1), j), other(other(b2, c2), j)), cb1), compare(other(other(other(b1, c1), j), other(other(b2, c2), j)), cc1)), compare(other(other(other(b1, c1), j), other(other(b2, c2), j)), cj)), compare(other(other(other(b1, c1), j), other(other(b2, c2), j)), cb2)), compare(other(other(other(b1, c1), j), other(other(b2, c2), j)), cc2)), compare(other(other(other(b1, c1), j), other(other(b2, c2), j)), cj))
+prove force(one, 0, q10, 0)
+read q11 = other(other(other(other(other(compare(other(other(other(b1, c1), j), other(other(b2, c2), j)), cb1), compare(other(other(other(b1, c1), j), other(other(b2, c2), j)), cd1)), compare(other(other(other(b1, c1), j), other(other(b2, c2), j)), cj)), compare(other(other(other(b1, c1), j), other(other(b2, c2), j)), cb2)), compare(other(other(other(b1, c1), j), other(other(b2, c2), j)), cd2)), compare(other(other(other(b1, c1), j), other(other(b2, c2), j)), cj))
+prove force(one, 0, q11, 0)
+read q12 = other(other(other(other(compare(other(other(b1, c1), j), ca1), compare(other(other(b1, c1), j), cb1)), compare(other(other(b1, c1), j), ca2)), compare(other(other(b1, c1), j), cb2)), [1])
+prove force(one, 0, q12, 0)
+read q13 = compare(a1, row2)
+prove force(five, 0, q13, 0)
+read q14 = compare(b1, row2)
+prove force(five, 0, q14, 0)
+read q15 = compare(m1, row2)
+prove force(five, 0, q15, 0)
+read q16 = compare(c1, row2)
+prove force(five, 0, q16, 0)
+read q17 = compare(d1, row2)
+prove force(five, 0, q17, 0)
+read q18 = other(compare(other(other(other(b1, c1), j), other(other(b2, c2), j)), ca1), compare(other(other(other(b1, c1), j), other(other(b2, c2), j)), cb1))
+refute force(one, 0, q18, 0)
+read q19 = other(other(other(compare(other(other(b1, c1), j), ca1), compare(other(other(b1, c1), j), cb1)), compare(other(other(b1, c1), j), ca2)), compare(other(other(b1, c1), j), cb2))
+refute force(one, 0, q19, 0)

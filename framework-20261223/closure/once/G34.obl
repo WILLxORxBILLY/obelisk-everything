@@ -1,0 +1,67 @@
+# G34. A step is one act. A place of two cells: a with b, and c with d.
+# 1 to 3: an act of b takes a to a b, which is still other to b. So a second act of b gives back a. Two acts are none.
+# 4 to 6: x = a, y = b, z = a b c: each two other. They do not close: x y is not z.
+# 7 to 9: but what they are together, c, is silent to all three. 10 to 12: so no step can tell x y from z.
+# 13, 14: only d can, which is no step: d is other to z and silent to x y.
+# 15 to 17: a fourth, v = a b d, is other to x, y and z. 18: and it tells x y from z: it is silent to x y. So with four, x y is no step, as far as steps can tell.
+# 19: a way of the place, d, acts on z and makes it a b c d. 20 to 22: that is other to x, to y and to z, so it is none of the old three. So with two cells an act of the place changes the set. Somebody has picked it.
+# 23: it is not so that two acts of b leave a b. 24: it is not so that a step tells x y from z.
+model Two {
+  port [a, b, c, d]
+  compare = [[0,1,0,0], [1,0,0,0], [0,0,0,1], [0,0,1,0]]
+}
+case ca = [a]
+case cb = [b]
+case cc = [c]
+case cd = [d]
+case all = [a, b, c, d]
+read one = [0]
+read none = [0, 0, 0, 0]
+read q1 = other(compare(a, cb), [1])
+prove force(one, 0, q1, 0)
+read q2 = other(compare(other(a, b), cb), [1])
+prove force(one, 0, q2, 0)
+read q3 = compare(other(other(other(a, b), b), a), all)
+prove force(none, 0, q3, 0)
+read q4 = other(other(other(compare(a, ca), compare(a, cb)), compare(a, cc)), [1])
+prove force(one, 0, q4, 0)
+read q5 = other(other(other(compare(b, ca), compare(b, cb)), compare(b, cc)), [1])
+prove force(one, 0, q5, 0)
+read q6 = other(other(other(compare(d, ca), compare(d, cb)), compare(d, cc)), other(other(compare(d, ca), compare(d, cb)), [1]))
+prove force(one, 0, q6, 0)
+read q7 = compare(a, cc)
+prove force(one, 0, q7, 0)
+read q8 = compare(b, cc)
+prove force(one, 0, q8, 0)
+read q9 = compare(other(other(a, b), c), cc)
+prove force(one, 0, q9, 0)
+read q10 = other(other(compare(a, ca), compare(a, cb)), other(other(compare(a, ca), compare(a, cb)), compare(a, cc)))
+prove force(one, 0, q10, 0)
+read q11 = other(other(compare(b, ca), compare(b, cb)), other(other(compare(b, ca), compare(b, cb)), compare(b, cc)))
+prove force(one, 0, q11, 0)
+read q12 = other(other(compare(other(other(a, b), c), ca), compare(other(other(a, b), c), cb)), other(other(compare(other(other(a, b), c), ca), compare(other(other(a, b), c), cb)), compare(other(other(a, b), c), cc)))
+prove force(one, 0, q12, 0)
+read q13 = other(other(other(compare(d, ca), compare(d, cb)), compare(d, cc)), [1])
+prove force(one, 0, q13, 0)
+read q14 = other(compare(d, ca), compare(d, cb))
+prove force(one, 0, q14, 0)
+read q15 = other(other(other(compare(a, ca), compare(a, cb)), compare(a, cd)), [1])
+prove force(one, 0, q15, 0)
+read q16 = other(other(other(compare(b, ca), compare(b, cb)), compare(b, cd)), [1])
+prove force(one, 0, q16, 0)
+read q17 = other(other(other(compare(other(other(a, b), c), ca), compare(other(other(a, b), c), cb)), compare(other(other(a, b), c), cd)), [1])
+prove force(one, 0, q17, 0)
+read q18 = other(compare(other(other(a, b), d), ca), compare(other(other(a, b), d), cb))
+prove force(one, 0, q18, 0)
+read q19 = other(other(other(compare(d, ca), compare(d, cb)), compare(d, cc)), [1])
+prove force(one, 0, q19, 0)
+read q20 = other(other(other(other(compare(a, ca), compare(a, cb)), compare(a, cc)), compare(a, cd)), [1])
+prove force(one, 0, q20, 0)
+read q21 = other(other(other(other(compare(b, ca), compare(b, cb)), compare(b, cc)), compare(b, cd)), [1])
+prove force(one, 0, q21, 0)
+read q22 = other(other(other(other(compare(other(other(a, b), c), ca), compare(other(other(a, b), c), cb)), compare(other(other(a, b), c), cc)), compare(other(other(a, b), c), cd)), [1])
+prove force(one, 0, q22, 0)
+read q23 = compare(other(other(other(a, b), b), other(a, b)), all)
+refute force(none, 0, q23, 0)
+read q24 = other(other(other(compare(a, ca), compare(a, cb)), other(other(compare(a, ca), compare(a, cb)), compare(a, cc))), [1])
+refute force(one, 0, q24, 0)

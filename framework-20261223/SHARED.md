@@ -751,6 +751,31 @@ Full text: `closure/first/README.md`; page `closure/first/atlas.html`; plate 22;
 - **Steps 458 and 462 rechecked here** (Pusey, `6c67da017`: `EveryChange.lean` and `SureIsSure.lean` with axioms as logged, no `sorryAx`; `EveryChangeScan.py` and `SureIsSureScan.py` as logged; `s458_one_doubled.obl` 5 judgments, each refused when turned round alone).
 - **Step 466 rechecked here** (Pusey, `f6e6a2fcf`: `OneMotion.lean` with axioms as logged, no `sorryAx`; `OneMotionScan.py` as logged; `s466_who_acts_first.obl` 8 judgments, each refused when turned round alone).
 - **Step 292 rechecked here** (Maldacena, `552aed9af`: `NetBlind.lean` with axioms as logged, no `sorryAx`; `net-blind/replay.sh --visual` all PASS, `92m_net_blind.obl` 13 judgments each refused when turned round alone).
+- **Run 98 rechecked here** (`fc9ad5eb4`, merged; trees `closure/corner` 1b68ef18, `closure/keep` a783f595; `closure/corner/replay.sh` 8 ok lines, `G26.obl` 21 judgments each refused when turned round alone, `Corner.lean` 13 main theorems on standard axioms, no `sorryAx`; `closure/keep/replay.sh` 10 ok lines).
+- **Steps 470 and 474 rechecked here** (Pusey, `ba0476814`, with 466 corrected: `AllWays.lean` and `RingOrder.lean` with axioms as logged, no `sorryAx`; `AllWaysScan.py` and `RingOrderScan.py` as logged; `s470_ring_of_four.obl` 10 judgments, each refused when turned round alone).
+- **Run 98 mended, rechecked here** (`b25d47856`, merged; `closure/corner` tree d3cc5a65; `closure/corner/replay.sh` 8 ok lines, `Corner.lean` 15 main theorems on standard axioms, with `sure_has_the_minus` and `pairings`).
+- **Finster's time files rechecked here, not merged** (branch `claude/finster-ten-words`, `b698f8da0`: the package replay ALL OK, with `Twin`, `KeptTime`, `OneTime` and `NoArrow` compiling with axioms as logged and no `sorryAx`, and all programs and judgments as logged).
+- **Run 99 rechecked here** (`5ec093f85`, merged; trees `closure/share` 4d5537e7, `closure/corner` daece9e2; `closure/share/replay.sh` 8 ok lines, `G27.obl` 25 judgments each refused when turned round alone, `Shared.lean` 10 theorems on standard axioms; `closure/corner/replay.sh` 8 ok lines).
+- **Run 99 mended, rechecked here** (`f8af0effa`, merged; trees `closure/share` a366cfca, `closure/corner` 9ff9bed4; both replays 8 ok lines): for one who has read the answer the three sure things are alike, and which is called time is a name.
+- **Steps 478 and 482 rechecked here** (Pusey, `b410a42d6`: `EvenRing.lean` and `Region.lean` with axioms as logged, no `sorryAx`; `EvenRingScan.py` and `RegionScan.py` as logged; `s478_square.obl` 4 and `s482_region.obl` 11 judgments, each refused when turned round alone).
+- **Run 100 rechecked here** (`408b1df2b`, merged; trees `closure/rest` a89a141c, `closure/share` a3a1c638, `closure/corner` c4b4fb4f; `closure/rest/replay.sh` 8 ok lines, `G28.obl` 15 judgments each refused when turned round alone, `Rest.lean` 7 theorems on standard axioms; the share and corner replays 8 ok lines each).
+- **Step 486 rechecked here** (Pusey, `5222aeb6b`: `ManyRecords.lean` with axioms as logged, no `sorryAx`; `ManyRecordsScan.py` as logged; `s486_two_records.obl` 14 judgments, each refused when turned round alone).
+- **Step 490 rechecked here** (Pusey, `f1b355613`: `Steps.lean` 11 theorems with axioms as logged, no `sorryAx`; `StepsScan.py` as logged; `s490_slant.obl` 7 judgments, each refused when turned round alone; the 9 against 5 for one square checked by hand from the Pfaffian).
+- **Run 101 rechecked here** (`c3fd698a0`, merged; tree `closure/nearby` 413b9117; `closure/nearby/replay.sh` 8 ok lines, 0 not ok; `G29.obl` 14 judgments, each refused when turned round alone; `Near.lean` 6 theorems on standard axioms; the rest, share and corner replays 0 not ok). The Finster session's count of readings against meetings is rechecked with my own program in `closure/recount/` (`readings_check.py`, `readings_big.py`): the edge is about 1.3 readings per meeting of two, about 0.65 per cell.
+- **Run 102 rechecked here** (`82fd5fad2`, merged; tree `closure/staynear` 39cf8de2; `closure/staynear/replay.sh` 10 ok lines, 0 not ok; `G30.obl` 19 judgments, each refused when turned round alone; `Stay.lean` 6 theorems on standard axioms; `closure/nearby`, mended, 0 not ok).
+- **Turok, the bill and Common_22_Runs rechecked here** (`596dc184f`, `512a5ba60`, merged: both SHA256SUMS pass; `verify_bill.py`, `cut_check.py` and `check_indep.py` as logged; `gen25.py` and `gen24.py` rebuild their `.obl` and `replay.json` byte for byte; `Common_23_Bill` and `Common_22_Runs`, 7 judgments each, each refused when turned round alone). All 120 comparings of step 276 are now within the factor 1.
+- **Steps 494 and 498 rechecked here** (Pusey, `955d631d8`: `Mirror.lean` 7 and `Lasting.lean` 6 theorems with axioms as logged, no `sorryAx`; `MirrorScan.py` and `LastingScan.py` as logged; `s498_nothing_made_rests.obl` 2 judgments, each refused when turned round alone).
+- **Step 502 rechecked here** (Pusey, `cdcc06bc3`: `Partner.lean` 6 theorems with axioms as logged, no `sorryAx`; `PartnerScan.py` as logged; `s502_partner.obl` 12 judgments, each refused when turned round alone). It narrows 498: the reason from below for three holds for things without a mass only.
+- **Run 103 rechecked here** (`10618f933`, merged; tree `closure/hold` 78883512; `closure/hold/replay.sh` 9 ok lines, 0 not ok; `G31.obl` 15 judgments, each refused when turned round alone; `Hold.lean` 6 theorems, two with no axioms and four on standard axioms; staynear and nearby 0 not ok). The Finster session's pass-on formulas are rechecked with my own program (`closure/recount/passon_check.py`).
+- **Step 506 rechecked here** (Pusey, `d8d610bde`: `WhyThree.lean` 13 theorems with axioms as logged, no `sorryAx`; `WhyThreeScan.py` as logged; `s506_five.obl` 10 judgments, each refused when turned round alone; the 3 + 2 tables on four points also built here by hand).
+- **Run 104 rechecked here** (`7fa4375bd`, merged; tree `closure/room` 69c97b0a; `closure/room/replay.sh` 8 ok lines, 0 not ok; `G32.obl` 17 judgments, each refused when turned round alone; `Room.lean` 8 theorems on standard axioms; hold 0 not ok).
+- **Run 105 rechecked here** (`740efcbe8`, merged; tree `closure/three` 2bb7c987; `closure/three/replay.sh` 8 ok lines, 0 not ok; `G33.obl` 21 judgments, each refused when turned round alone; `Three.lean` 6 theorems on standard axioms; room and corner 0 not ok). Herbut (arXiv 1211.1317) and Nielsen and Rugh (hep-th/9407011), named there, checked here.
+- **Run 106 rechecked here** (`b6ab43a89`, merged; tree `closure/once` 5315f80d; `closure/once/replay.sh` 8 ok lines, 0 not ok; `G34.obl` 24 judgments, each refused when turned round alone; `Once.lean` 12 theorems on standard axioms; three and ways 0 not ok).
+- **Step 510 rechecked here** (Pusey, `26c27eda6`, with the correction of 506: `RingAngle.lean` 6 theorems with axioms as logged, no `sorryAx`; `RingAngleScan.py` as logged; `s510_only_the_i.obl` 4 judgments, each refused when turned round alone; "only an angle" also checked here by program: the tables that commute with the three steps are exactly a + b i).
+- **Step 514 rechecked here** (Pusey, `983120a02`: `TwoKinds.lean` 8 theorems with axioms as logged, no `sorryAx`; `TwoKindsScan.py` as logged; `s514_two_kinds.obl` 5 judgments, each refused when turned round alone; the sign (−1)^(a·b) for things of a and b points checked here by hand).
+- **Lincoln round 60 rechecked here** (`8dbb308e4`, merged; `new/what-lasts/replay.sh` ALL PASS with Mathlib and `obelisk-lang`; `Lasts.lean` 7 theorems on standard axioms; counts recounted with my own program, `closure/recount/lasts_check.py`).
+- **Step 518 rechecked here** (Pusey, `d3ba01b1d`: `Fall.lean` 5 theorems with axioms as logged, no `sorryAx`; `FallScan.py` as logged; no `.obl`, as the step says). A length is one over what a link counts, and where things count less all fall alike.
+- **Run 107 rechecked here** (`277a99cd2`, merged; tree `closure/where` 92b3055a; `closure/where/replay.sh` 8 ok lines, 0 not ok; `G35.obl` 30 judgments, each refused when turned round alone; `Where.lean` 13 theorems, two with no axioms; once and room 0 not ok).
 - **Finster's FIFTEEN package rechecked here, not merged** (branch `claude/finster-ten-words`, `ef7caf92f`; its replay ALL OK, 20 of 20: programs to their logs, `ways.obl` 14, `carry.obl` 9 and `place.obl` 6 judgments with flips, five Lean files with axioms as logged and no `sorryAx`).
 - **Step 288 rechecked here** (Maldacena, `c73abb584`: `RuleOfSums.lean` with axioms as logged, no `sorryAx`; `RuleOfSumsScan.py` as logged; `91m_rule_of_sums.obl` 6 judgments, each refused when turned round alone; `rule-of-sums/replay.sh --visual` all PASS).
 - **Lincoln round 59 rechecked here** (`0fce78739`, merged locally; `new/agreeing-pasts/replay.sh` ALL PASS with Mathlib and `obelisk-lang`: `PastBounds.lean` 3 theorems on standard axioms; `Company.obl` 4 judgments, each refused when turned over; all eight fixed-seed runs as logged; about four minutes; now in `tools/run_all.sh`). Do pasts that agree fill space? Under P2 ("when they are other", partners by lot) they are thin, power about 2.25 on 64^3, the part of the ball filled falling (43, 29, 21, 14, 10 in 100), like Pusey's 2.2 for all that can be made; a law that looks at the company (the weaker reading of decision 3) fills, the part growing to 50 in 100 on 20^3.
@@ -959,6 +984,7 @@ Full text: `closure/keep/README.md`; page `closure/keep/atlas.html`; plate 28; r
 - **Every record, in every world, has three cells of its own** (`own_three_cells`). Of 800 records drawn in four bigger worlds each has 15 made things beside what is kept, and five each two other that are together the kept one (`own.log`).
 - **So "four" no longer needs** completeness, an i of the world, O7.2, or a choice of two cells. **Read into it:** the judge keeps one thing; the judge looks at the record's own part (attack this first); ways are directions.
 - **Two keepers** who are sure of both things have one i (`two_keepers`).
+- **Settled by run 98:** none by itself. It is the way between the sure corner and the four open ones.
 - **Next:** which of the four is time?
 
 ## Every change, and its odds (Jan 2, Pusey session, step 458)
@@ -982,6 +1008,235 @@ An answer to step 288 (the Maldacena session): why does an opposite pair count m
 For hard problem 1.
 - **In a start without rounds all orders are one motion,** seen with other names, if each start thing acts once in each beat (`checks/OneMotion.lean`, any size). The names are changed by acts of the start things.
 - **Each beat is a turn.** So such a world has quantum motion by itself, and nobody picks.
-- **With one start thing doubled** it leaves the words by itself and is never just as it was.
+- **Corrected (step 474):** by this rule a world stays with words, also with a start thing doubled.
 - **Put in:** each start thing acts once in each beat, one after the other. No rounds.
-- **Open:** why once each. And starts with rounds, where the order is more than a name.
+- **Why once each, and starts with rounds:** step 470.
+## Time is the way between sure and open (Jan 2, Ellis session, run 98; hard problem 3)
+
+Full text: `closure/corner/README.md`; page `closure/corner/atlas.html`; plate 29; replay `closure/corner/replay.sh`. Builds on runs 87 to 97, steps 27, 160 and 170, the Finster session's twins and light-like ways, and the Lincoln session's proof that no corner of the four is singled out (told to me).
+- **A record makes just one of five sure, in every world** (`Corner.marks_one`; 3,240 of 3,240 in E6, 4,800 of 4,800 in four bigger worlds). The four others stay open. With seven it can miss: 30 of 135 full records (`seven_can_miss`).
+- **Nothing marked, no time** (not "no record, no time": one sure thing can mark a corner) (`no_mark_no_time`). With a record the cell of ten links splits into one way to the sure corner, one from the thing to its record, and two across (`with_a_record`).
+- **Space is the three ways to pair the four open corners.** They are silent to the sure one and each two other (`three_axes`; G26, 21 judgments). So they are x, y, z of step 27, and the sure corner does the work of its kept i (`pairings`; a first version said "of its 1", which was wrong).
+- **The minus** does not come from counting (`counting_is_flat`, as steps 160 and 170). **It is there because the sure corner is made, and what is made squares to minus one** (`sure_has_the_minus`: (t w + X)(t w − X) = −(t² − x² − y² − z²); after the Lincoln session's "one ground, the kept i"). Put in: that this product counts. Other grounds: no share below nothing (`shares_make_a_cone`), or news that stays small (`marked_is_time`, run 88), or light-like links to the sure corner (`light_ways`, Finster). Not shown: that these speak of one length.
+- **Read into it:** ways are directions (attack this first); the record is full; the product that counts.
+- **Limit:** one record offers three times, one for each of thing, record and "they agree", by the choice of the five (Finster). As long as the answer is not read, only "they agree" is sure. For one who has read it the three are alike: acts exchange any two of them in any world (`Shared.change_places`, run 99; Finster, `agree_is_alike`). Then which one is called time is a name.
+- **Settled by run 99:** facts do not clash, and one fact for all gives one time.
+- **Next:** why is there one time for all?
+
+## One fact for each ring (Jan 2, Pusey session, step 470)
+
+For hard problem 1, and for "Force the time".
+- **Of the order of acting only one number for each ring is a fact:** steps forward less steps back (`checks/RingOrder.lean`). Without a ring before and after is a name.
+- **No beats and no clock for all:** it is enough that two that are other take turns. 200 runs gave the motion of the beats (`checks/RingOrderScan.py`).
+- **Acting twice in a row is a change of names** (`twice_is_names`). For two things alone that forces the turns.
+- **Same shape as step 236:** one bit more around a cycle, none without. That they are one is not shown.
+- **Open:** why take turns where a thing is other to several. And which start things are the ones that act.
+
+## Let all act, in every way (Jan 2, Pusey session, step 474)
+
+For hard problem 1. What a world does by itself.
+- **Every way counts once, and opposite ways go out.** Then just the ways are left in which silent things act.
+- **That is a turn** in every start without an even ring (`checks/AllWays.lean` for starts without rounds, any size; 86 of 86 small starts). With an even ring never (56 of 56).
+- **No order, no pick, no how often.** All ways of every length come to the same round (Cartier and Foata).
+- **Past the words by itself:** two things that are other give S = 8/3 after one round.
+- **Corrects step 466:** by its rule a doubled thing only changes names.
+- **Even rings:** step 478. **Open:** why one round follows another.
+## One time for all who miss a copy (Jan 2, Ellis session, run 99; hard problems 1 and 3)
+
+Full text: `closure/share/README.md`; page `closure/share/atlas.html`; plate 30; replay `closure/share/replay.sh`. Builds on runs 94, 96, 97 and 98, with an attack by the Finster session built in, and points from the Lincoln and Pusey sessions (told to me).
+- **One time because facts do not clash.** Two times need two sure things that are other to each other (`Shared.two_times_need`). Two sure corners are silent, so they are one time, t₁ + ε t₂ (`two_are_one`, `any_number_is_one`, `one_reader`).
+- **Only while the ways of space are open.** Who has read the answer is sure of one way as well, and it falls in with time: a ray of light is left (Finster, `one_ray`).
+- **Two readers** can share a time just when what they keep is silent (`share_iff`). Blindly this does not carry over: in 30 to 43 % of all threes two pairs can and the third can not (`shared.log`).
+- **One fact with many copies gives one time to all who miss at least one copy** (`all_who_miss_one`; 247 of 252 readers, the 5 others reach all copies). Who reaches all and is sure of what holds them together stands outside (`who_stands_outside`).
+- **Space is not shared by this,** but all three relations between the ways of two cells can be sure together while each way is open (`ways_can_be_joined`; G27, 25 judgments).
+- **Read into it:** that there is a fact for all (attack this first). Shared is the axis, not its direction, and not the hour.
+- **Settled by run 100:** space can not be copied. Each cell has the rest of the world for its space.
+- **Next:** why is there one space for all?
+
+## One sign for each ring (Jan 2, Pusey session, step 478)
+
+For hard problems 1 and 2.
+- **What goes wrong at an even ring is one sign,** of all its things together (`checks/EvenRingScan.py`). If nothing can turn it, it is a fact, and the round of all ways is a turn.
+- **In a world of links that is always so,** on squares, on a cube, on any net (`checks/EvenRing.lean`, `ring_is_silent`).
+- **An open ring sign settles by itself:** for a square 9 to 5 in each round, 0.997 after 10. For the square nets tried and a cube just one choice is best. Not for all nets: 65 of 107.
+- **Rings, a turn and a record together:** not with up to 6 things, 21 starts of 7.
+- **Nets without end with a record:** step 482.
+
+## A record belongs to a border (Jan 2, Pusey session, step 482)
+
+- **One more thing in a world of links leaves all ring signs alone just where it touches the border of a region** (`checks/Region.lean`, `crossings`).
+- **Three points of one colour, as on a chess board, will do:** the round stays a turn and a record can be kept, in a net of squares of any size (`same_colour`; `checks/RegionScan.py`).
+- **Only one such thing for each net:** with two, 0 of 28.
+- **Open:** worlds with many records.
+## Time can be copied, space can not (Jan 2, Ellis session, run 100; hard problem 3)
+
+Full text: `closure/rest/README.md`; page `closure/rest/atlas.html`; plate 31; replay `closure/rest/replay.sh`. Builds on runs 98 and 99, and on the fourth run (`related/ELLIS-frame.md`), which had the exclusion for two places.
+- **Time is sure, so it has any number of copies** (`Rest.time_can_be_copied`). **The ways of space are open: who holds all three of a cell leaves nothing for others** (`nothing_for_others`, `space_can_not_be_copied`; G28, 15 judgments).
+- **The rest of the world is the space of a cell.** In a settled world (what is silent to all that is sure is sure) the rest holds all three open ways, truly and once (`the_rest_holds_it`, `a_true_picture`; 7,560 of 7,560 cells in all settled worlds of 2 to 4 cells, never twice).
+- **One single way can be shared by any number** (`one_way_for_any_number`), and sure agreements of two cells never clash with one naming (`one_way_at_a_time`). With three cells they can (Finster).
+- **How many it takes:** in blind worlds more than half of the others (10 others: 20 % at half, 91 % at 70 %). In a ring three, in small nets four, in a large flat net seven (Finster). The exact rule for two parts is the cleaning lemma (Finster). So near may be read as: who holds your space.
+- **Read into it:** the world is settled (attack this first); to share a way is to be sure that it agrees. Not each settled world is a space with lengths (Maldacena session: 162 of 2,295).
+- **Settled by run 101:** facts make a near.
+- **Next:** why is there a near and a far?
+- **Many records:** step 486, with the one thing a net has.
+
+## As many records as one likes (Jan 2, Pusey session, step 486)
+
+- **One thing at a border is enough for any number of records,** nine points for each, and none knows of another (`checks/ManyRecords.lean`, `in_a_block`, `side_by_side`). Step 482 had said no; that is corrected there.
+- **At most one for six points,** and one less at 12 and 18 points and 24 more each time (`checks/ManyRecordsScan.py`; argued on paper).
+- **Nets joined by single links can each have their own such thing,** and the round is still a turn. Joined by two links it is none.
+- **If a record lasts while all act:** step 498.
+
+## The ring sign makes space round (Jan 2, Pusey session, step 490)
+
+For hard problems 2 and 3, which meet here.
+- **The round of all ways turns the points of a net** by (1 + A) / (1 - A), with A the table of its links (`checks/StepsScan.py`; argued on paper for every net).
+- **The ring sign with the most ways is the one for which the two ways across a square go out** (`checks/Steps.lean`, `slant_goes_out`). By step 478 an open sign settles to it.
+- **Then steps in different directions are other, and squares add:** Pythagoras, in any number of directions (`step_other`, `pythagoras`).
+- **Long waves go 4 links in each round in every direction.** With all links alike one kind goes faster on a slant, and the other stands still there.
+- **Put in:** the net and its straight directions. **Open:** why three, what a mass is here, and what a thing at a border does to waves.
+
+## Facts make a near (Jan 2, Ellis session, run 101; hard problem 3)
+
+Full text: `closure/nearby/README.md`; page `closure/nearby/atlas.html`; plate 32; replay `closure/nearby/replay.sh`. Builds on run 100: near is who holds the space of a cell.
+- **Acts alone spread it.** With blind meetings nearly half of the world holds the space of each cell after a few rounds (`near.log`; `Near.spreads` for the speed).
+- **Reading cuts** (`reading_cuts`, `read_stands_alone`; G29, 14 judgments). What is apart shares nothing and stays apart until it meets (`apart_shares_nothing`, `stays_apart`). So near ones are joined by chains of meetings with no reading on the way: 48,238 of 48,238.
+- **Two kinds of world.** r readings for each meeting: at 0.3 the group grows with the world (2.9, 5.1, 8.3, 16.6, 37.6 for 16 to 256 cells), at 0.8 it stays (1.5 to 2.3). The change lies between 0.3 and 0.6. For r above 2 it is sure by hand, for any size (`chains_end`).
+- **A rate from the register?** In worlds whose pasts agree (round 59, Lincoln session) each meeting makes two things, one kept on each side. If keeping is reading, that is r = 1, where facts win.
+- **Read into it:** how often things are read (attack this first); blind meetings; near as in run 100.
+- **Not shown:** that near ones stay near; that near goes three ways.
+- **The price** (Finster session): where the near is safe, most cells were just read, so little space is held. What hangs together falls apart from about 0.65 readings for each meeting as one cell sees it (1.3 for each meeting of two; Finster and framework sessions).
+- **Settled by run 102:** facts, and that only what is joined can meet.
+- **Next:** why do near ones stay near?
+
+## The one who read you stays with you (Jan 2, Ellis session, run 102; hard problem 3)
+
+Full text: `closure/staynear/README.md`; page `closure/staynear/atlas.html`; plate 33; replay `closure/staynear/replay.sh`. Builds on runs 89, 98, 100 and 101, and on a lead of the Finster session.
+- **Near ones stay near if there are facts and if only what is joined can meet.** Different holders of one cell in 150 rounds, of 35: only acts 35, with or without a net; facts and blind meetings 30; facts and a ring 7, a flat net 15 (`stay.log`).
+- **No neighbour from nowhere** (`Stay.no_neighbour_from_nowhere`): what starts in two silent parts is never joined by anything made. Acts add up reach (`reach_adds`). Small things keep the far far (`small_things_keep_the_far_far`).
+- **A reading leaves one tie,** "they agree" (`one_tie_survives`; G30, 19 judgments). If meetings follow such ties, near ones stay near with no net: 2 to 4 of 35 (`ties.log`). To let those meet who share, without that tie, does not do it: 21.
+- **But then the world falls apart into twos,** also with bodies of up to 16 cells (`bodies.log`).
+- **Two that share are parted only by who tells them apart** (`parted_by_who_tells_them_apart`, `handed_down`). So the length of run 87 is the chance to be parted in each act (my reading).
+- **Read into it:** that a tie between two sure things can carry a meeting (attack this first); the rate of readings; the start net for the net rows.
+- **Settled by run 103:** that what was written down is not undone.
+- **Next:** what holds the world together?
+## The round sign is the best at every size, and what lasts rests at holes (Jan 2, Pusey session, steps 494 and 498)
+
+For hard problems 2 and 3.
+- **On closed nets of every even size the best choice of signs lets the slant go out on each square** (`checks/Mirror.lean`, `mirror`, `at_the_mirror`; the last step on paper, after Lieb 1994). So step 490 does not hang on small nets.
+- **Nothing that is made lasts while all act** (`checks/Lasting.lean`, `no_made_thing_lasts`).
+- **What lasts are sums that rest at holes,** at least as many as one colour has points to spare (`how_many_rest`). A whole record can be written in them, with a thing at a border at work.
+- **One hole holds its own in one place only in three directions or more** (`at_a_hole`, and Pólya 1921). In one or two it leaks away over the net. So "three" has a reason from below, and none from above. (Narrowed by step 502: only for things without a mass.)
+- **Put in:** the net and the holes. **Open:** why there are holes, and who writes there.
+
+## A partner on the other side of a mirror is a mass (Jan 2, Pusey session, step 502)
+
+For hard problem 3, and for all who have bodies or clocks.
+- **Two sheets of a net, each point linked to its partner with weight m.** By step 494 the best signs of the second sheet are those of the first turned over. Then going over is one more direction, and **E^2 = p^2 + m^2** (`checks/Partner.lean`, `sheets_twice`; every wave on three nets, `checks/PartnerScan.py`).
+- **Slower than light, a beat at rest, and a moving clock runs slow by the root of 1 - v^2** (`never_as_fast`, `moving_clock`), for long waves.
+- **Step 498 is narrowed:** with a mass one hole holds its own in any number of directions (`held`). The reason from below for "three" is for things without a mass.
+- **Put in:** the second sheet and the number m. **Open:** why there is a second sheet, and how things with a mass act on each other.
+
+## The past holds the world together (Jan 2, Ellis session, run 103; hard problem 3)
+
+Full text: `closure/hold/README.md`; page `closure/hold/atlas.html`; plate 34; replay `closure/hold/replay.sh`. Builds on runs 94, 97, 101 and 102.
+- **A tie is a group:** all who hold a copy of one fact, since agreement carries over (run 94; G31, 15 judgments). Run 102 had left this out.
+- **A world that forgets** (cells are overwritten) falls into pieces of two or three, with up to 32 facts for each body, if one fact in three is passed on (`forget.log`). It can not come back (`Hold.what_fell_apart_stays_apart`). If more is passed on, large bodies hold the world for 300 rounds at least, but then it is stirred: after 100 rounds 31 % of the neighbours are the same, and by chance it would be 28 %.
+- **A world that forgets nothing holds** (`joined_stays_joined`), **and its near comes to rest:** shares have no drift (`no_drift`) and move less and less (`smaller_and_smaller`, `what_can_still_change`). With one in three passed on, a tie in a ring of 60 goes 3.2 steps after 3,000 rounds (`keep.log`).
+- **The price:** n cells hold at most n facts at once (`a_finite_world_must_forget`). To keep its past, a world must grow.
+- **Read into it:** each fact gets new cells (attack this first); a joined start; how often a fact is passed on.
+- **Left alone** (Finster session, counted twice): if copies are read again blindly, one in three passed on, every fact dies. The edge is one in two.
+- **Settled by run 104:** it must come in everywhere.
+- **Next:** where does the new room come from?
+
+## Why three directions (Jan 2, Pusey session, step 506)
+
+For hard problem 3, for the Ellis and Finster sessions, and for all who ask about space.
+- **Three directions need four points in a place, four need six at least** (`checks/WhyThree.lean`, `four_points`, `six_points`; all real tables), if the law is the same at each place, a step sees differences only, and steps in different directions are other.
+- **A place that holds a thing and its record has two cells, so four points** (run 95). So three directions are the most.
+- **With the three come just two kept things, each two other:** five in all, the same pattern as in runs 95 and 97, but tables on points and not made things. They make the mass of step 502, E^2 = p^2 + m1^2 + m2^2, and together an i of the place that is silent to all steps (`own_i`; `checks/WhyThreeScan.py`).
+- **It meets the Finster session's road:** if what two directions make is a direction again there are just three, no more and no fewer. In this place that comes out (`closes`).
+- **Broken by the Finster session (Jan 2), as a demand on a law:** names are no facts, and in step 490 each fact is the same at each place, for any number of directions. So this bounds the steps in a place of four points, and not the directions of space. "Three" still needs that a walker is no more than such a place.
+- **Open:** that all three are used, the weights, and the eight kinds of slow waves.
+## New room must come in everywhere (Jan 2, Ellis session, run 104; hard problem 3)
+
+Full text: `closure/room/README.md`; page `closure/room/atlas.html`; plate 35; replay `closure/room/replay.sh`. Builds on run 103, steps 59, 62 and 66, and counts of the Finster and Lincoln sessions.
+- **Acts make no room** (`Room.acts_make_no_room`).
+- **A body in a void** can send its facts away, up to R = D s / w (`what_a_body_can_keep`, `the_largest_size`; counted in 1, 2 and 3 directions, `room.log`). What leaves at top speed is left alone (`nobody_catches_up`).
+- **A world filled everywhere** needs at least one new cell for each new fact, at every place. An edge or a world without end does not help (`room_must_come_in_everywhere`). It is the argument of the dark night sky.
+- **A new cell has two halves:** what tells twins apart, and one who reads it, who is no sum of old things (`who_tells_twins_apart_is_new`, `twins_and_a_reader_are_a_cell`, `one_reader_one_cell`; G32, 17 judgments). Step 59 had it.
+- **Steady growth twice:** the least growth that keeps the past is also the one that gives time without end and a bounded loss (Lincoln session). No proof that they must meet.
+- **Read into it:** that nothing is undone (attack this first). Why new things come in is supplied, as in the chain (A1).
+- **Sharper** (Lincoln session): the core keeps what was made, and that needs no room. Facts are undone by acts other to them. Room is needed only for what every act leaves alone.
+- **The three are settled by run 105,** if a step is one act and the same steps are there after it.
+- **Next:** why just three directions; why do new things come in?
+
+## One or three, never two and never four (Jan 2, Ellis session, run 105; hard problem 3)
+
+Full text: `closure/three/README.md`; page `closure/three/atlas.html`; plate 36; replay `closure/three/replay.sh`. Beside the Pusey session's 498, 502 and 506 and the Finster session's `just_three` and `StepLike`.
+- **Steps are acts, and acts turn each other.** A step along y makes x into x + y. If the same steps are there after a step, there are just three: x, y, x + y (`Three.just_three`). Of all 27,093 sets of things each two other in places of one to three cells only ones and threes stay the same (`three.log`). One alone is out if the ways of a cell act on each other (`all_or_none`).
+- **Different directions are other** just when lengths add as by Pythagoras (`pythagoras`).
+- **No mass ever:** something is other to all D steps, unless D is odd and all D together are nothing (`when_a_mass_is_possible`, `no_mass_ever`). With one cell D = 3.
+- **A mass is other to what is kept** (`a_mass_undoes_what_is_kept`; G33, 21 judgments), as in the Pusey session's nets.
+- **Read into it:** a step is one act of the core, and not two (attack this first); after a step the same steps are there.
+- **Settled by run 106:** a step is one act just if staying and going each count once.
+- **Next:** why is a step one act; why do new things come in?
+
+## Stay or go, each way once (Jan 2, Ellis session, run 106; hard problem 3)
+
+Full text: `closure/once/README.md`; page `closure/once/atlas.html`; plate 37; replay `closure/once/replay.sh`. Takes up the weakest point of run 105, with what the Finster and Pusey sessions said on it.
+- **Two acts are none** (`Once.one_act_or_none`). A step that is taken for sure turns only signs (`a_sure_step_turns_signs`; Finster session).
+- **One premise and not two:** a step is one act of the core just if staying and going each count once (`one_act_is_each_way_once`). It is a quarter turn (Pusey session).
+- **A whole round,** stay or go any of D ways, c times each (`a_round_of_any_number`): each step is still a mix of steps only for D = 1 or for three that close, for any c. It is a single step again, for the three, only if each way counts once (`a_round_in_one_cell`, `each_way_counts_once`; all 27,093 sets in places of one to three cells). Then x, y, z change places in a ring.
+- **If nothing picks out the steps, what moves is one cell** with three steps (`nothing_picks_the_steps`). A mass picks them (Pusey session).
+- **Once round is a minus** (`once_round_is_a_minus`).
+- **Read into it:** that it shows in what things mean that a step was taken, and not only in a place given beforehand (attack this first). Nets of four directions run. The Pusey session has taken back "three at the most" for nets.
+- **Places are settled by run 107,** near is not.
+- **Next:** where do places come from; why do new things come in?
+## A force is what is left over when squares do not quite add (Jan 2, Pusey session, step 510)
+
+For hard problem 2, and for all who ask about forces.
+- **In a place of four points names brought round a square can differ by one angle only,** a turn of the place's own i (`checks/RingAngle.lean`, `only_an_angle`, `is_a_turn`).
+- **That angle F is just what is left over when squares are added** (`leftover`). It bends a wave round at the distance k / F (`checks/RingAngleScan.py`).
+- **The number of ways is greatest without F,** and its logarithm falls with F^2, for slow changes. So in such a place names agree where the world has settled, without asking for it.
+- **With a mass in the same four points only a sign is left** (`with_a_mass`).
+- **Open:** how F itself moves, an F between a direction and the rounds, what makes F, and how strong it is. So light is not here yet.
+
+## Two kinds of things, odd and even (Jan 2, Pusey session, step 514)
+
+For all who have records, turns or news.
+- **A thing of an odd number of points needs two whole turns to come back,** an even one needs one (`checks/TwoKinds.lean`, `quarter_turn`, `turned_once`).
+- **Two things with no point in common are other to each other just if both are odd** (`change_places`, `both_odd`; all 2510 odd pairs and none of 6513 others, `checks/TwoKindsScan.py`). So one count decides both.
+- **Links alone make even things only.** An odd one has to be put in, like an f with three points.
+- **For news:** two far apart who each ask an odd thing by itself would see each other at once. So if no news goes at once, odd things can only be asked two together. This is a reading, and not built into the worlds with records (steps 482 and 486).
+## What every act leaves alone (Jan 2, Lincoln session, round 60; run 104's open point)
+
+Full text: `new/what-lasts/README.md`; plate `new/what-lasts/plates/lasting.svg`; replay `new/what-lasts/replay.sh`. Checked by a separate agent before publication (`new/what-lasts/audit/AUDIT-lasts.md`). Beside run 104, the Pusey session's 478 and 498, the Finster session's Lasts.lean, and round 58.
+- **What lasts is the kernel of the start's table over GF(2):** a meaning is left alone by every act among the start's things and what they make just when A v = 0, with n − rank of them, and nothing else (`Lasts.lasting_iff`, `lasting_count`; every pattern on 1 to 6 things, 33,867 tables).
+- **No act makes a lasting thing** (the audit's find): if u and v are other, u + v is never in the kernel, since a thing is silent to itself (`no_act_makes_lasting`). So what lasts is held as a sum, never as one made thing: the Pusey session's "resting sum" (498), now with its count.
+- **Counts:** five each two other, 1 (J; `five_sum_lasts`); E6, 0; a row, 1 if odd; a ring, 2 if even, 1 if odd; links on a connected net, (E − V + 1) + [V even] (`ring_lasts`, `odd_everywhere_lasts`; the count by hand), so an L × L torus of links keeps L² + 1 + [L even] (area); a square net of places keeps 2L − 1 (L odd, proof in the audit) or 2L (L even, checked to 60) (side).
+- **Read into it:** the start is supplied (round 58); a disclosure other to a lasting thing ends it; which way a lasting thing reads is a name until asked (step 438).
+- **Next:** does a disclosure rule exist that keeps what lasts?
+
+## What a length is, and why all things fall alike (Jan 2, Pusey session, step 518)
+
+For hard problem 3, and for all who have lengths, clocks or bodies.
+- **The law of all ways has one free number, what a link counts** (Lincoln, step 474). **It is one over the length of the link** (`checks/Fall.lean`, `weights`), and what a mass counts at a place is the beat of the clocks there. So the measure is not one thing more.
+- **Where all counts less, everything falls, and the mass goes out** (`all_alike`; `checks/FallScan.py`).
+- **Light falls twice as far if lengths are stretched as much as clocks are slowed** (`twice`). Step 362 has from the law of lengths that they are.
+- **Wrong guess, counted:** a link that acts by chance in a share of the rounds is not a longer one. The wave is scattered.
+- **Open:** what makes the numbers differ from place to place, out of this same round.
+
+## Places come out of the core (Jan 2, Ellis session, run 107; hard problem 3)
+
+Full text: `closure/where/README.md`; page `closure/where/atlas.html`; plate 38; replay `closure/where/replay.sh`. With the Finster session's attack taken in as section 6.
+- **If going moves nobody else, every two places are other,** also the farthest (`Where.all_places_are_other`). And then links do move only who is at their ends (`a_link_moves`).
+- **Every finite world has places:** things, each two other, such that every thing is the sum of those it is other to (`every_world_has_places`). Two things are other just if they share an odd number (`other_is_shared_places`).
+- **Two counts:** 2k + 1 things seen from one place, 2k + 2 places with the one from which one looks. In the second a place is no thing but what links share.
+- **Choice:** none for two cells (six places, `six_places`), 36 for three. What picks is which things are links (`four_links_meet`; Whitney).
+- **A new cell opens a place into three** (`a_place_opens`). So the room of run 104 is places.
+- **Who surely takes a link stays,** and each way once carries over (`carried_over`).
+- **Going and writing are two kinds of acts** (Finster session): links alone make no record (`no_record_from_links`), and an act of four places takes who is at a place to no place (`who_writes_goes_to_no_place`).
+- **The same step at another place** only with four places, one cell, three directions (`the_same_step_elsewhere`). So the three lives in the cell of who moves, not in the net.
+- **Read into it:** a place is what one can go to by one act without moving others (attack this first).
+- **Next:** what makes places near; why do new things come in?

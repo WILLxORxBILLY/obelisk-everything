@@ -1,0 +1,30 @@
+# Step 470. A ring of four things: a, b, c, d, each other to the two beside it. In a beat each acts once. turn(y, x) is what y makes of x.
+# First a and c, then b and d: the way round goes forward twice and back twice, its number is 0. After two beats all is back.
+# One after the other round the ring, a, b, c, d: forward three times and back once, its number is 2. Here after two beats it is not, and after three it is. So the number is a fact. Told by comparing with the four.
+model Ring {
+  port [a, b, c, d]
+  compare = [[0, 1, 0, 1], [1, 0, 1, 0], [0, 1, 0, 1], [1, 0, 1, 0]]
+}
+case all = [a, b, c, d]
+zero = other(a, a)
+read none = compare(zero, all)
+read h1 = compare(other(turn(d, turn(b, turn(c, turn(a, turn(d, turn(b, turn(c, turn(a, a)))))))), a), all)
+prove force(none, 0, h1, 0)
+read h2 = compare(other(turn(d, turn(b, turn(c, turn(a, turn(d, turn(b, turn(c, turn(a, b)))))))), b), all)
+prove force(none, 0, h2, 0)
+read h3 = compare(other(turn(d, turn(b, turn(c, turn(a, turn(d, turn(b, turn(c, turn(a, c)))))))), c), all)
+prove force(none, 0, h3, 0)
+read h4 = compare(other(turn(d, turn(b, turn(c, turn(a, turn(d, turn(b, turn(c, turn(a, d)))))))), d), all)
+prove force(none, 0, h4, 0)
+read o1 = compare(other(turn(d, turn(c, turn(b, turn(a, turn(d, turn(c, turn(b, turn(a, turn(d, turn(c, turn(b, turn(a, a)))))))))))), a), all)
+prove force(none, 0, o1, 0)
+read o2 = compare(other(turn(d, turn(c, turn(b, turn(a, turn(d, turn(c, turn(b, turn(a, turn(d, turn(c, turn(b, turn(a, b)))))))))))), b), all)
+prove force(none, 0, o2, 0)
+read o3 = compare(other(turn(d, turn(c, turn(b, turn(a, turn(d, turn(c, turn(b, turn(a, turn(d, turn(c, turn(b, turn(a, c)))))))))))), c), all)
+prove force(none, 0, o3, 0)
+read o4 = compare(other(turn(d, turn(c, turn(b, turn(a, turn(d, turn(c, turn(b, turn(a, turn(d, turn(c, turn(b, turn(a, d)))))))))))), d), all)
+prove force(none, 0, o4, 0)
+read n1 = [compare(other(turn(d, turn(c, turn(b, turn(a, turn(d, turn(c, turn(b, turn(a, a)))))))), a), a)]
+read n2 = [1]
+prove force(n1, 1, n2, 1)
+prove force(n2, 1, n1, 1)

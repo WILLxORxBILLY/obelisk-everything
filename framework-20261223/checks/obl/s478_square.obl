@@ -1,0 +1,21 @@
+# Step 478. A square of four links, a, b, c, d, between the points 1, 2, 3, 4: a is 1-2, b is 2-3, c is 3-4, d is 4-1. The link e hangs on the point 1, it goes from 1 to 5. Two links are other if they have one point in common. And f is no link: it is other to a alone.
+model Square {
+  port [a, b, c, d, e, f]
+  compare = [[0, 1, 0, 1, 1, 1], [1, 0, 1, 0, 0, 0], [0, 1, 0, 1, 0, 0], [1, 0, 1, 0, 1, 0], [1, 0, 0, 1, 0, 0], [1, 0, 0, 0, 0, 0]]
+}
+case links = [a, b, c, d, e]
+zero = other(a, a)
+read none = compare(zero, links)
+ring = other(a, other(b, other(c, d)))
+# the ring as a whole is silent to each link, also to the one that hangs on it: no link can turn its sign
+read a1 = compare(ring, links)
+prove force(none, 0, a1, 0)
+# what links make is silent to it as well
+read a2 = [compare(ring, turn(a, e)), compare(ring, turn(b, turn(a, e))), compare(ring, turn(d, c))]
+read b2 = [0, 0, 0]
+prove force(b2, 0, a2, 0)
+# the thing that is no link can turn it
+read a3 = [compare(ring, f)]
+read b3 = [1]
+prove force(a3, 1, b3, 1)
+prove force(b3, 1, a3, 1)

@@ -1,0 +1,40 @@
+# Step 506. A place of two cells: x1 and y1 are one, x2 and y2 the other, a thing and its record.
+# Five things of this place: three that can be steps, b1, b2, b3, and two that stay, j and k. Which are which goes by the tables in WhyThree.lean (five). Here is what they are to each other.
+model Place {
+  port [x1, y1, x2, y2]
+  compare = [[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]]
+}
+case all = [x1, y1, x2, y2]
+b1 = x1
+b2 = other(y1, x2)
+b3 = other(y1, y2)
+j = other(x1, y1)
+k = other(y1, other(x2, y2))
+# each two are other, ten pairs
+read met = [compare(b1, b2), compare(b1, b3), compare(b2, b3), compare(b1, j), compare(b2, j), compare(b3, j), compare(b1, k), compare(b2, k), compare(b3, k), compare(j, k)]
+read yes = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+prove force(met, 1, yes, 1)
+prove force(yes, 1, met, 1)
+# the five together are silent to all. So there is no sixth: it would be other to each of the five, and five times other is other to the whole
+zero = other(x1, x1)
+read none = compare(zero, all)
+read five = compare(other(b1, other(b2, other(b3, other(j, k)))), all)
+prove force(none, 0, five, 0)
+# the two that stay make the i of the place: silent to all three steps, and other to each of the two
+read steps = [compare(other(j, k), b1), compare(other(j, k), b2), compare(other(j, k), b3)]
+read no = [0, 0, 0]
+prove force(no, 0, steps, 0)
+read stay = [compare(other(j, k), j), compare(other(j, k), k)]
+read two = [1, 1]
+prove force(stay, 1, two, 1)
+prove force(two, 1, stay, 1)
+# two steps together are to all three steps as the third one is (the Finster session's line: what two directions make is a direction again)
+case three = [b1, b2, b3]
+read a12 = compare(other(b1, b2), three)
+read a3 = compare(b3, three)
+prove force(a12, 1, a3, 1)
+prove force(a3, 1, a12, 1)
+read a23 = compare(other(b2, b3), three)
+read a1 = compare(b1, three)
+prove force(a23, 1, a1, 1)
+prove force(a1, 1, a23, 1)

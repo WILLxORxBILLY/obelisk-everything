@@ -1,0 +1,39 @@
+# Step 482. Two squares of links side by side, six points, and one thing f that is no link. The points are coloured like a chess board, and f is other to just the links that cross the border of the three points of one colour.
+# The links: a is 00-10, b is 01-11, c is 02-12, d is 00-01, e is 01-02, f is 10-11, g is 11-12. Region: 00, 11, 02. The thing f is called h here.
+model Region {
+  port [a, b, c, d, e, f, g, h]
+  compare = [[0, 0, 0, 1, 0, 1, 0, 1], [0, 0, 0, 1, 1, 1, 1, 1], [0, 0, 0, 0, 1, 0, 1, 1], [1, 1, 0, 0, 1, 0, 0, 1], [0, 1, 1, 1, 0, 0, 0, 1], [1, 1, 0, 0, 0, 0, 1, 1], [0, 1, 1, 0, 0, 1, 0, 1], [1, 1, 1, 1, 1, 1, 1, 0]]
+}
+case all = [a, b, c, d, e, f, g, h]
+zero = other(a, a)
+read none = compare(zero, all)
+# each square as a whole is silent to everything, to f as well: f turns no ring sign
+read s1 = compare(other(a, other(b, other(d, f))), all)
+prove force(none, 0, s1, 0)
+read s2 = compare(other(b, other(c, other(e, g))), all)
+prove force(none, 0, s2, 0)
+# a record can be kept: c0 is other to three made things that are silent to each other
+c0 = h
+x1 = a
+x2 = b
+x3 = c
+read r1 = [compare(c0, x1), compare(c0, x2), compare(c0, x3)]
+read r2 = [1, 1, 1]
+prove force(r1, 1, r2, 1)
+prove force(r2, 1, r1, 1)
+read r3 = [compare(x1, x2), compare(x1, x3), compare(x2, x3)]
+read r4 = [0, 0, 0]
+prove force(r4, 0, r3, 0)
+# and they are told apart
+read t1 = [compare(other(x1, x2), e)]
+read u1 = [1]
+prove force(t1, 1, u1, 1)
+prove force(u1, 1, t1, 1)
+read t2 = [compare(other(x1, x3), d)]
+read u2 = [1]
+prove force(t2, 1, u2, 1)
+prove force(u2, 1, t2, 1)
+read t3 = [compare(other(x2, x3), d)]
+read u3 = [1]
+prove force(t3, 1, u3, 1)
+prove force(u3, 1, t3, 1)

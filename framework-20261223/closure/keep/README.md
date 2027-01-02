@@ -12,6 +12,8 @@ Run 96 left one bit: why is there an odd sum that is silent to everything? Somet
 
 ## The answer
 
+> **Run 98 (`../corner/README.md`) finds the time.** A record makes just one of the five sure. The four that stay open span three ways. The way between them and the sure one is time.
+
 **There need not be one. The i is no property of the world. It belongs to whoever keeps something.**
 
 | | |

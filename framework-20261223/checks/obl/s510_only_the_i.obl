@@ -1,0 +1,36 @@
+# Step 510. A place of two cells, x1 y1 and x2 y2, and the three steps b1, b2, b3 of s506_five.obl. Which things of the place are silent to all three steps? Just one of the 15, the i of the place.
+# So names brought round a square, which shall leave the three steps as they are, can differ only by this i.
+model Place {
+  port [x1, y1, x2, y2]
+  compare = [[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]]
+}
+b1 = x1
+b2 = other(y1, x2)
+b3 = other(y1, y2)
+# the 14 others, each beside a step that it meets
+read meets = [compare(x1, b2),
+  compare(y1, b1),
+  compare(other(x1, y1), b1),
+  compare(x2, b3),
+  compare(other(x1, x2), b2),
+  compare(other(y1, x2), b1),
+  compare(other(x1, other(y1, x2)), b1),
+  compare(y2, b2),
+  compare(other(x1, y2), b3),
+  compare(other(y1, y2), b1),
+  compare(other(x1, other(y1, y2)), b1),
+  compare(other(x2, y2), b2),
+  compare(other(y1, other(x2, y2)), b1),
+  compare(other(x1, other(y1, other(x2, y2))), b1)]
+read yes = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+prove force(meets, 1, yes, 1)
+prove force(yes, 1, meets, 1)
+# the i is silent to all three
+i = other(x1, other(x2, y2))
+read still = [compare(i, b1), compare(i, b2), compare(i, b3)]
+read no = [0, 0, 0]
+prove force(no, 0, still, 0)
+# and it is not nothing: y1 meets it
+read met = [compare(i, y1)]
+read one = [1]
+prove force(met, 1, one, 1)

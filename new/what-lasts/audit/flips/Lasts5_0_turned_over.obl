@@ -1,0 +1,20 @@
+# Round 60, native: in a complete place (five each two other) exactly the empty meaning and J (the sum of the five) last.
+# Worlds: the meanings v = 0 .. 2^n - 1 (bit i = start thing i+1 is in the sum). Read s_i = whether v is other to start thing i.
+# lasting = v is silent to every start thing, so (comparing adds up) to every made thing: no act ever touches it.
+# A judgment force(reads, k, target, answer) looks at the k-th class of worlds that the reads cannot tell apart, classes in the order of their first world.
+model Lasts5 {
+  port [x, y]
+  compare = [[0, 1], [1, 0]]
+}
+read s1 = [0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0]
+read s2 = [0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0]
+read s3 = [0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0]
+read s4 = [0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0]
+read s5 = [0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0]
+read lasting = [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
+# the five comparisons with start things settle what lasts
+# four already do: the sum of the five (J) is silent to all, so the fifth comparison is the sum of the other four
+# three do not
+# silent to all five: it lasts (the class of the empty meaning, which holds J too)
+# the next class (that of start thing 1 alone) does not last
+refute covers([s1, s2, s3, s4, s5], lasting)
