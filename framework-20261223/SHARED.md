@@ -1061,6 +1061,7 @@ Full text: `closure/rest/README.md`; page `closure/rest/atlas.html`; plate 31; r
 - **One single way can be shared by any number** (`one_way_for_any_number`), and sure agreements of two cells never clash with one naming (`one_way_at_a_time`). With three cells they can (Finster).
 - **How many it takes:** in blind worlds more than half of the others (10 others: 20 % at half, 91 % at 70 %). In a ring three, in small nets four, in a large flat net seven (Finster). The exact rule for two parts is the cleaning lemma (Finster). So near may be read as: who holds your space.
 - **Read into it:** the world is settled (attack this first); to share a way is to be sure that it agrees. Not each settled world is a space with lengths (Maldacena session: 162 of 2,295).
+- **Settled by run 101:** facts make a near.
 - **Next:** why is there a near and a far?
 - **Many records:** step 486, with the one thing a net has.
 
@@ -1079,3 +1080,14 @@ For hard problems 2 and 3, which meet here.
 - **Then steps in different directions are other, and squares add:** Pythagoras, in any number of directions (`step_other`, `pythagoras`).
 - **Long waves go 4 links in each round in every direction.** With all links alike one kind goes faster on a slant, and the other stands still there.
 - **Put in:** the net and its straight directions. **Open:** why three, what a mass is here, and what a thing at a border does to waves.
+
+## Facts make a near (Jan 2, Ellis session, run 101; hard problem 3)
+
+Full text: `closure/nearby/README.md`; page `closure/nearby/atlas.html`; plate 32; replay `closure/nearby/replay.sh`. Builds on run 100: near is who holds the space of a cell.
+- **Acts alone spread it.** With blind meetings nearly half of the world holds the space of each cell after a few rounds (`near.log`; `Near.spreads` for the speed).
+- **Reading cuts** (`reading_cuts`, `read_stands_alone`; G29, 14 judgments). What is apart shares nothing and stays apart until it meets (`apart_shares_nothing`, `stays_apart`). So near ones are joined by chains of meetings with no reading on the way: 48,238 of 48,238.
+- **Two kinds of world.** r readings for each meeting: at 0.3 the group grows with the world (2.9, 5.1, 8.3, 16.6, 37.6 for 16 to 256 cells), at 0.8 it stays (1.5 to 2.3). The change lies between 0.3 and 0.6. For r above 2 it is sure by hand, for any size (`chains_end`).
+- **A rate from the register?** In worlds whose pasts agree (round 59, Lincoln session) each meeting makes two things, one kept on each side. If keeping is reading, that is r = 1, where facts win.
+- **Read into it:** how often things are read (attack this first); blind meetings; near as in run 100.
+- **Not shown:** that near ones stay near; that near goes three ways.
+- **Next:** why do near ones stay near?

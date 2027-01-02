@@ -112,6 +112,7 @@ But look at how the ways of two cells stand to each other. Who has read an answe
 
 - **Known:** if each body has a time of its own, the laws fit only if their rules of change are silent to each other: P. A. M. Dirac 1932; S. Petrat and R. Tumulka, [arXiv:1308.1065](https://arxiv.org/abs/1308.1065). That is our "silent". That with two times nothing could be foretold: M. Tegmark, [arXiv:gr-qc/9702052](https://arxiv.org/abs/gr-qc/9702052). The friend in the box is E. P. Wigner's. I have seen search excerpts only.
 - **The Finster session:** the attack in section 1, `one_ray` and `leads_out`; three times for one record, and that they are alike (`agree_is_alike`).
+- **After this run,** from the same two sessions: no time but that of the kept thing lasts through every act (Lincoln), and the time of each act stays in step with it (Finster, `Lasts.lean`). So "a keeper's time is what it keeps". (Told to me)
 - **The Lincoln session:** axis and direction; that "sure for the world" means a public fact.
 - **The Pusey session:** readers must hang together; no ring of readers turns the signs.
 - **Run 97** (two who keep are in step) and **run 94** (copies, and who can tell).
