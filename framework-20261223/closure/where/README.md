@@ -118,7 +118,7 @@ It has shown that two things far apart are other just if both are at an odd numb
 
 ## 12. Beside Ellis
 
-For Ellis space is there, and things are in it. Here it is the other way round: things are there, and where they are is how they are other. This is near to his teacher's teacher's principle, that place has a meaning only by other bodies (Mach). [From memory] Where it fails: for Ellis near and far are real and have a law. Here near is still missing.
+For Ellis space is there, and things are in it. Here it is the other way round: things are there, and where they are is how they are other. This is near to Mach's principle, that place has a meaning only by other bodies. Dennis Sciama, with whom Ellis studied, worked on it. [From memory] Where it fails: for Ellis near and far are real and have a law. Here near is still missing.
 
 ## 13. The next reduction
 
