@@ -107,7 +107,11 @@ for key,name in [('C84','core84-interface-width.js'),('C85','core85-signed-arith
     embedded=git('cat-file','blob',report['blob']).split(b'```js\n')
     if len(embedded)!=2 or embedded[1].split(b'```')[0]!=(ROOT/'canonical/concordance'/name).read_bytes()+(b'\n' if key=='C84' else b''):
         raise SystemExit(key+' embedded program differs')
-print('PASS all 40 handoff files and 72 subsequent research files through Core LXXXVII')
+report = pins['anchors']['C88']
+recipe = (ROOT/'canonical/concordance/core88-ternary.py').read_bytes()
+if git('cat-file','blob',report['blob']).split(b'```python\n')[1].split(b'```')[0] != recipe:
+    raise SystemExit('C88 embedded program differs')
+print('PASS all 40 handoff files, 73 subsequent Core research files through LXXXVIII and V7 receipts')
 
 if (PINS/'advances.json').is_file():
     delta=json.loads((PINS/'advance-native.json').read_bytes())

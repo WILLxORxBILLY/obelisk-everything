@@ -5241,3 +5241,93 @@ The standard three-pair template with the supplied plumbing recipe and root mode
 The point of the standard template admits a root object. The local construction uses pair charts and incidence data. It does not furnish a global descent rule.
 
 Depends on [V94](#v94), [V96](#v96).
+
+## C88
+
+**Core-LXXXVIII** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/6693e758092f4857ca15c89f7414cd52f3446cdc/new/joint-acquisition-frontier/core-concordance-v1/CORE-LXXXVIII-TERNARY-UNIFORM-COMPILER.md) · Theorem and recursive derivation
+
+Coherent count normalization of up to three orthogonal addressed alternatives with nonnegative integer counts. Permit conditional disjoint block access, independent tensor registers, permutations, inverse equal-count binary mixers and unused difference modes.
+
+Every positive finite uniform size can be prepared deterministically. Write either k or 2k as a sum of at most three squares, split each square recursively, then return equal pairs if doubled. With the C79 binary restrictions the least universal arity is three. The operation count assumes the declared addressing model.
+
+Depends on [C79](#c79), [C80](#c80).
+
+## U24
+
+**ternary-recipes** · finite-acquisition · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/6693e758092f4857ca15c89f7414cd52f3446cdc/new/joint-acquisition-frontier/core-concordance-v1/CORE-LXXXVIII-TERNARY-UNIFORM-COMPILER.md) · Exact finite controls and core88-ternary.py
+
+Positive integer sizes through 4096. Count every conditional tensor-register operation and each final pair mixer as specified.
+
+All recipes terminate with exact squared weight 1/k. There are 682 doubled sizes. The largest charged count seen is 4248. This checks rational weights and recursion only.
+
+Depends on [C88](#c88).
+
+## N28
+
+**turn-distance** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/168a7d2fbe3f97d3677845efe3e0be45a03d07a1/new/peer-audit/Proof.md) · Section 5 and lower bound
+
+Two named comparison tables. No free fusion, original leaves, one turn per gate, free reuse, comparison to one named reader at the end.
+
+Minimum distinguishing gate count is the distance to the nearest changed row in the common positive graph. With infinite distance no such circuit exists. Thus the one-turn result with fusion does not transfer unchanged.
+
+Depends on [N22](#n22), [N23](#n23).
+
+## N29
+
+**shared-reader-menu** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/168a7d2fbe3f97d3677845efe3e0be45a03d07a1/new/peer-audit/Proof.md) · Section 7
+
+Free fusion with known distinct tables M,N on n labels. One common probe list for every formal reader with nonzero row in at least one case. Put K=ker(M+N) and J=ker M intersect ker N.
+
+Exactly n−dim J probes and dim K−dim J turns suffice jointly and are necessary. Pricing the terminal comparisons is separate. Cancellation on the sum of readers precludes inferring its answer from individual detectability.
+
+Depends on [N22](#n22), [N28](#n28).
+
+## N30
+
+**shared-menu-path** · finite-rust · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/168a7d2fbe3f97d3677845efe3e0be45a03d07a1/new/peer-audit/native/Menu.obl) · Menu.obl, d0 through d3
+
+Path with four vertices and x replaced by turn(y,x). Index the fifteen nonzero reader masks in increasing order.
+
+Four native vector judgments reproduce every changed-answer vector for the two raw and two turned probes. Their union covers all fifteen masks.
+
+Depends on [N29](#n29), [N23](#n23).
+
+## M49
+
+**exterior-response** · reported · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/cb0ff8fee4359b35a71400401cde1b063cbfd9c3/new/open-exploration-20261228/finster/packet32/response/README.md) · Sections 1–4
+
+Specified compact split neighborhood of both known minimizing orbits, the insertion and stability premises and a fixed exterior law.
+
+The bank response can be minimized with at most 619838 sites independently of the exterior count. A finite sign test needs error bounds for the parts allowed to move. The global sign remains unresolved.
+
+Depends on [M44](#m44), [M47](#m47).
+
+## M50
+
+**response-certificate** · lean-replay · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/cb0ff8fee4359b35a71400401cde1b063cbfd9c3/new/open-exploration-20261228/finster/packet32/response/Response.lean) · Response.schur, tangent, certify and onset
+
+Real variables with the given stationary equation, positive perturbation and separate scalar error inequalities.
+
+The quadratic splits into its stationary value and a square term. A bound v−b≤e with e<v proves b positive. This does not construct a sufficiently accurate certificate.
+
+Depends on [M49](#m49).
+
+## J06
+
+**local-polarization** · reported · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/0cee96ca74b36db166ede0c83dc2148f4126d982/new/nonabelian-fusion/Germ.lean) · Germ.polarized and independent
+
+The defined finite-dimensional base, frame, signature and pure subspaces in a neighborhood of zero.
+
+The frame is locally injective and its signature is positive on each nonzero pure vector of the corresponding grade. The neighborhood statement leaves monodromy open.
+
+Depends on [J04](#j04), [J05](#j05).
+
+## J07
+
+**monodromy-defect** · reported · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/0cee96ca74b36db166ede0c83dc2148f4126d982/new/nonabelian-fusion/Defect.lean) · Germ.Defect.rigidity and failure
+
+Base 6, the specified pure motion M, projective equation Q and distinguished column v.
+
+Arbitrarily near zero there are parameters with Q(M(v(s))) nonzero. The local polarized chart alone cannot imply that global transport preserves the required relation.
+
+Depends on [J06](#j06).

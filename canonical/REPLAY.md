@@ -303,3 +303,14 @@ git show f37776ff0566dde420664a92df12c34f18aefa99:new/open-exploration-20261228/
 lean "$d/Incidence.lean"
 lean "$d/Orbit.lean"
 ```
+
+### Uniform preparation and common probes
+
+Run `python3 -I canonical/concordance/core88-ternary.py` with assertions enabled. The [extracted program](concordance/core88-ternary.py) constructs all 4,096 recursive recipes, including 682 doublings. The maximum charged count is 4,248. It checks exact squared weights and the recursion. The coherent sign choice and the action on unused coordinates belong to the [proof](ATLAS.md#when-a-measurement-can-repair-the-three-way-preparation).
+
+The native [Menu.obl](registry/THEOREMS.md#n30) adds four vector tests, covering all 15 nonzero formal readers on the path. See [N28](registry/THEOREMS.md#n28) for the distance law without free fusion and [N29](registry/THEOREMS.md#n29) for a shared list when fusion is allowed. To replay the four independent scalar lemmas of [M50](registry/THEOREMS.md#m50) under the same Mathlib setup, run the following from the checkout.
+
+```sh
+git show cb0ff8fee4359b35a71400401cde1b063cbfd9c3:new/open-exploration-20261228/finster/packet32/response/Response.lean > "$d/Response.lean"
+lean "$d/Response.lean"
+```

@@ -10381,6 +10381,183 @@
         "commit": "227a4337c64c3e1a222395990474551e8b217c19",
         "path": "new/nonabelian-fusion/Triple.lean"
       }
+    },
+    {
+      "id": "C88",
+      "aliases": [
+        "Core-LXXXVIII"
+      ],
+      "uses": [
+        "C79",
+        "C80"
+      ],
+      "status": "conditional",
+      "source": "C88",
+      "locator": "Theorem and recursive derivation",
+      "hypotheses": "Coherent count normalization of up to three orthogonal addressed alternatives with nonnegative integer counts. Permit conditional disjoint block access, independent tensor registers, permutations, inverse equal-count binary mixers and unused difference modes.",
+      "statement": "Every positive finite uniform size can be prepared deterministically. Write either k or 2k as a sum of at most three squares, split each square recursively, then return equal pairs if doubled. With the C79 binary restrictions the least universal arity is three. The operation count assumes the declared addressing model.",
+      "evidence": {
+        "blob": "4bb8c5695bdb24471416383f7471f0a7aa74aad8",
+        "commit": "6693e758092f4857ca15c89f7414cd52f3446cdc",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/CORE-LXXXVIII-TERNARY-UNIFORM-COMPILER.md"
+      }
+    },
+    {
+      "id": "U24",
+      "aliases": [
+        "ternary-recipes"
+      ],
+      "uses": [
+        "C88"
+      ],
+      "status": "finite-acquisition",
+      "source": "U24",
+      "locator": "Exact finite controls and core88-ternary.py",
+      "hypotheses": "Positive integer sizes through 4096. Count every conditional tensor-register operation and each final pair mixer as specified.",
+      "statement": "All recipes terminate with exact squared weight 1/k. There are 682 doubled sizes. The largest charged count seen is 4248. This checks rational weights and recursion only.",
+      "evidence": {
+        "blob": "4bb8c5695bdb24471416383f7471f0a7aa74aad8",
+        "commit": "6693e758092f4857ca15c89f7414cd52f3446cdc",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/CORE-LXXXVIII-TERNARY-UNIFORM-COMPILER.md"
+      }
+    },
+    {
+      "id": "N28",
+      "aliases": [
+        "turn-distance"
+      ],
+      "uses": [
+        "N22",
+        "N23"
+      ],
+      "status": "conditional",
+      "source": "N28",
+      "locator": "Section 5 and lower bound",
+      "hypotheses": "Two named comparison tables. No free fusion, original leaves, one turn per gate, free reuse, comparison to one named reader at the end.",
+      "statement": "Minimum distinguishing gate count is the distance to the nearest changed row in the common positive graph. With infinite distance no such circuit exists. Thus the one-turn result with fusion does not transfer unchanged.",
+      "evidence": {
+        "blob": "696698111ed312a3e08b32354da8c043ece17c98",
+        "commit": "168a7d2fbe3f97d3677845efe3e0be45a03d07a1",
+        "path": "new/peer-audit/Proof.md"
+      }
+    },
+    {
+      "id": "N29",
+      "aliases": [
+        "shared-reader-menu"
+      ],
+      "uses": [
+        "N22",
+        "N28"
+      ],
+      "status": "conditional",
+      "source": "N29",
+      "locator": "Section 7",
+      "hypotheses": "Free fusion with known distinct tables M,N on n labels. One common probe list for every formal reader with nonzero row in at least one case. Put K=ker(M+N) and J=ker M intersect ker N.",
+      "statement": "Exactly n−dim J probes and dim K−dim J turns suffice jointly and are necessary. Pricing the terminal comparisons is separate. Cancellation on the sum of readers precludes inferring its answer from individual detectability.",
+      "evidence": {
+        "blob": "696698111ed312a3e08b32354da8c043ece17c98",
+        "commit": "168a7d2fbe3f97d3677845efe3e0be45a03d07a1",
+        "path": "new/peer-audit/Proof.md"
+      }
+    },
+    {
+      "id": "N30",
+      "aliases": [
+        "shared-menu-path"
+      ],
+      "uses": [
+        "N29",
+        "N23"
+      ],
+      "status": "finite-rust",
+      "source": "N30",
+      "locator": "Menu.obl, d0 through d3",
+      "hypotheses": "Path with four vertices and x replaced by turn(y,x). Index the fifteen nonzero reader masks in increasing order.",
+      "statement": "Four native vector judgments reproduce every changed-answer vector for the two raw and two turned probes. Their union covers all fifteen masks.",
+      "evidence": {
+        "blob": "cb86fa8deaf0b9d6644e21f9587ba7fcbf5d42bb",
+        "commit": "168a7d2fbe3f97d3677845efe3e0be45a03d07a1",
+        "path": "new/peer-audit/native/Menu.obl"
+      }
+    },
+    {
+      "id": "M49",
+      "aliases": [
+        "exterior-response"
+      ],
+      "uses": [
+        "M44",
+        "M47"
+      ],
+      "status": "reported",
+      "source": "M49",
+      "locator": "Sections 1–4",
+      "hypotheses": "Specified compact split neighborhood of both known minimizing orbits, the insertion and stability premises and a fixed exterior law.",
+      "statement": "The bank response can be minimized with at most 619838 sites independently of the exterior count. A finite sign test needs error bounds for the parts allowed to move. The global sign remains unresolved.",
+      "evidence": {
+        "blob": "21719c84e344395b86b643c5917759c0bbcb5034",
+        "commit": "cb0ff8fee4359b35a71400401cde1b063cbfd9c3",
+        "path": "new/open-exploration-20261228/finster/packet32/response/README.md"
+      }
+    },
+    {
+      "id": "M50",
+      "aliases": [
+        "response-certificate"
+      ],
+      "uses": [
+        "M49"
+      ],
+      "status": "lean-replay",
+      "source": "M50",
+      "locator": "Response.schur, tangent, certify and onset",
+      "hypotheses": "Real variables with the given stationary equation, positive perturbation and separate scalar error inequalities.",
+      "statement": "The quadratic splits into its stationary value and a square term. A bound v−b≤e with e<v proves b positive. This does not construct a sufficiently accurate certificate.",
+      "evidence": {
+        "blob": "d72e59cdee07afa4bb620d7eaeca6981e046e952",
+        "commit": "cb0ff8fee4359b35a71400401cde1b063cbfd9c3",
+        "path": "new/open-exploration-20261228/finster/packet32/response/Response.lean"
+      }
+    },
+    {
+      "id": "J06",
+      "aliases": [
+        "local-polarization"
+      ],
+      "uses": [
+        "J04",
+        "J05"
+      ],
+      "status": "reported",
+      "source": "J06",
+      "locator": "Germ.polarized and independent",
+      "hypotheses": "The defined finite-dimensional base, frame, signature and pure subspaces in a neighborhood of zero.",
+      "statement": "The frame is locally injective and its signature is positive on each nonzero pure vector of the corresponding grade. The neighborhood statement leaves monodromy open.",
+      "evidence": {
+        "blob": "aeb89e85635e6f9bdaaa81ea148dc54ecee64c7c",
+        "commit": "0cee96ca74b36db166ede0c83dc2148f4126d982",
+        "path": "new/nonabelian-fusion/Germ.lean"
+      }
+    },
+    {
+      "id": "J07",
+      "aliases": [
+        "monodromy-defect"
+      ],
+      "uses": [
+        "J06"
+      ],
+      "status": "reported",
+      "source": "J07",
+      "locator": "Germ.Defect.rigidity and failure",
+      "hypotheses": "Base 6, the specified pure motion M, projective equation Q and distinguished column v.",
+      "statement": "Arbitrarily near zero there are parameters with Q(M(v(s))) nonzero. The local polarized chart alone cannot imply that global transport preserves the required relation.",
+      "evidence": {
+        "blob": "7b14e56ddd92a5370e7a4c723bff248fe24f762b",
+        "commit": "0cee96ca74b36db166ede0c83dc2148f4126d982",
+        "path": "new/nonabelian-fusion/Defect.lean"
+      }
     }
   ],
   "discovery": {
@@ -10410,7 +10587,7 @@
     "mathlib_replay": "batch.json",
     "advances": "advances.json",
     "supplementary_native": "advance-native.json",
-    "supplement_cutoff": "2027-01-02T17:40:28Z",
+    "supplement_cutoff": "2027-01-02T17:45:08Z",
     "further": "further.json"
   }
 }
