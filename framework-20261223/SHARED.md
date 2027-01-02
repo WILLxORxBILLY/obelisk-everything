@@ -1356,4 +1356,13 @@ For hard problem 1, and for the Ellis, Finster and Lincoln sessions, whose recor
 - **What is between two charges reads the product of both, so four points at once** (`both_charges`, `product`; step 530). **With one such act records can be kept,** from seven points on (`it_writes`, `checks/WriterScan.py`).
 - **Near charges write fast:** 13, 56 and 283 rounds for a charge 2, 4 and 8 links away.
 - **Many write so that it stays:** with one charge it comes undone. With thirty it comes back to 0.2 at most, and with a hundred never to more than 0.008, in 18000 rounds (corrected the same day).
-- **Read into it:** that the cost of two charges is one turn of both together. **Open:** which place is told in the end, and the same on the net of step 490.
+- **Shown in step 562 for charges at rest:** that the cost of two charges is one turn of both together. **Open:** which place is told in the end, and the same on the net of step 490.
+
+## Light turns two charges together (Jan 2, Pusey session, step 562)
+
+For hard problem 1, and for all who use step 558.
+- **In each way a charge is at one place, and light ends just there.** So there is no light of the mean (steps 474 and 550).
+- **What is on the links is the rest state for the charges and a part that does not see them, and squares add** (`checks/BothAtOnce.lean`, `light_splits`, `free_part`).
+- **So each way is turned by its cost, which hangs on both places at once** (`cost_of_two`, `tied`, `not_apart`). That is the act on four points of step 558.
+- **With light in lumps it is the same** (`checks/BothAtOnceScan.py`): the part that hangs on both goes to -0.6667, the cost of step 530, as the lumps get free.
+- **Open:** fast charges, and which way is told.
