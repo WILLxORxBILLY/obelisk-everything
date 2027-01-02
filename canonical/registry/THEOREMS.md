@@ -8984,11 +8984,11 @@ Depends on [G44](#g44).
 
 ## G46
 
-**continuous-port-obstruction** · open-equivalence · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/c88fc9ea609354816efe8aaa7490ff4f06cf26b8/new/joint-acquisition-frontier/core-concordance-v1/core-cix-symtft/CORE-CIX-NATIVE-SYMTFT-BOUNDARY-BRIDGE.md) · §6
+**continuous-port-obstruction** · corrected · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/c88fc9ea609354816efe8aaa7490ff4f06cf26b8/new/joint-acquisition-frontier/core-concordance-v1/core-cix-symtft/CORE-CIX-NATIVE-SYMTFT-BOUNDARY-BRIDGE.md) · §6
 
 Ask for a composition-preserving identification with all real ports or higher twisted fusion.
 
-The continuum cannot inject into 270 labels. A refined representation and proof of continuation equivalence are missing. The pointed model does not supply the higher cocycle, triple gluing, nonabelian braiding or physical incidence.
+A single 270-element bank cannot receive all real ports injectively. See C111 and G51 for the continuous and rational constructions, C113 for the resolution wall, and B27–B35 and C112–C115 for higher fusion. The finite obstruction leaves these results intact.
 
 Depends on [G44](#g44), [A06](#a06), [U57](#u57).
 
@@ -9111,3 +9111,773 @@ Use the specified integer inequalities and paired-count assumptions.
 The four printed lemmas replay for density, retention, branching and splitting. The search and its physical input reduction have separate evidence.
 
 Depends on [J57](#j57).
+
+## B18
+
+**historical-junction-gauge** · reported · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/fd0a9e3b272fa7429f1f02ad6ad11f101a16f4a4/20261222-repo-obelisk-research-20261220/sources/worktree/higher-frontier-dec18/README.md) · December 18, results and §2
+
+Two toric codes on the specified graph of junctions, linear probes and the bosonic choice set.
+
+Feasibility costs one parity per independent cycle. Counting assignments must additionally distinguish trivial and order-two holonomy. Local choices need not extend around a cycle.
+
+Depends on [C24](#c24).
+
+## B19
+
+**ramond-shadow** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/6006c51d16b7f64932d4c579025ce610288aeb84/3-studies/exchange-and-witnesses/boundary-20261219-1910/Junction.md) · December 19, §§4–5
+
+The common-shadow experiment and the particular Enriques and GTVW codes. Use a compatible shadow ν such as 0002.
+
+There are 113 future-distinct shadow states, requiring seven bits. The four-label quotient loses q/2 at 0000 versus 1313. Restoring spin takes eight labels. Subtracting β(ν,u) instead gives 2ab on the sum independently of compatible ν. This precedes the CX character formulation.
+
+Depends on [B18](#b18), [C110](#c110).
+
+## B20
+
+**real-port-transport** · lean-replay · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/540ea1b7a4d66b97553d79e5e7c65d7f9e82aff0/20261222-repo-obelisk-v6/core/ObeliskV6/Bridges/PortTransport.lean) · transport_bracket, transport_trans, star_flat, triangle_sq and square_trace
+
+Work over a field including ℝ, require nonzero incident brackets, fix the shared vector and preserve determinant.
+
+The transport composes across the shared port. A star is flat, the triangular holonomy squares to −I and the square trace depends on the projective configuration.
+
+Depends on [G50](#g50).
+
+## B21
+
+**all-cycle-transport** · lean-replay · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/540ea1b7a4d66b97553d79e5e7c65d7f9e82aff0/20261222-repo-obelisk-v6/core/ObeliskV6/Bridges/CycleHolonomy.lean) · odd_cycle and even_cycle
+
+Closed port cycles with the prescribed transverse steps.
+
+Odd cycles exchange the initial directions with multiplier product −1. Even cycles act by reciprocal multipliers from the alternating brackets.
+
+Depends on [B20](#b20).
+
+## B22
+
+**transport-scale** · lean-replay · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/540ea1b7a4d66b97553d79e5e7c65d7f9e82aff0/20261222-repo-obelisk-v6/core/ObeliskV6/Bridges/TransportScale.lean) · triangle_sq_mu and square_scale_moves
+
+Allow nonzero line calibrations at the three joins.
+
+Triangular holonomy still squares to −I. The four-step trace can change with the calibration.
+
+Depends on [B20](#b20).
+
+## B23
+
+**form-chart** · lean-replay · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/540ea1b7a4d66b97553d79e5e7c65d7f9e82aff0/20261222-repo-obelisk-v6/core/ObeliskV6/Bridges/FormBoundary.lean) · interface_iff and rank_one_psd
+
+The supplied rational chart satisfies Reads and the height and radius conditions.
+
+The nonapex lateral interface is read through the nonzero singular positive semidefinite remainder. The chart and positivity assumptions remain explicit.
+
+Depends on [G50](#g50).
+
+## B24
+
+**excitation-join** · lean-replay · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/540ea1b7a4d66b97553d79e5e7c65d7f9e82aff0/20261222-repo-obelisk-v6/core/ObeliskV6/Bridges/ExcitationJoin.lean) · bracket_agree, cross_agree, resultant_crossRatio and commutator_trichotomy
+
+Use the rational port model and the nonzero denominators in the ratio identity.
+
+The geometric bracket and cross operation agree with the determinant and commutator model. The resultant identifies the shared, linked and neither cases under the declared incidence assumptions.
+
+Depends on [B23](#b23).
+
+## B25
+
+**constitutive-distinction-frame** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/540ea1b7a4d66b97553d79e5e7c65d7f9e82aff0/20261222-repo-obelisk-v6/core/ObeliskV6/Bridges/ConstitutiveDistinctions.lean) · constitutive_primitives_emerge and noPreferred_forces_q8
+
+The distinction frame and Reads chart are supplied. For a quadratic refinement impose NoPreferred.
+
+The six primitive identities follow for the constitutive remainder. Exactly the cone quaternion refinement satisfies this symmetry. Withholding the chart in the twin bank tests a different claim.
+
+Depends on [G48](#g48), [B23](#b23).
+
+## B26
+
+**cone-quaternion-factor** · lean-replay · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/540ea1b7a4d66b97553d79e5e7c65d7f9e82aff0/20261222-repo-obelisk-v6/core/ObeliskV6/Bridges/ConeBoundaryGroup.lean) · toQ_hom, q8_factor, cone_q8_hom and reflections_are_words
+
+Use the ordered lift with sign and quaternion units i raised to a₂ and j raised to a₁.
+
+The cone refinement extension identifies with the entire nappe-zero Q₈ factor in Q₈ × C₂. The reflection matrices correspond to the specified traceless signed words.
+
+Depends on [B25](#b25), [C102](#c102).
+
+## B27
+
+**C76-four-class** · lean-replay · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/540ea1b7a4d66b97553d79e5e7c65d7f9e82aff0/20261222-repo-obelisk-v6/core/ObeliskV6/Bridges/QuaternionFourClass.lean) · om_cocycle, not_coboundary and abelian_blind
+
+The Q₈ × C₂ law and half-integral cochain built from x, x, y and the nappe coordinate.
+
+The four-class is closed and nontrivial modulo integers. It is trivializable on each commuting subset. This is the C76 class, distinct from Core LXXVI.
+
+Depends on [B26](#b26).
+
+## B28
+
+**nappe-slant** · lean-replay · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/540ea1b7a4d66b97553d79e5e7c65d7f9e82aff0/20261222-repo-obelisk-v6/core/ObeliskV6/Bridges/QuaternionBoundaries.lean) · slant_om and slant_pairings
+
+Insert the central nappe element and restrict to each of the four quaternion graphs.
+
+The slant gives the three-class with cycle pairing −3/2 in all four cases. Ordinary restriction to the nappe-zero factor alone misses this distinction.
+
+Depends on [B27](#b27).
+
+## B29
+
+**boundary-two-category** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/540ea1b7a4d66b97553d79e5e7c65d7f9e82aff0/20261222-repo-obelisk-v6/core/ObeliskV6/Bridges/BoundaryTwoCategory.lean) · associator, boundary_two_category and theories_differ
+
+Use the specified pointed data. The packaged statement separately requires Faddeev, Witt, a spanning hypothesis, a pointed Morita criterion and centre detection.
+
+Noncommuting object fusion and the nontrivial abelian-blind cocycle are concrete. The scaled partition values are 256 and 640. The Morita and centre conclusions retain the named premises.
+
+Depends on [B27](#b27), [B28](#b28).
+
+## B30
+
+**swap-cone-boundaries** · lean-replay · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/540ea1b7a4d66b97553d79e5e7c65d7f9e82aff0/20261222-repo-obelisk-v6/core/ObeliskV6/Bridges/SwapConeBoundaries.lean) · free_partition_total and swap_cone_boundaries_witness
+
+Use the Ω-twisted swap extension, the embedded cone quaternion subgroup and the enumerated masks.
+
+There are 37 unobstructed lifts including six over obstructed images. The 19 mirror-containing unobstructed examples split as 8, 7 and 4.
+
+Depends on [B26](#b26), [B29](#b29).
+
+## B31
+
+**higher-fusion-C76** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/3ef4b16f6ce01004902e949099aeef7d6a3a3c00/3-studies/outside-problems/c76-fusion-2cat/README.md) · Diagonal census, mixed boundaries and actual 1-morphisms
+
+The specified proper-subgroup gaugings of Q₈ × C₂, marked bimodule sectors and the stated simple-object tensor and module-functor rules.
+
+All seven order-eight subgroups detect C76 by simple-object fusion. For the four quaternion graphs the endomorphism group at a surviving object changes from dihedral to quaternion. The other three detect the change at the object level.
+
+Depends on [B27](#b27), [B29](#b29).
+
+## B32
+
+**marked-overlap-triangle** · reported · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/3ef4b16f6ce01004902e949099aeef7d6a3a3c00/3-studies/outside-problems/c76-fusion-2cat/lean-gauging/C76GaugingSeparation.lean) · triangle and C76GaugingSeparation, lines 275–295
+
+Three distinct quaternion graphs and eight decorations each. The source theorem imports the archived Coset modules.
+
+Of 512 assignments the first two full overlaps admit 32 in either model. Closing the triangle gives 32 untwisted and zero twisted. The product of the two objects has the same central stabilizer in both.
+
+Depends on [B31](#b31).
+
+## B33
+
+**mixed-minimum** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/3ef4b16f6ce01004902e949099aeef7d6a3a3c00/3-studies/outside-problems/c76-fusion-2cat/obelisk-gauging-reduction/Reduction.lean) · mixed_minimum, line 427
+
+Use the full-overlap edge test with the specified decoration registers.
+
+The path count is constant across twists, so it cannot determine the twist. The two different triangle counts determine it. The reduced criterion is independently checked in canonical/fixture/MarkedTriangle.lean.
+
+Depends on [B32](#b32).
+
+## B34
+
+**C76-Borromean** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/fd0a9e3b272fa7429f1f02ad6ad11f101a16f4a4/20261222-repo-obelisk-v7-ship/papers/c76-borromean-gauging/c76-borromean-gauging.tex) · Three-strand closure, lines 405–414
+
+Compactified theory with the specified base holonomy and matched positive spins on i, j and k.
+
+All eight states are fixed. The phase changes by two quarter-turns and the trace changes from +8 to −8 despite the matched spins.
+
+Depends on [B27](#b27), [B28](#b28).
+
+## B35
+
+**C76-bulk-replay** · finite-acquisition · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/fd0a9e3b272fa7429f1f02ad6ad11f101a16f4a4/20261222-repo-obelisk-v7-ship/papers/c76-borromean-gauging/checks.py) · Seven exact checks
+
+Pinned V7 cochains, chain, subgroup masks, commuting pairs and matched-spin sectors.
+
+The replay verifies 16^5 cocycle tuples, the 44-term cycle pairing −3/2, 18 proper subgroups, 160 commuting pairs, eight gauge controls and the opposite Borromean traces.
+
+Depends on [B34](#b34).
+
+## C111
+
+**Core-CXI, continuous-port-embedding** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/6006c51d16b7f64932d4c579025ce610288aeb84/new/joint-acquisition-frontier/core-concordance-v1/core-cxi-geometric-port-tower/CORE-CXI-GEOMETRIC-PORT-SYMTFT-TOWER.md) · §1
+
+A port is a real projective line P in W=ℝ². Use the split double W⊕W* and projectivize the nonzero rank-one lateral remainder.
+
+P maps continuously, injectively and GL₂(ℝ)-equivariantly to P⊕Ann(P). Projection recovers P. Two different lines give transverse Lagrangians. Radial scale is separate and the zero apex selects no unique line.
+
+Depends on [B20](#b20), [B21](#b21), [B22](#b22), [B23](#b23), [B24](#b24), [G46](#g46).
+
+## G51
+
+**rational-port-tower** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/6006c51d16b7f64932d4c579025ce610288aeb84/new/joint-acquisition-frontier/core-concordance-v1/core-cxi-geometric-port-tower/CORE-CXI-GEOMETRIC-PORT-SYMTFT-TOWER.md) · §§2–4
+
+Marked primitive rational representatives at modulus n=2^k, A=(ℤ/n)², pointed centre Z(Vec_A), trivial subgroup twist. Put g=gcd(n,det(p,r)).
+
+The intersection size and number of simple defects are g². Each has dimension n/g and (n/g)² return channels. First separation is at v₂(det)+1 for distinct ports. With coordinate bound H and n>4H² the marked phases recover the signed brackets and cross-ratio.
+
+Depends on [C111](#c111), [C109](#c109), [G44](#g44).
+
+## G52
+
+**port-tower-replay** · finite-acquisition · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/6006c51d16b7f64932d4c579025ce610288aeb84/new/joint-acquisition-frontier/core-concordance-v1/core-cxi-geometric-port-tower/replay.py) · Projective lines and signed residues
+
+Dyadic levels through 32 and the stated bounded-height rational sample.
+
+All 3069 finite ordered pairs and 14028 rational distinct pairs pass. The four original projective directions have cross-ratio −1.
+
+Depends on [G51](#g51).
+
+## C112
+
+**Core-CXII, higher-junction-compiler** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/6d1422c69da5b3612ef67f263d1f76f871b72b1c/new/joint-acquisition-frontier/core-concordance-v1/core-cxii-native-c76-compiler/CORE-CXII-NATIVE-C76-HIGHER-JUNCTION-COMPILER.md) · §§1–3
+
+Use the specified E-chart Q₈ × C₂ action, calibrated comparisons and four independent operands. Choose the C76 cochain.
+
+One probe of grade 4 with readers 1, 3, 128 recovers x, y, a after removing offsets. Reader 143 recovers the central bit. The phase exponent is x(g)x(h)y(k)a(l). The four operand reads compute the chosen twist. Pairwise comparisons alone allow a trivial twist too.
+
+Depends on [B26](#b26), [B27](#b27), [B31](#b31), [C102](#c102), [C103](#c103).
+
+## G53
+
+**C76-native-characters** · finite-rust · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/6d1422c69da5b3612ef67f263d1f76f871b72b1c/new/joint-acquisition-frontier/core-concordance-v1/core-cxii-native-c76-compiler/C76-E-characters.obl) · Native covers, derivation and force on four characters
+
+The pinned Fundamental reader with the documented Space substitute, and 16 E-chart orbit states.
+
+All 16 judgments pass and all individual reversals fail. Raw x and y are complemented. Removing the zero-case offsets recovers the labels, and the four columns distinguish every state.
+
+Depends on [C112](#c112).
+
+## G54
+
+**C76-search** · finite-acquisition · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/6d1422c69da5b3612ef67f263d1f76f871b72b1c/new/joint-acquisition-frontier/core-concordance-v1/core-cxii-native-c76-compiler/search.py) · Orbit and group differential
+
+The specified quaternion words, reference grade and central involution.
+
+The search regenerates the native bank, verifies 4096 action entries and all 65536 cochain values, and checks the cocycle law on 1048576 tuples.
+
+Depends on [G53](#g53).
+
+## G55
+
+**C76-clean-phase** · finite-acquisition · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/6d1422c69da5b3612ef67f263d1f76f871b72b1c/new/joint-acquisition-frontier/core-concordance-v1/core-cxii-native-c76-compiler/phase_replay.py) · Signed grade action
+
+Use the declared 48/49 bit encoding, three scratch inputs and phase actor 3.
+
+All 512 signed cases give the claimed marker and clean scratch. Interference requires a coherent realization.
+
+Depends on [C112](#c112), [G54](#g54).
+
+## G56
+
+**corrected-geometry-scope** · corrected · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/5868b1a77c8db937b1b24169fccecfaba5fb77b4/new/force-geometry-claim/PROOF.md) · Native CXII replay and conclusion
+
+Distinguish the four-profile comparison record, the chosen real chart and the enlarged 16-action bank.
+
+The old cell twin remains a collision in its original bank. The enlarged native bank determines the C76 characters. The twin cannot refute the continuous embedding or higher coherence computation.
+
+Depends on [G48](#g48), [G50](#g50), [C111](#c111), [C112](#c112), [G53](#g53).
+
+## C113
+
+**Core-CXIII, condensation-wall** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/6d1422c69da5b3612ef67f263d1f76f871b72b1c/new/joint-acquisition-frontier/core-concordance-v1/core-cxiii-resolution-wall/CORE-CXIII-RESOLUTION-WALL-AND-HIGHER-GLUING.md) · §§1–3
+
+Fine modulus N=2^(k+r), coarse n=2^k. Condense the kernel flux subgroup and restrict the character to multiples of 2^r. Put t=min(k+r,v₂(det)).
+
+The wall sends (u,a) to (u mod n,a/2^r mod n). It preserves the deconfined twist and sends each port boundary onto its coarse boundary. The common-label image has index 2^(min(t,k)−max(0,t−r)). For a finite family it equals the intersection of all pair images by nesting. This common-label rule is distinct from twisted decoration compatibility.
+
+Depends on [C111](#c111), [G51](#g51), [C112](#c112), [B32](#b32).
+
+## G57
+
+**wall-census** · finite-acquisition · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/6d1422c69da5b3612ef67f263d1f76f871b72b1c/new/joint-acquisition-frontier/core-concordance-v1/core-cxiii-resolution-wall/replay.py) · Adjacent and two-level changes
+
+Enumerate primitive projective labels through fine modulus 32.
+
+Of 3060 adjacent ordered pairs, 930 have index two. The all-pair gluing calculation passes on 126360 adjacent triples and another 15552 two-level triples.
+
+Depends on [C113](#c113).
+
+## G58
+
+**spin-wall-transport** · open-equivalence · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/6d1422c69da5b3612ef67f263d1f76f871b72b1c/new/joint-acquisition-frontier/core-concordance-v1/core-cxiii-resolution-wall/CORE-CXIII-RESOLUTION-WALL-AND-HIGHER-GLUING.md) · §4
+
+Seek a marked spin and C76-compatible transport across the actual resolution-changing walls.
+
+The pointed common-label theorem and the C76 compiler establish different maps. The cited wall proof leaves preservation of the marked spin and higher coherence under condensation as an additional requirement.
+
+Depends on [C113](#c113), [B19](#b19), [B29](#b29), [B32](#b32), [G47](#g47).
+
+## U63
+
+**selection-panels** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/fab797510c8a55e6e87223b7eeda209603272cbc/new/master-unification/selection/PANELS.md) · §§3–5
+
+Uniform 2m-bit address known privately to a reversible controller. Release the charge and a fixed linear panel of polar rank 2t to a selector. Require exact tracial replacement against a spectator on every nonempty selection. Use s private fair signs and k products.
+
+The attainable costs satisfy s≥min(2m,m+t+1) and s+k≥2m. At m=4 one commuting frame costs five signs and three products. All nine possible frames require eight signs. Omitting one permits seven with unrestricted lookup.
+
+Depends on [G44](#g44), [U57](#u57).
+
+## U64
+
+**closed-panel-walk** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/fab797510c8a55e6e87223b7eeda209603272cbc/new/master-unification/selection/LOOP.md) · §1
+
+Keep the resident fixed and the full transcript of comparisons along a fixed sequence of totally singular m-spaces with intersection K.
+
+The seed minimum is min(2m,2m+1−dim K). The walk 1,2,8,32,32,8,2,1 restores the original panel while disclosing the full address. The endpoint alone cannot price disclosure.
+
+Depends on [U63](#u63), [G44](#g44).
+
+## U65
+
+**weighted-sign-read** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/fab797510c8a55e6e87223b7eeda209603272cbc/new/master-unification/selection/READ.md) · §1
+
+In the plus space of dimension 2m use adaptive isolated linear reads. A charged read costs one unit of 4N turns and a nontrivial symmetric one costs two on a single protected flag.
+
+The same tree attains worst cost m+2 and uniform mean m+1. These lower bounds price isolated queries. Joint compilation would change the resource.
+
+Depends on [C104](#c104), [U63](#u63).
+
+## U66
+
+**outgoing-parity** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/fab797510c8a55e6e87223b7eeda209603272cbc/new/master-unification/selection/parity/README.md) · Result and §2
+
+Use the supplied fixed calibrated contact, one-step tracial replacement and the paired encoding of outgoing records during N repetitions.
+
+A filter on any proper subset of the 2N outgoing shares has zero influence even against a spectator. One joint parity test on all shares can bias the payload at acceptance one half.
+
+Depends on [U65](#u65).
+
+## U67
+
+**selected-spectator** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/fab797510c8a55e6e87223b7eeda209603272cbc/new/master-unification/selection/product/README.md) · §1
+
+Finite-dimensional states with 0≤G≤σ⊗τ, g=tr G and G_R the unnormalized accepted spectator.
+
+Half the trace norm of G−σ⊗G_R is at most g(1−g). At interior equality the normalized spectator is unchanged. Replacing G_R by gτ would give a different comparison.
+
+Depends on [U66](#u66).
+
+## U68
+
+**detour-meter** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/72319a76c45737d3489d834715884077af44445d/new/correspondences/34/Orbit.md) · §§1–2
+
+Every walk in a connected finite bipartite graph between distinct fixed endpoints is allowed. Permit directed edge permutations, inspect terminal side memory and bound excess by S.
+
+Directed reversible feedback needs exactly 1+floor(S/2) states per payload required to remain distinguishable. A fixed permutation per turn has a different cost. Enforcing a bound requires a guard or a rank decreasing by the actual cost.
+
+Depends on [U59](#u59), [U62](#u62).
+
+## U69
+
+**charged-meter-word** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/72319a76c45737d3489d834715884077af44445d/new/correspondences/34/Turns.md) · Calibrated code and lower bound
+
+On one grade with the specified silent charged frame of size n≥2, append the hyperbolic plane and impose the serial update simultaneously on the calibrated affine code.
+
+Five charged turns are minimal for the singular representative. A charged representative with the additional constant permits three.
+
+Depends on [U68](#u68).
+
+## U70
+
+**meter-bank** · finite-acquisition · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/72319a76c45737d3489d834715884077af44445d/new/correspondences/34/bank.py) · Frame census
+
+Run the enumerated calibrated tasks on the paired frame bank.
+
+Replay checks 1344 transitions and 30604 paths and excludes length at most four on the 84 specified tasks.
+
+Depends on [U69](#u69).
+
+## U71
+
+**directed-loss** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/817964f7ea3fc18e60a736d5b45fe9be74995342/new/correspondences/34/Loss.md) · Exact tradeoff
+
+Allow arbitrary lengths on the two-way shortest-path interval. Require permutation updates on directed edges J. Let H be the greatest descent count on any J-walk.
+
+An exact detector exists precisely when J is acyclic and M≥2+H. Each descent injects one further bad state. A reserved bad block of that size plus one good state attains the bound.
+
+Depends on [U68](#u68).
+
+## U72
+
+**meter-components** · lean-replay · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/817964f7ea3fc18e60a736d5b45fe9be74995342/new/correspondences/34/Orbit.lean) · lossPath, lower and pump
+
+Use the named injectivity, recursion and separation assumptions in the meter model.
+
+Eight printed declarations replay, including the path lower bound and pumping argument. Physical edge restrictions still have to be supplied.
+
+Depends on [U71](#u71), [U68](#u68).
+
+## J60
+
+**prefix-haar-gap** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/24243b1e314dab7028df3782045814ed1341354a/new/interval-phases/HAAR.md) · Unconditional loss
+
+Retain the exact six-call prefix of the 1948 schedule and spectator convention. Draw four independent Haar U(2) matrices once, with maximally mixed hidden memory and stationary reuse.
+
+Unconditional cat infidelity is at least 1/30923764531200 at cap 12 and 1/494780232499200 at cap 13. The prefix constraint is essential.
+
+Depends on [J57](#j57), [J49](#j49).
+
+## J61
+
+**interval-components** · lean-replay · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/24243b1e314dab7028df3782045814ed1341354a/new/interval-phases/Interval.lean) · Isolation and arithmetic
+
+Use the stated grid, frequency restrictions and interval inequalities.
+
+The Lean replay checks the nonaliasing and isolation arithmetic used in the bound. It does not integrate Haar measure or justify the physical model.
+
+Depends on [J60](#j60).
+
+## M104
+
+**pencil-kernel-descent** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/f494e6a7f75d83c275ecf0a9c6c38b0ca5d71de1/new/integration/report-39/01-descent.md) · Theorem 1
+
+A real-linear pencil A from ℝ¹⁶ to complex q by r matrices satisfies A(x)*A(x)=‖x‖²I and q≤32.
+
+Then r≤25, improving 28. Equality forces q=32 and generic null image, image intersection and kernel intersection dimensions 16,7,2. The retained rank window 8 to 25 does not settle five-qubit feasibility.
+
+Depends on [M95](#m95), [M89](#m89).
+
+## M105
+
+**message-halves** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/a66034cc01aae9e7255282e74f0704f50eaeb8e8/new/integration/report-39/03-reading.md) · Theorem 2
+
+Exact aligned real-product recovery with q≤32. Sweep out an eight-plane on one input and the entire other slot.
+
+Each message support has dimension at least max(18,r). Complementary halves overlap in at least four dimensions. A nonconstant sharp real local projection cannot be read perfectly.
+
+Depends on [M104](#m104).
+
+## M106
+
+**joint-gram-defect** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/a66034cc01aae9e7255282e74f0704f50eaeb8e8/new/integration/report-39/03b-joint.md) · Theorem 3
+
+Use the four octonion blocks at q=32 and r=8 with arbitrary complex unitary joins.
+
+Two one-slot tests and the real-product retained test can all pass while the full Gram fails. The minimum squared Frobenius defect in this family is 192.
+
+Depends on [M104](#m104).
+
+## M107
+
+**local-guess-error** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/a66034cc01aae9e7255282e74f0704f50eaeb8e8/new/integration/report-39/04-error.md) · Quantitative experiment
+
+Exact writer and coherent recovery at q≤32, independent uniform basis labels and a nonconstant binary partition of one real basis.
+
+Message-only guessing error is at least 7.76323×10⁻¹² and at least 3.60859×10⁻¹⁰ for equal halves. These bounds certify separation.
+
+Depends on [M105](#m105).
+
+## M108
+
+**descent-controls** · lean-replay · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/a66034cc01aae9e7255282e74f0704f50eaeb8e8/new/integration/report-39/Core.lean) · tokens, polar, descent and common
+
+Use the 32-token dictionary and the stated numerical budget, split and support assumptions.
+
+The replay checks polar arithmetic, a free reading on twins, and numerical descent and common-support bounds. The pencil reduction remains a written argument.
+
+Depends on [M104](#m104), [M105](#m105).
+
+## C114
+
+**Core-CXIV, spin-annulus** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/ffcc05454c1f3a5fd368aaf563806483e494ba19/new/joint-acquisition-frontier/core-concordance-v1/core-cxiv-same-annulus/CORE-CXIV-SAME-ANNULUS-SPIN-QUATERNIONIC-C76.md) · §§1–3
+
+Represent the compatible signed labels orthogonally over ℝ, with relative anticommuting involutions, a commuting complex structure and a nonscalar common involution.
+
+Dimension eight is minimal and the orthogonal type there is unique. The two common sectors each require even multiplicity. All 32 signed matrices and a faithful Q₈ × C₂ action occupy the original annulus. These matrices alone allow either twist.
+
+Depends on [B19](#b19), [C110](#c110), [C112](#c112), [B26](#b26).
+
+## G59
+
+**annulus-table** · finite-acquisition · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/ffcc05454c1f3a5fd368aaf563806483e494ba19/new/joint-acquisition-frontier/core-concordance-v1/core-cxiv-same-annulus/replay.py) · Signed permutation checks
+
+Use the given relative X,Z and common H,C operators.
+
+All 32 matrices are distinct. Replay checks 1024 product and polarized relations and 256 entries of the native quaternionic table.
+
+Depends on [C114](#c114).
+
+## C115
+
+**Core-CXV, unlabelled-interferometer** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/ffcc05454c1f3a5fd368aaf563806483e494ba19/new/joint-acquisition-frontier/core-concordance-v1/core-cxv-unlabelled-annulus/CORE-CXV-ORIGINAL-C76-UNLABELLED-ANNULUS-INTERFEROMETER.md) · §§1–4
+
+Identify the eight relative arrows iⁿjᵉ with the signed annulus basis. Write P± for the common sectors and allow one use of the returned T_b with coherent preparation and readout.
+
+The archived detector intertwines with T_b = X P₊ + (−1)ᵇ P₋. The vacuum projectors have ranks six and two. Optimal equal-prior one-use success is 1/2 plus the trace norm of P₊ρP₋. Block-diagonal inputs give no information. A balanced coherent witness discriminates perfectly.
+
+Depends on [C114](#c114), [B31](#b31), [G59](#g59).
+
+## G60
+
+**annulus-intertwiner** · finite-acquisition · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/ffcc05454c1f3a5fd368aaf563806483e494ba19/new/joint-acquisition-frontier/core-concordance-v1/core-cxv-unlabelled-annulus/replay.py) · Eight arrows and projectors
+
+Use the displayed signed basis permutation in the two worlds.
+
+Replay matches the arrow actions and both projector ranks and checks a perfect witness. The 200 numerical trace-distance controls illustrate the separate analytic proof.
+
+Depends on [C115](#c115).
+
+## G61
+
+**projective-spin** · finite-rust · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/d888920e5524ded6171ce2737721d40a1c4a64c8/new/native-spin-projective/native/spin-projective.obl) · Projective record and spin square
+
+Supply the low bit of i, both bits of j and k in the 32-label bank. The overall sign is discarded.
+
+Cases 0 and 16 have opposite matrices and the same spin square. Restoring the high bit of i separates them. Five judgments and all their reversal controls pass.
+
+Depends on [C114](#c114).
+
+## G62
+
+**wall-owner** · finite-rust · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/8f2defb93382525d2646d9eeb42ba6a26119ef5d/new/native-wall-lift/native/wall-lift.obl) · Four lifts of one coarse flux
+
+At modulus four compare ports (1,0) and (1,2) above modulus two. Admit the four lifts of (1,0).
+
+Cases 0 and 1 collide on the coarse record. The fine second coordinate fixes ownership. No lift is common to both. Eight judgments and their reversals pass. This bit concerns the lift, independently of the projective spin sign.
+
+Depends on [C113](#c113).
+
+## G63
+
+**native-shifted-phase** · finite-rust · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/69c076e22cb7565853bf988bf83cd5ec7cf38abd/new/force-geometry-claim/native/organic/phase.obl) · Shifted copies of the orbit
+
+Use four native comparisons and the three stated changes on 16 shifted cases.
+
+The first three reads leave the phase free at 0 and 8. Four derive it and it is one twice. Three judgments and reversal controls pass. This bank correlates the operands, unlike the full independent cochain census.
+
+Depends on [G53](#g53), [G56](#g56), [C112](#c112).
+
+## G64
+
+**native-shared-ports** · finite-rust · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/69c076e22cb7565853bf988bf83cd5ec7cf38abd/new/force-geometry-claim/native/organic/shared-port.obl) · Star and triangle
+
+Supply the declared lines and native shared-port witnesses.
+
+The star returns zero for omega and its square. The triangle gives 8 and 64. All four judgments and their reversals pass. Deriving the supplied real chart is a separate claim.
+
+Depends on [G56](#g56), [B20](#b20).
+
+## B36
+
+**wall-pairing** · lean-replay · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/540ea1b7a4d66b97553d79e5e7c65d7f9e82aff0/20261222-repo-obelisk-v6/core/ObeliskV6/Bridges/QuaternionDomainWall.lean) · slant_unique, sp_cob and sp_om
+
+Insert the central nappe element and pair with the specified three-cycle. Use the half-integral four-cocycle representative.
+
+Coboundaries pair integrally. The C76 wall pairs to −3/2 modulo integers.
+
+Depends on [B27](#b27), [B28](#b28).
+
+## B37
+
+**forced-twist** · lean-replay · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/540ea1b7a4d66b97553d79e5e7c65d7f9e82aff0/20261222-repo-obelisk-v6/core/ObeliskV6/Bridges/ComparisonTheorem.lean) · comparisonH4, spanned_by_three, only_blind, forced_twist and forced_zero
+
+A rational modulo-integer four-cocycle on Q₈ × C₂ restricts trivially to the specified abelian axes Mi and Mj.
+
+The comparison and three-class span are proved here. Up to coboundary only zero and ω remain. A nonintegral nappe-wall pairing forces ω, an integral one forces zero. The theorem assumes the pairing condition when selecting a class.
+
+Depends on [B36](#b36), [B29](#b29).
+
+## B38
+
+**stronger-boundary-comparison** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/540ea1b7a4d66b97553d79e5e7c65d7f9e82aff0/20261222-repo-obelisk-v6/core/ObeliskV6/Bridges/ComparisonTheorem.lean) · boundary_two_category
+
+The comparison premise is discharged. The theorem takes Faddeev symbols, Witt, the pointed Morita criterion and centre detection as explicit inputs.
+
+The stronger version packages global separation, abelian restriction and twist selection. Its remaining external hypotheses apply to the corresponding conclusions. Lean checks the implication.
+
+Depends on [B37](#b37), [B29](#b29).
+
+## B39
+
+**cone-spin-sign** · lean-replay · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/540ea1b7a4d66b97553d79e5e7c65d7f9e82aff0/20261222-repo-obelisk-v6/core/ObeliskV6/Bridges/ConeSign.lean) · quaternion_lift, w2_tangent, w2_irreducible, central_fermion and doubled_boson
+
+Use the given tangent representation, order-four linking form and quadratic refinement.
+
+The tangent obstruction has coefficients 1,1,1. The central class has quadratic value four modulo eight and doubles with its reverse to a boson.
+
+Depends on [B26](#b26).
+
+## B40
+
+**historical-nappe-lift** · lean-replay · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/540ea1b7a4d66b97553d79e5e7c65d7f9e82aff0/20261222-repo-obelisk-v6/core/ObeliskV6/Bridges/NappeSpinLift.lean) · liftMap_hom, liftMap_injective, omega_sq, omega_conjugates_tangent and conjugation_matches_nappe
+
+Use the marked Cl(0,4) blades for the two quaternion generators and the volume element.
+
+The historical lift is an injective homomorphism from Q₈ × C₂. The volume element squares to one and reverses each tangent axis, unlike scalar minus one.
+
+Depends on [B39](#b39), [B26](#b26).
+
+## B41
+
+**one-form-sandwich** · lean-replay · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/540ea1b7a4d66b97553d79e5e7c65d7f9e82aff0/20261222-repo-obelisk-v6/core/ObeliskV6/Bridges/OneFormSandwich.lean) · chi_lagrangians, quadratic_lagrangians, cycle_preserves_chi_not_q and s3_relations
+
+Use the specified rank-two linking form and its quadratic refinement.
+
+There are three linking Lagrangians and only the X and Z choices satisfy the bosonic quadratic condition. The cycle preserves linking and can change the quadratic value.
+
+Depends on [C24](#c24).
+
+## B42
+
+**four-state-braid** · lean-replay · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/540ea1b7a4d66b97553d79e5e7c65d7f9e82aff0/20261222-repo-obelisk-v6/core/ObeliskV6/Bridges/YetterDrinfeldR4.lean) · braiding_is_B, C_braid, C_equivariant and double_braiding_trivial_iff
+
+Use the four-element quandle carrier, action and degree map.
+
+The braid is the degree-controlled action with exchange. Its linear version obeys the braid relation and common equivariance. The double braid detects the specified linking distinction.
+
+Depends on [B41](#b41).
+
+## B43
+
+**field-symbol-separation** · lean-replay · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/540ea1b7a4d66b97553d79e5e7c65d7f9e82aff0/20261222-repo-obelisk-v6/core/ObeliskV6/Bridges/QuaternionFieldAnomaly.lean) · w2_dies, beta_symbols, sym_pairing and symbol_class_nonzero
+
+Keep the group three-cochain and the arithmetic symbol calculation in their declared domains.
+
+The group pairing −3/2 detects the nontrivial class. The finite-group calculation cannot be transferred as nonvanishing in degree three over the rational function field.
+
+Depends on [B28](#b28), [B36](#b36).
+
+## C116
+
+**Core-CXVI, odd-Clifford-interferometer** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/ef9eb03fe7b2245b26c28d3a9a218d34718380d1/new/joint-acquisition-frontier/core-concordance-v1/core-cxvi-historical-nappe-annulus/CORE-CXVI-HISTORICAL-NAPPE-CLIFFORD-ANNULUS-SANDWICH.md) · §§1–2
+
+Use the eight-dimensional spin annulus, the specified exchange W of equal quaternionic sectors and the actual historical return T_b. Admit an odd tangent quarter and its inverse. Begin in the common +1 eigenspace of X and C.
+
+The marked products e₃e₄, e₂e₄ and e₁e₂e₃e₄ realize G,V and C on that carrier. The two quarters bracketing one return yield final C sign (−1)ᵇ. The original label algebra commutes with C and cannot generate an odd crossing.
+
+Depends on [C114](#c114), [C115](#c115), [B37](#b37), [B40](#b40), [G53](#g53).
+
+## G65
+
+**spin-blades** · finite-acquisition · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/ef9eb03fe7b2245b26c28d3a9a218d34718380d1/new/joint-acquisition-frontier/core-concordance-v1/core-cxvi-historical-nappe-annulus/replay.py) · Integer signed permutation replay
+
+Fix the displayed blade matrices and clear the two quarter-turn denominators.
+
+All 16 blades and 256 product and orthogonality pairs pass. The final nappe signs are +1 and −1 respectively. These calculations assume the stated gate and return.
+
+Depends on [C116](#c116).
+
+## U73
+
+**joint-occurrence-pools** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/1f9792d21a935c55bc3efc99bca4dbb9e22a321a/new/master-unification/joint/ACCESS.md) · §1
+
+Use the 256-address packet and joint quantum records. Supply the unrestricted pool and the nine zero-reply pools of the chosen singular frames.
+
+These pools certify existence of a perfect occurrence decoder. Positive linear weighting has optimal factor 17. Even all 270 complete frame pools can miss selection dependence.
+
+Depends on [U66](#u66), [U68](#u68).
+
+## U74
+
+**private-audit** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/1f9792d21a935c55bc3efc99bca4dbb9e22a321a/new/master-unification/joint/AUDIT.md) · §§1–2
+
+The verifier privately audits cell averages. The selector sees the returned record only. Save r=2m−s signs with 1≤r≤m−1 in the specified interior coupling model.
+
+The sharp minima are 2ʳ deterministic cells, 2ʳ−1 independent contrasts given the global mean, 2r+1 fixed linear comparisons, 2r adaptive depth and r forward private products.
+
+Depends on [U73](#u73), [U63](#u63).
+
+## U75
+
+**coherent-selection** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/1f9792d21a935c55bc3efc99bca4dbb9e22a321a/new/master-unification/joint/activity/README.md) · §§2–3
+
+Assume perfect registration and coherent selector access to labels with no additional distinguishing log. The selector cannot act on the verifier meter. Let τ be the minimum coefficient one-norm expressing the honest vector in the extra-pair vectors.
+
+Exact reproduction of the honest meter after filtering has maximal passing probability 1/τ². If no expression exists this is zero. A record left outside selector access can change this optimum.
+
+Depends on [U68](#u68), [U73](#u73).
+
+## U76
+
+**share-selection** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/1f9792d21a935c55bc3efc99bca4dbb9e22a321a/new/master-unification/joint/operator/README.md) · Threshold table
+
+At d=16 keep k fewer than 2N Bell shares and a meter with error bounded at every address. Preserve the entire conditional Bell marginal before giving out the meter. Allow a different coupling per target.
+
+Zero or one share cannot isolate one address. Two or three shares permit isolation at error 1/256 and four or five at 1/65536. Guessing without abstention has success at most 2/256.
+
+Depends on [U66](#u66), [U73](#u73).
+
+## J62
+
+**radial-bracket** · lean-replay · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/8835a0ee18b8020cdfc5fe5a416d1f229c6127fc/new/nonabelian-fusion/Bracket.lean) · exactCriterion, iffSeparated, exception and formalColumn
+
+Use the stated formal radial operators for any finite site set. For the separation formulation require the initial bit to be false.
+
+Bracket is equivalent to uniformity and to existence of a normalized solution. Under the starting condition it is equivalent to separation. The all-true string refutes dropping that condition.
+
+Depends on [J33](#j33), [J44](#j44).
+
+## J63
+
+**origin-null-equations** · lean-replay · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/8835a0ee18b8020cdfc5fe5a416d1f229c6127fc/new/nonabelian-fusion/Origin.lean) · modeEq, transportTwo, transportThree, origin and simultaneous
+
+A separated bit sequence starts false. Use the formal series coefficients and scaled Euler actions at the finite site set.
+
+The unique normalized solution of the site equations also satisfies both origin null equations. No analytic convergence assumption enters this formal statement.
+
+Depends on [J62](#j62).
+
+## G66
+
+**native-cone** · finite-rust · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/397232d3d408761df78ed212e7155991b5f621e1/new/force-geometry-claim/native/organic/cone.obl) · Four algebraic directions and ordered lines
+
+Declare (1,0), (0,1), (1,1) and (1,−1) and use the native line, compose and witness operators.
+
+Ten of twelve ordered line squares are one, two are four. Every one of the 24 stars composes. Each attached witness has square zero. Each outer chord has square 64 or 256. All 74 judgments and their individual reversals pass.
+
+Depends on [B24](#b24), [G64](#g64).
+
+## G67
+
+**native-cleavage** · finite-rust · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/397232d3d408761df78ed212e7155991b5f621e1/new/force-geometry-claim/native/organic/profiles.obl) · Four profiles
+
+Generate the two missing profiles by other and the two read columns by compare. Target their change.
+
+The first comparison leaves cases 2 and 3 together, with opposite answers. Two comparisons derive the joint answer for one change. Eight judgments and reversals pass.
+
+Depends on [G48](#g48), [G56](#g56).
+
+## G68
+
+**cone-and-chart** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/397232d3d408761df78ed212e7155991b5f621e1/new/force-geometry-claim/PROOF.md) · The cone from the traceless square
+
+Write the traceless coordinates as a=x, b=z−t and c=z+t. Distinguish that construction from the chart under Reads and the twin controls with arbitrary cell labels.
+
+The square becomes x²+z²−t². The Killing form evaluates to eight times this square. Native distinct-end lines give the positive stratum and shared witnesses the nonzero null stratum. The negative stratum has no port. The old collision still holds for freely supplied cell labels.
+
+Depends on [G66](#g66), [G67](#g67), [B23](#b23), [G50](#g50).
+
+## G69
+
+**odd-sector-exchange** · finite-rust · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/f3f2a6b5a86ee48b2b52528d982be57ad56ca1f3/new/native-odd-crossing/native/odd-crossing.obl) · Eight basis arrows
+
+Use the sector columns of the eight even matrices H,C,X,Z,G,V,A,B and the odd exchange W.
+
+All eight even outputs equal the input sector and W complements it for every arrow. Both rules are deterministic. Their forced values differ. Nineteen judgments and reversals pass. The supplied table does not implement W.
+
+Depends on [C116](#c116), [G65](#g65).
+
+## G70
+
+**unsigned-twist** · finite-rust · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/f2ef357a80540c97e8ee2f330474690400566447/new/native-twist-sign/native/twist-unsigned.obl) · Both twist values and all eight arrows
+
+Keep the basis input and unsigned output of the returned action.
+
+Cases 0 and 8 collide. Even adding sector and sign leaves this plus-sector pair indistinguishable. Three judgments and reversals pass.
+
+Depends on [C115](#c115), [G69](#g69).
+
+## G71
+
+**minus-sector-sign** · finite-rust · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/f2ef357a80540c97e8ee2f330474690400566447/new/native-twist-sign/native/twist-minus.obl) · Restriction to negative sector
+
+Condition on the four negative-sector arrows under both twists. Admit a signed output relative to the specified reference.
+
+The sign bit equals the twist. The unsigned record still fails to determine it. Three judgments and reversals pass. The admitted sign reference is stronger than a phase-insensitive sector measurement.
+
+Depends on [G70](#g70), [B37](#b37).
+
+## G72
+
+**traceless-chart-replay** · lean-replay · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/397232d3d408761df78ed212e7155991b5f621e1/new/force-geometry-claim/lean-axioms.lean) · 27 axiom requests on the pinned V6 sources
+
+Use the shared-port and traceless definitions. For chart_forced require linearity, predicate respect, swap and the axis reading.
+
+The shared port is the kernel. Nonzero null traceless elements are precisely the commutators of exterior elements sharing one port. The chart under these four hypotheses is Chart k for some positive k. The imported declarations use only standard Lean axioms.
+
+Depends on [G68](#g68), [B23](#b23), [G50](#g50).

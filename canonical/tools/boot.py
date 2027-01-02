@@ -88,6 +88,7 @@ def smoke():
     sys.path.insert(0, str(ROOT / "canonical/tools"))
     import replay
     import guarded
+    import port_fusion
 
     with tempfile.TemporaryDirectory(prefix="obelisk-bootstrap-") as directory:
         replay.WORK = Path(directory)
@@ -98,7 +99,8 @@ def smoke():
         replay.build()
         replay.fixture()
         guarded.check()
-    print("PASS native bootstrap. Five archived results, nine closure reversals and eight delivery reversals.")
+        port_fusion.check()
+    print("PASS native bootstrap. Five archived results, nine closure reversals and eight delivery reversals, 143 port and fusion reversals.")
 
 
 def main():

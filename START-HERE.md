@@ -6,6 +6,7 @@
 
 | If you need to… | Start with… |
 |---|---|
+| Find real port transport, C76 fusion or the spin annulus | [Proofs and replays](canonical/PORTS-AND-FUSION.md) |
 | Run or change a native program | [The 32-word dictionary result](canonical/registry/THEOREMS.md#n32), [the native case fixture](canonical/registry/THEOREMS.md#n04) and [formal certificate replay](canonical/REPLAY.md#formal-variants-and-certificates) |
 | Recover the original model and conventions | [Blueprint](20261222-repo-obelisk-obl-foundations/obl-blueprint-20261220/Blueprint.md), [the algorithm walkthrough lane](canonical/registry/LANES.md) and [December source reconstruction](canonical/ORIGINS.md) |
 | Study return defects or entropy | [F09](canonical/registry/THEOREMS.md#f09), [the geometry and entropy comparison](canonical/ATLAS.md#same-test-different-resources) and [three-party return replay](canonical/REPLAY.md#three-party-return) |

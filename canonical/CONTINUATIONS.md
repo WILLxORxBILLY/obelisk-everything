@@ -120,7 +120,7 @@ Follow [Arf acquisition and the carrier test](HURWITZ.md#from-exact-rows-to-a-di
 
 Hold the resident fixed while moving the panel from L to M. The records must agree on the intersection. For intersection codimension d in either panel, each shared record gives an all-ones block of side 2^d. Divide the relation matrix by √(2^d). Its transpose times itself sums the translations that leave the shared record unchanged. One charged move loses one comparison bit and gives identity plus the bit shift. Moving the resident with the panel preserves all comparisons and gives a bijection. This choice of operation is essential to the [fusion rule](registry/THEOREMS.md#g44).
 
-The [binary replay](registry/THEOREMS.md#g45) checked 270 boundaries, 32,400 actions and 72,900 ordered distances per chart, and the label composition at each depth. It verifies the discrete calculation. The categorical interpretation requires the pointed boundary construction. The [continuous port problem](registry/THEOREMS.md#g46) is open. Neither the higher C76 twist nor actual source incidence follows from the return multiplicities.
+The [binary replay](registry/THEOREMS.md#g45) checked 270 boundaries, 32,400 actions and 72,900 ordered distances per chart, and the label composition at each depth. It verifies the discrete calculation. The categorical interpretation requires the pointed boundary construction. The [finite obstruction](registry/THEOREMS.md#g46) concerns one bank of 270 labels. The [continuous construction, higher fusion proofs and annulus representation](PORTS-AND-FUSION.md) use richer records. The return multiplicities alone cannot determine source incidence.
 
 ## Which part of the original junction lifts?
 
@@ -129,3 +129,7 @@ The [binary replay](registry/THEOREMS.md#g45) checked 270 boundaries, 32,400 act
 The resulting turn exchanges the two axes on the quotient. A full exchange would preserve the number of elements killed by doubling, but the codes have eight and four. The [explicit realization](registry/THEOREMS.md#g47) uses a two-state junction with four spectator labels. The [geometry twins](registry/THEOREMS.md#g48) show why this calculation alone cannot force a continuous cone. Supplying coordinate bits makes membership testable on the sample.
 
 Two restrictions matter for resource bounds. The [seven-call exclusion](registry/THEOREMS.md#j57) depends on the six physical operations used to reach the stationary hidden-qubit input. It raises that prefix to fourteen calls while the general interval remains 12–34. [Integration 39](registry/THEOREMS.md#m101) excludes four asymmetric slices. Unequal legs cannot be interchanged. Applying a slice to a larger sender requires restricting its message at the same time.
+
+## Core CXI through CXVI
+
+Follow the [historical proofs and their continuation](PORTS-AND-FUSION.md) from shared real ports through the marked C76 triangle, dyadic condensation and the common spin annulus.

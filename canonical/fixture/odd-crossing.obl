@@ -1,0 +1,30 @@
+model OddCrossing { port [a,b] compare = [[0, 1],[1, 0]] }
+read sector = [0,0,1,1,0,0,1,1]
+read sH = [0,0,1,1,0,0,1,1]
+read sC = [0,0,1,1,0,0,1,1]
+read sX = [0,0,1,1,0,0,1,1]
+read sZ = [0,0,1,1,0,0,1,1]
+read sG = [0,0,1,1,0,0,1,1]
+read sV = [0,0,1,1,0,0,1,1]
+read sA = [0,0,1,1,0,0,1,1]
+read sB = [0,0,1,1,0,0,1,1]
+read sW = [1,1,0,0,1,1,0,0]
+prove covers(sector, sH)
+prove force(sector, 0, sH, 0)
+prove covers(sector, sC)
+prove force(sector, 0, sC, 0)
+prove covers(sector, sX)
+prove force(sector, 0, sX, 0)
+prove covers(sector, sZ)
+prove force(sector, 0, sZ, 0)
+prove covers(sector, sG)
+prove force(sector, 0, sG, 0)
+prove covers(sector, sV)
+prove force(sector, 0, sV, 0)
+prove covers(sector, sA)
+prove force(sector, 0, sA, 0)
+prove covers(sector, sB)
+prove force(sector, 0, sB, 0)
+prove covers(sector, sW)
+prove force(sector, 0, sW, 1)
+prove force(sector, 1, sW, 0)

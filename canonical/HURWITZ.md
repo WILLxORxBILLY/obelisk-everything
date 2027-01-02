@@ -69,7 +69,7 @@ The [two-reading trial](registry/THEOREMS.md#m90) and [rotation exclusion](regis
 
 At rank 2m with m ≥ 3, minimum complex dimension is 2^m and minimum real dimension is 2^(m+ε), where ε is the Arf invariant. At rank six with ε = 1 this gives 8 and 16. The binary replay also checked the compressed 20-variable example. The rank-four Arf-one space lacks the needed lines. The signed representation implements the F18 grade action by conjugation. The dimension gap uses the signed equations and involution hypotheses.
 
-Run `python3 -B canonical/tools/continuations.py --tables` to compare the Core CII–CX companion outputs and earlier tables at pinned sources.
+Run `python3 -B canonical/tools/continuations.py --tables` to compare the Core CII–CXVI companion outputs and earlier tables at pinned sources.
 
 ## From exact rows to a dimension test
 

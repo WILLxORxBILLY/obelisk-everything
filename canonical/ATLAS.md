@@ -1,5 +1,7 @@
 # What a record must keep
 
+For the geometric route, see [continuous ports and higher fusion](PORTS-AND-FUSION.md).
+
 The [claim graph](registry/graph.json) gives the hypotheses, source commit, blob, locator, aliases and upstream IDs behind the [readable register](registry/THEOREMS.md). A dependency can identify a comparison or an added model assumption. Only the stated implication travels along an edge.
 
 ```mermaid

@@ -51,11 +51,20 @@ def sample_tables():
     for name in ('core-xcix-replay', 'core-c-replay', 'core-cii-replay', 'core-ciii-replay',
                  'core-civ-arf/replay', 'core-cv-replay', 'core-cvi-replay', 'core-cvii-robust/replay',
                  'core-cviii-inventory/replay', 'core-cix-symtft/replay',
-                 'core-cx-original-sandwich/replay'):
+                 'core-cx-original-sandwich/replay', 'core-cxi-geometric-port-tower/replay',
+                 'core-cxii-native-c76-compiler/phase_replay', 'core-cxii-native-c76-compiler/search',
+                 'core-cxiii-resolution-wall/replay', 'core-cxiv-same-annulus/replay',
+                 'core-cxv-unlabelled-annulus/replay',
+                 'core-cxvi-historical-nappe-annulus/replay'):
         with tempfile.TemporaryDirectory() as tmp:
             program = git('cat-file', 'blob', pins[name+'.py']['blob'])
-            expected = git('cat-file', 'blob', pins[name+'.txt']['blob'])
+            expected = git('cat-file', 'blob', pins[name.removesuffix('_replay')+'.txt']['blob'])
             result = subprocess.check_output([sys.executable, '-I', '-'], input=program, cwd=tmp)
+            if name.endswith('/search'):
+                bank = 'C76-E-characters.obl'
+                pinned = git('cat-file', 'blob', pins[name.removesuffix('search')+bank]['blob'])
+                if (Path(tmp)/bank).read_bytes() != pinned or (ROOT/'canonical/fixture'/bank).read_bytes() != pinned:
+                    raise ValueError('Changed native C76 bank')
             if result != expected:
                 raise ValueError('Different output for '+name)
             print('PASS', name, 'exact output bytes')

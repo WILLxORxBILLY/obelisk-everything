@@ -665,6 +665,31 @@
       "'Deletion.sameCut' does not depend on any axioms"
     ]
   },
+  "Dispatch49": {
+    "commit": "fab797510c8a55e6e87223b7eeda209603272cbc",
+    "path": "new/master-unification/selection/Dispatch.lean",
+    "blob": "b5744f26ccb0d3775bfd2412618f3ccb4cab4a95",
+    "imports": [
+      "Std"
+    ],
+    "axiom_lines": [
+      "'Dispatch.reverse' does not depend on any axioms",
+      "'Dispatch.cancel' does not depend on any axioms",
+      "'Dispatch.switch' does not depend on any axioms",
+      "'Dispatch.signBudget' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Dispatch.limited' depends on axioms: [propext, Quot.sound]",
+      "'Dispatch.xorCancel' does not depend on any axioms",
+      "'Dispatch.workspace' depends on axioms: [propext, Quot.sound]",
+      "'Dispatch.differing' depends on axioms: [propext, Quot.sound]",
+      "'Dispatch.testCounts' depends on axioms: [propext, Quot.sound]",
+      "'Dispatch.residual' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Dispatch.transverse' does not depend on any axioms",
+      "'Dispatch.last' does not depend on any axioms",
+      "'Dispatch.recoverZero' depends on axioms: [propext, Quot.sound]",
+      "'Dispatch.outside' depends on axioms: [propext, Quot.sound]",
+      "'Dispatch.sixImpossible' depends on axioms: [propext, Quot.sound]"
+    ]
+  },
   "Echo": {
     "commit": "9041a81f20d89cc7b28aecb93b4121dd91870925",
     "path": "new/correspondences/30/Echo.lean",
@@ -1052,6 +1077,19 @@
       "'Indicial.attain' depends on axioms: [propext, Classical.choice, Quot.sound]"
     ]
   },
+  "Integration39": {
+    "commit": "a66034cc01aae9e7255282e74f0704f50eaeb8e8",
+    "path": "new/integration/report-39/Core.lean",
+    "blob": "c7074dc5cd9d0ef622d61c58670df23b6ce0e4d0",
+    "imports": [
+      "ForceDictionary",
+      "Std"
+    ],
+    "axiom_lines": [
+      "'Integration39.descent' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Integration39.polar' does not depend on any axioms"
+    ]
+  },
   "Interaction": {
     "commit": "5a312b1b0ba9bf0938c5ccf954bca7d188080e04",
     "path": "new/nonabelian-fusion/Interaction.lean",
@@ -1104,6 +1142,21 @@
       "'Internal.two' depends on axioms: [propext]",
       "'Internal.noSpread' does not depend on any axioms",
       "'Internal.reveal' does not depend on any axioms"
+    ]
+  },
+  "Interval49": {
+    "commit": "24243b1e314dab7028df3782045814ed1341354a",
+    "path": "new/interval-phases/Interval.lean",
+    "blob": "d51bfd6f0491d55c103be47b41977b680ca08a18",
+    "imports": [
+      "Std"
+    ],
+    "axiom_lines": [
+      "'Interval.no_alias' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Interval.isolate' depends on axioms: [propext, Quot.sound]",
+      "'Interval.example_collision' depends on axioms: [propext]",
+      "'Interval.constants' does not depend on any axioms",
+      "'Interval.gap' depends on axioms: [propext, Quot.sound]"
     ]
   },
   "Kummer": {
@@ -1401,6 +1454,20 @@
       "'Stable.PairChart.analyticLift' depends on axioms: [propext, Classical.choice, Quot.sound]"
     ]
   },
+  "Parity49": {
+    "commit": "fab797510c8a55e6e87223b7eeda209603272cbc",
+    "path": "new/master-unification/selection/parity/Parity.lean",
+    "blob": "ba6933551093868a84ca411ef40f790df753cf20",
+    "imports": [
+      "Std"
+    ],
+    "axiom_lines": [
+      "'Parity.momentCap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Parity.variancePrice' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Parity.joint' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Parity.cellBound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
   "Phase": {
     "commit": "4d91ca9a9d8f5f3d8fb1699b3f0f5f942cbca43a",
     "path": "new/open-exploration-20261228/finster/exterior33/collision/Phase.lean",
@@ -1565,6 +1632,23 @@
       "'Primary.first' depends on axioms: [propext, Classical.choice, Quot.sound]",
       "'Primary.glue' depends on axioms: [propext, Classical.choice, Quot.sound]",
       "'Primary.exhaust' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  "Product49": {
+    "commit": "fab797510c8a55e6e87223b7eeda209603272cbc",
+    "path": "new/master-unification/selection/product/Product.lean",
+    "blob": "883e0e7139b832efe95a53a21acb7eac05c1727a",
+    "imports": [
+      "Std"
+    ],
+    "axiom_lines": [
+      "'ExposedProduct.low' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'ExposedProduct.factor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'ExposedProduct.high' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'ExposedProduct.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'ExposedProduct.small' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'ExposedProduct.complement' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'ExposedProduct.guard' depends on axioms: [propext, Classical.choice, Quot.sound]"
     ]
   },
   "Pulse39": {
@@ -2219,6 +2303,252 @@
       "'Indicial.force' depends on axioms: [propext, Classical.choice, Quot.sound]",
       "'Indicial.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]",
       "'Indicial.attain' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "context": "fusion40"
+  },
+  "Orbit": {
+    "commit": "817964f7ea3fc18e60a736d5b45fe9be74995342",
+    "path": "new/correspondences/34/Orbit.lean",
+    "blob": "4079c3109c5993011da352085305723a995502a0",
+    "imports": [
+      "Std"
+    ],
+    "axiom_lines": [
+      "'Meter.lossPath' depends on axioms: [propext, Quot.sound]",
+      "'Meter.lower' depends on axioms: [propext, Quot.sound]",
+      "'Meter.pump' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Meter.flag' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Meter.falls' depends on axioms: [propext, Quot.sound]",
+      "'Meter.detect' depends on axioms: [propext, Quot.sound]",
+      "'Meter.bit' does not depend on any axioms",
+      "'Meter.bypass' does not depend on any axioms"
+    ]
+  },
+  "Shifts": {
+    "commit": "4ce736d0232a285a3177fba6f63242653a988469",
+    "path": "new/nonabelian-fusion/Shifts.lean",
+    "blob": "be4b2459d4480f8937346319b74e7017eb0dd59c",
+    "imports": [
+      "Obstruction"
+    ],
+    "axiom_lines": [
+      "'Radial.moveSum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Radial.movePow' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Radial.high' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Radial.momentEq' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Radial.opGeo' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Radial.invGeo' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  "Ratios": {
+    "commit": "4ce736d0232a285a3177fba6f63242653a988469",
+    "path": "new/nonabelian-fusion/Ratios.lean",
+    "blob": "95be2dc76c9656623c4ae50df5a2f7d0551f7ad1",
+    "imports": [
+      "Shifts"
+    ],
+    "axiom_lines": [
+      "'Radial.allTriangles' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Radial.factorR' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  "fusion40_Weyl": {
+    "commit": "4ce736d0232a285a3177fba6f63242653a988469",
+    "path": "new/nonabelian-fusion/Weyl.lean",
+    "blob": "81679ec817345909256a8b50fcb84881e35b63a2",
+    "imports": [
+      "Indicial"
+    ],
+    "axiom_lines": [
+      "'Weyl.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Weyl.pair' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Weyl.distance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Weyl.spectator' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Weyl.brackets' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "context": "fusion40"
+  },
+  "fusion40_EulerWeyl": {
+    "commit": "4ce736d0232a285a3177fba6f63242653a988469",
+    "path": "new/nonabelian-fusion/EulerWeyl.lean",
+    "blob": "bd61c6216e71d65db7fe61102593631919936cc3",
+    "imports": [
+      "Weyl"
+    ],
+    "axiom_lines": [
+      "'Weyl.pairAction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Weyl.oneMore' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Weyl.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Weyl.Euler.actual' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "context": "fusion40"
+  },
+  "Joint": {
+    "commit": "1f9792d21a935c55bc3efc99bca4dbb9e22a321a",
+    "path": "new/master-unification/joint/Joint.lean",
+    "blob": "aac32560d6da8fabc932e688eb3822da105cb3f7",
+    "imports": [
+      "Std"
+    ],
+    "axiom_lines": [
+      "'Joint.switched' does not depend on any axioms",
+      "'Joint.cancel' does not depend on any axioms",
+      "'Joint.rescue' does not depend on any axioms",
+      "'Joint.sumScore' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Joint.nineZero' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Joint.condition' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Joint.distortion' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Joint.allSilent' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Joint.leakage' depends on axioms: [propext, Quot.sound]",
+      "'Joint.depth' depends on axioms: [propext, Quot.sound]",
+      "'Joint.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Joint.signedMinimum' depends on axioms: [propext, Quot.sound]",
+      "'Joint.outputPreimages' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Joint.shortfall' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  "Tag": {
+    "commit": "1f9792d21a935c55bc3efc99bca4dbb9e22a321a",
+    "path": "new/master-unification/joint/activity/Tag.lean",
+    "blob": "17d2207d75268f3be325ba89d47f639a946362fa",
+    "imports": [
+      "Std"
+    ],
+    "axiom_lines": [
+      "'Occurrence.rankPrice' depends on axioms: [propext, Quot.sound]",
+      "'Occurrence.differencePrice' depends on axioms: [propext, Quot.sound]",
+      "'Occurrence.missesZero' depends on axioms: [propext]",
+      "'Occurrence.triples' depends on axioms: [propext, Quot.sound]",
+      "'Occurrence.entireMiss' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Occurrence.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Occurrence.sevenExample' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  "Four": {
+    "commit": "1f9792d21a935c55bc3efc99bca4dbb9e22a321a",
+    "path": "new/master-unification/joint/intake/Four.lean",
+    "blob": "57764c7db53699b0790f7afb6d758d049bec6f1a",
+    "imports": [
+      "Std"
+    ],
+    "axiom_lines": [
+      "'JointFour.parity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'JointFour.budget' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'JointFour.vertex' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'JointFour.exactRow' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  "Operator": {
+    "commit": "1f9792d21a935c55bc3efc99bca4dbb9e22a321a",
+    "path": "new/master-unification/joint/operator/Operator.lean",
+    "blob": "c3654cb77870665045659b7902c35edbd11de0f5",
+    "imports": [
+      "Std"
+    ],
+    "axiom_lines": [
+      "'MeterReturn.free_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'MeterReturn.interval' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'MeterReturn.response' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'MeterReturn.low_rank' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'MeterReturn.high_rank' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'MeterReturn.gated' does not depend on any axioms",
+      "'MeterReturn.outside' does not depend on any axioms",
+      "'MeterReturn.equal_error' does not depend on any axioms"
+    ]
+  },
+  "fusion40_EulerSeries": {
+    "commit": "8835a0ee18b8020cdfc5fe5a416d1f229c6127fc",
+    "path": "new/nonabelian-fusion/EulerSeries.lean",
+    "blob": "b974f021dc2a9eb6607afcde9b9f9bf1163d8d33",
+    "imports": [
+      "Ratios",
+      "EulerWeyl"
+    ],
+    "axiom_lines": [
+      "'Radial.weightDelta' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Radial.eGeom' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Radial.eRatio' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Radial.action' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "context": "fusion40"
+  },
+  "fusion40_Readout": {
+    "commit": "8835a0ee18b8020cdfc5fe5a416d1f229c6127fc",
+    "path": "new/nonabelian-fusion/Readout.lean",
+    "blob": "8b725ac193f6ed57f51c198386538174e229ebd9",
+    "imports": [
+      "EulerSeries"
+    ],
+    "axiom_lines": [
+      "'Radial.seriesRatio' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Radial.seriesMom' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Radial.poleAt' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Radial.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Radial.readout' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "context": "fusion40"
+  },
+  "fusion40_Bracket": {
+    "commit": "8835a0ee18b8020cdfc5fe5a416d1f229c6127fc",
+    "path": "new/nonabelian-fusion/Bracket.lean",
+    "blob": "b6e382f1b1b94c7c8f91ece20677f3b31bd60d2f",
+    "imports": [
+      "Readout"
+    ],
+    "axiom_lines": [
+      "'Radial.corrected' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Radial.bracket' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Radial.solution' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Radial.exactCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Radial.iffSeparated' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Radial.exception' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Radial.formalColumn' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Radial.shiftedZero' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "context": "fusion40"
+  },
+  "fusion40_Modes": {
+    "commit": "8835a0ee18b8020cdfc5fe5a416d1f229c6127fc",
+    "path": "new/nonabelian-fusion/Modes.lean",
+    "blob": "35edcb7bc093870b99b1627cf700b810463dbf82",
+    "imports": [
+      "EulerWeyl"
+    ],
+    "axiom_lines": [
+      "'Weyl.mainMode' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Weyl.nearPole' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Weyl.Euler.modes' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "context": "fusion40"
+  },
+  "fusion40_Translation": {
+    "commit": "8835a0ee18b8020cdfc5fe5a416d1f229c6127fc",
+    "path": "new/nonabelian-fusion/Translation.lean",
+    "blob": "cac20fbbbc6424837a3591d4d30d446ef41e8f27",
+    "imports": [
+      "Bracket",
+      "Modes"
+    ],
+    "axiom_lines": [
+      "'Radial.coordEq' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Radial.transition' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Radial.Zcoord' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "context": "fusion40"
+  },
+  "fusion40_Origin": {
+    "commit": "8835a0ee18b8020cdfc5fe5a416d1f229c6127fc",
+    "path": "new/nonabelian-fusion/Origin.lean",
+    "blob": "b83b238c9e7f556542396a6b5034f6be0ef7c576",
+    "imports": [
+      "Translation"
+    ],
+    "axiom_lines": [
+      "'Radial.modeEq' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Radial.transportTwo' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Radial.transportThree' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Radial.origin' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Radial.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]"
     ],
     "context": "fusion40"
   }
