@@ -98,7 +98,7 @@
       0
     ]
   },
-  "inversions": 111,
+  "inversions": 129,
   "lean": {
     "axioms": [
       "'Obelisk.isCell_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]",
@@ -1965,6 +1965,573 @@
           "verdict": "proved"
         }
       ]
+    }
+  },
+  "organic": {
+    "cxii.obl": {
+      "judgments": [
+        {
+          "evidence": {
+            "attained_classes": 4,
+            "decoder": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                0
+              ]
+            ],
+            "status": "determined"
+          },
+          "head": "covers",
+          "index": 0,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "formula": "other(bit(0), change(read(0), other(read(1), bit(0))))",
+            "status": "derived",
+            "tree_change_cost": 1
+          },
+          "head": "derive",
+          "index": 1,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "attained_classes": 16,
+            "decoder": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                5,
+                0
+              ],
+              [
+                6,
+                0
+              ],
+              [
+                7,
+                0
+              ],
+              [
+                8,
+                1
+              ],
+              [
+                9,
+                0
+              ],
+              [
+                10,
+                0
+              ],
+              [
+                11,
+                0
+              ],
+              [
+                12,
+                1
+              ],
+              [
+                13,
+                0
+              ],
+              [
+                14,
+                0
+              ],
+              [
+                15,
+                0
+              ]
+            ],
+            "status": "determined"
+          },
+          "head": "covers",
+          "index": 2,
+          "mode": "prove",
+          "verdict": "proved"
+        }
+      ],
+      "values": {
+        "raw_a": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "raw_x": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "raw_y": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        "raw_z": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "occurrence.obl": {
+      "judgments": [
+        {
+          "evidence": {
+            "attained_classes": 4,
+            "decoder": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "status": "determined"
+          },
+          "head": "covers",
+          "index": 0,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "formula": "other(bit(0), change(read(0), other(read(1), bit(0))))",
+            "status": "derived",
+            "tree_change_cost": 1
+          },
+          "head": "derive",
+          "index": 1,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "answers": [
+              0,
+              1
+            ],
+            "collision": [
+              4,
+              5
+            ],
+            "shared_record": 2,
+            "status": "collision",
+            "supplement_labels": 2
+          },
+          "head": "covers",
+          "index": 2,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "answers": [
+              0,
+              1
+            ],
+            "collision": [
+              0,
+              5
+            ],
+            "shared_record": 0,
+            "status": "collision",
+            "supplement_labels": 2
+          },
+          "head": "covers",
+          "index": 3,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "attained_classes": 2,
+            "decoder": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "status": "determined"
+          },
+          "head": "covers",
+          "index": 4,
+          "mode": "prove",
+          "verdict": "proved"
+        }
+      ],
+      "values": {
+        "moved": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        "v_now": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0
+        ]
+      }
+    },
+    "phase.obl": {
+      "judgments": [
+        {
+          "evidence": {
+            "attained_classes": 8,
+            "decoder": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                5,
+                0
+              ],
+              [
+                6,
+                0
+              ],
+              [
+                7,
+                0
+              ]
+            ],
+            "status": "determined"
+          },
+          "head": "covers",
+          "index": 0,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "formula": "other(bit(0), change(read(0), other(other(bit(0), change(read(1), other(other(bit(0), change(read(2), other(read(3), bit(0)))), bit(0)))), bit(0))))",
+            "status": "derived",
+            "tree_change_cost": 3
+          },
+          "head": "derive",
+          "index": 1,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "answers": [
+              1,
+              0
+            ],
+            "collision": [
+              0,
+              8
+            ],
+            "shared_record": 0,
+            "status": "collision",
+            "supplement_labels": 2
+          },
+          "head": "covers",
+          "index": 2,
+          "mode": "refute",
+          "verdict": "refuted"
+        }
+      ],
+      "values": {
+        "F": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "profiles.obl": {
+      "judgments": [
+        {
+          "evidence": {
+            "answers": [
+              0,
+              1
+            ],
+            "collision": [
+              2,
+              3
+            ],
+            "shared_record": 1,
+            "status": "collision",
+            "supplement_labels": 2
+          },
+          "head": "covers",
+          "index": 0,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "formula": "other(bit(0), change(read(0), other(read(1), bit(0))))",
+            "status": "derived",
+            "tree_change_cost": 1
+          },
+          "head": "derive",
+          "index": 1,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "attained_classes": 4,
+            "decoder": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "status": "determined"
+          },
+          "head": "covers",
+          "index": 2,
+          "mode": "prove",
+          "verdict": "proved"
+        }
+      ],
+      "values": {
+        "ab": {
+          "answers": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "coord": 3,
+          "item_representatives": [],
+          "kind": "profile"
+        },
+        "ba": {
+          "answers": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "coord": 2,
+          "item_representatives": [
+            "B"
+          ],
+          "kind": "profile"
+        }
+      }
+    },
+    "shared-port.obl": {
+      "judgments": [
+        {
+          "evidence": {
+            "omega": "0",
+            "on_shared_port": true,
+            "sq": "0"
+          },
+          "head": "witness",
+          "index": 0,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "omega": "8",
+            "on_shared_port": false,
+            "sq": "64"
+          },
+          "head": "witness",
+          "index": 1,
+          "mode": "refute",
+          "verdict": "refuted"
+        },
+        {
+          "evidence": {
+            "left_ports": [
+              0,
+              2
+            ],
+            "paid_change_cost": 1,
+            "right_ports": [
+              2,
+              1
+            ],
+            "status": "quadratic_shared_port_elimination"
+          },
+          "head": "compose",
+          "index": 2,
+          "mode": "prove",
+          "verdict": "proved"
+        },
+        {
+          "evidence": {
+            "left_ports": [
+              0,
+              2
+            ],
+            "paid_change_cost": 1,
+            "right_ports": [
+              2,
+              0
+            ],
+            "status": "borel_one_end_collapse"
+          },
+          "head": "compose",
+          "index": 3,
+          "mode": "refute",
+          "verdict": "refuted"
+        }
+      ],
+      "values": {}
     }
   },
   "rejected": {

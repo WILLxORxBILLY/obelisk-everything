@@ -1,0 +1,22 @@
+# Original and current comparison records are native. The later joint answer is native change.
+model SovereignQuotients {
+  port [A = [1, 0], B = [0, 1], C = [1, 1], S = [1, -1]]
+  compare([[A, B]])
+}
+q0 = other(A, A)
+q_ab = other(A, B)
+case originals = [q0, q0, A, A, B, B, q_ab, q_ab]
+case current = [q0, turn(A, q0), A, turn(A, A), B, turn(A, B), q_ab, turn(A, q_ab)]
+read o_a = compare(A, originals)
+read o_b = compare(B, originals)
+read c_a = compare(A, current)
+read c_b = compare(B, current)
+read v_orig = change(o_a, o_b)
+read v_now = change(c_a, c_b)
+read moved = other(o_b, c_b)
+
+prove covers([c_a, c_b], v_now)
+prove derive([c_a, c_b], v_now)
+refute covers([o_a, o_b], v_now)
+refute covers(v_orig, v_now)
+prove covers(moved, moved)

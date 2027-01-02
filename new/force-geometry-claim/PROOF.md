@@ -1,4 +1,22 @@
-# Native proof: what the engine forces, and what the first pass missed
+# Native proof: what emerges from the algorithm alone
+
+The repair banks that wrote chart bits, twist counts, wall labels, and issuance labels are stipulations. They are retained only as controls. The organic banks below admit a model and then use only `other`, `produce`, `turn`, `compare`, `change`, `line`, `witness`, and `compose`. No read array is written by hand.
+
+## Organic emergence
+
+On the four-profile model, `other(A, A)` and `other(A, B)` produce the missing profiles. `compare` produces `r_a` and `r_b`. `r_a` alone does not cover `change(r_a, r_b)`, collision `[2, 3]`. Both native reads derive the joint answer. `turn(B, turn(A, A))` and `turn(A, turn(B, A))` emerge as distinct profiles, coordinates 3 and 2.
+
+Shared-port witnessing emerges from lines built on the declared ports: star `omega = 0`, `sq = 0`; triangle `omega = 8`, `sq = 64`.
+
+On the CXII model, `produce` and `turn` generate the sixteen group cases. Four native `compare` reads take 16 distinct joint values. `change(raw_x, raw_y)` is derived from those reads.
+
+The C76 phase emerges as three native `change` operations on four native comparison reads of shifted copies of that same generated orbit. Three reads leave `F` free, collision `[0, 8]`. All four reads derive `F`. `F` is 1 on two of the sixteen cases.
+
+The later joint answer `change(c_a, c_b)` is derived from the current native comparisons. The original comparisons do not cover that later answer, collision `[4, 5]`.
+
+`four_profiles_emerge` is the Lean statement that the four profiles are exactly the comparison pairs of the two-item model.
+
+The conical chart, `IsCell`, and the historical triple counts do not emerge from these native operators. Writing those bits into a bank would be a stipulation.
 
 The first pass of this study tested only the four-profile comparison bank and concluded that the whole geometry claim was unforced. That conclusion was too wide. Core CIX–CXII, published after that pass, construct a finite pointed SymTFT boundary from native signed comparisons, a rational-port tower, and a native C76 character compiler. The CXII `.obl` had not been run on the pinned interpreter. It has now been run: 17 judgments accepted, 17 reversals refused. Four native comparison reads recover all 16 quaternionic group labels.
 

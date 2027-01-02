@@ -12,6 +12,7 @@ from independent import check
 ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parents[1]
 NATIVE = ROOT / "native"
+ORGANIC = NATIVE / "organic"
 RECEIPTS = ROOT / "receipts"
 FIGURES = ROOT / "figures"
 WORK = Path(sp.check_output(["git", "rev-parse", "--absolute-git-dir"], cwd=REPO, text=True).strip())
@@ -277,6 +278,49 @@ def main():
     FIGURES.mkdir(exist_ok=True)
     native = {}
     inversions = 0
+    organic = {}
+    for path in sorted(ORGANIC.glob("*.obl")):
+        text = path.read_text()
+        require(
+            not re.search(r"^read \w+ = \[", text, re.M),
+            f"{path.name}: stipulated read array",
+        )
+        data = load(path)
+        organic[path.name] = {
+            "judgments": [
+                {
+                    "index": j["index"],
+                    "mode": j["mode"],
+                    "head": j["head"],
+                    "verdict": j["verdict"],
+                    "evidence": j["evidence"],
+                }
+                for j in data["judgments"]
+            ],
+            "values": {
+                key: data["values"][key]
+                for key in data["values"]
+                if key in {"raw_x", "raw_y", "raw_a", "raw_z", "F", "ab", "ba", "v_now", "moved"}
+            },
+        }
+        inversions += invert(path, data)
+        print("organic/" + path.name, len(data["judgments"]), "accepted")
+    joints = list(
+        zip(
+            organic["cxii.obl"]["values"]["raw_x"],
+            organic["cxii.obl"]["values"]["raw_y"],
+            organic["cxii.obl"]["values"]["raw_a"],
+            organic["cxii.obl"]["values"]["raw_z"],
+        )
+    )
+    require(len(set(joints)) == 16, joints)
+    require(sum(organic["phase.obl"]["values"]["F"]) == 2, organic["phase.obl"]["values"]["F"])
+    require(
+        organic["profiles.obl"]["values"]["ab"]["coord"]
+        != organic["profiles.obl"]["values"]["ba"]["coord"],
+        organic["profiles.obl"]["values"],
+    )
+
     for path in sorted(NATIVE.glob("*.obl")):
         data = load(path)
         native[path.name] = {
@@ -352,6 +396,7 @@ def main():
             "lean": lean["lean"],
         },
         "dictionary": dictionary,
+        "organic": organic,
         "native": native,
         "inversions": inversions,
         "rejected": rejected,

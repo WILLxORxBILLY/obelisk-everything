@@ -18,11 +18,11 @@ Force logic decides a Boolean target only when that target is constant on the ad
 
 ## Result
 
-The repair is to admit the missing reading.
+The organic banks write no read arrays. Profiles, turns, comparisons, the joint answer, shared-port witnesses, the sixteen CXII joint records, and the C76 phase all come from native operators.
 
-Chart bits force cleavage and expression. Four CXII character bits force the C76 phase. The triple count 32 versus 0 forces the C76 twist. The fine wall read forces the lift bit. Off the fixed locus, original plus current forces issuance. CXIII and CXIV replay to the published counts. `ChartForced.chart_forced` selects the chart under linearity, predicate respect, swap, and the axis reading.
+The earlier banks that supplied chart bits, twist counts, wall labels, and issuance labels are stipulations. They remain only as controls.
 
-Withholding those records leaves the same targets free. A physical port-binding law is still outside these runs.
+The conical chart and `IsCell` do not emerge from `compare` alone.
 
 ![Twin worlds](figures/twin-worlds.svg)
 
