@@ -10,7 +10,7 @@ def aligned(p,G,a,b,L):
         actors=[G[i] for i in order]
         M,=[j for j in range(1,512)if all(not parity(j,v)for v in key[0])]
         z=reduce(p.cat,[v[1]for i,v in enumerate(actors)if hit(M,i)])
-        L.append((actors,p.bit(z),order.index(a),order.index(b)))
+        L.append((actors,p.bit(z),order.index(a),order.index(b),order))
 def trial(t):
     p=Program(t);A=rot(p.A,K);G=A[1:]+[A[0],p.x,p.y];start=G.copy()
     L=[];history=[]
@@ -19,6 +19,7 @@ def trial(t):
         history.append((a,b))
         G[b]=p.call(G[a],G[b])
     for a in [7]+[j-1 for j in OPEN]:update(a,6)
+    first_work=len(L)
     for c in D[t]['cuts']:
         e=c['owner'];i=rot(prepare(t)[2],K).index(c['k'])
         target=p.call(A[i],G[7+e])
@@ -50,6 +51,16 @@ def trial(t):
             z.append('refute covers('+vec(tests)+f',select{k})')
             bad+=1
     assert bad
+    work=L[first_work:]
+    rows=[]
+    for i,j in combinations(range(9),2):
+        rows.append(f'work{i}x{j}')
+        z.append('read '+rows[-1]+' = '+vec(p.cmp(u[0][i][0],u[0][j][0]) for u in work))
+    for i in (7,8,3,6):
+        for j in range(4):
+            name=f'role{i}b{j}'
+            z.append('read '+name+' = '+vec(hit(k.index(i),j)for *_,k in work))
+            z.append('prove covers('+vec(rows)+','+name+')')
     p.finish('Nine')
     print('  relabelings',len(L),'unsigned decision bits failing',bad)
 if __name__=='__main__':

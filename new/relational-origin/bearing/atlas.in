@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk | Who moves next?</title>
+<style>
+*{box-sizing:border-box}body{--ink:#142e40;--sub:#436271;--x:#00796f;--y:#b5401e;--gold:#edaf32;--rule:#c9d6d9;margin:0;background:#f7f7f1;color:var(--ink);font:16px/1.46 system-ui,sans-serif}main{max-width:1230px;margin:auto;padding:26px clamp(12px,3vw,42px)}header,.bar,.facts,.split,.checks{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid var(--rule);padding-bottom:14px}b,.label,label,button,select{font-weight:650}button,select{font-size:14px;background:white;color:var(--ink);border:1px solid #aebfc6;border-radius:7px;padding:9px 13px;cursor:pointer}button:hover,select:hover{background:#deefec}button:disabled{opacity:.45;cursor:auto}button.on,#play{background:var(--ink);color:white}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold)}.label{letter-spacing:1.65px;font-size:12px;color:var(--x)}h1,h2{font-family:Georgia,serif;line-height:1.08}h1{font-size:clamp(35px,4vw,55px);margin:22px 0 10px}h2{font-size:30px;margin:0 0 12px}.sub,small{color:var(--sub)}p{margin:8px 0 16px}section,.card{padding:21px;border:1px solid var(--rule);border-radius:14px;background:white;min-width:0}section{margin:17px 0}.card{padding:12px}.split{display:grid;grid-template-columns:1.2fr 1fr;align-items:stretch;gap:14px;margin:16px 0}.facts{justify-content:space-between;background:#e5eeec;padding:13px 19px;border-radius:9px}.facts div{min-width:90px}.facts b{display:block;font-size:21px;font-variant-numeric:tabular-nums}.bar{margin:9px 0}.bar input{flex:1;min-width:105px;accent-color:var(--x)}svg{display:block;width:100%;height:auto}svg text{font-family:system-ui,sans-serif}#readout{border-left:5px solid var(--gold);padding:10px 15px;background:#f9f4df;margin-top:13px}#rail{display:grid;grid-template-columns:repeat(49,1fr);gap:2px;align-items:end;padding-top:14px}#rail button{border:none;height:25px;padding:0;border-radius:2px;min-width:0}#rail button.active{outline:3px solid var(--ink);outline-offset:1px}#rail button.diag{border-top:8px solid var(--gold)}#rail button:hover{filter:brightness(.65)}.checks label{font-size:14px;cursor:pointer;white-space:nowrap}.checks input{accent-color:var(--x)}.mono{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums}.ten{color:var(--x)}.rust{color:var(--y)}#chart{margin:6px 0}details{padding:10px 0}summary{font-weight:bold;cursor:pointer}footer{font-size:14px;color:var(--sub);padding:10px 0 22px}@media(max-width:790px){.split{grid-template-columns:1fr}#rail{grid-template-columns:repeat(14,1fr);row-gap:8px}.card,section{padding:10px}.facts{padding:8px}.facts b{font-size:17px}button,select{font-size:13px;padding:9px}.label{font-size:11px}body{font-size:15px}}
+</style>
+<main>
+<header><div class="label">OBELISK &nbsp; / &nbsp; RELATIONAL ORIGIN &nbsp; 92–94</div><button id="csv">Export run ↓</button></header>
+<h1>Who moves next?</h1>
+<p class="sub">One relationship can retain two complementary roles. Follow the real comparison rows through every hit. Then remove the sign or omit a silent offer to see which conclusion fails.</p>
+<div class="bar"><label for="bank">Bank</label><select id="bank"><option>E</option><option>U</option></select>
+<label for="route">Mechanism</label><select id="route"><option value="untyped">Anonymous nine · 5 + 88</option><option value="orbit">Recipient charge · 91</option><option value="fork">Typed path · 88</option></select><button id="launch">Opening</button><button id="diag">Next symmetric cut</button><button id="twin">Same grades</button></div>
+<div class="facts" id="facts"></div>
+<div class="split"><div class="card"><svg id="network" role="img" aria-label="Current comparison graph and the next directed write" viewBox="0 0 520 348"></svg></div>
+<div class="card"><svg id="row" role="img" aria-label="Original and implemented comparisons" viewBox="0 0 480 306"></svg>
+<div class="bar"><label><input type="checkbox" id="hide"> Hide the closing sign</label><button id="swap">Exchange display order</button></div></div></div>
+<div class="bar"><button id="prev" aria-label="Previous call">◀</button><button id="play">Play</button><button id="next" aria-label="Next call">▶</button><input type="range" min="0" id="step" aria-label="Current call"><select id="speed" aria-label="Playback speed"><option value="950">1×</option><option value="320">3×</option><option value="130">7×</option></select></div>
+<div id="readout" aria-live="polite"></div>
+<div id="rail"></div>
+<p class="sub"><small>49 original decisions, indexed from 0. Select any bar. <b class="ten">Teal</b> moves X and <b class="rust">rust</b> moves Y. Height counts effective calls. Gold marks the seven equal-row cuts.</small></p>
+<section><h2>One table, two different calls</h2>
+<p>With no role names supplied, the 88 working states leave 78 distinct unsigned tables. Every one locates both residents. Ten tables still admit two next calls. Inspect a matched pair from this bank.</p>
+<div class="bar" id="pair"></div><div id="example" class="mono"></div></section>
+<section><div class="label">INDEPENDENT CONTROL &nbsp; / &nbsp; ORIGINAL RETURN MAPS</div><h2>What do seven silent offers buy?</h2>
+<p>On the typed path, a hot hit exchanges unlike sites. It can never reorder two occupied sites or two empty ones. Enable or omit any of the seven silent offers. The resident trace always stays identical.</p>
+<div class="bar"><button id="none">88 hits alone</button><button id="all">Restore all seven</button><div class="checks" id="toggles"></div></div>
+<svg id="chart" viewBox="0 0 760 194" role="img" aria-label="Exact final order of occupied and empty labels for this set of silent offers"></svg>
+<div id="repair" class="facts"></div>
+<details><summary>How to read this experiment</summary><p>The bottom labels show where the top labels land. The X return requires one adjacent swap. The five empty sites for Y must shift two places, which costs six inversions. Each checkbox inserts one silent comparison at a specified point of the typed path. The rows describe the actual resident, while the paths describe how a general query would be moved by the same word. The numbered offers are supplied commands. The diagram does not assume a device can detect that a silent offer was delivered.</p></details></section>
+<details><summary>Scope, coordinates and reproducibility</summary><p>All panels use the two prepared eight-root banks from Origin 89 plus their occupied dependent cap. The diagram labels the nine positions for inspection. An anonymous controller sees actual incidences and a relative sign. The panel for the typed path assumes a stationary versus mobile split and begins after two marker writes. The ring uses one signed cyclic orientation and an altered Y encoding. The row order is local to each panel. The anonymous rule preserves the actual mobile signs at every original checkpoint. Signed integers are display values for one root convention. They are never absolute names supplied to the rule.</p><p>The player scans a mathematical trace. Backward transport here is navigation, not physical undo. The reports and replay test actual inverse words. No initiation, bound contact or persistence is supplied by this visualization.</p></details>
+<footer>Offline evidence · Obelisk · 3f2d3447 → Origin 92–94 · Arrow keys step through the selected trace.</footer></main>
+<script>
+const D=@@DATA@@,$=id=>document.getElementById(id),X='#00796f',Y='#b5401e',G='#edaf32',I='#142e40',M='#496575',W='white',L='#d6e0e3',A=['0','1','2','3','4','5','6','X','Y']
+const txt=(x,y,t,s=15,c=I,w=500,a='middle')=>'<text x="'+x+'" y="'+y+'" font-size="'+s+'" fill="'+c+'" font-weight="'+w+'" text-anchor="'+a+'">'+t+'</text>', dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>',line=(a,b,c,d,e,w)=>'<path d="M'+a+' '+b+'L'+c+' '+d+'" stroke="'+e+'" stroke-width="'+w+'" fill="none"/>', range=n=>Array.from({length:n},(_,i)=>i), bit=(n,i)=>(n>>i)&1, box=(t,n)=>'<div><small>'+t+'</small><b>'+n+'</b></div>'
+let t,m,d,run,offset,i=0,timer=null,flip=false,chosen=0
+function pause(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+function go(v){i=(v+run.length)%run.length;draw()}
+function jump(n){go(run.findIndex(a=>a.at===n))}
+function reset(n=0){
+ pause();t=$('bank').value;m=$('route').value;d=D[m][t];offset=d.open.length;run=d.open.concat(d.work);$('step').max=run.length-1
+ $('hide').disabled=m!=='untyped';$('launch').disabled=!offset;$('hide').checked=false
+ let rail=$('rail');rail.innerHTML=''
+ for(let [j,c] of D.old[t].entries()){
+ let k=d.work.filter(a=>a.at===j).length,b=document.createElement('button');b.style.background=c.owner?Y:X;b.style.height=(20+k*4)+'px'
+ if(c.r===c.s)b.classList.add('diag');b.setAttribute('aria-label','Cut '+j);b.title='Cut '+j+' · '+k+' hit'+(k>1?'s':'');b.onclick=()=>{pause();jump(j)};rail.append(b)}
+ let panel=$('pair');panel.innerHTML='';let pairs=Object.entries(D.twins[t]).filter(([j,k])=>+j<k)
+ for(let [j,k] of pairs){let b=document.createElement('button');b.textContent=j+' ↔ '+k;b.onclick=()=>{pause();$('route').value='untyped';reset();go(+j+offset);example(+j,k)};panel.append(b)}
+ example(+pairs[0][0],pairs[0][1]);jump(n)
+}
+function example(j,k){let h=D.untyped[t].work,a=h[j],b=h[k];$('example').textContent='Steps '+j+' and '+k+' · identical rows '+a.h+' / '+a.g+' · '+(a.scalar?'−':'+')+' selects '+a.src+' → '+A[a.dst]+' · '+(b.scalar?'−':'+')+' selects '+b.src+' → '+A[b.dst]}
+function draw(){
+ const a=run[i],n=a.at,w=i-offset,c=D.old[t][n<0?0:n],other=m==='untyped'?D.twins[t][w]:undefined,mask=$('hide').checked&&m==='untyped',amb=mask&&(other!==undefined||w<0),pair=c.r===c.s
+ let order=flip?[8,7]:[7,8],s=a.src,b=a.dst,arr=(a.actors||d.actors).concat([a.x,a.y]),u=run[i+1]||d.work[0],after=(u.actors||d.actors).concat([u.x,u.y])
+ $('step').value=i;$('twin').disabled=other===undefined
+ $('facts').innerHTML=box(w<0?'Launch':'Working step',w<0?(i+1)+' / '+offset:w+' of '+(d.work.length-1))+box('Old cut',n<0?'—':n+' / 48')+box('Directed hit',amb?'withheld':A[s]+' → '+A[b])+box('Closing sign',a.scalar===undefined?'—':mask?'hidden':a.scalar?'negative':'positive')
+ let pos=range(7).map(k=>[260+193*Math.sin(2*Math.PI*k/7),172-123*Math.cos(2*Math.PI*k/7)]);pos.push([flip?315:205,179],[flip?205:315,179])
+ let z=txt(18,20,'LIVE COMPARISONS',13,M,700,'start')+txt(506,20,'before the call',13,M,500,'end')
+ for(let k=8;k>=0;k--)for(let j=0;j<k;j++)if(bit(a.gram[k],j))z+=line(...pos[k],...pos[j],k===8?Y+'75':k===7?X+'75':'#849899',k>=7?2:2.6)
+ if(!amb){
+ let [x,y]=pos[s],[r,v]=pos[b],d0=Math.hypot(r-x,v-y),dx=(r-x)/d0,dy=(v-y)/d0,l=r-25*dx,h=v-25*dy
+ z+=line(x,y,l,h,G,7)+line(l,h,l-14*dx+8*dy,h-14*dy-8*dx,G,6)+line(l,h,l-14*dx-8*dy,h-14*dy+8*dx,G,6)}
+ for(let j=0;j<9;j++){let [x,y]=pos[j];if(!amb&&(s===j||b===j))z+=dot(x,y,25,G);z+=dot(x,y,20,j===7?X:j===8?Y:I)+txt(x,y+6,A[j],17,W,700)}
+ $('network').innerHTML=z+txt(260,336,'Edge = positive comparison   •   Gold = directed write',14,M)
+ let R=txt(13,23,'ACTOR ANSWERS',13,M,700,'start')+txt(464,23,w<0?'entrance':pair?'equal old rows':'different old rows',14,pair?Y:M,700,'end')
+ function rows(y,h,g,marker){
+ for(let k of [0,1]){
+ let j=order[k],c=j===7?X:Y;R+=txt(33,y+38*k+5,A[j],17,c,700)
+ for(let l=0;l<7;l++){let x=95+52*l,r=y+38*k;if(marker.includes(l))R+=dot(x,r,17,G)
+ let b=bit(j===7?h:g,l);R+=dot(x,r,14,b?c:'#e6edef')+txt(x,r+5,b,14,b?W:I,650)}
+ }}
+ R+=txt(14,55,'Original decision',16,I,700,'start');rows(81,c.h,c.g,[])
+ R+=txt(14,162,'Actual current rows',16,I,700,'start');rows(191,a.h,a.g,w<0||m==='orbit'?[]:m==='fork'?[0,6]:[3,6])
+ $('row').innerHTML=R+txt(238,272,w<0?'Opening in progress':m==='orbit'?'Exterior charges   X 0   /   V 1':'Gold pair XOR   X 0   /   Y 1',16,I,700)+txt(238,297,'Signed display   X '+a.x+'   /   '+(m==='orbit'?'V ':'Y ')+a.y,15,M)
+ let msg=amb?(w<0?'Opening identity is withheld in unsigned mode.':'Both roles remain identified. Step '+other+' has the same unsigned configuration and requires a different directed act.'):A[b]+' changes from '+arr[b]+' to '+after[b]+' on contact with '+A[s]+'.'
+ if(!amb)msg+=w<0?' This is a supplied opening permission.':other!==undefined?' The same grades at step '+other+' require a different directed hit.':pair?' The original equal rows lose the assignment. The current relationship retains it.':a.part?' Inside a replacement word, the present relationship specifies the intermediate hit.':' Original decision '+n+' begins here.'
+ $('readout').textContent=msg;[...$('rail').children].forEach((v,j)=>v.classList.toggle('active',j===n))
+ if(other!==undefined)example(Math.min(w,other),Math.max(w,other))
+}
+$('bank').onchange=$('route').onchange=()=>reset()
+$('swap').onclick=()=>{flip=!flip;draw()};$('hide').onchange=draw
+$('step').oninput=e=>{pause();go(+e.target.value)}
+$('next').onclick=()=>{pause();go(i+1)};$('prev').onclick=()=>{pause();go(i-1)}
+$('twin').onclick=()=>{pause();go(offset+D.twins[t][i-offset])}
+$('diag').onclick=()=>{pause();let h=run[i].at;for(let j=1;j<=49;j++){let n=(h+j)%49,c=D.old[t][n];if(c.r===c.s){jump(n);return}}}
+$('launch').onclick=()=>{pause();go(0)}
+$('play').onclick=()=>{if(timer)pause();else{timer=setInterval(()=>go(i===run.length-1?offset:i+1),+$('speed').value);$('play').textContent='Pause'}}
+$('speed').onchange=()=>{if(timer){pause();$('play').click()}}
+onkeydown=e=>{if(!['INPUT','SELECT'].includes(e.target.tagName)&&['ArrowRight','ArrowLeft'].includes(e.key)){pause();go(i+(e.key==='ArrowRight'?1:-1))}}
+$('csv').onclick=()=>{let fields=['at','part','src','dst','x','y','h','g','b','scalar','code'];let data=[fields.join(','),...run.map(a=>fields.map(k=>a[k]).join(','))].join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/csv'}));a.download=m+'-'+t+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+const swaps=[[0,0],[1,2],[1,3],[1,1],[1,0],[1,2],[1,1]]
+function repair(){
+ let orders=[[0,1],[0,1,2,3,4]],z='',count=0
+ for(let [j,c] of [...document.querySelectorAll('#toggles input')].entries())if(c.checked){let [e,k]=swaps[j],v=orders[e];[v[k],v[k+1]]=[v[k+1],v[k]];count++}
+ for(let [e,a]of orders.entries()){
+ let x=e?370:74,dx=e?77:140,col=e?Y:X
+ z+=txt(x+dx*(a.length-1)/2,22,e?'Y  /  empty labels':'X  /  occupied labels',16,I,700)
+ for(let j of range(a.length))z+=line(x+dx*j,58,x+dx*a.indexOf(j),148,col,4)
+ for(let j of range(a.length))for(let h of [0,1])z+=dot(x+dx*j,h?148:58,16,I)+txt(x+dx*j,h?154:64,h?a[j]:j,15,W,700)
+ z+=txt(x+dx*(a.length-1)/2,188,e?'Required    3  4  0  1  2':'Required    1  0',14,M)}
+ $('chart').innerHTML=z
+ $('repair').innerHTML=box('Offers',88+count)+box('Signed checkpoints','49 / 49')+box('Original X map',orders[0][0]?'yes':'no')+box('Original Y map',orders[1].join('')==='34012'?'yes':'no')
+}
+$('toggles').innerHTML=range(7).map(i=>'<label><input type="checkbox" checked>'+(i?'Y'+i:'X1')+'</label>').join('')
+$('toggles').onchange=repair;for(let k of ['all','none'])$(k).onclick=()=>{document.querySelectorAll('#toggles input').forEach(c=>c.checked=k==='all');repair()}
+reset(1);repair()
+</script></html>

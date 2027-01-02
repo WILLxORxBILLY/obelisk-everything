@@ -37,7 +37,9 @@ dictionary = src+'/fundamental-9d56c052/DICTIONARY.md'
 files[dictionary] = git('show',base+':'+dictionary)
 collect(base+':'+rust,'native/w/fundamental/rust/')
 collect(base+':'+stand,'native/obelisk-v8/rust/crates/obelisk-core/')
-files['START.md'] = f"""# Obelisk · Two moving residents and the geometry of a return
+files['START.md'] = f"""# Obelisk · Can a relationship assign the roles?
+
+[**Can the relationship assign the roles?**](new/relational-origin/BEARING.md) · [Interactive atlas](new/relational-origin/bearing.html) · [92 · Charge](new/relational-origin/REPORT-92.md) · [93 · Transport](new/relational-origin/REPORT-93.md) · [94 · Anonymous service](new/relational-origin/REPORT-94.md) · [Handoff](new/relational-origin/HANDOFF-94.md)
 
 [**Two moving residents**](new/relational-origin/INTERLOCK.md) · [Interactive lab](new/relational-origin/interlock.html) · [89 · Forced motion](new/relational-origin/REPORT-89.md) · [90 · Safe reads](new/relational-origin/REPORT-90.md) · [91 · Return geometry](new/relational-origin/REPORT-91.md) · [Handoff](new/relational-origin/HANDOFF-91.md)
 
@@ -89,7 +91,7 @@ files['START.md'] = f"""# Obelisk · Two moving residents and the geometry of a 
 
 [Earlier explorer](new/relational-origin/arrow.html) · [Report 15](new/relational-origin/REPORT-15.md) · [Report 16](new/relational-origin/REPORT-16.md) · [Report 17](new/relational-origin/REPORT-17.md)
 
-Extract the archive first. Open `new/relational-origin/interlock.html` in a browser. The numbered reports, source specifications, proofs, static plates and tests are included. Relative links to work on other branches require access to those branches.
+Extract the archive first. Open `new/relational-origin/bearing.html` in a browser. The numbered reports, source specifications, proofs, static plates and tests are included. Relative links to work on other branches require access to those branches.
 
 Snapshot `{tip}` of `new/relational-origin` and the F specifications. The collected Rust interpreter and the core stand-in are from `{base}`. The two trees have been laid out for their relative Cargo dependency. To build the native interpreter without Git, start in the extracted folder with Rust and Cargo 1.90, Python 3.12 and **Lean 4.15.0** for the Lincoln imports. Set `LEAN415` to its absolute executable path if needed. Run
 
@@ -97,6 +99,8 @@ Snapshot `{tip}` of `new/relational-origin` and the F specifications. The collec
 (cd native/w/fundamental/rust && cargo build --locked --release)
 export B="$PWD/native/w/fundamental/rust/target/release/obelisk-lang"
 cd new/relational-origin
+bash bearing/replay.sh --visual
+# Optional previous checkpoint
 bash interlock/replay.sh --visual   # C++17 compiler required
 # For the previous overlapping rings run bash overlap/replay.sh --visual
 # For the previous ring tests run bash onset/replay.sh --visual

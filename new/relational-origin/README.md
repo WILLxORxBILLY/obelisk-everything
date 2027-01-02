@@ -1,5 +1,7 @@
 # Can a relationship define an expression?
 
+[**Can the relationship assign the roles?**](BEARING.md) · [Interactive atlas](bearing.html) · [92 · Charge](REPORT-92.md) · [93 · Transport](REPORT-93.md) · [94 · Anonymous service](REPORT-94.md) · [Handoff](HANDOFF-94.md)
+
 [**Two moving residents**](INTERLOCK.md) · [Interactive lab](interlock.html) · [89 · Forced motion](REPORT-89.md) · [90 · Safe reads](REPORT-90.md) · [91 · Return geometry](REPORT-91.md) · [Handoff](HANDOFF-91.md)
 
 [**What survives when rings overlap?**](OVERLAP.md) · [Laboratory](overlap.html) · [87 · Selection theorem](REPORT-87.md) · [88 · Acquisition price](REPORT-88.md) · [Handoff](HANDOFF-88.md)
