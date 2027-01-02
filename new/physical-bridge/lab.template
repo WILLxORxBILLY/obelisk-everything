@@ -1,0 +1,71 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Return • 16 channels</title>
+<style>
+*{box-sizing:border-box}body{background:#0a1722;color:#eef6f5;font:16px/1.48 system-ui;margin:0}main{max-width:1160px;margin:auto;padding:34px 4%}header,.flex{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+h1{font:500 clamp(36px,5vw,65px)/1.05 Georgia;margin:18px 0}h2{font-size:21px;margin:4px 0 12px}p{color:#b7cbd5;margin:10px 0 20px;max-width:78ch}
+small,.k{font:12px/1.5 monospace;text-transform:uppercase;letter-spacing:.09em;color:#6fdace}.card{padding:21px;background:#112635;border:1px solid #294151;border-radius:13px;min-width:0}.grid{display:grid;grid-template-columns:1.45fr 1fr;gap:15px;margin:15px 0}.controls{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin:20px 0}label{color:#beccd6}input[type=range]{accent-color:#74dfcb;width:145px;vertical-align:middle}input[type=number],button{padding:9px 12px;border:1px solid #426279;border-radius:6px;background:#172f40;color:white;font:15px monospace}button{cursor:pointer}button:hover,button:focus{background:#325165}svg{display:block;width:100%}.value{font:26px monospace;color:#ffd394}strong{color:#75e3d1}table{width:100%;font:15px/2 monospace;text-align:right;border-collapse:collapse}th{color:#9bb4c6;font-weight:400}th:first-child,td:first-child{text-align:left}td{border-top:1px solid #274150}#dec{margin-top:15px;border-left:3px solid #6fe2cc;padding-left:16px}#bars{margin-top:12px}summary{cursor:pointer;color:#80ddd4}code{overflow-wrap:anywhere;color:#ffe0a9}footer{color:#abc1ce;font-size:13px;margin-top:22px}@media(max-width:770px){.grid{grid-template-columns:1fr}.card{padding:14px}.controls{gap:9px}table{font-size:13px}}
+</style>
+<main><header><small>Obelisk / Observable Act &nbsp; 04</small><small>Real waves · exact arithmetic</small></header>
+<h1>Can a pulse tell its age?</h1>
+<p>Five energy differences on two consecutive returns can recover a preparation and the lap number. Move the pulse through three fixed banks. The decoder receives only the ten rational values.</p>
+<div class=controls><label>Source <input id=s type=number min=0 max=4319 value=4098></label><button id=random>Shuffle</button><label>First lap <input type=range min=1 max=64 value=1 id=j></label><button id=next>Next lap →</button><button id=twin>4-bit collision</button></div>
+<div class=grid><section class=card><small>01 &nbsp; Wave amplitude • normalized</small><h2 id=wave></h2>
+<svg id=bars viewBox="0 0 544 200" role=img aria-label="Signed amplitudes of the sixteen returning channels"></svg>
+<div class=flex><small>Bank A · 1 2</small><small>Bank B · 4 32 64</small><small>Bank C · 8 16 128</small></div>
+<p>Each bar is one lane. The signed port amplitudes change as the pulse circulates. The taps compare energy in opposite eigenspaces of each grade.</p>
+<table id=read></table><details><summary>Inspect exact grade 9</summary><code id=fraction></code></details>
+</section><section class=card><small>02 &nbsp; Blind decoder</small><h2>Reconstruct passage</h2>
+<p>Count the factors of 41 in the largest denominator by exponent in each frame.</p>
+<div class=flex><div>Depth A<br><span class=value id=da></span></div><div>Depth B<br><span class=value id=db></span></div></div>
+<p id=formula></p><div id=dec></div><p>Ten equations modulo 1681 recover the starting projector. The two-frame proof assumes a known route, a signed preparation and no skipped visits.</p>
+<small>Four bits per reading</small><p id=adc></p>
+<p>Within laps 1–32 just one pair of records collides. Toggle the collision to switch sources and watch the fifth bit of grade 115.</p>
+</section></div>
+<section class=card><small>03 &nbsp; ngspice transient • separate experiment</small><h2>Same launch, different wiring</h2><p>A four-lane input lies in the kernel of the combined bank. The three-bank circuit reveals motion. Curves show normalized grade 9 at each visit, with 1/14 of the energy tapped each time.</p>
+<svg id=graph viewBox="0 0 900 205" role=img aria-label="One bank stays flat while three banks expose motion"></svg><div class=flex><strong>Three banks</strong><label>Inspect lap <input type=range min=0 max=13 value=1 id=l></label><span id=sample></span></div></section>
+<footer>Offline research replay · Exact finite source orbit and integer decoder. Graph from ideal circuit simulation. No hardware measurements. The lap index counts transits, with no conversion to seconds.</footer></main>
+<script>
+const D=__DATA__, el=id=>document.getElementById(id), dot=(x,y)=>x.reduce((s,v,i)=>s+v*y[i],0n), A=D.A.map(r=>r.map(BigInt)), J=D.J.map(t=>t.map(r=>r.map(BigInt)))
+const gcd=(a,b)=>{while(b){let c=a%b;a=b;b=c}return a<0n?-a:a}
+function frame(x){
+ let den=dot(x,x);return J.map(g=>{let a=dot(x,g.map(r=>dot(x,r))),c=gcd(a,den);return [a/c,den/c]})
+}
+function depth(f){return Math.max(...f.map(([a,b])=>{let k=0;while(b%41n==0n){b/=41n;k++}return k}))}
+const mm=(x,y)=>x.map(r=>y[0].map((_,j)=>r.reduce((s,v,k)=>s+v*y[k][j],0)%1681)), tr=x=>x[0].map((_,j)=>x.map(r=>r[j]))
+const lookup=new Map(D.codes.map((z,i)=>[z.join(),i]))
+function decode(a,b){
+ let h=depth(a),k=depth(b),t=Math.max(h,k-4)/4
+ let q=[a,b].flatMap((f,i)=>f.map(([n,d])=>[Number(((n*16n*5043n**BigInt(2*(t+i))/d)%1681n+1681n)%1681n)]))
+ let z=mm(D.Ti,q).flat(),X=Array.from({length:4},()=>Array(4))
+ for(let i=0;i<4;i++)for(let j=i;j<4;j++)X[i][j]=X[j][i]=z.shift()
+ for(let i=1;i<t;i++)X=mm(mm(D.Ri,X),tr(D.Ri))
+ return [h,k,t,lookup.get(X.flatMap((r,i)=>r.slice(i)).join())]
+}
+function draw(){
+ const s=Math.max(0,Math.min(4319,Math.floor(+el('s').value))),j=+el('j').value
+ let x=D.ray[s].map(BigInt);for(let i=0;i<j;i++)x=A.map(r=>dot(r,x))
+ let a=frame(x),b=frame(A.map(r=>dot(r,x))),[h,k,t,id]=decode(a,b)
+ if(t!==j||s!==id)throw Error('decoder disagreement')
+ el('wave').textContent='Return '+j+' of source '+s
+ let norm=dot(x,x)
+ el('bars').innerHTML='<path d="M0 90H544" stroke="#547287"/>'+x.map((v,i)=>{
+ let y=Math.sign(Number(v))*Math.sqrt(Number(v*v*1000000n/norm)/1000000)*88
+ return '<rect x="'+(34*i+5)+'" y="'+(90-Math.max(0,y))+'" width="24" height="'+Math.abs(y)+'" fill="'+(y>0?'#70ddcc':'#ffc380')+'"/><text x="'+(34*i+17)+'" y="190" fill="#bbcedb" text-anchor="middle" font-size="13">'+i+'</text>'}).join('')
+ let fmt=([n,d])=>(Number(n*10000000n/d)/1e7).toFixed(5)
+ el('read').innerHTML='<tr><th>Grade</th><th>A</th><th>B</th></tr>'+D.grades.map((g,i)=>'<tr><td>'+g+'</td><td>'+fmt(a[i])+'</td><td>'+fmt(b[i])+'</td></tr>').join('')
+ el('fraction').textContent=a[0].join(' / ');el('da').textContent=h;el('db').textContent=k
+ el('formula').textContent='max('+h+', '+k+' − 4) ÷ 4 = '+t
+ el('dec').innerHTML='<span class=value>Lap '+t+' · ID '+id+'</span><br><strong>Exact match</strong>'
+ let codes=a.concat(b).map(([n,d])=>Math.min(31,Number(16n*(n+d)/d)))
+ el('adc').innerHTML='<code>'+codes.map(c=>(c>>1).toString(16)).join(' ')+'</code><br>Extra bit &nbsp; <strong>'+(codes[1]%2)+'</strong>'+(j>32?' · beyond tested range':'')
+}
+function plot(){
+ let j=+el('l').value,xx=i=>45+63*i, yy=v=>94-v*78
+ el('graph').innerHTML=[-1,0,1].map(v=>'<text x="6" y="'+(yy(v)+5)+'" fill="#bcd3dd">'+v+'</text><path d="M40 '+yy(v)+'H875" stroke="#345266"/>').join('')+'<path stroke="#afc2d0" stroke-dasharray="3 5" d="M'+xx(j)+' 5V174"/>'+['One','Three'].map((key,k)=>'<polyline stroke="'+(k?'#70ddcc':'#ffc380')+'" fill="none" stroke-width="3" points="'+D.spice[key].map(([i,e,v])=>xx(i)+','+yy(v)).join(' ')+'"/>').join('')+D.spice.Three.map(([i,e,v])=>'<circle cx="'+xx(i)+'" cy="'+yy(v)+'" r="'+(i==j?7:4)+'" fill="#70ddcc"/><text x="'+xx(i)+'" y="198" text-anchor="middle" fill="#bcd3dd">'+i+'</text>').join('')
+ el('sample').innerHTML='<span style="color:#ffc380">One · 1</span> &nbsp; Three · '+D.spice.Three[j][2]
+}
+el('l').oninput=plot;el('s').onchange=el('j').oninput=draw
+el('next').onclick=()=>{el('j').value=+el('j').value%64+1;draw()}
+el('random').onclick=()=>{el('s').value=Math.floor(Math.random()*4320);draw()}
+el('twin').onclick=()=>{let i=+el('s').value===3202?127222:124162;el('s').value=i%4320;el('j').value=1+Math.floor(i/4320);draw()}
+draw();plot()
+</script></html>
