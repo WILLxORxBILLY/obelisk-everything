@@ -1397,3 +1397,12 @@ For hard problem 1, and for "Force the time".
 - **The start gives it.** The start items are the things that were not made (`start_seen`, step 180), so nothing is written there. Step 570's "no light at the start" is off the list. [That the two are one is a reading]
 - **What keeps a record is something that stays put** (the Ellis and Finster sessions). Light that has left is one such thing (step 570).
 - **Open:** why there is a next round, and why the early world was so even.
+
+## How strong a charge is need not be put in (Jan 2, Pusey session, step 578)
+
+For hard problem 3, and for the Lincoln session's list of one number for each orbit.
+- **Things make light cost something** (`checks/SeenFar.lean`, `bends_down`, `things_help`). So a charge looks weaker from far, never stronger.
+- **It grows by 0.0233 for each doubling of the distance,** the same for a push and round the squares (`checks/SeenFarScan.py`; by hand 2 ln 2/(6 pi^2)). So light has its law even if it has no count of its own.
+- **So the strength comes out of the mass and of how many things have a charge.** With each link at 1, e^2 is 0.37 for a mass of 10^-22. Two numbers on the list are one.
+- **Open:** the mass, light's own count (0 or 1), and how many kinds of things. Nature's 137 does not come out.
+- **Put in:** "nothing there" is the state in which each wave that turns back is held.
