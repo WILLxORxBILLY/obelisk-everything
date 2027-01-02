@@ -167,6 +167,8 @@ for k in $(seq 1 "$n"); do awk -v k="$k" '/^(prove|refute) /{c++; if(c==k){ if($
 report "checks/turok/obl/Common_21_Balance.obl (Pusey's general rule p(u) t(u, v) = p(v) t(v, u), native, $n judgments, flips)" $rc "not satisfied or a flip not refused"
 out=$(OBL="$OBL" bash "$FW/mass-attack/replay.sh" 2>&1); rc=$?
 report "mass-attack/replay.sh (step 280, Maldacena: step 374 attacked, what a mass is)" $rc "$(echo "$out" | grep -c '^PASS') PASS lines"
+out=$(OBL="$OBL" bash "$FW/both-pay/replay.sh" 2>&1); rc=$?
+report "both-pay/replay.sh (step 284, Maldacena: the bill's factor 1 where both sides pay)" $rc "$(echo "$out" | grep -c '^PASS') PASS lines"
 
 # 3. the bridge to .obl's own Lean dictionary, rebuilt from the untouched collection file
 out=$("$FW/checks/build_obl_bridge.sh" "$ML" 2>&1); rc=$?

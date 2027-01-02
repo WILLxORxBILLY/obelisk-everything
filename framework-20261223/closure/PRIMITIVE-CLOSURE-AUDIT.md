@@ -1497,4 +1497,11 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   side tells nothing on a silent side, the weight of a count n is n² times that of 1) may take "how often is half of 1 plus the
   reading" off 450's list, in exchange for "no message"; run 31 has words stopping at two from the side of readings. Why ways add:
   open for all.
+- *Maldacena, step 284: the bill's factor 1 where both sides pay* (`ab1833d03`, on Billy's "DO A FUCKING MASSIVE BREAKTHROUGH"; rechecked
+  here: scan as logged, `90m` 2 judgments each refused when reversed alone, bundle replay all PASS; in run_all). x used once on each
+  side with both sides paying is the hard core of hard problem 2's open factor 1: a walk is the sum of its prefix products, so the
+  reading of two walks is a bilinear form in their prefix products (on paper, checked on 300 pairs). Of 62 random comparings with 7
+  answers where both sides pay, 34 are read with at most turns products (shaped SAT search, each circuit checked by evaluation) and
+  28 are not settled; no pure chain of one product per paid step exists for many even at 4 to 6 answers (exact), so a proof is not
+  a pure chain. Open; Maldacena's own words: "not the breakthrough asked for".
 
