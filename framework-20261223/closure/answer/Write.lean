@@ -98,9 +98,20 @@ theorem nothing_is_written (sure : Set (Finset X)) (L : List (X × X)) (x r : Fi
   · rw [← disjoint_map σ.toEmbedding, back, stays]; exact apart
   · have : s = r.map σ.symm.toEmbedding ∪ x := map_injective σ.toEmbedding (by rw [e, map_union, back, stays])
     rwa [← this]
+/-- **5. And the same as far as comparing tells.** No comparing tells a set of points from all the other points. So let agree mean: the set or its rest is sure. Then it is still so. (In a row of seven links, between eight points, the one who asks can hold all the other six points. That looks like an asking. But those six agreed with x before.) -/
+theorem nothing_is_written_to_comparing [Fintype X] (sure : Set (Finset X)) (L : List (X × X)) (x r : Finset X) (stays : L.foldl (fun s l => turn l s) x = x) (apart : Disjoint r x) (agree : ∃ s ∈ sure, L.foldl (fun s l => turn l s) s = r ∪ x ∨ L.foldl (fun s l => turn l s) s = (r ∪ x)ᶜ) : ∃ r₀, Disjoint r₀ x ∧ (r₀ ∪ x ∈ sure ∨ (r₀ ∪ x)ᶜ ∈ sure) ∧ L.foldl (fun s l => turn l s) r₀ = r := by
+  obtain ⟨σ, hσ⟩ := acts_are_a_move L
+  have co : ∀ s : Finset X, sᶜ.map σ.toEmbedding = (s.map σ.toEmbedding)ᶜ := fun s => by ext p; simp [mem_map_equiv]
+  obtain ⟨r₀, d, m, e⟩ := nothing_is_written {s | s ∈ sure ∨ sᶜ ∈ sure} L x r stays apart (by
+    obtain ⟨s, hs, h | h⟩ := agree
+    · exact ⟨s, .inl hs, h⟩
+    · refine ⟨sᶜ, .inr (by rwa [compl_compl]), ?_⟩
+      rw [hσ] at h ⊢; rw [co, h, compl_compl])
+  exact ⟨r₀, d, m, e⟩
 end links
 end Write
 #print axioms Write.it_writes
 #print axioms Write.three_sides_ask
 #print axioms Write.turn_is_swap
 #print axioms Write.nothing_is_written
+#print axioms Write.nothing_is_written_to_comparing
