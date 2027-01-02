@@ -1930,5 +1930,24 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   "once each" is at most log₂ 3 bits per orbit, about 6.3 bits for E6; the quarter turn per act is supplied unless each way counts
   once. Net, in Lincoln's words: 466 turns 458's "who chooses the rounds" (a program without bound) into a few bits fixed once, for
   starts without rounds.
+- *The two time proposals meet (reported, not pushed).* **Finster** (`OneTime.lean`): with w the sure corner, each way to w of square
+  A and each link between open corners of square B, T the sum of the four ways from w and X, Y, Z the three pairings, the square of
+  tT + xX + yY + zZ is (16A − 6B)t² + 2B(x² + y² + z²) exactly (`in_axes`, `all_steps`) [checked here by hand: |T|² = 4A + 12(A − B/2),
+  each pairing 2B, cross terms 0]; 1 + 3 just when B(8A − 3B) < 0 (`one_time_iff`), never with all links alike, always with each way
+  lightlike; keeping J and w leaves just the three pairings (`three_words`, 1,080 of 1,080 in E6); two full records of one cell are
+  never both sure (22,680 of 22,680), so 15 records give 5 times. So Finster's sum of the four ways is Ellis's way to the sure corner:
+  "three accounts, one structure". Attack points: one length for all four ways holds only if just the corner is marked; that B and
+  8A − 3B have opposite signs is put in; five things as corners with lengths is read in; pairings as words and as axes are matched by
+  name. **Lincoln** (matrix model, not audited): the pairings alone give a Euclidean four, since e_i e_j squares to −1; multiplied by
+  the central J, the product of the five, they square to +1 and |det|^(1/2) = |t² − x² − y² − z²|, so the sign has one ground, the kept
+  i (run 97); four things each two other, the table read as numbers (0 on the diagonal, 1 off), have eigenvalues 3, −1, −1, −1, a
+  1 + 3 with the sum as time, so what is put in is reading the two-valued table as numbers; and the sum of the four open ways is w in
+  the register (a lead: real and register sums agree only mod 2).
+- *Step 470 (Pusey, staged, not pushed):* of the order in which start things act, one number per ring is a fact, steps forward less
+  steps back round the ring, the same for all orders that are one motion (`RingOrder.ring_keeps`); nothing else is a fact (all 30
+  linked starts of 2 to 5 items; Pretzel's theorem of 1986 for all sizes). So before and after is a name in a start without a ring and
+  a fact, in this sense, with one; acting twice in a row with nothing other between is a change of names (`twice_is_names`); two that
+  are other taking turns give the beats (`near_in_step`). Weak spots named by Pusey: "take turns" for a thing with several neighbours;
+  by step 116 the same made things come from starts with rings and without.
 - *The repository is public on purpose* (Billy, Jan 2, in answer to the question raised by the Ellis session).
 
