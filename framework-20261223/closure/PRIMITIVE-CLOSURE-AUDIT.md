@@ -2674,6 +2674,18 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   count reads only its own two ends", so a mass cannot set the lengths around it from afar, and the slope must live on the links and pass
   from link to link. Line: "c is one number per orbit (474); a slope needs marked places (symmetry law); under P2 it lives on the links,
   not read from the mass".
+- *Step 522 (Pusey, in scratch, proof and scan done, not staged and not pushed; it waits for Billy), built on Lincoln's P2 point, with
+  Lincoln's name.* Each link passes on h(u_y − u_x), hanging on its own two ends only, and what the one gets the other gives; without a
+  source all is flat (`PassOn.flat`; Lean, any finite net that hangs together, any h with the sign of the difference); what goes into a
+  region goes over its border, and round one source just as much goes over each border, near or far (`border`, `same_for_all_borders`);
+  so in three directions the pull falls with the square of the distance and the law of passing on drops out (counted for two laws), which
+  with 518 is Newton's law; and a source has a bounded depth only in three directions or more (Pólya), "So the reason from below for
+  'three' is back, also for things with a mass, if the pull is to end." Put in and open: that the count can change and is passed on, that
+  a mass is a source, and how strong; it spreads like heat and not like a wave; one number for each place and not ten. [Checked here by
+  hand: with what one link gives being what the other gets, the sum over any border round one source is that source; the depth at a
+  point source is the walk's count of coming home, bounded only from three directions on.] In the same batch Pusey credits Lincoln's
+  round 58 (`Fork.ways_stay_ways`) with "links alone make even things only", which 514 had as its own, and takes Ellis's answer on odd
+  things into 514.
 - *Lincoln: the next act fixes which of the three is time (by hand, not audited).* The turns keeping a record line act on its three
   points as all six permutations, so for a meaning-reading law which is time is a name of log₂ 3 bits per record; but every act is
   other to none or exactly two of h, r, h + r (ω(v, h) + ω(v, r) + ω(v, h + r) is even) [checked here by hand], so the first act that
