@@ -2616,6 +2616,22 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   other ("'where' without 'near'"); and places are odd in the sense of 514, so a place cannot be asked alone, only pairs: "places are names
   for what the pairs share, like the points in Jordan and Wigner ... 'let places be things' should read 'let places be what the links
   share'".
+- *Lincoln round 60, what every act leaves alone* (`8dbb308e4`, `new/what-lasts/`, pull request 17, merged; audited by a separate agent
+  before publication; rechecked here: `new/what-lasts/replay.sh` ALL PASS with Mathlib and `obelisk-lang`: SHA256SUMS, `Lasts.lean` 7
+  theorems on standard axioms, `Lasts5.obl` 5 and `Ring4.obl` 4 judgments each refused when turned over, the brute force, the table and the
+  plate as logged). A meaning is left alone by every act among a start's things and what they make just when A v = 0, the kernel of the
+  start's table over GF(2), n − rank of them, and nothing else lasts (`lasting_iff`, `lasting_count`; all 33,867 patterns on 1 to 6
+  things); no act makes a lasting thing, since u + v is never in the kernel when u and v are other (`no_act_makes_lasting`), so what lasts
+  is held as a sum, Pusey's resting sum (498), credited. Counts: five each two other 1 (J, `five_sum_lasts`, so "only J lasts" is this
+  case); E6 0; a ring 2 if even, 1 if odd; links on a connected net (E − V + 1) + [V even] (`ring_lasts`, `odd_everywhere_lasts`), so an
+  L × L torus of links keeps L² + 1 + [L even], growing with the area; a square net of places on an L × L torus 2L − 1 (L odd) or 2L (L
+  even), growing with the side. Supplied: the start (round 58); a disclosure other to a lasting thing ends it; which way a lasting thing
+  reads is a name until asked (step 438). Open: a disclosure rule that keeps what lasts. [Recounted here with my own program, written
+  from the statements alone (`closure/recount/lasts_check.py` and `.log`): five 1; E6 0; rings of 3 to 8 links 1, 2, 1, 2, 1, 2; the link
+  formula holds on all of 3,000 random connected nets; the torus of links gives 10, 18, 26, 38 for L = 3 to 6; the square net of places
+  on the torus gives 2L − 1 or 2L for L = 3 to 12 (at L = 2 the torus is worn, each place having two neighbours, and round 60's table
+  starts at 3). By hand: the table of links is Nᵀ N mod 2 with N the incidence of points and links, whose kernel has dimension
+  E − (V − 1) + [V even], since the image of N and the kernel of Nᵀ meet in the all-ones set just when V is even.]
 - *Lincoln: the next act fixes which of the three is time (by hand, not audited).* The turns keeping a record line act on its three
   points as all six permutations, so for a meaning-reading law which is time is a name of log₂ 3 bits per record; but every act is
   other to none or exactly two of h, r, h + r (ω(v, h) + ω(v, r) + ω(v, h + r) is even) [checked here by hand], so the first act that
