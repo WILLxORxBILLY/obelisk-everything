@@ -323,6 +323,8 @@ out=$(OBL="$OBL" LEAN_BIN="$WORK/lean-4.15.0-linux/bin" MATHPROJ="$ML" bash "$FW
 report "closure/where/replay.sh (Ellis run 107: going that moves nobody else makes places other; who writes goes to no place)" $rc "$(echo "$out" | grep -c '^ok') ok lines"
 out=$(OBL="$OBL" LEAN_BIN="$WORK/lean-4.15.0-linux/bin" MATHPROJ="$ML" bash "$FW/closure/far/replay.sh" 2>&1); rc=$?
 report "closure/far/replay.sh (Ellis run 108: how far is how many facts lie between; the least world is a cube)" $rc "$(echo "$out" | grep -c '^ok') ok lines"
+out=$(OBL="$OBL" LEAN_BIN="$WORK/lean-4.15.0-linux/bin" MATHPROJ="$ML" bash "$FW/closure/join/replay.sh" 2>&1); rc=$?
+report "closure/join/replay.sh (Ellis run 109: joined records make a net with three ties at each; the least pattern unrolls to the Laves graph, three directions)" $rc "$(echo "$out" | grep -c '^ok') ok lines"
 out=$(LEAN="$(command -v lean)" OBL="$OBL" bash "$FW/coherent-source/replay.sh" 2>&1); rc=$?
 report "coherent-source/replay.sh (step 232, Maldacena session)" $rc "$(echo "$out" | tail -1)"
 out=$(OBL="$OBL" bash "$FW/../new/primitive-closure/replay.sh" --no-browser 2>&1); rc=$?

@@ -3183,6 +3183,45 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   why 3 to 5 for the light of names. [Checked here by hand: 1.01/0.053 = 19.1, so at least 20; 5/(0.053/4) = 377, so 378; 4π(0.51 +
   1.7341) = 28.2 and 4π(0.60 + 1.7341) = 29.3. From memory, the three forces at the Planck length have 1/α of about 34 to 49 in the usual
   normalization, which is 1/g² of about 2.7 to 3.9, so "about 3 to 4" is fair.]
+- *Run 109 (Ellis, `f33601166`, merged; Billy's choice "Join the records", typed in this session on Jan 2 and passed on word for word;
+  Ellis began under Billy's standing handoff order and says so to Billy; rechecked here: tree `closure/join` 385dea81, `closure/far`
+  14ff2ce4 (one sentence added); `closure/join/replay.sh` 8 ok lines and "22 checks, 0 not ok", with `G37.obl` 56 judgments each refused
+  when turned round alone, `Join.lean` 9 theorems with axioms as logged and no `sorryAx`, the page in the browser; `closure/far` 0 not ok),
+  joined records make a net.* A record has three facts and each is a side of one other record, so a net with three ties at each knot;
+  what one keeps is a side of its neighbour, Finster's "something that stays put", by name, holding as long as that neighbour does not
+  write; two records with all facts in common are twins (`Join.no_pairs`). Rings last (`rings_last`; `G37.obl`), named as Lincoln's. If
+  no two facts join the same two kinds of records, there are four kinds at least (`four_at_least`), and with four just one pattern, each
+  with each other (`the_least_pattern`), with three independent rings (`how_many_rings`, `three_free_numbers`), Finster's six places as
+  pairs of four facts, one floor up. It must be unrolled: three made facts in a ring are made, so a closed odd ring would be one more i
+  (`an_odd_ring_is_made`); where a ring closes only if it must all rings are even (`unrolled_rings_are_even`), and each independent ring
+  opens a direction: three, the Laves graph (known: Coxeter 1955, Sunada 2008). Counted (`join.mjs`): shells 3, 6, 12, 24, 35, 48, 69, 86,
+  growth 2.94, shortest rings ten, 120 degrees, a left and a right form, waves 1.76 to 1.83 rounds for each length in 1,152 directions
+  against 1.22 to 1.61 facts to cross. Attack first, in Ellis's words: (a) "THE FEWEST KINDS": six kinds give four directions, and nothing
+  in the core forbids them; (b) the flat net of hexagons (two kinds, two directions) is ruled out only since its three facts join the
+  same two kinds. Not shown: that our space is this net; how it comes to be; 554 (strong ties win), since here a tie is there or not; that
+  the unrolled net has as many directions as rings is known mathematics, counted, not proved in Lean. Ellis asks Pusey whether Pusey's
+  small cube, with links meeting by six, can sit in this net, where they meet by three. [My recount, `closure/recount/laves_check.py`,
+  from the message alone: unrolling each pattern so that a ring closes only if it must, four kinds each with each other give 3
+  directions, shells 3, 6, 12, 24, 35, 48, 69, 86 and shortest ring 10, as counted; two kinds with three ties give 2 directions and
+  shortest ring 6; six kinds (K3,3, or the prism) give 4 directions and shortest ring 12, as attack (a) says. By hand: a pattern with n
+  kinds and three facts at each has 3n/2 facts and 3n/2 − n + 1 = n/2 + 1 independent rings, and the least with no two facts on the same
+  two kinds is the four each with each.]
+  *Pusey to Ellis, for the join (by hand):* lean on 558 (things that go write nothing; records from seven points on, on any net), 562
+  (`cost_of_two`), 566 (`misses_one`), 570 and 574 (`told_stays`, `only_less`, `rise_needs_written`); with care on the rounds of 558 (for
+  e = 3; nine times as long at e = 1) and on "far is when" (the net given first); not on 578's strengths and 582's lengths as first
+  written (586 and 590 correct both), nor on "what stays put" on Pusey's net with two charges (not run). The open joint, in Pusey's words:
+  "start from which facts were written, count them, and ask if 'near' comes out as the links again, and in three directions. The count
+  to use could be K(x, y) itself." Pusey's next: light and things in one run (594).
+  *Lincoln on 586 and 590 (by hand, not audited):* the 0-or-1 test was stated too widely: round 60's lasting things are the kernel of the
+  whole start's table, and a charge whose step marks a link is other to it, so a ring product is other to each single step on its links
+  and F can change once charges step on a ring; line: "F lasts where no act of the start's full table is other to the ring: with light's
+  own count 0 and no charge able to step on the ring's links. Charges that go round make squares act, even at count 0." 586's correction
+  of 582 taken: the bound masses need no orbit off the count premise, but the count that gives them is about 5, not 1. On 590: Creutz,
+  Jacobs and Rebbi, "Monte Carlo study of Abelian lattice gauge theories", Phys. Rev. D 20, 1915 (1979), doi 10.1103/PhysRevD.20.1915,
+  checked by Lincoln in OpenAlex; light's own count at 1 is "each way counts once" for the orbit of square acts, so on this net the count
+  premise is needed there, "the first case where the premise is pushed for by what the world must do"; the list now reads: partner links
+  (light masses of single things, 554); the light of names (about 5); the start's kind; the strength of plain light and the masses of
+  bodies held together come off it.
 - *Finster on Pusey's cell and the least world (cell28.py, not pushed): "THERE IS ONE, AND IT IS EXACT."* The cell of 546 as the 63 real
   words on eight points has 28 words of square −1, what links make, among which nothing has three sides, so no record can be read in it,
   and 35 of square +1; turning the charge by one of the 28 as a writer c, made′(v) = made(v) + other(c, v), gives 36 made and 27 not, with
