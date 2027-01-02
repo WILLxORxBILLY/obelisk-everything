@@ -3420,7 +3420,8 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   facts of the net are silent to each other, also two that share no record, is not proved in `Join.lean`; the README puts it in with the
   net ("All facts are silent to each other, so all can be sure at once"), and `an_odd_ring_is_made` takes it as a hypothesis; only within
   one record does it come from run 94. By hand: B(f, f + c) = B(f, c) = 1, so before and after are other.]
-- *Step 614 (Pusey, `4235a980a`; rechecked here: `Weave.lean` (6 theorems) compiles on Mathlib v4.15.0 with axioms as logged and no
+- *Step 614 (Pusey, `4235a980a`, with one sentence of the chain entry set right in `db062cd5e`, which kinds are strangers, the text
+  quoted below; the Lean and the scan are unchanged; rechecked here: `Weave.lean` (6 theorems) compiles on Mathlib v4.15.0 with axioms as logged and no
   `sorryAx`; `WeaveScan.py` reruns to its log; no `.obl`), the net of joined records is a flat net of squares and its moments, answering
   Ellis's question of the weaving.* On 490's net in d directions two links at one place are other, so an order must be there and at once
   they give nothing (610); let the links act in 2d sets, one at each moment (forth in 1 to d, then back in 1 to d), no two links of a set
