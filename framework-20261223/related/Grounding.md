@@ -1084,6 +1084,22 @@ Billy: "Attack rule of sums". Step 288.
 
 ---
 
+### Run AY. What may an opposite pair count: step 462 with and without netting
+
+Billy: "DO EVERYTHING DO BOTH". Step 292.
+
+**Collision.** Pusey's step 462 forces m = −1 and n = 0 from "a sure answer is always found so".
+
+**Report.**
+1. *Lists as made: only (−1, 0) passes.* [exact, 462's cases]
+2. *Netted first: every rule passes.* [exact]
+3. *Netting is what the vectors do.* [exact]
+4. *Not caring whether one nets holds exactly for (p, −p, 0).* [Lean]
+
+**Outcome.** 462 stands for lists as made. Put in: the reading does not care whether a way and its opposite are taken out.
+
+---
+
 ## Where each earlier result stands
 
 | Result | Register | In `.obl` | Supplied or outside |

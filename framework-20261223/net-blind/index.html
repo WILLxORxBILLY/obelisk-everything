@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Step 292: what may an opposite pair count?</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#1d2433;--mute:#5b6577;--line:#d6dbe4;--bg:#fbfbfd;--card:#fff}
+body{font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg);margin:0;padding:24px;max-width:980px}
+h1{font-size:21px;margin:0 0 4px}h2{font-size:16px;margin:0 0 8px}p.sub{color:var(--mute);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 14px}
+button{font:inherit;font-size:14px;padding:4px 12px;margin:2px;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer}
+table{border-collapse:collapse;font-size:13px}td,th{border:1px solid var(--line);padding:4px 10px;text-align:left}
+</style></head><body>
+<h1>Step 292: what may an opposite pair count?</h1>
+<p class="sub">Step 462 asks that a sure answer is always found so, and gets an opposite pair −1 and a name 0. That holds when the list of ways is kept as made. If a way and an opposite way of its kind are first taken out together (netting, which is what the vectors do), every rule passes. The one rule that does not care whether one nets is (−1, 0).</p>
+<div class="card"><h2>A list of ways: click a way to turn its sign; ways of kind A and kind B</h2>
+<div id="ways"></div><p><button id="addA">add a way of kind A</button><button id="addB">add a way of kind B</button><button id="drop">drop the last way</button></p>
+<p>opposite pair counts m = <select id="m"></select> &nbsp; a name counts n = <select id="n"></select></p>
+<table id="out"></table><p id="note" class="sub"></p></div>
+<script src="data.js"></script>
+<script>
+const $=id=>document.getElementById(id);let ways=[['A',1],['A',-1],['B',1]];
+DATA.grid.forEach((g,i)=>{for(const id of ['m','n']){const o=document.createElement('option');o.value=i;o.textContent=g;$(id).appendChild(o)}});$('m').value=0;$('n').value=4;
+const val=i=>{const g=DATA.grid[i];if(g.includes('/')){const[a,b]=g.split('/').map(Number);return a/b}return Number(g)};
+function count(l,m,n){let c=0;for(const a of l)for(const b of l)c+=a[0]===b[0]?(a[1]===b[1]?1:m):n;return c}
+function net(l){const k=[];for(const x of l){const j=k.findIndex(y=>y[0]===x[0]&&y[1]===-x[1]);if(j<0)k.push(x);else k.splice(j,1)}return k}
+function render(){$('ways').innerHTML='';ways.forEach((w,i)=>{const b=document.createElement('button');b.textContent=`${w[0]} ${w[1]>0?'+':'−'}`;b.onclick=()=>{w[1]=-w[1];render()};$('ways').appendChild(b)});
+ const mi=+$('m').value,ni=+$('n').value,m=val(mi),n=val(ni),a=count(ways,m,n),b=count(net(ways),m,n);
+ $('out').innerHTML=`<tr><th>count</th><th>value</th></tr><tr><td>list as made</td><td id="raw">${a}</td></tr><tr><td>list netted</td><td id="net">${b}</td></tr><tr><td>same?</td><td id="same">${a===b?'yes':'no'}</td></tr>`;
+ const blind=DATA.panels[3][1][mi][ni],raw=DATA.panels[0][1][mi][ni];
+ $('note').textContent=`This rule: passes 462 as it stands: ${raw?'yes':'no'}; never cares whether one nets: ${blind?'yes':'no'} (from data.js).`}
+$('addA').onclick=()=>{ways.push(['A',1]);render()};$('addB').onclick=()=>{ways.push(['B',1]);render()};$('drop').onclick=()=>{if(ways.length)ways.pop();render()};
+$('m').onchange=render;$('n').onchange=render;render();
+</script></body></html>

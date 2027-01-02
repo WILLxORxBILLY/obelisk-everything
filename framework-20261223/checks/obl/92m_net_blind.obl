@@ -1,0 +1,36 @@
+# Step 292. Billy, Jan 2: "DO EVERYTHING DO BOTH". An attack on the Pusey session's step 462 (SureIsSure): what may an opposite pair count?
+# Cases: the 81 rules of 462, a fact 1, an opposite pair m, a name n, m and n from -1 to 1 by quarters (m0 is -1, m4 is 0, m8 is 1).
+# mneg: m is -1. nzero: n is 0. On 462's own lists, questions and held facts (checks/NetBlindScan.py):
+#   sureraw: minus never comes on every sure case, lists not netted (462 as it stands).
+#   surenet: the same with each list netted first (a way and an opposite way of its kind taken out together).
+#   wholenet: plus and minus together do not hang on what is asked, lists netted.
+#   blind: netting never changes the count (NetBlind.blind_iff).  nonneg: m >= 0 and n >= 0.
+# With one read, the number in a judgment is its value; with a list, the group of cases that read alike, numbered as they first come up.
+model Rules {
+  case [m0n0, m0n1, m0n2, m0n3, m0n4, m0n5, m0n6, m0n7, m0n8, m1n0, m1n1, m1n2, m1n3, m1n4, m1n5, m1n6, m1n7, m1n8, m2n0, m2n1, m2n2, m2n3, m2n4, m2n5, m2n6, m2n7, m2n8, m3n0, m3n1, m3n2, m3n3, m3n4, m3n5, m3n6, m3n7, m3n8, m4n0, m4n1, m4n2, m4n3, m4n4, m4n5, m4n6, m4n7, m4n8, m5n0, m5n1, m5n2, m5n3, m5n4, m5n5, m5n6, m5n7, m5n8, m6n0, m6n1, m6n2, m6n3, m6n4, m6n5, m6n6, m6n7, m6n8, m7n0, m7n1, m7n2, m7n3, m7n4, m7n5, m7n6, m7n7, m7n8, m8n0, m8n1, m8n2, m8n3, m8n4, m8n5, m8n6, m8n7, m8n8]
+}
+read mneg = [1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read nzero = [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0]
+read sureraw = [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read surenet = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read wholenet = [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0]
+read blind = [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read nonneg = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1]
+# 462 as it stands: minus never comes exactly for m = -1 and n = 0
+prove force([mneg, nzero], 0, sureraw, 0)
+prove force([mneg, nzero], 1, sureraw, 1)
+prove force([mneg, nzero], 2, sureraw, 0)
+prove force([mneg, nzero], 3, sureraw, 0)
+# netted first, the demand fixes neither number
+prove force(surenet, 1, mneg, "free")
+prove force(surenet, 1, nzero, "free")
+# netted, the second demand fixes the name and leaves the opposite pair free (no opposite pair is left)
+prove force(wholenet, 1, nzero, 1)
+prove force(wholenet, 1, mneg, "free")
+# not caring whether one nets: exactly m = -1 and n = 0
+prove force([mneg, nzero], 0, blind, 0)
+prove force([mneg, nzero], 1, blind, 1)
+prove force([mneg, nzero], 2, blind, 0)
+prove force([mneg, nzero], 3, blind, 0)
+# no rule without a count below 0 passes 462 as it stands
+prove force(nonneg, 1, sureraw, 0)
