@@ -1,0 +1,314 @@
+model Transfer { port [p0,p1,p2,p3,p4,p5,p6,p7] compare = [230, 217, 185, 118, 110, 157, 155, 103] }
+u3 = turn(p0,p1)
+u5 = turn(p0,p2)
+u33 = turn(p0,p5)
+u65 = turn(p0,p6)
+u129 = turn(p0,p7)
+u10 = turn(p1,p3)
+u18 = turn(p1,p4)
+u66 = turn(p1,p6)
+u130 = turn(p1,p7)
+u12 = turn(p2,p3)
+u20 = turn(p2,p4)
+u36 = turn(p2,p5)
+u132 = turn(p2,p7)
+u24 = turn(p3,p4)
+u40 = turn(p3,p5)
+u72 = turn(p3,p6)
+u48 = turn(p4,p5)
+u80 = turn(p4,p6)
+u160 = turn(p5,p7)
+u192 = turn(p6,p7)
+u11 = turn(p0,u10)
+u19 = turn(p0,u18)
+u13 = turn(p0,u12)
+u21 = turn(p0,u20)
+u41 = turn(p0,u40)
+u73 = turn(p0,u72)
+u49 = turn(p0,u48)
+u81 = turn(p0,u80)
+u7 = turn(p1,u5)
+u35 = turn(p1,u33)
+u14 = turn(p1,u12)
+u22 = turn(p1,u20)
+u134 = turn(p1,u132)
+u42 = turn(p1,u40)
+u50 = turn(p1,u48)
+u162 = turn(p1,u160)
+u69 = turn(p2,u65)
+u76 = turn(p2,u72)
+u84 = turn(p2,u80)
+u196 = turn(p2,u192)
+u138 = turn(p3,u130)
+u140 = turn(p3,u132)
+u168 = turn(p3,u160)
+u200 = turn(p3,u192)
+u146 = turn(p4,u130)
+u148 = turn(p4,u132)
+u176 = turn(p4,u160)
+u208 = turn(p4,u192)
+u97 = turn(p5,u65)
+u104 = turn(p5,u72)
+u112 = turn(p5,u80)
+u224 = turn(p5,u192)
+u135 = turn(u3,u132)
+u75 = turn(u3,u72)
+u83 = turn(u3,u80)
+u163 = turn(u3,u160)
+u45 = turn(u5,u40)
+u53 = turn(u5,u48)
+u197 = turn(u5,u192)
+u225 = turn(u33,u192)
+u30 = turn(u10,u20)
+u58 = turn(u10,u48)
+u202 = turn(u10,u192)
+u210 = turn(u18,u192)
+u92 = turn(u12,u80)
+u172 = turn(u12,u160)
+u180 = turn(u20,u160)
+u120 = turn(u40,u80)
+u203 = turn(p0,u202)
+u211 = turn(p0,u210)
+u173 = turn(p0,u172)
+u181 = turn(p0,u180)
+u199 = turn(p1,u197)
+u227 = turn(p1,u225)
+u94 = turn(p1,u92)
+u122 = turn(p1,u120)
+u167 = turn(p2,u163)
+u229 = turn(p2,u225)
+u62 = turn(p2,u58)
+u124 = turn(p2,u120)
+u91 = turn(p3,u83)
+u61 = turn(p3,u53)
+u218 = turn(p3,u210)
+u188 = turn(p3,u180)
+u95 = turn(u3,u92)
+u175 = turn(u3,u172)
+u183 = turn(u3,u180)
+u123 = turn(u3,u120)
+u63 = turn(u5,u58)
+u207 = turn(u5,u202)
+u215 = turn(u5,u210)
+u125 = turn(u5,u120)
+u235 = turn(u33,u202)
+u243 = turn(u33,u210)
+u237 = turn(u65,u172)
+u245 = turn(u65,u180)
+u190 = turn(u10,u180)
+u222 = turn(u130,u92)
+u250 = turn(u130,u120)
+u252 = turn(u132,u120)
+u219 = turn(u11,u208)
+u217 = turn(u11,u210)
+u189 = turn(u13,u176)
+u185 = turn(u13,u180)
+u157 = turn(u41,u180)
+u155 = turn(u73,u210)
+u231 = turn(u7,u224)
+u230 = turn(u7,u225)
+u126 = turn(u14,u112)
+u118 = turn(u14,u120)
+u110 = turn(u22,u120)
+u103 = turn(u134,u225)
+read blank = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read head0 = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read head1 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read datum0 = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+read shade0 = [0, 1, 0, 1, 0, 1, 0, 1, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 0, 1, 0, 0, 0, 0, 1, 1, 0, 1, 1]
+read datum1 = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read shade1 = [0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 1, 1, 1]
+read datum2 = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read shade2 = [0, 0, 0, 0, 1, 1, 1, 1, 0, 1, 1, 0, 1, 1, 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 0, 1]
+refute covers([head0,head1],shade0)
+prove force(blank,0,shade0,"free")
+prove force(blank,1,shade0,"infeasible")
+prove force(shade0,0,shade0,0)
+prove force(shade0,1,shade0,1)
+prove derive([head0,head1,shade0,shade1,shade2],datum0)
+case r0j0 = [turn(u176,u252),turn(u22,u72),turn(u110,u183),turn(u12,u140),turn(u12,u199),turn(u243,u230),turn(u63,u173),turn(u224,u3),turn(u124,u252),turn(u218,u72),turn(u162,u183),turn(u210,u140),turn(u36,u199),turn(u45,u230),turn(u225,u173),turn(u218,u3),turn(u110,u252),turn(u200,u72),turn(u162,u183),turn(u192,u140),turn(u36,u199),turn(u63,u230),turn(u243,u173),turn(u200,u3),turn(u110,u252),turn(p2,u72),turn(u124,u183),turn(u210,u140),turn(u210,u199),turn(u63,u230),turn(u45,u173),turn(u224,u3)]
+read r0j0p0w = [0, 1, 0, 1, 1, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 1, 1, 1, 0, 1, 0]
+read r0j0p0e = other(compare(p0,r0j0),r0j0p0w)
+prove force(blank,0,r0j0p0e,0)
+read r0j0p1w = [0, 1, 1, 1, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 0, 0, 0, 0, 1, 0, 1, 1, 1]
+read r0j0p1e = other(compare(p1,r0j0),r0j0p1w)
+prove force(blank,0,r0j0p1e,0)
+read r0j0p2w = [1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 0, 0, 1, 1]
+read r0j0p2e = other(compare(p2,r0j0),r0j0p2w)
+prove force(blank,0,r0j0p2e,0)
+read r0j0p3w = [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
+read r0j0p3e = other(compare(p3,r0j0),r0j0p3w)
+prove force(blank,0,r0j0p3e,0)
+read r0j0p4w = [1, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0]
+read r0j0p4e = other(compare(u19,r0j0),r0j0p4w)
+prove force(blank,0,r0j0p4e,0)
+read r0j0p5w = [0, 1, 1, 1, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 0, 0, 0, 0, 1, 0, 1, 1, 1]
+read r0j0p5e = other(compare(u35,r0j0),r0j0p5w)
+prove force(blank,0,r0j0p5e,0)
+read r0j0p6w = [0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 0, 1, 1, 0, 0, 0, 1]
+read r0j0p6e = other(compare(u76,r0j0),r0j0p6w)
+prove force(blank,0,r0j0p6e,0)
+read r0j0p7w = [1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0]
+read r0j0p7e = other(compare(u140,r0j0),r0j0p7w)
+prove force(blank,0,r0j0p7e,0)
+read r0j0p8w = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read r0j0p8e = other(compare(u75,r0j0),r0j0p8w)
+prove force(blank,0,r0j0p8e,0)
+read r0j0p9w = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read r0j0p9e = other(compare(u222,r0j0),r0j0p9w)
+prove force(blank,0,r0j0p9e,0)
+case r0j1 = [turn(u3,u75),turn(u183,u75),turn(u199,u75),turn(u252,u75),turn(u140,u75),turn(u140,u75),turn(u230,u75),turn(u230,u75),turn(u207,u135),turn(u123,u135),turn(u11,u135),turn(u48,u135),turn(u97,u135),turn(u97,u135),turn(u42,u135),turn(u42,u135),turn(u245,u189),turn(u65,u189),turn(u10,u189),turn(u49,u189),turn(u122,u189),turn(u122,u189),turn(u190,u189),turn(u190,u189),turn(u24,u175),turn(u83,u175),turn(u231,u175),turn(u35,u175),turn(u73,u175),turn(u73,u175),turn(u172,u175),turn(u172,u175)]
+read r0j1p0w = [1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 1, 1]
+read r0j1p0e = other(compare(p0,r0j1),r0j1p0w)
+prove force(blank,0,r0j1p0e,0)
+read r0j1p1w = [0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1]
+read r0j1p1e = other(compare(p1,r0j1),r0j1p1w)
+prove force(blank,0,r0j1p1e,0)
+read r0j1p2w = [1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 1, 1]
+read r0j1p2e = other(compare(p2,r0j1),r0j1p2w)
+prove force(blank,0,r0j1p2e,0)
+read r0j1p3w = [1, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read r0j1p3e = other(compare(p3,r0j1),r0j1p3w)
+prove force(blank,0,r0j1p3e,0)
+read r0j1p4w = [1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 1, 1]
+read r0j1p4e = other(compare(u19,r0j1),r0j1p4w)
+prove force(blank,0,r0j1p4e,0)
+read r0j1p5w = [0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1]
+read r0j1p5e = other(compare(u35,r0j1),r0j1p5w)
+prove force(blank,0,r0j1p5e,0)
+read r0j1p6w = [1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0]
+read r0j1p6e = other(compare(u76,r0j1),r0j1p6w)
+prove force(blank,0,r0j1p6e,0)
+read r0j1p7w = [1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0]
+read r0j1p7e = other(compare(u140,r0j1),r0j1p7w)
+prove force(blank,0,r0j1p7e,0)
+read r0j1p8w = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read r0j1p8e = other(compare(u75,r0j1),r0j1p8w)
+prove force(blank,0,r0j1p8e,0)
+read r0j1p9w = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read r0j1p9e = other(compare(u222,r0j1),r0j1p9w)
+prove force(blank,0,r0j1p9e,0)
+case r0j2 = [turn(u7,turn(u176,u252)),turn(u21,turn(u22,u72)),turn(u146,turn(u110,u183)),turn(u203,turn(u12,u140)),turn(p7,turn(u12,u199)),turn(u146,turn(u243,u230)),turn(u217,turn(u63,u173)),turn(u94,turn(u224,u3)),turn(u7,turn(u124,u252)),turn(u21,turn(u218,u72)),turn(u146,turn(u162,u183)),turn(u217,turn(u210,u140)),turn(u168,turn(u36,u199)),turn(u76,turn(u45,u230)),turn(u203,turn(u225,u173)),turn(u118,turn(u218,u3)),turn(u61,turn(u110,u252)),turn(u61,turn(u200,u72)),turn(u168,turn(u162,u183)),turn(u227,turn(u192,u140)),turn(u94,turn(u36,u199)),turn(u118,turn(u63,u230)),turn(u21,turn(u243,u173)),turn(u118,turn(u200,u3)),turn(u61,turn(u110,u252)),turn(u227,turn(p2,u72)),turn(u118,turn(u124,u183)),turn(u227,turn(u210,u140)),turn(u168,turn(u210,u199)),turn(u118,turn(u63,u230)),turn(u7,turn(u45,u173)),turn(u76,turn(u224,u3))]
+read r0j2p0w = [0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 0, 0, 1, 1, 1, 0, 1, 0]
+read r0j2p0e = other(compare(p0,r0j2),r0j2p0w)
+prove force(blank,0,r0j2p0e,0)
+read r0j2p1w = [1, 1, 1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 0, 0, 1, 0, 1]
+read r0j2p1e = other(compare(p1,r0j2),r0j2p1w)
+prove force(blank,0,r0j2p1e,0)
+read r0j2p2w = [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 0, 0, 1, 1, 1, 0, 0, 0]
+read r0j2p2e = other(compare(p2,r0j2),r0j2p2w)
+prove force(blank,0,r0j2p2e,0)
+read r0j2p3w = [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1]
+read r0j2p3e = other(compare(p3,r0j2),r0j2p3w)
+prove force(blank,0,r0j2p3e,0)
+read r0j2p4w = [0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 1, 1]
+read r0j2p4e = other(compare(u19,r0j2),r0j2p4w)
+prove force(blank,0,r0j2p4e,0)
+read r0j2p5w = [1, 1, 1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 0, 0, 1, 0, 1]
+read r0j2p5e = other(compare(u35,r0j2),r0j2p5w)
+prove force(blank,0,r0j2p5e,0)
+read r0j2p6w = [1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 0, 0, 1, 1, 1]
+read r0j2p6e = other(compare(u76,r0j2),r0j2p6w)
+prove force(blank,0,r0j2p6e,0)
+read r0j2p7w = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read r0j2p7e = other(compare(u140,r0j2),r0j2p7w)
+prove force(blank,0,r0j2p7e,0)
+read r0j2p8w = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read r0j2p8e = other(compare(u75,r0j2),r0j2p8w)
+prove force(blank,0,r0j2p8e,0)
+read r0j2p9w = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read r0j2p9e = other(compare(u222,r0j2),r0j2p9w)
+prove force(blank,0,r0j2p9e,0)
+case r1j0 = [turn(u7,u75),turn(u21,u75),turn(u146,u75),turn(u203,u75),turn(p7,u75),turn(u146,u135),turn(u217,u75),turn(u94,u189),turn(u7,u135),turn(u21,u135),turn(u146,u135),turn(u217,u135),turn(u168,u75),turn(u76,u135),turn(u203,u135),turn(u118,u175),turn(u61,u175),turn(u61,u189),turn(u168,u189),turn(u227,u175),turn(u94,u189),turn(u118,u175),turn(u21,u75),turn(u118,u189),turn(u61,u175),turn(u227,u175),turn(u118,u189),turn(u227,u189),turn(u168,u189),turn(u118,u175),turn(u7,u135),turn(u76,u175)]
+read r1j0p0w = [0, 1, 0, 1, 1, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 1, 1, 1, 0, 1, 0]
+read r1j0p0e = other(compare(p0,r1j0),r1j0p0w)
+prove force(blank,0,r1j0p0e,0)
+read r1j0p1w = [0, 1, 1, 1, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 0, 0, 0, 0, 1, 0, 1, 1, 1]
+read r1j0p1e = other(compare(p1,r1j0),r1j0p1w)
+prove force(blank,0,r1j0p1e,0)
+read r1j0p2w = [1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 0, 0, 1, 1]
+read r1j0p2e = other(compare(p2,r1j0),r1j0p2w)
+prove force(blank,0,r1j0p2e,0)
+read r1j0p3w = [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
+read r1j0p3e = other(compare(p3,r1j0),r1j0p3w)
+prove force(blank,0,r1j0p3e,0)
+read r1j0p4w = [1, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0]
+read r1j0p4e = other(compare(u19,r1j0),r1j0p4w)
+prove force(blank,0,r1j0p4e,0)
+read r1j0p5w = [0, 1, 1, 1, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 0, 0, 0, 0, 1, 0, 1, 1, 1]
+read r1j0p5e = other(compare(u35,r1j0),r1j0p5w)
+prove force(blank,0,r1j0p5e,0)
+read r1j0p6w = [0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 0, 1, 1, 0, 0, 0, 1]
+read r1j0p6e = other(compare(u76,r1j0),r1j0p6w)
+prove force(blank,0,r1j0p6e,0)
+read r1j0p7w = [1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0]
+read r1j0p7e = other(compare(u140,r1j0),r1j0p7w)
+prove force(blank,0,r1j0p7e,0)
+read r1j0p8w = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read r1j0p8e = other(compare(u75,r1j0),r1j0p8w)
+prove force(blank,0,r1j0p8e,0)
+read r1j0p9w = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read r1j0p9e = other(compare(u222,r1j0),r1j0p9w)
+prove force(blank,0,r1j0p9e,0)
+case r1j1 = [turn(u3,u72),turn(u183,u252),turn(u199,u140),turn(u252,u183),turn(u140,u199),turn(u140,u199),turn(u230,u173),turn(u230,u173),turn(u207,u72),turn(u123,u252),turn(u11,u140),turn(u48,u183),turn(u97,u230),turn(u97,u230),turn(u42,u173),turn(u42,u173),turn(u245,u72),turn(u65,u252),turn(u10,u183),turn(u49,u140),turn(u122,u199),turn(u122,u199),turn(u190,u3),turn(u190,u3),turn(u24,u183),turn(u83,u252),turn(u231,u72),turn(u35,u140),turn(u73,u230),turn(u73,u230),turn(u172,u3),turn(u172,u3)]
+read r1j1p0w = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+read r1j1p0e = other(compare(p0,r1j1),r1j1p0w)
+prove force(blank,0,r1j1p0e,0)
+read r1j1p1w = [1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read r1j1p1e = other(compare(p1,r1j1),r1j1p1w)
+prove force(blank,0,r1j1p1e,0)
+read r1j1p2w = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+read r1j1p2e = other(compare(p2,r1j1),r1j1p2w)
+prove force(blank,0,r1j1p2e,0)
+read r1j1p3w = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read r1j1p3e = other(compare(p3,r1j1),r1j1p3w)
+prove force(blank,0,r1j1p3e,0)
+read r1j1p4w = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read r1j1p4e = other(compare(u19,r1j1),r1j1p4w)
+prove force(blank,0,r1j1p4e,0)
+read r1j1p5w = [1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read r1j1p5e = other(compare(u35,r1j1),r1j1p5w)
+prove force(blank,0,r1j1p5e,0)
+read r1j1p6w = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read r1j1p6e = other(compare(u76,r1j1),r1j1p6w)
+prove force(blank,0,r1j1p6e,0)
+read r1j1p7w = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read r1j1p7e = other(compare(u140,r1j1),r1j1p7w)
+prove force(blank,0,r1j1p7e,0)
+read r1j1p8w = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read r1j1p8e = other(compare(u75,r1j1),r1j1p8w)
+prove force(blank,0,r1j1p8e,0)
+read r1j1p9w = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read r1j1p9e = other(compare(u222,r1j1),r1j1p9w)
+prove force(blank,0,r1j1p9e,0)
+case r1j2 = [turn(u176,turn(u7,u75)),turn(u22,turn(u21,u75)),turn(u110,turn(u146,u75)),turn(u12,turn(u203,u75)),turn(u12,turn(p7,u75)),turn(u243,turn(u146,u135)),turn(u63,turn(u217,u75)),turn(u224,turn(u94,u189)),turn(u124,turn(u7,u135)),turn(u218,turn(u21,u135)),turn(u162,turn(u146,u135)),turn(u210,turn(u217,u135)),turn(u36,turn(u168,u75)),turn(u45,turn(u76,u135)),turn(u225,turn(u203,u135)),turn(u218,turn(u118,u175)),turn(u110,turn(u61,u175)),turn(u200,turn(u61,u189)),turn(u162,turn(u168,u189)),turn(u192,turn(u227,u175)),turn(u36,turn(u94,u189)),turn(u63,turn(u118,u175)),turn(u243,turn(u21,u75)),turn(u200,turn(u118,u189)),turn(u110,turn(u61,u175)),turn(p2,turn(u227,u175)),turn(u124,turn(u118,u189)),turn(u210,turn(u227,u189)),turn(u210,turn(u168,u189)),turn(u63,turn(u118,u175)),turn(u45,turn(u7,u135)),turn(u224,turn(u76,u175))]
+read r1j2p0w = [0, 1, 0, 0, 0, 1, 1, 1, 0, 1, 0, 0, 0, 1, 1, 1, 0, 1, 0, 0, 0, 1, 1, 1, 0, 1, 0, 0, 0, 1, 1, 1]
+read r1j2p0e = other(compare(p0,r1j2),r1j2p0w)
+prove force(blank,0,r1j2p0e,0)
+read r1j2p1w = [0, 0, 1, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1, 0, 1, 1]
+read r1j2p1e = other(compare(p1,r1j2),r1j2p1w)
+prove force(blank,0,r1j2p1e,0)
+read r1j2p2w = [0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1]
+read r1j2p2e = other(compare(p2,r1j2),r1j2p2w)
+prove force(blank,0,r1j2p2e,0)
+read r1j2p3w = [0, 1, 0, 1, 1, 0, 0, 1, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1, 0, 1, 1, 0, 0, 1]
+read r1j2p3e = other(compare(p3,r1j2),r1j2p3w)
+prove force(blank,0,r1j2p3e,0)
+read r1j2p4w = [0, 1, 0, 0, 0, 1, 1, 1, 0, 1, 0, 0, 0, 1, 1, 1, 0, 1, 0, 0, 0, 1, 1, 1, 0, 1, 0, 0, 0, 1, 1, 1]
+read r1j2p4e = other(compare(u19,r1j2),r1j2p4w)
+prove force(blank,0,r1j2p4e,0)
+read r1j2p5w = [0, 0, 1, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1]
+read r1j2p5e = other(compare(u35,r1j2),r1j2p5w)
+prove force(blank,0,r1j2p5e,0)
+read r1j2p6w = [1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0]
+read r1j2p6e = other(compare(u76,r1j2),r1j2p6w)
+prove force(blank,0,r1j2p6e,0)
+read r1j2p7w = [1, 1, 0, 0, 1, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1, 0]
+read r1j2p7e = other(compare(u140,r1j2),r1j2p7w)
+prove force(blank,0,r1j2p7e,0)
+read r1j2p8w = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read r1j2p8e = other(compare(u75,r1j2),r1j2p8w)
+prove force(blank,0,r1j2p8e,0)
+read r1j2p9w = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read r1j2p9e = other(compare(u222,r1j2),r1j2p9w)
+prove force(blank,0,r1j2p9e,0)
