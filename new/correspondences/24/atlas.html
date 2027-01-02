@@ -1,0 +1,102 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Closed comparison · Papers 24</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:2vw;max-width:1250px;background:#f4f2ea;color:#112d3c;font:16px/1.5 system-ui}h1{font:500 clamp(25px,4vw,48px) Georgia;margin:.4em 0}nav,section{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:15px 0}
+button,select{font:inherit;border:1px solid #829797;border-radius:4px;padding:6px 12px;background:white;color:#123849}button{cursor:pointer}button.on{background:#123849;color:white}input{accent-color:#007e74;vertical-align:middle}label{white-space:nowrap}section[hidden]{display:none}svg{width:100%;height:auto;display:block}#note{max-width:83ch}a{color:#075e62}summary{cursor:pointer}details{padding:12px 0}
+</style>
+<header>OBELISK &nbsp; / &nbsp; PAPERS 24</header><h1>How much must a comparison remember?</h1>
+<nav><button onclick="view(0)">01 · The hidden record</button><button onclick="view(1)">02 · Factory</button><button onclick="view(2)">03 · Return</button><button onclick="view(3)">04 · Budget</button></nav>
+<section><label>Overlap |g| <input id="over" type="range" min="0" max="100" value="80" oninput="draw()"></label><label>Phase <input id="phase" type="range" min="0" max="360" value="120" oninput="draw()"></label><button onclick="set(100,0)">Ideal</button><button onclick="set(0,0)">Fine record</button><button onclick="set(100,180)">Wrong sign</button></section>
+<section><label>Modes <input id="size" type="range" min="2" max="9" value="3" oninput="draw()"></label><label>Answer mask <input id="out" type="range" min="0" max="3" value="2" oninput="draw()"></label><label><input type="checkbox" id="cut" onchange="draw()"> Remove last comparison</label></section>
+<section><label>Run length <input id="n" type="range" min="1" max="128" value="17" oninput="draw()"></label><button onclick="best()">Next record low</button><label>Monomial dimension <input type="range" min="1" max="10" id="D" value="4" oninput="draw()"></label></section>
+<section><label>Comparisons <input id="budget" type="range" min="0" max="40" value="32" oninput="draw()"></label><button onclick="budget(24)">24</button><button onclick="budget(38)">38</button><button onclick="budget(40)">40</button></section>
+<div id="paper"></div><p id="note" aria-live="polite"></p><details><summary>How to read these calculations</summary><p>These are theoretical predictions. The first diagram assumes sharp, nondemolition binary returns and fresh independent hidden records for the double call. The factory diagram uses ideal protected parity comparisons. Each pair of dots is a two-mode Bell block. The return experiment uses the same private two-level memory, initially in any state. Its rational rotation matrices need no sampled inputs. The last plot applies to the signed-braid model without catalysts, with one chart fixed across the product of 15 independent channel targets. See Closed.md, Cost.md and Panel.md for assumptions.</p></details>
+<script>
+const [R,C,price]=[[0.4096,0.84934656,0.015352201216,0.0835289534693376,0.988529670917309,0.18853588830787238,0.0018143916414853436,0.6755840914391001,0.6039129408601688,0.000523242472588546,0.24017049299767018,0.9656702559782404,0.05741982736543704,0.026609810885492073,0.9006495438220863,0.34271720717183857,9.852833525743057e-06,0.4800018591458944,0.7901093350763706,0.007993255067945241,0.11631663814700058,0.9992116222751477,0.1437687801662872,0.004632147992096529,0.7442822203035285,0.531175787835897,8.361184352348164e-05,0.29818295578135595,0.9313441126603933,0.03744384776317234,0.04267363286258871,0.9424785144234968,0.28065473110099265,0.0001566572167251495,0.5523794177867515,0.7246763145126647,0.00360736154547952,0.15609329606129335,0.9973822714031839,0.10604597060132251,0.009790588020427857,0.8080975334265007,0.4592025104307745,2.4851774426306974e-06,0.3617690057154683,0.8866087353858803,0.02287117157124357,0.06436924583526814,0.9735565456337195,0.22443226315546058,0.0007848025727899421,0.6249995848349015,0.6549129909022497,0.001313435987683865,0.20289429564662478,0.9830988667545463,0.07524849442441277,0.01819002670651933,0.8651938710751073,0.38967697979308374,7.128327029751358e-08,0.42982363670854223,0.8328237341303196,0.012845784979383488,0.09237846224340643,0.9929232255967826,0.174763094337291,0.0024441636421807726,0.6960025758129761,0.5827362166562386,0.00033285117782584227,0.2564527406225192,0.9568073088736506,0.05099278155902886,0.030757396462909474,0.9138835751715324,0.3240768573397692,2.737410077643037e-05,0.5009703335702769,0.7715938153037994,0.0064482681428052625,0.12718299473149344,0.9999752628190556,0.13204478998398284,0.005855272032126816,0.7634727248666112,0.5100380225335284,3.963757007728455e-05,0.3161867640507359,0.9193232063233632,0.03267403586148498,0.04838292197990027,0.9526972809228305,0.26362476630148396,0.00026926239052628984,0.5736044912191466,0.7047021031083577,0.0027596719680273133,0.16901668426720756,0.9944920908324755,0.09636551604717519,0.011863152872055846,0.8255138126738875,0.43861250762249415,2.9840187625135634e-07,0.3812022983637987,0.8717973285487942,0.019519355129924587,0.07185647376801084,0.9804453231768625,0.20925296644388833,0.0011328759412818374,0.6459491733830679,0.6340369681203678,0.0009230849336909529,0.21782897863383008,0.9766452473189013,0.06752537088161782,0.02138226443299099,0.8803253973488177,0.37008918964798065,1.1399233862754826e-06,0.45031151366625016,0.8156671063539145,0.010647646060002722,0.10180702639279526,0.9962678358348062,0.1615829755190629],[[0,2,4,6,8,10,12,14,16,18,20,24,28,32,36,40],[0,2,4,6,8,10,12,14,16,18,20,22,26,30,34,38],[0,2,4,6,8,10,12,14,16,18,20,22,24,28,32,38]],[0,2,4,6,8,10,12,14,16,18,20,22,24,28,32,38]]
+const $=id=>document.getElementById(id),val=id=>Number($(id).value),ink='#102f41',gray='#526b78',mint='#007c70',rust='#bc4325',blue='#4262a1',pale='#d4e1e3',cream='#fffdf8'
+let page=0,s='',w=[],trace=[]
+function txt(x,y,label,size=19,c=ink,align='start',font='Arial',weight=400){s+='<text x="'+x+'" y="'+y+'" font-family="'+font+'" font-size="'+size+'" fill="'+c+'" text-anchor="'+align+'" font-weight="'+weight+'">'+label+'</text>'}
+function line(x,y,X,Y,c=pale,k=2,d=''){s+='<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+c+'" stroke-width="'+k+'" stroke-dasharray="'+d+'"/>'}
+function dot(x,y,r,c){s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
+function title(a,b){s='<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="680" viewBox="0 0 1120 680" role="img" aria-label="'+a+'"><rect width="1120" height="680" fill="'+cream+'"/>';txt(42,43,'OBELISK    /    CORRESPONDENCES  24      +      0'+(page+1),15,mint,'start','monospace',700);txt(42,93,a,38,ink,'start','Georgia');txt(42,128,b,20,gray);line(42,151,1078,151)}
+function end(a,b){line(42,604,1078,604);txt(42,636,a,19,ink);txt(42,660,b,16,gray);$('paper').innerHTML=s+'</svg>';$('note').textContent=a+' '+b}
+function view(i){page=i;document.querySelectorAll('nav button').forEach((b,k)=>b.classList.toggle('on',k===i));document.querySelectorAll('section').forEach((b,k)=>b.hidden=k!==i);draw()}
+function draw(){[memory,tree,returns,frontier][page]()}
+function set(g,t){$('over').value=g;$('phase').value=t;draw()}
+function head(x,y,t){txt(x,y,t,16,gray,'start','monospace',700)}
+function label(x,y,t,c){txt(x,y,t,26,c,'start','Georgia')}
+function memory(){
+const g=val('over')/100,t=val('phase'),u=t*Math.PI/180,p=(1-g*Math.cos(u))/2,q=(1-g*g)/2
+title('The bit can be right while the phase is wrong','One parity sector    /    sharp inputs 00 and 11    /    record overlap '+g.toFixed(2)+'    /    phase '+t+'°')
+head(54,199,'ENVIRONMENT OVERLAP');head(520,199,'CROSSING ERROR')
+dot(248,389,154,pale);dot(248,389,152,cream)
+line(70,389,432,389,gray,1);line(248,219,248,559,gray,1)
+txt(428,375,'Re',16,gray);txt(260,230,'Im',16,gray)
+line(248,389,248+152*g*Math.cos(u),389-152*g*Math.sin(u),rust,5)
+dot(248+152*g*Math.cos(u),389-152*g*Math.sin(u),8,rust)
+dot(248+152*g*g,389,8,mint);txt(248,582,'Unit disk of possible records',17,gray,'middle')
+for(let [j,a] of [p,q].entries()){
+let y=260+123*j,c=j?mint:rust
+label(520,y,j?'Flip and compare again':'One call',c);line(521,y+38,964,y+38,pale,18);line(521,y+38,521+443*a,y+38,c,18);txt(981,y+44,(100*a).toFixed(1)+'%',19,ink)
+}
+head(520,510,'BASIS ANSWERS');txt(520,553,'100% correct in both cases',26,ink)
+end('The second call cancels an unknown phase if there is no residual fine record. A leaked bit survives.','The red point is g. The green point is |g|² under fresh identical contacts. A shared memory needs a different proof.')
+}
+function tree(){
+let r=val('size'),m=r-1-Number($('cut').checked);$('out').max=(1<<(r-1))-1
+let mask=val('out'),X=i=>151+820*i/(r-1),a=[0],k=2*r
+for(let i=1;i<r;i++)a.push(i<=m?a[i-1]^((mask>>(i-1))&1):null)
+title('From pair signs to a '+k+'-mode resource','Chain of '+r+' paired blocks    /    '+m+' protected comparisons    /    '+(1<<(r-m))+' surviving strings')
+for(let j=0;j<r-1;j++){
+let x=(X(j)+X(j+1))/2
+line(X(j)+17,259,X(j+1)-17,259,j<m?mint:rust,4,j<m?'':'6 7')
+dot(x,259,15,j<m?mint:rust);txt(x,265,j<m?(mask>>j)&1:'×',18,'white','middle')
+}
+for(let i=0;i<r;i++){
+let x=X(i);txt(x,206,'x'+(i+1),17,gray,'middle','monospace')
+for(let j of [-1,1])dot(x+13*j,259,12,ink)
+for(let j=0;j<=1;j++)txt(x,354+j*50,a[i]===null?'??':(a[i]^j?'11':'00'),27,a[i]===null?rust:j?blue:mint,'middle','monospace')
+txt(x,471,a[i]===null?'free':a[i]?'flip':'keep',19,a[i]===null?rust:gray,'middle')
+}
+txt(52,354,'A',20,mint);txt(52,404,'B',20,blue);line(49,310,1060,310);line(49,502,1060,502)
+label(50,558,m===r-1?'All relative bits fixed. Keep A and B coherent.':'Two components leave an extra bit free.',m===r-1?mint:rust)
+end('Each edge reads disagreement. Its report can fix a relative bit while preserving the two global alternatives.','The dots are modes. A flip toggles both in the block. The known relative phase is corrected before injection.')
+}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function best(){let n=val('n'),p=Math.min(...R.slice(0,n));$('n').value=R.findIndex((v,i)=>i>=n&&v<p)+1||1;draw()}
+function returns(){
+let n=val('n'),d=val('D'),l=1;for(let i=1;i<=d;i++)l=l*i/gcd(l,i)
+title('Reusing the same hidden memory','Left    /    two noncommuting rational unitaries                    Right    /    permutation with phases')
+let X=i=>108+i*4.5,Y=p=>236-37*Math.log10(p)
+head(51,193,'CROSSING ERROR  ·  LOG SCALE');head(753,193,'EXACT TWO-RUN ECHO')
+for(let i=0;i<=8;i+=2){let y=236+i*37;line(108,y,688,y);txt(89,y+6,'10^'+(-i),15,gray,'end')}
+let b=1
+R.forEach((p,i)=>{if(p<b){line(X(i),Y(p),X(i+1),Y(p),mint,3);b=p}dot(X(i+1),Y(p),i+1===n?7:3,i+1===n?rust:p===b?mint:blue)})
+line(X(n),226,X(n),542,rust,1,'4 4');for(let i of [1,32,64,96,128])txt(X(i),563,i,16,gray,'middle')
+txt(385,590,'Positive repetitions per run',17,gray,'middle')
+txt(752,260,'D = '+d,30,ink);txt(752,315,'lcm(1 … D) = '+l,25,mint)
+txt(752,366,(2*l).toLocaleString('en-US')+' calls per comparison',19,ink)
+line(752,407,1060,407);head(752,453,'SELECTED POINT')
+txt(752,493,'n = '+n+'   •   '+2*n+' calls',22,ink)
+txt(752,542,'error  '+R[n-1].toExponential(3),23,rust)
+end('More repetitions can make interference worse. Green points mark new minima. Red marks the selected run.','The two-level model uses opposite complex phases and a real rotation, both at angle arctan(4/3). No reset.')
+}
+function budget(b){$('budget').value=b;draw()}
+function frontier(){
+let n=val('budget'),X=b=>103+b*15,Y=q=>532-q*20
+title('Fifteen independent targets, one fixed chart','Signed pair model    /    budget '+n+'    /    dots show cumulative price for q blocks in the more expensive chart')
+const cols=[gray,blue,mint],names=['Core XXI','Balanced','Uniform']
+head(52,192,'BLOCKS AFFORDED  q');head(772,192,'WORST-CHART FIDELITY')
+for(let i=0;i<=15;i+=3){line(103,Y(i),705,Y(i));txt(87,Y(i)+6,i,17,gray,'end')}
+line(X(n),215,X(n),536,rust,2,'4 4')
+C.forEach((v,j)=>{
+let q=v.filter(a=>a<=n).length-1,c=cols[j]
+for(let i=1;i<v.length;i++){line(X(v[i-1]),Y(i-1),X(v[i]),Y(i),c,2);dot(X(v[i]),Y(i),6-j,c)}
+let y=251+j*106;label(772,y,names[j],c)
+txt(772,y+41,'q = '+q+'     F = '+(q===15?'1':'1 / '+(2**(15-q))),21,ink)
+})
+for(let i=0;i<=40;i+=5)txt(X(i),564,i,17,gray,'middle')
+txt(405,590,'Protected comparison budget',17,gray,'middle')
+end('The uniform panel reaches the optimal worst-chart fidelity at every budget. At 38 comparisons it is exact.','Independent target factors, chart-specific preparation allowed. The bound does not price a coherent chart selector.')
+}
+view(0)
+</script></html>

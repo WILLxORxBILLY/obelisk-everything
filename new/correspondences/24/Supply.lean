@@ -52,3 +52,29 @@ theorem ambiguity {X Y : Type} (f : X → Y) (t : X → Bool) {x y : X}
 #print axioms twin
 #print axioms ambiguity
 end Supply
+
+namespace Five
+abbrev V := Fin 5 × Fin 5
+def act (b : Bool) (v : V) : V :=
+  if b then (v.1+2*v.2, 3*v.1+v.2) else (0,2*v.2)
+def line (b : Bool) (v : V) : Prop :=
+  v.2 ≠ 0 ∧ v.1 = (if b then 2*v.2 else 0)
+instance (b : Bool) (v : V) : Decidable (line b v) := by
+  unfold line
+  infer_instance
+theorem step : ∀ b c : Bool, ∀ x y : Fin 5, line c (x,y) → line b (act b (x,y)) := by decide
+def run : List Bool → V
+  | [] => (0,1)
+  | b::w => act b (run w)
+theorem image (b : Bool) (w : List Bool) : line b (run (b::w)) := by
+  induction w generalizing b with
+  | nil => cases b <;> decide
+  | cons c xs ih => exact step b c _ _ (ih c)
+theorem disjoint : ∀ b : Bool, ∀ x y z t : Fin 5, line b (x,y) → line (!b) (z,t) →
+    (x,y) ≠ (z,t) ∧ (x,y) ≠ (-z,-t) := by decide
+theorem separate (b : Bool) (u v : List Bool) :
+    let w := run ((!b)::v)
+    run (b::u) ≠ w ∧ run (b::u) ≠ (-w.1,-w.2) :=
+  disjoint b _ _ _ _ (image b u) (image (!b) v)
+#print axioms separate
+end Five
