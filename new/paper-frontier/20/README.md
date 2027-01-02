@@ -1,6 +1,6 @@
 # 20 · The rank-two obstruction
 
-**Ground in Obelisk research** · [Lab](Lab.html) · [Handoff and source decisions](Handoff.md) · [Checkpoint 19](../19/README.md)
+**Ground in Obelisk research** · [Reading edition](Notes.pdf) · [PDF generator](print.py) · [Lab](Lab.html) · [Handoff and source decisions](Handoff.md) · [Checkpoint 19](../19/README.md)
 
 **A four-dimensional controller cannot use both triangle addresses to choose which quaternion factor supplies the minus sign.** Its resolved core-by-residual cross table has constant rows or constant columns. All 5,888 rank-two product signatures fail extension, even though each passed the earlier cube test. This is a computer-assisted exclusion for the actual six mounted charts.
 
@@ -26,3 +26,5 @@ The **254 remaining records** are possibilities on the product. The real minimum
 Use the [parent toolchain and Git history](../README.md). From this folder run **bash verify.sh**. Tested with Python 3.12, NumPy 2.3.5, python-sat 1.9.dev28, g++ 14.2, Playwright 1.62 with system Chromium, Rust/Cargo, Lean 4.15 on PATH and LEAN36 set to the absolute executable path for Lean 4.36.0. The python-sat package must provide cadical195. The historical imports need the pinned commits. Run [19's verifier](../19/verify.sh) for the upstream reduction. To repeat the slower variant separately use **EXTRA_CUTS=1 bash check_solver.sh**.
 
 Open Lab.html offline. The [browser generator](viewer.py) combines [markup](studio.html) and [logic](panels.js) with verified data. Select any symmetry case, erase a signed face, vary the 20-bit mask and inspect either measurement round. All panels support CSV and SVG export. The projection view reports candidates examined in the logged order. Its counts are not invariant measures of difficulty.
+
+Regenerate the seven-page reading edition with `python3 -I print.py Notes.pdf` using Inkscape, Pandoc, XeLaTeX, Liberation and DejaVu fonts. Source links in the PDF are pinned to f61f8e0e7.
