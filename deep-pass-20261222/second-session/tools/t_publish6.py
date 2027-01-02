@@ -1,13 +1,13 @@
 """Copy the material of the later-work round (version 6 of the thread) into the repo folder (no commit here). Scans every copied text for slurs.
 usage: python3 -I t_publish6.py"""
 import os, re, json, glob, sys, csv
-S = '/tmp/claude-0/s/359679107335/scratchpad'; R = 'deep-pass-20261222/second-session'
+S = '/tmp/claude-0/s/359679107335/scratchpad'; R = '/home/user/obelisk-everything/deep-pass-20261222/second-session'
 SL = re.compile(open(S + '/tools/.slur_rx').read().strip(), re.I)
 hits = []; n = 0
 def put(src, dst, blank_rx=False):
     global n
     if not os.path.exists(src): return
-    t = open(src, encoding='utf8', errors='replace').read().replace(S + '/', 'scratch/').replace('', '')
+    t = open(src, encoding='utf8', errors='replace').read().replace(S + '/', 'scratch/').replace('/home/user/obelisk-everything/', '')
     if blank_rx: t = re.sub(r"SL = re\.compile\(r'[^']*', re\.I\)", "SL = re.compile(r'(?!x)x')   # the word list of the slur scan is not kept in the repo", t)
     elif SL.search(t): hits.append((dst, len(SL.findall(t)))); return
     os.makedirs(os.path.dirname(dst), exist_ok=True); open(dst, 'w', encoding='utf8').write(t); n += 1

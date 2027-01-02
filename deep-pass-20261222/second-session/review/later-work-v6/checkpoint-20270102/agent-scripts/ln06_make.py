@@ -1,0 +1,92 @@
+import json,sys
+root='scratch/lw/files/9db411dcf7f9e1dc5994468769e693b035c3da83/'
+P='new/vacuum-continuum/'; M=P+'modular/'
+A=P.rstrip('/'); B=M.rstrip('/')
+rep="report of a study"; lean="Lean file"; prog="program file"
+R=[]
+def r(f,start,end,claim,kind,sp=rep):
+    t=open(root+f,encoding='utf-8').read()
+    i=t.find(start)
+    assert i>=0,(f,start)
+    j=t.find(end,i)
+    assert j>=0,(f,end)
+    q=t[i:j+len(end)]
+    R.append(dict(id="LN-06-%03d"%(len(R)+1),quote=q,file="later/9db411dcf7/"+f,line=t[:i].count('\n')+1,date="not stated in the file",speaker=sp,claim=claim,study=B if f.startswith(M) else A,kind=kind))
+C=P+'CROSSINGS.md'
+r(C,"**Scope.** Existence","undecided.","The first study claims existence only for an ordered mirror arena with a declared interface; the register alone does not decide the interface.","status-or-limit")
+r(C,"Substituting the transvection","time of execution.","The F19 passage mechanically preserves the pairing (hand proof) but supplies neither a choice nor a time of execution.","forced")
+r(C,"**Interface M (added).**","actual v6","The interface that turns passages into a cut count is an added premise, taken from a v6 host involution.","supplied")
+r(C,"The sign here means","positive implementation.","Under Interface M the sign means entering or leaving separation; it is not a phase, charge sign or count of positive turns.","definition")
+r(C,"At snapshots the first-slot","recover winding.","Separation is readable from two first-slot comparisons at snapshots; beyond the schedule an event journal is needed to recover winding.","supplied")
+r(C,"Product pairs on exactly","positive measure.","Countermodel: product pairs on the same host give zero cut entropy; the Bell tensor product and trace are supplied.","countermodel")
+r(C,"**F12–22 repair.**","this interface.","For the mirror interface, count collisions m and n-m are separated by one bit [2m>n], necessary and sufficient in worst-case binary storage (hand proof).","result")
+r(C,"**Theorem A.** Put","knots.","Theorem A: for v_m=h^2 K_m, two or three box averages give exact derivatives 1-2x and -2 on the stated interior (hand proof).","result")
+r(C,"A single missed pair","area **and slope**.","One missed pair changes the smoothed curvature from -2 to 0 while area and slope stay accurate (countermodel).","countermodel")
+r(C,"For $\\|e\\|_\\infty\\le E$, the three","4E/r^2 .","With count error at most E and three boxes r bins wide, curvature error is at most 4E/r^2 (hand proof; sharp).","result")
+r(C,"Some such width exists iff","smoothed away.","A robust vanishing width in the three-box family exists iff E=o(n^2); coherent corruption of a fixed fraction cannot in general be smoothed away.","result")
+r(C,"Count data alone","affine null ruler.","Count data alone do not fix an affine ruler; a reparametrised coordinate changes stationary curvature.","countermodel")
+r(C,"Zero exchange kills","pooled Track T sensor.","The transport contrast depends on the preparation: zero exchange kills it while all passages remain; it needs a specified differential preparation and cut sensor.","supplied")
+H=P+'PHYSICS.md'
+r(H,"All results here are conditional.","comparison table.","All physics results of the first study are conditional; the two-item table holds no state, clock, null ray, temperature or area.","status-or-limit")
+r(H,"The finite BW odds","select them.","The finite Bisognano-Wichmann odds are an added state condition; a reflection convention cannot select them.","supplied")
+r(H,"Thus matching one slope","dynamical test.","Matching one area slope by fitting the state perturbation is empty as a dynamical test.","status-or-limit")
+r(H,"Under this assumption an acknowledged","journal-only monitor.","A fabricated success and a real success with the same journal entries cannot be told apart by any journal-only monitor (collision).","countermodel")
+r(H,"A missing high cannot","progress contract.","A missing high is not evidence of overflow; stopping forever stays possible without a progress contract.","supplied")
+r(H,"The same F19 log allows","rate.","Independence certificates: the same F19 log allows zero or positive mirror strength, different cell odds and arbitrary area, length and energy calibrations.","countermodel")
+r(P+'LEDGERS.md',"**When is uniform dwell forced?**","component.","Uniform dwell is forced, on each connected component of testable exchanges, only under given calibration weights and a zero-net-change condition on those tests.","forced") if False else None
+r(P+'LEDGERS.md',"This holds iff $a_i/p_i$","global uniqueness.","Balance on all antisymmetric edge tests holds iff a_i/p_i is constant on each connected component; a chain of s-1 tests is minimal (hand proof).","result")
+r(P+'LEDGERS.md',"Equal marginals alone","additional premises.","Equal marginals alone do not force the three-pass detector; the balancing operation and calibration cells are additional premises.","supplied")
+r(P+'LEDGERS.md',"The entropy of a state averaged","enact the mixture.","Arithmetic averaging of count outputs does not enact a mixture of states.","status-or-limit")
+r(P+'SOURCES.md',"The propositions in [Crossings]","external peer review.","Status by its own account: hand derivations within hypotheses; Lean covers exactly six discrete components; no external review.","status-or-limit")
+r(P+'Cut.lean',"theorem cycle","= (a,b) := by","Lean: three passages return any pair with pairing true to itself (not rerun).","result",lean)
+r(P+'Cut.lean',"theorem curvature","= -2 := by","Lean: the count m(n-m) has second difference -2 (not rerun).","result",lean)
+r(P+'Cut.lean',"theorem repaired","i = j := by","Lean: equal counts plus the same side bit give the same cut (not rerun).","result",lean)
+r(P+'data/Broken.obl',"d0 = braid(u0,[0])","d0 = braid(u0,[0])","Program negative control: Broken.obl omits one return pulse on the first orbit (Sweep.obl has braid(u0,[0,0])).","countermodel",prog)
+r(P+'data/Sweep.obl',"refute covers([w0,w1,w2],rise)","prove covers([w0,w1,w2,side],rise)","Program judgments: the three count bits do not cover the sign of the next change; adding the side bit does.","result",prog)
+T=M+'THEOREM.md'
+r(T,"**Result.** The same finite","separate claims.","Second study's statement: the same cut weights select a local generator and, under a measured condition, its limiting modular coefficient.","result")
+r(T,"1. Counts of separated partners","assuming Wick factorization.","Claim 1, in a specified CAR implementation: commutation with the sea forces the count weights up to one factor; conversely a zero-defect condition and one sign select the full state.","result")
+r(T,"Use the witnessed F2 pair","reliable notification to every incident register.","The process needs supplied once-only activation of each bin and reliable notification to every incident register.","supplied")
+r(T,"A single uniform final","preserving local counts.","Both notifications apply the same positive turn; one final turn on every register resets the bank with no first/second flag, in any insertion order preserving local counts.","result")
+r(T,"The visible bit alone cannot","is a fault.","The visible bit does not certify readiness for reset (zero and two collide); an existing comparison resolves it; a repeated notification is a fault.","countermodel")
+r(T,"Conversely for symmetric","nonzero witness is required.","In the class of symmetric nonnegative multiplicities, cut size depending only on cardinality at sizes one and two forces constant multiplicity; zero also passes, so a nonzero witness is required.","forced")
+r(T,"The run uses","guarantees no progress.","Completion, acknowledgments, provisioning and lookup are supplied; causal order alone guarantees no progress.","supplied")
+r(T,"The transfer of an integer","accrued on a particular history need not.","The real hopping amplitude and one-dimensional rank order are added, not F19 operations; a history's phase need not survive relabelling.","supplied")
+r(T,"**Added representation.** Take","canonical anticommutators","The CAR fermion representation is an added premise.","supplied")
+r(T,"Operator addition, complex scalars","extra data.","Operator addition, complex scalars, a positive normalized expectation, the prefix and the representation are extra data.","supplied")
+r(T,"**Forward rigidity.**","b_j=\\gamma j(n-j).","Forward rigidity setup: real symmetric zero-diagonal nearest-neighbour matrix with zero end bonds; it commutes with the sea restriction iff the bonds are gamma j(n-j) (hand proof).","result")
+r(T,"**Reverse rigidity.** Suppose","interval sizes. Then","Reverse rigidity: a Toeplitz two-point function compatible with the count generator on unboundedly many sizes is C=dI+alpha(P-I/2) (hand proof).","result")
+r(T,"Both levels must belong","$C=P$.","With positive first bond and vanishing defect n^-1 tr C(1-C), compatibility selects the half-filled sea C=P.","result")
+r(T,"Alternatively maximizing","ground-energy postulate.","Selecting the sea by maximising the real first bond instead is a ground-energy postulate.","supplied")
+r(T,"The source of positivity","absolute physical ruler.","Positivity comes from a supplied CAR implementation plus the selection test; no finite-cell BW vacuum, spacetime or ruler is constructed.","status-or-limit")
+r(M+'CONNECTION.md',"This proof has no assumption","reflection condition.","The all-orders expansion of the occupation log odds at actual eigenvalues with |t|<=A log n is proved by hand from the bond polynomial, sea projection, Fourier endpoints and reflection.","result")
+r(M+'CONNECTION.md',"This is a central, logarithmically","proportional to $n$.","Condition: central logarithmically growing window only; no uniform expansion at t proportional to n.","status-or-limit")
+D=M+'THERMODYNAMICS.md'
+r(D,"**Entropy and modular energy.**","$$","Section header preceding the entropy asymptotics: S is about (log n)/3 for the interval state.","result") if False else None
+r(D,"The constants are $K_{Y_2}=23/420$","by $n^2$.","The full interval state differs from the count Gibbs state in trace distance by order sqrt(log n)/n^2, with constant from K=23/420 (hand proof).","result")
+r(D,"**Retuning the temperature","scalar family.","A scalar temperature recalibration cannot remove the leading error (within that family).","countermodel")
+r(D,"In particular $\\epsilon_n=n^{-1/2}$","full interval.","Attenuation of size n^-1/2 is invisible on every fixed block but perfectly distinguishable on the full interval.","countermodel")
+r(D,"The quasifree hypothesis in this threshold","independent faults.","Two preparations with the same covariance differ: pair information alone cannot certify independent faults.","countermodel")
+r(D,"The first law does not assert","heat engine.","The modular first law does not assert a reservoir or heat engine.","status-or-limit")
+U=M+'CURRENT.md'
+r(U,"Five sites suffice to test","stated below.","Five sites test whether the current is concentrated near zero energy, necessary and sufficient under stated hypotheses.","result") if False else None
+r(U,"Five sites suffice to test","under the hypotheses below.","Under the stated hypotheses, a five-site test is necessary and sufficient for universality of the small-current coefficient at every fixed triple (hand proof).","result")
+r(U,"the ratio is $5/3-2/(3b^2)$.","coefficients differ.","With fixed count weights and equal lengths b the ratio to the v6 small-interval prediction is 5/3-2/(3b^2); even large-size coefficients differ.","correction")
+r(U,"If signs can cancel","is doing work.","Without the positivity premise the five-site slope can pass with no carrier near zero (countermodel).","countermodel")
+r(U,"At $r=0$ the adaptive","every rank count unchanged.","Away from the sea, flipping s reverses the physical current while every real correlation and rank count stays the same.","countermodel")
+r(U,"The CAR realization, state family","from comparisons.","The CAR realization, state family, energy scale and phase readout are inputs, not derived from comparisons.","supplied")
+r(U,"It leaves the subsequent large-length","open.","The large-length limit of L/F after the low-temperature limit is left open.","open")
+G=M+'BUDGET.md'
+r(G,"The rail radius is **not**","invalidate the policy.","The rail radius of the paid-service result is not a covariance contrast; equating them would invalidate the refinement policy.","status-or-limit")
+r(G,"The count record and its optimal size","selection principle.","The count record and optimal size supply neither a gravitational constant nor a vacuum selection principle.","status-or-limit")
+r(M+'HANDOFF.md',"**Next mathematical boundary.**","near exponentially small eigenvalues.","Open: that the adaptive ratio approaches one under joint large-block and low-temperature limits is not proved.","open")
+r(M+'SOURCES.md',"The spectral, inverse and thermodynamic","priority is asserted.","Status: hand proofs; numerics are falsification tests; no external review.","status-or-limit")
+r(M+'Window.lean',"theorem noFlag","B a p.1 ≠ B a (R (R p)).1 := by","Lean: with pairing true, activity reads 0,1,0 over two turns, three turns return, and an existing comparison separates states zero and two (not rerun).","result",lean)
+r(M+'Window.lean',"theorem oneAnchor","∀ j, j ≤ n → u j = v j := by","Lean: two profiles with equal ends, equal first value and equal third-difference syndrome agree everywhere (not rerun).","result",lean)
+r(M+'data/AllOrders.obl',"refute covers(v0,close)","prove covers([v0,a0],close)","Program judgments: the visible bit v0 does not cover readiness to close; v0 with comparison a0 does.","result",prog)
+r(T,"2. For the selected state, on","gives $2\\pi$.","Claim 2: at all actual eigenvalues |t|<=A log n the occupation log odds are pi[t+(t^3-t)/(4n^2)+...]; with boost -J_n/2 this gives 2 pi (hand proof).","result")
+r(T,"3. The **full many-body**","All logarithms are natural.","Claim 3: the full interval state converges in trace distance to the count Gibbs state, at order sqrt(log n)/n^2.","result")
+r(M+'HANDOFF.md',"Both notifications do the same positive turn.","paid reset.","The flag-free protocol replaces the local first/second flag with a final barrier and requires settled addresses, honest incidence delivery and a paid reset; duplicates are detectable on a supplied finite test.","supplied")
+with open('scratch/lw/cards/LN-06.evidence.jsonl','w') as f:
+    for x in R: f.write(json.dumps(x,ensure_ascii=False)+'\n')
+for x in R: print(x['id'],x['line'],x['file'].split('vacuum-continuum/')[1],x['kind'],'|',x['quote'][:70].replace('\n',' '))

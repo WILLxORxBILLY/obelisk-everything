@@ -1,0 +1,92 @@
+import json,re,sys
+base='scratch/lw/files/3a7368773fa88c4d68522d612aef1dadeffc95f2/new/master-unification/'
+D='descent/'; Q='quaternion/'
+R='report of a study'; L='Lean file'; P='program file'
+# (path, start, end, speaker, kind, study, claim)
+S=[
+(D+'CORE.md','**Least-source theorem.**','up to relabelling and redundant read names.',R,'result','descent','Under three chosen demands (minimal even cancellation, no silent position or constant-one read, two disjoint local contacts per component) the admissible banks are two independently even blocks of odd sizes at least five. Status: written proof in the report.'),
+(D+'CORE.md','The last demand means two local contacts','F1 alone supplies none of these existence or continuation demands.',R,'supplied','descent','The demands that select the ten-case bank are chosen; F1 alone supplies none of them.'),
+(D+'CORE.md','Removing the disjoint-contact test allows 3+3','Without minimality, three separate odd blocks and a fourth odd block give a different even cancellation.',R,'countermodel','descent','Dropping any one demand of the least-source theorem admits other banks.'),
+(D+'CORE.md','The result characterizes the minimal source','without deriving their occurrence.',R,'status-or-limit','descent','The theorem does not derive that the required source occurs.'),
+(D+'CORE.md','Local edges cannot supply any mixed actor','and zero fails.',R,'supplied','descent','With local stock in both cells one mixed seed must be supplied to get all actors by positive production; zero fails.'),
+(D+'CORE.md','All these counts remain blind to the final sign.','',R,'status-or-limit','descent','The hot-pair count readings of the split cannot read the final sign.'),
+(D+'CORE.md','No Euclidean calibration, absolute clock','follows from this table.',R,'status-or-limit','descent','The counting table gives no metric, clock or curvature.'),
+(D+'README.md','**The same two five-point cells solve','so much scalar square root of the signed obstruction.',R,'result','descent','x'),
+(D+'README.md','Start from the [historical D1','declared per experiment.',R,'supplied','descent','The relation, case bank, required equality, legal continuations and costs are declared separately for each experiment.'),
+(D+'README.md','The published combined Concordance source fails in this reader.','PortConcordance runs unchanged.',R,'correction','descent','The earlier published combined Concordance program fails in this reader; the replay splits it into four models.'),
+(D+'README.md','This checks the exported propositions.','It gives no general verified compiler or minimality proof.',R,'status-or-limit','descent','The Lean closure checks exported propositions only, not a compiler or minimality; by the report, not rerun.'),
+(D+'CORNER.md','| Every real pure ray, unique even against all density matrices','| **10** | **10** |',R,'result','descent','On the common 16-module with exact signed expectations, repeatable preparations and one signed rotation per extra setting, pure targets need one adaptive or three fixed extra settings; unrestricted density matrices need ten.'),
+(D+'CORNER.md','The choices are constant-size searches','source identity, independent preparation and return of a rotator are separate costs.',R,'supplied','descent','Calibrated chart, exact zero tests, coherent control of the choice, source identity, preparation and return are separate costs.'),
+(D+'CORNER.md','**Original eight.**','This proves depth two without assuming free mixed stock.',R,'result','descent','With only the original eight actors, one adaptive setting needs word length two; length one leaves 4,272 distinct records on 4,320 states.'),
+(D+'SPIN.md','**Theorem.** On the action groupoid','No constant choice of signs per actor works.',R,'result','descent','A single degree-three response exists on the action groupoid, with coefficients conjugated when the local order of the two cells is exchanged; no constant sign per actor works. Status: written proof.'),
+(D+'SPIN.md','Every individual actor fixes some ordered frame','Thus even a fixed sign per generator fails.',R,'forced','descent','The relative orientation sign must depend on the position (ordered frame), not on the actor alone.'),
+(D+'SPIN.md','An ordinary service must distinguish both outcomes','Without a calibrated phase test this last distinction need not be observable.',R,'status-or-limit','descent','The sign distinction is needed only if the minimum root is retained, and needs a calibrated phase test to be observed.'),
+(D+'SPIN.md','Scalar associativity does not imply a physical phase port','or a fermionic spin theory.',R,'status-or-limit','descent','The mixed scalar pentagon gives no physical phase port or coherent conjugation.'),
+(D+'relative/ROOTS.md','**Theorem.** Every root exposes','**12,096 unordered orthogonal splits into two minus-type four-spaces**.',R,'result','descent','For all classes with 2γ=β on the order-512 signed group, every root exposes at least ten singular grades beyond the charged ones, and the ten-point extremizers are the 12,096 splits.'),
+(D+'relative/ROOTS.md','There are two opposite roots over each such support.','Thus there are **24,192 minimum classes**.',R,'result','descent','Each support carries two opposite roots; a chosen quaternion cycle makes the correspondence exact.'),
+(D+'relative/ROOTS.md','There is no globally invariant minimum root.','In fact no root is invariant, since its singular table would be constant on the nonzero cone by transitivity, contrary to the moments and even weight.',R,'forced','descent','No minimum root, and indeed no root, is invariant under the native turns.'),
+(D+'relative/ROOTS.md','None of the tests derives a physical phase port','from permission to compare.',R,'status-or-limit','descent','No phase port or time is derived from permission to compare.'),
+(D+'relative/DECODE.md','**Theorem.** This cohomology group is','even adaptively.',R,'result','descent','On the order-512 group, H3 with Q/Z coefficients is C4 plus C2^83, and 84 exact cohomological requests (85 bits) are optimal to distinguish all classes in the stated menu.'),
+(D+'relative/EXCHANGE.md','**Theorem.** Choose an isometry','The uncorrected formula fails already on four specific inputs.',R,'result','descent','A minimum root extends across the chosen cell exchange exactly when the exchange acts by inversion on the coefficients, with one pair correction.'),
+(D+'relative/EXCHANGE.md','The original real rotations implement','derived for the recipient.',R,'supplied','descent','Reversal of coefficient phases must be stipulated or derived; the rotations do not supply it.'),
+(D+'relative/CARRY.md','**Theorem.** On G(W)','sharing their central sign.',R,'result','descent','With an independently supplied cyclic factor C_n, the degree-five class is nonzero on a subspace exactly when 8 divides n with a quaternion plane, or 4 divides n with a quaternion plus hyperbolic plane.'),
+(D+'relative/CARRY.md','The C₄ carries an independent group coordinate.','or one step of a scheduler.',R,'supplied','descent','The independent cyclic coordinate is supplied and cannot be identified with the central sign or a scheduler step without proof.'),
+(D+'ENTROPY.md','    Av t = 5/9','(1/120) Σₐ (t_{Tₐs}−5/9) = (2/5)(tₛ−5/9).',R,'result','descent','For real unit pure states, averaged uniformly over the 12,096 splits: mean squared radius 5/9, variance (S-5/3)/54, and the 120-actor average contracts the centred value by 2/5.'),
+(D+'ENTROPY.md','The following answer uses complete finite counts','at the level of primitive comparisons.',R,'supplied','descent','The average is an arithmetic mean over finite counts, not a distribution on primitive comparisons.'),
+(D+'ENTROPY.md','This uses rank one.','for which all t and p vanish.',R,'countermodel','descent','The moment identity needs a pure state; the maximally mixed I/16 breaks it.'),
+(D+'STABILITY.md','**Theorem.** On an arbitrary real pure target','optimal uniformly over all pure targets and all single native pulses.',R,'result','descent','With a 36-test panel, one selected mixed pulse and a second panel, the returned squared marginal radius is at most 17/25, sharp; the report also claims a stable inverse under bounded error.'),
+(D+'STABILITY.md','The power of ε is optimal','Repeatable preparations, fixed read signs and trusted control are hypotheses.',R,'supplied','descent','Repeatable preparations, fixed read signs and trusted control are hypotheses of the stability theorem.'),
+(D+'JOINT.md','On **every** initial marker the output is','The same twelve keys thus attain the joint minimum.',R,'result','descent','A fixed list of twelve charged keys both determines the signed frame (optimal) and writes q(x) on a four-state dirty marker.'),
+(D+'JOINT.md','**r+⌈log₂(n+1)⌉ bits** are necessary.','',R,'result','descent','With no trusted reread and a linear log, r+ceil(log2(n+1)) bits are necessary; for this writer the minima are 12, 5, 4 bits for zero, one, two rereads.'),
+(D+'JOINT.md','A consistent copied answer on the update and log','and a fault outside the trusted hardware are supplied.',R,'supplied','descent','Consistent copied answers, trusted correction, stable specimen and address selection are supplied.'),
+(D+'source/README.md','**Theorem.** Under these rules the exact costs are','| 8 | **11** | 10 |',R,'result','descent/source','For a charged-only, non-branching, dirty four-state marker program writing q(x), exact costs are: dimension 4, plus 6, minus 7; dimension 8, plus 11, minus 10. Includes a finite exhaustion.'),
+(D+'source/UNIFORM.md','**Theorem.** In rank r=4k>0','The finite proof excludes r+2 for this second sign at ranks 4 and 8.',R,'result','descent/source','In rank 4k one sign costs exactly r+2 instructions; the other r+2 or r+3, with r+2 excluded only at ranks 4 and 8.'),
+(D+'source/SOURCE.md','**Closed test.** Compare the two chronological words','no single-path conjugation protocol gives it.',R,'result','descent/source','Two coherent orders a a b b c c and a a c c b b, with c=a+b and a,b overlapping, give opposite scalars, so a path interference reads the relative sign independent of data and of constant per-actor phases.'),
+(D+'source/SOURCE.md','If a detached unit can implement the same controlled map','requires a source-bound coupling and trustworthy path control.',R,'countermodel','descent/source','A detached unit, or a device applying a minus sign to one arm, reproduces the signal; source identity is not certified by the terminal statistics.'),
+(D+'source/SOURCE.md','No clock rate, eventual event','is inferred from bare comparison.',R,'status-or-limit','descent/source','Progress (an eventual event), preparation and source identity are not inferred from bare comparison.'),
+(D+'intake/README.md','| Signed, charged readers | 12 |','| 4 2 211 178 53 136 17 148 232 218 64 8 |',R,'result','descent/intake','Signed recovery with two known erasures needs twelve charged rows; grade recovery needs eleven charged or ten arbitrary rows.'),
+(D+'intake/README.md','Neither the source cases nor the convention q','from bare otherness.',R,'supplied','descent/intake','The ten source cases and the half-weight charge convention are supplied.'),
+(D+'PORTS.md','One fixed projective calibration cannot respect all native turns.','at most ten permutations.',R,'countermodel','descent','One fixed projective chart cannot respect all native turns.'),
+(D+'PORTS.md','On a fixed ready environment, correct pure outputs','is correct.',R,'result','descent','Correct outputs on all eight basis starts plus the equal superposition force correctness on every coherent input; a surviving copy of a variable hit passes the basis tests only.'),
+(D+'PORTS.md','A real mixer, coherent routing','are distinct dependencies.',R,'supplied','descent','Universality needs a supplied real mixer, coherent routing, preparation, return and occurrence.'),
+(D+'Recovery.lean','theorem needsAll','∀ x y, log x = log y → x = y := by',L,'result','descent','Lean statement: if the fault responses separate inputs and a decoder is always correct from a linearly shifted log, the log is injective. Lean file present, not rerun.'),
+(D+'source/Evidence.lean','theorem singleton','∀ x, T (U (M x)) = T (M x) := by',L,'result','descent/source','Lean statement of the singleton collision lemma used for the lower bound. Not rerun.'),
+(D+'intake/PEERS.md','These are selective primary-source readings.','nor establishes external priority.',R,'status-or-limit','descent/intake','The peer ledger is a selective reading and does not rerun peer proofs.'),
+(Q+'FRAME.md','**Exact stabilizer criterion.**','to decide any proposed orbit.',R,'result','quaternion','Added: for the untwisted scalar class the quaternion-plane obstruction is also sufficient to decide any proposed orbit.'),
+(Q+'MACHINE.md','For two live operands its 1,912-turn recorder','For a fixed actor the meter uses the shorter single-comparison word.',R,'correction','quaternion','Changed text restricts the earlier recorder count to two live operands.'),
+(Q+'MACHINE.md','For a quantum encoding with unital completely positive pullback','the same lower bound follows directly.',R,'result','quaternion','Added: a unital completely positive encoding with exact sharp test lifts also needs 240 dimensions in the negative sector.'),
+(Q+'README.md','**One apparatus can retain all 120 grade turns','Identifying their lifts fails even with arbitrarily many fixed binary tags in the stated transvection model.',R,'result','quaternion','One apparatus keeps turns and data only if controller, reference and rotations keep their own composition laws; identifying lifts fails in the stated transvection model.'),
+(Q+'README.md','This is a conditional minimum under sharp position','arbitrary-input assumptions.',R,'status-or-limit','quaternion','The 512 by 16 joint minimum is conditional on sharp position, transport and arbitrary input.'),
+(Q+'README.md','This uses the ordered signed extension.','from otherness alone.',R,'supplied','quaternion','The signed extension is used; no field, probabilities or refinement is derived from otherness.'),
+(Q+'FORWARD.md','**Theorem.** A specified joint command takes exactly','Five settings suffice, each with three commands on each side of the cut.',R,'result','quaternion','With positive rotations only, exact identity including phase, exact panels and repeated preparations, undoing a command takes five and complete tomography takes 30 pulses, both sharp.'),
+(Q+'FORWARD.md','This bit is computed from known actor names','does not choose a physical sign.',R,'supplied','quaternion','The order sign comes from a chosen multiplication convention, not from the comparison bank.'),
+(Q+'OBLIGATIONS.md','**Theorem.** Offer nonzero internal orientations','The minimum roster is exactly **seven**, even if each t must be an actually produced charged actor.',R,'result','quaternion','Covering all 1,120 quaternion planes by internal orientations needs exactly seven separate experiments.'),
+(Q+'OBLIGATIONS.md','These are separate experiments.','for a single antiunitary action.',R,'status-or-limit','quaternion','The seven orientations do not combine into one class for one antiunitary action.'),
+(Q+'closing/README.md','**Theorem.** For each of the 100 squares','the minimum is two shared settings with four turns in total.',R,'result','quaternion','Each of 100 magic-square grids needs exactly two shared settings of four turns total.'),
+(Q+'closing/README.md','The Turok and observer releases add','for the next commanded setting.',R,'open','quaternion','No autonomous condition for the next commanded setting is given: occurrence of the next act stays open.'),
+(Q+'Shared.lean','theorem sixReturn {X : Type}','let undo := fun x => c (c (b (b (a x))))',L,'result','quaternion','Lean statement: if the six-step composite is identity and a is onto, the five-step word is a two-sided inverse. Not rerun.'),
+('reference/CROSSED.md','**Theorem.** Two invariant measurement layouts','the chart variance and the stabilizer Rényi-2 entropy.',R,'result','reference','For a repeated joint preparation of n>=3 odd terminals with an unknown common phase per terminal, two layouts of two and four copies give absolute cold coefficients and unordered hot pairs; input Omega_n(P), P real pure.'),
+('reference/CROSSED.md','Four is the smallest possible maximum number','A bare output admits no such finite bound.',R,'result','reference','Four is the least number of jointly compared preparations for these tasks; a bare output has no finite bound.'),
+('reference/CROSSED.md','The limitation matters.','This is a real loss of oriented information.',R,'countermodel','reference','A common quarter-turn about h in every share swaps the two hot entries and leaves the record unchanged: oriented information is lost.'),
+('reference/CROSSED.md','The theorem needs neither an external phase direction','by allowed operations.',R,'supplied','reference','The neutral exchange interface is needed and preparation of the input is not claimed.'),
+('reference/CROSSED.md','Permitting a fresh unknown angle on each repetition','would destroy the comparison used below.',R,'supplied','reference','The unknown phase must be the same on every repetition; copies are independent.'),
+]
+recs=[]
+for i,(path,a,b,sp,kind,study,claim) in enumerate(S):
+    t=open(base+path,encoding='utf-8').read()
+    if path==D+'README.md' and claim=='x':
+        a='**The same two five-point cells solve'; b='scalar square root of the signed obstruction.'
+        claim='The same two five-point cells solve two different minimisations: least even comparison circuit with two disjoint contacts, and least singular disclosure of a scalar square root of the signed obstruction.'
+    n=t.count(a)
+    if n<1: print('NOSTART',path,a); continue
+    s=t.index(a)
+    if b:
+        e=t.find(b,s)
+        if e<0: print('NOEND',path,b); continue
+        q=t[s:e+len(b)]
+    else: q=a
+    if len(q)>900: print('LONG',path,a,len(q))
+    recs.append(dict(id='LN-23-%03d'%(len(recs)+1),quote=q,file='later/3a7368773f/new/master-unification/'+path,line=t[:s].count('\n')+1,date='not stated in the file',speaker=sp,claim=claim,study=study,kind=kind))
+open('scratch/lw/cards/LN-23.evidence.jsonl','w').write(''.join(json.dumps(r,ensure_ascii=False)+'\n' for r in recs))
+print(len(recs))
+for r in recs: print(r['id'],r['study'],r['file'].split('/')[-1],r['quote'][:50].replace('\n',' '))
