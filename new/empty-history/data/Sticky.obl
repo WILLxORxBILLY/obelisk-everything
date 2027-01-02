@@ -1,0 +1,11 @@
+model Sticky { case 4 }
+read prior = [0,0,1,1]
+read hit = [0,1,0,1]
+read seen = [0,1,1,1]
+read gate = other(other(prior,hit),change(prior,hit))
+read zero = [0,0,0,0]
+prove derive([prior,hit],seen)
+prove force(zero,0,other(gate,seen),0)
+refute covers([seen,hit],prior)
+refute covers([hit],seen)
+refute covers([prior],seen)
