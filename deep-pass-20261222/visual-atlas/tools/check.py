@@ -2,14 +2,15 @@
 pre-installed Chromium for the page checks. Writes CHECKS.log and data/checks.js, and exits 1 if anything fails.
 usage: python3 tools/check.py [--no-pages] [--labels-read]
 Some checks need more than the repository: ATLAS_LANES_GIT, a read-only clone that holds the lanes' branches. Without it they are listed as not run."""
-import datetime, hashlib, io, itertools, json, math, os, random, re, shutil, struct, subprocess, sys, tempfile, zipfile
+import datetime, hashlib, io, itertools, json, math, multiprocessing, os, random, re, shutil, struct, subprocess, sys, tempfile, zipfile
 from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
 from fractions import Fraction
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
 import palette
 
-LINES, FAILS, N, LEFT = [], [], [0], []
+LINES, FAILS, N, LEFT, QUIET = [], [], [0], [], []
 READS, NOW = {}, []
 
 
@@ -32,9 +33,36 @@ def part(f, *a):
     return r
 
 
+def alone(name):
+    """one part in a process of its own"""
+    del LINES[:], FAILS[:], LEFT[:]
+    N[0] = 0
+    READS.clear()
+    QUIET.append(1)
+    part(globals()[name])
+    return LINES[:], FAILS[:], LEFT[:], N[0], dict(READS)
+
+
+def together(names, first=('gaussian_checks', 'results_checks', 'lanes_checks', 'corrections_checks')):
+    """the parts do not depend on each other. So they run side by side, the longest first, and the log keeps their order. A part that breaks stops the check"""
+    if os.environ.get('ATLAS_ONLY') is not None:                # a planted fault: only few parts run, and four faults already run side by side
+        return [part(globals()[n]) for n in names]
+    with ProcessPoolExecutor(os.cpu_count(), mp_context=multiprocessing.get_context('fork')) as ex:
+        runs = {n: ex.submit(alone, n) for n in sorted(names, key=lambda n: first.index(n) if n in first else 99)}
+        for n in names:
+            lines, fails, left, count, reads = runs[n].result()
+            for l in lines:
+                say(l)
+            FAILS.extend(fails)
+            LEFT.extend(left)
+            N[0] += count
+            READS.update(reads)
+
+
 def say(t=''):
     LINES.append(t)
-    print(t, flush=True)
+    if not QUIET:
+        print(t, flush=True)
 
 
 def ok(name, cond, detail=''):
@@ -42,6 +70,8 @@ def ok(name, cond, detail=''):
     if not cond:
         FAILS.append(name)
     say('  %s %s%s' % ('pass' if cond else 'FAIL', name, (': ' + str(detail)) if detail != '' else ''))
+    if not cond and os.environ.get('ATLAS_EXPECT') and os.environ['ATLAS_EXPECT'] in LINES[-1]:
+        os._exit(1)                                             # a planted fault has been noticed by the check that must notice it: no need to go on
 
 
 def skip(name, why):
@@ -2196,7 +2226,7 @@ def verdict_checks():
     is_ = lambda r: {i for i in got if N[i]['status'] == r}
     same('verdict: one half ball for each countermodel, one ball for each derived claim, eight corners for each premise', [tags(lambda g: g['kind'] == 'half'), tags(lambda g: g['kind'] == 'ball' and g['mat'] == 'derived'), tags(lambda g: g['kind'] == 'ball' and g['mat'] == 'supplied')], [Counter(is_('countermodel')), Counter(is_('derived')), Counter({i: 8 for i in is_('supplied')})])
     bare = {i for i in got if N[i]['status'] != 'supplied' and not under(i)}
-    same('verdict: a break line under exactly the claims for which the graph draws no support', set(tags(lambda g: g['name'] == 'no support is drawn')), bare)
+    same('verdict: a break line under exactly the claims for which the graph draws no support', sorted(set(tags(lambda g: g['name'] == 'no support is drawn'))), sorted(bare))
     ring = lambda w: set(tags(lambda g: g['name'] == 'rechecked by the deep pass: ' + w))
     same('verdict: a whole ring and half a ring', [ring('all of it'), ring('a part')], [{i for i in got if N[i]['recheck'] == k} for k in ('full', 'part')])
     slabs = [(d[0], d[3]) for g in G if g['kind'] == 'slab' for d in g['data']]
@@ -2514,14 +2544,12 @@ def main():
     st = subprocess.Popen([sys.executable, '-I', os.path.join(HERE, 'selftest.py')], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True) if full else None
     if os.environ.get('ATLAS_READS'):
         sys.addaudithook(watch)
-    dag = part(data_checks)
-    for f in (headline_checks, encoding_checks, algebra_checks, twins_checks, shares_checks, join_checks, ledger_checks, worlds_checks, verdict_checks, problems_checks, tone_checks, places_checks, lanes_checks, results_checks, gaussian_checks, figure3_check, figure4_check, papers_checks, insulator_checks, islands_checks,
-              corrections_checks, pictures_check, print_check, words_check):
-        part(f)
+    together(('data_checks', 'headline_checks', 'encoding_checks', 'algebra_checks', 'twins_checks', 'shares_checks', 'join_checks', 'ledger_checks', 'worlds_checks', 'verdict_checks', 'problems_checks', 'tone_checks',
+              'places_checks', 'lanes_checks', 'results_checks', 'gaussian_checks', 'figure3_check', 'figure4_check', 'papers_checks', 'insulator_checks', 'islands_checks', 'corrections_checks', 'pictures_check', 'print_check', 'words_check'))
     if '--quick' not in sys.argv:
         manifest_check()
     if full:
-        page_checks(dag)
+        page_checks(jload(os.path.join(AUDIT, 'dag.json')))
     part(privacy)
     if os.environ.get('ATLAS_READS'):
         with open(os.environ['ATLAS_READS'], 'w', encoding='utf8') as f:

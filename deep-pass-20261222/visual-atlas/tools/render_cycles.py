@@ -1,5 +1,8 @@
 """Path-traced stills of the algebra models, from models/*.glb. Needs the bpy module (Blender 5.3) in an environment of its own.
 usage: python tools/render_cycles.py OUT_DIR NAME light|dark [samples] [width]      writes OUT_DIR/NAME-light.webp or NAME-dark.webp
+       python tools/render_cycles.py OUT_DIR NAME light turn SAMPLES WIDTH FRAMES FROM EL [STEP OF]   the frames of a film: the object stands on a
+turntable and turns from FROM degrees to the view of the still picture, the camera rises from EL degrees. Writes OUT_DIR/NAME-0000.png and so on, and leaves
+out the frames that are there. STEP OF: only each OF-th frame, from STEP on, so that several runs can share the work. tools/film.py joins them.
 For the home page: OUT_DIR is stills, NAME is 'algebra' (all eight on one table), 56 samples, 1680 wide; about two minutes each on four cores.
 NAME can also be one exhibit, 'families', the five families of meanings, 'insulator', the insulator cut in three, 'twin-o1' to 'twin-o4', the twin boxes from behind, or 'verdict', the slab on its countermodels. Every lamp, the sky and the backdrop are pure
 greys, so the only colours in a picture are those of the roles: in the algebra and the families the amber of supplied premises. The dark picture of the verdict has the
@@ -10,6 +13,9 @@ import bpy
 from mathutils import Vector
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT, NAME, THEME = sys.argv[1:4]
+TURN_TABLE = len(sys.argv) > 4 and sys.argv[4] == 'turn'
+if TURN_TABLE:
+    del sys.argv[4]
 SAMPLES, WIDTH = int(sys.argv[4]) if len(sys.argv) > 4 else 64, int(sys.argv[5]) if len(sys.argv) > 5 else 1400
 DARK = THEME == 'dark'
 # direction the camera looks from (azimuth, elevation in degrees), lens in mm, aspect, tightness
@@ -130,6 +136,37 @@ S.render.use_stamp = False                                    # no host name or 
 for k in ('date', 'time', 'render_time', 'filename', 'hostname', 'scene', 'camera', 'frame', 'memory'):
     if hasattr(S.render, 'use_stamp_' + k):
         setattr(S.render, 'use_stamp_' + k, False)
+if TURN_TABLE:                                                # a film: only the table turns, and the eye rises. Nothing in the object moves, and light, floor and wall stay
+    FRAMES, FROM, LOW = int(sys.argv[6]), float(sys.argv[7]), float(sys.argv[8])
+    step, of = (int(sys.argv[9]), int(sys.argv[10])) if len(sys.argv) > 10 else (0, 1)
+    plate = bpy.data.objects.new('turntable', None)
+    plate.location = (c.x, c.y, 0)
+    S.collection.objects.link(plate)
+    S.view_layers[0].update()
+    for o in [o for o in S.objects if o.parent is None and o.type in ('MESH', 'EMPTY') and o.name not in ('backdrop', 'turntable')]:
+        o.parent, o.matrix_parent_inverse = plate, plate.matrix_world.inverted()
+    reach = max(math.hypot(p.x - c.x, p.y - c.y) for p in pts)       # the circle that the object sweeps: one distance for the whole film
+    cam.lens, cam.shift_y = lens, -.045                              # room for the words below
+    S.render.resolution_x, S.render.resolution_y = WIDTH, round(WIDTH * 9 / 16)
+    S.render.use_persistent_data = True
+    S.render.image_settings.file_format, S.render.image_settings.compression = 'PNG', 40
+    S.cycles.adaptive_threshold, S.cycles.max_bounces, S.cycles.diffuse_bounces = .05, 5, 3
+    far = reach / (18 / lens) * 1.13
+    for k in range(step, FRAMES, of):
+        path = os.path.join(OUT, '%s-%04d.png' % (NAME, k))
+        if os.path.exists(path):
+            continue
+        s = k / (FRAMES - 1)
+        s = s * s * s * (s * (6 * s - 15) + 10)                      # starts and stops softly
+        plate.rotation_euler = (0, 0, math.radians(FROM * (1 - s)))
+        e = math.radians(LOW + (el - LOW) * s + 9 * math.sin(math.pi * s) ** 2)
+        look = Vector((math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e)))
+        C.rotation_euler, C.location = look.to_track_quat('Z', 'Y').to_euler(), Vector((c.x, c.y, lo.z + (hi.z - lo.z) * .46)) + look * far
+        S.render.filepath = path + '.part.png'
+        bpy.ops.render.render(write_still=True)
+        os.replace(path + '.part.png', path)
+    print('turned', NAME, FRAMES)
+    sys.exit()
 S.render.filepath = os.path.join(OUT, '%s-%s.webp' % (NAME, THEME))
 bpy.ops.render.render(write_still=True)
 import json

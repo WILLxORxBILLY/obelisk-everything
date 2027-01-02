@@ -1,6 +1,6 @@
 """Does tools/check.py notice damage? Copies the atlas data, plants one fault at a time, runs the check on the copy and expects a failure
 that names the fault. The undamaged copy runs all parts of the check, and writes down which files each part reads. For a planted fault only the parts run that
-read a changed file, because the others cannot give another result. Own code, standard library. Exits 1 if any fault goes unnoticed."""
+read a changed file, because the others cannot give another result, and the run ends when the check that must notice the fault has failed. Own code, standard library. Exits 1 if any fault goes unnoticed."""
 import json, os, random, re, shutil, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -201,6 +201,7 @@ def run(f):
                 damage(d)
             except Exception as e:                                  # the place where the fault was planted is gone: the list of faults needs care
                 return False, name, 'it could not be planted (%s: %s)' % (type(e).__name__, e)
+            env['ATLAS_EXPECT'] = expect                            # the run may end as soon as the check that must notice this fault has failed
             diff = changed(d)
             if diff is not None:
                 env['ATLAS_ONLY'] = ','.join(p for p, r in READS.items() if diff & set(r))
