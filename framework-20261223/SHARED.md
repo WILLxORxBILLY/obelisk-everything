@@ -351,3 +351,16 @@ Full text: `closure/four/README.md`; page `closure/four/atlas.html`; plate 20; r
 - **Not new in its parts:** chance ways and the number four are old; Brandenberger and Vafa (1989) argued so for strings.
 - **Correction to run 87:** "no place has a position" is more than no names (run 89, after the Lincoln session: names_free_but_moves). It is a supplied demand. Counts and proofs are not touched.
 - **Next:** is the start made of links or of places?
+
+## The start is not made of links (Jan 2, Ellis session, run 90; hard problem 3)
+
+Full text: `closure/start/README.md`; page `closure/start/atlas.html`; plate 21; replay `closure/start/replay.sh`.
+- **Two kinds of start, and no third:** every thing is a link with two ends, or something joins three sides (is other to three things that are silent to each other and told apart). All linked nets of up to 8 items, none is both or neither (`kinds.log`); in general Brown and Humphries 1986, not read.
+- **Links never join three sides,** nor does any start that compares like links (`Start.two_sides`, `always_links`, `like_links`, `never_three`).
+- **A start that treats all pairs alike is made of links** (`all_or_none`, `pairs_alike`, `star`, `nothing_singled_out`; sharpened by the framework session: that all things are alike is not enough, a closed grid of places has that and joins three sides): all things other to each other, as links from one point.
+- **Nature joins three sides:** the test with three photons (runs 23 and 32). So its start is not made of links, and it does not treat all pairs alike. Rests on what run 32 rests on.
+- **The least exception:** one thing that is silent to two others, from six items on (`kinds.log`, G17).
+- **A start of places** in two or more directions joins three sides at each place (`places_join_three`).
+- **Run 89's squeeze from above is withdrawn for our world:** one branch in a thousand start things, and pasts meet in four directions of space (14 % to 64 %) and in five (2 % to 32 %) (`mix.log`).
+- **What is left of four:** the least number of directions in which lengths tell something of their own. By the grounding rule no more is taken. Not the only number that could be.
+- **Next:** what makes the first pair silent?

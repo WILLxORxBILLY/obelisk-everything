@@ -12,6 +12,8 @@ Until now the number of directions was put in with the start. I ask what it must
 
 ## The answer
 
+> **Run 90 (`../start/README.md`) takes the upper side down.** The start of our world is not made of links: the test with three photons needs a thing that joins three sides, and no link does (runs 23 and 32, which I had missed here). One branch in a thousand start things is enough to let pasts meet in four directions of space. The proofs and counts below stand. What they rest on, a start of links, does not.
+
 **Four is squeezed from two sides. The lower side holds. The upper side holds for one of the two kinds of start, and fails for the other.**
 
 | Directions in all (one is the order of making) | Do lengths have something of their own to tell? | Do two pasts meet, at each size? (start of links) |
