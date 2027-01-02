@@ -18,14 +18,14 @@ details,footer{font-size:.87em;color:#486173;margin:20px 0}summary{font-weight:b
 <main>
 <small>OBELISK &nbsp; / &nbsp; TRACK T &nbsp; / &nbsp; g = 0</small>
 <h1>How soon can the bins see it?</h1>
-<p>All odd-ring grids are observable in the passive model. At every prime size the last direction appears at order n + 2. Across all sizes the required order divided by n tends to one. Explore what the proof guarantees, how binary arithmetic loses information, and how higher precision recovers the last directions on selected composite grids.</p>
+<p>All odd-ring grids are observable in the passive model. At odd prime powers, odd semiprimes and three times a power of a prime above three, the last order is n + 2. The number of directions arriving then can still be unresolved. Across all sizes the required order divided by n tends to one. Explore what the proof guarantees, how binary arithmetic loses information, and how higher precision recovers the last directions on selected composite grids.</p>
 <section>
 <article>
 <small>01 &nbsp; / &nbsp; CUMULATIVE RANK</small>
 <h2>What is known at each order?</h2>
 <label for="rings">Ring count <output id="nr"></output></label>
 <input id="rings" type="range" min="3" max="129" value="9">
-<div><button data-n="9">9</button><button data-n="11">11</button><button data-n="15">15</button><button data-n="31">31</button><button data-n="64">64</button><button data-n="105">105</button></div>
+<div><button data-n="9">9</button><button data-n="11">11</button><button data-n="15">15</button><button data-n="31">31</button><button data-n="57">57</button><button data-n="64">64</button><button data-n="105">105</button></div>
 <svg id="plot" viewBox="0 0 450 218" role="img" aria-label="Rank envelope from the passive theorems"></svg>
 <div class="key"><span style="color:#007469">Proved lower bound</span><span style="color:#b14a20">Conservation ceiling</span></div>
 <label for="order">Derivative order <output id="ko"></output></label><input id="order" type="range" min="0" max="11" value="10">
@@ -123,6 +123,30 @@ details,footer{font-size:.87em;color:#486173;margin:20px 0}summary{font-weight:b
 <div class="summary" id="count25" aria-live="polite"></div>
 <p>Column headings give order / bin. The count includes every bin. The historical interpreter verifies the comparison table. Exact rational readings may differ earlier.</p>
 </article>
+<article>
+<small>11 &nbsp; / &nbsp; RESIDUAL MATRIX</small>
+<h2>Which column closes the gap?</h2>
+<p>Teal columns come from fast corrections. The rust column is the remaining slow direction. Compare 25 and 27 at one bit, then increase the precision at 33.</p>
+<label>Ring count <select id="resN"></select></label>
+<label for="resBits">Residual precision <output id="resMod"></output></label>
+<input type="range" id="resBits" min="1" max="5" value="1">
+<svg id="matrix" viewBox="0 0 430 190" role="img" aria-label="Normalized residual entries"></svg>
+<div class="summary" id="pivots" aria-live="polite"></div>
+<p>Smith pivots count independent directions detected by the chosen precision. Entries depend on the proof coordinates. These bits measure divisibility, separate from physical noise.</p>
+</article>
+<article>
+<small>12 &nbsp; / &nbsp; NATIVE TEST AT n = 27</small>
+<h2>One bit per derivative</h2>
+<p>Each bit adds one of three prepared density differences. After subtracting the baseline, bin 1 reads the bits in order. The reflected bin 25 stays silent.</p>
+<label>Reduce modulo <select id="pulseMod"><option>2048</option><option selected>4096</option></select></label>
+<label for="pulseWord">Preparation <output id="word27"></output></label>
+<input type="range" id="pulseWord" min="0" max="7" value="5">
+<label for="pulseK">Last order <output id="pulseStop"></output></label>
+<input type="range" id="pulseK" min="0" max="29" value="2">
+<svg id="pulsePlot" viewBox="0 0 430 144" role="img" aria-label="Values in all 27 bins at orders zero, one and two"></svg>
+<div class="summary" id="pulseRead" aria-live="polite"></div>
+<p>Teal means 2048 and gray means zero. Blank rows are unavailable. Later differences vanish through order 29 at both moduli. The computation uses the unchanged passive links.</p>
+</article>
 </section>
 <footer>All calculations local · exact counts, no floating-point rank threshold · arena generator units · no change to the sensor or transport</footer>
 </main>
@@ -131,6 +155,37 @@ const rows=/*DATA*/, $=id=>document.getElementById(id), green='#00786f', rust='#
 let d,selected=0;
 const columns=/*PRIME*/, word11=Array.from('10101101001',Number);
 const label=(x,y,t,a='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'">'+t+'</text>';
+const residuals=/*RESIDUALS*/,pulse=/*PULSE*/;
+function residual(){
+ const r=residuals.find(t=>t.n===+$('resN').value);
+ $('resBits').max=Math.log2(r.modulus);
+ const b=+$('resBits').value,m=2**b,a=r.eta,k=r.smith.filter(v=>v<b).length;
+ $('resMod').value=b+' bit'+(b>1?'s':'')+' · mod '+m;
+ const w=385/(a+1),X=j=>25+w*j,Y=i=>30+37*i+(4-a)*16;
+ let h=label(25+w*a/2,19,'Fast')+label(X(a)+w/2,19,'Slow');
+ r.matrix.forEach((row,i)=>row.forEach((v,j)=>{
+  const u=v%m,c=j===a?rust:green;
+  h+='<rect x="'+X(j)+'" y="'+Y(i)+'" rx="3" width="'+(w-4)+'" height="33" fill="'+(u?c:'#edf1f3')+'"/><text x="'+(X(j)+w/2-2)+'" y="'+(Y(i)+22)+'" text-anchor="middle" style="font-weight:bold;fill:'+(u?'white':c)+'">'+u+'</text>';
+ }));
+ $('matrix').innerHTML=h;
+ $('pivots').textContent=k+' of '+a+' pivots · order '+(r.n+1)+(k===a?' has rank '+(r.n*(r.n+1)-1)+' and a one-dimensional kernel.':' has kernel dimension between 1 and '+(a+1-k)+'.');
+}
+$('resN').innerHTML=residuals.map(r=>'<option>'+r.n+'</option>').join('');
+$('resN').value=243;$('resN').onchange=()=>{$('resBits').value=1;residual()};$('resBits').oninput=residual;residual();
+function pulseTest(){
+ const k=+$('pulseK').value,m=+$('pulseMod').value,t=+$('pulseWord').value;
+ $('word27').value=t.toString(2).padStart(3,'0');$('pulseStop').value=k;
+ const val=pulse.selected[t].map((v,i)=>i>k?'·':v%m);
+ let h=[0,1,6,7,24,25,26].map(i=>label(40+i*14.6,16,i)).join('');
+ for(let j=0;j<3;j++){
+  h+=label(15,46+32*j,j);
+  if(j<=k)for(let i=0;i<27;i++)h+='<rect x="'+(34+i*14.6)+'" y="'+(26+32*j)+'" width="12.5" height="28" fill="'+(val[j]&&pulse.support.includes(i)?green:'#e0e8ec')+'"><title>Bin '+i+' · '+(pulse.support.includes(i)?val[j]:0)+'</title></rect>';
+ }
+ $('pulsePlot').innerHTML=h+label(219,140,'Sensor bin');
+ const left=m===2048?8:2**Math.max(0,2-k);
+ $('pulseRead').textContent='Bin 1   /   '+val.join('   ·   ')+'   /   '+left+' possible preparation'+(left===1?'':'s');
+}
+$('pulseK').max=pulse.through;$('pulseK').oninput=pulseTest;$('pulseWord').oninput=pulseTest;$('pulseMod').onchange=pulseTest;pulseTest();
 const carries=/*CARRIES*/, prep25=/*PREP25*/;
 function lift(){
  const r=carries.find(r=>r.n===+$('carryN').value),N=r.n*(r.n+1);
@@ -185,7 +240,7 @@ function split(){
 $('primeN').innerHTML=rows.filter(r=>r.prime).map(r=>'<option>'+r.n+'</option>').join('');$('primeN').value=11;$('primeN').onchange=split;split();
 function bounds(k){
  const {n,N,prefix,latest,deficit}=d,top=Math.min(N,n+k*(n-1));
- const lower=Math.max(N-latest+k,n+Math.min(k,prefix)*(n-1)+Math.max(0,k-prefix),
+ const lower=Math.max(N-(latest-k)*(n-1),n+Math.min(k,prefix)*(n-1)+Math.max(0,k-prefix),
    N-d.terminal+(k>=n+1?k-n-1:(k-n-1)*(n-1)),
    n*n-deficit+(k>=n?k-n:(k-n)*(n-1)));
  return [n===9?top:Math.min(top,lower),top];

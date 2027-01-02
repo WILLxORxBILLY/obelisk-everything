@@ -53,8 +53,13 @@ digits=json.loads((D/'reveal_data.json').read_text())
 digits.pop('directions')
 carries=json.loads((D/'carry.json').read_text())
 prep=json.loads((D/'lastbits_data.json').read_text())
+residuals=[r for r in json.loads((D/'residual.json').read_text()) if r['eta']]
+deep=json.loads((D/'deep.json').read_text())
+pulse=json.loads((D/'pulse_data.json').read_text())
 (D/'atlas.html').write_text((D/'template.html').read_text().replace('/*DATA*/',json.dumps(data)).replace('/*SIGNALS*/',json.dumps(digits))
     .replace('/*CARRIES*/',json.dumps([r for r in carries if not data[r['n']-3]['prime']]))
+    .replace('/*RESIDUALS*/',json.dumps(residuals+[deep]))
+    .replace('/*PULSE*/',json.dumps({k:pulse[k] for k in ('support','through','selected')}))
     .replace('/*PREP25*/',json.dumps({k:prep[k] for k in ('selected','nonzero')}))
     .replace('/*PRIME*/',json.dumps(json.loads((D/'prime_data.json').read_text())['selected'])))
 
@@ -133,3 +138,27 @@ b.legend(loc='upper right')
 fig.text(.045,.088,'A    Positive fast deficiency leaves rational rank undecided.     B    Each curve stops at one surviving direction, proving the rational line.',fontsize=9.5,color=gray)
 fig.text(.045,.049,'The two panels use different lattices. Precision here refers to exact divisibility by powers of two. Real noise requires a separate analysis.',fontsize=9.5,color=gray)
 for ext in ('png','pdf'):fig.savefig(D/('composites.'+ext),dpi=185)
+
+fig,(a,b)=plt.subplots(1,2,figsize=(12.4,5.8),gridspec_kw={'width_ratios':[1,1.3]})
+fig.subplots_adjust(left=.065,right=.955,bottom=.26,top=.69,wspace=.28)
+fig.text(.05,.924,'TRACK T    /    PASSIVE ODD RINGS     •     g = 0',weight='bold',color=teal)
+fig.text(.05,.802,'How the last columns become visible',weight='bold',fontsize=25)
+a.set_title('A    Four independent rows at 243 rings',loc='left',pad=18)
+a.set(xlim=(-.5,4.5),ylim=(3.5,-.5),yticks=[],xticks=range(5),xticklabels=['Fast 1','Fast 2','Fast 3','Fast 4','Slow'])
+for i,row in enumerate(deep['matrix']):
+    for j,v in enumerate(row):
+        c=teal if j<4 else red
+        a.add_patch(plt.Rectangle((j-.47,i-.46),.94,.92,color=c if v%2 else '#e6edef'))
+        a.text(j,i,str(v%2),color='white' if v%2 else gray,ha='center',va='center',weight='bold',fontsize=15)
+b.set_title('B    Three prepared differences at 27 rings',loc='left',pad=18)
+b.set(xlim=(-.5,26.5),ylim=(2.5,-.5),yticks=[0,1,2],ylabel='Derivative order',xticks=[0,1,6,7,12,18,24,25,26],xlabel='Pooled sensor bin')
+for i,val in enumerate(pulse['selected'][7]):
+    for j in range(27):
+        c=teal if j in pulse['support'] and val else '#e6edef'
+        b.add_patch(plt.Rectangle((j-.45,i-.47),.9,.94,color=c))
+for ax in (a,b):
+    for side in ('left','bottom'):ax.spines[side].set_visible(False)
+    ax.tick_params(length=0,pad=7)
+fig.text(.05,.103,'A    Normalized residual modulo two. The first four columns give a unit minor, certifying rank 59,291 of 59,292 through order 244.',fontsize=10,color=gray)
+fig.text(.05,.057,'B    Preparation 111. Teal shows 2048 modulo 4096. All later rows through order 29 vanish. These are arithmetic tests in different coordinates.',fontsize=10,color=gray)
+for ext in ('png','pdf'):fig.savefig(D/('residual.'+ext),dpi=185)

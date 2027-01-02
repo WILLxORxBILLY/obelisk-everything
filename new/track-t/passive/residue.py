@@ -7,6 +7,8 @@ from arena import exact,H,s
 from repair import params
 from prefix import prefix as proven
 known={r['n'] for r in json.loads((here/'carry.json').read_text())}
+for r in json.loads((here/'residual.json').read_text()):
+    if len(r.get('smith',[]))==r['eta']:known.add(r['n'])
 transfer=json.loads((here/'transfer.json').read_text())
 eta={r['n']:r['defect'] for r in transfer['odd']}
 eta.update({int(p)**2:v for p,v in transfer['prime_squares'].items()})
@@ -33,6 +35,15 @@ def data(n):
             v=n
             while v%p==0:v//=p
             if v==1:prefix=max(prefix,n-1)
+    late=w["short"]
+    if n%2 and not prime:
+        late-=1
+        factors=s.factorint(n)
+        triple=len(factors)==2 and factors.get(3)==1
+        if len(factors)==1 or triple or sum(factors.values())==2:
+            late=n+2
+            w["fast"]=n
+        if triple and sum(factors.values())==2:prefix=max(prefix,n)
     fixed=prime or n in known or eta.get(n)==0
     if fixed:prefix=n+1;terminal=1
     if prefix>=n:deficit=0
@@ -40,7 +51,7 @@ def data(n):
     linear=2*n+2+((n+1)//8 if n!=7 else 0) if n%2 else 2*K+(b//2)*((a+5)//3)+(a+4)//2+3*n//2-1
     assert linear<=4*n
     return dict(n=n,fixed=fixed,prime=prime,fast=w["fast"],linear=linear,terminal=terminal,odd=b,overlaps=overlaps,d=d,binary=binary,deficit=deficit,prefix=prefix,
-                latest=min(w["short"],linear,n+1+terminal,n*n-(n//2)*(n-2)),N=n*(n+1))
+                latest=min(late,linear,n+1+terminal,n*n-(n//2)*(n-2)),N=n*(n+1))
 def test(n):
     h=H.Cone3D(n);A,R=exact(h)
     D=s.diag(*[s.Rational(4*n*h.vol[v]) for v in h.sites])

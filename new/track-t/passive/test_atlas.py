@@ -65,6 +65,30 @@ with sync_playwright() as pw:
             assert str(expected if m=='512' else 1)+' distinct' in p.inner_text('#count25')
             p.press('#until25','ArrowRight')
     assert 'NaN' not in p.inner_html('main')
+    p.click('[data-n="57"]')
+    assert 'Rank between' in p.inner_text('#rank')
+    p.press('#order','End')
+    assert 'Rank 3306 of 3306' in p.inner_text('#rank')
+    assert '59291' in p.inner_text('#pivots')
+    p.select_option('#resN','33')
+    for i in range(3):
+        assert str(int(i==2))+' of 1 pivots' in p.inner_text('#pivots')
+        p.press('#resBits','ArrowRight')
+    for n in p.locator('#resN option').all_text_contents():
+        p.select_option('#resN',n)
+        p.press('#resBits','End')
+        assert 'one-dimensional' in p.inner_text('#pivots')
+    for m in ['2048','4096']:
+        p.select_option('#pulseMod',m)
+        p.press('#pulseWord','Home')
+        for j in range(8):
+            p.press('#pulseK','Home')
+            assert format(j,'03b')==p.inner_text('#word27')
+            for k in range(3):
+                assert str(8 if m=='2048' else 4>>k)+' possible' in p.inner_text('#pulseRead')
+                p.press('#pulseK','ArrowRight')
+            p.press('#pulseWord','ArrowRight')
+    assert not p.evaluate("document.body.innerText.includes('NaN')")
     for w in [360,768,1280]:
         p.set_viewport_size({'width':w,'height':900})
         assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
