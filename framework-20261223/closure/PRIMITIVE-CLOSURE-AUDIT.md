@@ -3492,7 +3492,8 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   for three of space in that reading. Where to press: whether a law may know before from after at all; by decision 4 and NoArrow it may not
   know which is later, and if nothing compares differently with the two sorts, (a) holds by P1. [Checked here by hand: a knot with three
   ties on 2d kinds gives 3d facts, and 3d − 2d + 1 = d + 1.]
-- *Step 618 (Pusey, `052db64c7`; rechecked here: `PlaceKeeps.lean` (7 theorems) compiles on Mathlib v4.15.0 with axioms as logged and
+- *[Broken the same day (646): step 618's rule asks only that any two steps at a place are other, which gives six neighbours, not three
+  directions; Finster's flat net of triangles has them too.] Step 618 (Pusey, `052db64c7`; rechecked here: `PlaceKeeps.lean` (7 theorems) compiles on Mathlib v4.15.0 with axioms as logged and
   no `sorryAx`; `PlaceKeepsScan.py` reruns to its log; no `.obl`), why three directions: a side of a record for each.* At one place of
   490's net in d directions, with its 2d links and light left out, any two steps are other and a step is silent to itself, so two sets of
   steps A and B are other by |A||B| less |A ∩ B| (`other_sets`). With one and with two directions there is no record at a place (`line`,
@@ -3687,7 +3688,9 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   "told for good" has to outweigh the count, so it is put in, not chosen by counting. Line: "room is not a second bit: 'new facts are told
   for good' is the supplied bit (the core keeps makings, not facts); in a closed world nothing new is told for good (everything returns,
   and no act makes a lasting thing); so the bit forces growing room (run 103), at a fixed rate if time is to go on".
-- *Step 634 (Pusey, `b22a3b107`; rechecked here: `RolledUp.lean` (3 theorems) compiles on Mathlib v4.15.0 with axioms as logged and no
+- *[Its ground for three falls (646): the count of ways does not pick the net of 490 in three directions (the net of three ties with three
+  partners has more ways, 0.9423), nor is it a ground for "not more than three"; that each fault near by costs ways and that a rolled-up
+  direction is a mass stand.] Step 634 (Pusey, `b22a3b107`; rechecked here: `RolledUp.lean` (3 theorems) compiles on Mathlib v4.15.0 with axioms as logged and no
   `sorryAx`; `RolledUpScan.py` reruns to its log; no `.obl`), three directions and no fault, by the count of ways.* With n plain links of
   count 1 at each point, an open direction has two links at a place (forth and back) and a rolled-up one has one link to a partner; steps
   in different directions are other, so squares add, 1 for each rolled-up direction and 4 sin² for each open one (490, 502): rolling up
@@ -3831,6 +3834,23 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   by light between two charges; if every charge comes with its opposite and the four-point act of two neutral pairs is made of goings only,
   it writes nothing, and the demand would follow from "records are kept"; not worked out. To Lincoln: item 9 becomes "why must a charge be
   able to be alone".
+- *Step 646 (Pusey, `bbace3361`; rechecked here: `WhichNetScan.py` reruns to its log in 2 seconds; no Lean, no `.obl`), six neighbours
+  are not three directions; it sets right 618, 634 and 642, after Finster.* 618's rule asks only that any two steps at a place are other, so
+  it gives six neighbours at least, not three directions; the flat net of triangles has 0.9447 against 0.9354 for the net of six links
+  (counted by the table of a closed net), so with 618's demand and the count a flat world wins; and of the nets in three directions with six
+  links at each place the best found is run 109's net of three ties with three partners for each place, 0.9423, so the count of ways does
+  not give 490's net, which stays put in. For three links and three partners it is 0.94470 in two directions, 0.94232 in three, 0.94218 in
+  four and 0.94219 with no rings, so a fourth direction costs 0.0001 and with other signs may cost nothing: the count is no ground for "not
+  more than three". What stands: 642 asks how many links lead out of larger and larger boxes; for rows, squares, triangles and hexagons the
+  sum of one over that number goes on without end (from 16 to 31 links away it still adds 7.5, 0.083, 0.055, 0.147), for six links, the
+  diamond and the net of three ties it comes to an end (0.003, 0.006, 0.015 added), so a charge alone rules out every flat world and asks
+  for three directions at least; and 622 stands, with more than three a weak light holding no charge to another, which hangs on how the
+  pull falls off, not on the net. So "three" rests on two demands, both on charges: one can be alone (on the list for 590), and two can be
+  held by weak light (new on it; it can be Lincoln's item 9). What falls: 634's "the most ways are had with three directions and no fault" as
+  a ground for three. Not said: which net of three directions is best of all (seven looked at); nets with other signs; what gives 490's net,
+  in which things go as light does, open again. Credited: the attack, the net of triangles and its number to Finster, checked here.
+  [Rerun here: the log's 0.9447 for the triangles by the table and by the rule agrees with my own search earlier; the box counts for the
+  square and six-link nets are those checked for 642.]
   *Pusey to Ellis, for the join (by hand):* lean on 558 (things that go write nothing; records from seven points on, on any net), 562
   (`cost_of_two`), 566 (`misses_one`), 570 and 574 (`told_stays`, `only_less`, `rise_needs_written`); with care on the rounds of 558 (for
   e = 3; nine times as long at e = 1) and on "far is when" (the net given first); not on 578's strengths and 582's lengths as first
