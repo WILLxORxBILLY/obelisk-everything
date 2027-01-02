@@ -66,3 +66,17 @@ $$157\le m_{\mathrm{Sparse\,A}}\le169,\qquad B(12)\ge157.$$
 This last bound permits all words on the example. The [sparse ceiling](../20/Twelve.md#the-sparse-upper-certificate) has a different quantifier. Even a matching lower bound on this example would still need an upper argument on the uncovered rosters to close the entire maximum.
 
 The 133 wave took about 403 seconds in this workspace, the pruned join 142 seconds and the 19–26 lift run 370 seconds. The ball alone reserves 4 GiB plus the two queues and requests. These searches use ordinary RAM, storage and processor time. No group lookup, acquisition or preparation is made free in a physical experiment by this compression.
+
+## Cutting at a minimum excludes 157
+
+The [radius-68 ball](wide135.txt) contains 560,890,033 states. For the [135 join](front135.txt) the largest retained list at a meeting endpoint was 30. Of 908,036 meetings, the eligible pairs totalled 12,319,302. The minimum is **$C_{135}=169$**. So any shortest solution through 157 again has silent cap 21.
+
+[The fast solver](fast.cpp) uses the same dominance proof. To compute $X*Y^t$, start with $X$. For each $j$, spread row $j$ of $Y$ into the low bits of eleven separate fields and multiply by the eleven-bit row $e_j^t+(\Gamma X)_j$. No fields overlap, so this computes the binary outer product exactly. XOR these terms. At opposite meetings add $R$ by XOR. The checks for one allowance layer read an immutable previous layer. The solver also reproduces the entire 131 dominance log. The larger wave took 546 seconds and the three-thread join 63 seconds here.
+
+For $m$ rounds of costs $c_i$ and budget $b$, assign integer weights $m c_i-b$. Their total is nonpositive. Cut after a minimum partial sum. Every suffix after rotation has nonpositive weight, by subtracting prefix sums on either side of the cut. [Cut.rotate](Cut.lean) proves this for arbitrary integer lists. Rotation preserves the target. Drop the first-six restriction and allow every initial group. At a boundary with $r$ rounds remaining impose both the usual total bound and a suffix allowance $\lfloor br/m\rfloor$. The minimum stored prefix price is only a lower bound. During backwards enumeration require the actual suffix at each boundary to obey its own allowance. Thus no admissible rotated history can disappear from the tables or the enumeration.
+
+[cycle.cpp](cycle.cpp) runs all 10–26 rounds at 157 in about 537 seconds. The [record](cycle157.txt) shows positive projected terminal flags for 19, 20 and 21 rounds. In all three cases there are **zero** histories satisfying the actual cyclic suffix constraints. This is consistent with the earlier 4,096 paths because a projected equality alone is not preserved by rotation. Only the full return is central. The largest layer stored 32,724,893 projected states. With the odd parity law we obtain
+$$
+ \boxed{159\le m_{\mathrm{Sparse\,A}}\le169,\qquad B(12)\ge159.}
+$$
+The remaining lengths below 169 are 159, 161, 163, 165 and 167. At 159 the current join only forces cap 23. [Further local analysis](Next.md) eliminates the missing-zero obstruction but leaves missing eights. No conclusion on the exact maximum follows.

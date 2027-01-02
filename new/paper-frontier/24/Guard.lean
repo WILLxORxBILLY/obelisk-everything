@@ -32,3 +32,17 @@ theorem calibration : w.length = 155 ∧ (List.range 11).map col =
 #print axioms quantum
 #print axioms immediate
 end Guard
+
+namespace Guard
+-- At 254 active labels or fewer use sqrt(2/256) > 1/12.
+theorem sqrtCut : 256 < 2*12^2 := by decide +kernel
+theorem normCost : (255*13 + 1)^2 > (255^2+1)*13^2 := by decide +kernel
+-- With C positive weight, inequality on the sum of branch norms
+-- contradicts the available total mass.
+theorem memory (C budget : Nat) (hC : C > 0)
+    (low : (255*13 + 1)^2*C ≤ (255*13)^2*budget)
+    (high : 255^2*budget ≤ (255^2+1)*C) : False := by
+  simp only [Nat.reducePow, Nat.reduceMul, Nat.reduceAdd] at *
+  omega
+#print axioms memory
+end Guard

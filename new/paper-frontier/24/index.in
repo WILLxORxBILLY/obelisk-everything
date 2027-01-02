@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Common records · Obelisk 24</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff3f1;color:#153443;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1190px;margin:0 auto;padding:1.3rem}h1,h2{letter-spacing:-.04em;font:normal clamp(32px,4vw,62px)/1.05 Georgia,serif;margin:.25em 0}h2{font-size:clamp(26px,3.5vw,42px)}.eyebrow{font-weight:700;letter-spacing:.12em;color:#087662;font-size:13px}section{background:white;margin:24px 0;border-top:4px solid #0c7969;padding:22px}p{max-width:86ch}summary,label{font-weight:620}select,button,input{font:inherit;padding:6px;accent-color:#067364;max-width:100%}input{vertical-align:middle}button,select{background:#e6f4ed;color:#14473e;border:1px solid #aecbc5;border-radius:5px;cursor:pointer}button:hover{background:#cce9df}.line{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin:10px 0}.line>*{min-width:0}#stage{height:clamp(320px,46vw,535px);width:100%;background:#0c2231;color:white;overflow:hidden}output{font-family:ui-monospace,monospace;overflow-wrap:anywhere}svg{display:block;width:100%}.plate{overflow:auto}pre{overflow:auto;padding:14px;background:#eef5f2}
+@media(max-width:720px){main,section{padding:10px}.plate svg{min-width:740px}section{margin:14px 0}.line{gap:7px;font-size:14px}}
+</style><main>
+<div class="eyebrow">OBELISK &nbsp; / &nbsp; PAPER FRONTIER &nbsp; &nbsp; 24</div>
+<h1>What survives a common record?</h1>
+<p>Inspect a three-slot comparison, a sign query chosen after acquisition, a charge detector and an eleven-column return. Each experiment has its own resource model. All calculations and graphics run offline.</p>
+<section><div class="eyebrow">01 &nbsp; / &nbsp; POINTED ASSOCIATOR</div>
+<h2>Two closed paths cancel the choice of phase</h2>
+<div class="line"><label>Atoms <select id="pair"></select></label><label>Exponent <select id="term"></select></label><label>Edge <input type="range" min="1" max="4" value="2" id="edge"></label></div>
+<div id="stage"></div><div class="line"><button id="home">Reset view</button><button id="flat">Plan</button><button id="png">Save PNG</button><output id="product"></output></div>
+<p>Drag to orbit, scroll to zoom. The coordinates are three binary slots, a or b. Each arrow changes one adjacent pair. Gold highlights the chosen step in both loops. The scalar signs below use the trilinear gauge. Only the combined sign is invariant.</p>
+<div class="plate" id="loop"></div>
+<div class="line"><label>Map <select id="direction"><option value="read">Readout</option><option value="inv">Reconstruction</option></select></label><label>Row <input type="range" min="1" max="92" id="row" value="8"></label><output id="bits"></output></div>
+<div class="plate" id="matrix"></div></section>
+<section><div class="eyebrow">02 &nbsp; / &nbsp; TWELVE STABLE FORWARD CALLS</div><h2>When to keep the quantum state</h2>
+<p>Grade is certain. On the left a delayed question asks whether the sign lies in a chosen set of k labels. On the right the request is for r independent binary signs. The latter prices one reusable classical record for all rank-r panels.</p>
+<div class="line"><label>Set size k <input id="size" type="range" min="1" max="255" value="1"></label><label>Rank r <input id="rank" type="range" min="1" max="8" value="1"></label></div>
+<div class="plate" id="delay"></div></section>
+<section><div class="eyebrow">03 &nbsp; / &nbsp; FOUR REAL COPIES</div><h2>One charge bit and a balanced decision</h2>
+<div class="plate" id="mass"></div>
+<p>To compute charge, begin with masks 1, 8, 32, 64. Each row below is an initial transcript in decimal, first read least significant. Follow the remaining reads for the selected label. Green is charged. Four products need preparation.</p>
+<label>Joint label z <input id="label" type="range" min="0" max="255" value="146"></label>
+<div class="plate" id="sensor"></div></section>
+<section><div class="eyebrow">04 &nbsp; / &nbsp; CYCLIC TRANSPORT</div><h2>Five columns give a false positive</h2>
+<p>Act on every basis guard with the same word. Each column is an eleven-bit displacement. Orange marks disagreement with the required radical return. Green headers mark the five tested columns. The right-hand panel records the number of retained lifts in each layer before and after silent-prefix pruning.</p>
+<div class="line"><button id="prev">−1</button><label>Calls <input type="range" min="0" max="155" id="step" value="155"></label><button id="next">+1</button><button id="end">End</button><label>Layer <input type="range" min="0" max="66" id="layer" value="66"></label></div><div id="guard" class="plate"></div></section>
+<p>Assumptions include the indicated common embeddings, stable coherent calls or copies. The computed word is a negative control. No physical source event is inferred.</p>
+<script>window.DATA=__DATA__</script><script>__BUNDLE__</script></main></html>
