@@ -1,0 +1,486 @@
+model Bundle {
+ port [p0,p1,p2,p3,p4,p5,p6,p7]
+ compare = [[0,1,1,0,1,0,0,0],[1,0,0,1,0,1,0,0],[1,0,0,1,0,0,1,0],[0,1,1,0,0,0,0,1],[1,0,0,0,0,1,1,0],[0,1,0,0,1,0,0,1],[0,0,1,0,1,0,0,1],[0,0,0,1,0,1,1,0]]
+}
+k1 = p0
+k2 = p1
+k4 = p2
+k8 = p3
+k16 = p4
+k32 = p5
+k64 = p6
+k128 = p7
+k3 = produce(k1,k2)
+k5 = produce(k1,k4)
+k17 = produce(k1,k16)
+k10 = produce(k2,k8)
+k34 = produce(k2,k32)
+k12 = produce(k4,k8)
+k68 = produce(k4,k64)
+k136 = produce(k8,k128)
+k48 = produce(k16,k32)
+k80 = produce(k16,k64)
+k160 = produce(k32,k128)
+k192 = produce(k64,k128)
+k7 = produce(k3,k4)
+k11 = produce(k3,k8)
+k19 = produce(k3,k16)
+k35 = produce(k3,k32)
+k13 = produce(k5,k8)
+k21 = produce(k5,k16)
+k69 = produce(k5,k64)
+k49 = produce(k17,k32)
+k81 = produce(k17,k64)
+k14 = produce(k10,k4)
+k42 = produce(k10,k32)
+k138 = produce(k10,k128)
+k50 = produce(k34,k16)
+k162 = produce(k34,k128)
+k76 = produce(k12,k64)
+k140 = produce(k12,k128)
+k84 = produce(k68,k16)
+k196 = produce(k68,k128)
+k168 = produce(k136,k32)
+k200 = produce(k136,k64)
+k112 = produce(k48,k64)
+k176 = produce(k48,k128)
+k208 = produce(k80,k128)
+k224 = produce(k160,k64)
+k23 = produce(k7,k16)
+k39 = produce(k7,k32)
+k71 = produce(k7,k64)
+k27 = produce(k11,k16)
+k43 = produce(k11,k32)
+k139 = produce(k11,k128)
+k83 = produce(k19,k64)
+k163 = produce(k35,k128)
+k29 = produce(k13,k16)
+k77 = produce(k13,k64)
+k141 = produce(k13,k128)
+k53 = produce(k21,k32)
+k197 = produce(k69,k128)
+k113 = produce(k49,k64)
+k177 = produce(k49,k128)
+k209 = produce(k81,k128)
+k46 = produce(k14,k32)
+k78 = produce(k14,k64)
+k142 = produce(k14,k128)
+k58 = produce(k42,k16)
+k202 = produce(k138,k64)
+k114 = produce(k50,k64)
+k178 = produce(k50,k128)
+k226 = produce(k162,k64)
+k92 = produce(k76,k16)
+k172 = produce(k140,k32)
+k116 = produce(k84,k32)
+k212 = produce(k84,k128)
+k228 = produce(k196,k32)
+k184 = produce(k168,k16)
+k232 = produce(k168,k64)
+k216 = produce(k200,k16)
+k22 = produce(k23,k1)
+k103 = produce(k39,k64)
+k167 = produce(k39,k128)
+k199 = produce(k71,k128)
+k91 = produce(k27,k64)
+k155 = produce(k27,k128)
+k41 = produce(k43,k2)
+k203 = produce(k139,k64)
+k211 = produce(k83,k128)
+k227 = produce(k163,k64)
+k61 = produce(k29,k32)
+k157 = produce(k29,k128)
+k73 = produce(k77,k4)
+k173 = produce(k141,k32)
+k181 = produce(k53,k128)
+k229 = produce(k197,k32)
+k97 = produce(k113,k16)
+k185 = produce(k177,k8)
+k217 = produce(k209,k8)
+k62 = produce(k46,k16)
+k110 = produce(k46,k64)
+k94 = produce(k78,k16)
+k134 = produce(k142,k8)
+k122 = produce(k58,k64)
+k218 = produce(k202,k16)
+k118 = produce(k114,k4)
+k146 = produce(k178,k32)
+k230 = produce(k226,k4)
+k124 = produce(k92,k32)
+k188 = produce(k172,k16)
+k148 = produce(k212,k64)
+k104 = produce(k232,k128)
+k119 = produce(k103,k16)
+k175 = produce(k167,k8)
+k207 = produce(k199,k8)
+k95 = produce(k91,k4)
+k187 = produce(k155,k32)
+k243 = produce(k211,k32)
+k63 = produce(k61,k2)
+k221 = produce(k157,k64)
+k245 = produce(k181,k64)
+k238 = produce(k110,k128)
+k250 = produce(k122,k128)
+k252 = produce(k124,k128)
+k6 = other(k2,k4)
+k9 = other(k1,k8)
+k15 = other(other(other(k1,k2),k4),k8)
+k18 = other(k2,k16)
+k20 = other(k4,k16)
+k24 = other(k8,k16)
+k25 = other(other(k1,k8),k16)
+k26 = other(other(k2,k8),k16)
+k28 = other(other(k4,k8),k16)
+k30 = other(other(other(k2,k4),k8),k16)
+k31 = other(other(other(other(k1,k2),k4),k8),k16)
+k33 = other(k1,k32)
+k36 = other(k4,k32)
+k37 = other(other(k1,k4),k32)
+k38 = other(other(k2,k4),k32)
+k40 = other(k8,k32)
+k44 = other(other(k4,k8),k32)
+k45 = other(other(other(k1,k4),k8),k32)
+k47 = other(other(other(other(k1,k2),k4),k8),k32)
+k51 = other(other(other(k1,k2),k16),k32)
+k52 = other(other(k4,k16),k32)
+k54 = other(other(other(k2,k4),k16),k32)
+k55 = other(other(other(other(k1,k2),k4),k16),k32)
+k56 = other(other(k8,k16),k32)
+k57 = other(other(other(k1,k8),k16),k32)
+k59 = other(other(other(other(k1,k2),k8),k16),k32)
+k60 = other(other(other(k4,k8),k16),k32)
+k65 = other(k1,k64)
+k66 = other(k2,k64)
+k67 = other(other(k1,k2),k64)
+k70 = other(other(k2,k4),k64)
+k72 = other(k8,k64)
+k74 = other(other(k2,k8),k64)
+k75 = other(other(other(k1,k2),k8),k64)
+k79 = other(other(other(other(k1,k2),k4),k8),k64)
+k82 = other(other(k2,k16),k64)
+k85 = other(other(other(k1,k4),k16),k64)
+k86 = other(other(other(k2,k4),k16),k64)
+k87 = other(other(other(other(k1,k2),k4),k16),k64)
+k88 = other(other(k8,k16),k64)
+k89 = other(other(other(k1,k8),k16),k64)
+k90 = other(other(other(k2,k8),k16),k64)
+k93 = other(other(other(other(k1,k4),k8),k16),k64)
+k96 = other(k32,k64)
+k98 = other(other(k2,k32),k64)
+k99 = other(other(other(k1,k2),k32),k64)
+k100 = other(other(k4,k32),k64)
+k101 = other(other(other(k1,k4),k32),k64)
+k102 = other(other(other(k2,k4),k32),k64)
+k105 = other(other(other(k1,k8),k32),k64)
+k106 = other(other(other(k2,k8),k32),k64)
+k107 = other(other(other(other(k1,k2),k8),k32),k64)
+k108 = other(other(other(k4,k8),k32),k64)
+k109 = other(other(other(other(k1,k4),k8),k32),k64)
+k111 = other(other(other(other(other(k1,k2),k4),k8),k32),k64)
+k115 = other(other(other(other(k1,k2),k16),k32),k64)
+k117 = other(other(other(other(k1,k4),k16),k32),k64)
+k120 = other(other(other(k8,k16),k32),k64)
+k121 = other(other(other(other(k1,k8),k16),k32),k64)
+k123 = other(other(other(other(other(k1,k2),k8),k16),k32),k64)
+k125 = other(other(other(other(other(k1,k4),k8),k16),k32),k64)
+k126 = other(other(other(other(other(k2,k4),k8),k16),k32),k64)
+k127 = other(other(other(other(other(other(k1,k2),k4),k8),k16),k32),k64)
+k129 = other(k1,k128)
+k130 = other(k2,k128)
+k131 = other(other(k1,k2),k128)
+k132 = other(k4,k128)
+k133 = other(other(k1,k4),k128)
+k135 = other(other(other(k1,k2),k4),k128)
+k137 = other(other(k1,k8),k128)
+k143 = other(other(other(other(k1,k2),k4),k8),k128)
+k144 = other(k16,k128)
+k145 = other(other(k1,k16),k128)
+k147 = other(other(other(k1,k2),k16),k128)
+k149 = other(other(other(k1,k4),k16),k128)
+k150 = other(other(other(k2,k4),k16),k128)
+k151 = other(other(other(other(k1,k2),k4),k16),k128)
+k152 = other(other(k8,k16),k128)
+k153 = other(other(other(k1,k8),k16),k128)
+k154 = other(other(other(k2,k8),k16),k128)
+k156 = other(other(other(k4,k8),k16),k128)
+k158 = other(other(other(other(k2,k4),k8),k16),k128)
+k159 = other(other(other(other(other(k1,k2),k4),k8),k16),k128)
+k161 = other(other(k1,k32),k128)
+k164 = other(other(k4,k32),k128)
+k165 = other(other(other(k1,k4),k32),k128)
+k166 = other(other(other(k2,k4),k32),k128)
+k169 = other(other(other(k1,k8),k32),k128)
+k170 = other(other(other(k2,k8),k32),k128)
+k171 = other(other(other(other(k1,k2),k8),k32),k128)
+k174 = other(other(other(other(k2,k4),k8),k32),k128)
+k179 = other(other(other(other(k1,k2),k16),k32),k128)
+k180 = other(other(other(k4,k16),k32),k128)
+k182 = other(other(other(other(k2,k4),k16),k32),k128)
+k183 = other(other(other(other(other(k1,k2),k4),k16),k32),k128)
+k186 = other(other(other(other(k2,k8),k16),k32),k128)
+k189 = other(other(other(other(other(k1,k4),k8),k16),k32),k128)
+k190 = other(other(other(other(other(k2,k4),k8),k16),k32),k128)
+k191 = other(other(other(other(other(other(k1,k2),k4),k8),k16),k32),k128)
+k193 = other(other(k1,k64),k128)
+k194 = other(other(k2,k64),k128)
+k195 = other(other(other(k1,k2),k64),k128)
+k198 = other(other(other(k2,k4),k64),k128)
+k201 = other(other(other(k1,k8),k64),k128)
+k204 = other(other(other(k4,k8),k64),k128)
+k205 = other(other(other(other(k1,k4),k8),k64),k128)
+k206 = other(other(other(other(k2,k4),k8),k64),k128)
+k210 = other(other(other(k2,k16),k64),k128)
+k213 = other(other(other(other(k1,k4),k16),k64),k128)
+k214 = other(other(other(other(k2,k4),k16),k64),k128)
+k215 = other(other(other(other(other(k1,k2),k4),k16),k64),k128)
+k219 = other(other(other(other(other(k1,k2),k8),k16),k64),k128)
+k220 = other(other(other(other(k4,k8),k16),k64),k128)
+k222 = other(other(other(other(other(k2,k4),k8),k16),k64),k128)
+k223 = other(other(other(other(other(other(k1,k2),k4),k8),k16),k64),k128)
+k225 = other(other(other(k1,k32),k64),k128)
+k231 = other(other(other(other(other(k1,k2),k4),k32),k64),k128)
+k233 = other(other(other(other(k1,k8),k32),k64),k128)
+k234 = other(other(other(other(k2,k8),k32),k64),k128)
+k235 = other(other(other(other(other(k1,k2),k8),k32),k64),k128)
+k236 = other(other(other(other(k4,k8),k32),k64),k128)
+k237 = other(other(other(other(other(k1,k4),k8),k32),k64),k128)
+k239 = other(other(other(other(other(other(k1,k2),k4),k8),k32),k64),k128)
+k240 = other(other(other(k16,k32),k64),k128)
+k241 = other(other(other(other(k1,k16),k32),k64),k128)
+k242 = other(other(other(other(k2,k16),k32),k64),k128)
+k244 = other(other(other(other(k4,k16),k32),k64),k128)
+k246 = other(other(other(other(other(k2,k4),k16),k32),k64),k128)
+k247 = other(other(other(other(other(other(k1,k2),k4),k16),k32),k64),k128)
+k248 = other(other(other(other(k8,k16),k32),k64),k128)
+k249 = other(other(other(other(other(k1,k8),k16),k32),k64),k128)
+k251 = other(other(other(other(other(other(k1,k2),k8),k16),k32),k64),k128)
+k253 = other(other(other(other(other(other(k1,k4),k8),k16),k32),k64),k128)
+k254 = other(other(other(other(other(other(k2,k4),k8),k16),k32),k64),k128)
+k255 = other(other(other(other(other(other(other(k1,k2),k4),k8),k16),k32),k64),k128)
+case here = [k1,k3,k5,k7,k13,k46,k17,k19,k21,k23,k29,k62,k112,k114,k116,k118,k124,k95,k228,k230,k224,k226,k232,k203,k140,k142,k136,k138,k128,k163]
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read zero = other(one,one)
+read obs0 = compare(k1,here)
+read obs1 = compare(k2,here)
+read obs2 = compare(k4,here)
+read obs3 = compare(k8,here)
+read obs4 = compare(k16,here)
+read obs5 = compare(k32,here)
+read obs6 = compare(k64,here)
+read obs7 = compare(k128,here)
+read want0 = [0,1,0,1,1,1,0,1,0,1,1,1,0,1,0,1,1,1,0,1,0,1,1,1,0,1,0,1,1,1]
+read b0 = other(one,compare(k45,here))
+prove force(zero,0,other(b0,want0),0)
+prove derive([obs0,obs1,obs2,obs3,obs4,obs5,obs6,obs7],want0)
+read want1 = [0,0,1,1,1,1,0,0,1,1,1,1,0,0,1,1,1,1,0,0,1,1,1,1,0,0,1,1,1,1]
+read b1 = compare(k33,here)
+prove force(zero,0,other(b1,want1),0)
+prove derive([obs0,obs1,obs2,obs3,obs4,obs5,obs6,obs7],want1)
+read want2 = [0,0,0,0,1,1,0,0,0,0,1,1,0,0,0,0,1,1,0,0,0,0,1,1,0,0,0,0,1,1]
+read b2 = other(one,compare(k2,here))
+prove force(zero,0,other(b2,want2),0)
+prove derive([obs0,obs1,obs2,obs3,obs4,obs5,obs6,obs7],want2)
+read want3 = [0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1]
+read b3 = compare(k6,here)
+prove force(zero,0,other(b3,want3),0)
+prove derive([obs0,obs1,obs2,obs3,obs4,obs5,obs6,obs7],want3)
+read want4 = [0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read b4 = compare(k9,here)
+prove force(zero,0,other(b4,want4),0)
+prove derive([obs0,obs1,obs2,obs3,obs4,obs5,obs6,obs7],want4)
+read want5 = [0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read b5 = other(one,compare(k16,here))
+prove force(zero,0,other(b5,want5),0)
+prove derive([obs0,obs1,obs2,obs3,obs4,obs5,obs6,obs7],want5)
+read want6 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1]
+read b6 = compare(k104,here)
+prove force(zero,0,other(b6,want6),0)
+prove derive([obs0,obs1,obs2,obs3,obs4,obs5,obs6,obs7],want6)
+read want7 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1]
+read b7 = other(one,compare(k132,here))
+prove force(zero,0,other(b7,want7),0)
+prove derive([obs0,obs1,obs2,obs3,obs4,obs5,obs6,obs7],want7)
+read allow0 = other(one,b0)
+read a0 = [1,0,1,0,0,0,1,0,1,0,0,0,1,0,1,0,0,0,1,0,1,0,0,0,1,0,1,0,0,0]
+prove force(zero,0,other(allow0,a0),0)
+case out0 = [turn(k2,k1),k3,turn(k2,k5),k7,k13,k46,turn(k2,k17),k19,turn(k2,k21),k23,k29,k62,turn(k2,k112),k114,turn(k2,k116),k118,k124,k95,turn(k2,k228),k230,turn(k2,k224),k226,k232,k203,turn(k2,k140),k142,turn(k2,k136),k138,k128,k163]
+read goal0p0 = [1,1,0,0,1,0,0,0,1,1,0,1,0,0,1,1,0,1,0,0,1,1,0,1,0,0,1,1,0,1]
+prove force(zero,0,other(compare(k1,out0),goal0p0),0)
+read goal0p1 = [1,1,1,1,0,0,1,1,1,1,0,0,1,1,1,1,0,0,1,1,1,1,0,0,1,1,1,1,0,0]
+prove force(zero,0,other(compare(k2,out0),goal0p1),0)
+read goal0p2 = [1,1,1,1,0,1,1,1,1,1,0,1,1,1,1,1,0,1,1,1,1,1,0,1,1,1,1,1,0,1]
+prove force(zero,0,other(compare(k4,out0),goal0p2),0)
+read goal0p3 = [1,1,0,0,1,0,1,1,0,0,1,0,1,1,0,0,1,0,1,1,0,0,1,0,1,1,0,0,1,0]
+prove force(zero,0,other(compare(k8,out0),goal0p3),0)
+read goal0p4 = [1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove force(zero,0,other(compare(k16,out0),goal0p4),0)
+read goal0p5 = [1,1,1,1,0,1,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0]
+prove force(zero,0,other(compare(k32,out0),goal0p5),0)
+read goal0p6 = [0,0,1,1,1,1,1,1,0,0,0,0,1,1,0,0,0,0,0,0,1,1,1,1,0,0,1,1,1,1]
+prove force(zero,0,other(compare(k64,out0),goal0p6),0)
+read goal0p7 = [0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,1,1,1,1,0,1]
+prove force(zero,0,other(compare(k128,out0),goal0p7),0)
+prove force(zero,0,other(change(allow0,compare(k2,here)),allow0),0)
+prove force(zero,0,other(change(allow0,compare(k2,out0)),allow0),0)
+prove force(zero,0,other(other(compare(k45,here),compare(k45,out0)),allow0),0)
+read allow1 = other(one,b1)
+read a1 = [1,1,0,0,0,0,1,1,0,0,0,0,1,1,0,0,0,0,1,1,0,0,0,0,1,1,0,0,0,0]
+prove force(zero,0,other(allow1,a1),0)
+case out1 = [turn(k4,k1),turn(k4,k3),k5,k7,k13,k46,turn(k4,k17),turn(k4,k19),k21,k23,k29,k62,turn(k4,k112),turn(k4,k114),k116,k118,k124,k95,turn(k4,k228),turn(k4,k230),k224,k226,k232,k203,turn(k4,k140),turn(k4,k142),k136,k138,k128,k163]
+read goal1p0 = [1,0,1,0,1,0,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+prove force(zero,0,other(compare(k1,out1),goal1p0),0)
+read goal1p1 = [1,1,1,1,0,0,1,1,1,1,0,0,1,1,1,1,0,0,1,1,1,1,0,0,1,1,1,1,0,0]
+prove force(zero,0,other(compare(k2,out1),goal1p1),0)
+read goal1p2 = [1,1,1,1,0,1,1,1,1,1,0,1,1,1,1,1,0,1,1,1,1,1,0,1,1,1,1,1,0,1]
+prove force(zero,0,other(compare(k4,out1),goal1p2),0)
+read goal1p3 = [1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0]
+prove force(zero,0,other(compare(k8,out1),goal1p3),0)
+read goal1p4 = [1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove force(zero,0,other(compare(k16,out1),goal1p4),0)
+read goal1p5 = [0,1,0,1,0,1,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0]
+prove force(zero,0,other(compare(k32,out1),goal1p5),0)
+read goal1p6 = [1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1]
+prove force(zero,0,other(compare(k64,out1),goal1p6),0)
+read goal1p7 = [0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,1,1,1,1,0,1]
+prove force(zero,0,other(compare(k128,out1),goal1p7),0)
+prove force(zero,0,other(change(allow1,compare(k4,here)),allow1),0)
+prove force(zero,0,other(change(allow1,compare(k4,out1)),allow1),0)
+prove force(zero,0,other(other(compare(k33,here),compare(k33,out1)),allow1),0)
+read allow2 = change(change(other(one,b2),b0),b1)
+read a2 = [0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,0]
+prove force(zero,0,other(allow2,a2),0)
+case out2 = [k1,k3,k5,turn(k10,k7),k13,k46,k17,k19,k21,turn(k10,k23),k29,k62,k112,k114,k116,turn(k10,k118),k124,k95,k228,k230,k224,turn(k10,k226),k232,k203,k140,k142,k136,turn(k10,k138),k128,k163]
+read goal2p0 = [0,1,1,1,1,0,1,0,0,0,0,1,1,0,0,0,0,1,1,0,0,0,0,1,1,0,0,0,0,1]
+prove force(zero,0,other(compare(k1,out2),goal2p0),0)
+read goal2p1 = [1,1,1,0,0,0,1,1,1,0,0,0,1,1,1,0,0,0,1,1,1,0,0,0,1,1,1,0,0,0]
+prove force(zero,0,other(compare(k2,out2),goal2p1),0)
+read goal2p2 = [1,1,1,0,0,1,1,1,1,0,0,1,1,1,1,0,0,1,1,1,1,0,0,1,1,1,1,0,0,1]
+prove force(zero,0,other(compare(k4,out2),goal2p2),0)
+read goal2p3 = [0,1,1,1,1,0,0,1,1,1,1,0,0,1,1,1,1,0,0,1,1,1,1,0,0,1,1,1,1,0]
+prove force(zero,0,other(compare(k8,out2),goal2p3),0)
+read goal2p4 = [1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove force(zero,0,other(compare(k16,out2),goal2p4),0)
+read goal2p5 = [0,1,0,0,0,1,1,0,1,1,1,0,1,0,1,1,1,0,1,0,1,1,1,0,1,0,1,1,1,0]
+prove force(zero,0,other(compare(k32,out2),goal2p5),0)
+read goal2p6 = [0,0,1,1,1,1,1,1,0,0,0,0,1,1,0,0,0,0,0,0,1,1,1,1,0,0,1,1,1,1]
+prove force(zero,0,other(compare(k64,out2),goal2p6),0)
+read goal2p7 = [0,0,0,1,1,0,0,0,0,1,1,0,0,0,0,1,1,0,0,0,0,1,1,0,1,1,1,0,0,1]
+prove force(zero,0,other(compare(k128,out2),goal2p7),0)
+prove force(zero,0,other(change(allow2,compare(k10,here)),allow2),0)
+prove force(zero,0,other(change(allow2,compare(k10,out2)),allow2),0)
+prove force(zero,0,other(other(compare(k2,here),compare(k2,out2)),allow2),0)
+read allow3 = change(change(change(other(one,b3),b0),b1),b2)
+read a3 = [0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0]
+prove force(zero,0,other(allow3,a3),0)
+case out3 = [k1,k3,k5,k7,turn(k35,k13),k46,k17,k19,k21,k23,turn(k35,k29),k62,k112,k114,k116,k118,turn(k35,k124),k95,k228,k230,k224,k226,turn(k35,k232),k203,k140,k142,k136,k138,turn(k35,k128),k163]
+read goal3p0 = [0,1,1,0,0,0,1,0,0,1,1,1,1,0,0,1,1,1,1,0,0,1,1,1,1,0,0,1,1,1]
+prove force(zero,0,other(compare(k1,out3),goal3p0),0)
+read goal3p1 = [1,1,1,1,0,0,1,1,1,1,0,0,1,1,1,1,0,0,1,1,1,1,0,0,1,1,1,1,0,0]
+prove force(zero,0,other(compare(k2,out3),goal3p1),0)
+read goal3p2 = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+prove force(zero,0,other(compare(k4,out3),goal3p2),0)
+read goal3p3 = [0,1,1,0,0,0,0,1,1,0,0,0,0,1,1,0,0,0,0,1,1,0,0,0,0,1,1,0,0,0]
+prove force(zero,0,other(compare(k8,out3),goal3p3),0)
+read goal3p4 = [1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove force(zero,0,other(compare(k16,out3),goal3p4),0)
+read goal3p5 = [0,1,0,1,1,1,1,0,1,0,0,0,1,0,1,0,0,0,1,0,1,0,0,0,1,0,1,0,0,0]
+prove force(zero,0,other(compare(k32,out3),goal3p5),0)
+read goal3p6 = [0,0,1,1,1,1,1,1,0,0,0,0,1,1,0,0,0,0,0,0,1,1,1,1,0,0,1,1,1,1]
+prove force(zero,0,other(compare(k64,out3),goal3p6),0)
+read goal3p7 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1]
+prove force(zero,0,other(compare(k128,out3),goal3p7),0)
+prove force(zero,0,other(change(allow3,compare(k35,here)),allow3),0)
+prove force(zero,0,other(change(allow3,compare(k35,out3)),allow3),0)
+prove force(zero,0,other(other(compare(k6,here),compare(k6,out3)),allow3),0)
+read allow4 = other(one,b4)
+read a4 = [1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove force(zero,0,other(allow4,a4),0)
+case out4 = [turn(k16,k1),turn(k16,k3),turn(k16,k5),turn(k16,k7),turn(k16,k13),turn(k16,k46),k17,k19,k21,k23,k29,k62,k112,k114,k116,k118,k124,k95,k228,k230,k224,k226,k232,k203,k140,k142,k136,k138,k128,k163]
+read goal4p0 = [1,0,0,1,0,1,1,0,0,1,0,1,1,0,0,1,0,1,1,0,0,1,0,1,1,0,0,1,0,1]
+prove force(zero,0,other(compare(k1,out4),goal4p0),0)
+read goal4p1 = [1,1,1,1,0,0,1,1,1,1,0,0,1,1,1,1,0,0,1,1,1,1,0,0,1,1,1,1,0,0]
+prove force(zero,0,other(compare(k2,out4),goal4p1),0)
+read goal4p2 = [1,1,1,1,0,1,1,1,1,1,0,1,1,1,1,1,0,1,1,1,1,1,0,1,1,1,1,1,0,1]
+prove force(zero,0,other(compare(k4,out4),goal4p2),0)
+read goal4p3 = [0,1,1,0,1,0,0,1,1,0,1,0,0,1,1,0,1,0,0,1,1,0,1,0,0,1,1,0,1,0]
+prove force(zero,0,other(compare(k8,out4),goal4p3),0)
+read goal4p4 = [1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove force(zero,0,other(compare(k16,out4),goal4p4),0)
+read goal4p5 = [1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0]
+prove force(zero,0,other(compare(k32,out4),goal4p5),0)
+read goal4p6 = [1,1,0,0,0,0,1,1,0,0,0,0,1,1,0,0,0,0,0,0,1,1,1,1,0,0,1,1,1,1]
+prove force(zero,0,other(compare(k64,out4),goal4p6),0)
+read goal4p7 = [0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,1,1,1,1,0,1]
+prove force(zero,0,other(compare(k128,out4),goal4p7),0)
+prove force(zero,0,other(change(allow4,compare(k16,here)),allow4),0)
+prove force(zero,0,other(change(allow4,compare(k16,out4)),allow4),0)
+prove force(zero,0,other(other(compare(k9,here),compare(k9,out4)),allow4),0)
+read allow5 = change(other(one,b5),b4)
+read a5 = [0,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove force(zero,0,other(allow5,a5),0)
+case out5 = [k1,k3,k5,k7,k13,k46,turn(k97,k17),turn(k97,k19),turn(k97,k21),turn(k97,k23),turn(k97,k29),turn(k97,k62),k112,k114,k116,k118,k124,k95,k228,k230,k224,k226,k232,k203,k140,k142,k136,k138,k128,k163]
+read goal5p0 = [0,1,1,0,1,0,1,0,0,1,0,1,1,0,0,1,0,1,1,0,0,1,0,1,1,0,0,1,0,1]
+prove force(zero,0,other(compare(k1,out5),goal5p0),0)
+read goal5p1 = [1,1,1,1,0,0,1,1,1,1,0,0,1,1,1,1,0,0,1,1,1,1,0,0,1,1,1,1,0,0]
+prove force(zero,0,other(compare(k2,out5),goal5p1),0)
+read goal5p2 = [1,1,1,1,0,1,1,1,1,1,0,1,1,1,1,1,0,1,1,1,1,1,0,1,1,1,1,1,0,1]
+prove force(zero,0,other(compare(k4,out5),goal5p2),0)
+read goal5p3 = [0,1,1,0,1,0,0,1,1,0,1,0,0,1,1,0,1,0,0,1,1,0,1,0,0,1,1,0,1,0]
+prove force(zero,0,other(compare(k8,out5),goal5p3),0)
+read goal5p4 = [1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove force(zero,0,other(compare(k16,out5),goal5p4),0)
+read goal5p5 = [0,1,0,1,0,1,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0]
+prove force(zero,0,other(compare(k32,out5),goal5p5),0)
+read goal5p6 = [0,0,1,1,1,1,1,1,0,0,0,0,1,1,0,0,0,0,0,0,1,1,1,1,0,0,1,1,1,1]
+prove force(zero,0,other(compare(k64,out5),goal5p6),0)
+read goal5p7 = [0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,1,1,1,1,0,1]
+prove force(zero,0,other(compare(k128,out5),goal5p7),0)
+prove force(zero,0,other(change(allow5,compare(k97,here)),allow5),0)
+prove force(zero,0,other(change(allow5,compare(k97,out5)),allow5),0)
+prove force(zero,0,other(other(compare(k16,here),compare(k16,out5)),allow5),0)
+read allow6 = change(change(other(one,b6),b4),b5)
+read a6 = [0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0]
+prove force(zero,0,other(allow6,a6),0)
+case out6 = [k1,k3,k5,k7,k13,k46,k17,k19,k21,k23,k29,k62,turn(k148,k112),turn(k148,k114),turn(k148,k116),turn(k148,k118),turn(k148,k124),turn(k148,k95),k228,k230,k224,k226,k232,k203,k140,k142,k136,k138,k128,k163]
+read goal6p0 = [0,1,1,0,1,0,1,0,0,1,0,1,1,0,0,1,0,1,1,0,0,1,0,1,1,0,0,1,0,1]
+prove force(zero,0,other(compare(k1,out6),goal6p0),0)
+read goal6p1 = [1,1,1,1,0,0,1,1,1,1,0,0,1,1,1,1,0,0,1,1,1,1,0,0,1,1,1,1,0,0]
+prove force(zero,0,other(compare(k2,out6),goal6p1),0)
+read goal6p2 = [1,1,1,1,0,1,1,1,1,1,0,1,1,1,1,1,0,1,1,1,1,1,0,1,1,1,1,1,0,1]
+prove force(zero,0,other(compare(k4,out6),goal6p2),0)
+read goal6p3 = [0,1,1,0,1,0,0,1,1,0,1,0,0,1,1,0,1,0,0,1,1,0,1,0,0,1,1,0,1,0]
+prove force(zero,0,other(compare(k8,out6),goal6p3),0)
+read goal6p4 = [1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove force(zero,0,other(compare(k16,out6),goal6p4),0)
+read goal6p5 = [0,1,0,1,0,1,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0]
+prove force(zero,0,other(compare(k32,out6),goal6p5),0)
+read goal6p6 = [0,0,1,1,1,1,1,1,0,0,0,0,0,0,1,1,1,1,0,0,1,1,1,1,0,0,1,1,1,1]
+prove force(zero,0,other(compare(k64,out6),goal6p6),0)
+read goal6p7 = [0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,1,1,1,1,0,1]
+prove force(zero,0,other(compare(k128,out6),goal6p7),0)
+prove force(zero,0,other(change(allow6,compare(k148,here)),allow6),0)
+prove force(zero,0,other(change(allow6,compare(k148,out6)),allow6),0)
+prove force(zero,0,other(other(compare(k104,here),compare(k104,out6)),allow6),0)
+read allow7 = change(change(change(other(one,b7),b4),b5),b6)
+read a7 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,0]
+prove force(zero,0,other(allow7,a7),0)
+case out7 = [k1,k3,k5,k7,k13,k46,k17,k19,k21,k23,k29,k62,k112,k114,k116,k118,k124,k95,turn(k104,k228),turn(k104,k230),turn(k104,k224),turn(k104,k226),turn(k104,k232),turn(k104,k203),k140,k142,k136,k138,k128,k163]
+read goal7p0 = [0,1,1,0,1,0,1,0,0,1,0,1,1,0,0,1,0,1,1,0,0,1,0,1,1,0,0,1,0,1]
+prove force(zero,0,other(compare(k1,out7),goal7p0),0)
+read goal7p1 = [1,1,1,1,0,0,1,1,1,1,0,0,1,1,1,1,0,0,1,1,1,1,0,0,1,1,1,1,0,0]
+prove force(zero,0,other(compare(k2,out7),goal7p1),0)
+read goal7p2 = [1,1,1,1,0,1,1,1,1,1,0,1,1,1,1,1,0,1,1,1,1,1,0,1,1,1,1,1,0,1]
+prove force(zero,0,other(compare(k4,out7),goal7p2),0)
+read goal7p3 = [0,1,1,0,1,0,0,1,1,0,1,0,0,1,1,0,1,0,0,1,1,0,1,0,0,1,1,0,1,0]
+prove force(zero,0,other(compare(k8,out7),goal7p3),0)
+read goal7p4 = [1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove force(zero,0,other(compare(k16,out7),goal7p4),0)
+read goal7p5 = [0,1,0,1,0,1,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0]
+prove force(zero,0,other(compare(k32,out7),goal7p5),0)
+read goal7p6 = [0,0,1,1,1,1,1,1,0,0,0,0,1,1,0,0,0,0,0,0,1,1,1,1,0,0,1,1,1,1]
+prove force(zero,0,other(compare(k64,out7),goal7p6),0)
+read goal7p7 = [0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,1,1,1,1,0,1,1,1,1,1,0,1]
+prove force(zero,0,other(compare(k128,out7),goal7p7),0)
+prove force(zero,0,other(change(allow7,compare(k104,here)),allow7),0)
+prove force(zero,0,other(change(allow7,compare(k104,out7)),allow7),0)
+prove force(zero,0,other(other(compare(k132,here),compare(k132,out7)),allow7),0)

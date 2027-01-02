@@ -3,6 +3,10 @@ import os,json,subprocess,re,hashlib,runpy,tempfile,sys
 from pathlib import Path
 assert __debug__
 for name,n,old,new in [
+    ('Bundle',112,'compare(k45,here)','compare(k4,here)'),
+    ('Pairs',84,'compare(k7,here)','compare(k4,here)'),
+    ('Flex',190,'compare(k2,here)','compare(k4,here)'),
+    ('Future',8,'other(one,r1)','other(one,r2)'),
     ('Latch',11,'compare(p1,y)','compare(p1,x)')]:
     print(name)
     src=Path(name+'.obl').read_text();receipt=Path(name+'.json');expected=n
