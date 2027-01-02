@@ -1241,6 +1241,7 @@ Full text: `closure/where/README.md`; page `closure/where/atlas.html`; plate 38;
 - **Going and writing are two kinds of acts** (Finster session): links alone make no record (`no_record_from_links`), and an act of four places takes who is at a place to no place (`who_writes_goes_to_no_place`).
 - **The same step at another place** only with four places, one cell, three directions (`the_same_step_elsewhere`). So the three lives in the cell of who moves, not in the net.
 - **Read into it:** a place is what one can go to by one act without moving others (attack this first).
+- **Near is taken up by run 108:** far is the number of facts between.
 - **Next:** what makes places near; why do new things come in?
 
 ## The pull goes from link to link (Jan 2, Pusey session, step 522)
@@ -1260,3 +1261,14 @@ For hard problems 2 and 3, and for all who have news, charges or waves.
 - **A source sends its news at that speed, and behind it the pull falls with the square of the distance.** One law gives step 522's rest state and the wave.
 - **Corrects step 514:** on this net a whole turn about a place is 1 and not -1.
 - **Put in:** numbers on the cells, passed on by the same round. **Open:** what a source is, lumps of light, and waves of gravity.
+## How far is how many facts lie between (Jan 2, Ellis session, run 108; hard problem 3)
+
+Full text: `closure/far/README.md`; page `closure/far/atlas.html`; plate 39; replay `closure/far/replay.sh`. Builds on run 107 and meets the Lincoln session's three conditions for a ground of near.
+- **far(p, q)** = the number of facts that hold one of p, q and not the other. It is a distance (`Far.it_is_a_distance`, `who_lies_between`), and it reads only the two ends (`reads_the_two_ends`).
+- **It is a price:** just so many records must be rewritten if facts and records are to agree still (`what_must_be_rewritten`), and it is the least number of steps if each rewrites one (`one_at_a_time`).
+- **The least world whose facts tell all places apart is a cube:** three cells, eight places, three facts (`three_cells_at_least`, `it_is_a_cube`, `the_cube_is_there`; 30 of 135 full sets; G36, 36 judgments). Going is an edge, a fact is a face (Finster session: two places and four), a direction is a fact to be crossed (`same_direction`).
+- **Walls:** 27 facts tell 1,000 places apart. If walls lie evenly in all directions, far is the straight distance (Crofton; counted).
+- **Written, not following:** with all seven sure things of the cube nothing is near (`all_that_follows`). Ground: records have cells; or least reach (Lincoln session).
+- **Read into it:** that the agreements of facts and records last while somebody goes (attack this first).
+- **Not shown:** which facts there are. Without facts at very many places the world stays small (`no_farther_than`).
+- **Next:** why should there be walls; why do new things come in?
