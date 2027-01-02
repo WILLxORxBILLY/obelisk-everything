@@ -64,6 +64,23 @@ python3 two_relations.py > two-check.json
 cmp two-check.json "$here/two-check.json"
 lean Order.lean > order-lean.txt
 cmp order-lean.txt "$here/order-lean.txt"
+python3 tailgame.py > pattern-prices.json
+cmp pattern-prices.json "$here/pattern-prices.json"
+cmp policy2.bin "$here/policy2.bin"
+cmp policy63.bin "$here/policy63.bin"
+python3 live_pattern.py > observed.json
+cmp observed.json "$here/observed.json"
+python3 hidden.py > hidden.json
+cmp hidden.json "$here/hidden.json"
+python3 lift_policy.py
+python3 fork.py
+python3 check_pattern.py > pattern-check.json
+cmp pattern-check.json "$here/pattern-check.json"
+python3 pattern_native.py
+cmp pattern.json "$here/pattern.json"
+diff -qr pattern-native "$here/pattern-native"
+lean Pattern.lean > pattern-lean.txt
+cmp pattern-lean.txt "$here/pattern-lean.txt"
 if [ "${VISUALS:-0}" = 1 ]; then
     python3 visuals.py
     cmp explorer.html "$here/explorer.html"
@@ -82,5 +99,9 @@ if [ "${VISUALS:-0}" = 1 ]; then
     cmp order.html "$here/order.html"
     cmp order.svg "$here/order.svg"
     python3 order_ui.py
+    python3 pattern_view.py
+    cmp pattern.html "$here/pattern.html"
+    cmp pattern.svg "$here/pattern.svg"
+    python3 pattern_ui.py
 fi
 echo PASS

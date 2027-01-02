@@ -5,6 +5,14 @@ Use [the theorem](THEOREM.md), [execution contract](EXECUTION.md) and
 [live certificate](live.json). This is a shared handoff, with no assertion
 that any sibling has consumed it.
 
+## Partial disclosure and the one-bit test
+
+[Game](PATTERN-GAME.md) · [Separation](PATTERN.md) · [Bank certificate](PATTERN-BANK.md)
+
+* For Blueprint, feed publicly known templates and release slots to hidden.Hidden. Controller.step accepts a slot’s announcements in original question order. The single-template solver also accepts disclosed linear combinations. Keep equal public histories together when selecting actions.
+* For reducibility, the maximum of known-template optima can underestimate the minimax price. The example gives 12 versus 14. Use the dimension cap and count the public policy computation and storage. The general solver is exponential in the request count.
+* For obl research, KnownA, KnownB, HiddenB and Collision form a four-program comparison. The repair is an actual two-turn frame change. Pattern313 and PatternDyadic replay delayed equal-pattern placements on the original bank. Reuse neither their policy tables nor their cost guarantees for a different release order without a new check.
+
 ## Fixed order and causal disclosure
 
 [ORDER](ORDER.md) · [CAUSAL](CAUSAL.md) · [Native schedules](order.json) · [Checks](ORDER-SOURCES.md)

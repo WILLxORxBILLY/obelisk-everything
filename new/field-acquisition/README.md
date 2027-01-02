@@ -43,6 +43,12 @@ For k≥2 distinct nonzero masks including the sensor, the freely ordered closed
 
 Run `python3 ordered.py 3 1 2 3 4 6` and then exchange 2's successor 3 with 4. The optimum changes from 12 turns to 10. With m masks independent together with the sensor, the exact deterministic worst case is 2(m+B) turns, where B counts a largest disjoint family of release-to-deadline intervals. Run `python3 causal.py` for examples. The calendar code indexes slots from zero.
 
+## When the relation is hidden
+
+[One late coefficient](PATTERN.md) · [Game theorem](PATTERN-GAME.md) · [Six-prime result](PATTERN-BANK.md) · [Explorer](pattern.html) · [Plate](pattern.svg) · [Evidence](PATTERN-SOURCES.md)
+
+A five-read test costs 12 turns for either known list, rising to 14 when one coefficient remains hidden until read four. On the historical ten reads with public relationships and delayed physical masks the exact guarantees are 24 rational turns and 22 dyadic turns. Run `python3 pattern.py 3 1 2 3 4` for a single public pattern, `python3 hidden.py` for the mixed case, and `python3 live_pattern.py` for concrete physical words. The supplied tables cost 256 KiB each and are regenerated during replay.
+
 ## Replay
 
 Use the release ZIP for a self-contained copy of the public interpreter sources, or this folder in the full base repository. The ZIP omits the toolchains and third-party Cargo packages. The public archive lacks obelisk-v8's crate. build.sh copies the documented obelisk-core-stand-in into a temporary tree without modifying the historical interpreter, and requires byte equality with the archived dictionary receipt. This verifies the selected dictionary, not full v8 equivalence. No private v6 sources are required.
@@ -69,4 +75,4 @@ The JSON format uses bit 0 for the first prime, integer row masks, and explicit 
 
 ## Checks and scope
 
-All main commands in the fresh replay exited zero on the recorded versions. Twenty-eight .obl files carry 1,802 judgments including deliberate refutations. One flipped claim per file is required to fail. The provisional failed discoveries supply the required repair collisions. Lean checks thirty-two components independently, see lean.txt, synthesis-lean.txt, carry-lean.txt, zero-lean.txt and order-lean.txt. The verifier uses independent prime sieving and local tests, not an independent proof of the local-global theorem. The run includes no physical measurements, Diophantine search, or universal speed comparison.
+All main commands in the fresh replay exited zero on the recorded versions. Thirty-four .obl files carry 2,140 judgments including deliberate refutations. One flipped claim per file is required to fail. The provisional failed discoveries supply the required repair collisions. Lean checks thirty-eight components independently, see lean.txt, synthesis-lean.txt, carry-lean.txt, zero-lean.txt, order-lean.txt and pattern-lean.txt. The verifier uses independent prime sieving and local tests, not an independent proof of the local-global theorem. The run includes no physical measurements, Diophantine search, or universal speed comparison.
