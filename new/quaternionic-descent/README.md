@@ -1,6 +1,20 @@
 # Obelisk · Quaternionic descent
 
-[Ten signs, matching and erasure lab](matching.html) · [Original four-panel atlas](atlas.html) · [Verified handoff](HANDOFF.md) · [Session and prior-art ledger](SESSION.md) · [Replay log](replay.log)
+## Physical occurrence
+
+[Main result and evidence ledger](OCCURRENCE.md) · [Download the self-contained lab](port.html) · [Restoration instructions](HANDOFF.md) · [Replay log](replay.log)
+
+**Can a single bit say anything about which contacts actually happened?** With an independently addressed command at each socket, private route, and a classical missed alternative insensitive to the fresh command, the answer is yes. In the double-pulse experiment, 100 of 100 passes would certify at least **96 of those trials reached every specified socket**. The probability of that all-pass claim being false under the model is bounded by (121/240)⁵. This is a prospective test, with no acquired hardware shots. [Instrument proof and scoring](CONTACT.md).
+
+| Further physical distinction | Conditional result |
+|---|---|
+| Two genuine halves versus a single undivided turn | [Midpoint](MIDPOINT.md) screens the process using only Clifford tester gates. The two displaced alternatives attain the exact stabilizer ceiling. |
+| A direct route sign versus two active histories | [Balanced](BALANCED.md) resolves the Master V collision. Even arbitrary uncommanded memory has signed mean at most 1/6720 on grouped trials. [Executable circuits](BALANCED-CIRCUIT.md). |
+| Real, quaternionic or unrestricted complex controls | [Bracket](BRACKET.md) obtains optimal zero-fidelity false acceptance 1/496, 1/495 and 1/1023 on one 32-level port. [Route](ROUTE.md) distinguishes retained and escaped records. |
+| The tested state at a physically exposed wire | [Port](PORT.md) forces the frame with eight positive actions. [Continuity](CONTINUITY.md) gives a many-time guarantee with arbitrary private memory. [Circuit](CIRCUIT.md) tests pulse slots with five wires. |
+| The moving-frame anomaly at its junctions | [Junction](JUNCTION.md) gives a three-query coherent witness and a separate source-location condition. |
+
+The tests have different access assumptions. An indistinguishable microscopic replacement inside every exposed boundary remains invisible. The [prior matching lab](matching.html), [four-panel atlas](atlas.html) and [previous session ledger](SESSION.md) provide the underlying geometry.
 
 ## A closed inverse from the cancellation cases
 
@@ -75,4 +89,4 @@ Keep the following distinctions through every rewrite.
 
 The distinct minima above are conditional on their rows. In particular 61,440 is a label count, not a dimension lower bound for enacting a known rotation. The 61,440 nonorthogonal pure states do not serve as a perfectly readable program register. A known reference can drive a reversible control table. An unknown physical occurrence still needs a calibrated read, an isolated bypass and cleanup that leaves no distinguishing external record.
 
-The next joint test is operational. Retain both path records and vary which receiver sees the actual performed command. Compare the order signal of [BYPASS](BYPASS.md) and the axis and diagonal cycle signals of [HIGHER](HIGHER.md) while varying the junction gauge. Tests on a detached simulator cannot authenticate the original event. The dependent silent menus, a gauge-invariant minimum for higher transport, the sharp intermediate imperfect-memory curve and full relative spin/Pin defect category remain open. The [source ledger](SOURCES.md) and [new session comparisons](SESSION.md) distinguish historical claims, new finite certificates and physical premises.
+The remaining experimental test requires an independently bound source. Vary which receiver sees the actual performed command, retaining both path records only in dedicated controls. Compare the order signal of [BYPASS](BYPASS.md) and the axis and diagonal cycle signals of [HIGHER](HIGHER.md) while varying the junction gauge. Tests on a detached simulator cannot authenticate the original event. The dependent silent menus, a gauge-invariant minimum for higher transport, the sharp intermediate imperfect-memory curve and full relative spin/Pin defect category remain open. The [source ledger](SOURCES.md) and [new session comparisons](SESSION.md) distinguish historical claims, new finite certificates and physical premises.

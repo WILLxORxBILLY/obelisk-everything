@@ -1,12 +1,34 @@
 # Verified continuation
 
-**Branch** [frontier/quaternionic-descent](https://github.com/WILLxORxBILLY/obelisk-everything/tree/frontier/quaternionic-descent/new/quaternionic-descent) in WILLxORxBILLY/obelisk-everything. **Tested executable revision** [4a520ed79eb502b1dcb12d5c3134ae0fb8d6c075](https://github.com/WILLxORxBILLY/obelisk-everything/commit/4a520ed79eb502b1dcb12d5c3134ae0fb8d6c075). The following handoff commit adds documentation and receipts and trims one trailing blank line in robust.py. Its standalone native check passed again. No merge into an original lane. Changes from 21ee3c6e are confined to this directory.
+**Branch** [frontier/quaternionic-descent](https://github.com/WILLxORxBILLY/obelisk-everything/tree/frontier/quaternionic-descent/new/quaternionic-descent) in WILLxORxBILLY/obelisk-everything. **Tested code** [d592841289647c48be7c56ea5fe7274cec4a9ca5](https://github.com/WILLxORxBILLY/obelisk-everything/commit/d592841289647c48be7c56ea5fe7274cec4a9ca5). The following receipt commit updates documentation, source indexes and replay.log. All changes from d86d4614 are confined to this directory. No merges to other lanes.
 
-## Newest results and remote restoration
+## Physical occurrence
+
+Start with [CONTACT](CONTACT.md). The main result concerns **counts among the trials actually performed** under a specified physical absence law. Read [OCCURRENCE](OCCURRENCE.md) before applying any of the thresholds. The [offline lab](port.html) contains different test modes. All evidence is proof or simulation. No commands were sent to a laboratory.
+
+A separate sparse checkout pulled the published branch from GitHub and passed a full fresh release rebuild and replay at each of the following revisions. No prebuilt engine was passed. Cargo used the locked crate cache in offline mode. These checks are independent of the working tree, not independent experimental replications.
+
+| Tested revision | Contents at the check | SHA-256 of stdout |
+|---|---|---|
+| 804a457f0 | 12 Lean files through the three control algebras and retained records | `b4107243e83014cce2f5fe45337845090296cb8af07ce70a9c290f0df6160369` |
+| 959ac9f6c | Added the contact instrument and thirteenth Lean file | `23b7a4423bf9524ad96feb5a9b1a78f8eedf339cc47ecd671484c1fdf0b8f969` |
+| d59284128 | Added common E/U midpoint replay and lab | [log](replay.log) `1417e398739c071a2284641e93301071e9124ac3b37bc3eb0cc9507104c00432` |
+
+The full command was `sh replay.sh /workspace/occ-run3` with OBELISK_LANG unset, in this directory in the independent checkout. Choose an unused absolute path on a new machine. See the sparse retrieval and build instructions below. The earlier historical v6 selection was not rebuilt in this pass. The six new Lean files verify arithmetic, the route filter on arbitrary lengths, finite implications, junction identities and count thresholds. General operator proofs and physical hypotheses are in the manuscripts. The log reported no sorryAx. Thirty QASM fixtures are tracked across five circuit families. Browser validation is separate. Run `python3 -B test_port.py` with Python Playwright and Chromium installed at /usr/bin/chromium. At 1260 and 375 pixels it checked all 6,720 closed pairs, three fields and all 202 contact-count inputs against the exact Python scorer. Lab SHA-256 `1be50249ca943a7a4170402666b487f05fb4bd12bf154859142a30f6b250f64a`.
+
+### Next physical transfers
+
+* **Entropy and source continuity.** [Record identity](CONTACT.md) is the bridge from a counterfactual decoder to observed trial counts. Test the blind absence law by independently removing the source input on randomly assigned control trials. Do not infer the law from the score. Quantifying count guarantees under calibrated departures from subchannel independence remains open beyond the conditional allowances.
+* **Master and acquisition.** [Balanced](BALANCED.md) prices source influence on both active orders and tolerates coherent route changes. Its decoder fixes the repeated input arm. It is not a claim about arbitrary switching inputs. [Bracket](BRACKET.md) allows those with a stronger calibrated supply.
+* **Protected realization.** [Midpoint](MIDPOINT.md) adds a process test to the proposed state pilot. Keep the two shot sets and rejection rules distinct. For the U chart, the native transport and mask identities are checked. A physical calibrated circuit export would still be needed there. The circuit fixtures use E.
+* **Higher closure.** [Junction](JUNCTION.md) gives an active moving pair test and an independent local challenge. Keep the pair-phase supply separate from a physical realization of the ordered Clifford pulses. No list of interpreter successes identifies a material source.
+* **Cross-platform context.** [Head snapshots](occurrence-heads.tsv) and [source objects](occurrence-sources.tsv) bind the retrieved updates through the two reads, including Master VI and Core XVI. They do not index private live dialogue. Do not identify a source with a branch, its commit author or a software opcode.
+
+## Earlier matching results and restoration
 
 Start at [MATCHING](MATCHING.md) and [the lab](matching.html). The current original-Rust adaptation of the six upstream files is [CONCORDANCE](CONCORDANCE.md). The exact hidden, noisy, and physical interfaces are [ERASURE](ERASURE.md), [ROBUST](ROBUST.md) and [BYPASS](BYPASS.md). The classification, execution and coherence results are [FLAT](FLAT.md), [ENACT](ENACT.md) and [HIGHER](HIGHER.md). Read [SESSION](SESSION.md) with [SOURCES](SOURCES.md) for the context and retrieval limits.
 
-An independent sparse checkout fetched the published GitHub branch at 004f66e7, 98c3b74c6 and 4a520ed79, each in turn. Each revision passed its full replay with a fresh release build of the Rust compiler, exit 0. No prebuilt executable was supplied to those three runs. Locked crate downloads were already cached. At the last revision the command from this directory was `sh replay.sh /workspace/full-r5` with Cargo in offline mode. [Output](replay.log) SHA-256 `2c6dfd0d70e0e4b65a71841f747c92d5df5d225274b5c6f28f4ec40f3587a410`. It includes all three pinned JavaScript checks, seven Lean files, matching reconstruction, adaptive and fixed searches, all Rust replay equivalences, the controlled junction and the deletion search. No general Rust compiler correctness claim follows.
+An independent sparse checkout fetched the published GitHub branch at 004f66e7, 98c3b74c6 and 4a520ed79, each in turn. Each revision passed its full replay with a fresh release build of the Rust compiler, exit 0. No prebuilt executable was supplied to those three runs. Locked crate downloads were already cached. At the last revision the command from this directory was `sh replay.sh /workspace/full-r5` with Cargo in offline mode. [Historical output](https://github.com/WILLxORxBILLY/obelisk-everything/blob/d86d4614f8e997cd71b7040b6a6c8c600d117fcf/new/quaternionic-descent/replay.log) SHA-256 `2c6dfd0d70e0e4b65a71841f747c92d5df5d225274b5c6f28f4ec40f3587a410`. It includes all three pinned JavaScript checks, seven Lean files, matching reconstruction, adaptive and fixed searches, all Rust replay equivalences, the controlled junction and the deletion search. No general Rust compiler correctness claim follows.
 
 Test the new HTML without a server using `python3 test_matching.py` with Python Playwright and Chromium installed at /usr/bin/chromium. It passed at 1260 and 375 pixels including all 480 paths on both menus across the four local sign classes. The lab computes real vectors and every sign in the browser. It uses no network or external dataset. For portable viewing download the raw HTML. The HTML SHA-256 is `a6721a4253c750741a6d959cfc6503919d79aeab27225fb06b899d084ff86161`.
 
@@ -64,8 +86,15 @@ Use Python 3.12 with SymPy 1.14, Node 24, Lean and Lake 4.36.0, a C++17 compiler
 | 004f66e7 | Imperfect hidden game, exact erasures and balanced order reference |
 | 98c3b74c6 | Cancellation-derived matching, four exact query prices and Rust compatibility |
 | 4a520ed79 | Common eight-grade fixed optimum for all 1,024 fibers and interactive inversion |
+| 4d96c31bd | Eight positive probes and fifteen two-port settings |
+| 161ccb59a | Carrier continuity and adaptive reuse |
+| 558935d0c | Circuit faults and anomalous junction contacts |
+| bca8a4fbb | Six active calls, grouped blind command test, information price |
+| 804a457f0 | Arbitrary targets, three field-dependent optima, joint leakage law |
+| 959ac9f6c | Actual contact counts and adaptive scorer |
+| d59284128 | Two midpoints, calibrated Clifford-only verifier and contact-count lab |
 
-## Cross-session transfers
+## Earlier cross-session transfers
 
 * **Joint acquisition and language.** The six pinned case files remain byte-identical in cases/. To rerun just the interpreter transfer use `python3 concordance.py "$OBELISK_LANG"`. Respect the one-model rule, binary product grouping and parity composition. The matching addresses use the volume order of §1. Recompute sign conventions on changing the axis ordering.
 * **Integration and entropy.** The grade-only challenge supports the explicit loss-to-entropy proof. For T writes the exact integer plateau uses the stated full service and a sufficiently small positive noise bound. The general optimal dimension curve remains open. The erasure results concern surviving equations at zero error.
