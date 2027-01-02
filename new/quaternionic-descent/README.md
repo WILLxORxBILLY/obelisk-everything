@@ -1,6 +1,12 @@
 # Obelisk · Quaternionic descent
 
-## The physical boundary
+## Deriving a second physical bank
+
+[What is unavoidable](ANCHOR.md) · [One reset](RESET.md) · [Two forward calls](EMERGENT.md) · [Experiment explorer](anchor.html) · [Ledger](ANCHOR-SOURCES.md) · [Handoff](HANDOFF.md)
+
+One installed bank and one unknown interaction suffice under a closed 16-level hidden-memory cap. A reset probability above 15/16 forces independent storage. Perfect return using two forward calls on a connected spanning menu of sixteen real probes forces an exchange and gives an executable second bank. A complete copy of all controls and observations still defeats absolute identification. [All 32 words and the exact obstruction](WORDS-ANCHOR.md).
+
+## Earlier physical boundary
 
 [Start here](BOUNDARY.md) · [Sources and prior art](BOUNDARY-SOURCES.md) · [Independent replay](replay.log) · [Cross-session handoff](HANDOFF.md)
 

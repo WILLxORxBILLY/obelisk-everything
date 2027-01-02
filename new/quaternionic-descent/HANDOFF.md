@@ -1,10 +1,48 @@
 # Verified continuation
 
-**Current branch** [frontier/quaternionic-descent](https://github.com/WILLxORxBILLY/obelisk-everything/tree/frontier/quaternionic-descent/new/quaternionic-descent). [Tested code at 3687bb54](https://github.com/WILLxORxBILLY/obelisk-everything/commit/3687bb54eaa0ff327680ab4bec2ffc8454e1ddfb). The following documentation and receipt commit adds the explanatory manuscripts, indexes and the byte-identical final stdout. This pass starts from [06033b58](https://github.com/WILLxORxBILLY/obelisk-everything/commit/06033b58de07ffcb795ec04b4839f4b693fdc947). All branch changes in this pass are confined to new/quaternionic-descent. No other branch was merged or edited.
+## Current physical anchor handoff
+
+**Published branch** [frontier/quaternionic-descent](https://github.com/WILLxORxBILLY/obelisk-everything/tree/frontier/quaternionic-descent/new/quaternionic-descent). Start with [the answer](ANCHOR.md), [the one-call proof](RESET.md), [the exchange proof](EMERGENT.md) and [the duplicate](WORDS-ANCHOR.md). [Ledger](ANCHOR-SOURCES.md) separates the source assumptions and prior art. The pass begins at [e8ca33bc](https://github.com/WILLxORxBILLY/obelisk-everything/commit/e8ca33bcb0f8849e9e7a863d6ada888de12b01eb). All changes are confined to new/quaternionic-descent. The final documentation commit after [tested code](https://github.com/WILLxORxBILLY/obelisk-everything/commit/8e49a4b0776094fd98054d4b6f46b5505afc621c) adds the manuscript, ledger, indexes and [full stdout](replay.log).
+
+### Independent retrieval
+
+A separate sparse checkout retrieved each of the following revisions from GitHub. Each run used fresh scratch space, no supplied executable and an offline Rust release rebuild from the locked crate cache. All three exited 0.
+
+| Tested revision | Scope | SHA-256 of stdout |
+|---|---|---|
+| 8dd62d379e1c5b874c65e7b2ce1fe12bdba44d27 | 27 Lean files through the scalar center tests | `8e3f12ef1122dbb807f3db09843a0f6bea40d096ec5cf241e1dcbf4f8382ce98` |
+| de1e079dfb3f1213c41d23a2d973239c57622a9d | 28 Lean files through hidden coupling, echo and forward witness | `63d9159e8fd2964be1858986cd2b7b314ded69293a5fd6cbbad91e7a84280859` |
+| 8e49a4b0776094fd98054d4b6f46b5505afc621c | 29 Lean files including reset, polar error and stream price | `c58b0fc4663e9d0bb640b935f72cb82d6a5004dea516e6a26bc927d958af471e` |
+
+Use [the sparse retrieval instructions](#resume-without-this-machine) below. In the research directory run the following with the versions in replay.log. Choose a writable scratch parent. A first build requires the dependencies or a populated Cargo cache.
+
+~~~sh
+unset OBELISK_LANG
+work=$(mktemp -d)
+sh replay.sh "$work/current" > "$work/stdout"
+cmp replay.log "$work/stdout"
+cmp acquisition.json "$work/current/generated/receipts.json"
+python3 -B test_anchor.py
+~~~
+
+The final independent run used Python 3.12.14, Node 24.22.3, Lean 4.36.0, g++ 14.2.0 and rustc 1.101.0. The original Rust parser and engine ran with the [archived stand-in for the unavailable v8 dependency](NATIVE.md). The pinned upstream checker outputs and native receipts matched. The historical v6 build below is earlier evidence. The seven additional Lean files check the duplicate and policy argument, finite separation, probe costs, center collisions and algebraic, statistical and spectral inequalities. Printed axiom dependencies were empty or subsets of propext, Classical.choice and Quot.sound. The continuous operator, dimension and matrix identity arguments remain written proofs. This is independent retrieval of the same code, not an independent physical experiment.
+
+The last command is a separate optional offline browser check with Python Playwright and /usr/bin/chromium. It passed at widths 1260 and 375 in both checkouts. The four panels checked 7,967 erasure limits, 12,880 correlation budgets, 2,570 bypass scores and 16,388 coupling settings. [Explorer](anchor.html) SHA-256 `2e9ca6207430631ad2503edec9615e6521180fcc70e23149893a08bfc478b251`.
+
+### Transfer the assumptions with the result
+
+* For actual intervention use [the seven erasure controls](ERASE-CIRCUIT.md). The local simulation checks 3,072 grade windows. Score only data acquired under the matching protocol. Echo, charged reset and two-handle erasure have different null ceilings. There were zero hardware trials in this pass.
+* For physical occurrence preserve the moving duplicate, the sealed seventeenth level, the partial exchange and the reused mask as mandatory counterexamples to stronger inferences. A uniform average supplied to the software is insufficient if the device can see the setting. No device score establishes its own upper memory bound.
+* For transfer to the core acquisition question read [Center](CENTER-ANCHOR.md). Price the high-character coupling and its inverse. Reusing the same label does not prove restoration of a hidden state. For the geometry keep [Lift](LIFT.md) and [Higher](HIGHER.md) separate. The exchange test discards central phases.
+* Further work can target the best robust constants for the minimal connected real menu under drifting hidden states. For an actual installation the first missing evidence is the trusted placement of the local randomization and detector, all participating memory and the behavior under removal or movement of that installation. Published handoffs are evidence of prior analyses only.
+
+## Previous physical boundary handoff
+
+**Earlier branch checkpoint** [frontier/quaternionic-descent](https://github.com/WILLxORxBILLY/obelisk-everything/tree/frontier/quaternionic-descent/new/quaternionic-descent). [Tested code at 3687bb54](https://github.com/WILLxORxBILLY/obelisk-everything/commit/3687bb54eaa0ff327680ab4bec2ffc8454e1ddfb). The following documentation and receipt commit adds the explanatory manuscripts, indexes and the byte-identical final stdout. This pass starts from [06033b58](https://github.com/WILLxORxBILLY/obelisk-everything/commit/06033b58de07ffcb795ec04b4839f4b693fdc947). All branch changes in this pass are confined to new/quaternionic-descent. No other branch was merged or edited.
 
 ## Physical boundary verification
 
-Read [Boundary](BOUNDARY.md), then [Handles](HANDLES.md), [Mixer](MIXER.md), [Loop](LOOP.md) and [Lift](LIFT.md). [Sources](BOUNDARY-SOURCES.md) lists the cross-branch evidence, assumptions and prior art. Rebuild from a new destination by the [sparse retrieval instructions](#resume-without-this-machine) below. Run the current replay with OBELISK_LANG unset and compare stdout with [replay.log](replay.log) on the recorded versions.
+Read [Boundary](BOUNDARY.md), then [Handles](HANDLES.md), [Mixer](MIXER.md), [Loop](LOOP.md) and [Lift](LIFT.md). [Sources](BOUNDARY-SOURCES.md) lists the cross-branch evidence, assumptions and prior art. Rebuild from a new destination by the [sparse retrieval instructions](#resume-without-this-machine) below. Run the current replay with OBELISK_LANG unset and compare stdout with [the earlier log](https://github.com/WILLxORxBILLY/obelisk-everything/blob/e8ca33bcb0f8849e9e7a863d6ada888de12b01eb/new/quaternionic-descent/replay.log) at that historical checkpoint.
 
 | GitHub code revision | Independent full run in separate checkout | SHA-256 of stdout |
 |---|---|---|
