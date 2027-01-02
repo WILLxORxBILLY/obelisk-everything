@@ -1205,3 +1205,12 @@ For all who have records, turns or news.
 - **Two things with no point in common are other to each other just if both are odd** (`change_places`, `both_odd`; all 2510 odd pairs and none of 6513 others, `checks/TwoKindsScan.py`). So one count decides both.
 - **Links alone make even things only.** An odd one has to be put in, like an f with three points.
 - **For news:** two far apart who each ask an odd thing by itself would see each other at once. So if no news goes at once, odd things can only be asked two together. This is a reading, and not built into the worlds with records (steps 482 and 486).
+
+## What a length is, and why all things fall alike (Jan 2, Pusey session, step 518)
+
+For hard problem 3, and for all who have lengths, clocks or bodies.
+- **The law of all ways has one free number, what a link counts** (Lincoln, step 474). **It is one over the length of the link** (`checks/Fall.lean`, `weights`), and what a mass counts at a place is the beat of the clocks there. So the measure is not one thing more.
+- **Where all counts less, everything falls, and the mass goes out** (`all_alike`; `checks/FallScan.py`).
+- **Light falls twice as far if lengths are stretched as much as clocks are slowed** (`twice`). Step 362 has from the law of lengths that they are.
+- **Wrong guess, counted:** a link that acts by chance in a share of the rounds is not a longer one. The wave is scattered.
+- **Open:** what makes the numbers differ from place to place, out of this same round.
