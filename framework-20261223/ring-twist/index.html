@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Step 304: the ring sign with the most ways is step 236's twisted bit</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#1d2433;--mute:#5b6577;--line:#d6dbe4;--bg:#fbfbfd;--card:#fff}
+body{font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg);margin:0;padding:24px;max-width:980px}
+h1{font-size:21px;margin:0 0 4px}h2{font-size:16px;margin:0 0 8px}p.sub{color:var(--mute);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 14px}
+button,select{font:inherit;font-size:14px;padding:4px 10px;margin:2px;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer}
+table{border-collapse:collapse;font-size:13px}td,th{border:1px solid var(--line);padding:3px 8px;text-align:left}
+</style></head><body>
+<h1>Step 304: the ring sign with the most ways is step 236's twisted bit</h1>
+<p class="sub">A contact a g + b h is a parent times a link with sign a b. So step 236's bit round a ring is (−1)^L times the product of the link signs. The number of the round (steps 478, 490) is det(1 + A). Flip the links and watch.</p>
+<div class="card"><h2>A ring of links</h2>ring of <select id="len"></select> links<div id="links"></div>
+<table id="out"></table><p id="note" class="sub"></p></div>
+<script src="data.js"></script>
+<script>
+const $=id=>document.getElementById(id);let s=[1,1,1,1];
+for(let L=3;L<=10;L++){const o=document.createElement('option');o.value=L;o.textContent=L;$('len').appendChild(o)}$('len').value=4;
+function det(M){const n=M.length;M=M.map(r=>r.map(x=>BigInt(x)));let sign=1n,prev=1n;
+ for(let k=0;k<n-1;k++){if(M[k][k]===0n){let p=k+1;while(p<n&&M[p][k]===0n)p++;if(p===n)return 0n;[M[k],M[p]]=[M[p],M[k]];sign=-sign}
+  for(let i=k+1;i<n;i++)for(let j=k+1;j<n;j++)M[i][j]=(M[i][j]*M[k][k]-M[i][k]*M[k][j])/prev;prev=M[k][k]}return sign*M[n-1][n-1]}
+function render(){const L=s.length;$('links').innerHTML='';s.forEach((x,k)=>{const b=document.createElement('button');b.textContent=`link ${k+1}: ${x>0?'+':'−'}`;b.onclick=()=>{s[k]=-s[k];render()};$('links').appendChild(b)});
+ const A=[...Array(L)].map(()=>Array(L).fill(0));for(let k=0;k<L;k++){const i=k,j=(k+1)%L;A[i][j]=s[k];A[j][i]=-s[k]}
+ const D=det(A.map((r,i)=>r.map((x,j)=>x+(i===j?1:0))));const prod=s.reduce((a,b)=>a*b,1);const h=(L%2?-1:1)*prod;
+ $('out').innerHTML=`<tr><th>step 236's bit</th><td id="bit">${h<0?'−1 (twisted)':'+1'}</td></tr><tr><th>det(1 + A)</th><td id="num">${D}</td></tr>`;
+ const row=RINGS[L];$('note').textContent=`For a ring of ${L}: twisted gives ${row.twisted}, the other ${row.not} (data.js). ${L%2?'Odd ring: the count leaves the bit free.':'Even ring: the most ways come with the twisted bit.'} Check: ${String(D)===String(h<0?row.twisted:row.not)?'agrees':'MISMATCH'}.`}
+$('len').onchange=()=>{s=Array(+$('len').value).fill(1);render()};render();
+</script></body></html>

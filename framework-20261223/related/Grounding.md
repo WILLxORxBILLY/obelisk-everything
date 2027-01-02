@@ -1131,6 +1131,21 @@ Billy: "NO MORE FUCKING QUESTIONS". Step 300.
 
 ---
 
+### Run BB. The ring sign with the most ways and step 236's bit
+
+Billy: "NO MORE FUCKING QUESTIONS". Step 304.
+
+**Collision.** Pusey's steps 478 and 490 pick a ring sign by the most ways; step 236 found one free bit per cycle.
+
+**Report.**
+1. *A contact is a parent times a link.* [Lean]
+2. *On even rings the most ways come with step 236's twisted bit; on odd rings the count leaves it free.* [exact; square and triangle in Lean]
+3. *On nets every best choice is twisted on every even face.* [exact]
+
+**Outcome.** The two are one; on even rings the bit settles to twisted.
+
+---
+
 ## Where each earlier result stands
 
 | Result | Register | In `.obl` | Supplied or outside |

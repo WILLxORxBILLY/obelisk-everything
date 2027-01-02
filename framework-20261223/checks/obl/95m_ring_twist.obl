@@ -1,0 +1,26 @@
+# Step 304. Billy, Jan 2: "NO MORE FUCKING QUESTIONS". Is the ring sign with the most ways (the Pusey session's steps 478 and 490) step 236's bit?
+# A square of four points; cases: the 16 sign choices of its four links, taken round the ring (p plus, m minus). si: link i is plus.
+#   twisted: step 236's bit round the square is -1 (the product of -a b round four contacts, which is the product of the link signs).
+#   nine: the number of the round, det(1 + A), is 9 (else 5; RingTwist.square_number and checks/RingTwistScan.py).
+# With one read, the number in a judgment is its value; with a list, the group of cases that read alike, numbered as they first come up.
+model Square {
+  case [qpppp, qpppm, qppmp, qppmm, qpmpp, qpmpm, qpmmp, qpmmm, qmppp, qmppm, qmpmp, qmpmm, qmmpp, qmmpm, qmmmp, qmmmm]
+}
+read s1 = [1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+read s2 = [1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]
+read s3 = [1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0]
+read s4 = [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0]
+read twisted = [0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0]
+read nine = [0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0]
+# the most ways come exactly with the twisted bit
+prove force(twisted, 1, nine, 1)
+prove force(twisted, 0, nine, 0)
+# three links alone never settle it: the bit is round the ring, not in any link
+prove force([s1, s2, s3], 0, nine, "free")
+prove force([s1, s2, s3], 1, nine, "free")
+prove force([s1, s2, s3], 2, nine, "free")
+prove force([s1, s2, s3], 3, nine, "free")
+prove force([s1, s2, s3], 4, nine, "free")
+prove force([s1, s2, s3], 5, nine, "free")
+prove force([s1, s2, s3], 6, nine, "free")
+prove force([s1, s2, s3], 7, nine, "free")

@@ -1,0 +1,1 @@
+const RINGS = {"3": {"twisted": 4, "not": 4}, "4": {"twisted": 9, "not": 5}, "5": {"twisted": 11, "not": 11}, "6": {"twisted": 20, "not": 16}, "7": {"twisted": 29, "not": 29}, "8": {"twisted": 49, "not": 45}, "9": {"twisted": 76, "not": 76}, "10": {"twisted": 125, "not": 121}};
