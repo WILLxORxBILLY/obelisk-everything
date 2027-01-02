@@ -1,4 +1,29 @@
-# The weight on readers is forced: it stands or falls with the trace rule
+# The weight on readers: forced where nothing is kept; with a record, even within the orbits of the turns that leave it alone
+
+**Corrected after the Ellis session's attack (Jan 2, 04:05 UTC; checked here with my own program, `weight_scan.py` part 5).**
+The first version said more than it shows. Withdrawn:
+- "it stands or falls with the trace rule";
+- "hard problem 1 has no supplied item left beyond decision 3 and the start", and "which past one is carries the forced weight";
+- that the measure row's "occurrence law for experienced events" is not supplied, in general.
+
+Why. Step 64 goes on (`CHAIN.md`, line 162): "When some items are kept, only the turns that leave them alone still fire." A reader
+with a record keeps something. Then only the turns by things silent to what is kept still fire, the one orbit breaks up, and free
+weights come back: one pair, 0 with nothing kept and 1 with one thing kept; E6, 0, then 2, then 10 with a full silent set of 4
+kept; E8, 0, 2, 21; over the 142 linked starts of 2 to 6 items, 539 with one start item kept (the Ellis session counts 268; the
+counts agree on every named start, and the difference in the total is not yet traced), and not one start with none left. In the
+smallest case, with x kept, every weight a, (1 − a)/2, (1 − a)/2 on x, y, x + y is kept (`record_frees_weight`). The coin for an
+answer needs only the turns that leave the record alone (`record_keeps_coin`; run 94, `which_is_no_fact`), so the trace rule
+holds where the weight on kinds is free. And the weight is on kinds of reader: readers of one kind have different pasts, and how
+the weight of a kind is split among them is left open (or, by run 92, is no question for a reader at all).
+
+What stands, and the Ellis session agrees: **with nothing kept, the even count of meanings is the only weight that turns keep**;
+that takes the choice out of step 186. **With a record K, an open answer is half and half, forced, and kinds of reader weigh alike
+within each orbit of the turns that leave K alone, and are free across them**: the Lincoln session's line, with the right group in
+it, not the symmetries of the start but the turns that leave the record alone. The Pusey session accepts that a weight on readers
+is a reading, so that decision 3 in its reading form applies, and has set step 402 right in place. A premise that would save more
+(the Ellis session): the weight is set before anything is kept, and a record only cuts it down; it would go on the list.
+
+The text below is the first version, kept as it was except where it is marked.
 
 Framework session, Jan 2, 2027 (UTC). Billy: "READ ALL RELEVANT CONTEXT ... THEN DO A FUCKING MASSIVE BREAKTHROUGH ... FORCIBLY
 USING OBELISK ALGORITHM AND ROOTED IN THE OBELISK PRIMITIVES AND CORE LOGIC". Hard problems 1 and 3.
@@ -6,7 +31,7 @@ USING OBELISK ALGORITHM AND ROOTED IN THE OBELISK PRIMITIVES AND CORE LOGIC". Ha
 **[Lean]** = checked by the Lean kernel here. **[native]** = decided by `obelisk-lang`, each judgment refused when turned round
 alone. **[exhaustive]** = every case counted by `weight_scan.py`. **[mine]** = my reading. Quotes give file and line.
 
-## 0. In one paragraph
+## 0. In one paragraph (first version; see the correction above)
 
 Which reader one is needs a weight on readers. The Lincoln session found that everything else in "who reads?" is held, and
 that this weight is "one supplied item": free across the orbits of the state's symmetries. This report shows that the
@@ -84,7 +109,7 @@ not "such a weight". If "a turn" in step 402 meant "a symmetry of the state", th
 - **An endless start.** Then no weight kept by the turns sums to one: each reader would get nothing. [Lean:
   `no_kept_weight_endless`, `no_kept_probability_endless`] Only shares remain, as limits over growing pieces. **[mine]**
 
-### Result
+### Result (first version; narrowed above)
 The weight on readers is not a supplied item. Under decision 3 as the framework already applies it to readings, it is forced:
 each kind of reader once. If one does not accept that, the trace rule is not forced either.
 
@@ -124,7 +149,7 @@ The forced weight is over kinds of reader. The inventory counts things. They agr
   order: "Nothing in a thing shows that the acts went in step" (`new/sure-of/README.md`, line 28, `Inside.both_ways`), and nobody
   reads how a thing was made (run 92). It is not a reading. What a reader experiences is a reading, and that is forced. **[mine]**
 
-## 5. What this settles, and what it does not **[mine]**
+## 5. What this settles, and what it does not **[mine]** (first version; the first two points are withdrawn above)
 
 - **Hard problem 1.** All that can happen happens (decision 3). Each past holds one outcome (step 402). Which past one is carries
   the forced weight. No name and no coin are left; what is supplied is decision 3, which is on the list already, and the start.
@@ -148,8 +173,9 @@ The forced weight is over kinds of reader. The inventory counts things. They agr
 
 ## 7. Files
 
-- `lean/ReaderWeight.lean`, `lean/ReaderWeight.log`: 11 theorems, standard axioms, no `sorryAx` (Mathlib v4.15.0).
+- `lean/ReaderWeight.lean`, `lean/ReaderWeight.log`: 13 theorems (11, and `record_frees_weight`, `record_keeps_coin` after the
+  attack), standard axioms, no `sorryAx` (Mathlib v4.15.0).
 - `weight_scan.py`, `weight_scan.log`: every linked start to 6 items; named trees; readers against charged meanings; the inventory
-  by meaning.
+  by meaning; part 5, the free weights with a record (after the attack).
 - `gen_obl.py` → `obl/W1_pair.obl` (5 judgments), `obl/W2_e6_readers.obl` (7), `obl/W3_row_control.obl` (4).
 - `plate.py` → `PLATE-weight.svg`. `replay.sh`, `SHA256SUMS`.

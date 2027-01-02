@@ -11,6 +11,9 @@ proves what follows.
 * `no_kept_weight_endless`, `no_kept_probability_endless`: on an endless orbit no such weight sums to one.
 * `pair_turns_force`, `sym_kept_not_turns`: the smallest case, the bare pair. The turns force one third each; the
   start's own symmetry alone does not (the weight 1/4, 1/4, 1/2 is kept by it and not by the turns).
+* `record_frees_weight`, `record_keeps_coin` (after the Ellis session's attack): with x kept only the turn by x fires, every
+  weight a, (1 - a)/2, (1 - a)/2 is kept, and y and x + y still weigh alike. So the coin is forced with a record and the weight
+  on kinds is not.
 * The E6 start, by certificate: every charged meaning is reached from a start item by turns (`all_charged_reached`),
   turns keep charge (`turns_keep_charge`), so the readers are exactly the 36 charged meanings (`charged_count`); two
   readers are other in 720 of 1296 pairs (`other_pairs`); the start's flip keeps a weight that the turns do not
@@ -80,6 +83,18 @@ theorem sym_kept_not_turns : (∀ m, wSym (Sw m) = wSym m) ∧ wSym 0 + wSym 1 +
   · intro m; fin_cases m <;> simp [wSym, Sw]
   · norm_num [wSym]
   · norm_num [wSym, Tx]
+/-- **With a record the weight is free again** (the Ellis session's attack). Keep x. The turn by y moves x (to x + y), so
+only the turn by x still fires (step 64), and every weight a, (1 - a)/2, (1 - a)/2 is kept by it. -/
+theorem record_frees_weight (a : ℝ) : Ty 0 ≠ 0 ∧ Tx 0 = 0 ∧
+    (∀ m, (![a, (1 - a) / 2, (1 - a) / 2] : Fin 3 → ℝ) (Tx m) = (![a, (1 - a) / 2, (1 - a) / 2] : Fin 3 → ℝ) m) := by
+  refine ⟨by decide, by decide, ?_⟩
+  intro m; fin_cases m <;> simp [Tx]
+
+/-- **But the coin stays forced**: any weight kept by the turn by x gives y and x + y the same weight. -/
+theorem record_keeps_coin (w : Fin 3 → ℝ) (hx : ∀ m, w (Tx m) = w m) : w 1 = w 2 := by
+  have h := hx 1
+  simp only [Tx, Matrix.cons_val_one, Matrix.head_cons] at h
+  exact h.symm
 end pair
 
 section e6
@@ -120,6 +135,8 @@ end ReaderWeight
 #print axioms ReaderWeight.no_kept_probability_endless
 #print axioms ReaderWeight.pair_turns_force
 #print axioms ReaderWeight.sym_kept_not_turns
+#print axioms ReaderWeight.record_frees_weight
+#print axioms ReaderWeight.record_keeps_coin
 #print axioms ReaderWeight.charged_count
 #print axioms ReaderWeight.turns_keep_charge
 #print axioms ReaderWeight.all_charged_reached

@@ -1298,7 +1298,25 @@ together. Lincoln, attacks on the reader and places (start-fork E6, who-acts, ro
 (the attack on 374). Turok, step 176's run half (before_is_part, any_order_happens; all 145,152 full runs of the bare frame to depth 2), after Common_15 to 21.
 Finster, the ten words (not merged here).
 
-## 19. The weight on readers is forced (Jan 2, framework session; after Billy's "DO A FUCKING MASSIVE BREAKTHROUGH")
+## 19. The weight on readers (Jan 2, framework session; after Billy's "DO A FUCKING MASSIVE BREAKTHROUGH")
+
+**Corrected after the Ellis session's attack (04:05 UTC), all four points taken; the counts rebuilt here by my own program
+(`closure/weight/weight_scan.py`, part 5).** Step 64 goes on: "When some items are kept, only the turns that leave them alone
+still fire." A reader with a record keeps something; then the one orbit breaks up and free weights come back (one pair 1 with one
+thing kept; E6 2, and 10 with a full silent set kept; E8 2 and 21; the 142 linked starts 539 with one start item kept, none with
+none left; the Ellis session counts 268 over the 142, the same on every named start, the difference not yet traced). With x kept
+on one pair, every weight a, (1 − a)/2, (1 − a)/2 is kept (`record_frees_weight`), while y and x + y still weigh alike
+(`record_keeps_coin`). So: **withdrawn** are "stands or falls with the trace rule", "hard problem 1 has no supplied item left",
+"which past one is carries the forced weight" (the weight is on kinds; one kind holds readers with different pasts, and how its
+weight splits among them is open, or no question by run 92), and the general claim on the occurrence law. **What stands:** with
+nothing kept, the even count of meanings is the only weight turns keep, which takes the choice out of step 186; with a record K,
+an open answer is half and half, forced, and kinds of reader weigh alike within each orbit of the turns that leave K alone and are
+free across them: the Lincoln session's line with the right group (the turns that leave the record alone, not the start's
+symmetries). The Pusey session accepts that a weight on readers is a reading and has set step 402 right in place ("a turn" there
+meant a symmetry of what is there). The Pusey session's own attack, silent sets of one size in two orbits, is the same point in
+another form. First version below, kept as it was.
+
+
 
 Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PASS here; in run_all.
 

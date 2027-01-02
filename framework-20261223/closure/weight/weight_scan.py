@@ -56,6 +56,23 @@ def orbits_under(perms, S, n):
         v = left.pop(); count += 1
         for p in perms: left.discard(act(p, v, n))
     return count
+def orbits_kept(S, K):
+    # orbits of readers under the turns that leave every member of K alone: turns by readers silent to all of K
+    R = S.made(); actors = [a for a in R if all(S.B(a, k) == 0 for k in K)]
+    left = set(R); count = 0
+    while left:
+        v = left.pop(); count += 1; st = [v]; seen = {v}
+        while st:
+            u = st.pop()
+            for a in actors:
+                w = u ^ a if S.B(u, a) else u
+                if w not in seen: seen.add(w); st.append(w); left.discard(w)
+    return count
+def full_silent_set(S):
+    R = sorted(S.made()); K = []
+    for v in R:
+        if all(S.B(v, k) == 0 for k in K): K.append(v)
+    return K
 def connected(n, edges):
     adj = {i: set() for i in range(n)}
     for a, b in edges: adj[a].add(b); adj[b].add(a)
@@ -140,3 +157,10 @@ if __name__ == "__main__":
             tot = sum(T.values()); lo, hi = min(T.values()), max(T.values())
             line.append(f"d{d}: {hi/lo:.6f}" if lo else f"d{d}: (some meaning not yet made)")
         print(f"  {name:10s} most over least share, all things up to depth d: " + ", ".join(line))
+    print("Part 5. With a record (the Ellis session's attack): only the turns that leave the kept things alone still fire (step 64).")
+    for name, S in named.items():
+        f0 = orbits_kept(S, []) - 1; f1 = orbits_kept(S, [1]) - 1; K = full_silent_set(S); fk = orbits_kept(S, K) - 1
+        print(f"  {name:14s} free weights: nothing kept {f0}; one start item kept {f1}; a full silent set of {len(K)} kept {fk}")
+    tot = sum(orbits_kept(S, [1]) - 1 for S in starts); none = sum(orbits_kept(S, [1]) == 1 for S in starts)
+    print(f"  142 linked starts, one start item kept: free weights {tot} in all; starts with none left: {none}")
+
