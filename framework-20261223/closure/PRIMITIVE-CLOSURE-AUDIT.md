@@ -1475,4 +1475,16 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   sphere; from memory, to be checked: (1 + 2iX)/√5 and its like are the V gates of Lubotzky, Phillips and Sarnak; and an attack:
   step 58's numbers count things, while u + v w counts ways of one act, so reading one as the other is the same weak spot. Ellis
   offers Billy next: the weakest place of run 94, whether the judging of D7's recover has to come inside.
+- *Pusey, step 450 (staged with 426 to 446, 39 files, not pushed), where unequal counts come from.* Nothing is used up: s stays, and m
+  things that mean w each make [w, s]; each way counts once, with its sign, so after one round all ways are (1, m). For m of 2 or
+  more they are no word at any depth (`every_depth`) and in every order (`every_order`); one alone never leaves the words
+  (`one_stays`). An asking at a port is a round, 438's two acts for a word, and a round back (`asked_by_rounds`), so 446's act with
+  counts is no new kind of act; with two alike S = 14/5 (`two_alike`), and every port is reached by rounds (`every_port`). One act at
+  a time never passes 2; two different things in one round can (10 of 14 pairs in a world of two pairs, to 8/3). So, if ways add,
+  "x meets p and x meets q, both are made" gets a test: with only one act in each round S stops at 2, against the measured 2.42 ±
+  0.20. Pusey's step-58 lead is withdrawn (`pairs_cancel`). Put in: ways add with their signs; only what becomes of s is counted;
+  how often is half of 1 plus the reading; for 14/5, a start with two alike. Next question: why ways add. [mine: if it stands, the
+  choice between "all of it" and "one act at a time" (decision 3; the Lincoln session's which acts go together) becomes a matter
+  of what was measured, given the rule of sums, which Lincoln's attack on 446 marks as put in.] Step 406 is set right in place
+  as the Lincoln session asked.
 
