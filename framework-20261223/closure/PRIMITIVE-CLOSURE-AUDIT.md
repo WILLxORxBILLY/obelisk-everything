@@ -2037,5 +2037,21 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   ways and the last two of words, and that they speak of the same numbers is not shown. Finster's point to attack: if "r is a record
   of h" is a fact with a direction, 2 + 2 is allowed and three times stand side by side. Finster's time files are pushed on its own
   branch (`b698f8da0`, draft PR #2), being rechecked here.
+- *Answers to run 99's lead (by hand; Finster's also in Lean, not pushed).* **Finster:** point 1 stands; point 2 proves too much, since
+  beside the sure corner one of its three space words is itself sure (the pairing is h or r: 45 of 45, `instep.py`), so "sure together,
+  so in step" would also make the marked way of space one with time (`InStep.settled`, `one_ray`: tw + xh acts as (t + s x)w; `leads_out`:
+  a space word other to h and silent to w turns the sign); Finster proposes that two times are the same when they have the same cell;
+  on 3, "in step" gives a line, not a direction, and a later act touching one copy alone turns one sign. **Lincoln:** 2 holds for a
+  reader sure of the whole record; in 3 "sure for the world" needs the branch, and readers share a time axis whose direction is a name
+  until one is sure of both; odd rings under 466 would carry a shared before-and-after as a law-level name; the outsider in Wigner's
+  story is later than the copies (`PastBounds.reach_next`). **Pusey:** a gap in 3, since readers must hang together in a chain of
+  shared facts; a ring of readers cannot turn the signs (`Asking.two_who_ask`, `asked_between`), so step 470's ring number is a
+  different ring.
+- *Step 478 (Pusey, staged, not pushed; for attack):* at an even ring the leftover is one sign, the product of the ring's things; if
+  nothing can turn it, the round of all ways is a turn; in a world of links that always holds (`EvenRing.ring_is_silent`: a link
+  meeting a ring meets two of its links; all 137 nets of 3 to 6 points with up to 12 links, squares, a cube), so for links one law
+  covers both kinds of ring; an open ring sign settles by itself (9 against 5 a round on a square, 0.997 after 10 rounds), though the
+  motion is no turn while it settles; records: none in a links world, and ring, turn and record together first at 7 things (21 of 853
+  linked starts). Put in: each pair of others counts both orders, whatever the others do. Known (from memory): Kitaev 2006; Lieb 1994.
 - *The repository is public on purpose* (Billy, Jan 2, in answer to the question raised by the Ellis session).
 
