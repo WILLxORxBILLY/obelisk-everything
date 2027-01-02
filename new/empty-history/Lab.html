@@ -1,0 +1,94 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk · The empty history</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#0b1922;color:#d7e7ed;font:15px/1.5 system-ui,sans-serif;max-width:1100px;padding:26px}header,.controls,.strip{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #355160;padding-bottom:11px}h1{font-size:clamp(29px,5vw,46px);font-weight:500;letter-spacing:-.04em;line-height:1.12;margin:16px 0 8px}p{margin:6px 0 14px;color:#afc4cd}small,label,.eyebrow{font:12px/1.6 monospace;letter-spacing:.06em;color:#94b5c5}strong,.hot,output{color:#ffbd75}b,.eyebrow{color:#72e0cd}button,select,input{accent-color:#73e0cf;font:14px monospace;max-width:100%}button,select{background:#193444;color:#eef6f9;border:1px solid #416375;border-radius:6px;padding:9px;cursor:pointer}button:hover,select:focus{border-color:#73e0cf}button:disabled{opacity:.5}section,article{border:1px solid #2f4956;border-radius:12px;background:#10232e;min-width:0;padding:16px}section{margin:16px 0}.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:14px}article svg{margin:auto;display:block;width:100%;max-width:380px}.readout{margin:12px 0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.readout div{border-top:1px solid #355160;padding-top:5px;font:14px monospace}.readout b{display:block;font-size:22px}.strip input{flex:1;min-width:70px}#trace{overflow-x:auto;font:14px monospace;white-space:nowrap;padding:10px 2px;margin-top:7px}#trace span{padding:5px 7px;color:#97b6c6}#trace .here{color:#101f28;background:#ffc785;border-radius:5px}#trace .done{color:#79e7cd}#basis{font:15px monospace;letter-spacing:1px}#note{min-height:45px;margin-bottom:0}label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}h2{font-size:18px;font-weight:550;margin:5px 0 12px}input[type=range]{width:100%}#map{min-height:60px;overflow-wrap:anywhere;font:13px/1.55 monospace;color:#84e5d6}[hidden]{display:none!important}@media(max-width:720px){body{padding:12px}.grid{grid-template-columns:1fr}.controls{gap:8px}.strip{gap:6px}section,article{padding:12px}small,label{letter-spacing:0}#basis{letter-spacing:0}#trace{font-size:12px}}
+</style>
+<header><span class="eyebrow">OBELISK &nbsp; / &nbsp; OBSERVABLE ACT</span><small>08 RESIDENTS &nbsp; · &nbsp; EXACT F₂ REPLAY</small></header>
+<h1>What survives a first act?</h1>
+<p>Choose a directed hit. Follow the changing basis, then compare the endpoint with the untouched start.</p>
+<section><div class="controls">
+<label>PATH<select id="mode"><option value="return">Return to origin</option><option value="tree">Tree to cube</option><option value="empty">Empty word</option></select></label>
+<label id="pairbox">FIRST<select id="pair"></select></label>
+<label id="lenbox">LENGTH<select id="len"></select></label>
+<label id="waybox" hidden>SHORTEST WORD<select id="way"></select></label></div>
+<div id="trace"></div>
+<div class="strip"><button id="prev" aria-label="Previous hit">−</button><button id="play">Play</button><button id="next" aria-label="Next hit">+</button><input type="range" id="step" aria-label="Hit index" min="0" value="0"><button id="end">End</button></div></section>
+<div class="grid"><article>
+<div class="eyebrow">01 &nbsp; CURRENT COMPARISONS</div><svg viewBox="0 0 360 325" id="graph" role="img" aria-label="Graph of hot comparisons"></svg>
+<small><strong>Orange</strong> last hit &nbsp; <b>Mint</b> added &nbsp; Dashed removed</small></article>
+<article><div class="eyebrow">02 &nbsp; WHAT THE AUDITOR CAN SEE</div>
+<div class="readout"><div>Hits in replay<b id="count"></b></div><div>Hot pairs<b id="edges"></b></div><div>Charge of sum<b id="charge"></b></div><div>Even-degree hits<b id="even"></b></div></div>
+<small>ORDERED BASIS &nbsp; / &nbsp; HEX MASKS IN STARTING SLOTS</small>
+<p id="basis"></p>
+<h2 id="match" aria-live="polite"></h2><p id="note"></p>
+<small>The hit count comes from the replay. It is hidden from an endpoint-only observer. Each effective turn adds the actor column to the recipient over F₂.</small></article></div>
+<section><div class="eyebrow">03 &nbsp; SEPARATE EXPERIMENT &nbsp; / &nbsp; FIXED TREE ORIGIN</div>
+<h2>How many hits can raw readings certify at the native cube?</h2>
+<label>PAIR READS <output id="n"></output></label><input aria-label="Raw readings" type="range" id="price" min="0" max="28" value="4">
+<p id="priceinfo"></p><div id="map"></div><small>One optimal budget witness, in original port labels. Assumes stable residents and one hot replacement at a time. With an unrestricted origin the lower bound is zero for every panel.</small></section>
+<small>Exact replay from native turn, force and derive fixtures. The diagram shows relations. It models no spatial geometry or physical time.</small>
+<script>
+const D={"G":[22,41,73,134,97,146,148,104],"tree":[8,16,128,33,130,72,160,84],"words":[[[5,3],[7,6],[6,4],[4,2],[5,4],[2,3],[3,1],[1,7],[0,1]],[[5,3],[7,6],[6,4],[4,2],[2,3],[5,4],[3,1],[1,7],[0,1]],[[5,3],[7,6],[6,4],[4,2],[2,3],[3,1],[5,4],[1,7],[0,1]],[[5,3],[7,6],[6,4],[4,2],[2,3],[3,1],[1,7],[0,1],[5,4]],[[5,3],[7,6],[6,4],[4,2],[2,3],[3,1],[1,7],[5,4],[0,1]],[[5,6],[7,6],[6,4],[4,2],[5,4],[2,3],[3,1],[1,7],[0,1]],[[5,6],[7,6],[6,4],[4,2],[2,3],[5,4],[3,1],[1,7],[0,1]],[[5,6],[7,6],[6,4],[4,2],[2,3],[3,1],[5,4],[1,7],[0,1]],[[5,6],[7,6],[6,4],[4,2],[2,3],[3,1],[1,7],[0,1],[5,4]],[[5,6],[7,6],[6,4],[4,2],[2,3],[3,1],[1,7],[5,4],[0,1]],[[6,5],[7,2],[4,2],[5,7],[7,2],[2,3],[3,1],[1,6],[0,1]],[[6,5],[7,2],[4,7],[5,2],[2,7],[7,3],[3,1],[1,6],[0,1]],[[6,5],[7,2],[5,2],[4,7],[2,7],[7,3],[3,1],[1,6],[0,1]],[[6,5],[7,2],[5,7],[4,2],[7,2],[2,3],[3,1],[1,6],[0,1]],[[6,5],[7,4],[4,5],[2,5],[5,3],[3,7],[1,7],[7,5],[0,5]],[[6,5],[7,4],[4,5],[5,3],[2,3],[3,7],[1,7],[7,5],[6,5]],[[6,5],[7,4],[4,5],[5,2],[2,1],[1,7],[3,7],[7,2],[0,7]],[[6,7],[7,2],[4,2],[5,7],[7,2],[2,3],[3,1],[1,6],[0,1]],[[6,7],[7,2],[4,7],[5,2],[2,7],[7,3],[3,1],[1,6],[0,1]],[[6,7],[7,2],[5,2],[4,7],[2,7],[7,3],[3,1],[1,6],[0,1]],[[6,7],[7,2],[5,7],[4,2],[7,2],[2,3],[3,1],[1,6],[0,1]],[[6,7],[7,4],[4,5],[2,5],[5,3],[3,7],[1,7],[7,5],[0,5]],[[6,7],[7,4],[4,5],[5,3],[2,3],[3,7],[1,7],[7,5],[6,5]],[[6,7],[7,4],[4,5],[5,2],[2,1],[1,7],[3,7],[7,2],[0,7]],[[7,2],[4,2],[6,5],[5,7],[7,2],[2,3],[3,1],[1,6],[0,1]],[[7,2],[4,7],[6,5],[5,2],[2,7],[7,3],[3,1],[1,6],[0,1]],[[7,2],[6,5],[4,2],[5,7],[7,2],[2,3],[3,1],[1,6],[0,1]],[[7,2],[6,5],[4,7],[5,2],[2,7],[7,3],[3,1],[1,6],[0,1]],[[7,2],[6,5],[5,2],[4,7],[2,7],[7,3],[3,1],[1,6],[0,1]],[[7,2],[6,5],[5,7],[4,2],[7,2],[2,3],[3,1],[1,6],[0,1]],[[7,4],[6,5],[4,5],[2,5],[5,3],[3,7],[1,7],[7,5],[0,5]],[[7,4],[6,5],[4,5],[5,3],[2,3],[3,7],[1,7],[7,5],[6,5]],[[7,4],[6,5],[4,5],[5,2],[2,1],[1,7],[3,7],[7,2],[0,7]],[[7,4],[6,4],[5,4],[4,2],[1,4],[2,3],[3,7],[7,1],[0,7]],[[7,4],[6,4],[5,4],[4,2],[1,2],[2,3],[3,7],[7,1],[0,7]],[[7,4],[6,4],[5,4],[4,2],[2,3],[1,4],[3,7],[7,1],[0,7]],[[7,4],[6,4],[5,4],[4,2],[2,3],[3,7],[1,4],[7,1],[0,7]],[[7,4],[6,4],[4,5],[5,3],[1,5],[2,3],[3,7],[7,5],[0,7]],[[7,4],[6,4],[4,5],[5,3],[2,3],[1,5],[3,7],[7,5],[0,7]],[[7,4],[6,4],[4,5],[5,3],[2,3],[3,7],[1,5],[7,5],[0,7]],[[7,4],[6,4],[4,5],[5,3],[2,3],[3,7],[1,7],[7,5],[6,7]],[[7,6],[5,3],[6,4],[4,2],[5,4],[2,3],[3,1],[1,7],[0,1]],[[7,6],[5,3],[6,4],[4,2],[2,3],[5,4],[3,1],[1,7],[0,1]],[[7,6],[5,3],[6,4],[4,2],[2,3],[3,1],[5,4],[1,7],[0,1]],[[7,6],[5,3],[6,4],[4,2],[2,3],[3,1],[1,7],[0,1],[5,4]],[[7,6],[5,3],[6,4],[4,2],[2,3],[3,1],[1,7],[5,4],[0,1]],[[7,6],[5,6],[6,4],[4,2],[5,4],[2,3],[3,1],[1,7],[0,1]],[[7,6],[5,6],[6,4],[4,2],[2,3],[5,4],[3,1],[1,7],[0,1]],[[7,6],[5,6],[6,4],[4,2],[2,3],[3,1],[5,4],[1,7],[0,1]],[[7,6],[5,6],[6,4],[4,2],[2,3],[3,1],[1,7],[0,1],[5,4]],[[7,6],[5,6],[6,4],[4,2],[2,3],[3,1],[1,7],[5,4],[0,1]],[[7,6],[4,7],[6,5],[5,2],[2,4],[4,3],[3,1],[1,6],[0,1]],[[7,6],[4,6],[6,1],[5,6],[6,3],[2,3],[3,1],[1,7],[0,1]],[[7,6],[6,5],[4,7],[5,2],[2,4],[4,3],[3,1],[1,6],[0,1]],[[7,6],[6,5],[4,6],[5,2],[2,4],[4,3],[3,1],[1,7],[0,1]],[[7,6],[6,5],[5,2],[4,7],[2,4],[4,3],[3,1],[1,6],[0,1]],[[7,6],[6,5],[5,2],[4,6],[2,4],[4,3],[3,1],[1,7],[0,1]],[[7,6],[6,4],[5,3],[4,2],[5,4],[2,3],[3,1],[1,7],[0,1]],[[7,6],[6,4],[5,3],[4,2],[2,3],[5,4],[3,1],[1,7],[0,1]],[[7,6],[6,4],[5,3],[4,2],[2,3],[3,1],[5,4],[1,7],[0,1]],[[7,6],[6,4],[5,3],[4,2],[2,3],[3,1],[1,7],[0,1],[5,4]],[[7,6],[6,4],[5,3],[4,2],[2,3],[3,1],[1,7],[5,4],[0,1]],[[7,6],[6,4],[5,4],[4,2],[3,2],[2,1],[1,7],[7,3],[0,1]],[[7,6],[6,4],[5,4],[4,2],[3,2],[2,1],[1,7],[0,1],[7,3]],[[7,6],[6,4],[5,4],[4,2],[2,3],[5,2],[3,1],[1,7],[0,1]],[[7,6],[6,4],[5,4],[4,2],[2,3],[3,1],[5,2],[1,7],[0,1]],[[7,6],[6,4],[5,4],[4,2],[2,3],[3,1],[1,7],[0,1],[5,2]],[[7,6],[6,4],[5,4],[4,2],[2,3],[3,1],[1,7],[5,2],[0,1]],[[7,6],[6,4],[5,4],[4,2],[2,3],[3,6],[1,3],[3,4],[7,4]],[[7,6],[6,4],[5,6],[4,2],[5,2],[2,3],[3,1],[1,7],[0,1]],[[7,6],[6,4],[4,2],[5,3],[5,4],[2,3],[3,1],[1,7],[0,1]],[[7,6],[6,4],[4,2],[5,3],[2,3],[5,4],[3,1],[1,7],[0,1]],[[7,6],[6,4],[4,2],[5,3],[2,3],[3,1],[5,4],[1,7],[0,1]],[[7,6],[6,4],[4,2],[5,3],[2,3],[3,1],[1,7],[0,1],[5,4]],[[7,6],[6,4],[4,2],[5,3],[2,3],[3,1],[1,7],[5,4],[0,1]],[[7,6],[6,4],[4,2],[5,6],[5,2],[2,3],[3,1],[1,7],[0,1]],[[7,6],[6,4],[4,2],[5,2],[3,2],[2,1],[1,0],[0,6],[7,1]],[[7,6],[6,4],[4,2],[5,2],[3,2],[2,1],[1,0],[7,1],[0,6]],[[7,6],[6,4],[4,2],[5,2],[5,6],[2,3],[3,1],[1,7],[0,1]],[[7,6],[6,4],[4,2],[5,2],[2,3],[5,6],[3,1],[1,7],[0,1]],[[7,6],[6,4],[4,2],[5,2],[2,3],[3,1],[5,6],[1,7],[0,1]],[[7,6],[6,4],[4,2],[5,2],[2,3],[3,1],[1,7],[0,1],[5,6]],[[7,6],[6,4],[4,2],[5,2],[2,3],[3,1],[1,7],[5,6],[0,1]],[[7,6],[6,4],[4,2],[5,2],[2,3],[3,6],[1,3],[3,4],[0,4]],[[7,6],[6,4],[4,2],[5,4],[5,3],[2,3],[3,1],[1,7],[0,1]]],"blocks":[[[0,1],[0,2],[0,1],[0,2]],[[0,1],[1,2],[0,1],[1,2],[0,2]],[[0,1],[1,0],[0,1],[1,0],[0,1],[1,0]],[[0,1],[0,2],[0,1],[1,0],[1,2],[0,2],[1,0]]],"frontier":[{"size":0,"forced":0,"count":1,"probes":[]},{"size":1,"forced":0,"count":28,"probes":[]},{"size":2,"forced":0,"count":378,"probes":[]},{"size":3,"forced":0,"count":3276,"probes":[]},{"size":4,"forced":1,"count":6,"probes":[[4,5],[4,6],[5,7],[6,7]]},{"size":5,"forced":1,"count":156,"probes":[[4,5],[4,6],[5,6],[5,7],[6,7]]},{"size":6,"forced":3,"count":16,"probes":[[0,1],[0,4],[1,5],[4,6],[5,7],[6,7]]},{"size":7,"forced":3,"count":376,"probes":[[0,1],[2,3],[4,5],[4,6],[5,6],[5,7],[6,7]]},{"size":8,"forced":5,"count":6,"probes":[[0,2],[0,4],[1,3],[1,5],[2,3],[4,6],[5,7],[6,7]]},{"size":9,"forced":5,"count":140,"probes":[[0,1],[0,2],[1,3],[2,3],[4,5],[4,6],[5,6],[5,7],[6,7]]},{"size":10,"forced":6,"count":12,"probes":[[0,1],[0,2],[1,2],[1,3],[2,3],[4,5],[4,6],[5,6],[5,7],[6,7]]},{"size":11,"forced":6,"count":204,"probes":[[0,1],[0,2],[1,2],[1,3],[2,3],[4,5],[4,6],[4,7],[5,6],[5,7],[6,7]]},{"size":12,"forced":6,"count":1659,"probes":[[0,1],[0,2],[1,2],[1,3],[2,3],[3,7],[4,5],[4,6],[4,7],[5,6],[5,7],[6,7]]},{"size":13,"forced":6,"count":9240,"probes":[[0,1],[0,4],[1,3],[2,3],[2,6],[3,6],[3,7],[4,5],[4,6],[4,7],[5,6],[5,7],[6,7]]},{"size":14,"forced":6,"count":39060,"probes":[[0,4],[1,3],[1,5],[2,3],[2,6],[3,5],[3,6],[3,7],[4,5],[4,6],[4,7],[5,6],[5,7],[6,7]]},{"size":15,"forced":8,"count":12,"probes":[[0,1],[0,2],[0,4],[0,5],[0,6],[1,3],[2,3],[3,5],[3,6],[3,7],[4,5],[4,6],[5,6],[5,7],[6,7]]},{"size":16,"forced":8,"count":252,"probes":[[0,1],[0,2],[0,4],[0,5],[0,6],[1,3],[2,3],[3,5],[3,6],[3,7],[4,5],[4,6],[4,7],[5,6],[5,7],[6,7]]},{"size":17,"forced":8,"count":1968,"probes":[[0,1],[0,2],[0,4],[0,5],[0,6],[1,3],[2,3],[3,4],[3,5],[3,6],[3,7],[4,5],[4,6],[4,7],[5,6],[5,7],[6,7]]},{"size":18,"forced":8,"count":8606,"probes":[[0,1],[0,2],[0,4],[0,5],[0,6],[1,3],[2,3],[2,7],[3,4],[3,5],[3,6],[3,7],[4,5],[4,6],[4,7],[5,6],[5,7],[6,7]]},{"size":19,"forced":8,"count":24932,"probes":[[0,1],[0,2],[0,3],[0,5],[1,3],[1,5],[2,5],[2,6],[2,7],[3,4],[3,5],[3,6],[3,7],[4,5],[4,6],[4,7],[5,6],[5,7],[6,7]]},{"size":20,"forced":9,"count":282,"probes":[[0,1],[0,2],[0,3],[0,6],[1,4],[1,5],[1,7],[2,3],[2,4],[2,6],[2,7],[3,5],[3,6],[3,7],[4,5],[4,6],[4,7],[5,6],[5,7],[6,7]]},{"size":21,"forced":9,"count":2048,"probes":[[0,1],[0,2],[0,3],[0,6],[1,4],[1,5],[1,7],[2,3],[2,4],[2,6],[2,7],[3,4],[3,5],[3,6],[3,7],[4,5],[4,6],[4,7],[5,6],[5,7],[6,7]]},{"size":22,"forced":9,"count":5462,"probes":[[0,1],[0,2],[0,3],[0,6],[1,4],[1,5],[1,7],[2,3],[2,4],[2,5],[2,6],[2,7],[3,4],[3,5],[3,6],[3,7],[4,5],[4,6],[4,7],[5,6],[5,7],[6,7]]},{"size":23,"forced":9,"count":7128,"probes":[[0,1],[0,2],[0,3],[0,6],[1,4],[1,5],[1,6],[1,7],[2,3],[2,4],[2,5],[2,6],[2,7],[3,4],[3,5],[3,6],[3,7],[4,5],[4,6],[4,7],[5,6],[5,7],[6,7]]},{"size":24,"forced":9,"count":4911,"probes":[[0,2],[0,4],[0,5],[0,6],[1,3],[1,4],[1,5],[1,6],[1,7],[2,3],[2,4],[2,5],[2,6],[2,7],[3,4],[3,5],[3,6],[3,7],[4,5],[4,6],[4,7],[5,6],[5,7],[6,7]]},{"size":25,"forced":9,"count":1764,"probes":[[0,2],[0,4],[0,5],[0,6],[1,2],[1,3],[1,4],[1,5],[1,6],[1,7],[2,3],[2,4],[2,5],[2,6],[2,7],[3,4],[3,5],[3,6],[3,7],[4,5],[4,6],[4,7],[5,6],[5,7],[6,7]]},{"size":26,"forced":9,"count":312,"probes":[[0,2],[0,4],[0,5],[0,6],[0,7],[1,2],[1,3],[1,4],[1,5],[1,6],[1,7],[2,3],[2,4],[2,5],[2,6],[2,7],[3,4],[3,5],[3,6],[3,7],[4,5],[4,6],[4,7],[5,6],[5,7],[6,7]]},{"size":27,"forced":9,"count":28,"probes":[[0,2],[0,3],[0,4],[0,5],[0,6],[0,7],[1,2],[1,3],[1,4],[1,5],[1,6],[1,7],[2,3],[2,4],[2,5],[2,6],[2,7],[3,4],[3,5],[3,6],[3,7],[4,5],[4,6],[4,7],[5,6],[5,7],[6,7]]},{"size":28,"forced":9,"count":1,"probes":[[0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[0,7],[1,2],[1,3],[1,4],[1,5],[1,6],[1,7],[2,3],[2,4],[2,5],[2,6],[2,7],[3,4],[3,5],[3,6],[3,7],[4,5],[4,6],[4,7],[5,6],[5,7],[6,7]]}],"law":[0,1,0,1,0,1,1,0]}, $=id=>document.getElementById(id), slots=D.G.map((_,i)=>i), bit=(x,i)=>(x>>i)&1,
+pairs=slots.flatMap(i=>slots.filter(j=>bit(D.G[i],j)).map(j=>[i,j])),
+pop=x=>slots.reduce((a,i)=>a+bit(x,i),0), size=g=>g.reduce((s,x)=>s+pop(x),0)/2,
+eq=(x,y)=>x.join()==y.join(), unit=slots.map(i=>1<<i);
+pairs.forEach(([i,j],k)=>$('pair').add(new Option(i+' → '+j,k)))
+for(let i=4;i<=100;i++)$('len').add(new Option(i,i))
+$('len').value=5
+D.words.forEach((_,i)=>$('way').add(new Option((i+1)+' / 85',i)))
+let frames,word,timer
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+function init(){
+ stop()
+ const mode=$('mode').value, tree=mode=='tree', ret=mode=='return'
+ $('pairbox').hidden=$('lenbox').hidden=!ret;$('waybox').hidden=!tree
+ let g=tree?D.tree:D.G, v=unit, e=0
+ frames=[{g,v,e}];word=tree?D.words[+$('way').value]:[]
+ if(ret){
+  const [a,b]=pairs[+$('pair').value], c=slots.find(i=>bit(g[a],i)&&i!=b),t=[a,b,c]
+  let n=+$('len').value
+  while(n){let k=n>7?4:n;word.push(...D.blocks[k-4].map(([i,j])=>[t[i],t[j]]));n-=k}
+ }
+ for(const [a,b] of word){
+  if(!bit(g[a],b))throw Error('Cold hit')
+  e+=1-pop(g[a])%2
+  v=v.map((x,i)=>i==b?x^v[a]:x)
+  const z=g.slice()
+  for(const k of slots)if(k!=a&&k!=b){
+   const r=D.law[bit(g[b],k)+2*bit(g[a],k)+4]
+   if(r!=bit(g[b],k)){z[b]^=1<<k;z[k]^=1<<b}
+  }
+  g=z;frames.push({g,v,e})
+ }
+ if(ret&&!eq(v,unit))throw Error('Return failed')
+ $('step').max=word.length;$('step').value=0
+ $('trace').innerHTML='<span>ε</span>'+word.map(([i,j])=>'<span>'+i+'→'+j+'</span>').join('')
+ draw()
+}
+const pos=[0,1,3,2,4,5,7,6].map(i=>{const r=i<4?126:59,t=Math.PI/2*(i%4)-Math.PI*.75;return [180+r*Math.cos(t),160+r*Math.sin(t)]})
+function draw(){
+ const k=+$('step').value, {g,v,e}=frames[k], pre=frames[Math.max(k-1,0)].g, act=word[k-1]||[]
+ $('prev').disabled=k==0;$('next').disabled=$('end').disabled=k==word.length;$('play').disabled=!word.length
+ const el=$('trace');Array.from(el.children).forEach((s,i)=>s.className=i==k?'here':i<k?'done':'')
+ el.scrollLeft=el.children[k].offsetLeft-el.offsetLeft-el.clientWidth/2
+ let svg=''
+ for(const i of slots)for(const j of slots)if(i<j&&(bit(g[i],j)||bit(pre[i],j))){
+  const [x,y]=pos[i],[u,w]=pos[j],hot=act.includes(i)&&act.includes(j),added=!bit(pre[i],j),gone=!bit(g[i],j)
+  svg+='<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+w+'" stroke="'+(hot?'#ffbd75':added?'#70f9d2':gone?'#e78585':'#648da4')+'" stroke-width="'+(hot?5:added?4:2)+'" '+(gone?'stroke-dasharray="5 6"':'')+'/>'
+ }
+ pos.forEach(([x,y],i)=>{svg+='<circle cx="'+x+'" cy="'+y+'" r="18" fill="#10232e" stroke="'+(act.includes(i)?'#ffbd75':'#8bdecf')+'" stroke-width="2"/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" font-family="monospace" font-size="16" fill="#eef6f9">'+i+'</text>'})
+ $('graph').innerHTML=svg+'<text x="180" y="307" text-anchor="middle" font-family="monospace" fill="#ffbd75">'+(k?'LAST HIT   '+act.join(' → '):'INITIAL CUT')+'</text>'
+ $('count').textContent=k+' / '+word.length;$('edges').textContent=size(g);$('charge').textContent=size(g)%2;$('even').textContent=e
+ $('basis').textContent=v.map(x=>x.toString(16).padStart(2,'0')).join(' ')
+ $('match').textContent=eq(v,unit)?'Every resident matches the start':eq(g,frames[0].g)?'Same comparisons, changed residents':'The comparison table changed'
+ $('note').textContent=!k?'The empty word is legal at this cut.':eq(v,unit)?'No reading of these grades can tell this history from the empty one.':$('mode').value=='tree'&&k==9?'A cube up to relabelling. Nine hits are necessary under the tree and fixed-residency promises.':'The charge flips precisely on hits by actors of even degree.'
+}
+function move(k){$('step').value=k;draw();if(+sVal()==word.length)stop()}
+const sVal=()=>$('step').value
+for(const id of ['mode','pair','len','way'])$(id).onchange=init
+$('prev').onclick=()=>{stop();move(+sVal()-1)};$('next').onclick=()=>move(+sVal()+1);$('end').onclick=()=>move(word.length)
+$('step').oninput=()=>{stop();draw()};$('play').onclick=()=>{if(timer)return stop();if(+sVal()==word.length)move(0);$('play').textContent='Pause';timer=setInterval(()=>move(+sVal()+1),850)}
+function budget(){const f=D.frontier[+$('price').value];$('n').textContent=f.size+' / 28';$('priceinfo').innerHTML='Best certified minimum &nbsp; <b>'+f.forced+(f.forced==1?' hit':' hits')+'</b> &nbsp; · &nbsp; '+f.count.toLocaleString('en-US')+' optimal panels'
+ $('map').textContent=f.probes.map(([i,j])=>i+'–'+j+' = '+bit(D.G[i],j)).join('    ')||'No positive bound'}
+$('price').oninput=budget;budget();init()
+</script></html>

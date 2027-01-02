@@ -1,4 +1,12 @@
-# Can the empty history explain the native cube?
+# The empty history and the first act
+
+**No unconditional first act follows.** With the triple and calibration removed, the empty word is a model. More strongly, for any chosen first hot contact in a connected independent basis of at least three residents, **every length from four onward** admits a legal return to the entire original ordered grade basis without adjacent repeated hits. This holds for all 24 directed contacts of the native cube. The same state also lies on a two-sided active history without a first event. [Construction and proof](RETURNS.md) · [Physical obligation](HANDOFF.md)
+
+[Offline interactive replay](Lab.html) · [Acquisition](DETECTION.md) · [Selection](SELECTION.md) · [Memory and passive control](MEMORY.md) · [Pinned sources](SOURCES.md) · [Archive](Obelisk-Empty-History.zip)
+
+![Interactive replay after two hits](Preview.png)
+
+## Can the empty history explain the native cube?
 
 The [previous three-register construction](../first-act/ZERO.md), its calibration tests and all physical evolution laws have been removed. Here we run the historical eight-resident algebra **backwards from its actual comparison table**. No occurrence flag is used to compute the possible ancestries.
 
@@ -29,3 +37,15 @@ The breadth-first search quotients by simultaneous slot permutation. Local row c
 The sole seven-edge representative has edges 03,14,27,35,47,56,67 using slots 0–7. Its central vertex 7 has arms of lengths 1,2,4. The name E₈ describes this graph shape only. For each table at distance d>0 add the numbers of shortest words over all directed moves to distance d−1, with one empty word at the cube. Counting each successor class only once gives 51 shortest shape paths. Counting the moves gives 85 shortest ordered words. [All words and concrete paths](data/paths.json) · [Native nine-hit trace](data/Tree.obl) · [Two-hit return](data/Twice.obl). These raw traces check each full intermediate matrix in the original Rust evaluator. The latter gives an empty-versus-nonempty collision even on labelled output.
 
 A minimal table for the opposite criterion, fewest missing edges, has 26 positive edges. Its two absent edges share one endpoint. It reaches the cube in eight hits. Neither sparse nor dense origin has been stipulated as actual. Replacing the starting restriction by any represented shape gives its exact answer in the [census](data/census.json).
+
+## Reproduce
+
+Download and extract the archive with its directory layout intact. In empty-history run the following commands. The outer [manifest](SHA256SUMS) also checks the archive in the repository. The inner manifest covers the study, raw evidence, evaluator and Core sources. Additional historical links resolve in the repository.
+
+```sh
+sha256sum --quiet -c CONTENTS.sha256
+bash replay.sh
+python3 lab.py
+```
+
+Use the tools in [Replay.txt](Replay.txt), g++ with C++17 support, Python 3.12, a configured Swift compiler and Cargo with access to locked dependencies. On systems using a Swift wrapper, set SWIFTC. The replay builds in a fresh temporary directory and compares the regenerated data and Lean logs byte for byte. The interactive Lab.html opens offline. The optional python3 ui_test.py needs Playwright and Chromium and writes a new screenshot. Run UI tests on a copy to preserve the original screenshot hash. The bundle builder is python3 bundle.py with the original files and Python/zlib versions.
