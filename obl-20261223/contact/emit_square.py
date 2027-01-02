@@ -179,6 +179,7 @@ say('# square to -1, so both lifts of each R case are invertible; the grade 9 is
 RC = (g35, g3, 'at32', 'au32', 'ae5', 'a103', 'ag39', 'a71', 'a7b')
 for nm in RC: claim(f'enact(enact({nm}, {nm}), "sign")', 1 if mul(V[nm], V[nm])[0] == 2 else 0)
 expect(all(f'prove force(zero, 0, [enact(enact({nm}, {nm}), "sign")], 1)' in SEEN for nm in RC), True)   # every square claimed (some earlier)
+expect(RC, ('ag35', 'ag3', 'at32', 'au32', 'ae5', 'a103', 'ag39', 'a71', 'a7b'))   # the fixed list of R's charges and the receipts' parents
 expect(tuple(mul(V[nm], V[nm])[0] for nm in RC), (2,) * len(RC))
 g9 = g('a', 9, 8); claim(f'enact(enact({g9}, {g9}), "sign")', 0); expect(mul(V[g9], V[g9])[0], 0)
 expect(tuple(other(g9, f'ae{i}') for i in range(8)), tuple(B8(9, 1 << i) for i in range(8)))   # the control pinned to grade 9
@@ -211,7 +212,7 @@ for nm, v in ((h3, 3), (h35, 35)): expect(tuple(other(nm, f'be{i}') for i in ran
 for (p_, q_) in (('bg39', 'b55'), ('b23', 'b7b')): expect(table(p_, q_, h3, h35), (1, 0, 0, 1))
 say('# ==== PairFold on the cube chart, which is J8: the receipts (1, 2) and (4, 8) ====')
 c1, c2, c4, c8 = 'ae0', 'ae1', 'ae2', 'ae3'
-for nm, v in ((c1, 1), (c2, 2), (c4, 4), (c8, 8)): pin8(nm, v)
+expect((c1, c2, c4, c8), ('ae0', 'ae1', 'ae2', 'ae3'))   # the axis words of grades 1, 2, 4, 8 (already pinned by the chart claims)
 expect(other(c1, c2), 1); expect(other(c4, c8), 1); independent([c1, c2, c4, c8], pr8)
 say('# their table is 1001 (rank two, two ports)')
 claim(comm(c1, c4), 1); claim(comm(c1, c8), 0); claim(comm(c2, c4), 0); claim(comm(c2, c8), 1)

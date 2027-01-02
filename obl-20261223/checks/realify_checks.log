@@ -1,6 +1,6 @@
 0 the map: i and Y go to J of a spare wire; images have phase +1 or -1 and a spare wire of I or J; the word model agrees with the compiler on all 10000 products of the width-2 literals, and the map keeps them all: True
-1 every program with signed words, 11 of them, holds in real words (i -> J of a spare wire): every claim satisfied, 2724 claims: True
-2 the other orientation (i -> -J): every claim satisfied in all 11 ; it changes words in 4 of them ['44-TwoSides', '55-Contact', '56-Square', '57-Reading'] with 2465 claims; so no claim of these programs reads the global orientation: True
+1 every program with signed words, 11 of them, holds in real words (i -> J of a spare wire): every claim satisfied, 2714 claims: True
+2 the other orientation (i -> -J): every claim satisfied in all 11 ; it changes words in 4 of them ['44-TwoSides', '55-Contact', '56-Square', '57-Reading'] with 2455 claims; so no claim of these programs reads the global orientation: True
 3 the control (the spare J dropped) fails exactly in these programs; failing claims per program (two variants): {'44-TwoSides': [1, 1], '55-Contact': [22, 22], '56-Square': [21, 21], '57-Reading': [11, 11]} : True
-4 58-RealReading.obl is 57-Reading's real image line for line, then i1 pinned to the spare J, every named word commuting with it once, and the exact scalars (the reading among them) commuting with X and Z of the spare wire; no phase i, no Y: True
-5 realify.py refuses dual (also escaped), a two-argument word and a non-literal word, and accepts all 58 programs: True
+4 58-RealReading.obl is 57-Reading's real image line for line, then i1's pins, one claim with i1 (value 0) for every word of 57, and sd against sX; no phase i, no Y: True
+5 realify.py refuses dual (also escaped), several-argument and non-literal words, carries spaced literals, and accepts all 58 programs: True

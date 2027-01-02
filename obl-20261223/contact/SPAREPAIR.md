@@ -1,6 +1,6 @@
 # Every signed program in real words, on the shared i-wire
 
-Agent-written, 2027-01-02, revised the same day after two independent reviews (section "Review"). DERIVATION step 39. Language lane, branch `claude/obl-language-walkthrough`. Follows steps 36 to 38 (`SQUARE.md`, `REALTURNS.md`, `READING.md`).
+Agent-written, 2027-01-02, revised the same day after two rounds of independent reviews (section "Review"). DERIVATION step 39. Language lane, branch `claude/obl-language-walkthrough`. Follows steps 36 to 38 (`SQUARE.md`, `REALTURNS.md`, `READING.md`).
 
 ## What this lane already had
 
@@ -10,7 +10,7 @@ This lane's "shared i" work already says what `word`'s i is (START items 27 to 2
 - inside one group of i-wires there is one i; with all sites' i-wires in one group, all sites share one i. The one-wire form is the theorem of McKague, Mosca and Gisin (2009);
 - that group is one supplied group, one wire's worth; a launch keeps it but does not make one;
 - unmet, the relative hand of two i-wires is an even bit, and no rule predicts it;
-- turning every launch over at once changes no count: which way i points is not in any count, and needs a supplied orientation (`obl/README.md`, "Against the record"; `checks/record_meeting_checks.py` item 5);
+- turning every launch over at once changes no count: which way i points is not in any count, and needs a supplied orientation (START item 30; `obl/README.md`, "Against the record"; `checks/record_meeting_checks.py` item 5, checked on 10 states at random);
 - real amounts from sources that never met predict differently from complex ones (Renou et al., Nature 600, 2021).
 
 The McKague citation and the one-wire form are in `obl/README.md`, "The shared i", and `checks/shared_i_checks.py`.
@@ -22,10 +22,10 @@ The same superselection is in Stueckelberg (Helv. Phys. Acta 33, 727, 1960: a un
 Step 39 applies that result to every signed program of this derivation, and runs each one through the compiler.
 
 - **The map** (`contact/realify.py`). Each literal i^p X^x Z^z goes to a real word on one more wire: its power of i (the leading phase, plus one for each Y = i X Z) becomes J on the spare wire (i → J), and Y becomes J. The image has phases ±1 only, and its spare wire holds only I or J. J squares to −1 and commutes with every word on the other wires. So the map keeps products and inverses (`spare_product`, `spare_square`, `spare_compare`, in any ring; `realify_checks.py` line 0 checks it on the 64 distinct words of width 2, all 10,000 ordered pairs of their literals, with the word model checked against the compiler). For i → J, the compiler's sign bit (1 for −1 and −i) goes over exactly, by the map's construction. The map covers programs built from products, inverses and signs. It does not cover `dual`, which swaps X and Z on the spare wire too and so turns J into −J; `realify.py` refuses `dual` (also written with an escape: it refuses any backslash), a word with more than one argument, and any word form other than one quoted literal (`realify_checks.py` line 5). None of the 58 programs uses any of these.
-- **All 11 signed programs hold in real words** (line 1). There are 2,724 claims, all satisfied in the real image, including 55-Contact's 1,561, 56-Square's 428 and 57-Reading's 469.
+- **All 11 signed programs hold in real words** (line 1). There are 2,714 claims, all satisfied in the real image, including 55-Contact's 1,561, 56-Square's 418 and 57-Reading's 469.
 - **The control** (line 3). Drop the spare J, keeping everything else. Then 55 claims fail, in exactly four programs: 44-TwoSides (1), 55-Contact (22), 56-Square (21) and 57-Reading (11). At least these 55 need i² = −1.
-- **Both orientations** (line 2). Flipping i to −J everywhere at once also satisfies all 2,724 claims. It changes words in 4 of the 11 programs (44, 55, 56, 57, with 2,465 claims); in the other 7 the two images are the same. Comparisons and squares can never see this flip. The other 149 sign reads of the 11 programs (143 quotients u v⁻¹ and 6 products) happen to carry an even power of i, because both sides' powers have the same parity. A claim on the sign of an odd power, of its inverse, or of an odd quotient would see the flip. So the global orientation is not read by any claim of this derivation, though it would be by some other programs. The shared-i work already showed that turning everything over changes no count (above); step 39 checks the same for every claim of the 11 programs.
-- **58-RealReading.obl** (592 claims) is 57-Reading in real words, line for line (57's 469 claims unchanged), followed by 123 claims (line 4). They pin i1 to +J of the spare wire: other to its X and Z, silent to the ten probes, square −1, sign 0. Every named word commutes with i1, so none has X or Z on the spare wire. Every exact scalar of 57, the reading among them, commutes with the spare wire's X and Z, so it is the scalar it claims. A root reads the double-cover sign on the actual square with no phase i.
+- **Both orientations** (line 2). Flipping i to −J everywhere at once also satisfies all 2,714 claims. It changes words in 4 of the 11 programs (44, 55, 56, 57, with 2,455 claims); in the other 7 the two images are the same. Comparisons and squares can never see this flip. The other 149 sign reads of the 11 programs (143 quotients u v⁻¹ and 6 products) happen to carry an even power of i, because both sides' powers have the same parity. A claim on the sign of an odd power, of its inverse, or of an odd quotient would see the flip. So the global orientation is not read by any claim of this derivation, though it would be by some other programs. The shared-i work already checked that turning everything over changes no count (above); step 39 checks the same for every claim of the 11 programs.
+- **58-RealReading.obl** (592 claims) is 57-Reading in real words, line for line (57's 469 claims unchanged), followed by 123 claims (line 4). They pin i1 to +J of the spare wire: other to its X and Z, silent to the ten probes, square −1, sign 0. Every word carried over from 57 commutes with i1, so none has X alone or Z alone on the spare wire (words that were ±i in 57 carry J = X Z there). Every exact scalar of 57, the reading among them, commutes with the spare wire's X and Z. This catches an extra factor put into those lines; the scalar's value itself rests on 57's sign and square claims, and several of these words (sd among them) are ±1 or ±i by the shape of the protocol's text, whatever the words are. Ten of the 123 claims repeat others (i1 silent to each probe). A root reads the double-cover sign on the actual square with no phase i.
 
 ## What it does to step 37
 
@@ -48,7 +48,7 @@ Step 37 proved that a real turn needs an odd actor, and it used the fact that on
 |---|---|
 | `word`'s i is J on one shared i-wire | already in this lane (START 27 to 29, `GroupsAll.lean`); prior art cited |
 | The map keeps products and inverses; the sign bit goes over exactly for i → J | products and inverses: derived (`SparePair.lean`; line 0, with the word model checked against the compiler); the sign bit: by the map's construction |
-| All 11 signed programs, 2,724 claims, hold in real words; 58-RealReading, with its spare wire reserved | derived (compiler; lines 1 and 4) |
+| All 11 signed programs, 2,714 claims, hold in real words; 58-RealReading, with its spare wire reserved | derived (compiler; lines 1 and 4) |
 | 55 claims fail when the spare J is dropped | derived (line 3) |
 | The global orientation is not read by any claim of this derivation | derived for these 11 programs (line 2); stated scope above |
 | For even g, the odd actor J g has a live real turn; the silent pair's lift is real where 36 is even | derived (`even_actor_live`, `spare_turn_acts`, `silent_lift_real`); the odd-36 case is open |

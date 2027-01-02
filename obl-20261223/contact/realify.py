@@ -25,10 +25,13 @@ def realify(text, orient=1):
     quoted literal"""
     if '\\' in text: raise SystemExit('realify: a backslash in the program (an escape could hide dual or a phase)')
     if re.search(r'"\s*dual\s*"', text): raise SystemExit('realify: the program uses dual, which the map does not keep')
-    forms = re.findall(r'\bword\s*\(([^()]*)\)', text)
-    bad = [f for f in forms if not re.fullmatch(r'"(-i|-|i)?[IXZJY]+"', f.strip()) and not re.fullmatch(r'(enact|word)?', f.strip())]
-    if bad: raise SystemExit(f'realify: a word form the map does not rewrite: word({bad[0]})')
-    return re.sub(r'\bword\("([^"]*)"\)', lambda m: f'word("{real_word(m.group(1), orient)}")', text)
+    LITERAL = r'\bword\s*\(\s*"((?:-i|-|i)?[IXZJY]+)"\s*\)'
+    calls = len(re.findall(r'\bword\s*\(', text))
+    if len(re.findall(LITERAL, text)) != calls: raise SystemExit('realify: a word form the map does not rewrite (only word("literal") is carried)')
+    out = re.sub(LITERAL, lambda m: f'word("{real_word(m.group(1), orient)}")', text)
+    if any('i' in lit or 'Y' in lit for lit in re.findall(r'\bword\("([^"]*)"\)', out)) or len(re.findall(r'\bword\("[IXZJ-]+"\)', out)) != calls:
+        raise SystemExit('realify: the output still has a phase i or a Y')
+    return out
 
 if __name__ == '__main__':
     sys.stdout.write(realify(open(sys.argv[1]).read(), int(sys.argv[2]) if len(sys.argv) > 2 else 1))

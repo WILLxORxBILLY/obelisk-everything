@@ -11,13 +11,13 @@
 #  2 the first conjugation by z dropped, alone or with the second: refused; the second dropped alone gives the same word
 #    (the root's charge is then silent to z; its pin claims the factor +1) and passes, as meant;
 #  3 a wrong parent put in: x as 16 or 3, z as 39, R's turned parent u as 3 (R as given), y as 7: all refused; in the
-#    generator, a wrong grade (103 built as 6, 39 as 48, a probe changed) stops it: every named word is pinned to its grade
-#    by its comparisons with all eight axis words, and the probes' table is claimed;
+#    generator, a wrong grade (103 built as 6, 39 as 48, a probe changed) stops it: the grade words and question words are
+#    pinned to their grades by their comparisons with all eight axis words, and the probes' table is claimed;
 #  4 what the claims do not fix, stated: in the program text, the first conjugation by u or y in place of z gives the same
 #    word (both are other to the root's charge) and passes; the words alone do not say which contact the root met. In the
-#    generator, the conjugating word must have the row of 103 or 39 against the eight axis words, and every question word is
-#    pinned to its grade: the receipt's word set to each named word runs only for the words of grade 103 or 39 (g103, g39,
-#    s39, y, z: the receipt's parents), and z built from each named word
+#    generator, root() requires the conjugating word to have the row of 103 or 39 against the eight axis words (this row check
+#    is what does the work; some names fail only because they are defined later): the receipt's word set to each named word
+#    runs only for the words of grade 103 or 39 (g103, g39, s39, y, z: the receipt's parents), and z built from each named word
 #    runs only for g103 (both swept over all names); y needs no catching: the root still meets the receipt, and 35 against 39
 #    is also -1 on the 1111 table.
 import os, re, shutil, subprocess, sys, tempfile

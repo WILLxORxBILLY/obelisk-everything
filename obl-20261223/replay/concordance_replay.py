@@ -6,12 +6,13 @@
 # (unchanged at 5126de60), checked here by SHA-256. Run: python3 -I concordance_replay.py <obelisk-lang> <folder with both>.
 # The archived Python evaluator accepts three forms that the Rust checker refuses; each is rewritten to a form the checker
 # accepts, and the evaluator's own reading of each form (obl_eval2.py at e5cac119) shows the meaning is unchanged:
-#  a several `model` statements in one file: the dictionary's `model` "isolates carrier, port set, ordered cases, and
-#    declared laws; forbids implicit cross-model casts", so each scope is run as its own program (no name crosses scopes);
-#  b `enact` with more than three arguments: the dictionary's signature is enact(L, W, R | Dual), so the ordered product is
-#    written as nested enact;
-#  c `derive` or `perp` given one bare reading: the dictionary's signatures are derive(reads, q) and perp(S), lists of
-#    readings, so the reading is wrapped in a list.
+#  a several `model` statements in one file: the Rust parser takes one per program; the dictionary's `model` isolates its
+#    scope, and the evaluator does not reset names at `model`, so each scope is run as its own program (it must then have no
+#    unbound name, which the compiler checks);
+#  b `enact` with more than three arguments: the Rust checker takes 1 to 3; the evaluator reads n arguments as the ordered
+#    product (obl_eval2.py, from about line 55), so the product is written as nested enact;
+#  c `derive` or `perp` given one bare reading: the Rust compiler wants a list; the evaluator reads a bare reading as one
+#    reading (obl_eval2.py, about lines 132 to 134), so the reading is wrapped in a list.
 # Lines: 0 the inputs are the pinned files; 1 per scope, the compiler accepts it and every judgment is satisfied (each scope
 # runs alone, so it has no unbound name); 2 PortConcordance as given; 3 the totals; 4 own recomputation of the fixture's
 # numbers (J8, q_S, the dual and its blocks), with the ten cases read from the pinned file.

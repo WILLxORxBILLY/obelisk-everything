@@ -84,11 +84,17 @@ From `obl-20261223`:
 ```
 python3 -I checks/square_checks.py           # 9 lines, all True (log: checks/square_checks.log), under 1 s
 lean checks/Square.lean                      # 11 theorems (log: checks/Square.log)
-python3 -I contact/emit_square.py > obl/56-Square.obl   # byte for byte, also with python3 -O (428 claims); check.py compares it
+python3 -I contact/emit_square.py > obl/56-Square.obl   # byte for byte, also with python3 -O (418 claims); check.py compares it
 python3 -I obl/check.py                      # runs it, each claim turned round
 ```
 
 The plate is `contact/plate-5-square.svg`.
+
+## Review (Jan 2, sixth round)
+
+The generator now pins by their rows, against all eight axis words, the lines alR, alS, alR2, alS2 and the fusion cd, and R at rank six; it checks the whole probe table and J6's entries, and counts two claim groups (the probe table and the axis comparisons) and the fixed list of R's charges. After the seventh round (two reviews of bc00ef2a), the PairFold receipts' pins were dropped: they compared axis words with themselves or repeated chart claims. 56 has 418 claims.
+
+**What the checks do not cover** (seventh round). Each of the 94 independence products is held by one claim, which shows it is not a scalar; a different non-scalar word in its place would pass. Several claims check relations of the program's own text (for example a word's quotient by the same product), so they hold whatever the words are. A generator edit can still drop an uncounted claim group; `check.py`'s byte-for-byte comparison and the saved receipts catch that, the generators do not.
 
 ## Review (Jan 2, third round)
 
@@ -126,4 +132,4 @@ Two independent reviews of the first version (241bb23d) found these, and all are
 
 | Line of work | Source | Continuations | Bill | Hypotheses used |
 |---|---|---|---|---|
-| Language lane, steps 36 and 37 (`obl-20261223/contact/SQUARE.md`, `REALTURNS.md`) | The actual charts J8 (= the cube) and J6; the squares' receipts; Report 58's R (an actual hit); Report 20's silent pair and all-one choice; PairFold's receipts | One own turn; the lifts' actions; optional: a root | One or two own turns; the comparisons; for the real case, the 64 structures with the square's turns real, R's route needing the 32 of them where its own turn is live; for reading, two branch-conditioned meetings of a root | The charts and pairs as the sources state them; an own turn on a side's own parent that keeps products and fixes ±1; real turns with R's own turn live, or the phase i (one reserved pair, step 39) |
+| Language lane, steps 36 and 37 (`obl-20261223/contact/SQUARE.md`, `REALTURNS.md`) | The actual charts J8 (= the cube) and J6; the squares' receipts; Report 58's R (an actual hit); Report 20's silent pair and all-one choice; PairFold's receipts | One own turn; the lifts' actions; optional: a root | One or two own turns; the comparisons; for the real case, the 64 structures with the square's turns real, R's route needing the 32 of them where its own turn is live; for reading, two branch-conditioned meetings of a root | The charts and pairs as the sources state them; an own turn on a side's own parent that keeps products and fixes ±1; real turns with R's own turn live, or the phase i (the shared i-wire, step 39) |

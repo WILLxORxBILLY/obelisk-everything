@@ -108,7 +108,8 @@ prove force(zero, 0, [enact(enact(enact(e5, e6), enact(enact(e6, e5), "inv")), "
 prove force(zero, 0, [enact(enact(enact(e5, e7), enact(enact(e7, e5), "inv")), "sign")], 1)
 prove force(zero, 0, [enact(enact(enact(e6, e7), enact(enact(e7, e6), "inv")), "sign")], 1)
 # the start 7 and the square's first two steps: 7 turned by the resident 32 is 39, 39 turned by the resident 64 is 103;
-# every named word below is pinned to its grade by its comparisons with all eight axis words
+# the grade words 7, 39, 103, 3, 35, 32 and, below, the question words x, u, z, y, w are pinned to their grades by their
+# comparisons with all eight axis words
 word g7 = enact(enact(e0, e1), e2)
 prove force(zero, 0, [enact(enact(enact(g7, e0), enact(enact(e0, g7), "inv")), "sign")], 0)
 prove force(zero, 0, [enact(enact(enact(g7, e1), enact(enact(e1, g7), "inv")), "sign")], 1)

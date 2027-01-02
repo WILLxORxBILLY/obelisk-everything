@@ -1,6 +1,6 @@
 # A root reads the sign on the actual square
 
-Agent-written, 2027-01-01, revised twice on 2027-01-02 after independent reviews. DERIVATION step 38. Follows steps 35 (`CONTACT.md` §7), 36 (`SQUARE.md`) and 37 (`REALTURNS.md`).
+Agent-written, 2027-01-01, revised on 2027-01-02 after each of four rounds of independent reviews. DERIVATION step 38. Follows steps 35 (`CONTACT.md` §7), 36 (`SQUARE.md`) and 37 (`REALTURNS.md`).
 
 ## What is shown
 
@@ -32,7 +32,7 @@ On the actual rank-eight chart J8 of Origin Report 57, the held pair R after its
 
 | Claim | Status |
 |---|---|
-| On the actual chart, after R's own turn, a root meeting one contact reads 35 against 103 as −1, and 3 against 103 as +1; with table 1111 and 35, 103 questions, the first is the −1 between the two orders of the lifts | derived (native, 265 claims; the ring identities `rooted_factor` and `three_turns`) |
+| On the actual chart, after R's own turn, a root meeting one contact reads 35 against 103 as −1, and 3 against 103 as +1; with table 1111 and 35, 103 questions, the first is the −1 between the two orders of the lifts | derived (native, 469 claims; the ring identities `rooted_factor` and `three_turns`) |
 | The root pair, its forced start, its two meetings, and the final reading | supplied |
 | R's own turn, and that it acts on R's parent only | supplied (step 36) |
 | The parents as questions | here by .obl's phase i on 39 and 32 (the generator checks which parents need it); with real turns and R's own turn live (supplied, step 37), 35 is odd, so the root's branch on 35 needs i either way, or the shared i-wire (step 39) |
@@ -51,6 +51,12 @@ python3 -I obl/check.py                                    # runs it, each claim
 ```
 
 ## Review
+
+**Jan 2, seventh round** (two reviews of bc00ef2a): a sweep of 307,125 single edits of 57 accepted only harmless ones. The question-word pins turned out to add nothing; root()'s row check is what catches a wrong conjugating word, and the docs now say so. Some claims (the quotients q39, q35, xg, zg) check the program's own text and cannot fail.
+
+**Jan 2, sixth round** (two reviews of 2c6dd564): the conjugating word was checked by name; it is now checked by its row against the axis words, and the question words x, u, z, y and w are pinned to their grades. The probe-table and axis-comparison claim groups are counted.
+
+**Jan 2, fifth round** (two reviews of 1b2cbcbe): the receipt's word could be set to a non-receipt word, and the receipt's parent could act on the root wire; the generator now accepts only receipt parents, and xr and zr are claimed silent to every contact. The whole probe table is checked.
 
 **Jan 2, fourth round** (two reviews of c0cf1a07): the receipt and R were pinned only by the program text; every named word is now pinned to its grade by its comparisons with all eight axis words, and the square's first two steps and R's hit by 32 are claimed. The probes' table and the root wire's separation are claimed. The generator checks which parents need the phase. The statement about a swap to y was wrong and is corrected. It is now said plainly that the reading does not use R's own turn.
 

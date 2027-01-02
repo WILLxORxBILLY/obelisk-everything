@@ -99,7 +99,8 @@ def pin_grade(nm, v):
     nondegenerate, so this fixes the word's grade exactly"""
     expect(tuple(other(nm, f'e{i}') for i in range(8)), tuple(B8(v, 1 << i) for i in range(8)))
 say('# the start 7 and the square\'s first two steps: 7 turned by the resident 32 is 39, 39 turned by the resident 64 is 103;')
-say('# every named word below is pinned to its grade by its comparisons with all eight axis words')
+say('# the grade words 7, 39, 103, 3, 35, 32 and, below, the question words x, u, z, y, w are pinned to their grades by their')
+say('# comparisons with all eight axis words')
 g7 = gw(7); pin_grade(g7, 7)
 expect((7 ^ 32, 39 ^ 64), (39, 103))
 expect(other('e5', g7), 1); product('s39', [g7, 'e5']); g3, g35, g39 = gw(3), gw(35), gw(39)
@@ -174,7 +175,7 @@ def root(p, xn, zn):
 say('# the root meets R: x branch-conditioned, then z acts in both branches (conjugation by z), then x again, then z. After the')
 say('# first meeting the root\'s charge is other to z exactly when x is: the port passes on. Each conjugation by z is pinned to')
 say('# its sign (the charge goes to minus itself exactly when it is other to z). The root reads x against z')
-RECEIPT = 'z'   # the receipt's parent compared by the root, in both runs; root() accepts only z or y, the receipt's parents
+RECEIPT = 'z'   # the receipt's parent compared by the root, in both runs; root() accepts only a word with the row of 103 or 39
 e = root('s', 'x', RECEIPT)
 expect(e, 1)
 say('# the root reads -1: x and z are other; with the 1111 table and all four parents questions, rooted_factor makes this the')

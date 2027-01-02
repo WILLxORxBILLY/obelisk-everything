@@ -1,7 +1,7 @@
 # 58. The root reading of 57-Reading in real words only. Register: F15, F16, F18. Words: word, enact. Written by
 # ../contact/emit_realreading.py; see ../contact/SPAREPAIR.md and DERIVATION step 39. Every word of 57 is carried to one
-# more wire: the phase i becomes J (= X Z) of the spare sixth wire, which squares to -1 and commutes with every other
-# word; Y becomes J. No word below has the phase i. 57's claims follow unchanged, with 57's comments ("i" in them now means
+# more wire: the phase i becomes J (= X Z) of the spare sixth wire, which squares to -1 and commutes with every word
+# carried over from 57; Y becomes J. (57's probes cover wires 1 to 5; sX and sZ below are the spare wire's.) No word below has the phase i. 57's claims follow unchanged, with 57's comments ("i" in them now means
 # the spare wire's J); then claims that pin i1 to the spare J and keep the spare wire reserved, which are not 57's.
 model RealReading { case 1 }
 read zero = [0]
@@ -107,7 +107,8 @@ prove force(zero, 0, [enact(enact(enact(e5, e6), enact(enact(e6, e5), "inv")), "
 prove force(zero, 0, [enact(enact(enact(e5, e7), enact(enact(e7, e5), "inv")), "sign")], 1)
 prove force(zero, 0, [enact(enact(enact(e6, e7), enact(enact(e7, e6), "inv")), "sign")], 1)
 # the start 7 and the square's first two steps: 7 turned by the resident 32 is 39, 39 turned by the resident 64 is 103;
-# every named word below is pinned to its grade by its comparisons with all eight axis words
+# the grade words 7, 39, 103, 3, 35, 32 and, below, the question words x, u, z, y, w are pinned to their grades by their
+# comparisons with all eight axis words
 word g7 = enact(enact(e0, e1), e2)
 prove force(zero, 0, [enact(enact(enact(g7, e0), enact(enact(e0, g7), "inv")), "sign")], 0)
 prove force(zero, 0, [enact(enact(enact(g7, e1), enact(enact(e1, g7), "inv")), "sign")], 1)
@@ -576,9 +577,10 @@ prove force(zero, 0, [enact(enact(enact(xr, w), enact(enact(w, xr), "inv")), "si
 prove force(zero, 0, [enact(enact(enact(zr, w), enact(enact(w, zr), "inv")), "sign")], 0)
 
 # the spare wire is reserved (these claims are not 57's): sX and sZ are X and Z of the spare wire; i1 is other to both,
-# silent to the ten probes, squares to -1 and has sign 0, so i1 is +J of the spare wire (mi1 likewise -J); every named word
-# commutes with i1, so none has X or Z on the spare wire alone; every exact scalar of 57 commutes with sX and sZ, the reading
-# sd among them, so it is the scalar it claims
+# silent to the ten probes, squares to -1 and has sign 0, so i1 is +J of the spare wire (mi1 likewise -J); every word
+# carried over from 57 commutes with i1, so none has X alone or Z alone on the spare wire; every exact scalar of 57 commutes
+# with sX and sZ (this catches an extra factor put into those lines; the scalar value itself rests on 57's sign and square
+# claims)
 word sX = word("IIIIIX")
 word sZ = word("IIIIIZ")
 prove force(zero, 0, [enact(enact(enact(sX, sZ), enact(enact(sZ, sX), "inv")), "sign")], 1)

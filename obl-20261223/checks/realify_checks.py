@@ -6,16 +6,16 @@
 #    its spare wire only I or J; examples; the word model used here agrees with the compiler on all 10,000 ordered products of
 #    the 100 literals of width 2 (64 distinct words); and by that model the map keeps every one of those products;
 #  1 every program of obl/ that has signed words (11 programs) is accepted in its real image (i -> J of a spare wire), with
-#    every claim satisfied; the total count of claims;
+#    every claim satisfied; the total count of claims; contact/realify.py itself gives the same image, in both orientations;
 #  2 the same with the other orientation (i -> -J): every claim satisfied; the orientation changes words in 4 of the 11
 #    programs (44, 55, 56, 57), and their claims are counted; in the other 7 the two images are the same;
 #  3 the control: drop the spare J (keep i i = -1 on the same wires, so odd powers lose their J): claims fail in exactly
 #    44-TwoSides, 55-Contact, 56-Square and 57-Reading, and the number that fail is given; at least these need i i = -1;
-#  4 58-RealReading.obl is 57-Reading's real image, line for line after its header, followed by the spare-wire claims: i1 and
-#    mi1 pinned to +J and -J of the spare wire, every named word other than i1 commuting with i1 (each exactly once), and every
-#    exact scalar of 57 commuting with X and Z of the spare wire; no phase i and no Y in any word;
-#  5 contact/realify.py refuses what it cannot carry: `dual` (also written with an escape), a word with two arguments, and a
-#    word whose argument is not one quoted literal; it accepts all 58 programs of obl/.
+#  4 58-RealReading.obl is 57-Reading's real image, line for line after its header, followed by the spare-wire claims; this
+#    line checks i1's pins, one claim with i1 (value 0) for every word of 57 other than i1, and sd against sX; no phase i and
+#    no Y in any word;
+#  5 contact/realify.py refuses what it cannot carry: `dual` (also written with an escape), a word with several arguments,
+#    and a word whose argument is not one quoted literal; it carries literals written with spaces; it accepts all 58 programs.
 import itertools, json, os, re, shutil, subprocess, sys, tempfile
 B = sys.argv[1]; HERE = os.path.dirname(os.path.abspath(__file__)); OBL = os.path.join(HERE, '..', 'obl')
 LIT = re.compile(r'word\("([^"]*)"\)')
@@ -82,6 +82,9 @@ try:
         ok2 &= rc2 == 0 and s2 is not None and all(s2) and len(s2) == len(s0)
         ok1 &= all('i' not in real_word(m) for m in LIT.findall(text))
         total += len(s0)
+        for o_ in (1, -1):   # contact/realify.py itself gives the same image as the map written here
+            r_ = subprocess.run([sys.executable, '-I', os.path.join(HERE, '..', 'contact', 'realify.py'), os.path.join(OBL, f), str(o_)], capture_output=True, text=True)
+            ok1 &= r_.returncode == 0 and r_.stdout == mapped(text, lambda l: real_word(l, o_))
         if mapped(text, real_word) != mapped(text, lambda l: real_word(l, -1)): changed.append(f[:-4]); total2 += len(s0)
     print('1 every program with signed words,', len(progs), 'of them, holds in real words (i -> J of a spare wire): every claim satisfied,',
           total, 'claims:', ok1)
@@ -107,7 +110,7 @@ try:
     ok4 &= len(src[k:]) - (mark - k58) <= 1
     names57 = [m.group(1) for m in (re.match(r'word (\w+) = ', l) for l in src) if m]
     tail = [l for l in r58[mark:] if l.startswith('prove')]
-    withi1 = [m.group(1) for m in (re.match(r'prove force\(zero, 0, \[enact\(enact\(enact\((\w+), i1\)', l) for l in tail) if m]
+    withi1 = [m.group(1) for m in (re.match(r'prove force\(zero, 0, \[enact\(enact\(enact\((\w+), i1\).*\], 0\)$', l) for l in tail) if m]
     ok4 &= sorted(withi1) == sorted(n for n in names57 if n != 'i1') and len(withi1) == len(set(withi1))
     pins = [f'prove force(zero, 0, [enact(enact(enact(i1, {s_}), enact(enact({s_}, i1), "inv")), "sign")], 1)' for s_ in ('sX', 'sZ')]
     pins += ['prove force(zero, 0, [enact(i1, "sign")], 0)', 'prove force(zero, 0, [enact(enact(i1, i1), "sign")], 1)',
@@ -115,14 +118,18 @@ try:
              'prove force(zero, 0, [enact(enact(enact(sd, sX), enact(enact(sX, sd), "inv")), "sign")], 0)']
     ok4 &= all(p_ in r58 for p_ in pins)
     ok4 &= not any(re.match(r'(-?i)', m) for m in LIT.findall('\n'.join(r58))) and 'Y' not in ''.join(LIT.findall('\n'.join(r58)))
-    print('4 58-RealReading.obl is 57-Reading\'s real image line for line, then i1 pinned to the spare J, every named word commuting',
-          'with it once, and the exact scalars (the reading among them) commuting with X and Z of the spare wire; no phase i, no Y:', ok4)
+    print('4 58-RealReading.obl is 57-Reading\'s real image line for line, then i1\'s pins, one claim with i1 (value 0) for every word',
+          'of 57, and sd against sX; no phase i, no Y:', ok4)
     RF = os.path.join(HERE, '..', 'contact', 'realify.py')
     def refuses(text):
         p = os.path.join(tmp, 'r.obl'); open(p, 'w').write(text)
         return subprocess.run([sys.executable, '-I', RF, p], capture_output=True).returncode != 0
-    ok5 = all(refuses(t_) for t_ in ('word a = enact(word("X"), "dual")\n', 'read q = "du\\al"\n', 'word a = word("X", "iZ")\n', 'word a = word(b)\n'))
+    ok5 = all(refuses(t_) for t_ in ('word a = enact(word("X"), "dual")\n', 'read q = "du\\al"\n', 'word a = word("X", "iZ")\n', 'word a = word(b)\n',
+                                     'word a = word("X", enact(b, c))\n', 'word a = word()\n', 'word a = word(enact)\n'))
+    p_ = os.path.join(tmp, 's.obl'); open(p_, 'w').write('word a = word( "iX")\nword b = word ("Y" )\n')
+    r_ = subprocess.run([sys.executable, '-I', RF, p_], capture_output=True, text=True)
+    ok5 &= r_.returncode == 0 and r_.stdout == 'word a = word("XJ")\nword b = word("JJ")\n'   # spaced literals are carried
     ok5 &= not any(refuses(open(os.path.join(OBL, f)).read()) for f in os.listdir(OBL) if f.endswith('.obl'))
-    print('5 realify.py refuses dual (also escaped), a two-argument word and a non-literal word, and accepts all 58 programs:', ok5)
+    print('5 realify.py refuses dual (also escaped), several-argument and non-literal words, carries spaced literals, and accepts all 58 programs:', ok5)
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
