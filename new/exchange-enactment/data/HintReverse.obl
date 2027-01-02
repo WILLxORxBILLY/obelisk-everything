@@ -1,0 +1,889 @@
+model Actors { port [p0,p1,p2,p3,p4,p5,p6,p7] compare = [22,41,73,134,97,146,148,104] }
+case basis = [p0,p1,p2,p3,p4,p5,p6,p7]
+read zero = [0,0,0,0,0,0,0,0]
+read nil = [0]
+a3 = produce(p0,p1)
+a5 = produce(p0,p2)
+a17 = produce(p0,p4)
+a10 = produce(p1,p3)
+a34 = produce(p1,p5)
+a12 = produce(p2,p3)
+a68 = produce(p2,p6)
+a136 = produce(p3,p7)
+a48 = produce(p4,p5)
+a80 = produce(p4,p6)
+a160 = produce(p5,p7)
+a192 = produce(p6,p7)
+a2 = produce(p0,a3)
+a4 = produce(p0,a5)
+a11 = produce(p0,a10)
+a13 = produce(p0,a12)
+a16 = produce(p0,a17)
+a35 = produce(p0,a34)
+a49 = produce(p0,a48)
+a69 = produce(p0,a68)
+a81 = produce(p0,a80)
+a1 = produce(p1,a3)
+a7 = produce(p1,a5)
+a8 = produce(p1,a10)
+a14 = produce(p1,a12)
+a19 = produce(p1,a17)
+a32 = produce(p1,a34)
+a50 = produce(p1,a48)
+a138 = produce(p1,a136)
+a162 = produce(p1,a160)
+a71 = produce(a3,a68)
+a83 = produce(a3,a80)
+a139 = produce(a3,a136)
+a163 = produce(a3,a160)
+a21 = produce(p2,a17)
+a64 = produce(p2,a68)
+a84 = produce(p2,a80)
+a140 = produce(p2,a136)
+a196 = produce(p2,a192)
+a39 = produce(a5,a34)
+a53 = produce(a5,a48)
+a141 = produce(a5,a136)
+a197 = produce(a5,a192)
+a42 = produce(p3,a34)
+a76 = produce(p3,a68)
+a128 = produce(p3,a136)
+a168 = produce(p3,a160)
+a200 = produce(p3,a192)
+a27 = produce(a10,a17)
+a58 = produce(a10,a48)
+a78 = produce(a10,a68)
+a202 = produce(a10,a192)
+a29 = produce(a12,a17)
+a46 = produce(a12,a34)
+a92 = produce(a12,a80)
+a172 = produce(a12,a160)
+a176 = produce(p4,a160)
+a208 = produce(p4,a192)
+a177 = produce(a17,a160)
+a209 = produce(a17,a192)
+a112 = produce(p5,a80)
+a224 = produce(p5,a192)
+a114 = produce(a34,a80)
+a226 = produce(a34,a192)
+a116 = produce(a48,a68)
+a184 = produce(a48,a136)
+a228 = produce(a68,a160)
+a216 = produce(a80,a136)
+a43 = produce(p0,a42)
+a77 = produce(p0,a76)
+a113 = produce(p0,a112)
+a173 = produce(p0,a172)
+a185 = produce(p0,a184)
+a203 = produce(p0,a202)
+a217 = produce(p0,a216)
+a227 = produce(p0,a226)
+a229 = produce(p0,a228)
+a23 = produce(p1,a21)
+a94 = produce(p1,a92)
+a118 = produce(p1,a116)
+a142 = produce(p1,a140)
+a178 = produce(p1,a176)
+a199 = produce(p1,a197)
+a211 = produce(p1,a209)
+a218 = produce(p1,a216)
+a230 = produce(p1,a228)
+a22 = produce(a3,a21)
+a41 = produce(a3,a42)
+a95 = produce(a3,a92)
+a119 = produce(a3,a116)
+a175 = produce(a3,a172)
+a187 = produce(a3,a184)
+a62 = produce(p2,a58)
+a167 = produce(p2,a163)
+a181 = produce(p2,a177)
+a188 = produce(p2,a184)
+a212 = produce(p2,a208)
+a63 = produce(a5,a58)
+a73 = produce(a5,a76)
+a207 = produce(a5,a202)
+a221 = produce(a5,a216)
+a61 = produce(a7,a58)
+a91 = produce(a7,a92)
+a122 = produce(p3,a114)
+a124 = produce(p3,a116)
+a232 = produce(p3,a224)
+a134 = produce(a10,a140)
+a238 = produce(a10,a228)
+a155 = produce(p4,a139)
+a157 = produce(p4,a141)
+a97 = produce(a17,a112)
+a243 = produce(a17,a226)
+a245 = produce(a17,a228)
+a103 = produce(a19,a116)
+a110 = produce(p5,a78)
+a146 = produce(a34,a176)
+a250 = produce(a34,a216)
+a252 = produce(a68,a184)
+a148 = produce(a68,a208)
+a104 = produce(a136,a224)
+case t1 = [p0]
+case t2 = [p1]
+case t3 = [other(p0,p1)]
+case t4 = [p2]
+case t5 = [other(p0,p2)]
+case t6 = [other(p1,p2)]
+case t7 = [other(other(p0,p1),p2)]
+case t8 = [p3]
+case t9 = [other(p0,p3)]
+case t10 = [other(p1,p3)]
+case t11 = [other(other(p0,p1),p3)]
+case t12 = [other(p2,p3)]
+case t13 = [other(other(p0,p2),p3)]
+case t14 = [other(other(p1,p2),p3)]
+case t15 = [other(other(other(p0,p1),p2),p3)]
+case t16 = [p4]
+case t17 = [other(p0,p4)]
+case t18 = [other(p1,p4)]
+case t19 = [other(other(p0,p1),p4)]
+case t20 = [other(p2,p4)]
+case t21 = [other(other(p0,p2),p4)]
+case t22 = [other(other(p1,p2),p4)]
+case t23 = [other(other(other(p0,p1),p2),p4)]
+case t24 = [other(p3,p4)]
+case t25 = [other(other(p0,p3),p4)]
+case t26 = [other(other(p1,p3),p4)]
+case t27 = [other(other(other(p0,p1),p3),p4)]
+case t28 = [other(other(p2,p3),p4)]
+case t29 = [other(other(other(p0,p2),p3),p4)]
+case t30 = [other(other(other(p1,p2),p3),p4)]
+case t31 = [other(other(other(other(p0,p1),p2),p3),p4)]
+case t32 = [p5]
+case t33 = [other(p0,p5)]
+case t34 = [other(p1,p5)]
+case t35 = [other(other(p0,p1),p5)]
+case t36 = [other(p2,p5)]
+case t37 = [other(other(p0,p2),p5)]
+case t38 = [other(other(p1,p2),p5)]
+case t39 = [other(other(other(p0,p1),p2),p5)]
+case t40 = [other(p3,p5)]
+case t41 = [other(other(p0,p3),p5)]
+case t42 = [other(other(p1,p3),p5)]
+case t43 = [other(other(other(p0,p1),p3),p5)]
+case t44 = [other(other(p2,p3),p5)]
+case t45 = [other(other(other(p0,p2),p3),p5)]
+case t46 = [other(other(other(p1,p2),p3),p5)]
+case t47 = [other(other(other(other(p0,p1),p2),p3),p5)]
+case t48 = [other(p4,p5)]
+case t49 = [other(other(p0,p4),p5)]
+case t50 = [other(other(p1,p4),p5)]
+case t51 = [other(other(other(p0,p1),p4),p5)]
+case t52 = [other(other(p2,p4),p5)]
+case t53 = [other(other(other(p0,p2),p4),p5)]
+case t54 = [other(other(other(p1,p2),p4),p5)]
+case t55 = [other(other(other(other(p0,p1),p2),p4),p5)]
+case t56 = [other(other(p3,p4),p5)]
+case t57 = [other(other(other(p0,p3),p4),p5)]
+case t58 = [other(other(other(p1,p3),p4),p5)]
+case t59 = [other(other(other(other(p0,p1),p3),p4),p5)]
+case t60 = [other(other(other(p2,p3),p4),p5)]
+case t61 = [other(other(other(other(p0,p2),p3),p4),p5)]
+case t62 = [other(other(other(other(p1,p2),p3),p4),p5)]
+case t63 = [other(other(other(other(other(p0,p1),p2),p3),p4),p5)]
+case t64 = [p6]
+case t65 = [other(p0,p6)]
+case t66 = [other(p1,p6)]
+case t67 = [other(other(p0,p1),p6)]
+case t68 = [other(p2,p6)]
+case t69 = [other(other(p0,p2),p6)]
+case t70 = [other(other(p1,p2),p6)]
+case t71 = [other(other(other(p0,p1),p2),p6)]
+case t72 = [other(p3,p6)]
+case t73 = [other(other(p0,p3),p6)]
+case t74 = [other(other(p1,p3),p6)]
+case t75 = [other(other(other(p0,p1),p3),p6)]
+case t76 = [other(other(p2,p3),p6)]
+case t77 = [other(other(other(p0,p2),p3),p6)]
+case t78 = [other(other(other(p1,p2),p3),p6)]
+case t79 = [other(other(other(other(p0,p1),p2),p3),p6)]
+case t80 = [other(p4,p6)]
+case t81 = [other(other(p0,p4),p6)]
+case t82 = [other(other(p1,p4),p6)]
+case t83 = [other(other(other(p0,p1),p4),p6)]
+case t84 = [other(other(p2,p4),p6)]
+case t85 = [other(other(other(p0,p2),p4),p6)]
+case t86 = [other(other(other(p1,p2),p4),p6)]
+case t87 = [other(other(other(other(p0,p1),p2),p4),p6)]
+case t88 = [other(other(p3,p4),p6)]
+case t89 = [other(other(other(p0,p3),p4),p6)]
+case t90 = [other(other(other(p1,p3),p4),p6)]
+case t91 = [other(other(other(other(p0,p1),p3),p4),p6)]
+case t92 = [other(other(other(p2,p3),p4),p6)]
+case t93 = [other(other(other(other(p0,p2),p3),p4),p6)]
+case t94 = [other(other(other(other(p1,p2),p3),p4),p6)]
+case t95 = [other(other(other(other(other(p0,p1),p2),p3),p4),p6)]
+case t96 = [other(p5,p6)]
+case t97 = [other(other(p0,p5),p6)]
+case t98 = [other(other(p1,p5),p6)]
+case t99 = [other(other(other(p0,p1),p5),p6)]
+case t100 = [other(other(p2,p5),p6)]
+case t101 = [other(other(other(p0,p2),p5),p6)]
+case t102 = [other(other(other(p1,p2),p5),p6)]
+case t103 = [other(other(other(other(p0,p1),p2),p5),p6)]
+case t104 = [other(other(p3,p5),p6)]
+case t105 = [other(other(other(p0,p3),p5),p6)]
+case t106 = [other(other(other(p1,p3),p5),p6)]
+case t107 = [other(other(other(other(p0,p1),p3),p5),p6)]
+case t108 = [other(other(other(p2,p3),p5),p6)]
+case t109 = [other(other(other(other(p0,p2),p3),p5),p6)]
+case t110 = [other(other(other(other(p1,p2),p3),p5),p6)]
+case t111 = [other(other(other(other(other(p0,p1),p2),p3),p5),p6)]
+case t112 = [other(other(p4,p5),p6)]
+case t113 = [other(other(other(p0,p4),p5),p6)]
+case t114 = [other(other(other(p1,p4),p5),p6)]
+case t115 = [other(other(other(other(p0,p1),p4),p5),p6)]
+case t116 = [other(other(other(p2,p4),p5),p6)]
+case t117 = [other(other(other(other(p0,p2),p4),p5),p6)]
+case t118 = [other(other(other(other(p1,p2),p4),p5),p6)]
+case t119 = [other(other(other(other(other(p0,p1),p2),p4),p5),p6)]
+case t120 = [other(other(other(p3,p4),p5),p6)]
+case t121 = [other(other(other(other(p0,p3),p4),p5),p6)]
+case t122 = [other(other(other(other(p1,p3),p4),p5),p6)]
+case t123 = [other(other(other(other(other(p0,p1),p3),p4),p5),p6)]
+case t124 = [other(other(other(other(p2,p3),p4),p5),p6)]
+case t125 = [other(other(other(other(other(p0,p2),p3),p4),p5),p6)]
+case t126 = [other(other(other(other(other(p1,p2),p3),p4),p5),p6)]
+case t127 = [other(other(other(other(other(other(p0,p1),p2),p3),p4),p5),p6)]
+case t128 = [p7]
+case t129 = [other(p0,p7)]
+case t130 = [other(p1,p7)]
+case t131 = [other(other(p0,p1),p7)]
+case t132 = [other(p2,p7)]
+case t133 = [other(other(p0,p2),p7)]
+case t134 = [other(other(p1,p2),p7)]
+case t135 = [other(other(other(p0,p1),p2),p7)]
+case t136 = [other(p3,p7)]
+case t137 = [other(other(p0,p3),p7)]
+case t138 = [other(other(p1,p3),p7)]
+case t139 = [other(other(other(p0,p1),p3),p7)]
+case t140 = [other(other(p2,p3),p7)]
+case t141 = [other(other(other(p0,p2),p3),p7)]
+case t142 = [other(other(other(p1,p2),p3),p7)]
+case t143 = [other(other(other(other(p0,p1),p2),p3),p7)]
+case t144 = [other(p4,p7)]
+case t145 = [other(other(p0,p4),p7)]
+case t146 = [other(other(p1,p4),p7)]
+case t147 = [other(other(other(p0,p1),p4),p7)]
+case t148 = [other(other(p2,p4),p7)]
+case t149 = [other(other(other(p0,p2),p4),p7)]
+case t150 = [other(other(other(p1,p2),p4),p7)]
+case t151 = [other(other(other(other(p0,p1),p2),p4),p7)]
+case t152 = [other(other(p3,p4),p7)]
+case t153 = [other(other(other(p0,p3),p4),p7)]
+case t154 = [other(other(other(p1,p3),p4),p7)]
+case t155 = [other(other(other(other(p0,p1),p3),p4),p7)]
+case t156 = [other(other(other(p2,p3),p4),p7)]
+case t157 = [other(other(other(other(p0,p2),p3),p4),p7)]
+case t158 = [other(other(other(other(p1,p2),p3),p4),p7)]
+case t159 = [other(other(other(other(other(p0,p1),p2),p3),p4),p7)]
+case t160 = [other(p5,p7)]
+case t161 = [other(other(p0,p5),p7)]
+case t162 = [other(other(p1,p5),p7)]
+case t163 = [other(other(other(p0,p1),p5),p7)]
+case t164 = [other(other(p2,p5),p7)]
+case t165 = [other(other(other(p0,p2),p5),p7)]
+case t166 = [other(other(other(p1,p2),p5),p7)]
+case t167 = [other(other(other(other(p0,p1),p2),p5),p7)]
+case t168 = [other(other(p3,p5),p7)]
+case t169 = [other(other(other(p0,p3),p5),p7)]
+case t170 = [other(other(other(p1,p3),p5),p7)]
+case t171 = [other(other(other(other(p0,p1),p3),p5),p7)]
+case t172 = [other(other(other(p2,p3),p5),p7)]
+case t173 = [other(other(other(other(p0,p2),p3),p5),p7)]
+case t174 = [other(other(other(other(p1,p2),p3),p5),p7)]
+case t175 = [other(other(other(other(other(p0,p1),p2),p3),p5),p7)]
+case t176 = [other(other(p4,p5),p7)]
+case t177 = [other(other(other(p0,p4),p5),p7)]
+case t178 = [other(other(other(p1,p4),p5),p7)]
+case t179 = [other(other(other(other(p0,p1),p4),p5),p7)]
+case t180 = [other(other(other(p2,p4),p5),p7)]
+case t181 = [other(other(other(other(p0,p2),p4),p5),p7)]
+case t182 = [other(other(other(other(p1,p2),p4),p5),p7)]
+case t183 = [other(other(other(other(other(p0,p1),p2),p4),p5),p7)]
+case t184 = [other(other(other(p3,p4),p5),p7)]
+case t185 = [other(other(other(other(p0,p3),p4),p5),p7)]
+case t186 = [other(other(other(other(p1,p3),p4),p5),p7)]
+case t187 = [other(other(other(other(other(p0,p1),p3),p4),p5),p7)]
+case t188 = [other(other(other(other(p2,p3),p4),p5),p7)]
+case t189 = [other(other(other(other(other(p0,p2),p3),p4),p5),p7)]
+case t190 = [other(other(other(other(other(p1,p2),p3),p4),p5),p7)]
+case t191 = [other(other(other(other(other(other(p0,p1),p2),p3),p4),p5),p7)]
+case t192 = [other(p6,p7)]
+case t193 = [other(other(p0,p6),p7)]
+case t194 = [other(other(p1,p6),p7)]
+case t195 = [other(other(other(p0,p1),p6),p7)]
+case t196 = [other(other(p2,p6),p7)]
+case t197 = [other(other(other(p0,p2),p6),p7)]
+case t198 = [other(other(other(p1,p2),p6),p7)]
+case t199 = [other(other(other(other(p0,p1),p2),p6),p7)]
+case t200 = [other(other(p3,p6),p7)]
+case t201 = [other(other(other(p0,p3),p6),p7)]
+case t202 = [other(other(other(p1,p3),p6),p7)]
+case t203 = [other(other(other(other(p0,p1),p3),p6),p7)]
+case t204 = [other(other(other(p2,p3),p6),p7)]
+case t205 = [other(other(other(other(p0,p2),p3),p6),p7)]
+case t206 = [other(other(other(other(p1,p2),p3),p6),p7)]
+case t207 = [other(other(other(other(other(p0,p1),p2),p3),p6),p7)]
+case t208 = [other(other(p4,p6),p7)]
+case t209 = [other(other(other(p0,p4),p6),p7)]
+case t210 = [other(other(other(p1,p4),p6),p7)]
+case t211 = [other(other(other(other(p0,p1),p4),p6),p7)]
+case t212 = [other(other(other(p2,p4),p6),p7)]
+case t213 = [other(other(other(other(p0,p2),p4),p6),p7)]
+case t214 = [other(other(other(other(p1,p2),p4),p6),p7)]
+case t215 = [other(other(other(other(other(p0,p1),p2),p4),p6),p7)]
+case t216 = [other(other(other(p3,p4),p6),p7)]
+case t217 = [other(other(other(other(p0,p3),p4),p6),p7)]
+case t218 = [other(other(other(other(p1,p3),p4),p6),p7)]
+case t219 = [other(other(other(other(other(p0,p1),p3),p4),p6),p7)]
+case t220 = [other(other(other(other(p2,p3),p4),p6),p7)]
+case t221 = [other(other(other(other(other(p0,p2),p3),p4),p6),p7)]
+case t222 = [other(other(other(other(other(p1,p2),p3),p4),p6),p7)]
+case t223 = [other(other(other(other(other(other(p0,p1),p2),p3),p4),p6),p7)]
+case t224 = [other(other(p5,p6),p7)]
+case t225 = [other(other(other(p0,p5),p6),p7)]
+case t226 = [other(other(other(p1,p5),p6),p7)]
+case t227 = [other(other(other(other(p0,p1),p5),p6),p7)]
+case t228 = [other(other(other(p2,p5),p6),p7)]
+case t229 = [other(other(other(other(p0,p2),p5),p6),p7)]
+case t230 = [other(other(other(other(p1,p2),p5),p6),p7)]
+case t231 = [other(other(other(other(other(p0,p1),p2),p5),p6),p7)]
+case t232 = [other(other(other(p3,p5),p6),p7)]
+case t233 = [other(other(other(other(p0,p3),p5),p6),p7)]
+case t234 = [other(other(other(other(p1,p3),p5),p6),p7)]
+case t235 = [other(other(other(other(other(p0,p1),p3),p5),p6),p7)]
+case t236 = [other(other(other(other(p2,p3),p5),p6),p7)]
+case t237 = [other(other(other(other(other(p0,p2),p3),p5),p6),p7)]
+case t238 = [other(other(other(other(other(p1,p2),p3),p5),p6),p7)]
+case t239 = [other(other(other(other(other(other(p0,p1),p2),p3),p5),p6),p7)]
+case t240 = [other(other(other(p4,p5),p6),p7)]
+case t241 = [other(other(other(other(p0,p4),p5),p6),p7)]
+case t242 = [other(other(other(other(p1,p4),p5),p6),p7)]
+case t243 = [other(other(other(other(other(p0,p1),p4),p5),p6),p7)]
+case t244 = [other(other(other(other(p2,p4),p5),p6),p7)]
+case t245 = [other(other(other(other(other(p0,p2),p4),p5),p6),p7)]
+case t246 = [other(other(other(other(other(p1,p2),p4),p5),p6),p7)]
+case t247 = [other(other(other(other(other(other(p0,p1),p2),p4),p5),p6),p7)]
+case t248 = [other(other(other(other(p3,p4),p5),p6),p7)]
+case t249 = [other(other(other(other(other(p0,p3),p4),p5),p6),p7)]
+case t250 = [other(other(other(other(other(p1,p3),p4),p5),p6),p7)]
+case t251 = [other(other(other(other(other(other(p0,p1),p3),p4),p5),p6),p7)]
+case t252 = [other(other(other(other(other(p2,p3),p4),p5),p6),p7)]
+case t253 = [other(other(other(other(other(other(p0,p2),p3),p4),p5),p6),p7)]
+case t254 = [other(other(other(other(other(other(p1,p2),p3),p4),p5),p6),p7)]
+case t255 = [other(other(other(other(other(other(other(p0,p1),p2),p3),p4),p5),p6),p7)]
+refute force(nil,0,compare(a23,t1),1)
+refute force(zero,0,other(compare(turn(a23,p0),basis),compare(other(other(p1,p2),p4),basis)),0)
+refute force(nil,0,compare(a3,t2),1)
+refute force(zero,0,other(compare(turn(a3,p1),basis),compare(p0,basis)),0)
+refute force(nil,0,compare(a68,t3),1)
+refute force(zero,0,other(compare(turn(a68,other(p0,p1)),basis),compare(other(other(other(p0,p1),p2),p6),basis)),0)
+refute force(nil,0,compare(a5,t4),1)
+refute force(zero,0,other(compare(turn(a5,p2),basis),compare(p0,basis)),0)
+refute force(nil,0,compare(a48,t5),1)
+refute force(zero,0,other(compare(turn(a48,other(p0,p2)),basis),compare(other(other(other(p0,p2),p4),p5),basis)),0)
+refute force(nil,0,compare(a34,t6),1)
+refute force(zero,0,other(compare(turn(a34,other(p1,p2)),basis),compare(other(p2,p5),basis)),0)
+refute force(nil,0,compare(a3,t7),1)
+refute force(zero,0,other(compare(turn(a3,other(other(p0,p1),p2)),basis),compare(p2,basis)),0)
+refute force(nil,0,compare(a3,t8),1)
+refute force(zero,0,other(compare(turn(a3,p3),basis),compare(other(other(p0,p1),p3),basis)),0)
+refute force(nil,0,compare(a17,t9),1)
+refute force(zero,0,other(compare(turn(a17,other(p0,p3)),basis),compare(other(p3,p4),basis)),0)
+refute force(nil,0,compare(a17,t10),1)
+refute force(zero,0,other(compare(turn(a17,other(p1,p3)),basis),compare(other(other(other(p0,p1),p3),p4),basis)),0)
+refute force(nil,0,compare(a3,t11),1)
+refute force(zero,0,other(compare(turn(a3,other(other(p0,p1),p3)),basis),compare(p3,basis)),0)
+refute force(nil,0,compare(a17,t12),1)
+refute force(zero,0,other(compare(turn(a17,other(p2,p3)),basis),compare(other(other(other(p0,p2),p3),p4),basis)),0)
+refute force(nil,0,compare(a3,t13),1)
+refute force(zero,0,other(compare(turn(a3,other(other(p0,p2),p3)),basis),compare(other(other(p1,p2),p3),basis)),0)
+refute force(nil,0,compare(a3,t14),1)
+refute force(zero,0,other(compare(turn(a3,other(other(p1,p2),p3)),basis),compare(other(other(p0,p2),p3),basis)),0)
+refute force(nil,0,compare(a17,t15),1)
+refute force(zero,0,other(compare(turn(a17,other(other(other(p0,p1),p2),p3)),basis),compare(other(other(other(p1,p2),p3),p4),basis)),0)
+refute force(nil,0,compare(a17,t16),1)
+refute force(zero,0,other(compare(turn(a17,p4),basis),compare(p0,basis)),0)
+refute force(nil,0,compare(a10,t17),1)
+refute force(zero,0,other(compare(turn(a10,other(p0,p4)),basis),compare(other(other(other(p0,p1),p3),p4),basis)),0)
+refute force(nil,0,compare(a80,t18),1)
+refute force(zero,0,other(compare(turn(a80,other(p1,p4)),basis),compare(other(p1,p6),basis)),0)
+refute force(nil,0,compare(a17,t19),1)
+refute force(zero,0,other(compare(turn(a17,other(other(p0,p1),p4)),basis),compare(p1,basis)),0)
+refute force(nil,0,compare(a12,t20),1)
+refute force(zero,0,other(compare(turn(a12,other(p2,p4)),basis),compare(other(p3,p4),basis)),0)
+refute force(nil,0,compare(a5,t21),1)
+refute force(zero,0,other(compare(turn(a5,other(other(p0,p2),p4)),basis),compare(p4,basis)),0)
+refute force(nil,0,compare(a1,t22),1)
+refute force(zero,0,other(compare(turn(a1,other(other(p1,p2),p4)),basis),compare(other(other(other(p0,p1),p2),p4),basis)),0)
+refute force(nil,0,compare(a1,t23),1)
+refute force(zero,0,other(compare(turn(a1,other(other(other(p0,p1),p2),p4)),basis),compare(other(other(p1,p2),p4),basis)),0)
+refute force(nil,0,compare(a17,t24),1)
+refute force(zero,0,other(compare(turn(a17,other(p3,p4)),basis),compare(other(p0,p3),basis)),0)
+refute force(nil,0,compare(a3,t25),1)
+refute force(zero,0,other(compare(turn(a3,other(other(p0,p3),p4)),basis),compare(other(other(p1,p3),p4),basis)),0)
+refute force(nil,0,compare(a3,t26),1)
+refute force(zero,0,other(compare(turn(a3,other(other(p1,p3),p4)),basis),compare(other(other(p0,p3),p4),basis)),0)
+refute force(nil,0,compare(a17,t27),1)
+refute force(zero,0,other(compare(turn(a17,other(other(other(p0,p1),p3),p4)),basis),compare(other(p1,p3),basis)),0)
+refute force(nil,0,compare(a3,t28),1)
+refute force(zero,0,other(compare(turn(a3,other(other(p2,p3),p4)),basis),compare(other(other(other(other(p0,p1),p2),p3),p4),basis)),0)
+refute force(nil,0,compare(a17,t29),1)
+refute force(zero,0,other(compare(turn(a17,other(other(other(p0,p2),p3),p4)),basis),compare(other(p2,p3),basis)),0)
+refute force(nil,0,compare(a17,t30),1)
+refute force(zero,0,other(compare(turn(a17,other(other(other(p1,p2),p3),p4)),basis),compare(other(other(other(p0,p1),p2),p3),basis)),0)
+refute force(nil,0,compare(a3,t31),1)
+refute force(zero,0,other(compare(turn(a3,other(other(other(other(p0,p1),p2),p3),p4)),basis),compare(other(other(p2,p3),p4),basis)),0)
+refute force(nil,0,compare(a17,t32),1)
+refute force(zero,0,other(compare(turn(a17,p5),basis),compare(other(other(p0,p4),p5),basis)),0)
+refute force(nil,0,compare(a5,t33),1)
+refute force(zero,0,other(compare(turn(a5,other(p0,p5)),basis),compare(other(p2,p5),basis)),0)
+refute force(nil,0,compare(a5,t34),1)
+refute force(zero,0,other(compare(turn(a5,other(p1,p5)),basis),compare(other(other(other(p0,p1),p2),p5),basis)),0)
+refute force(nil,0,compare(a17,t35),1)
+refute force(zero,0,other(compare(turn(a17,other(other(p0,p1),p5)),basis),compare(other(other(p1,p4),p5),basis)),0)
+refute force(nil,0,compare(a5,t36),1)
+refute force(zero,0,other(compare(turn(a5,other(p2,p5)),basis),compare(other(p0,p5),basis)),0)
+refute force(nil,0,compare(a17,t37),1)
+refute force(zero,0,other(compare(turn(a17,other(other(p0,p2),p5)),basis),compare(other(other(p2,p4),p5),basis)),0)
+refute force(nil,0,compare(a17,t38),1)
+refute force(zero,0,other(compare(turn(a17,other(other(p1,p2),p5)),basis),compare(other(other(other(other(p0,p1),p2),p4),p5),basis)),0)
+refute force(nil,0,compare(a5,t39),1)
+refute force(zero,0,other(compare(turn(a5,other(other(other(p0,p1),p2),p5)),basis),compare(other(p1,p5),basis)),0)
+refute force(nil,0,compare(a5,t40),1)
+refute force(zero,0,other(compare(turn(a5,other(p3,p5)),basis),compare(other(other(other(p0,p2),p3),p5),basis)),0)
+refute force(nil,0,compare(a3,t41),1)
+refute force(zero,0,other(compare(turn(a3,other(other(p0,p3),p5)),basis),compare(other(other(p1,p3),p5),basis)),0)
+refute force(nil,0,compare(a3,t42),1)
+refute force(zero,0,other(compare(turn(a3,other(other(p1,p3),p5)),basis),compare(other(other(p0,p3),p5),basis)),0)
+refute force(nil,0,compare(a5,t43),1)
+refute force(zero,0,other(compare(turn(a5,other(other(other(p0,p1),p3),p5)),basis),compare(other(other(other(p1,p2),p3),p5),basis)),0)
+refute force(nil,0,compare(a3,t44),1)
+refute force(zero,0,other(compare(turn(a3,other(other(p2,p3),p5)),basis),compare(other(other(other(other(p0,p1),p2),p3),p5),basis)),0)
+refute force(nil,0,compare(a5,t45),1)
+refute force(zero,0,other(compare(turn(a5,other(other(other(p0,p2),p3),p5)),basis),compare(other(p3,p5),basis)),0)
+refute force(nil,0,compare(a5,t46),1)
+refute force(zero,0,other(compare(turn(a5,other(other(other(p1,p2),p3),p5)),basis),compare(other(other(other(p0,p1),p3),p5),basis)),0)
+refute force(nil,0,compare(a3,t47),1)
+refute force(zero,0,other(compare(turn(a3,other(other(other(other(p0,p1),p2),p3),p5)),basis),compare(other(other(p2,p3),p5),basis)),0)
+refute force(nil,0,compare(a5,t48),1)
+refute force(zero,0,other(compare(turn(a5,other(p4,p5)),basis),compare(other(other(other(p0,p2),p4),p5),basis)),0)
+refute force(nil,0,compare(a17,t49),1)
+refute force(zero,0,other(compare(turn(a17,other(other(p0,p4),p5)),basis),compare(p5,basis)),0)
+refute force(nil,0,compare(a17,t50),1)
+refute force(zero,0,other(compare(turn(a17,other(other(p1,p4),p5)),basis),compare(other(other(p0,p1),p5),basis)),0)
+refute force(nil,0,compare(a5,t51),1)
+refute force(zero,0,other(compare(turn(a5,other(other(other(p0,p1),p4),p5)),basis),compare(other(other(other(p1,p2),p4),p5),basis)),0)
+refute force(nil,0,compare(a17,t52),1)
+refute force(zero,0,other(compare(turn(a17,other(other(p2,p4),p5)),basis),compare(other(other(p0,p2),p5),basis)),0)
+refute force(nil,0,compare(a5,t53),1)
+refute force(zero,0,other(compare(turn(a5,other(other(other(p0,p2),p4),p5)),basis),compare(other(p4,p5),basis)),0)
+refute force(nil,0,compare(a5,t54),1)
+refute force(zero,0,other(compare(turn(a5,other(other(other(p1,p2),p4),p5)),basis),compare(other(other(other(p0,p1),p4),p5),basis)),0)
+refute force(nil,0,compare(a17,t55),1)
+refute force(zero,0,other(compare(turn(a17,other(other(other(other(p0,p1),p2),p4),p5)),basis),compare(other(other(p1,p2),p5),basis)),0)
+refute force(nil,0,compare(a3,t56),1)
+refute force(zero,0,other(compare(turn(a3,other(other(p3,p4),p5)),basis),compare(other(other(other(other(p0,p1),p3),p4),p5),basis)),0)
+refute force(nil,0,compare(a5,t57),1)
+refute force(zero,0,other(compare(turn(a5,other(other(other(p0,p3),p4),p5)),basis),compare(other(other(other(p2,p3),p4),p5),basis)),0)
+refute force(nil,0,compare(a5,t58),1)
+refute force(zero,0,other(compare(turn(a5,other(other(other(p1,p3),p4),p5)),basis),compare(other(other(other(other(other(p0,p1),p2),p3),p4),p5),basis)),0)
+refute force(nil,0,compare(a3,t59),1)
+refute force(zero,0,other(compare(turn(a3,other(other(other(other(p0,p1),p3),p4),p5)),basis),compare(other(other(p3,p4),p5),basis)),0)
+refute force(nil,0,compare(a5,t60),1)
+refute force(zero,0,other(compare(turn(a5,other(other(other(p2,p3),p4),p5)),basis),compare(other(other(other(p0,p3),p4),p5),basis)),0)
+refute force(nil,0,compare(a3,t61),1)
+refute force(zero,0,other(compare(turn(a3,other(other(other(other(p0,p2),p3),p4),p5)),basis),compare(other(other(other(other(p1,p2),p3),p4),p5),basis)),0)
+refute force(nil,0,compare(a3,t62),1)
+refute force(zero,0,other(compare(turn(a3,other(other(other(other(p1,p2),p3),p4),p5)),basis),compare(other(other(other(other(p0,p2),p3),p4),p5),basis)),0)
+refute force(nil,0,compare(a5,t63),1)
+refute force(zero,0,other(compare(turn(a5,other(other(other(other(other(p0,p1),p2),p3),p4),p5)),basis),compare(other(other(other(p1,p3),p4),p5),basis)),0)
+refute force(nil,0,compare(a5,t64),1)
+refute force(zero,0,other(compare(turn(a5,p6),basis),compare(other(other(p0,p2),p6),basis)),0)
+refute force(nil,0,compare(a3,t65),1)
+refute force(zero,0,other(compare(turn(a3,other(p0,p6)),basis),compare(other(p1,p6),basis)),0)
+refute force(nil,0,compare(a3,t66),1)
+refute force(zero,0,other(compare(turn(a3,other(p1,p6)),basis),compare(other(p0,p6),basis)),0)
+refute force(nil,0,compare(a5,t67),1)
+refute force(zero,0,other(compare(turn(a5,other(other(p0,p1),p6)),basis),compare(other(other(p1,p2),p6),basis)),0)
+refute force(nil,0,compare(a3,t68),1)
+refute force(zero,0,other(compare(turn(a3,other(p2,p6)),basis),compare(other(other(other(p0,p1),p2),p6),basis)),0)
+refute force(nil,0,compare(a5,t69),1)
+refute force(zero,0,other(compare(turn(a5,other(other(p0,p2),p6)),basis),compare(p6,basis)),0)
+refute force(nil,0,compare(a5,t70),1)
+refute force(zero,0,other(compare(turn(a5,other(other(p1,p2),p6)),basis),compare(other(other(p0,p1),p6),basis)),0)
+refute force(nil,0,compare(a3,t71),1)
+refute force(zero,0,other(compare(turn(a3,other(other(other(p0,p1),p2),p6)),basis),compare(other(p2,p6),basis)),0)
+refute force(nil,0,compare(a17,t72),1)
+refute force(zero,0,other(compare(turn(a17,other(p3,p6)),basis),compare(other(other(other(p0,p3),p4),p6),basis)),0)
+refute force(nil,0,compare(a5,t73),1)
+refute force(zero,0,other(compare(turn(a5,other(other(p0,p3),p6)),basis),compare(other(other(p2,p3),p6),basis)),0)
+refute force(nil,0,compare(a5,t74),1)
+refute force(zero,0,other(compare(turn(a5,other(other(p1,p3),p6)),basis),compare(other(other(other(other(p0,p1),p2),p3),p6),basis)),0)
+refute force(nil,0,compare(a17,t75),1)
+refute force(zero,0,other(compare(turn(a17,other(other(other(p0,p1),p3),p6)),basis),compare(other(other(other(p1,p3),p4),p6),basis)),0)
+refute force(nil,0,compare(a5,t76),1)
+refute force(zero,0,other(compare(turn(a5,other(other(p2,p3),p6)),basis),compare(other(other(p0,p3),p6),basis)),0)
+refute force(nil,0,compare(a17,t77),1)
+refute force(zero,0,other(compare(turn(a17,other(other(other(p0,p2),p3),p6)),basis),compare(other(other(other(p2,p3),p4),p6),basis)),0)
+refute force(nil,0,compare(a17,t78),1)
+refute force(zero,0,other(compare(turn(a17,other(other(other(p1,p2),p3),p6)),basis),compare(other(other(other(other(other(p0,p1),p2),p3),p4),p6),basis)),0)
+refute force(nil,0,compare(a5,t79),1)
+refute force(zero,0,other(compare(turn(a5,other(other(other(other(p0,p1),p2),p3),p6)),basis),compare(other(other(p1,p3),p6),basis)),0)
+refute force(nil,0,compare(a3,t80),1)
+refute force(zero,0,other(compare(turn(a3,other(p4,p6)),basis),compare(other(other(other(p0,p1),p4),p6),basis)),0)
+refute force(nil,0,compare(a5,t81),1)
+refute force(zero,0,other(compare(turn(a5,other(other(p0,p4),p6)),basis),compare(other(other(p2,p4),p6),basis)),0)
+refute force(nil,0,compare(a5,t82),1)
+refute force(zero,0,other(compare(turn(a5,other(other(p1,p4),p6)),basis),compare(other(other(other(other(p0,p1),p2),p4),p6),basis)),0)
+refute force(nil,0,compare(a3,t83),1)
+refute force(zero,0,other(compare(turn(a3,other(other(other(p0,p1),p4),p6)),basis),compare(other(p4,p6),basis)),0)
+refute force(nil,0,compare(a5,t84),1)
+refute force(zero,0,other(compare(turn(a5,other(other(p2,p4),p6)),basis),compare(other(other(p0,p4),p6),basis)),0)
+refute force(nil,0,compare(a3,t85),1)
+refute force(zero,0,other(compare(turn(a3,other(other(other(p0,p2),p4),p6)),basis),compare(other(other(other(p1,p2),p4),p6),basis)),0)
+refute force(nil,0,compare(a3,t86),1)
+refute force(zero,0,other(compare(turn(a3,other(other(other(p1,p2),p4),p6)),basis),compare(other(other(other(p0,p2),p4),p6),basis)),0)
+refute force(nil,0,compare(a5,t87),1)
+refute force(zero,0,other(compare(turn(a5,other(other(other(other(p0,p1),p2),p4),p6)),basis),compare(other(other(p1,p4),p6),basis)),0)
+refute force(nil,0,compare(a5,t88),1)
+refute force(zero,0,other(compare(turn(a5,other(other(p3,p4),p6)),basis),compare(other(other(other(other(p0,p2),p3),p4),p6),basis)),0)
+refute force(nil,0,compare(a17,t89),1)
+refute force(zero,0,other(compare(turn(a17,other(other(other(p0,p3),p4),p6)),basis),compare(other(p3,p6),basis)),0)
+refute force(nil,0,compare(a17,t90),1)
+refute force(zero,0,other(compare(turn(a17,other(other(other(p1,p3),p4),p6)),basis),compare(other(other(other(p0,p1),p3),p6),basis)),0)
+refute force(nil,0,compare(a5,t91),1)
+refute force(zero,0,other(compare(turn(a5,other(other(other(other(p0,p1),p3),p4),p6)),basis),compare(other(other(other(other(p1,p2),p3),p4),p6),basis)),0)
+refute force(nil,0,compare(a17,t92),1)
+refute force(zero,0,other(compare(turn(a17,other(other(other(p2,p3),p4),p6)),basis),compare(other(other(other(p0,p2),p3),p6),basis)),0)
+refute force(nil,0,compare(a5,t93),1)
+refute force(zero,0,other(compare(turn(a5,other(other(other(other(p0,p2),p3),p4),p6)),basis),compare(other(other(p3,p4),p6),basis)),0)
+refute force(nil,0,compare(a5,t94),1)
+refute force(zero,0,other(compare(turn(a5,other(other(other(other(p1,p2),p3),p4),p6)),basis),compare(other(other(other(other(p0,p1),p3),p4),p6),basis)),0)
+refute force(nil,0,compare(a17,t95),1)
+refute force(zero,0,other(compare(turn(a17,other(other(other(other(other(p0,p1),p2),p3),p4),p6)),basis),compare(other(other(other(p1,p2),p3),p6),basis)),0)
+refute force(nil,0,compare(a3,t96),1)
+refute force(zero,0,other(compare(turn(a3,other(p5,p6)),basis),compare(other(other(other(p0,p1),p5),p6),basis)),0)
+refute force(nil,0,compare(a17,t97),1)
+refute force(zero,0,other(compare(turn(a17,other(other(p0,p5),p6)),basis),compare(other(other(p4,p5),p6),basis)),0)
+refute force(nil,0,compare(a17,t98),1)
+refute force(zero,0,other(compare(turn(a17,other(other(p1,p5),p6)),basis),compare(other(other(other(other(p0,p1),p4),p5),p6),basis)),0)
+refute force(nil,0,compare(a3,t99),1)
+refute force(zero,0,other(compare(turn(a3,other(other(other(p0,p1),p5),p6)),basis),compare(other(p5,p6),basis)),0)
+refute force(nil,0,compare(a17,t100),1)
+refute force(zero,0,other(compare(turn(a17,other(other(p2,p5),p6)),basis),compare(other(other(other(other(p0,p2),p4),p5),p6),basis)),0)
+refute force(nil,0,compare(a3,t101),1)
+refute force(zero,0,other(compare(turn(a3,other(other(other(p0,p2),p5),p6)),basis),compare(other(other(other(p1,p2),p5),p6),basis)),0)
+refute force(nil,0,compare(a3,t102),1)
+refute force(zero,0,other(compare(turn(a3,other(other(other(p1,p2),p5),p6)),basis),compare(other(other(other(p0,p2),p5),p6),basis)),0)
+refute force(nil,0,compare(a17,t103),1)
+refute force(zero,0,other(compare(turn(a17,other(other(other(other(p0,p1),p2),p5),p6)),basis),compare(other(other(other(other(p1,p2),p4),p5),p6),basis)),0)
+refute force(nil,0,compare(a128,t104),1)
+refute force(zero,0,other(compare(turn(a128,other(other(p3,p5),p6)),basis),compare(other(other(other(p3,p5),p6),p7),basis)),0)
+refute force(nil,0,compare(a128,t105),1)
+refute force(zero,0,other(compare(turn(a128,other(other(other(p0,p3),p5),p6)),basis),compare(other(other(other(other(p0,p3),p5),p6),p7),basis)),0)
+refute force(nil,0,compare(a3,t106),1)
+refute force(zero,0,other(compare(turn(a3,other(other(other(p1,p3),p5),p6)),basis),compare(other(other(other(p0,p3),p5),p6),basis)),0)
+refute force(nil,0,compare(a68,t107),1)
+refute force(zero,0,other(compare(turn(a68,other(other(other(other(p0,p1),p3),p5),p6)),basis),compare(other(other(other(other(p0,p1),p2),p3),p5),basis)),0)
+refute force(nil,0,compare(a5,t108),1)
+refute force(zero,0,other(compare(turn(a5,other(other(other(p2,p3),p5),p6)),basis),compare(other(other(other(p0,p3),p5),p6),basis)),0)
+refute force(nil,0,compare(a48,t109),1)
+refute force(zero,0,other(compare(turn(a48,other(other(other(other(p0,p2),p3),p5),p6)),basis),compare(other(other(other(other(p0,p2),p3),p4),p6),basis)),0)
+refute force(nil,0,compare(a34,t110),1)
+refute force(zero,0,other(compare(turn(a34,other(other(other(other(p1,p2),p3),p5),p6)),basis),compare(other(other(p2,p3),p6),basis)),0)
+refute force(nil,0,compare(a3,t111),1)
+refute force(zero,0,other(compare(turn(a3,other(other(other(other(other(p0,p1),p2),p3),p5),p6)),basis),compare(other(other(other(p2,p3),p5),p6),basis)),0)
+refute force(nil,0,compare(a17,t112),1)
+refute force(zero,0,other(compare(turn(a17,other(other(p4,p5),p6)),basis),compare(other(other(p0,p5),p6),basis)),0)
+refute force(nil,0,compare(a3,t113),1)
+refute force(zero,0,other(compare(turn(a3,other(other(other(p0,p4),p5),p6)),basis),compare(other(other(other(p1,p4),p5),p6),basis)),0)
+refute force(nil,0,compare(a3,t114),1)
+refute force(zero,0,other(compare(turn(a3,other(other(other(p1,p4),p5),p6)),basis),compare(other(other(other(p0,p4),p5),p6),basis)),0)
+refute force(nil,0,compare(a17,t115),1)
+refute force(zero,0,other(compare(turn(a17,other(other(other(other(p0,p1),p4),p5),p6)),basis),compare(other(other(p1,p5),p6),basis)),0)
+refute force(nil,0,compare(a3,t116),1)
+refute force(zero,0,other(compare(turn(a3,other(other(other(p2,p4),p5),p6)),basis),compare(other(other(other(other(other(p0,p1),p2),p4),p5),p6),basis)),0)
+refute force(nil,0,compare(a17,t117),1)
+refute force(zero,0,other(compare(turn(a17,other(other(other(other(p0,p2),p4),p5),p6)),basis),compare(other(other(p2,p5),p6),basis)),0)
+refute force(nil,0,compare(a17,t118),1)
+refute force(zero,0,other(compare(turn(a17,other(other(other(other(p1,p2),p4),p5),p6)),basis),compare(other(other(other(other(p0,p1),p2),p5),p6),basis)),0)
+refute force(nil,0,compare(a3,t119),1)
+refute force(zero,0,other(compare(turn(a3,other(other(other(other(other(p0,p1),p2),p4),p5),p6)),basis),compare(other(other(other(p2,p4),p5),p6),basis)),0)
+refute force(nil,0,compare(a17,t120),1)
+refute force(zero,0,other(compare(turn(a17,other(other(other(p3,p4),p5),p6)),basis),compare(other(other(other(p0,p3),p5),p6),basis)),0)
+refute force(nil,0,compare(a10,t121),1)
+refute force(zero,0,other(compare(turn(a10,other(other(other(other(p0,p3),p4),p5),p6)),basis),compare(other(other(other(other(p0,p1),p4),p5),p6),basis)),0)
+refute force(nil,0,compare(a80,t122),1)
+refute force(zero,0,other(compare(turn(a80,other(other(other(other(p1,p3),p4),p5),p6)),basis),compare(other(other(p1,p3),p5),basis)),0)
+refute force(nil,0,compare(a17,t123),1)
+refute force(zero,0,other(compare(turn(a17,other(other(other(other(other(p0,p1),p3),p4),p5),p6)),basis),compare(other(other(other(p1,p3),p5),p6),basis)),0)
+refute force(nil,0,compare(a12,t124),1)
+refute force(zero,0,other(compare(turn(a12,other(other(other(other(p2,p3),p4),p5),p6)),basis),compare(other(other(p4,p5),p6),basis)),0)
+refute force(nil,0,compare(a5,t125),1)
+refute force(zero,0,other(compare(turn(a5,other(other(other(other(other(p0,p2),p3),p4),p5),p6)),basis),compare(other(other(other(p3,p4),p5),p6),basis)),0)
+refute force(nil,0,compare(a1,t126),1)
+refute force(zero,0,other(compare(turn(a1,other(other(other(other(other(p1,p2),p3),p4),p5),p6)),basis),compare(other(other(other(other(other(other(p0,p1),p2),p3),p4),p5),p6),basis)),0)
+refute force(nil,0,compare(a1,t127),1)
+refute force(zero,0,other(compare(turn(a1,other(other(other(other(other(other(p0,p1),p2),p3),p4),p5),p6)),basis),compare(other(other(other(other(other(p1,p2),p3),p4),p5),p6),basis)),0)
+refute force(nil,0,compare(a232,t128),1)
+refute force(zero,0,other(compare(turn(a232,p7),basis),compare(other(other(p3,p5),p6),basis)),0)
+refute force(nil,0,compare(a23,t129),1)
+refute force(zero,0,other(compare(turn(a23,other(p0,p7)),basis),compare(other(other(other(p1,p2),p4),p7),basis)),0)
+refute force(nil,0,compare(a3,t130),1)
+refute force(zero,0,other(compare(turn(a3,other(p1,p7)),basis),compare(other(p0,p7),basis)),0)
+refute force(nil,0,compare(a10,t131),1)
+refute force(zero,0,other(compare(turn(a10,other(other(p0,p1),p7)),basis),compare(other(other(p0,p3),p7),basis)),0)
+refute force(nil,0,compare(a5,t132),1)
+refute force(zero,0,other(compare(turn(a5,other(p2,p7)),basis),compare(other(p0,p7),basis)),0)
+refute force(nil,0,compare(a68,t133),1)
+refute force(zero,0,other(compare(turn(a68,other(other(p0,p2),p7)),basis),compare(other(other(p0,p6),p7),basis)),0)
+refute force(nil,0,compare(a10,t134),1)
+refute force(zero,0,other(compare(turn(a10,other(other(p1,p2),p7)),basis),compare(other(other(p2,p3),p7),basis)),0)
+refute force(nil,0,compare(a3,t135),1)
+refute force(zero,0,other(compare(turn(a3,other(other(other(p0,p1),p2),p7)),basis),compare(other(p2,p7),basis)),0)
+refute force(nil,0,compare(a3,t136),1)
+refute force(zero,0,other(compare(turn(a3,other(p3,p7)),basis),compare(other(other(other(p0,p1),p3),p7),basis)),0)
+refute force(nil,0,compare(a17,t137),1)
+refute force(zero,0,other(compare(turn(a17,other(other(p0,p3),p7)),basis),compare(other(other(p3,p4),p7),basis)),0)
+refute force(nil,0,compare(a17,t138),1)
+refute force(zero,0,other(compare(turn(a17,other(other(p1,p3),p7)),basis),compare(other(other(other(other(p0,p1),p3),p4),p7),basis)),0)
+refute force(nil,0,compare(a3,t139),1)
+refute force(zero,0,other(compare(turn(a3,other(other(other(p0,p1),p3),p7)),basis),compare(other(p3,p7),basis)),0)
+refute force(nil,0,compare(a17,t140),1)
+refute force(zero,0,other(compare(turn(a17,other(other(p2,p3),p7)),basis),compare(other(other(other(other(p0,p2),p3),p4),p7),basis)),0)
+refute force(nil,0,compare(a3,t141),1)
+refute force(zero,0,other(compare(turn(a3,other(other(other(p0,p2),p3),p7)),basis),compare(other(other(other(p1,p2),p3),p7),basis)),0)
+refute force(nil,0,compare(a3,t142),1)
+refute force(zero,0,other(compare(turn(a3,other(other(other(p1,p2),p3),p7)),basis),compare(other(other(other(p0,p2),p3),p7),basis)),0)
+refute force(nil,0,compare(a17,t143),1)
+refute force(zero,0,other(compare(turn(a17,other(other(other(other(p0,p1),p2),p3),p7)),basis),compare(other(other(other(other(p1,p2),p3),p4),p7),basis)),0)
+refute force(nil,0,compare(a17,t144),1)
+refute force(zero,0,other(compare(turn(a17,other(p4,p7)),basis),compare(other(p0,p7),basis)),0)
+refute force(nil,0,compare(a48,t145),1)
+refute force(zero,0,other(compare(turn(a48,other(other(p0,p4),p7)),basis),compare(other(other(p0,p5),p7),basis)),0)
+refute force(nil,0,compare(a48,t146),1)
+refute force(zero,0,other(compare(turn(a48,other(other(p1,p4),p7)),basis),compare(other(other(p1,p5),p7),basis)),0)
+refute force(nil,0,compare(a17,t147),1)
+refute force(zero,0,other(compare(turn(a17,other(other(other(p0,p1),p4),p7)),basis),compare(other(p1,p7),basis)),0)
+refute force(nil,0,compare(a68,t148),1)
+refute force(zero,0,other(compare(turn(a68,other(other(p2,p4),p7)),basis),compare(other(other(p4,p6),p7),basis)),0)
+refute force(nil,0,compare(a5,t149),1)
+refute force(zero,0,other(compare(turn(a5,other(other(other(p0,p2),p4),p7)),basis),compare(other(p4,p7),basis)),0)
+refute force(nil,0,compare(a1,t150),1)
+refute force(zero,0,other(compare(turn(a1,other(other(other(p1,p2),p4),p7)),basis),compare(other(other(other(other(p0,p1),p2),p4),p7),basis)),0)
+refute force(nil,0,compare(a1,t151),1)
+refute force(zero,0,other(compare(turn(a1,other(other(other(other(p0,p1),p2),p4),p7)),basis),compare(other(other(other(p1,p2),p4),p7),basis)),0)
+refute force(nil,0,compare(a17,t152),1)
+refute force(zero,0,other(compare(turn(a17,other(other(p3,p4),p7)),basis),compare(other(other(p0,p3),p7),basis)),0)
+refute force(nil,0,compare(a3,t153),1)
+refute force(zero,0,other(compare(turn(a3,other(other(other(p0,p3),p4),p7)),basis),compare(other(other(other(p1,p3),p4),p7),basis)),0)
+refute force(nil,0,compare(a3,t154),1)
+refute force(zero,0,other(compare(turn(a3,other(other(other(p1,p3),p4),p7)),basis),compare(other(other(other(p0,p3),p4),p7),basis)),0)
+refute force(nil,0,compare(a17,t155),1)
+refute force(zero,0,other(compare(turn(a17,other(other(other(other(p0,p1),p3),p4),p7)),basis),compare(other(other(p1,p3),p7),basis)),0)
+refute force(nil,0,compare(a3,t156),1)
+refute force(zero,0,other(compare(turn(a3,other(other(other(p2,p3),p4),p7)),basis),compare(other(other(other(other(other(p0,p1),p2),p3),p4),p7),basis)),0)
+refute force(nil,0,compare(a17,t157),1)
+refute force(zero,0,other(compare(turn(a17,other(other(other(other(p0,p2),p3),p4),p7)),basis),compare(other(other(p2,p3),p7),basis)),0)
+refute force(nil,0,compare(a17,t158),1)
+refute force(zero,0,other(compare(turn(a17,other(other(other(other(p1,p2),p3),p4),p7)),basis),compare(other(other(other(other(p0,p1),p2),p3),p7),basis)),0)
+refute force(nil,0,compare(a3,t159),1)
+refute force(zero,0,other(compare(turn(a3,other(other(other(other(other(p0,p1),p2),p3),p4),p7)),basis),compare(other(other(other(p2,p3),p4),p7),basis)),0)
+refute force(nil,0,compare(a17,t160),1)
+refute force(zero,0,other(compare(turn(a17,other(p5,p7)),basis),compare(other(other(other(p0,p4),p5),p7),basis)),0)
+refute force(nil,0,compare(a5,t161),1)
+refute force(zero,0,other(compare(turn(a5,other(other(p0,p5),p7)),basis),compare(other(other(p2,p5),p7),basis)),0)
+refute force(nil,0,compare(a5,t162),1)
+refute force(zero,0,other(compare(turn(a5,other(other(p1,p5),p7)),basis),compare(other(other(other(other(p0,p1),p2),p5),p7),basis)),0)
+refute force(nil,0,compare(a17,t163),1)
+refute force(zero,0,other(compare(turn(a17,other(other(other(p0,p1),p5),p7)),basis),compare(other(other(other(p1,p4),p5),p7),basis)),0)
+refute force(nil,0,compare(a5,t164),1)
+refute force(zero,0,other(compare(turn(a5,other(other(p2,p5),p7)),basis),compare(other(other(p0,p5),p7),basis)),0)
+refute force(nil,0,compare(a17,t165),1)
+refute force(zero,0,other(compare(turn(a17,other(other(other(p0,p2),p5),p7)),basis),compare(other(other(other(p2,p4),p5),p7),basis)),0)
+refute force(nil,0,compare(a17,t166),1)
+refute force(zero,0,other(compare(turn(a17,other(other(other(p1,p2),p5),p7)),basis),compare(other(other(other(other(other(p0,p1),p2),p4),p5),p7),basis)),0)
+refute force(nil,0,compare(a5,t167),1)
+refute force(zero,0,other(compare(turn(a5,other(other(other(other(p0,p1),p2),p5),p7)),basis),compare(other(other(p1,p5),p7),basis)),0)
+refute force(nil,0,compare(a5,t168),1)
+refute force(zero,0,other(compare(turn(a5,other(other(p3,p5),p7)),basis),compare(other(other(other(other(p0,p2),p3),p5),p7),basis)),0)
+refute force(nil,0,compare(a3,t169),1)
+refute force(zero,0,other(compare(turn(a3,other(other(other(p0,p3),p5),p7)),basis),compare(other(other(other(p1,p3),p5),p7),basis)),0)
+refute force(nil,0,compare(a3,t170),1)
+refute force(zero,0,other(compare(turn(a3,other(other(other(p1,p3),p5),p7)),basis),compare(other(other(other(p0,p3),p5),p7),basis)),0)
+refute force(nil,0,compare(a5,t171),1)
+refute force(zero,0,other(compare(turn(a5,other(other(other(other(p0,p1),p3),p5),p7)),basis),compare(other(other(other(other(p1,p2),p3),p5),p7),basis)),0)
+refute force(nil,0,compare(a3,t172),1)
+refute force(zero,0,other(compare(turn(a3,other(other(other(p2,p3),p5),p7)),basis),compare(other(other(other(other(other(p0,p1),p2),p3),p5),p7),basis)),0)
+refute force(nil,0,compare(a5,t173),1)
+refute force(zero,0,other(compare(turn(a5,other(other(other(other(p0,p2),p3),p5),p7)),basis),compare(other(other(p3,p5),p7),basis)),0)
+refute force(nil,0,compare(a5,t174),1)
+refute force(zero,0,other(compare(turn(a5,other(other(other(other(p1,p2),p3),p5),p7)),basis),compare(other(other(other(other(p0,p1),p3),p5),p7),basis)),0)
+refute force(nil,0,compare(a3,t175),1)
+refute force(zero,0,other(compare(turn(a3,other(other(other(other(other(p0,p1),p2),p3),p5),p7)),basis),compare(other(other(other(p2,p3),p5),p7),basis)),0)
+refute force(nil,0,compare(a5,t176),1)
+refute force(zero,0,other(compare(turn(a5,other(other(p4,p5),p7)),basis),compare(other(other(other(other(p0,p2),p4),p5),p7),basis)),0)
+refute force(nil,0,compare(a17,t177),1)
+refute force(zero,0,other(compare(turn(a17,other(other(other(p0,p4),p5),p7)),basis),compare(other(p5,p7),basis)),0)
+refute force(nil,0,compare(a17,t178),1)
+refute force(zero,0,other(compare(turn(a17,other(other(other(p1,p4),p5),p7)),basis),compare(other(other(other(p0,p1),p5),p7),basis)),0)
+refute force(nil,0,compare(a5,t179),1)
+refute force(zero,0,other(compare(turn(a5,other(other(other(other(p0,p1),p4),p5),p7)),basis),compare(other(other(other(other(p1,p2),p4),p5),p7),basis)),0)
+refute force(nil,0,compare(a17,t180),1)
+refute force(zero,0,other(compare(turn(a17,other(other(other(p2,p4),p5),p7)),basis),compare(other(other(other(p0,p2),p5),p7),basis)),0)
+refute force(nil,0,compare(a5,t181),1)
+refute force(zero,0,other(compare(turn(a5,other(other(other(other(p0,p2),p4),p5),p7)),basis),compare(other(other(p4,p5),p7),basis)),0)
+refute force(nil,0,compare(a5,t182),1)
+refute force(zero,0,other(compare(turn(a5,other(other(other(other(p1,p2),p4),p5),p7)),basis),compare(other(other(other(other(p0,p1),p4),p5),p7),basis)),0)
+refute force(nil,0,compare(a17,t183),1)
+refute force(zero,0,other(compare(turn(a17,other(other(other(other(other(p0,p1),p2),p4),p5),p7)),basis),compare(other(other(other(p1,p2),p5),p7),basis)),0)
+refute force(nil,0,compare(a3,t184),1)
+refute force(zero,0,other(compare(turn(a3,other(other(other(p3,p4),p5),p7)),basis),compare(other(other(other(other(other(p0,p1),p3),p4),p5),p7),basis)),0)
+refute force(nil,0,compare(a5,t185),1)
+refute force(zero,0,other(compare(turn(a5,other(other(other(other(p0,p3),p4),p5),p7)),basis),compare(other(other(other(other(p2,p3),p4),p5),p7),basis)),0)
+refute force(nil,0,compare(a5,t186),1)
+refute force(zero,0,other(compare(turn(a5,other(other(other(other(p1,p3),p4),p5),p7)),basis),compare(other(other(other(other(other(other(p0,p1),p2),p3),p4),p5),p7),basis)),0)
+refute force(nil,0,compare(a3,t187),1)
+refute force(zero,0,other(compare(turn(a3,other(other(other(other(other(p0,p1),p3),p4),p5),p7)),basis),compare(other(other(other(p3,p4),p5),p7),basis)),0)
+refute force(nil,0,compare(a5,t188),1)
+refute force(zero,0,other(compare(turn(a5,other(other(other(other(p2,p3),p4),p5),p7)),basis),compare(other(other(other(other(p0,p3),p4),p5),p7),basis)),0)
+refute force(nil,0,compare(a3,t189),1)
+refute force(zero,0,other(compare(turn(a3,other(other(other(other(other(p0,p2),p3),p4),p5),p7)),basis),compare(other(other(other(other(other(p1,p2),p3),p4),p5),p7),basis)),0)
+refute force(nil,0,compare(a3,t190),1)
+refute force(zero,0,other(compare(turn(a3,other(other(other(other(other(p1,p2),p3),p4),p5),p7)),basis),compare(other(other(other(other(other(p0,p2),p3),p4),p5),p7),basis)),0)
+refute force(nil,0,compare(a5,t191),1)
+refute force(zero,0,other(compare(turn(a5,other(other(other(other(other(other(p0,p1),p2),p3),p4),p5),p7)),basis),compare(other(other(other(other(p1,p3),p4),p5),p7),basis)),0)
+refute force(nil,0,compare(a5,t192),1)
+refute force(zero,0,other(compare(turn(a5,other(p6,p7)),basis),compare(other(other(other(p0,p2),p6),p7),basis)),0)
+refute force(nil,0,compare(a3,t193),1)
+refute force(zero,0,other(compare(turn(a3,other(other(p0,p6),p7)),basis),compare(other(other(p1,p6),p7),basis)),0)
+refute force(nil,0,compare(a3,t194),1)
+refute force(zero,0,other(compare(turn(a3,other(other(p1,p6),p7)),basis),compare(other(other(p0,p6),p7),basis)),0)
+refute force(nil,0,compare(a5,t195),1)
+refute force(zero,0,other(compare(turn(a5,other(other(other(p0,p1),p6),p7)),basis),compare(other(other(other(p1,p2),p6),p7),basis)),0)
+refute force(nil,0,compare(a3,t196),1)
+refute force(zero,0,other(compare(turn(a3,other(other(p2,p6),p7)),basis),compare(other(other(other(other(p0,p1),p2),p6),p7),basis)),0)
+refute force(nil,0,compare(a5,t197),1)
+refute force(zero,0,other(compare(turn(a5,other(other(other(p0,p2),p6),p7)),basis),compare(other(p6,p7),basis)),0)
+refute force(nil,0,compare(a5,t198),1)
+refute force(zero,0,other(compare(turn(a5,other(other(other(p1,p2),p6),p7)),basis),compare(other(other(other(p0,p1),p6),p7),basis)),0)
+refute force(nil,0,compare(a3,t199),1)
+refute force(zero,0,other(compare(turn(a3,other(other(other(other(p0,p1),p2),p6),p7)),basis),compare(other(other(p2,p6),p7),basis)),0)
+refute force(nil,0,compare(a17,t200),1)
+refute force(zero,0,other(compare(turn(a17,other(other(p3,p6),p7)),basis),compare(other(other(other(other(p0,p3),p4),p6),p7),basis)),0)
+refute force(nil,0,compare(a5,t201),1)
+refute force(zero,0,other(compare(turn(a5,other(other(other(p0,p3),p6),p7)),basis),compare(other(other(other(p2,p3),p6),p7),basis)),0)
+refute force(nil,0,compare(a5,t202),1)
+refute force(zero,0,other(compare(turn(a5,other(other(other(p1,p3),p6),p7)),basis),compare(other(other(other(other(other(p0,p1),p2),p3),p6),p7),basis)),0)
+refute force(nil,0,compare(a17,t203),1)
+refute force(zero,0,other(compare(turn(a17,other(other(other(other(p0,p1),p3),p6),p7)),basis),compare(other(other(other(other(p1,p3),p4),p6),p7),basis)),0)
+refute force(nil,0,compare(a5,t204),1)
+refute force(zero,0,other(compare(turn(a5,other(other(other(p2,p3),p6),p7)),basis),compare(other(other(other(p0,p3),p6),p7),basis)),0)
+refute force(nil,0,compare(a17,t205),1)
+refute force(zero,0,other(compare(turn(a17,other(other(other(other(p0,p2),p3),p6),p7)),basis),compare(other(other(other(other(p2,p3),p4),p6),p7),basis)),0)
+refute force(nil,0,compare(a17,t206),1)
+refute force(zero,0,other(compare(turn(a17,other(other(other(other(p1,p2),p3),p6),p7)),basis),compare(other(other(other(other(other(other(p0,p1),p2),p3),p4),p6),p7),basis)),0)
+refute force(nil,0,compare(a5,t207),1)
+refute force(zero,0,other(compare(turn(a5,other(other(other(other(other(p0,p1),p2),p3),p6),p7)),basis),compare(other(other(other(p1,p3),p6),p7),basis)),0)
+refute force(nil,0,compare(a3,t208),1)
+refute force(zero,0,other(compare(turn(a3,other(other(p4,p6),p7)),basis),compare(other(other(other(other(p0,p1),p4),p6),p7),basis)),0)
+refute force(nil,0,compare(a5,t209),1)
+refute force(zero,0,other(compare(turn(a5,other(other(other(p0,p4),p6),p7)),basis),compare(other(other(other(p2,p4),p6),p7),basis)),0)
+refute force(nil,0,compare(a5,t210),1)
+refute force(zero,0,other(compare(turn(a5,other(other(other(p1,p4),p6),p7)),basis),compare(other(other(other(other(other(p0,p1),p2),p4),p6),p7),basis)),0)
+refute force(nil,0,compare(a3,t211),1)
+refute force(zero,0,other(compare(turn(a3,other(other(other(other(p0,p1),p4),p6),p7)),basis),compare(other(other(p4,p6),p7),basis)),0)
+refute force(nil,0,compare(a5,t212),1)
+refute force(zero,0,other(compare(turn(a5,other(other(other(p2,p4),p6),p7)),basis),compare(other(other(other(p0,p4),p6),p7),basis)),0)
+refute force(nil,0,compare(a3,t213),1)
+refute force(zero,0,other(compare(turn(a3,other(other(other(other(p0,p2),p4),p6),p7)),basis),compare(other(other(other(other(p1,p2),p4),p6),p7),basis)),0)
+refute force(nil,0,compare(a3,t214),1)
+refute force(zero,0,other(compare(turn(a3,other(other(other(other(p1,p2),p4),p6),p7)),basis),compare(other(other(other(other(p0,p2),p4),p6),p7),basis)),0)
+refute force(nil,0,compare(a5,t215),1)
+refute force(zero,0,other(compare(turn(a5,other(other(other(other(other(p0,p1),p2),p4),p6),p7)),basis),compare(other(other(other(p1,p4),p6),p7),basis)),0)
+refute force(nil,0,compare(a5,t216),1)
+refute force(zero,0,other(compare(turn(a5,other(other(other(p3,p4),p6),p7)),basis),compare(other(other(other(other(other(p0,p2),p3),p4),p6),p7),basis)),0)
+refute force(nil,0,compare(a17,t217),1)
+refute force(zero,0,other(compare(turn(a17,other(other(other(other(p0,p3),p4),p6),p7)),basis),compare(other(other(p3,p6),p7),basis)),0)
+refute force(nil,0,compare(a17,t218),1)
+refute force(zero,0,other(compare(turn(a17,other(other(other(other(p1,p3),p4),p6),p7)),basis),compare(other(other(other(other(p0,p1),p3),p6),p7),basis)),0)
+refute force(nil,0,compare(a5,t219),1)
+refute force(zero,0,other(compare(turn(a5,other(other(other(other(other(p0,p1),p3),p4),p6),p7)),basis),compare(other(other(other(other(other(p1,p2),p3),p4),p6),p7),basis)),0)
+refute force(nil,0,compare(a17,t220),1)
+refute force(zero,0,other(compare(turn(a17,other(other(other(other(p2,p3),p4),p6),p7)),basis),compare(other(other(other(other(p0,p2),p3),p6),p7),basis)),0)
+refute force(nil,0,compare(a5,t221),1)
+refute force(zero,0,other(compare(turn(a5,other(other(other(other(other(p0,p2),p3),p4),p6),p7)),basis),compare(other(other(other(p3,p4),p6),p7),basis)),0)
+refute force(nil,0,compare(a5,t222),1)
+refute force(zero,0,other(compare(turn(a5,other(other(other(other(other(p1,p2),p3),p4),p6),p7)),basis),compare(other(other(other(other(other(p0,p1),p3),p4),p6),p7),basis)),0)
+refute force(nil,0,compare(a17,t223),1)
+refute force(zero,0,other(compare(turn(a17,other(other(other(other(other(other(p0,p1),p2),p3),p4),p6),p7)),basis),compare(other(other(other(other(p1,p2),p3),p6),p7),basis)),0)
+refute force(nil,0,compare(a3,t224),1)
+refute force(zero,0,other(compare(turn(a3,other(other(p5,p6),p7)),basis),compare(other(other(other(other(p0,p1),p5),p6),p7),basis)),0)
+refute force(nil,0,compare(a17,t225),1)
+refute force(zero,0,other(compare(turn(a17,other(other(other(p0,p5),p6),p7)),basis),compare(other(other(other(p4,p5),p6),p7),basis)),0)
+refute force(nil,0,compare(a17,t226),1)
+refute force(zero,0,other(compare(turn(a17,other(other(other(p1,p5),p6),p7)),basis),compare(other(other(other(other(other(p0,p1),p4),p5),p6),p7),basis)),0)
+refute force(nil,0,compare(a3,t227),1)
+refute force(zero,0,other(compare(turn(a3,other(other(other(other(p0,p1),p5),p6),p7)),basis),compare(other(other(p5,p6),p7),basis)),0)
+refute force(nil,0,compare(a17,t228),1)
+refute force(zero,0,other(compare(turn(a17,other(other(other(p2,p5),p6),p7)),basis),compare(other(other(other(other(other(p0,p2),p4),p5),p6),p7),basis)),0)
+refute force(nil,0,compare(a3,t229),1)
+refute force(zero,0,other(compare(turn(a3,other(other(other(other(p0,p2),p5),p6),p7)),basis),compare(other(other(other(other(p1,p2),p5),p6),p7),basis)),0)
+refute force(nil,0,compare(a3,t230),1)
+refute force(zero,0,other(compare(turn(a3,other(other(other(other(p1,p2),p5),p6),p7)),basis),compare(other(other(other(other(p0,p2),p5),p6),p7),basis)),0)
+refute force(nil,0,compare(a17,t231),1)
+refute force(zero,0,other(compare(turn(a17,other(other(other(other(other(p0,p1),p2),p5),p6),p7)),basis),compare(other(other(other(other(other(p1,p2),p4),p5),p6),p7),basis)),0)
+refute force(nil,0,compare(a128,t232),1)
+refute force(zero,0,other(compare(turn(a128,other(other(other(p3,p5),p6),p7)),basis),compare(other(other(p3,p5),p6),basis)),0)
+refute force(nil,0,compare(a128,t233),1)
+refute force(zero,0,other(compare(turn(a128,other(other(other(other(p0,p3),p5),p6),p7)),basis),compare(other(other(other(p0,p3),p5),p6),basis)),0)
+refute force(nil,0,compare(a3,t234),1)
+refute force(zero,0,other(compare(turn(a3,other(other(other(other(p1,p3),p5),p6),p7)),basis),compare(other(other(other(other(p0,p3),p5),p6),p7),basis)),0)
+refute force(nil,0,compare(a10,t235),1)
+refute force(zero,0,other(compare(turn(a10,other(other(other(other(other(p0,p1),p3),p5),p6),p7)),basis),compare(other(other(other(p0,p5),p6),p7),basis)),0)
+refute force(nil,0,compare(a5,t236),1)
+refute force(zero,0,other(compare(turn(a5,other(other(other(other(p2,p3),p5),p6),p7)),basis),compare(other(other(other(other(p0,p3),p5),p6),p7),basis)),0)
+refute force(nil,0,compare(a68,t237),1)
+refute force(zero,0,other(compare(turn(a68,other(other(other(other(other(p0,p2),p3),p5),p6),p7)),basis),compare(other(other(other(p0,p3),p5),p7),basis)),0)
+refute force(nil,0,compare(a10,t238),1)
+refute force(zero,0,other(compare(turn(a10,other(other(other(other(other(p1,p2),p3),p5),p6),p7)),basis),compare(other(other(other(p2,p5),p6),p7),basis)),0)
+refute force(nil,0,compare(a3,t239),1)
+refute force(zero,0,other(compare(turn(a3,other(other(other(other(other(other(p0,p1),p2),p3),p5),p6),p7)),basis),compare(other(other(other(other(p2,p3),p5),p6),p7),basis)),0)
+refute force(nil,0,compare(a17,t240),1)
+refute force(zero,0,other(compare(turn(a17,other(other(other(p4,p5),p6),p7)),basis),compare(other(other(other(p0,p5),p6),p7),basis)),0)
+refute force(nil,0,compare(a3,t241),1)
+refute force(zero,0,other(compare(turn(a3,other(other(other(other(p0,p4),p5),p6),p7)),basis),compare(other(other(other(other(p1,p4),p5),p6),p7),basis)),0)
+refute force(nil,0,compare(a3,t242),1)
+refute force(zero,0,other(compare(turn(a3,other(other(other(other(p1,p4),p5),p6),p7)),basis),compare(other(other(other(other(p0,p4),p5),p6),p7),basis)),0)
+refute force(nil,0,compare(a17,t243),1)
+refute force(zero,0,other(compare(turn(a17,other(other(other(other(other(p0,p1),p4),p5),p6),p7)),basis),compare(other(other(other(p1,p5),p6),p7),basis)),0)
+refute force(nil,0,compare(a3,t244),1)
+refute force(zero,0,other(compare(turn(a3,other(other(other(other(p2,p4),p5),p6),p7)),basis),compare(other(other(other(other(other(other(p0,p1),p2),p4),p5),p6),p7),basis)),0)
+refute force(nil,0,compare(a17,t245),1)
+refute force(zero,0,other(compare(turn(a17,other(other(other(other(other(p0,p2),p4),p5),p6),p7)),basis),compare(other(other(other(p2,p5),p6),p7),basis)),0)
+refute force(nil,0,compare(a17,t246),1)
+refute force(zero,0,other(compare(turn(a17,other(other(other(other(other(p1,p2),p4),p5),p6),p7)),basis),compare(other(other(other(other(other(p0,p1),p2),p5),p6),p7),basis)),0)
+refute force(nil,0,compare(a3,t247),1)
+refute force(zero,0,other(compare(turn(a3,other(other(other(other(other(other(p0,p1),p2),p4),p5),p6),p7)),basis),compare(other(other(other(other(p2,p4),p5),p6),p7),basis)),0)
+refute force(nil,0,compare(a17,t248),1)
+refute force(zero,0,other(compare(turn(a17,other(other(other(other(p3,p4),p5),p6),p7)),basis),compare(other(other(other(other(p0,p3),p5),p6),p7),basis)),0)
+refute force(nil,0,compare(a48,t249),1)
+refute force(zero,0,other(compare(turn(a48,other(other(other(other(other(p0,p3),p4),p5),p6),p7)),basis),compare(other(other(other(p0,p3),p6),p7),basis)),0)
+refute force(nil,0,compare(a48,t250),1)
+refute force(zero,0,other(compare(turn(a48,other(other(other(other(other(p1,p3),p4),p5),p6),p7)),basis),compare(other(other(other(p1,p3),p6),p7),basis)),0)
+refute force(nil,0,compare(a17,t251),1)
+refute force(zero,0,other(compare(turn(a17,other(other(other(other(other(other(p0,p1),p3),p4),p5),p6),p7)),basis),compare(other(other(other(other(p1,p3),p5),p6),p7),basis)),0)
+refute force(nil,0,compare(a68,t252),1)
+refute force(zero,0,other(compare(turn(a68,other(other(other(other(other(p2,p3),p4),p5),p6),p7)),basis),compare(other(other(other(p3,p4),p5),p7),basis)),0)
+refute force(nil,0,compare(a5,t253),1)
+refute force(zero,0,other(compare(turn(a5,other(other(other(other(other(other(p0,p2),p3),p4),p5),p6),p7)),basis),compare(other(other(other(other(p3,p4),p5),p6),p7),basis)),0)
+refute force(nil,0,compare(a1,t254),1)
+refute force(zero,0,other(compare(turn(a1,other(other(other(other(other(other(p1,p2),p3),p4),p5),p6),p7)),basis),compare(other(other(other(other(other(other(other(p0,p1),p2),p3),p4),p5),p6),p7),basis)),0)
+refute force(nil,0,compare(a1,t255),1)
+refute force(zero,0,other(compare(turn(a1,other(other(other(other(other(other(other(p0,p1),p2),p3),p4),p5),p6),p7)),basis),compare(other(other(other(other(other(other(p1,p2),p3),p4),p5),p6),p7),basis)),0)

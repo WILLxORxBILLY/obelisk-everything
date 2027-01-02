@@ -1,0 +1,10 @@
+model Alternatives { case 8 }
+read produced = [1,1,0,0,0,0,0,0]
+read positive = [0,1,1,0,1,0,0,1]
+read output = [23,22,127,126,151,150,255,254]
+read chosen = [0,1,0,0,0,0,0,0]
+read both = change(produced,positive)
+refute force(both,1,chosen,1)
+prove force(positive,1,chosen,1)
+prove force(produced,1,chosen,1)
+prove covers([produced,positive],output)

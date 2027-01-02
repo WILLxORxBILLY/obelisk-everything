@@ -1,0 +1,260 @@
+{
+ "port": [
+  {
+   "target": 1,
+   "neighbors": [
+    1,
+    2,
+    4
+   ],
+   "stabilizer": 6,
+   "fixed_hot": [
+    23,
+    22
+   ],
+   "unrestricted": [
+    22,
+    23,
+    126,
+    127,
+    150,
+    151,
+    254,
+    255
+   ]
+  },
+  {
+   "target": 2,
+   "neighbors": [
+    0,
+    3,
+    5
+   ],
+   "stabilizer": 6,
+   "fixed_hot": [
+    43,
+    41
+   ],
+   "unrestricted": [
+    41,
+    43,
+    105,
+    107,
+    189,
+    191,
+    253,
+    255
+   ]
+  },
+  {
+   "target": 4,
+   "neighbors": [
+    0,
+    3,
+    6
+   ],
+   "stabilizer": 6,
+   "fixed_hot": [
+    77,
+    73
+   ],
+   "unrestricted": [
+    73,
+    77,
+    105,
+    109,
+    219,
+    223,
+    251,
+    255
+   ]
+  },
+  {
+   "target": 8,
+   "neighbors": [
+    1,
+    2,
+    7
+   ],
+   "stabilizer": 6,
+   "fixed_hot": [
+    142,
+    134
+   ],
+   "unrestricted": [
+    134,
+    142,
+    150,
+    158,
+    231,
+    239,
+    247,
+    255
+   ]
+  },
+  {
+   "target": 16,
+   "neighbors": [
+    0,
+    5,
+    6
+   ],
+   "stabilizer": 6,
+   "fixed_hot": [
+    113,
+    97
+   ],
+   "unrestricted": [
+    97,
+    105,
+    113,
+    121,
+    231,
+    239,
+    247,
+    255
+   ]
+  },
+  {
+   "target": 32,
+   "neighbors": [
+    1,
+    4,
+    7
+   ],
+   "stabilizer": 6,
+   "fixed_hot": [
+    178,
+    146
+   ],
+   "unrestricted": [
+    146,
+    150,
+    178,
+    182,
+    219,
+    223,
+    251,
+    255
+   ]
+  },
+  {
+   "target": 64,
+   "neighbors": [
+    2,
+    4,
+    7
+   ],
+   "stabilizer": 6,
+   "fixed_hot": [
+    212,
+    148
+   ],
+   "unrestricted": [
+    148,
+    150,
+    189,
+    191,
+    212,
+    214,
+    253,
+    255
+   ]
+  },
+  {
+   "target": 128,
+   "neighbors": [
+    3,
+    5,
+    6
+   ],
+   "stabilizer": 6,
+   "fixed_hot": [
+    232,
+    104
+   ],
+   "unrestricted": [
+    104,
+    105,
+    126,
+    127,
+    232,
+    233,
+    254,
+    255
+   ]
+  }
+ ],
+ "unrestricted": [
+  {
+   "shell": 2,
+   "actor": 22,
+   "produced": true,
+   "output": 23,
+   "positive": false,
+   "literal": false
+  },
+  {
+   "shell": 3,
+   "actor": 23,
+   "produced": true,
+   "output": 22,
+   "positive": true,
+   "literal": true
+  },
+  {
+   "shell": 6,
+   "actor": 126,
+   "produced": false,
+   "output": 127,
+   "positive": true,
+   "literal": true
+  },
+  {
+   "shell": 7,
+   "actor": 127,
+   "produced": false,
+   "output": 126,
+   "positive": false,
+   "literal": false
+  },
+  {
+   "shell": 10,
+   "actor": 150,
+   "produced": false,
+   "output": 151,
+   "positive": true,
+   "literal": true
+  },
+  {
+   "shell": 11,
+   "actor": 151,
+   "produced": false,
+   "output": 150,
+   "positive": false,
+   "literal": false
+  },
+  {
+   "shell": 14,
+   "actor": 254,
+   "produced": false,
+   "output": 255,
+   "positive": false,
+   "literal": false
+  },
+  {
+   "shell": 15,
+   "actor": 255,
+   "produced": false,
+   "output": 254,
+   "positive": true,
+   "literal": true
+  }
+ ],
+ "banks": [
+  12,
+  114,
+  964,
+  7623
+ ]
+}
