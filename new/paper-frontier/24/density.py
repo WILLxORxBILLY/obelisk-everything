@@ -73,10 +73,18 @@ def density():
  # With four good outsiders in a block no two different rows can carry disjoint pairs.
  # Branch over all possibilities in two rows and put every remaining pair in the third.
  allowed=[sum(1<<i for i,h in enumerate(pairs)if all(set(h)&set(pairs[j])for j in bits(m)))for m in range(1024)]
- best=max(x.bit_count()+y.bit_count()+allowed[x|y].bit_count()for x in range(1024) for y in range(1024)if y&~allowed[x]==0)
- assert best==12
+ wins=set()
+ for x,y in product(range(1024),repeat=2):
+    if y&~allowed[x]:continue
+    z=allowed[x|y]
+    score=x.bit_count()+y.bit_count()+z.bit_count()
+    assert score<=12
+    if score==12:wins.add((x,y,z))
+ stars=[sum(1<<i for i,h in enumerate(pairs)if k in h) for k in range(5)]
+ assert wins=={(star,)*3 for star in stars}
+ print('equality masks',stars)
  good=P1|{r[i]for r in rows.values()for i,h in enumerate(pairs)if 0 in h}
  assert len(good)==70 and not any(set(t)<=good for t in ok)
- print('heavy block maximum',best,'exact independent number 70, transversal 60')
+ print('heavy block maximum',12,'exact independent number 70, transversal 60')
  return sorted(ok),sizes,sorted(good)
 if __name__=='__main__':density()

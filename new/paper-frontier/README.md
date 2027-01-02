@@ -1,6 +1,8 @@
 # Obelisk • paper frontier
 
-**Latest · [23, symplectic exclusion](23/README.md)** · [Proof](23/Symplectic.md) · [Real atlas](23/Atlas.md) · [Pentagon](23/Reuse.md) · [Laboratory](23/Lab.html) · [Handoff](23/Handoff.md)
+**Latest · [24, reversal at sixty stations](24/README.md)** · [Gluing proof](24/Gluing.md) · [Exact covers](24/Density.md) · [Five returns](24/Five.md) · [Laboratory](24/Lab.html) · [Handoff](24/Handoff.md)
+
+**[23, symplectic exclusion](23/README.md)** · [Proof](23/Symplectic.md) · [Real atlas](23/Atlas.md) · [Pentagon](23/Reuse.md) · [Laboratory](23/Lab.html) · [Handoff](23/Handoff.md)
 
 **[22, unrestricted reversible actions](22/README.md)** · [Sheet obstruction](22/Sheets.md) · [Complex orthogonal exclusion](22/Complex.md) · [Optimal reads](22/Station.md) · [Laboratory](22/Lab.html) · [Handoff](22/Handoff.md)
 
