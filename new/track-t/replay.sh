@@ -28,6 +28,10 @@ python3 passive/tower.py
 python3 passive/transfer.py "$@"
 python3 passive/layers.py
 python3 passive/triple.py
+python3 passive/impulse.py
+python3 passive/residual.py
+python3 passive/check_residual.py
+python3 passive/pulse.py
 python3 passive/dyadic.py
 python3 passive/carry.py "$@"
 python3 passive/lastbits.py "$@"
@@ -50,6 +54,7 @@ lean passive/Passive.lean
 lean passive/Loop.lean
 lean passive/Prime.lean
 lean passive/Composite.lean
+lean passive/Residual.lean
 python3 passive/plate.py
 python3 passive/test_atlas.py
 sh native.sh "$repo" "$(mktemp -d "$PWD/.runtime.XXXXXXXX")"

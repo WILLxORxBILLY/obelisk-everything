@@ -4,9 +4,12 @@
 
 **For the actual Cone3D(n), every n≥2, g fixed at zero, the fine pooled time record determines the entire initial state.** The result concerns the exact mathematical model. It allows coincident sheet eigenvalues. It uses the odd-ring and average-face arithmetic in the original host. No extra readings, exchange changes or resets enter the proof.
 
-**[Full staircase at every prime](PRIMES.md).** Rank equals min(n+k(n−1), n(n+1)) for all k. The order-(n+1) kernel is a line. For proper odd prime powers full recovery takes at most n+3. See [the fast comparison](REPAIR.md), [even grids](EVEN.md) and [slow cut factors](CUTS.md). For general composites the maximal staircase remains open. The [reflected polynomial test](PREFIX.md) proves maximal growth through at least n+1−ceil(2√n) for every odd size, and often further. The earlier bound n−(n/p−1)/2+1 still applies for odd composite n with smallest prime factor p. For every even n≥4 with odd part b the proof reaches n−max(2,(b−1)/2). See [the exact binary threshold](BINARY.md) and [the extra rational rung](RECOVERY.md). The [depth continuation theorem](MIRROR.md) gives full recovery by n+O(√n) for all n, improving the [older linear horizon](LINEAR.md). We also reduce the unsolved timing condition to an explicit small residual rank. No actual-grid counterexample was found. Numerical precision still matters, as shown in [the earlier conditioning report](../STABILITY.md).
+**[Full staircase at every prime](PRIMES.md).** Rank equals min(n+k(n−1), n(n+1)) for all k. The order-(n+1) kernel is a line. For all odd prime powers and 3p^a with p≥5 prime the exact first recovery order is n+2 by [IMPULSE](IMPULSE.md). See [the fast comparison](REPAIR.md), [even grids](EVEN.md) and [slow cut factors](CUTS.md). For general composites the maximal staircase remains open. The [reflected polynomial test](PREFIX.md) proves maximal growth through at least n+1−ceil(2√n) for every odd size, and often further. The earlier bound n−(n/p−1)/2+1 still applies for odd composite n with smallest prime factor p. For every even n≥4 with odd part b the proof reaches n−max(2,(b−1)/2). See [the exact binary threshold](BINARY.md) and [the extra rational rung](RECOVERY.md). The [depth continuation theorem](MIRROR.md) gives full recovery by n+O(√n) for all n, improving the [older linear horizon](LINEAR.md). We also reduce the unsolved timing condition to an explicit small residual rank. No actual-grid counterexample was found. Numerical precision still matters, as shown in [the earlier conditioning report](../STABILITY.md).
 
 ## Composite theorem guide
+
+* [RESIDUAL](RESIDUAL.md) derives the first digit at every odd n≥9 and computes the remaining matrix to higher precision. [IMPULSE](IMPULSE.md) proves the optimal final recovery order even on all the persistent odd prime-power towers. The number of directions arriving at that order is still open in general.
+* [Residual.lean](Residual.lean) checks the finite jets of TRIPLE by kernel reduction and the resulting arithmetic counts under the stated rank premises. [Axioms](residual-lean.txt). Run the optional larger test with `python3 passive/deep.py` for 243 rings. Allow several minutes and several GB of RAM.
 
 * [TRIPLE](TRIPLE.md) proves maximal growth through n at every n=3p, p prime ≥5. For n=3p^a, a≥1, saturation occurs by n+3.
 
@@ -117,6 +120,10 @@ python3 passive/tower.py
 python3 passive/transfer.py
 python3 passive/layers.py
 python3 passive/triple.py
+python3 passive/impulse.py
+python3 passive/residual.py
+python3 passive/check_residual.py
+python3 passive/pulse.py
 python3 passive/dyadic.py
 python3 passive/carry.py
 python3 passive/lastbits.py
@@ -139,6 +146,7 @@ lean passive/Passive.lean
 lean passive/Loop.lean
 lean passive/Prime.lean
 lean passive/Composite.lean
+lean passive/Residual.lean
 python3 passive/plate.py
 python3 passive/test_atlas.py
 sh native.sh . "$(mktemp -d "$PWD/.runtime.XXXXXXXX")"
@@ -146,3 +154,7 @@ sha256sum --quiet -c SHA256SUMS
 ```
 
 The shared Rust replay byte-compares the historical receipts as well. None of their separate experiments enters the passive theorem.
+
+## Native impulse replay
+
+At n=27 the exact [positive preparations](pulse_data.json) use density baseline 4096 on every site. Add any subset of the three integer columns, which are the second derivative, first derivative and original representative of the same slow difference, reduced modulo 4096. The representative uses interior endpoint coordinates from the kernel of P, with exterior value cancelled by the cut inverse. A factor of 16 clears those denominators. [pulse.py](pulse.py) independently steps each direction on the actual rational links and verifies the entire record in residues through order 29. After subtraction of the stationary baseline, bin 1 returns the bit of weight 2048 for each successive direction at orders 0, 1 and 2. Its reflection, bin 25, is silent. All bins are silent modulo 2048 and after order 2 through the checked window modulo 4096. The [native input](pulse.obl) lists those three extracted bits and the silent comparisons. The historical evaluator checks [nine judgments](pulse.json) with the documented core stand-in. It does not implement the arithmetic, the preparation or the derivative read. These are mathematical inputs with specified units. They give no real noise floor.

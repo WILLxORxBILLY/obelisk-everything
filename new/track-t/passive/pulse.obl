@@ -1,0 +1,19 @@
+model WallImpulse { case [c0,c1,c2,c3,c4,c5,c6,c7] }
+read value = [0,0,0,0,1,1,1,1]
+read slope = [0,0,1,1,0,0,1,1]
+read curvature = [0,1,0,1,0,1,0,1]
+read opposite = [0,0,0,0,0,0,0,0]
+read late = [0,0,0,0,0,0,0,0]
+read identity = [0,1,2,3,4,5,6,7]
+read bit0 = [0,0,0,0,1,1,1,1]
+prove covers([value],bit0)
+refute covers([slope,curvature,opposite,late],identity)
+read bit1 = [0,0,1,1,0,0,1,1]
+prove covers([value,slope],bit1)
+refute covers([value,curvature,opposite,late],identity)
+read bit2 = [0,1,0,1,0,1,0,1]
+prove covers([value,slope,curvature],bit2)
+refute covers([value,slope,opposite,late],identity)
+prove covers([value,slope,curvature],identity)
+refute covers([opposite,late],curvature)
+prove force([value,slope],0,bit2,"free")
