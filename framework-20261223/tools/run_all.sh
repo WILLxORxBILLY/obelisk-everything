@@ -252,6 +252,8 @@ out=$(OBL="$OBL" LEAN_BIN="$WORK/lean-4.15.0-linux/bin" MATHPROJ="$ML" bash "$FW
 report "closure/midnight/replay.sh (the midnight foundation: Force on a shared link)" $rc "$(echo "$out" | tail -1)"
 out=$(OBL="$OBL" LEAN_BIN="$WORK/lean-4.15.0-linux/bin" MATHPROJ="$ML" bash "$FW/closure/symmetry/replay.sh" 2>&1); rc=$?
 report "closure/symmetry/replay.sh (the symmetry law of selection)" $rc "$(echo "$out" | tail -1)"
+out=$(OBL="$OBL" LEAN_BIN="$WORK/lean-4.15.0-linux/bin" MATHPROJ="$ML" bash "$FW/closure/weight/replay.sh" 2>&1); rc=$?
+report "closure/weight/replay.sh (the weight on readers is forced: it stands or falls with the trace rule)" $rc "$(echo "$out" | tail -1)"
 MLP=$(cd "$ML" && lake env sh -c 'echo $LEAN_PATH' | tr ':' '\n' | sed "s|^\./\./|$ML/|; s|^\./|$ML/|" | paste -sd:)
 out=$(OBL="$OBL" LEAN="$WORK/lean-4.15.0-linux/bin/lean" MATHLIB_LEAN_PATH="$MLP" bash "$FW/../new/who-acts/replay.sh" 2>&1); rc=$?
 report "new/who-acts/replay.sh (Lincoln: who acts; the price of one act at a time)" $rc "$(echo "$out" | tail -1)"

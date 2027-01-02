@@ -1297,3 +1297,32 @@ after steps 398 to 422: checking Lincoln's one-neighbour double on signed words;
 together. Lincoln, attacks on the reader and places (start-fork E6, who-acts, rounds 52 and 54). Maldacena, after step 280
 (the attack on 374). Turok, step 176's run half (before_is_part, any_order_happens; all 145,152 full runs of the bare frame to depth 2), after Common_15 to 21.
 Finster, the ten words (not merged here).
+
+## 19. The weight on readers is forced (Jan 2, framework session; after Billy's "DO A FUCKING MASSIVE BREAKTHROUGH")
+
+Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PASS here; in run_all.
+
+- **The clash [mine].** The trace rule is forced by decision 3 applied to readings (step 26, corrected Dec 26; step 64: "a reading
+  that no turn changes"). The weight on readers is a reading (round 52: "a weight on those who read"; section 15: "not a fact about
+  what happens"), but section 18 above records it, after the Lincoln session, as "one supplied item", free across the orbits of
+  the state's symmetries, the rule for a random law's coin (symmetry law, item 6). Step 402 (line 2712) gives the rule in its own
+  words: "equal for readers that a turn carries into each other, free between the others".
+- **Forced.** Every two readers of a linked start are carried into each other by turns (Ellis, `EllisChoice.all_alike`;
+  exhaustive on all 142 linked starts of 2 to 6 items and on E6, E7, E8). So there are no others, and a weight kept by turns is
+  the same on all readers (Ellis, `EllisHeavy.all_alike`; `ReaderWeight.kept_weight_uniform`). Each kind of reader counts once.
+  The trace rule is the smallest case: the two readers of one asking are one orbit through step 26c, one half each.
+- **Each premise removed.** Decision 3 for laws only: free across orbits, as the Lincoln session has it, and then the trace rule is
+  supplied again. Readers told apart by makings: weights by depth or size come back, but need a reader of makings, which run 92
+  excludes. A start not linked: one free weight between linked pieces. An endless start: no kept weight sums to one
+  (`no_kept_probability_endless`).
+- **Counts [exhaustive].** The start's own symmetries leave 2,144 free weights over the 142 linked starts, the turns none; bare pair
+  1 against 0 (`pair_turns_force`, `sym_kept_not_turns`, `W1_pair.obl`); E6 23 against 0, with all 36 charged meanings readers
+  (`all_charged_reached`, `W2`); a row of 6 leaves 7 of 28 charged meanings out (`W3`).
+- **Experienced against made.** Where silence breaks the inventory goes even (E6: 1.02 at depth 8) and agrees with the forced weight.
+  On one pair the inventory swings for ever (step 162) and the forced weight is one third each at every round; the swinging counts
+  are in an order that no reader reads (`Inside.both_ways`; run 92).
+- **If it stands [mine]:** hard problem 1 has no supplied item left beyond decision 3 and the start; the status table's "occurrence
+  law for experienced events" is not supplied. Not touched: the least gap; why four directions; the factor 1 of the bill.
+  Attack points: that the weight is a reading and not a law; that a turn relates two readers; the signs (step 26c needs a charged
+  actor); shares on an endless start.
+

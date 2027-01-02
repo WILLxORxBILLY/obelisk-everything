@@ -808,3 +808,15 @@ Full text: `closure/minus/README.md`; page `closure/minus/atlas.html`; plate 24;
 - **Failed:** to force the branch from this. Left is an exchange: the start joins three sides, or an answer lasts.
 - **Supplied now:** not an outside view of the minus, only that an asking gives an answer.
 - **Next:** why does an asking give an answer?
+
+## The weight on readers is forced: it stands or falls with the trace rule (Jan 2, framework session; hard problems 1 and 3)
+
+Full text: `closure/weight/WEIGHT.md`; plate `closure/weight/PLATE-weight.svg`; replay `closure/weight/replay.sh` (ALL PASS here: scan, three native files with every judgment refused when turned round alone, `ReaderWeight.lean` 11 theorems on standard axioms).
+- **The collision.** Step 26 (corrected Dec 26) and step 64 force the trace rule by decision 3 applied to readings: "a reading that no turn changes". The weight on readers is a reading, not a law: round 52 calls it "a weight on those who read", and the audit "not a fact about what happens". It was treated as free across orbits, like a random law's coin (symmetry law, item 6).
+- **Forced.** Readers of a linked start are one orbit of turns (Ellis, `EllisChoice.all_alike`). A weight kept by turns is the same on all of them (Ellis, `EllisHeavy.all_alike`; `ReaderWeight.kept_weight_uniform`). So each kind of reader counts once. The trace rule is the smallest case: the two readers of one asking are one orbit through step 26c, one half each.
+- **Step 402's own rule** ("equal for readers that a turn carries into each other, free between the others") leaves no others in a linked start.
+- **Counts.** Under the start's own symmetries alone, the 142 linked starts of 2 to 6 items leave 2,144 free weights; under the turns, none. Bare pair: the start's symmetry keeps 1/4, 1/4, 1/2; both turns force 1/3 each (`pair_turns_force`, `sym_kept_not_turns`, `W1_pair.obl`). E6: the 36 readers are all its charged meanings (`all_charged_reached`; `W2`); a row of 6 leaves 7 of 28 charged meanings out (`W3`). Two readers of E6 are other in 720 of 1,296 pairs.
+- **Experienced against made.** Where silence breaks, the inventory goes even and agrees (E6: most over least 1.02 at depth 8). On one pair, the bare register, the inventory swings for ever (step 162, `one_pair_swings`; 2.382086 here) while the forced weight is one third at every round. The "oscillating frequencies" are counts in an order no reader reads (`Inside.both_ways`; run 92).
+- **Each premise removed.** Decision 3 only for laws: the weight is free, and the trace rule goes back on the supplied list with it. A start not linked: one free weight between pieces. An endless start: no kept weight sums to one (`no_kept_probability_endless`); only shares.
+- **What it removes [mine]:** the one supplied item of hard problem 1 as the Lincoln session left it, and the measure row's "occurrence law for experienced events". The least gap stays open. Attack points are in `WEIGHT.md`, section 6.
+
