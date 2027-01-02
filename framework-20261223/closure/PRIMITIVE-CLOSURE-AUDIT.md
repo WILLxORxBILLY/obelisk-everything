@@ -1362,9 +1362,11 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
     comparing can tell exists exactly where the tree holds E6. It corrects 390, 402, 406 and 434 in place: "[x, p] and [x, q] are
     two things, both made and both kept, and no two outcomes", so "two who meet hold different outcomes" is withdrawn. Only the
     odds 0, 1/2 and 1 come out.
-  - *What they share with section 19 [mine]:* no weight is free across orbits, for readers (section 19, by turns) and for
-    answers (438, by acts done twice); which answer came is no fact (run 94) and a sign is "a fact for all or a name for all"
-    (438). And the least start with a record or an asking is E6 twice over (run 94 by sides, 438 by trees), the least start in
+  - *What they share with section 19 [mine], corrected after the Ellis session (04:07 UTC):* they meet on ANSWERS. An open answer
+    is half and half with a record there, by acts that leave what is held alone (438's `one_orbit`; run 94's `which_is_no_fact`;
+    section 19's `record_keeps_coin`). They do not meet on KINDS OF READER: section 19's even weight on kinds holds only with
+    nothing kept, and with a record it is free across the orbits of the turns that leave the record alone (section 19, corrected).
+    So the three are not one result. Which answer came is no fact (run 94), and a sign is "a fact for all or a name for all" (438). And the least start with a record or an asking is E6 twice over (run 94 by sides, 438 by trees), the least start in
     which every charged meaning is a reader (section 19). When 402 is corrected in place, section 19's quote of it will be
     checked against the new text.
 - *Finster, why four (reported Jan 2, 04:05 UTC; files with Billy, not pushed, not merged and not rechecked here).* Take m
@@ -1372,7 +1374,22 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   told with it: for m ≥ 2 that holds exactly for m = 3 and 5, so the ways from a thing are m − 1 = 2 or 4, and with run 87's "no
   law of lengths in two directions", 4 (Lean `Ways.three_or_five`, `two_or_four`, `four_ways`; .obl 14 judgments, as reported).
   On states, m anticommuting Hermitian involutions that tell equally much of every state give (m, N) = (3, 2) or (5, 4)
-  (`States.three_or_five`). Finster's own attack points: with made meanings only six ways also pass, repaired by reading a sum of
+  (`States.three_or_five`). Finster separates the known half: at most 2q + 1 mutually anticommuting Hermitian involutions on 2^q times an
+  odd number of states (Wehner and Winter, arXiv 0710.1185; Shapiro, as cited in Hance, arXiv 2609.10078), of which its Lean proves
+  only the weaker room bound (`States.room`); the demand gives m = N + 1 (`States.one_more`; known for Pauli words: Höhn and Wever,
+  Phys. Rev. A 95, 012102; Frembs, Natale, Wever and Höhn, arXiv 2607.24987). The register form (`Ways.three_or_five`) does not
+  use the Clifford count. Finster's own attack points: with made meanings only six ways also pass, repaired by reading a sum of
   four ways as a difference of two made things; whether the demand is forced or supplied; m − 1 as the number of directions; and a
   conflict with Ellis's "small news stays small". Passed to Lincoln, Ellis and Pusey.
+- *The join of run 94 and step 438 (reported Jan 2, 04:07 to 04:11 UTC; 438 staged, not pushed):*
+  - The Pusey session: after n have asked h by the two acts, a thing c other to h has become c plus the sum of all q + h + r, other
+    to h and to the p of each who asked, silent to the p of those who did not (`Asking.one_holds_all`, any number). So run 94's
+    one thing that is other to all who share is what the askings make. "An asking that comparing can tell" and "three made things,
+    silent, told apart, with one made thing other to all three" agree in all 142 linked starts of 2 to 6 items (32 have it) and in
+    all 34 trees of 7 and 8 (17 have it) (`checks/AskingSides.py`); the same in every start is not proved.
+  - The Ellis session, by hand: a thing with three sides gives 438's q + h + r in every world, so three sides is enough for an
+    asking, not only in trees to 8 items. And in a world of links each act swaps points, so what agrees after an asking agreed
+    before: "in a world of links nothing can be written down"; an agreement can only be passed on.
+  - Both withdraw "do all who share an answer also agree on what happened?": if [x, p] and [x, q] are both made and kept, there
+    is nothing to disagree about. The gap both name now: odds other than 0, 1/2 and 1.
 
