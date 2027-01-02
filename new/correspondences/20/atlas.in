@@ -1,0 +1,110 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>The reversible crossing · Obelisk 20</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#102637;color:#fff;font:16px/1.5 system-ui}main{max-width:1160px;padding:18px;margin:auto}header,nav,footer{display:flex;gap:8px;align-items:center;flex-wrap:wrap}header{justify-content:space-between;margin:5px 0 20px}strong{font-size:24px;letter-spacing:-.8px}button,select{font:inherit;font-size:15px;border-radius:6px;background:#223f52;color:#fff;border:1px solid #537082;padding:8px 13px;cursor:pointer}button:hover,button[aria-pressed=true]{color:#102637;background:#79e4ca}input{flex:1;min-width:85px;accent-color:#68d4c4}#paper{overflow:auto;border-radius:9px;margin-bottom:14px}svg{display:block;width:100%;height:auto;min-width:770px}p{color:#c7d5df;max-width:90ch}output{font:16px monospace;color:#79e4ca}#scope{font:13px monospace;letter-spacing:2px;color:#79e4ca}
+</style>
+<main><div id=scope>OBELISK &nbsp; / &nbsp; CORRESPONDENCES 20</div><header><strong>The reversible crossing</strong><nav></nav></header>
+<div id=paper></div>
+<footer><select aria-label="Trial" id=trial></select><button id=prev aria-label="Previous">−</button><button id=play>Play</button><button id=next aria-label="Next">+</button><input id=slider aria-label="Trace position" type=range min=0><output></output><button id=save>Save SVG</button></footer><p id=note></p></main>
+<script>
+const d=@@DATA@@, $=s=>document.querySelector(s),sl=$('#slider'),tr=$('#trial'),N='#112e42',C='#007a72',F='#cd4e27',G='#577280',L='#d7e1df',W='#faf9f4',bg='#edf1ea',names=['Transfer','Twins','Scanner','Signal'];
+let view=0,s,t,k,timer;
+function box(x,y,w,h,c,r=0){s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" rx="'+r+'"/>'}
+function txt(x,y,z,n=17,c=N,a='start',b=400,f='Arial,sans-serif'){s+='<text x="'+x+'" y="'+y+'" font-family="'+f+'" font-size="'+n+'" font-weight="'+b+'" fill="'+c+'" text-anchor="'+a+'">'+z+'</text>'}
+function id(x,y,z,c=G,a='start',n=15){txt(x,y,z,n,c,a,600,'monospace')}
+function line(x,y,X,Y,c=L,w=1){s+='<path d="M'+x+' '+y+'L'+X+' '+Y+'" stroke="'+c+'" stroke-width="'+w+'"/>'}
+function dot(x,y,r,c,stroke='none',w=1){s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="'+stroke+'" stroke-width="'+w+'"/>'}
+function pos(x,y,r,i,n=9){let u=Math.PI*2*i/n;return [x+r*Math.sin(u),y-r*Math.cos(u)]}
+function title(a,b){id(38,36,'OBELISK    /    20    +    0'+(view+1),C);txt(38,83,a,35,N,'start',700);txt(38,115,b,18,G);line(38,139,1082,139,G);id(1082,36,'EXACT TRACE     /     '+names[view].toUpperCase(),G,'end')}
+function foot(a){line(38,610,1082,610,G);txt(38,645,a,17,N)}
+const labels=Object.keys(d.code).map(Number).reverse()
+function tile(){
+ title('One symbol crosses the head','Each row must use all eight colors. Within a color, the output symbol must uniquely recover the row of the transfer table.')
+ let a=d.rows[k],j=k%8,i=k>>3
+ id(46,188,'INPUT x    /    SYMBOL b',G)
+ for(let b=0;b<8;b++)id(125+b*56,227,b,G,'middle')
+ for(let x=0;x<4;x++){
+ id(64,272+x*59,x,N,'middle',19)
+ for(let b=0;b<8;b++){
+ let v=d.rows[8*x+b][1][1],m=v===a[1][1],X=101+b*56,Y=240+x*59
+ box(X,Y,50,51,b===j&&i===x?F:m?C:bg,6);id(X+25,Y+31,v,m?W:N,'middle',17)
+ }}
+ id(44,518,'SAME COLOR  /  DISTINCT OUTPUT c',G)
+ let h=0;d.rows.forEach((r,n)=>{if(r[1][1]===a[1][1]){id(48+h++*125,562,(n>>3)+' → '+d.D.indexOf(r[3][0]),k===n?F:C,'start',23)}})
+ id(631,188,'ORDERED SITES    /    LEFT   +   RIGHT',G)
+ a.forEach(([u,v],z)=>{let y=242+z*91;box(632,y-25,432,61,z===t?N:bg,6)
+ id(653,y+11,'0'+z,z===t?W:G);[u,v].forEach((w,n)=>id(795+n*152,y+13,(d.H.includes(w)?'H':d.I.includes(w)?'I':'D')+' '+w,z===t?W:N,'middle',21))
+ if(z<3){let mask=(z===1?u:v)^a[z+1][z===1?0:1];id(838,y+58,'T '+mask+'    ↓',F,'middle') }})
+ foot('The orange cell chooses input ('+i+', '+j+'). Select any of the 32 pairs. Each of the three ordinary turns is separately reversible.')
+}
+function twins(){
+ let a=d.examples[k],n=a.length
+ title('How long can two packets agree?','Repeated return followed by one fixed request rotation. All 5,040 orders were checked on the original 1,848 live packets.')
+ id(40,179,'MINIMUM SUCCESS READS    /    NUMBER OF ORDERS')
+ d.histogram.forEach(([v,f],i)=>{let h=f/8,x=64+i*74;box(x,389-h,56,h,v===n?F:C,2);id(x+28,381-h,f,N,'middle',14);id(x+28,415,v,N,'middle')})
+ id(694,186,'REQUEST CYCLE',G);id(694,228,a.order.join(' → '),N,'start',17)
+ txt(694,302,t+' / '+n,46,N,'start',700)
+ txt(694,349,t===n?'Separated':'Still indistinguishable',22,t===n?C:F)
+ id(694,397,'COMMON PREFIX   '+(n-1),G)
+ a.positions.forEach((p,i)=>{let y=461+65*i;id(43,y+20,a.packets[i],N)
+ for(let h=0;h<n;h++){let bit=+a.word[(p+h)%1848]
+ box(129+h*3.95,y,3.5,34,h>=t?L:h===n-1?F:bit?N:'#97d3c3')}
+ id(129+(n-1)*3.95,y-4,t===n?a.word[(p+n-1)%1848]:'',F,'middle')})
+ foot('Lower strips show the two raw addresses. Navy is one, mint is zero. Unread positions are gray. The final mismatch is orange.')
+}
+function scan(){
+ let z=labels[k],q=Math.floor(t/3),phase=t%3,u=q%15,v=(u+1)%15,x=z>>u&1,b=z>>v&1
+ let a=d.rows[x*8+4+b],w=0
+ for(let j=0;j<q;j++)w|=z&(1<<j)
+ let candidates=labels.filter(h=>(h&((1<<q)-1))===w)
+ title('Fifteen reads, then the ring returns','A prepared packet rotates relative to the head. Each bit stays at its original site. One raw success reading is sampled per encounter.')
+ let X=278,Y=372
+ dot(X,Y,210,N);dot(X,Y,20,W);dot(X,Y-190,5,W)
+ for(let r of [120,160])dot(X,Y,r,'none','#45687a',1)
+ for(let i=0;i<15;i++){
+ let bit=z>>i&1;line(...pos(X,Y,52,i,15),...pos(X,Y,174,i,15),i===u?'#ff9864':'#35566a',i===u?3:1)
+ dot(...pos(X,Y,120+bit*40,i,15),8,i===u?'#ff9864':i<q?'#76dcc6':W)
+ let [c,e]=pos(X,Y,93,i,15);id(c,e+5,bit,W,'middle',15)}
+ id(X,Y+6,u,N,'middle',16)
+ id(542,183,'PACKET '+d.code[z]+'    /    WORD '+z+'    /    TURN '+t)
+ for(let i=0;i<15;i++){let v=z>>i&1,c=544+i*36;box(c,207,31,43,i<q?C:i===q?F:bg,4);id(c+15,235,v,i<=q?W:N,'middle',17)}
+ txt(544,302,candidates.length+' remaining',33,N,'start',700)
+ id(545,341,'MASKS   '+a[phase].join('  ·  ')+'     /     SITES   '+u+'  ·  '+v)
+ id(545,395,'DISTINCT PREFIXES BY DEPTH',G)
+ d.prefix.forEach((f,i)=>{let y=550-f/14;box(545+i*33,y,24,550-y,i===q?F:C,2);id(557+i*33,572,i,G,'middle',11);if(i===q)id(557+i*33,y-6,f,N,'middle',14)})
+ foot('The codebook is public. Remaining packets are counted from completed reads. The disc records the chosen word, low bit first.')
+}
+function service(){
+ let h=1+t/100,q=k+2,b=8/21,g=200/21,bound=(b*g**(q-1))**(1/q),ok=h<=bound
+ title('A finite work budget for every return','A denial every q visits and maximum inter-service loss. The colored curve is one admitted stress path. Radius uses a logarithmic scale.')
+ let X=i=>60+i*6.1,Y=r=>Math.min(538,212-56*Math.log10(r))
+ for(let j=0;j<=5;j++){let y=Y(10**(-j));line(60,y,655,y);id(44,y+4,'−'+j,G,'middle',13)}
+ let r=Math.sqrt(16/21),floor=b*b/g/h/h
+ for(let i=0;i<96;i++){let a=i%q!==0&&g*r<=1?g:b;let z=r*a/h
+ line(X(i),Y(r),X(i+1),Y(z),a===g?C:F,2);r=z}
+ if(ok){line(60,Y(floor),655,Y(floor),N,2);id(60,Y(floor)+21,'GUARANTEED FLOOR',N)}
+ id(64,185,'log10 R',G);id(62,576,'0',G);id(646,576,'96 VISITS',G,'end')
+ id(706,197,'GAP FACTOR    h = '+h.toFixed(2))
+ txt(704,255,ok?'Sustained':'No guarantee',35,ok?C:F,'start',700)
+ id(705,302,'DENIAL SPACING   '+q);id(705,339,'THRESHOLD        '+bound.toFixed(4));id(705,379,'FLOOR            '+(ok?floor.toFixed(6):'0'))
+ box(705,443,350,12,L,5);box(705,443,350*(bound-1)/6,12,C,5);dot(705+350*t/600,449,8,F)
+ txt(705,504,'h^q ≤ b · g^(q−1)',21,N);id(705,548,'b = 8/21       g = 200/21')
+ foot('The lower plot limit clips very small radii. Loss is a supplied physical contract. Unlimited costly retries defeat the bound.')
+}
+function draw(){t=+sl.value;k=+tr.value;s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 680" width="1120" height="680" role="img" aria-label="'+names[view]+' exact trace">';box(0,0,1120,680,W);[tile,twins,scan,service][view]();footEnd()}
+function footEnd(){$('#paper').innerHTML=s+'</svg>';$('output').value=t+' / '+sl.max}
+function stop(){clearInterval(timer);timer=null;$('#play').textContent='Play'}
+function reset(a=0){stop();sl.max=[3,d.examples[+tr.value]?.length||0,45,600][view];sl.value=a;draw()}
+function openView(i){view=i;document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+ let opts=[d.rows.map((r,j)=>'x '+(j>>3)+'   ·   b '+(j%8)),['Best rotation','Worst rotation','Ordinary rotation'],labels.map(v=>'Packet '+d.code[v]),['Spacing 2','Spacing 3','Spacing 4','Spacing 5']][i]
+ tr.innerHTML=opts.map((a,j)=>'<option value="'+j+'">'+a+'</option>').join('')
+ tr.value=[18,0,0,1][i];reset([1,234,42,100][i])
+ $('#note').textContent=['Green and orange grades share the same intermediate color. Each output symbol c selects a different incoming head within that color.','Try one read fewer and inspect the collision. A global separation window costs more than the best experiment for a known pair.','At turn 45 the complete ordered preparation returns. Outer holes are ones, inner holes are zeros. The STEP model records the first packet in the menu.','Change the denominator h of the worst attenuation 1/h. The exact guarantee covers every allowed denial and loss sequence, including paths absent from the plot.'][i]+' Playback is for inspection only. Scroll sideways on small screens.'}
+names.forEach((n,i)=>{let b=document.createElement('button');b.textContent=n;b.onclick=()=>openView(i);$('nav').append(b)})
+tr.onchange=()=>reset();sl.oninput=draw
+function advance(n){sl.value=(+sl.value+n+ +sl.max+1)%(+sl.max+1);draw()}
+$('#prev').onclick=()=>advance(-1);$('#next').onclick=()=>advance(1)
+$('#play').onclick=()=>{if(timer)return stop();if(sl.value===sl.max)advance(1);$('#play').textContent='Pause';timer=setInterval(()=>{advance(1);if(sl.value===sl.max)stop()},view===0?580:95)}
+$('#save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s+'</svg>'],{type:'image/svg+xml'}));a.download=names[view]+'-'+t+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+openView(0)
+</script></html>
