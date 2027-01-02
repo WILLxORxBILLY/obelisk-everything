@@ -1678,4 +1678,10 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   *Finster's matching correction (reported):* "nothing can be written down" in a complete place of two cells was too strong; one copy
   can (`Place.one_copy`, Pusey's moves, any register); what does not fit is a record a third thing can read (`Place.record_iff`,
   `reader_outside`). Finster's report now says: "four ways is the most that a place can have before a record can be read inside it."
+  *Finster rechecked run 95 on its own* (Judge.lean 7 theorems, G23 30 of 30 refused when flipped, the D4 and D7 quotes right) and cites
+  it as the ground of its last line, dropping "as large as can be"; it is not on "why should a place be complete" (Ellis's, if Billy
+  agrees) and stays on the price interval. For O7.2 the sources speak both ways: F15, "Let `R : X → Z` be what is retained" (line 2),
+  any function, so supplied from outside; F17's Reading, "`S^⊥` is the kernel of the record `R = (s)_{s∈S}`, so `q ∈ S^⊥⊥` is exactly
+  `R ⊢ q` (F15)" (line 15), a tuple of questions, so self-contained [both quotes checked here]. So F17 already works with the answer
+  run 95 needs, without settling O7.2, which is Billy's call.
 
