@@ -1,0 +1,36 @@
+# Build log: GeneralBounds.lean (paper file, unchanged)
+# Date (UTC): 2027-01-02T02:17:04Z
+# Working directory: <scratch>/proj (the Lake project: lakefile.toml, lake-manifest.json, lean-toolchain)
+
+$ cat lean-toolchain
+leanprover/lean4:v4.36.0
+[exit code: 0, wall time: 0 s]
+$ lake env lean --version
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+[exit code: 0, wall time: 1 s]
+$ git -C .lake/packages/mathlib rev-parse HEAD    # Mathlib checkout at tag v4.36.0
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+[exit code: 0, wall time: 0 s]
+
+# Source: lean/GeneralBounds.lean of the paper-03 package at commit d92abba42, taken with git show and copied unchanged to Lean03/GeneralBounds.lean
+# Expected SHA-256 (package SHA256SUMS): 8270a62336d73fb15d1cc7d2630ccb0e9cd85f706bd0d14cab1e2f4a493cb3d4  lean/GeneralBounds.lean
+$ sha256sum Lean03/GeneralBounds.lean
+8270a62336d73fb15d1cc7d2630ccb0e9cd85f706bd0d14cab1e2f4a493cb3d4  Lean03/GeneralBounds.lean
+[exit code: 0, wall time: 0 s]
+# SHA-256 matches the package's SHA256SUMS: yes
+
+# Compile the file as tracked. Its own last lines are #print axioms for each public theorem.
+# -R . -o ... only sets the module name (Lean03.GeneralBounds) and writes the compiled .olean used below.
+$ lake env lean -R . -o .lake/build/lib/lean/Lean03/GeneralBounds.olean Lean03/GeneralBounds.lean
+'FermionicGeneralBounds.schur_collapse_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermionicGeneralBounds.inv_skew_contraction_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermionicGeneralBounds.schur_block_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermionicGeneralBounds.maximally_mixed_factor_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermionicGeneralBounds.general_11MC_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermionicGeneralBounds.general_11MC_sharp_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit code: 0, wall time: 34 s]
+
+# Kernel replay of every declaration in the compiled module (one module per run)
+$ lake env leanchecker --verbose Lean03.GeneralBounds
+replaying Lean03.GeneralBounds
+[exit code: 0, wall time: 6 s]

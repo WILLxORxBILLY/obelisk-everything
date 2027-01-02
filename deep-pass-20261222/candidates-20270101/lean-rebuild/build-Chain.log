@@ -1,0 +1,29 @@
+# Build log: Chain.lean (added for this check, not part of the paper package)
+# Date (UTC): 2027-01-02T02:17:45Z
+# Working directory: <scratch>/proj (the Lake project: lakefile.toml, lake-manifest.json, lean-toolchain)
+
+$ cat lean-toolchain
+leanprover/lean4:v4.36.0
+[exit code: 0, wall time: 0 s]
+$ lake env lean --version
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+[exit code: 0, wall time: 1 s]
+$ git -C .lake/packages/mathlib rev-parse HEAD    # Mathlib checkout at tag v4.36.0
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+[exit code: 0, wall time: 0 s]
+
+# Imports Lean03.GeneralBounds and Lean03.MinOneReduction, the unchanged paper files compiled just before this run
+$ sha256sum Lean03/Chain.lean
+7222751bab5afee7a6171b8b8abd86d0ef07b44cd715f7ba81640ecc9134207c  Lean03/Chain.lean
+[exit code: 0, wall time: 0 s]
+
+# Compile. The file ends with #print axioms for both chain theorems.
+$ lake env lean -R . -o .lake/build/lib/lean/Lean03/Chain.olean Lean03/Chain.lean
+'chain_min_one_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'chain_min_one_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit code: 0, wall time: 3 s]
+
+# Kernel replay of every declaration in the compiled module (one module per run)
+$ lake env leanchecker --verbose Lean03.Chain
+replaying Lean03.Chain
+[exit code: 0, wall time: 3 s]

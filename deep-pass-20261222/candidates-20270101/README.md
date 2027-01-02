@@ -19,6 +19,7 @@ The Dec 31 register does not carry these verdicts.
   - *Open:* the general conjecture (GM₂ ≥ 0 for every fermionic Gaussian state, with equality exactly for two-party-decomposable states), with evidence.
   - *Exact obstructions:* these show that Gaussianity is needed.
 - `THEOREM-1-PROOF.md`: a complete proof of paper 03's Theorem 1 (the determinant formula), with its conventions, checks and priority.
+- `CROSS-FAMILY.md`, Theorems M and M′ (added Jan 2): the reductions to (m, m, 2m) and to (1,1,2), and with paper 03's rebuilt Lean inequality the one-mode case of GM₂ ≥ 0.
 - `c24cell/`, `fermion/` and `bellrig/`: the independent dossiers on the three papers, with their scripts, logs and figures. Each has a `DOSSIER.md` and a `results.json`.
 - `checks/`: my scripts, their logs and result files. `figures/`: the figure.
 - `audit-X1/`, `audit-X2/` and `audit-X3/`: the referee's three audits (`X1.jsonl`, `X2.jsonl`, `X3.jsonl`) and its scripts (`mine/`, `x2/`, `x3/`).
