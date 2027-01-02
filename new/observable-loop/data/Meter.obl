@@ -1,0 +1,12 @@
+model Meter { case [c0,c1,c2,c3,c4,c5] }
+read last = [1,0,1,0,1,0]
+read tens = [1,0,0,1,1,0]
+read hi = [1,0,0,0,0,1]
+read b0 = [0,1,0,1,0,1]
+read b1 = [0,0,1,1,0,0]
+read b2 = [0,0,0,0,1,1]
+refute covers([last],tens)
+refute covers([last,tens],hi)
+prove derive([last,tens,hi],b0)
+prove derive([last,tens,hi],b1)
+prove derive([last,tens,hi],b2)
