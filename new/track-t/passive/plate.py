@@ -41,7 +41,7 @@ odd=data[::2]
 x=[r['n'] for r in odd]
 c.plot(x,x,c='#bdd1d5',lw=1.4)
 for z,l,r in [(True,'Prime',teal),(False,'Composite',steel)]:
-    u=[t for t in odd if (t['prefix']==t['n'])==z]
+    u=[t for t in odd if (t['binary']==t['n'])==z]
     c.scatter([i['n'] for i in u],[i['prefix'] for i in u],s=16,color=r,label=l)
 c.legend(loc='upper left')
 c.set(xlabel='Odd grid size n',ylabel='Last order guaranteed by prefix proof')

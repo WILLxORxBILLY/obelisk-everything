@@ -10,12 +10,14 @@ with sync_playwright() as pw:
     assert 'Rank 89 of 90' in p.inner_text('#rank')
     assert 'exactly 2' in p.inner_text('#binary')
     p.click('[data-n="15"]')
+    assert 'order 14' in p.inner_text('#scope') and 'order 13' in p.inner_text('#scope')
     assert '10 required' in p.inner_text('#contradiction')
     p.select_option('#divisor','5')
     assert '12 required' in p.inner_text('#contradiction')
     p.click('[data-n="31"]')
     assert 'order 31' in p.inner_text('#scope')
     p.click('[data-n="64"]')
+    assert 'order 62' in p.inner_text('#scope')
     assert 'No odd' in p.inner_text('#contradiction')
     for el in ['rings','order','row','arrival']:
         for key in ['Home','End']:

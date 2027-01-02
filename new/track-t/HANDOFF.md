@@ -2,6 +2,8 @@
 
 ## Passive g=0 update
 
+* **New timing bound.** [BINARY](passive/BINARY.md) locates the first binary loss exactly at every size. [RECOVERY](passive/RECOVERY.md) excludes every first-loss relation over the rationals for odd composites. The guaranteed order is n−(n/p−1)/2+1 there, and n−max(2,(b−1)/2) at even sizes ≥4 with odd part b. At the next step a multiple X H_i can hide from the low-order test.
+
 * **Joint frontier.** Use [JOINT](passive/JOINT.md) on the actual r_i=2i+1 grid for every n≥2. The support obstruction and checkerboard argument exclude a joint blind eigenvector directly. Treat this as an all-size hand proof with [component checks](passive/README.md). SheetsDisjoint remains a separate open statement.
 * **Proof and formalization.** Start with (1) and (2) in JOINT. At the final ring K=n−1 there is no 2n outward face. Keep M_K=−t+K z_K. The [Lean components](passive/Passive.lean) include this sign and the cleared wall coefficient. Next formalization targets are the unit-case support contradiction, the matching calculation for the small rate and the alternating convolution bound.
 * **Timing.** [STAIRS](passive/STAIRS.md) proves maximal rank through n on odd prime grids and bounds the order-n survivors by O(n τ(n)) generally. An incomplete stall is impossible. At primes the remaining test is [a two-block residual](passive/LIFT.md). The sufficient leading-minor test fails at 41 and 43. The full residual succeeds there. Do not infer a counterexample or drop the actual higher-order correction.

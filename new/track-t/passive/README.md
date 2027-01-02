@@ -4,7 +4,7 @@
 
 **For the actual Cone3D(n), every n≥2, g fixed at zero, the fine pooled time record determines the entire initial state.** The result concerns the exact mathematical model. It allows coincident sheet eigenvalues. It uses the odd-ring and average-face arithmetic in the original host. No extra readings, exchange changes or resets enter the proof.
 
-**The maximal staircase remains partly open.** We prove it through order n for every odd prime, and through n−(n/p−1)/2 for every odd n with smallest prime factor p. We prove eventual saturation by order O(n τ(n)) for all n, where τ counts divisors. We also reduce the unsolved timing condition to an explicit small residual rank. No actual-grid counterexample was found. Numerical precision still matters, as shown in [the earlier conditioning report](../STABILITY.md).
+**The maximal staircase remains partly open.** We prove it through order n for every odd prime, and through n−(n/p−1)/2+1 for every odd composite n with smallest prime factor p. For every even n≥4 with odd part b the proof reaches n−max(2,(b−1)/2). See [the exact binary threshold](BINARY.md) and [the extra rational rung](RECOVERY.md). We prove eventual saturation by order O(n τ(n)) for all n, where τ counts divisors. We also reduce the unsolved timing condition to an explicit small residual rank. No actual-grid counterexample was found. Numerical precision still matters, as shown in [the earlier conditioning report](../STABILITY.md).
 
 ![Support obstruction, nine-ring rank and arithmetic prefix](passive.png)
 
@@ -28,6 +28,7 @@ Since an incomplete stall is now impossible, the proposed staircase holds exactl
 |---|---|
 | [test_unit.py](test_unit.py) | Actual half-diagonal link corrections and the reflecting recurrence at n=3…13, pairing and scaled power arithmetic |
 | [test_wall.py](test_wall.py) | 187 rational transfer profiles at n=3…13, including exact zero coefficients and restarted profiles. An independent constant-row subtraction reconstructs the data. Both checkerboard choices, every forced stencil and the predicted congruences are checked. The alternating sum bound is tested at even n through 130. |
+| [recovery.py](recovery.py) | Binary first loss on the full host through 22, paired slow tests through 41 and the small polynomial bases. |
 | [residue.py](residue.py) | Direct binary identity and rank comparisons on the pinned hosts at n=3…19. The curves in [stairs.json](stairs.json) evaluate the proved formulas. |
 | [wedge.py](wedge.py), [lift.py](lift.py) | Exact full staircase at all odd primes through 53. The small sufficient test fails at 41 and 43. The actual lifted residual succeeds at both. The direct lift also cross-checks 3 and 7. |
 | [line.py](line.py) | Exact rational last line at n=9 and eight positive preparations. |
@@ -52,6 +53,7 @@ sha256sum --quiet -c SHA256SUMS
 python3 passive/test_unit.py
 python3 passive/test_wall.py
 python3 passive/residue.py
+python3 passive/recovery.py
 python3 passive/wedge.py
 python3 passive/lift.py
 python3 passive/line.py

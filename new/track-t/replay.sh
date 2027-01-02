@@ -24,6 +24,7 @@ lean exchange/Exchange.lean
 python3 passive/test_unit.py "$@"
 python3 passive/test_wall.py "$@"
 python3 passive/residue.py "$@"
+python3 passive/recovery.py "$@"
 python3 passive/wedge.py "$@"
 python3 passive/lift.py "$@"
 python3 passive/line.py "$@"

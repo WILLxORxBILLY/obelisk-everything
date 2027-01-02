@@ -84,7 +84,7 @@ function rank(){
  }
  s+='<path stroke="#94a7ae" stroke-dasharray="4 3" d="M'+X(k)+' 10 V180"/><circle cx="'+X(k)+'" cy="'+Y(lo)+'" r="5" fill="'+green+'"/>';
  $('plot').innerHTML=s;
- $('scope').textContent=n===9?'Exact rational example. At orders 9, 10 and 11 the ranks are 81, 89 and 90.':'Maximal growth proved through order '+prefix+'. Full recovery by order '+stop+'. A gap between the curves indicates an unresolved bound.';
+ $('scope').textContent=n===9?'Exact rational example. At orders 9, 10 and 11 the ranks are 81, 89 and 90.':'Maximal growth proved through order '+prefix+'. Binary independence ends at order '+d.binary+'. Full recovery by order '+stop+'. A gap between the curves indicates an unresolved bound.';
 }
 function bars(){
  const i=+$('row').value,{n,overlaps}=d,m=Math.max(1,...overlaps),w=373/n;

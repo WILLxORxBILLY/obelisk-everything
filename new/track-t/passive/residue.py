@@ -10,8 +10,9 @@ def data(n):
     overlaps=[(math.gcd(2*i+1,n)-1)//2 for i in range(n)]
     d=sum(overlaps)-(b-1)//2
     deficit=d+(K+n//2-1 if n%2==0 else 0)
-    prefix=n//2 if n%2==0 else n-max(overlaps[:n//2])
-    return dict(n=n,odd=b,overlaps=overlaps,d=d,deficit=deficit,prefix=prefix,
+    binary=(1 if n==2 else n-max(2,b//2)) if n%2==0 else n-max(overlaps[:n//2])
+    prefix=binary+int(n%2 and binary<n)
+    return dict(n=n,odd=b,overlaps=overlaps,d=d,binary=binary,deficit=deficit,prefix=prefix,
                 latest=min(n+n+deficit,n*n-(n//2)*(n-2)),N=n*(n+1))
 def test(n):
     h=H.Cone3D(n);A,R=exact(h)
@@ -42,7 +43,7 @@ def test(n):
                 if i not in piv:
                     piv[i]=z;break
                 z^=piv[i]
-        if k+1<=f['prefix']:assert len(piv)==(k+1)*(n-1)
+        if k+1<=(f['binary'] if n%2 else n//2):assert len(piv)==(k+1)*(n-1)
         def step(z):
             h=0
             while z:
