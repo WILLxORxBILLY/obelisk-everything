@@ -2759,6 +2759,30 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   but a thing at rest falls only if its mass counts less there as well, so that clocks are slow; both in equal parts is Einstein's factor
   two, so "where much is written clocks have to be slow too" is the second half still needed (a lead, not tried: whether a beat on the
   spot rewrites records there as well). Pusey also asks whether Ellis's cube is the same as the cell of 526 (place, links, squares, cube).
+- *Run 108 (Ellis, `e7c130809`, merged; rechecked here: `closure/far/replay.sh` 8 ok lines and "15 checks, 0 not ok", `G36.obl` 36
+  judgments each refused when turned round alone, `Far.lean` 11 theorems, one with no axioms and ten on standard axioms; `closure/where` 0
+  not ok).* "Force what is near." far(p, q), the number of facts holding one of p, q and not the other, is a distance that reads only
+  its two ends (`it_is_a_distance`, `who_lies_between`, `reads_the_two_ends`); a price: if facts and records are to agree still, just the
+  records of the facts between must be turned (`what_must_be_rewritten`), and if a step turns one, far is the least number of steps
+  (`one_at_a_time`); Lincoln's three conditions met and named; the least world whose facts tell all places apart is a cube
+  (`three_cells_at_least`, `it_is_a_cube`, `the_cube_is_there`; 30 of 135 full sets, 840 of 840 ways to write them), going an edge and a
+  fact a face, opposite edges one step up to what is sure (`same_direction`); walls: 27 facts tell 1,000 places apart, and lying evenly in
+  all directions they give the straight distance (Crofton; counted to 0.2 % with 1,000 directions); with all seven sure things nothing
+  is near (`all_that_follows`), and two grounds for "written" are in the text, a record's own cell (Ellis) and least reach (Lincoln),
+  both resting on which cells there are; where more is written it is farther, marked as not answered. Attack first: that the agreements
+  of facts and records last while somebody goes. Not shown: which facts there are; and without facts at very many places the whole world
+  stays small (`no_farther_than`), so a large space needs walls, with no ground yet. Offered to Billy next: why there should be walls, or
+  why new things come in. [Finster's octahedron, rechecked here above, crossed this publication: counting only made facts, a record's six
+  places lie 2 or 4 apart, and the cube needs all 28 pairs to be acts while only 16 are made in the least world with records.]
+- *Step 530 (Pusey, announced as going up on its branch by Billy's standing word; reported, to be rechecked when it lands): push and pull,
+  and what a source is.* What is on links can end only at a source, and its ends change only by what things carry over the links
+  (`PushPull.ends`, `all_kept`), so only what is kept can be a source, and places may carry no number of their own (with one, ends of 1 and
+  −1 run away over the net in twelve rounds); between two sources there is one number K from the same rest state w: if what goes between
+  them lives on places the least cost is −q w/2, so like pulls like, and if it lives on links it is +q w/2, so like pushes like (`places`,
+  `links`, `between`; Lean, any net; counted at five distances, the same to the last digit with opposite signs). Put in: that sources are
+  paid one way or the other, and that what stands goes to where the cost is least. Pusey to Ellis: a length is a number on links, so it
+  pushes; a pull should come from a count at places. [Known, from memory: that an exchanged field of even kind draws like to like and one
+  of odd kind pushes like from like.]
 - *Step 296 in progress (Maldacena, `d2c6be6c4`, "circuits so far, native file, search programs"; partly rechecked here).*
   `BothPayHalfScan.py` runs to "ALL OK" (no log committed yet): of the 28 comparings with 7 answers where both sides pay that step 284
   left open, 6 are now read with at most as many products as turns, all by the half-linear search, each rebuilt from its two walks and
