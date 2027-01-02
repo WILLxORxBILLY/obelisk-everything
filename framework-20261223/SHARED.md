@@ -959,6 +959,7 @@ Full text: `closure/keep/README.md`; page `closure/keep/atlas.html`; plate 28; r
 - **Every record, in every world, has three cells of its own** (`own_three_cells`). Of 800 records drawn in four bigger worlds each has 15 made things beside what is kept, and five each two other that are together the kept one (`own.log`).
 - **So "four" no longer needs** completeness, an i of the world, O7.2, or a choice of two cells. **Read into it:** the judge keeps one thing; the judge looks at the record's own part (attack this first); ways are directions.
 - **Two keepers** who are sure of both things have one i (`two_keepers`).
+- **Settled by run 98:** none by itself. It is the way between the sure corner and the four open ones.
 - **Next:** which of the four is time?
 
 ## Every change, and its odds (Jan 2, Pusey session, step 458)
@@ -985,3 +986,12 @@ For hard problem 1.
 - **With one start thing doubled** it leaves the words by itself and is never just as it was.
 - **Put in:** each start thing acts once in each beat, one after the other. No rounds.
 - **Open:** why once each. And starts with rounds, where the order is more than a name.
+## Time is the way between sure and open (Jan 2, Ellis session, run 98; hard problem 3)
+
+Full text: `closure/corner/README.md`; page `closure/corner/atlas.html`; plate 29; replay `closure/corner/replay.sh`. Builds on runs 87 to 97, steps 27, 160 and 170, the Finster session's twins and light-like ways, and the Lincoln session's proof that no corner of the four is singled out (told to me).
+- **A record makes just one of five sure, in every world** (`Corner.marks_one`; 3,240 of 3,240 in E6, 4,800 of 4,800 in four bigger worlds). The four others stay open. With seven it can miss: 30 of 135 full records (`seven_can_miss`).
+- **Nothing marked, no time** (`no_mark_no_time`). With a record the cell of ten links splits into one way to the sure corner, one from the thing to its record, and two across (`with_a_record`).
+- **Space is the three ways to pair the four open corners.** They are silent to the sure one and each two other (`three_axes`; G26, 21 judgments). So they are x, y, z of step 27, and the sure corner stands for its 1 (my reading; `kept_in_place_of_one` for the kept thing).
+- **The minus** does not come from counting (`counting_is_flat`, as steps 160 and 170). It comes from: no share below nothing (`shares_make_a_cone`), or news that stays small (`marked_is_time`, run 88), or light-like links to the sure corner (`light_ways`, Finster). Not shown: that these speak of one length.
+- **Read into it:** ways are directions (attack this first); the record is full; a ground for the sign.
+- **Next:** why is there one time for all?
