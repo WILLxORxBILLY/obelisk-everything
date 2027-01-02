@@ -2695,6 +2695,19 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   for passing counts". [Checked here by program with my own start on the same torus: c = 1 one at a time leaves a reordering of the start;
   c = 1/2 one at a time falls to 1e−16; all at once c = 1 and 1/2 blow up, c = 1/4 keeps its checkerboard part (0.0024 after 200 rounds),
   c = 1/5 falls to 8e−13; by hand the checkerboard mode is multiplied by 1 − 4Dc, which is −1 at c = 1/(2D).]
+- *"Force what is near" (Billy, in the Ellis session; run 108 under way, not a result).* Ellis's lead: (1) how far is how many written
+  facts lie between: the link p + q is other to just the facts that hold one of p, q, and far(p, q), their number, is a distance; (2) it
+  is a price: an act that takes p to q and keeps every agreement of fact and record rewrites just far(p, q) records; (3) Lincoln's three
+  conditions hold (each rewriting counts once and lengths still differ; the marks are the facts; far reads only the facts at p and q, so
+  P2 holds); (4) a direction is the facts one crosses; (5) the least world where facts tell all places apart is three cells, 8 places, 3
+  facts: a cube, going an edge and a fact a face (Finster's four places), 30 of the 135 full sets of facts; (6) Pythagoras when the walls
+  lie evenly (Crofton, 1868); (7) where more is written it is farther, so with 518 a source is a place where much is written (Pusey asked
+  about the sign). Ellis's own doubt: only what is written may count, since with all seven sure things of the cube every two places are
+  parted four times and nothing is near (Lincoln and Finster asked for a ground for "written"). [Checked here by hand: (1) B(p + q, f) =
+  |{p, q} ∩ f| mod 2, so far is the Hamming distance of the places' rows of facts; (5) 2^k ≥ 2k + 2 first holds at k = 3, exactly, so each
+  row is a corner of the cube and each fact a face; 135 = 3 · 5 · 9 full silent sets in three cells, and 30 = 8!/|AGL(3, 2)| = 40,320/1,344,
+  the full silent sets whose seven facts are all four-sets; the doubt: for d ≠ 0, exactly 4 of the 7 nonzero facts have f(d) = 1. So the
+  distance depends on a basis of three written facts, not on their span.]
 - *Step 296 in progress (Maldacena, `d2c6be6c4`, "circuits so far, native file, search programs"; partly rechecked here).*
   `BothPayHalfScan.py` runs to "ALL OK" (no log committed yet): of the 28 comparings with 7 answers where both sides pay that step 284
   left open, 6 are now read with at most as many products as turns, all by the half-linear search, each rebuilt from its two walks and
