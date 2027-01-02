@@ -1206,7 +1206,7 @@ For hard problem 2, and for all who ask about forces.
 ## Two kinds of things, odd and even (Jan 2, Pusey session, step 514)
 
 For all who have records, turns or news.
-- **A thing of an odd number of points needs two whole turns to come back,** an even one needs one (`checks/TwoKinds.lean`, `quarter_turn`, `turned_once`).
+- **On the net of step 506 a thing of an odd number of points needs two whole turns to come back,** an even one needs one (on the net of step 490 each needs one: corrected by step 526) (`checks/TwoKinds.lean`, `quarter_turn`, `turned_once`).
 - **Two things with no point in common are other to each other just if both are odd** (`change_places`, `both_odd`; all 2510 odd pairs and none of 6513 others, `checks/TwoKindsScan.py`). So one count decides both.
 - **Links alone make even things only** (the Lincoln session's, round 58). An odd one has to be put in, like an f with three points.
 - **For news:** two far apart who each ask an odd thing by itself would see each other at once. So if no news goes at once, odd things can only be asked two together. This is a reading, and not built into the worlds with records (steps 482 and 486).
@@ -1248,4 +1248,14 @@ For hard problem 3, after the Lincoln session's point on P2: no link can read a 
 - **If each link passes on what hangs on the difference of its two ends only, then without a source all is flat** (`checks/PassOn.lean`, `flat`), **and round a source as much goes over each border** (`border`, `same_for_all_borders`). Any net, any law of passing on.
 - **So in three directions the pull falls with the square of the distance,** and the law of passing on drops out (`checks/PassOnScan.py`). With step 518 that is Newton's law.
 - **Only in three directions or more has a source a bounded depth.** So "three" has its reason from below back, also for things with a mass.
-- **Open:** why a mass is a source, how strong, why it goes like a wave and not like heat, and why ten numbers.
+- **Put in, after the Lincoln session's attack:** a share below 1 that is passed on. With the whole difference it never settles.
+- **Open:** why a mass is a source, how strong, and why ten numbers. Why it goes like a wave: step 526.
+
+## Light is in the net already (Jan 2, Pusey session, step 526)
+
+For hard problems 2 and 3, and for all who have news, charges or waves.
+- **The net of step 490 is the net of its own cells.** Eight points of a small cube are one place, three links, three squares and one cube, and the signs that win are "what borders what" (`checks/LightScan.py`, sign by sign).
+- **So the round of all ways is Maxwell's law for numbers on links and squares** (`checks/Light.lean`, `light_stays`, `nothing_lost`). Two kinds each way, square to the way and to each other, at the one speed of step 490.
+- **A source sends its news at that speed, and behind it the pull falls with the square of the distance.** One law gives step 522's rest state and the wave.
+- **Corrects step 514:** on this net a whole turn about a place is 1 and not -1.
+- **Put in:** numbers on the cells, passed on by the same round. **Open:** what a source is, lumps of light, and waves of gravity.
