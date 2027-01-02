@@ -19,4 +19,4 @@ The archived Rust engine finds two cases with the same record and different answ
 
 For the [109-return experiment](canonical/registry/THEOREMS.md#u26), run `python3 -I canonical/tools/temporal_probes.py`.
 
-Find Core XC and earlier concordance results in the [claim registry](canonical/registry/THEOREMS.md). For a guided lookup by claim or research branch, see [Explore the registry](canonical/EXPLORE.md). The [audit](canonical/AUDIT.md) records the latest reviewed sources and remaining gaps.
+Find Core XC, the [J8 orbit check](canonical/registry/THEOREMS.md#u31) and earlier concordance results in the [claim registry](canonical/registry/THEOREMS.md). For a guided lookup by claim or research branch, see [Explore the registry](canonical/EXPLORE.md). The [audit](canonical/AUDIT.md) records the latest reviewed sources and remaining gaps.

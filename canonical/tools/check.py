@@ -115,7 +115,7 @@ report = pins['anchors']['C90']
 orbit = (ROOT/'canonical/concordance/core90-charged-orbits.py').read_bytes()
 if git('cat-file','blob',report['blob']).split(b'```python\n')[1].split(b'```')[0] != orbit + b'\n':
     raise SystemExit('C90 embedded program differs')
-print('PASS all 40 handoff files, 75 subsequent Core research files through XC and V7 receipts')
+print('PASS all 40 handoff files, 76 subsequent Core research files through the XC supplement and V7 receipts')
 
 if (PINS/'advances.json').is_file():
     delta=json.loads((PINS/'advance-native.json').read_bytes())

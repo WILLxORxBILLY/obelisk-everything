@@ -359,3 +359,7 @@ work=$(mktemp -d)
 git show 14fba842f7d5a2922c1644311ed7e6a6043e4104:new/forced-test/Enact.lean > "$work/Enact.lean"
 lean "$work/Enact.lean"
 ```
+
+### J8 block comparison
+
+Run `python3 -I canonical/tools/charged_blocks.py`. It uses the original eight masks, odd axis squares and union of positive-turn endpoints. It checks complete orbit sizes grouped by reading for the empty record, both quaternionic blocks, the native triad and a single held axis. For the last case the zero reading has two fixed grades and two orbits of size 63. The other reading has one orbit each of sizes 56 and 72. For both quaternionic blocks the test also removes the charge constraint and verifies the merger from (1,5,10) to (1,15) separately on every reading.

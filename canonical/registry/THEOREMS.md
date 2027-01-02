@@ -5601,3 +5601,13 @@ Same closed two-write problem, 26 message levels and normalized vectorized sende
 The reported absolute purity difference exceeds 27/5000. This obstructs slot symmetry at that size. It does not establish existence or a global lower bound of 27.
 
 Depends on [M36](#m36), [M51](#m51).
+
+## U31
+
+**J8-charged-record** · finite-acquisition · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/606f710b85bbfc604ff14ae5e1dfc0f526326c0e/new/joint-acquisition-frontier/core-concordance-v1/CORE-XC-J8-CROSS-LANE-SUPPLEMENT.md) · J8 table and tools/charged_blocks.py
+
+Original J8 table with all eight square signs odd. Hold each indicated span pointwise, allowing only charged orthogonal actors.
+
+Holding either quaternionic four-space gives 48 orbits. Each of the sixteen readings has three parts of size 1, 5 and 10. With unrestricted actors the last two were one orbit. The invariant probability simplex has dimension 47 when zero is included.
+
+Depends on [U21](#u21), [U25](#u25), [C90](#c90), [U29](#u29), [U30](#u30).
