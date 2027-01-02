@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+set -euo pipefail
+here=$(cd "$(dirname "$0")" && pwd)
+work=$(cd "${WORKDIR:-${TMPDIR:-/tmp}}" && pwd)
+cd "${MATHLIB:?set MATHLIB to prepared Mathlib checkout}"
+test "$(git rev-parse HEAD)" = fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+test "$(cat lean-toolchain)" = leanprover/lean4:v4.36.0
+git rev-parse HEAD
+lean --version
+b=$(mktemp -d "$work/event53.XXXXXXXX")
+trap 'rm -rf -- "$b"' EXIT
+export LEAN_PATH="$b:$(lake env printenv LEAN_PATH)"
+cd "$b"
+cp "$here"/*.lean .
+for f in Binding Service; do
+    sha256sum "$f.lean"
+    echo "lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o $f.olean $f.lean"
+    lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o "$f.olean" "$f.lean" >"$f.log" || { cat "$f.log"; exit 1; }
+    if grep -q 'sorryAx\|Lean.ofReduceBool\|Lean.trustCompiler' "$f.log";then echo 'Unexpected axiom';exit 1;fi
+    count=$(grep -c '^theorem ' "$f.lean")
+    test "$count" = "$(grep -c '^#print axioms ' "$f.lean")"
+    test "$count" = "$(grep -c "^'" "$f.log")"
+    cat "$f.log"
+    echo "$count theorems in $f"
+done
+echo 'exit 0'

@@ -1,0 +1,27 @@
+model Latch {
+ port [p0,p1,p2,p3,p4,p5,p6,p7]
+ compare = [[0,1,1,0,1,0,0,0],[1,0,0,1,0,1,0,0],[1,0,0,1,0,0,1,0],[0,1,1,0,0,0,0,1],[1,0,0,0,0,1,1,0],[0,1,0,0,1,0,0,1],[0,0,1,0,1,0,0,1],[0,0,0,1,0,1,1,0]]
+}
+g = produce(p0,p1)
+case x = [p1,g]
+case y = [turn(p0,p1),turn(p0,g)]
+read hit = compare(p0,x)
+read old = compare(p1,x)
+read after = compare(p1,y)
+read held = compare(p0,y)
+read ok = change(hit,other(hit,old))
+read undone = change(held,other(held,after))
+read both = change(ok,undone)
+read ghost = [0,0]
+read truth = [1,0]
+prove force(hit,1,ok,"free")
+refute covers(hit,ok)
+prove force(hit,1,other(ok,truth),0)
+prove force(hit,1,both,0)
+prove force(hit,1,other(hit,held),0)
+prove force(hit,1,other(old,after),1)
+prove derive([old,hit],ok)
+refute covers(ghost,ok)
+prove reuse(x,old,[turn(p0)])
+prove compile(x,old,[turn(p0)],2)
+prove compile(x,hit,[turn(p0)],1)
