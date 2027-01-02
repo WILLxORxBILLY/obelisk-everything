@@ -2,14 +2,15 @@
 
 ## What is forced
 
-**Slice lemma.** There is no complex isometry from $m\times16$ into $r\times q$ with constant retained marginal on the real product sphere in any of the following ambient boxes. Here $m$ is an input dimension and $r$ is the dimension on the retained side.
+**Slice lemma.** There is no complex isometry from $m\times n_0$ into $r\times q$ with constant retained marginal on the real product sphere in any of the following ambient boxes. Here $m$ is an input dimension and $r$ is the dimension on the retained side.
 
-| $m$ | $r$ | $q$ | copies | positive terms |
+| $m\times n_0$ | $r$ | $q$ | copies | positive terms |
 |---:|---:|---:|---:|---:|
-|6|8|12|3|20|
-|7|8|14|3|34|
-|8|12|16|4|663|
-|8|12|17|4|326|
+|6 × 16|8|12|3|20|
+|7 × 16|8|14|3|34|
+|8 × 8|8|8|3|34|
+|8 × 16|12|16|4|663|
+|8 × 16|12|17|4|326|
 
 Padding downwards is harmless. No spectrum, sharp reading, gate list, circuit shape or output symmetry enters this lemma.
 
@@ -19,9 +20,9 @@ We adapt the diagram method of [35.2](../report-35/02-certificate.md) and [36.2]
 
 ## Minimum repair and proof
 
-Normalize the vectorized isometry to a unit vector $x$ by dividing by $\sqrt{16m}$. Set $\rho=xx^*$ and $S_C=(1+\Gamma_C)/2$, with $\Gamma$ matrix transposition on the indicated leg. The two identities are
+Normalize the vectorized isometry to a unit vector $x$ by dividing by $\sqrt{m n_0}$. Set $\rho=xx^*$ and $S_C=(1+\Gamma_C)/2$, with $\Gamma$ matrix transposition on the indicated leg. The two identities are
 $$
- \rho_{AB}=I/(16m),\qquad S_A S_B\rho_{ABE}=(I/(16m))\otimes\rho_E.
+ \rho_{AB}=I/(m n_0),\qquad S_A S_B\rho_{ABE}=(I/(m n_0))\otimes\rho_E.
 $$
 Indeed real rank-one projectors span the real symmetric matrices. Polarization on both slots gives the second identity, without mixed-state assumptions on admissible commands.
 
@@ -36,13 +37,13 @@ $$
 $$
 [The three-copy audit](audit.py) and [the four-copy audit](algebra.py) check the products and adjoints by actual stacking. Positivity follows by direct positive diagonal or diagonal plus all ones, or exact leading minors. In particular $F^s_{ij}=(F^s_{1i})^*F^s_{1j}/G^s_{11}$. Take an ordered tensor product of four such families and evaluate on the indicated state. Its real part $M(z)$ is positive on all real vectors. Every supplied term $u^t M(z)u$ is therefore nonnegative. There is no need to assume that these tests span all possible obstructions.
 
-**Contradictions.** For $m=6,7$, [thin.py](thin.py) expands the integer vectors from [certificates](certificates) and solves for rational weights. It checks the full identity
+**Contradictions.** For the three-copy cases, [thin.py](thin.py) expands the integer vectors from [certificates](certificates) and solves for rational weights. It checks the full identity
 $$
  \textstyle\sum_j w_j u_j^t M_j(z)u_j+\lambda Rz=-z_{\rm unit},\qquad w_j>0 .
 $$
 The weights and the selected independent rows are in [thin.json](data/thin.json).
 
-For $m=8$, [exclude.py](exclude.py) reconstructs the integer row $c_*$ of the sum of the supplied terms. [transport.py](transport.py) checks **every entry** in
+For the four-copy cases, [exclude.py](exclude.py) reconstructs the integer row $c_*$ of the sum of the supplied terms. [transport.py](transport.py) checks **every entry** in
 $$
  c_*=b e_{\rm unit}+v+\lambda R,\qquad \Delta=-b-\|v\|_1>0 .
 $$

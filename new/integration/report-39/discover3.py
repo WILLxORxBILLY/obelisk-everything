@@ -6,6 +6,7 @@ import sympy as sy
 from pathlib import Path
 three.width=int(sys.argv[1])
 q=2*three.width
+if three.width==8:q=8;three.other=8
 r=8
 mode='cut'
 dest=Path('certificates/slice-%s.json'%three.width)

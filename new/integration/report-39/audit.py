@@ -48,6 +48,6 @@ def verify_local(d,real,bar):
             assert not (tensor[i,j]-want).any()
 if __name__=='__main__':
     for b in (False,True):
-        for d in (6,7,16):verify_local(d,True,b)
+        for d in (6,7,8,16):verify_local(d,True,b)
         for d in (8,12,14):verify_local(d,False,b)
-    print('PASS · 12 local product tables, adjoints and spans verified')
+    print('PASS · 14 local product tables, adjoints and spans verified')

@@ -55,7 +55,7 @@ def equations(fixed=0):
         for i in range(3):
             j=i+3
             ca,aa=con(a,i,j);cb,bb=con(b,i,j)
-            w=width**(1-ca)*16**(1-cb)
+            w=width**(1-ca)*other**(1-cb)
             row=np.zeros(187,dtype=np.int64)
             if (i,j)in e:
                 row[idx[a,b,e,I]]+=w
@@ -73,7 +73,7 @@ def equations(fixed=0):
                 row[idx[aa,bb,ee,I]]-=1
                 if row.any():rr.add(tuple(row))
     return np.array(sorted(rr))
-width=8
+width=8;other=16
 
 @lru_cache(None)
 def mats(d,real,bar):
@@ -111,7 +111,7 @@ def mats(d,real,bar):
     return out
 
 def factors(q,r,bar):
-    return [mats(d,i<2,bar)for i,d in enumerate((width,16,r,q))]
+    return [mats(d,i<2,bar)for i,d in enumerate((width,other,r,q))]
 
 def cut(q,r,name,v):
     # Sum the ordered tensor products against vv^t. Python arbitrary integers.

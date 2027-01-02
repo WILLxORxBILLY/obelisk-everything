@@ -1,0 +1,23 @@
+model Local { case 16 }
+read xa = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read xb = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read xc = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read xd = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read goal = [0,0,0,1,0,0,0,1,0,0,0,1,1,1,1,0]
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read zero = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+refute covers([zero],goal)
+refute force(zero,0,goal,0)
+refute force(zero,0,goal,1)
+refute covers([xa,xb,xc],goal)
+refute covers([xa,xb,xd],goal)
+refute covers([xa,xc,xd],goal)
+refute covers([xb,xc,xd],goal)
+refute derive([xa,xb,xc],goal)
+prove derive([xa,xb,xc,xd],goal)
+read u = change(xa,xb)
+read v = change(xc,xd)
+read joint = other(u,v)
+read mismatch = other(goal,joint)
+prove covers([joint],goal)
+prove force(one,1,mismatch,0)

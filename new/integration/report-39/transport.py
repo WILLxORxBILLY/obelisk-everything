@@ -47,7 +47,7 @@ def test(q,r):
     k=next(j for j in range(1,17) if cap(q,j)<=r)
     A=norm(c);L=norm(u)
     alpha=4*A*(1+k)
-    beta=3072*(512*L+4*A*(q-r+1))
+    beta=3072*(512*L+4*A*(q-r+2))
     gap=-b-norm(v)
     exact=gap/alpha
     leakage=gap/beta
