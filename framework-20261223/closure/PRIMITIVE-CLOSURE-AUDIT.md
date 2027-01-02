@@ -2717,6 +2717,22 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   (makings, P1, run 92); count the facts of least reach (a meaning). In the cube that picks one fact per cell." [Checked here by hand:
   28 = 168/3!, log₂ 28 = 4.81; the reach counts hold against the nine things of the three cells, so least reach rests on the cells' own
   ways, which the chain fixes from the start and the disclosures (`CellsForced`).]
+- *Step 526 (Pusey, `68bfa7337`; rechecked here: `Light.lean` (5 theorems) compiles on Mathlib v4.15.0 with axioms as logged and no
+  `sorryAx`; `LightScan.py` reruns to its log; no `.obl`), light is in the net already.* Billy, Jan 2: "Yes fucking obviously" (to: push
+  step 522 and go on). From Lincoln's attack on 522 (a link that passes on the whole difference only swaps its ends, so nothing settles;
+  what loses nothing is a turn, which the round of all ways is): read the eight points of a small cube of 490's net as one place, three
+  links, three squares and one cube, and the table with the winning signs is "what borders what" (counted on a box of 27 places, 54
+  links, 36 squares, 8 cubes: no sign different), with "a border has no border" as 490's "the slant goes out"; then light stays light
+  (`light_stays`): with nothing on places and cubes and no ends to what is on links and squares, links change by what goes round on the
+  squares and squares by what goes round on the links, Maxwell's law without charges, with nothing lost (`nothing_lost`) and no heat
+  (`no_heat`); for long waves the two parts stand square to the way and to each other, one size, at 490's speed; a place switched on sends
+  its news at that speed, and behind the news the pull falls with the square of the distance (1.02, 1.02, 1.06 of the inverse-square at
+  11, 15, 21 points after fifteen rounds), so one law gives the wave and the rest behind it, 522's law being what it leaves; one speed for
+  light and for things without a mass. A correction of 514 in the same step: on 490's net four quarter turns about a place are 1, not −1,
+  so "an odd thing needs two whole turns" holds on 506's net and not on every net. Put in: numbers on places, links, squares and cubes,
+  passed on by the same round, and 490's net. Not said: what gives out; gravity's waves of ten numbers; which charges push; lumps of light;
+  how light acts on things. Known and named there, from memory: P. Becher and H. Joos, Z. Phys. C 15, 343 (1982), for the points of such
+  nets as cells with forms; K. S. Yee (1966) for Maxwell's law on links and squares.
 - *Step 296 in progress (Maldacena, `d2c6be6c4`, "circuits so far, native file, search programs"; partly rechecked here).*
   `BothPayHalfScan.py` runs to "ALL OK" (no log committed yet): of the 28 comparings with 7 answers where both sides pay that step 284
   left open, 6 are now read with at most as many products as turns, all by the half-linear search, each rebuilt from its two walks and
