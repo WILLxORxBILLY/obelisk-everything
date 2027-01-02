@@ -144,6 +144,18 @@ python3 check_budget.py > budget-check.json
 cmp budget-check.json "$here/budget-check.json"
 lean Shared.lean > shared-lean.txt
 cmp shared-lean.txt "$here/shared-lean.txt"
+python3 late_native.py
+diff -qr late-native "$here/late-native"
+python3 atlas.py > atlas-check.json
+cmp atlas-check.json "$here/atlas-check.json"
+python3 check_late.py > late-check.json
+cmp late-check.json "$here/late-check.json"
+python3 late_budget.py > late-budget.json
+cmp late-budget.json "$here/late-budget.json"
+python3 late_pair.py > late-pair.json
+cmp late-pair.json "$here/late-pair.json"
+lean Late.lean > late-lean.txt
+cmp late-lean.txt "$here/late-lean.txt"
 if [ "${VISUALS:-0}" = 1 ]; then
     python3 visuals.py
     cmp explorer.html "$here/explorer.html"
@@ -204,5 +216,9 @@ if [ "${VISUALS:-0}" = 1 ]; then
     cmp shared.svg "$here/shared.svg"
     cmp sweep.svg "$here/sweep.svg"
     python3 shared_ui.py
+    python3 late_view.py
+    cmp late.html "$here/late.html"
+    cmp late.svg "$here/late.svg"
+    python3 late_ui.py
 fi
 echo PASS

@@ -8,6 +8,12 @@ The public Blueprint instance adds a separate test. The live delta task needs **
 
 ![Four views of the six-prime panel](plate.png)
 
+## Shared sweeps and late selection
+
+[Proof](LATE.md) · [Calculator](late.html) · [Plate](late.svg) · [Evidence](LATE-SOURCES.md)
+
+At rank 2k+1 the full additional 2k turns can be forced with **8.5k+(13+5√2)√k+O(log²(k+1))** scheduled observations. The narrow load is installed during the preceding sweep. The working rows are selected afterward from a larger pool. The coefficient is sharp for the dimension accounting of §8. The unrestricted minimum remains between 3k+1 and the new schedule. Public table construction can take exponential time.
+
 ## Deterministic synthesis continuation
 
 [Search obstruction and two-turn proof](SYNTHESIS.md) · [Interactive routing lab](routes.html) · [Evidence ledger](SYNTHESIS-SOURCES.md) · [Plate](routing.svg)
@@ -129,4 +135,4 @@ The JSON format uses bit 0 for the first prime, integer row masks, and explicit 
 
 ## Checks and scope
 
-All main commands in the fresh replay exited zero on the recorded versions. Eighty-four .obl files carry 10,321 judgments including deliberate refutations. One flipped claim per file is required to fail. The provisional failed discoveries supply the required repair collisions. Lean checks 120 components independently, see lean.txt, synthesis-lean.txt, carry-lean.txt, zero-lean.txt, order-lean.txt, pattern-lean.txt, scale-lean.txt, dimension-lean.txt, penalty-lean.txt, temporal-lean.txt, flags-lean.txt, interleave-lean.txt, grid-lean.txt, reach-lean.txt and shared-lean.txt. The verifier uses independent prime sieving and local tests, not an independent proof of the local-global theorem. The run includes no physical measurements, Diophantine search, or universal speed comparison.
+All main commands in the fresh replay exited zero on the recorded versions. Eighty-eight .obl files carry 11,485 judgments including deliberate refutations. One flipped claim per file is required to fail. The provisional failed discoveries supply the required repair collisions. Lean checks 132 components independently, see lean.txt, synthesis-lean.txt, carry-lean.txt, zero-lean.txt, order-lean.txt, pattern-lean.txt, scale-lean.txt, dimension-lean.txt, penalty-lean.txt, temporal-lean.txt, flags-lean.txt, interleave-lean.txt, grid-lean.txt, reach-lean.txt, shared-lean.txt and late-lean.txt. The verifier uses independent prime sieving and local tests, not an independent proof of the local-global theorem. The run includes no physical measurements, Diophantine search, or universal speed comparison.
