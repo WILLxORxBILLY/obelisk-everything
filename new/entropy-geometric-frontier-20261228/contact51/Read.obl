@@ -1,0 +1,26 @@
+model Read {
+ port [p0,p1,p2,p3,p4,p5,p6,p7]
+ compare = [[0,1,1,0,1,0,0,0],[1,0,0,1,0,1,0,0],[1,0,0,1,0,0,1,0],[0,1,1,0,0,0,0,1],[1,0,0,0,0,1,1,0],[0,1,0,0,1,0,0,1],[0,0,1,0,1,0,0,1],[0,0,0,1,0,1,1,0]]
+}
+g1 = p0
+g2 = p1
+g4 = p2
+g8 = p3
+g16 = p4
+g32 = p5
+g64 = p6
+g128 = p7
+g3 = produce(g1,g2)
+case donor = [g1,g2,g3]
+read code = [0,1,1]
+read same = [0,0,0]
+read a = compare(g1,donor)
+read b = compare(g2,donor)
+prove force(same,0,code,"free")
+refute covers(same,code)
+prove force(a,1,code,1)
+prove force(a,0,code,0)
+prove derive([a],code)
+prove reuse(donor,a,[turn(g1)])
+refute reuse(donor,a,[turn(g2)])
+prove reuse(donor,[a,b],[turn(g1),turn(g2)])

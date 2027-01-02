@@ -35,4 +35,19 @@ lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o C
 'Closure51.menuIff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Closure51.exactIff' depends on axioms: [propext, Classical.choice, Quot.sound]
 5 theorems in Closure
+9b049f4b0458ce40c066a8e3cec544747bafec538bc0ead07ab45bd1ce6b7682  Monitor.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Monitor.olean Monitor.lean
+'Monitor51.preDistinct' depends on axioms: [propext, Quot.sound]
+'Monitor51.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monitor51.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monitor51.advance' depends on axioms: [propext, Quot.sound]
+'Monitor51.retreat' depends on axioms: [propext, Quot.sound]
+'Monitor51.residue' depends on axioms: [propext, Quot.sound]
+'Monitor51.upper' depends on axioms: [propext, Quot.sound]
+'Monitor51.clear' depends on axioms: [propext, Quot.sound]
+'Monitor51.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monitor51.interleave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monitor51.interlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monitor51.streamClear' depends on axioms: [propext, Classical.choice, Quot.sound]
+12 theorems in Monitor
 exit 0

@@ -12,7 +12,7 @@ trap 'rm -rf -- "$b"' EXIT
 export LEAN_PATH="$b:$(lake env printenv LEAN_PATH)"
 cd "$b"
 cp "$here"/*.lean .
-for f in Continuity Rate Closure; do
+for f in Continuity Rate Closure Monitor; do
     sha256sum "$f.lean"
     echo "lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o $f.olean $f.lean"
     lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o "$f.olean" "$f.lean" >"$f.log" || { cat "$f.log"; exit 1; }

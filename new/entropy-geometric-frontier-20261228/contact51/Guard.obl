@@ -1,0 +1,29 @@
+model Guard {
+ port [p0,p1,p2,p3,p4,p5,p6,p7]
+ compare = [[0,1,1,0,1,0,0,0],[1,0,0,1,0,1,0,0],[1,0,0,1,0,0,1,0],[0,1,1,0,0,0,0,1],[1,0,0,0,0,1,1,0],[0,1,0,0,1,0,0,1],[0,0,1,0,1,0,0,1],[0,0,0,1,0,1,1,0]]
+}
+g1 = p0
+g2 = p1
+g4 = p2
+g8 = p3
+g16 = p4
+g32 = p5
+g64 = p6
+g128 = p7
+g3 = produce(g1,g2)
+read b = [0,0,0,0,1,1,1,1]
+read c = [0,0,1,1,0,0,1,1]
+read d = [0,1,0,1,0,1,0,1]
+read trap = [0,0,0,0,0,0,1,0]
+read pair = change(b,c)
+read veto = other(pair,change(pair,d))
+read zero = other(b,b)
+prove force(zero,0,other(veto,trap),0)
+prove force(pair,1,trap,"free")
+prove force(pair,0,trap,0)
+refute covers(zero,trap)
+refute derive([b,c],trap)
+refute derive([b,d],trap)
+refute derive([c,d],trap)
+prove derive([b,c,d],trap)
+prove perp([b,c,d])
