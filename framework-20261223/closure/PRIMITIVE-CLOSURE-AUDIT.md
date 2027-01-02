@@ -2053,5 +2053,11 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   covers both kinds of ring; an open ring sign settles by itself (9 against 5 a round on a square, 0.997 after 10 rounds), though the
   motion is no turn while it settles; records: none in a links world, and ring, turn and record together first at 7 things (21 of 853
   linked starts). Put in: each pair of others counts both orders, whatever the others do. Known (from memory): Kitaev 2006; Lieb 1994.
+- *Lincoln on Finster's item 2 (counted over all 720 turns of the two-cell place; not audited):* Lincoln withdraws "rings forced even
+  under the full record"; at the level of meanings item 2 is not put in: exactly 8 turns of meanings swap h and r and fix h + r (the
+  same 8 as Finster's shuffles), and the direction "r is a record of h" is a fact of makings, which the law does not read (P1) and no
+  reader reads (run 92); it fails only if, in a bigger world, h and r differ in meaning relative to the keeper's kept thing. Lincoln's
+  wording: "(2) thing and record are exchanged by a turn of meanings; the making direction is not read (P1, run 92); this holds in
+  the two-cell place (8 turns) and must be checked against what else the law keeps".
 - *The repository is public on purpose* (Billy, Jan 2, in answer to the question raised by the Ellis session).
 
