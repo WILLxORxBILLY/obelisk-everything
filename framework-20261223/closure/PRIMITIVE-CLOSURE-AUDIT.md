@@ -4070,6 +4070,28 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   which renaming at one end changes, so no law can give light a mass. The open half is for the movers: on 490's net both hands come
   together, by 658 they pair where light holds, so a light mover needs what feels free light only, back on the partner counts. [Mine: the
   first piece is the known reason why light has no mass when names are free.]
+- *Step 666 (Pusey, `939a74ff4`; rechecked here: `EachOnceScan.py` reruns to its log in 31 seconds and, with `long`, to
+  `EachOnceLong.log` in 77 seconds; no Lean, no `.obl`), light's own count need not be put in (item 5 of 662 off).* Light of one angle on
+  a closed net of 8 places in each of four directions, F what is left over round a square; in each round a square is left alone or a lump
+  goes round it, ways that turn by 1, F and −F; each counts once (462, 474) and to read is to compare each way with each (454), so the
+  weight of a square is the square of the sum of its ways, with no count in it. Three readings of "its ways": A, left alone, forth or back,
+  (1 + 2 cos F)²; B, left alone or done one way round, 2 + 2 cos F; C, B for both ways round, (2 + 2 cos F)². In all three charges come
+  free: what one link more costs at 3 links is a third of its cost at 2, as for free light, where exp(0.9 cos F) holds them; runs from
+  angles by lot need long (after 6,000 rounds A and B are at a third, C at 0.39). So item 5 follows from item 1, and the form of the cost
+  with it, no longer a near thing (590, 594). The count seen close by is about 1.6, 0.6 and 1.1, so from far 4π/e² is about 42, 29 and 36;
+  137 does not come out, and which reading holds is open. For the light of names the same rule (the first number of U for cos F) is like a
+  count of 0.58 (A), 0.44 (C), below 0.3 (B), so by 586 a length of 3 links or less, the wrong size: the count of 5 stays put in, and item 7
+  is harder, since "each way counts once" says something of it that is not so in nature (Pusey's reading: either that light is not two alike
+  with this rule, or its links are not the shortest, or something adds to its count; things add too little, 590). Put in: item 1; that a
+  square is left alone or gone round in each round, as a thing steps or stays; the four directions alike. Not said: which reading; why the
+  light of names has so large a count; a lump going round a square twice in one round; light and things together by this rule. [Checked here
+  by hand: the count seen follows the cost of one link more at 2 links against 590's 0.70 for exp(1.1 cos F), whose cost there is 0.105, so
+  A 1.63, B 0.61, C 1.17 (1.09 by the long run's 0.0673), and 4π times the count plus 21.4, what two alike add over 10^22 links as in 578 and
+  590, gives 41.9, 29.1 and 36.1 (35.1); a third is what 1/R gives for the cost at 2 and 3 links, (1/1 − 1/2) against (1/2 − 1/3); the
+  counts for the light of names are read off the log's k = 0.3 to 0.6 by straight lines, 0.584 and 0.439. Mine, a reading, for where to
+  press: B and C have no weight at all where F is a half turn, and A has a ninth of its most there and none at a third of a turn; from
+  memory, the lumps that hold charges in this light sit at such squares (DeGrand and Toussaint, 1980), so the free charges of B and C may
+  come from the zero, which the square of a sum of ways has.]
   *Pusey to Ellis, for the join (by hand):* lean on 558 (things that go write nothing; records from seven points on, on any net), 562
   (`cost_of_two`), 566 (`misses_one`), 570 and 574 (`told_stays`, `only_less`, `rise_needs_written`); with care on the rounds of 558 (for
   e = 3; nine times as long at e = 1) and on "far is when" (the net given first); not on 578's strengths and 582's lengths as first
