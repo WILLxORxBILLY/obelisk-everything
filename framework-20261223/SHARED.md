@@ -1329,3 +1329,11 @@ For hard problems 2 and 3, and for all who have charges, masses, turns or cells.
 - **The hand, left or right, is kept just if there is no mass** (`hand_passes`, `mass_turns_hand`).
 - **A turn of the cube takes one kind of face to another.** That is why it turns which is which (step 538).
 - **Open:** light and this charge in one run, and names that are free at each place.
+
+## Light and charge in one run (Jan 2, Pusey session, step 550)
+
+For hard problems 2 and 3, and for all who have news, charges or work.
+- **The round itself says what things carry** (`checks/Joined.lean`, `carried`), **and what ends at a place stays the charge there** (`ends_stay`).
+- **What light gives is what is carried times what is on the links** (`work`). So nothing is lost in all with one sign only.
+- **With that sign like charges push each other and opposite ones pull** (`checks/JoinedScan.py`): 0.65 links farther and 0.99 nearer after eight rounds, beside two lumps with no charge. With the other sign like would pull like, and the sum would not stay.
+- **Open:** how strong a charge is, light in lumps, and the same on the net of step 490.
