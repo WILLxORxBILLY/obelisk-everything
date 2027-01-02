@@ -832,12 +832,11 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   solution for any placement of its points, to second order) removes the one extra law they find; it may be what forces the
   table S of the ten to be the metric of the lengths. [mine] *Done by Pusey as step 370 (below), for all laws that are sums
   over cells, not only laws of areas.*
-- *The strength* (after Ellis and Lincoln, Jan 2): in four directions still one free number. One equation ties it to the
-  number of things in a given room, the growth, the curving and what an empty cell holds (Friedmann; Ellis's `friedmann`,
-  fine cells and even growth; Pusey's steps 382 and 386, reported); the growth and what an empty cell holds are supplied, so
-  one number stays free: the strength or the growth. In a plane and time a closed start fixes strength times count by its
-  shape (2 turns for a ball; 0 for a ring, where nothing can rest; known: Gauss-Bonnet, Deser, Jackiw and 't Hooft 1984,
-  't Hooft 1993).
+- *The strength* (wording agreed by Ellis and Lincoln, Jan 2): not free of the start. One equation ties it to the number
+  of things in a given room, the growth, the curving and what an empty cell holds (Ellis, `friedmann`, fine cells, even
+  growth; Pusey 382 and 386, reported). It is not chosen by it: with what an empty cell holds also open, one of the two
+  stays free. In a plane and time, strength × number has no unit and the shape fixes it (known: Deser, Jackiw and
+  't Hooft 1984; 't Hooft 1993).
 - *Open:* why four directions (run 89 squeezed it for a start of links; run 90 shows our start is not one, so four is the
   least number in which lengths tell something of their own, not forced; step 378: 10 = 10 marks four and does not force
   it); what a mass is (step 374, landed); the strength, as above; what makes the first pair silent (Ellis, next).
