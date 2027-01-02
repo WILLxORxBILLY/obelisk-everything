@@ -818,6 +818,17 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   table S of the ten to be the metric of the lengths. [mine; not tried]
 - *Open:* why four directions (Ellis, next); what a mass is, in things and acts (named by Pusey); the strength.
 
+**Since the map (Jan 2):**
+- *Turok, joint-pauli* (`claude/turok-files` at `8ad5dc682`, not merged here; hashes as sent: Pauli.lean `178228e3`, run.sh
+  `71bff284`, Converse.lean `4ac686d5`). Built here on Lean 4.15 with Mathlib v4.15.0: exit 0; `pauli_hyps`,
+  `pauli_converse`, `pairfold6`, `pairfold8` use standard axioms only; one linter warning in Converse.lean (an unused section
+  variable). The lifts are signed shifts; equal action of UV and VU on every lift with x + y + z + w ≠ 0 gives
+  B(z, x) = B(w, x) = B(z, y) = B(w, y).
+- *Pusey, step 370 (reported, not pushed; waits for Billy):* with every flat placement at rest to second order, of the ten
+  first-order laws in four directions just one goes on, its metric that of the lengths times a number, and it is Regge's;
+  four more solutions of third order change sign when the net is turned over. If it holds, the lead above (S forced to the
+  metric of the lengths) is done, and the strength is what stays free.
+
 **Who is on what (as last reported), to keep the sessions from doing the same work twice:** Ellis, why four directions;
 Pusey, what a mass is (step 366 landed); Maldacena, the bill beyond six answers; Lincoln, who acts and
 history; Turok, last on Common_14 (no report since); Finster, the ten words (not merged here).
