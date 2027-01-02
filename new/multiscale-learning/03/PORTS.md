@@ -91,6 +91,20 @@ Counter.obl encodes the live walk on 19 interior positions and two stops. Each a
 
 ## Costs and information boundary
 
-A write costs 2,424 timed port displacements (one zero command), 2,574 propagations and duration 10.848. Its total displacement norm is 4,824 ‖F‖, including the two complementary ramps. A read costs two nonzero displacements of total norm 4.5‖e₀+f₀‖+3.035, one passive tap, 161 propagations and duration 6.11. The archived primitive also invokes a zero displacement and zero-duration evolve inside read_shot. Input-dependent drive work, the instrument's internal private port readings, controller state and diagnostics are not emitted to the external learner. The headless engine represents 18 complex means, three coordinates and a 36×36 zero classical covariance. The threshold service needs one phase reference and a signed comparator. The traversal additionally stores previous output wires and uses the same supplied schedule as report II.
+A write costs 2,424 nonzero timed port displacements, 2,574 propagations and duration 10.848. Its total displacement norm is 4,824 ‖F‖, including the two complementary ramps. A read costs two nonzero displacements of total norm 4.5‖e₀+f₀‖+3.035, one passive tap, 161 propagations and duration 6.11. The archived primitive also invokes a zero displacement and zero-duration evolve inside read_shot. Input-dependent drive work, the instrument's internal private port readings, controller state and diagnostics are not emitted to the external learner. The headless engine represents 18 complex means, three coordinates and a 36×36 zero classical covariance. The threshold service needs one phase reference and a signed comparator. The traversal additionally stores previous output wires and uses the same supplied schedule as report II.
 
 At the returned cut all admitted stored words have small field norm. The archived L2/L3 view on the tested trajectories reads zero activation with L3 unavailable. The exact ball proof asserts a small residual, not zero. Under the restricted sign contract the intended bit is preserved up to the decision bound, including on a later rewrite. The full noisy laws can still distinguish hidden inputs. In particular ++ and −− have different certified tap offsets even though both encode 0. Exact equivalence of raw instruments therefore cannot be inferred from the Boolean quotient. No posterior about a hidden coordinate is used to perform a write.
+
+## Precision price beyond a fixed run
+
+The worst-case expected tap bound is close to a matching lower bound when the decoder sees only the sign stream, with no side information about the stored bit. Consider two members of the conditional service class with i.i.d. signs of bias p and 1−p. Define δₖ=1/(1+(p/(1−p))ᵏ). Any sequential rule with both errors ≤δₖ has worst-case expected length at least
+
+    (1−2δₖ) k / (2p−1).
+
+Indeed the expected log likelihood ratio at stopping in favor of the true hypothesis is the expected length times (2p−1) log(p/(1−p)). Sum over the events of reaching each sample, or stop first at a bounded time and use integrability of the length and bounded increments. Processing the stopped path to the decision can only decrease relative entropy (log-sum inequality). Its binary relative entropy is at least (1−2δₖ) log((1−δₖ)/δₖ), by monotonicity in the two separated decision probabilities. The two i.i.d. witnesses thus force the claimed lower bound. Infinite expected length already satisfies it. For k=10 the upper and lower limits differ by less than 0.0062 expected taps. This near-optimality is relative to the one-bit conditional envelope. A device-specific waveform, analog meter or externally supplied operands are different information contracts.
+
+For an unknown future number of operations choose kⱼ at decision j to be at least
+
+    ceil(log(j(j+1)/ε)/log(p/(1−p))).
+
+The probability of **ever** making an error is at most ε by the telescoping sum of ε/(j(j+1)), with O(log(j/ε)) expected taps at decision j. This uses the whole-cycle return guarantee. The growing counter needs new levels, a clock and a supplied precision schedule. The finite Rust fixture instantiates k=10 only. No fixed finite precision is advertised as error-free forever.
