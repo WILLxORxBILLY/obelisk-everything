@@ -24,6 +24,8 @@ Every native line on the four declared ports has positive square. Every shared-p
 
 The nappe bit is `compare(p7)` on the CXII orbit. `turn(p6)` flips it on every case. CXV distinguishes the unlabelled C76 twist by projector rank 6 versus 2. CXVI puts that nappe on the same Clifford annulus.
 
+Historical `T` and `J` generate 22 ports from the four seeds. The native engine accepts those ports. Lines on the generated ports have positive square, and stars through the generated ports return witness square 0.
+
 The earlier banks that supplied chart bits, twist counts, wall labels, and issuance labels are stipulations. They remain only as controls. `compare` alone does not decide `IsCell`.
 
 ![Twin worlds](figures/twin-worlds.svg)

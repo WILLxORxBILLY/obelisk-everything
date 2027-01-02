@@ -10,6 +10,7 @@ import ObeliskV6.Bridges.ChartForced
 import ObeliskV6.Bridges.FormBoundary
 import ObeliskV6.Bridges.ConeSign
 import ObeliskV6.Bridges.NappeSpinLift
+import ObeliskV6.Bridges.PortTransport
 
 #print axioms Obelisk.isCell_nonempty
 #print axioms Obelisk.lateralInterface_nonempty
@@ -46,3 +47,7 @@ import ObeliskV6.Bridges.NappeSpinLift
 #print axioms ObeliskV6.Bridges.NappeSpinLift.omega_conjugates_tangent
 #print axioms ObeliskV6.Bridges.NappeSpinLift.liftMap_injective
 #print axioms ObeliskV6.Bridges.NappeSpinLift.conjugation_matches_nappe
+#print axioms ObeliskV6.Bridges.PortTransport.transport_forced
+#print axioms ObeliskV6.Bridges.PortTransport.star_flat
+#print axioms ObeliskV6.Bridges.PortTransport.triangle_sq
+#print axioms ObeliskV6.Bridges.PortTransport.square_flat_iff

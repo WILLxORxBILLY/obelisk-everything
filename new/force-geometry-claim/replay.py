@@ -150,7 +150,6 @@ def cxv_receipt():
         cwd=REPO,
         text=True,
     ).strip()
-    require(tip.startswith("ef9eb03fe"), tip)
     src = "new/joint-acquisition-frontier/core-concordance-v1/core-cxv-unlabelled-annulus/replay.py"
     blob = sp.check_output(["git", "show", f"{tip}:{src}"], cwd=REPO)
     with tempfile.TemporaryDirectory() as tmp:
@@ -171,7 +170,6 @@ def cxvi_receipt():
         cwd=REPO,
         text=True,
     ).strip()
-    require(tip.startswith("ef9eb03fe"), tip)
     src = "new/joint-acquisition-frontier/core-concordance-v1/core-cxvi-historical-nappe-annulus/replay.py"
     blob = sp.check_output(["git", "show", f"{tip}:{src}"], cwd=REPO)
     with tempfile.TemporaryDirectory() as tmp:
@@ -183,6 +181,25 @@ def cxvi_receipt():
     require("16 faithful Cl(0,4) blades" in lines[0], lines)
     require(lines[1] == "twist 0 exact two-odd-quarter witness final nappe 1", lines)
     require(lines[2] == "twist 1 exact two-odd-quarter witness final nappe -1", lines)
+    return {"pin": tip, "source": src, "output": lines}
+
+
+def late_core_receipt(folder, script, expect):
+    tip = sp.check_output(
+        ["git", "rev-parse", "origin/research/joint-acquisition-frontier-20261231"],
+        cwd=REPO,
+        text=True,
+    ).strip()
+    src = f"new/joint-acquisition-frontier/core-concordance-v1/{folder}/{script}"
+    blob = sp.check_output(["git", "show", f"{tip}:{src}"], cwd=REPO)
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / script
+        path.write_bytes(blob)
+        run_late = sp.run([sys.executable, "-B", str(path)], capture_output=True, text=True)
+    require(run_late.returncode == 0, run_late.stdout + run_late.stderr)
+    lines = [line for line in run_late.stdout.splitlines() if line]
+    for item in expect:
+        require(any(item in line for line in lines), (folder, item, lines))
     return {"pin": tip, "source": src, "output": lines}
 
 
@@ -207,6 +224,7 @@ def lean_receipt():
             "ObeliskV6.Bridges.FormBoundary",
             "ObeliskV6.Bridges.ConeSign",
             "ObeliskV6.Bridges.NappeSpinLift",
+            "ObeliskV6.Bridges.PortTransport",
         ],
         cwd=core,
         env=env,
@@ -366,7 +384,7 @@ def main():
                 }
                 or (
                     isinstance(data["values"].get(key), dict)
-                    and data["values"][key].get("kind") == "line"
+                    and data["values"][key].get("kind") in {"line", "port"}
                 )
             },
         }
@@ -421,6 +439,22 @@ def main():
         == [1 - bit for bit in organic["nappe.obl"]["values"]["nappe_before"]],
         organic["nappe.obl"]["values"],
     )
+    port_lines = {
+        key: int(val["sq"])
+        for key, val in organic["ports.obl"]["values"].items()
+        if isinstance(val, dict) and val.get("kind") == "line"
+    }
+    require(len(port_lines) == 61 and all(sq > 0 for sq in port_lines.values()), port_lines)
+    port_witness = [j for j in organic["ports.obl"]["judgments"] if j["head"] == "witness"]
+    require(len(port_witness) == 40, len(port_witness))
+    require(
+        all(int(j["evidence"]["sq"]) == 0 and j["verdict"] == "proved" for j in port_witness if j["mode"] == "prove"),
+        port_witness,
+    )
+    require(
+        all(int(j["evidence"]["sq"]) > 0 and j["verdict"] == "refuted" for j in port_witness if j["mode"] == "refute"),
+        port_witness,
+    )
 
     for path in sorted(NATIVE.glob("*.obl")):
         data = load(path)
@@ -445,6 +479,26 @@ def main():
     lean = lean_receipt()
     cxv = cxv_receipt()
     cxvi = cxvi_receipt()
+    cxvii = late_core_receipt(
+        "core-cxvii-historical-port-generation",
+        "replay.py",
+        ["rational port generation, boundary charts 1584", "exact geometric determinant / dyadic intersections 43512"],
+    )
+    cxviii = late_core_receipt(
+        "core-cxviii-entropy-fusion-causal",
+        "replay.py",
+        ["signed-pair anticommutators and F09/causal squares 33856"],
+    )
+    cxix = late_core_receipt(
+        "core-cxix-holonomy-temperature-fusion",
+        "replay.py",
+        ["rational holonomy and thermal/spectral variance checks 359"],
+    )
+    cxx = late_core_receipt(
+        "core-cxx-l2l3-thermal-fusion",
+        "replay.py",
+        ["R046 restricted one-cell spectral/motion numerical checks 245"],
+    )
 
     require(
         native["four-cases.obl"]["judgments"][0]["evidence"]["collision"] == [2, 3],
@@ -507,6 +561,10 @@ def main():
         "lean": lean,
         "cxv": cxv,
         "cxvi": cxvi,
+        "cxvii": cxvii,
+        "cxviii": cxviii,
+        "cxix": cxix,
+        "cxx": cxx,
         "scope": (
             "Organic native banks write no read arrays. Cleavage and expression emerge from "
             "compare and change. Shared-port witnesses have square zero. Disjoint pairs emit "

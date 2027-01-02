@@ -1,5 +1,6 @@
 """Independent checks of the native banks. Does not call the interpreter."""
 from fractions import Fraction as F
+from math import gcd
 
 
 def rank2_pair(x, y):
@@ -258,6 +259,35 @@ def check():
     assert exterior_pairs == 16
     assert disjoint_signs == {"pos": 160, "neg": 128, "zero": 0}
 
+    def canon_port(p):
+        u, v = p
+        g = gcd(abs(u), abs(v))
+        u, v = u // g, v // g
+        if v < 0 or (v == 0 and u < 0):
+            u, v = -u, -v
+        return (u, v)
+
+    generated = {canon_port(p) for p in ((1, 0), (0, 1), (1, 1), (1, -1))}
+    frontier = list(generated)
+    for _ in range(4):
+        nxt = []
+        for u, v in frontier:
+            for q in ((u + v, v), (u - v, v), (-v, u)):
+                c = canon_port(q)
+                if c not in generated and max(abs(c[0]), abs(c[1])) <= 4:
+                    generated.add(c)
+                    nxt.append(c)
+        frontier = nxt
+    assert len(generated) == 22
+    assert (2, 1) in generated
+    generated_line_sq = {}
+    for p in generated:
+        if p == (1, 0):
+            continue
+        sq = tl_sq(from_ports((1, 0), p))
+        assert sq > 0
+        generated_line_sq[p] = sq
+
     scales = [F(1, 4), F(1, 2), F(3, 4), F(1)]
     depths = [F(1, 4), F(1, 2), F(3, 4), F(1)]
     assert contraction_invariant(lambda d: d, scales, depths)
@@ -279,6 +309,8 @@ def check():
         "interior_pairs": interior_pairs,
         "exterior_disjoint_pairs": exterior_pairs,
         "disjoint_witness_signs": disjoint_signs,
+        "generated_ports": len(generated),
+        "generated_line_sq": {f"{u},{v}": sq for (u, v), sq in generated_line_sq.items()},
         "ray_contraction_invariant": True,
         "bent_contraction_invariant": False,
     }

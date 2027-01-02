@@ -52,6 +52,16 @@ The nappe bit is the native read `compare(p7)` on the sixteen CXII cases: eight 
 
 Core CXVI realizes the same nappe as the Clifford volume on the eight-dimensional annulus. Replay checks all 16 blades and the two-quarter detector: twist 0 ends on nappe `+1`, twist 1 ends on nappe `-1`.
 
+## Generated ports
+
+The four seed ports are `[1, 0]`, `[0, 1]`, `[1, 1]`, and `[1, -1]`. Historical transport is `T(u, v) = (u + v, v)` and `J(u, v) = (-v, u)`. Closing those seeds under `T`, `T⁻¹`, and `J`, with coordinates bounded by 4, produces 22 projective ports. `T(C) = (2, 1)` is the first new address.
+
+The native engine accepts those 22 ports. Every line from `A` to another generated port has positive square, from 1 to 49. A star through each generated port composes. The line that attaches to the shared generated port returns witness square 0. The outer chord returns a positive witness square.
+
+`PortTransport.transport_forced` says the shared-port transport is fixed by keeping the shared vector, sending the other port to a multiple of the target, and preserving the bracket. `star_flat` says a star is flat. `triangle_sq` says a triangle holonomy squares to `-1`.
+
+Core CXVII generates 1,584 rational port charts and every primitive dyadic line through modulus 512 from the same `T`, `J` grammar. CXVIII, CXIX, and CXX replay the entropy, holonomy, and R046 motion checks on that generated carrier.
+
 ## Occurrence
 
 The later joint answer `change(c_a, c_b)` is derived from the current native comparisons. The original comparisons do not cover that later answer, collision `[4, 5]`.
@@ -72,6 +82,6 @@ The geometry, traceless, shared-port, signed-cycle, Lagrangian-port, chart, and 
 
 ## Conclusion
 
-The cleavage is the first native comparison. The expression is the joint answer derived after the second. Opposite turns babble as distinct profiles. Ports wire by `compose` on a shared junction. The fusion boundary is witness square zero. Disjoint lines emit negative witness squares. The cone is the traceless square `x² + z² - t²`. The nappe bit is a native comparison, and `turn(p6)` crosses it.
+The cleavage is the first native comparison. The expression is the joint answer derived after the second. Opposite turns babble as distinct profiles. Ports wire by `compose` on a shared junction. The fusion boundary is witness square zero. Disjoint lines emit negative witness squares. The cone is the traceless square `x² + z² - t²`. The nappe bit is a native comparison, and `turn(p6)` crosses it. Historical `T` and `J` generate further ports, and those ports carry the same shared-port boundary.
 
 A physical port-binding law, a realized three-boundary composition, and a sector-crossing physical read remain outside these runs.
