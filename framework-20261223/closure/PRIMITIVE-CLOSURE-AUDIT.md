@@ -847,7 +847,10 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   random nets; unpublished): dividing u's weight among everything made of it keeps the weight but breaks weight × way in
   1,170 nets; dividing it only among what is made with u first, [u, v] on u's own line, keeps both, in all nets and in
   general (the algebra checked by hand here). So shares work read as "a line branching into shares of itself", with no
-  name, resting on "[a, b] goes on a's line with a's way". Pusey takes it from here.
+  name, resting on "[a, b] goes on a's line with a's way". Pusey takes it from here. *Ellis's caution:* with every branch of
+  u keeping u's way, weight times way is kept term by term for any shares, so the test shows sharing is consistent with the
+  balance, not that acts can exchange motion. "A made thing keeps its first maker's way" is therefore on the supplied list;
+  if bodies are to push each other by acts, it has to give, and the test is open again.
 - *Open:* why four directions (run 89 squeezed it for a start of links; run 90 shows our start is not one, so four is the
   least number in which lengths tell something of their own, not forced; step 378: 10 = 10 marks four and does not force
   it); what a mass is (step 374, landed); the strength, as above; what makes the first pair silent (Ellis, next).
