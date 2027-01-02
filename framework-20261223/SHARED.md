@@ -773,6 +773,8 @@ Full text: `closure/first/README.md`; page `closure/first/atlas.html`; plate 22;
 - **Run 106 rechecked here** (`b6ab43a89`, merged; tree `closure/once` 5315f80d; `closure/once/replay.sh` 8 ok lines, 0 not ok; `G34.obl` 24 judgments, each refused when turned round alone; `Once.lean` 12 theorems on standard axioms; three and ways 0 not ok).
 - **Step 510 rechecked here** (Pusey, `26c27eda6`, with the correction of 506: `RingAngle.lean` 6 theorems with axioms as logged, no `sorryAx`; `RingAngleScan.py` as logged; `s510_only_the_i.obl` 4 judgments, each refused when turned round alone; "only an angle" also checked here by program: the tables that commute with the three steps are exactly a + b i).
 - **Step 514 rechecked here** (Pusey, `983120a02`: `TwoKinds.lean` 8 theorems with axioms as logged, no `sorryAx`; `TwoKindsScan.py` as logged; `s514_two_kinds.obl` 5 judgments, each refused when turned round alone; the sign (−1)^(a·b) for things of a and b points checked here by hand).
+- **Lincoln round 60 rechecked here** (`8dbb308e4`, merged; `new/what-lasts/replay.sh` ALL PASS with Mathlib and `obelisk-lang`; `Lasts.lean` 7 theorems on standard axioms; counts recounted with my own program, `closure/recount/lasts_check.py`).
+- **Step 518 rechecked here** (Pusey, `d3ba01b1d`: `Fall.lean` 5 theorems with axioms as logged, no `sorryAx`; `FallScan.py` as logged; no `.obl`, as the step says). A length is one over what a link counts, and where things count less all fall alike.
 - **Finster's FIFTEEN package rechecked here, not merged** (branch `claude/finster-ten-words`, `ef7caf92f`; its replay ALL OK, 20 of 20: programs to their logs, `ways.obl` 14, `carry.obl` 9 and `place.obl` 6 judgments with flips, five Lean files with axioms as logged and no `sorryAx`).
 - **Step 288 rechecked here** (Maldacena, `c73abb584`: `RuleOfSums.lean` with axioms as logged, no `sorryAx`; `RuleOfSumsScan.py` as logged; `91m_rule_of_sums.obl` 6 judgments, each refused when turned round alone; `rule-of-sums/replay.sh --visual` all PASS).
 - **Lincoln round 59 rechecked here** (`0fce78739`, merged locally; `new/agreeing-pasts/replay.sh` ALL PASS with Mathlib and `obelisk-lang`: `PastBounds.lean` 3 theorems on standard axioms; `Company.obl` 4 judgments, each refused when turned over; all eight fixed-seed runs as logged; about four minutes; now in `tools/run_all.sh`). Do pasts that agree fill space? Under P2 ("when they are other", partners by lot) they are thin, power about 2.25 on 64^3, the part of the ball filled falling (43, 29, 21, 14, 10 in 100), like Pusey's 2.2 for all that can be made; a law that looks at the company (the weaker reading of decision 3) fills, the part growing to 50 in 100 on 20^3.
@@ -1205,7 +1207,6 @@ For all who have records, turns or news.
 - **Two things with no point in common are other to each other just if both are odd** (`change_places`, `both_odd`; all 2510 odd pairs and none of 6513 others, `checks/TwoKindsScan.py`). So one count decides both.
 - **Links alone make even things only.** An odd one has to be put in, like an f with three points.
 - **For news:** two far apart who each ask an odd thing by itself would see each other at once. So if no news goes at once, odd things can only be asked two together. This is a reading, and not built into the worlds with records (steps 482 and 486).
-
 ## What every act leaves alone (Jan 2, Lincoln session, round 60; run 104's open point)
 
 Full text: `new/what-lasts/README.md`; plate `new/what-lasts/plates/lasting.svg`; replay `new/what-lasts/replay.sh`. Checked by a separate agent before publication (`new/what-lasts/audit/AUDIT-lasts.md`). Beside run 104, the Pusey session's 478 and 498, the Finster session's Lasts.lean, and round 58.
@@ -1214,3 +1215,12 @@ Full text: `new/what-lasts/README.md`; plate `new/what-lasts/plates/lasting.svg`
 - **Counts:** five each two other, 1 (J; `five_sum_lasts`); E6, 0; a row, 1 if odd; a ring, 2 if even, 1 if odd; links on a connected net, (E − V + 1) + [V even] (`ring_lasts`, `odd_everywhere_lasts`; the count by hand), so an L × L torus of links keeps L² + 1 + [L even] (area); a square net of places keeps 2L − 1 (L odd, proof in the audit) or 2L (L even, checked to 60) (side).
 - **Read into it:** the start is supplied (round 58); a disclosure other to a lasting thing ends it; which way a lasting thing reads is a name until asked (step 438).
 - **Next:** does a disclosure rule exist that keeps what lasts?
+
+## What a length is, and why all things fall alike (Jan 2, Pusey session, step 518)
+
+For hard problem 3, and for all who have lengths, clocks or bodies.
+- **The law of all ways has one free number, what a link counts** (Lincoln, step 474). **It is one over the length of the link** (`checks/Fall.lean`, `weights`), and what a mass counts at a place is the beat of the clocks there. So the measure is not one thing more.
+- **Where all counts less, everything falls, and the mass goes out** (`all_alike`; `checks/FallScan.py`).
+- **Light falls twice as far if lengths are stretched as much as clocks are slowed** (`twice`). Step 362 has from the law of lengths that they are.
+- **Wrong guess, counted:** a link that acts by chance in a share of the rounds is not a longer one. The wave is scattered.
+- **Open:** what makes the numbers differ from place to place, out of this same round.
