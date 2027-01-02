@@ -3,7 +3,9 @@
 continued on the 28 comparings that step 284 left open. Two new shapes of search. Half-linear: each product's first input is any
 affine function of the answers alone (no earlier product in it); its second input is any affine function of the answers and earlier
 products. Cut (after the Turok session's joint bill): f = f0 XOR l.D, where l is a sum of answers, D the change of f along a direction
-a out of the hyperplane l = 0, and f0 the rest; f0 and D are read together with 6 products on the hyperplane, and l AND D is the 7th. Every
+a out of the hyperplane l = 0, and f0 the rest; f0 and D are read together with 6 products on the hyperplane, and l AND D is the 7th.
+Full (step 296, second round): both inputs of each product are any affine functions of the answers and earlier products, and every
+product is used by a later one or by the output. Every
 circuit found is checked here by itself: the reading is rebuilt from the two walks (checks/BothPayCircuits.json, step 284) in the
 world of seven pairs, and the circuit is run on every pattern of answers. Also checked: each product's first input uses no earlier
 product. Prints OK lines; exits 1 on any failure. Deterministic."""
@@ -51,18 +53,18 @@ for r in new:
         still.append((c["seed"], c["n"], c["p"], c["q"], c["fP"], c["degree"], r["result"])); continue
     check(len(r["circuit"]) <= c["turns"], "products <= turns")
     check(all(k < i for i, (A, Bq) in enumerate(r["circuit"]) for k in A[2] + Bq[2]), "each product reads only earlier ones")
-    check(r["how"] in ("half-linear", "cut"), "how it was found")
+    check(r["how"] in ("half-linear", "cut", "full"), "how it was found")
     if r["how"] == "half-linear": check(all(A[2] == [] for A, Bq in r["circuit"]), "first inputs use no product")
-    else:   # a cut f = f0 XOR l.D: the last product is l AND D, l a sum of answers alone, and the output adds it once
+    elif r["how"] == "cut":   # a cut f = f0 XOR l.D: the last product is l AND D, l a sum of answers alone, and the output adds it once
         l, a = r["cut"]; A, Bq = r["circuit"][-1]
         check(A[0] == 0 and A[1] == [b for b in range(7) if (l >> b) & 1] and A[2] == [] and (len(r["circuit"]) - 1) in r["out"][2], "the cut's last product")
         check(bin(l & a).count("1") & 1 == 1, "the cut's direction leaves the hyperplane")
     check(all(run(r["circuit"], r["out"], y) == (tt >> y) & 1 for y in range(1 << n)), "the circuit is the reading")
     found.append((c["p"], c["q"], c["fP"], c["degree"], r["how"])); byshape[(c["p"], c["q"], c["fP"])] += 1
-hl = sum(1 for f in found if f[4] == "half-linear"); cu = len(found) - hl
+hl = sum(1 for f in found if f[4] == "half-linear"); cu = sum(1 for f in found if f[4] == "cut"); fu = sum(1 for f in found if f[4] == "full")
 print(f"OK A: of the {len(openi)} comparings with 7 answers where both sides pay that step 284 left open, {len(found)} are now read with at most"
       f" as many products as turns (7): {hl} by the half-linear search, {cu} by the cut search (f = f0 XOR l.D, f0 and D read together on the"
-      " hyperplane with 6 products, then one more). Each reading is rebuilt from its two walks and each circuit run on all 128 patterns of answers."
+      f" hyperplane with 6 products, then one more), {fu} by the full search (both inputs free, every product used). Each reading is rebuilt from its two walks and each circuit run on all 128 patterns of answers."
       " By (paid on one side, paid on the other, fixed turns): " + ", ".join(f"{k}: {v}" for k, v in sorted(byshape.items())))
 print(f"OK B: with step 284's 34, {34 + len(found)} of the 62 random comparings are read with at most turns products. Still open ({len(still)}): "
       + ("; ".join(f"seed {s}, #{n}: p = {p}, q = {q}, fixed {f}, degree {d} ({res})" for s, n, p, q, f, d, res in still) if still else "none"))

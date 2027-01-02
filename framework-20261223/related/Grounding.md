@@ -1109,7 +1109,8 @@ Billy: "DO EVERYTHING DO BOTH". Step 296.
 **Report.**
 1. *Half-linear search: 6 more read with 7 products.* [each circuit checked on all 128 patterns]
 2. *Cut search, after the Turok session: 1 more.* [checked]
-3. *41 of 62 hold; 21 open, most where both sides pay 3 with a fixed turn.* [exact counts]
+3. *Full search (second round): 10 more.* [each circuit checked on all 128 patterns]
+4. *51 of 62 hold; 11 open, most where both sides pay 3 with a fixed turn.* [exact counts]
 
 **Outcome.** No counterexample found and none excluded. Factor 1 is still open in general.
 
