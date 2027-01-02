@@ -44,7 +44,7 @@ By run 94 all that is sure is spanned by made things that are silent to each oth
 - Something odd is silent to all that is sure. Then it can be taken on, as an i, and nothing is given up.
 - Or nothing more can be asked. Any question that is left would cost something that is sure. Then there is no i for this one.
 
-**Counted,** over every such set of agreements. In the worlds of 36 and of 63 kinds the second never comes. In the world of 120 kinds it comes just when four agreements are sure, which is all that fits, in 270 ways. [Program: `agreements.log`] That is the world whose quantum theory needs only real numbers. So the one without an i is the one who is sure of all there is to be sure of, in a real world. [Mine]
+**Counted,** over every such set of agreements. In the worlds of 36 and of 63 kinds the second never comes. In the world of 120 kinds it comes just when four agreements are sure, which is all that fits, in 270 ways. In worlds of links, which keep no record, it can come too (rows of 6 and of 8, not a row of 4). [Program: `agreements.log`] That is the world whose quantum theory needs only real numbers. So the one without an i is the one who is sure of all there is to be sure of, in a real world. [Mine]
 
 **And is there, far away, something other to J?** One who keeps J can not find out. Take any world that has an i. There is a bigger one, with one thing more, in which that i is a made thing like any other, and has something other to it. And what lies beside it there is the first world, with the same comparing and the same charge. [Lean: `nobody_can_tell`] To see the difference one has to give up J.
 
