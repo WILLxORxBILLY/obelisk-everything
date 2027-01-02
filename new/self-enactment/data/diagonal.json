@@ -1,0 +1,333 @@
+{
+ "cases": [
+  {
+   "mask": 0,
+   "off": 0,
+   "on": 0,
+   "equilibria": [
+    0
+   ],
+   "forced": 0,
+   "formula": "bit(0)"
+  },
+  {
+   "mask": 1,
+   "off": 0,
+   "on": 0,
+   "equilibria": [
+    0
+   ],
+   "forced": 0,
+   "formula": "other(other(bit(1), read(1)), change(read(0), other(bit(0), other(bit(1), read(1)))))"
+  },
+  {
+   "mask": 2,
+   "off": 0,
+   "on": 0,
+   "equilibria": [
+    0
+   ],
+   "forced": 0,
+   "formula": "other(read(1), change(read(0), other(bit(0), read(1))))"
+  },
+  {
+   "mask": 3,
+   "off": 0,
+   "on": 0,
+   "equilibria": [
+    0
+   ],
+   "forced": 0,
+   "formula": "other(bit(1), read(0))"
+  },
+  {
+   "mask": 4,
+   "off": 1,
+   "on": 0,
+   "equilibria": [],
+   "forced": 0,
+   "formula": "other(bit(0), change(read(0), other(other(bit(1), read(1)), bit(0))))"
+  },
+  {
+   "mask": 5,
+   "off": 1,
+   "on": 0,
+   "equilibria": [],
+   "forced": 0,
+   "formula": "other(bit(1), read(1))"
+  },
+  {
+   "mask": 6,
+   "off": 1,
+   "on": 0,
+   "equilibria": [],
+   "forced": 0,
+   "formula": "other(read(1), change(read(0), other(other(bit(1), read(1)), read(1))))"
+  },
+  {
+   "mask": 7,
+   "off": 1,
+   "on": 0,
+   "equilibria": [],
+   "forced": 0,
+   "formula": "other(bit(1), change(read(0), other(other(bit(1), read(1)), bit(1))))"
+  },
+  {
+   "mask": 8,
+   "off": 0,
+   "on": 1,
+   "equilibria": [
+    0,
+    1
+   ],
+   "forced": 0,
+   "formula": "other(bit(0), change(read(0), other(read(1), bit(0))))"
+  },
+  {
+   "mask": 9,
+   "off": 0,
+   "on": 1,
+   "equilibria": [
+    0,
+    1
+   ],
+   "forced": 0,
+   "formula": "other(other(bit(1), read(1)), change(read(0), other(read(1), other(bit(1), read(1)))))"
+  },
+  {
+   "mask": 10,
+   "off": 0,
+   "on": 1,
+   "equilibria": [
+    0,
+    1
+   ],
+   "forced": 0,
+   "formula": "read(1)"
+  },
+  {
+   "mask": 11,
+   "off": 0,
+   "on": 1,
+   "equilibria": [
+    0,
+    1
+   ],
+   "forced": 0,
+   "formula": "other(bit(1), change(read(0), other(read(1), bit(1))))"
+  },
+  {
+   "mask": 12,
+   "off": 1,
+   "on": 1,
+   "equilibria": [
+    1
+   ],
+   "forced": 1,
+   "formula": "read(0)"
+  },
+  {
+   "mask": 13,
+   "off": 1,
+   "on": 1,
+   "equilibria": [
+    1
+   ],
+   "forced": 1,
+   "formula": "other(other(bit(1), read(1)), change(read(0), other(bit(1), other(bit(1), read(1)))))"
+  },
+  {
+   "mask": 14,
+   "off": 1,
+   "on": 1,
+   "equilibria": [
+    1
+   ],
+   "forced": 1,
+   "formula": "other(read(1), change(read(0), other(bit(1), read(1))))"
+  },
+  {
+   "mask": 15,
+   "off": 1,
+   "on": 1,
+   "equilibria": [
+    1
+   ],
+   "forced": 1,
+   "formula": "bit(1)"
+  }
+ ],
+ "condition": {
+  "formula": "other(bit(0), change(read(0), other(read(1), bit(0))))",
+  "status": "derived",
+  "tree_change_cost": 1
+ },
+ "core_request": {
+  "op": "finite",
+  "input": {
+   "records": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "targets": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "probes": [
+    [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   ]
+  }
+ },
+ "core_reply": {
+  "current": {
+   "collision": [
+    0,
+    12
+   ]
+  },
+  "record_ids": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "repair": {
+   "decoder": {
+    "domain": 4,
+    "nodes": [
+     [
+      1,
+      1,
+      0
+     ],
+     [
+      0,
+      2,
+      0
+     ]
+    ],
+    "roots": [
+     3
+    ]
+   },
+   "minimum": 2,
+   "optimal_count": 1,
+   "probes": [
+    0,
+    1
+   ],
+   "record_ids": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sufficient": true
+  },
+  "target_ids": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1
+  ]
+ }
+}

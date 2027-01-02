@@ -1,0 +1,9 @@
+model Summary { case 16 }
+read off = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read on = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read forced = [0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1]
+refute derive([off,on],forced)
+prove covers([off],forced)
+prove covers([on],forced)
+refute force(change(off,on),1,forced,1)
+refute force(change(off,on),0,forced,0)

@@ -1,0 +1,13 @@
+model Refuse { case 4 }
+read d = [0,0,1,1]
+read x = [0,1,0,1]
+read anti = other(d,change(d,x))
+read mismatch = other(x,anti)
+read positive = change(d,x)
+read start = other(positive,anti)
+refute force(d,1,mismatch,1)
+prove force(d,1,mismatch,0)
+prove force(d,1,positive,1)
+prove force(d,1,positive,0)
+refute force(d,1,start,1)
+refute force(d,0,start,0)

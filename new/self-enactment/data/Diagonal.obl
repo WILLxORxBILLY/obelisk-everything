@@ -1,0 +1,37 @@
+model Diagonal { case 4 }
+read d = [0,0,1,1]
+read x = [0,1,0,1]
+read r0 = [0,0,0,0]
+read r1 = [1,0,0,0]
+read r2 = [0,1,0,0]
+read r3 = [1,1,0,0]
+read r4 = [0,0,1,0]
+read r5 = [1,0,1,0]
+read r6 = [0,1,1,0]
+read r7 = [1,1,1,0]
+read r8 = [0,0,0,1]
+read r9 = [1,0,0,1]
+read r10 = [0,1,0,1]
+read r11 = [1,1,0,1]
+read r12 = [0,0,1,1]
+read r13 = [1,0,1,1]
+read r14 = [0,1,1,1]
+read r15 = [1,1,1,1]
+prove derive([d,x],r0)
+prove derive([d,x],r1)
+prove derive([d,x],r2)
+prove derive([d,x],r3)
+prove derive([d,x],r4)
+prove derive([d,x],r5)
+prove derive([d,x],r6)
+prove derive([d,x],r7)
+prove derive([d,x],r8)
+prove derive([d,x],r9)
+prove derive([d,x],r10)
+prove derive([d,x],r11)
+prove derive([d,x],r12)
+prove derive([d,x],r13)
+prove derive([d,x],r14)
+prove derive([d,x],r15)
+prove force(d,1,r12,1)
+prove force(d,0,r12,0)
