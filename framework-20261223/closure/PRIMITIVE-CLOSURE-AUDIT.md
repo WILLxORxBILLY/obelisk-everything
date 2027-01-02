@@ -2283,7 +2283,9 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   `Common_22_Runs` (step 176's run half: only the order of parts is fixed over all 145,152 full runs): `joint-runs/SHA256SUMS` passes;
   `check_indep.py` (a second method, by counting runs over the sets of acts done) reruns to its log, 132 of 132 cases and 0 mismatches;
   `gen24.py` rebuilds the `.obl` and `replay.json` byte for byte; 7 judgments, each refused when turned round alone. Both are in run_all.
-- *Steps 494 and 498 (Pusey, staged, not pushed; reported).* 494 closes limit (2) of 490 for closed nets: cut a net into two mirror
+- *Steps 494 and 498 (Pusey, `955d631d8`; landed and rechecked here: `Mirror.lean` (7 theorems) and `Lasting.lean` (6) compile on
+  Mathlib v4.15.0 with axioms as logged and no `sorryAx`; `MirrorScan.py` and `LastingScan.py` rerun to their logs;
+  `s498_nothing_made_rests.obl`, 2 judgments, each refused when turned round alone).* 494 closes limit (2) of 490 for closed nets: cut a net into two mirror
   halves; the number of the round, squared, is at most the product of the numbers of each half with its mirror (`Mirror.mirror`, Lean,
   any table); at the mirror the slant goes out (`at_the_mirror`); cut again and again, and the best choice has −1 on each square for
   every even size and number of directions (on paper, in Lieb's way); counted: 1 of 131,072 choices on the closed 4 × 4 net, and none
