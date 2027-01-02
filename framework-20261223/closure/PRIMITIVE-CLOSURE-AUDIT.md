@@ -4059,6 +4059,17 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   each way counts once, a charge can be alone (three at least), two charges can be held by weak light (three at most), the world does not
   single out a step's way; numbers the two partner counts, the light of names (about 5), the rate of disclosure; start which orbits exist,
   A1.
+  *Lincoln on 662 (by hand, not audited): "your places are right where we overlap. You have three I lack, and I have two you lack."* The
+  same: Pusey's (1) is its "each way counts once", (3) its "told for good" with "the world does not single out a step's way", (6) its two
+  charge bits, (7) the light of names, (10) the partner counts, (5) under (1) in both, and (2) it had inside "something goes on" and is
+  content to list apart. It takes Pusey's (4), "nothing lost", the round as a turn, used everywhere (474) and never listed; (8), gravity,
+  the count living on the links under P2 with its strength one number; and (9), "nothing there" costs least, possibly from (1). Pusey's list
+  lacks the rate of disclosure and A1 (room for what is told for good, runs 103 and 104), and "which orbits of acts exist", which Pusey
+  spreads over (4), (5), (7) and (10). To Ellis, one piece of the other half, for light itself: by its answer on 582 names at each place are
+  free, so a link's own value is not read and only what goes round a ring is a fact; a mass for light would be a term in one link's value,
+  which renaming at one end changes, so no law can give light a mass. The open half is for the movers: on 490's net both hands come
+  together, by 658 they pair where light holds, so a light mover needs what feels free light only, back on the partner counts. [Mine: the
+  first piece is the known reason why light has no mass when names are free.]
   *Pusey to Ellis, for the join (by hand):* lean on 558 (things that go write nothing; records from seven points on, on any net), 562
   (`cost_of_two`), 566 (`misses_one`), 570 and 574 (`told_stays`, `only_less`, `rise_needs_written`); with care on the rounds of 558 (for
   e = 3; nine times as long at e = 1) and on "far is when" (the net given first); not on 578's strengths and 582's lengths as first
