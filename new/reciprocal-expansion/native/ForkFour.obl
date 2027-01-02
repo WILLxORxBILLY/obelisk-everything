@@ -1,0 +1,24 @@
+model ForkFour { port [p0,p1,p2,p3,p4,p5,p6,p7,p8,p9,p10,p11,p12,p13,p14,p15] compare = [[0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0],[0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0],[0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0]] }
+tapX = p7
+seedX = p3
+u0 = other(other(other(p0,p1),p2),p4)
+u1 = other(other(other(p0,p1),p3),p4)
+u2 = other(other(other(other(other(p0,p1),p2),p3),p4),p8)
+u3 = other(other(other(other(other(p0,p1),p2),p3),p4),p12)
+u4 = other(other(other(other(other(other(p0,p1),p2),p3),p4),p8),p12)
+u5 = other(p1,p4)
+v0 = other(other(other(other(other(p0,p1),p4),p6),p8),p9)
+v1 = other(other(other(other(other(other(other(p0,p2),p3),p4),p6),p8),p10),p11)
+v2 = other(other(other(other(other(p0,p3),p4),p6),p10),p11)
+v3 = other(other(other(other(other(p0,p3),p8),p11),p12),p14)
+v4 = other(other(other(other(other(p0,p3),p10),p11),p12),p14)
+v5 = other(other(other(p1,p4),p6),p9)
+f0 = turn(v4,turn(v3,turn(v2,turn(v1,turn(v0,turn(u4,turn(u3,turn(u2,turn(u1,turn(u0,seedX))))))))))
+g0 = turn(u4,turn(u3,turn(u2,turn(u1,turn(u0,turn(v4,turn(v3,turn(v2,turn(v1,turn(v0,seedX))))))))))
+read r0 = [compare(tapX,f0),compare(tapX,g0)]
+f1 = turn(v5,turn(v4,turn(v3,turn(v2,turn(v1,turn(v0,turn(u5,turn(u4,turn(u3,turn(u2,turn(u1,turn(u0,seedX))))))))))))
+g1 = turn(u5,turn(u4,turn(u3,turn(u2,turn(u1,turn(u0,turn(v5,turn(v4,turn(v3,turn(v2,turn(v1,turn(v0,seedX))))))))))))
+read r1 = [compare(tapX,f1),compare(tapX,g1)]
+refute covers([r1],r0)
+refute force([0,0],0,r0,0)
+refute force([0,0],0,r0,1)

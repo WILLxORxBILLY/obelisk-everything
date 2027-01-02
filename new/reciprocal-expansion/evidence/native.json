@@ -1,0 +1,321 @@
+{
+ "ForkEight": {
+  "judgments": [
+   {
+    "evidence": {
+     "answers": [
+      0,
+      1
+     ],
+     "collision": [
+      0,
+      1
+     ],
+     "shared_record": 0,
+     "status": "collision",
+     "supplement_labels": 2
+    },
+    "goal": "covers(domain=2)",
+    "head": "covers",
+    "index": 0,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "least_false": 0,
+     "least_true": 1,
+     "status": "free"
+    },
+    "goal": "force(fibre=0, domain=2)",
+    "head": "force",
+    "index": 1,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "least_false": 0,
+     "least_true": 1,
+     "status": "free"
+    },
+    "goal": "force(fibre=0, domain=2)",
+    "head": "force",
+    "index": 2,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   }
+  ],
+  "reversed": 3,
+  "source": "6bcdda7a5f1be19c42a01580d11f5ba932db38171cba1a63889fa622a4afbd91",
+  "values": "bb639222cf9431f425c04e3ef633f8326ef01230f63f9a4464bf5d89272a2ce8"
+ },
+ "ForkFour": {
+  "judgments": [
+   {
+    "evidence": {
+     "answers": [
+      1,
+      0
+     ],
+     "collision": [
+      0,
+      1
+     ],
+     "shared_record": 0,
+     "status": "collision",
+     "supplement_labels": 2
+    },
+    "goal": "covers(domain=2)",
+    "head": "covers",
+    "index": 0,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "least_false": 1,
+     "least_true": 0,
+     "status": "free"
+    },
+    "goal": "force(fibre=0, domain=2)",
+    "head": "force",
+    "index": 1,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "least_false": 1,
+     "least_true": 0,
+     "status": "free"
+    },
+    "goal": "force(fibre=0, domain=2)",
+    "head": "force",
+    "index": 2,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   }
+  ],
+  "reversed": 3,
+  "source": "4bd28b271b78c489b45154880e270c2023ea4608a6a8f5ceb1e26ecd78da98fc",
+  "values": "b582f6576fb10da4a538cb4b86e103356852e67a49bf9ac9a3a3100d20063ff5"
+ },
+ "Split": {
+  "judgments": [
+   {
+    "evidence": {
+     "least_witness": 0,
+     "status": "forced",
+     "value": false
+    },
+    "goal": "force(fibre=0, domain=4)",
+    "head": "force",
+    "index": 0,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 0,
+     "status": "forced",
+     "value": false
+    },
+    "goal": "force(fibre=0, domain=4)",
+    "head": "force",
+    "index": 1,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 0,
+     "status": "forced",
+     "value": false
+    },
+    "goal": "force(fibre=0, domain=3)",
+    "head": "force",
+    "index": 2,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 0,
+     "status": "forced",
+     "value": true
+    },
+    "goal": "force(fibre=0, domain=1)",
+    "head": "force",
+    "index": 3,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "answers": [
+      0,
+      1
+     ],
+     "collision": [
+      0,
+      1
+     ],
+     "shared_record": 0,
+     "status": "collision",
+     "supplement_labels": 2
+    },
+    "goal": "covers(domain=2)",
+    "head": "covers",
+    "index": 4,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "least_witness": 0,
+     "status": "forced",
+     "value": false
+    },
+    "goal": "force(fibre=0, domain=2)",
+    "head": "force",
+    "index": 5,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 1,
+     "status": "forced",
+     "value": true
+    },
+    "goal": "force(fibre=1, domain=2)",
+    "head": "force",
+    "index": 6,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 0,
+     "status": "forced",
+     "value": true
+    },
+    "goal": "force(fibre=0, domain=1)",
+    "head": "force",
+    "index": 7,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "least_witness": 0,
+     "status": "forced",
+     "value": false
+    },
+    "goal": "force(fibre=0, domain=2)",
+    "head": "force",
+    "index": 8,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 1,
+     "status": "forced",
+     "value": true
+    },
+    "goal": "force(fibre=1, domain=2)",
+    "head": "force",
+    "index": 9,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   }
+  ],
+  "reversed": 10,
+  "source": "ab6739dc8abecd0ad797bd0ad43ca06d36d5e9b1520cddfc7965bcd6d4c9f54a",
+  "values": "64287a7958c58828c50ec9132b6bc21a59a0e4ea4266f8e7bdb7b71b2f30eab6"
+ },
+ "SquareEight": {
+  "judgments": [
+   {
+    "evidence": {
+     "least_witness": 0,
+     "status": "forced",
+     "value": false
+    },
+    "goal": "force(fibre=0, domain=256)",
+    "head": "force",
+    "index": 0,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_false": 0,
+     "least_true": 1,
+     "status": "free"
+    },
+    "goal": "force(fibre=0, domain=64)",
+    "head": "force",
+    "index": 1,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   }
+  ],
+  "reversed": 2,
+  "source": "aa36a7b0864e06d72352f331d7518d38246a4898a7ee37f9fd4ae5acffe67744",
+  "values": "71834478a98e12122b03a0ecd56d525240b96d90f4c25823d3cf77d7da47d6b9"
+ },
+ "SquareFour": {
+  "judgments": [
+   {
+    "evidence": {
+     "least_witness": 0,
+     "status": "forced",
+     "value": false
+    },
+    "goal": "force(fibre=0, domain=16)",
+    "head": "force",
+    "index": 0,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_false": 0,
+     "least_true": 1,
+     "status": "free"
+    },
+    "goal": "force(fibre=0, domain=16)",
+    "head": "force",
+    "index": 1,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   }
+  ],
+  "reversed": 2,
+  "source": "8c4078f27eb64e9e53defc3b105918ee62a350c5e424ebb7b1025d2fa9ba82c0",
+  "values": "5a17837334647ccfa7d9fb1b0c8537e675999eb5f6106647e6df26bf66f94208"
+ }
+}

@@ -1,0 +1,26 @@
+model Split { port [a,b,H,c] compare = [[0,1,1,0],[1,0,1,0],[1,1,0,1],[0,0,1,0]] }
+h = other(a,b)
+u = other(h,H)
+zero = other(a,a)
+raw = turn(a,b)
+corrected = turn(other(a,u),b)
+read left = [compare(a,zero),compare(a,a),compare(a,b),compare(a,H)]
+read right = [compare(b,zero),compare(b,a),compare(b,b),compare(b,H)]
+read promoted = [compare(c,zero),compare(c,a),compare(c,b),compare(c,H)]
+read back = [compare(zero,c),compare(a,c),compare(b,c),compare(H,c)]
+read product = change(left,right)
+prove force([0,0,0,0],0,other(promoted,product),0)
+prove force([0,0,0,0],0,other(back,product),0)
+read old = [compare(u,a),compare(u,b),compare(u,H)]
+prove force([0,0,0],0,old,0)
+prove force([0],0,[compare(u,c)],1)
+read A = [compare(a,h),compare(a,H)]
+read B = [compare(b,h),compare(b,H)]
+read C = [compare(c,h),compare(c,H)]
+refute covers([A,B],C)
+prove force([0,1],0,C,0)
+prove force([0,1],1,C,1)
+read atFusion = change([compare(a,h)],[compare(b,h)])
+refute force([0],0,other(atFusion,[compare(c,h)]),0)
+prove force([0,1],0,[compare(c,raw),compare(c,corrected)],0)
+prove force([0,1],1,[compare(c,raw),compare(c,corrected)],1)
