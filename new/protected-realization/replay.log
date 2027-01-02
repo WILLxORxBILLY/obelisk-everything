@@ -1,0 +1,41 @@
+Python 3.12.14 NumPy 2.3.5 Matplotlib 3.10.8
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Protection.referenceSquare' does not depend on any axioms
+'Protection.jointSquare' does not depend on any axioms
+'Protection.conditionalObstruction' does not depend on any axioms
+'Protection.injection' does not depend on any axioms
+'Protection.projection' depends on axioms: [propext]
+'Protection.cutCost' depends on axioms: [propext, Quot.sound]
+ref 37
+ctrl 37
+joint 239
+p,h,c,w readers [32, 1, 7, 2, 8, 16, 96, 128] joint wire 16
+ordinary gate range 48 578
+30 pulse roster Counter({'CX': 9722, 'X': 114, 'H': 30, 'Z': 11})
+K excluding two controlled rotations Counter({'CX': 128, 'CCX': 19})
+complete K Counter({'CX': 130, 'CCX': 21, 'H': 2, 'CZ': 1})
+R1, R7 [('CX', 3, 2), ('H', 3), ('X', 3), ('CX', 3, 2)] [('CX', 3, 0), ('CX', 3, 2), ('H', 3), ('Z', 3), ('CX', 3, 2), ('CX', 3, 0)]
+first and doubled actions rank 24
+independent elimination: 36 reference changes, 36 controller grade functions incl. constant, depth at most two
+65536 signed products; 30720 conjugations; 120 inverses and wrong orders; 5 loops +I, 136 observables
+Steane encoder 3 H + 30 CX; 22 syndromes, all 63 nonzero differences, distance 3; CCZ branches 64
+level 1 Pauli locations incl. choices 1024065 largest propagated block support 35 one column; all local components corrected
+15 sites: ordinary weights Counter({7: 5, 6: 4, 4: 3}) degree 5
+orbits (weight,count,rank) [(6, 42, 7), (8, 56, 7), (4, 7, 3), (10, 14, 7), (8, 1, 1), (12, 7, 4)]
+orbits (weight,count,rank) [(7, 14, 5), (8, 14, 4), (7, 1, 1), (8, 1, 1), (15, 1, 1)]
+invariant CSS at W 7 min (degree,rows) (28, 56)
+invariant CSS at W 8 min (degree,rows) (28, 56)
+invariant CSS at W 15 min (degree,rows) (18, 28)
+mixed W 7 degree, size, reps (28, 56, [430, 47087616])
+mixed W 8 degree, size, reps (28, 56, [430, 47087616])
+mixed W 15 degree, size, reps (18, 28, [8178, 47087616])
+representatives 240 affine dimension 51
+affine transport gates 60 696
+one or more prove/refute judgments did not match computed verdict
+one or more prove/refute judgments did not match computed verdict
+one or more prove/refute judgments did not match computed verdict
+native production 7140, comparisons 65536, transitions and signed 4-site products 30720 each
+native 7-site syndrome words 264, 22 distinct, 12 judgments + 12 inversions; payload digest 692f4baaf090c7ce157884d3e5a19998953cfd03fd59eda39fc684d1c2bcb1f3
+Chromium 156.0.8078.79 width 375 PASS
+Chromium 156.0.8078.79 width 1240 PASS
+PASS all checks

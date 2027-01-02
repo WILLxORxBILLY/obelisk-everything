@@ -85,5 +85,16 @@ for j,(x,z) in enumerate(faults):
 src=base[:4]+[f'read s{i} = {s}' for i,s in enumerate(synd)]+['read err = '+str([0]+[1]*21)]
 both('Repair',src,['prove covers([s0,s1,s2,s3,s4,s5],err)','refute covers([s0,s1,s2],err)',
                     'prove force([s0,s1,s2],0,err,"free")'])
+# The marker y=1+2t+6e gives t by comparing to 1. Retain all 480 cases.
+records=base+['case inputs = '+names(g&255 for g in CTRL),
+    'case markers = '+names(1^(2*(g>>8&1))^(6*(g>>9)) for g in CTRL),
+    'read hit = change(compare(g1,inputs),compare(g7,inputs))',
+    'read marker = compare(g1,markers)',
+    'read delta = '+str([((g^K(g))>>9)^(joint(g)*B(32,g&255)) for g in CTRL])]
+res=both('Contact',records,['refute covers(hit,delta)','prove force(hit,1,delta,"free")',
+    'prove force(hit,0,delta,0)','prove derive([hit,marker],delta)',
+    'prove force(hit,1,other(delta,change(hit,marker)),0)'])
+assert res['delta']==[joint(g)*(g>>8&1) for g in CTRL]
+assert (out/'Repair.obl').read_bytes()==Path(__file__).with_name('SyndromeRepair.obl').read_bytes()
 print('native production 7140, comparisons 65536, transitions and signed 4-site products 30720 each')
-print('native 7-site syndrome words 264, 22 distinct, 7 judgments + 7 inversions; payload digest',digest.hexdigest())
+print('native 7-site syndrome words 264, 22 distinct, 12 judgments + 12 inversions; payload digest',digest.hexdigest())

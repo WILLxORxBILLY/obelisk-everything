@@ -133,7 +133,10 @@ def compile_all():
         for g,w in enumerate(rs):
             assert simulate(ro,(w<<37)|(flag<<J))==((rs[prod[g]] if flag else w)<<37)|(flag<<J)
     assert sum(o[0]=='CCX' for o in co+ro)==19
-    out['K']=dict(ctrl=co,ref=ro,flag=J,controlled_data=[1,7])
+    # In the following data-only circuit wire 4 aliases controller flag J.
+    # Wire 5 is zero on entry and exit.
+    body=[('H',0),('CCX',4,0,5),('CZ',5,3),('CX',5,3),('CX',5,2),('CCX',4,0,5),('H',0)]
+    out['K']=dict(ctrl=co,ref=ro,flag=J,controlled_data=[1,7],body=body)
     return out
 def counts(item):
     return Counter(o[0] for k in ('ctrl','ref','data') for o in item.get(k,[]))
@@ -145,4 +148,5 @@ if __name__=='__main__':
     print("ordinary gate range",min(sum(counts(out[str(a)]).values()) for a in A),max(sum(counts(out[str(a)]).values()) for a in A))
     print("30 pulse roster",sum((counts(out[str(a)]) for loop in LOOPS for a in loop),Counter()))
     print("K excluding two controlled rotations",counts(out['K']))
+    print("complete K",counts(out['K'])+Counter(o[0] for o in out['K']['body']))
     print("R1, R7",out['1']['data'],out['7']['data'])

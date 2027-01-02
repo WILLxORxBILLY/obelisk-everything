@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Protected quantum codes · Turn explorer</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:32px 4vw 55px;background:#f5f4ef;color:#132f43;max-width:1140px;font:16px/1.5 system-ui}h1,h2,p{margin:0 0 .65em}h1{font:500 clamp(34px,5vw,62px)/1.07 Georgia;letter-spacing:-.03em}h2{font-size:21px}small,.k{font:700 12px/1.4 system-ui;letter-spacing:.1em;color:#05685e}.k{margin:1em 0}header{border-bottom:2px solid #183f55;margin-bottom:22px}.row,.controls,.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.controls{grid-template-columns:repeat(3,1fr);margin:20px 0}.cards{gap:8px}section{background:white;border:1px solid #dce5e3;padding:22px;border-radius:10px}button,select{font:inherit;color:inherit;background:white;border:1px solid #9bafaf;border-radius:6px;padding:10px;min-height:44px;cursor:pointer}select{width:100%;margin-top:6px}button:hover,button[aria-pressed=true]{background:#075e59;color:white}label{font-weight:600}b{font-variant-numeric:tabular-nums}.val{font-size:clamp(21px,2.6vw,33px);line-height:1.3;display:block;overflow-wrap:anywhere}.cards div{padding:13px;background:#edf4f2;border-radius:6px;font-size:14px}.tape{display:grid;grid-template-columns:repeat(9,1fr);margin:18px 0;gap:3px}.tape span{padding:9px 0;text-align:center;font:600 15px monospace;background:#ebf1f0;border-radius:4px}.tape .hot{background:#164058;color:white}.tape .last{background:#a64220;color:white}.strip{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:14px}.strip button{flex:1}.note{font-size:14px;color:#405764;margin-top:14px}.call{background:#173f56;color:white;border-radius:7px;padding:14px;margin:14px 0}.call b{color:#8fe4cb}details{margin:18px 0}summary{cursor:pointer;font-weight:bold}a{color:#00685d}code{overflow-wrap:anywhere}#probe{max-width:130px}#response{min-height:3em}.below{margin-top:18px}
+@media(max-width:720px){body{padding:20px 14px}.row,.controls{grid-template-columns:1fr}.controls{gap:8px}section{padding:15px}.tape span{font-size:13px}.val{font-size:23px}.cards div{padding:10px}}
+</style>
+<header><div class=k>OBELISK &nbsp; / &nbsp; PROTECTION &nbsp; 01</div><h1>Follow a signed turn</h1>
+<p>Trace an original actor, inspect its exact gate bill and test a failed recovery.</p></header>
+<div class=controls><label>Charged actor<select id=a></select></label><label>Code level<select id=l></select></label>
+<label>Pulse count<select id=m></select></label></div>
+<div class=row><section><h2>Grade, label and amplitude</h2>
+<label>Launch grade <select id=probe></select></label>
+<div class=tape id=tape></div><p id=resp aria-live=polite></p><div class=call id=spin></div><p id=undo></p>
+<p class=note>Eight grade bits run high to low. Orange marks the central label bit at right. A central spin minus needs interference with a coherent bypass.</p></section>
+<section><h2>Physical cost</h2><div class=cards id=cards aria-live=polite></div><p id=cost class=note></p>
+<details><summary>What is counted?</summary><p>The two 37-bit charts and four data wires use one block each. Repeated pulses are issued literally. The support comparison is for a single rotation. One ideal cut follows the sequence. Inputs arrive encoded. Preparations, decoding, classical control and corrections are separate.</p></details>
+<label><input type=checkbox id=o> Add the 51-bit covariance register</label></section></div>
+<section class=below><h2>Try the seven-site syndrome</h2><p>Toggle X faults on a single block. The decoder assumes at most one faulty site.</p>
+<div class=strip id=sites></div><div class=strip><button id=pair>Inject meter fault</button><button id=clear>Reset faults</button></div><div id=response aria-live=polite></div></section>
+<p class=note>Exact binary data and circuit counts · Offline edition · <a href="REALIZATION.md">Construction</a> · <a href="FRONTIER.md">Bounds</a> · <a href="SOURCES.md">Evidence</a></p>
+<script>
+const bank=__BANK__, $=id=>document.getElementById(id), rows=[22,41,73,134,97,146,148,104]
+function opts(id,arr){for(const value of arr)$(id).add(new Option(value,value))}
+opts('a',bank.map(r=>r[0]));opts('l',[1,2,3,4,5,6]);opts('m',[1,2,3,4,5,6,7,8]);opts('probe',Array.from({length:256},(_,i)=>i));$('probe').value=2
+function bitcount(x){return x.toString(2).split('1').length-1}
+function pair(a,x,lower){let v=0;rows.forEach((r,i)=>{if(a>>i&1)v^=bitcount(x&(lower?((r&((1<<i)-1))|1<<i):r))%2});return v}
+function update(){
+const [a,x,z,s,n,o,b]=bank.find(r=>r[0]==+$('a').value),k=+$('l').value,m=+$('m').value,extra=$('o').checked,N=7**k,D=3**k,w=bitcount(x|z),blocks=78+51*extra
+let y=+$('probe').value,t=0
+for(let i=0;i<m;i++){if(pair(a,y,false)){t^=pair(a,y,true);y^=a}}
+$('tape').innerHTML=(y.toString(2).padStart(8,'0')+t).split('').map((v,i)=>'<span class="'+(i==8?'last':v=='1'?'hot':'')+'">'+v+'</span>').join('')
+$('resp').textContent='Reference grade '+y+' · label sign '+(t?'−':'+')+' · initial label sign +'
+$('spin').innerHTML='Data action <b>'+['I','R','J','R³','−I','−R','−J','R⁻¹'][m%8]+'</b><br>Port product '+(s?'−':'+')+'X('+x+') Z('+z+')'
+$('undo').textContent='Five positive actors undo one pulse in order '+[a,b,b,a^b,a^b].join(' → ')+'. Swapping helper pairs leaves −I.'
+$('cards').innerHTML=[[blocks*N,'live carriers'],[(n+extra*o)*N*m,'physical gates'],[D,'distance'],[(D-1)/2,'bad columns allowed'],[D*w,'general support'],[N*w,'column support']].map(([v,t])=>'<div><b class=val>'+v.toLocaleString('en-US')+'</b>'+t+'</div>').join('')
+$('cost').textContent='One cut uses '+(blocks*6*(N-D)).toLocaleString('en-US')+' meter couplings and '+(blocks*(N-1)).toLocaleString('en-US')+' syndrome bits. A single serial meter is additional.'
+}
+for(const e of document.querySelectorAll('select,input'))e.onchange=update
+let faults=0
+function check(){
+let s=0;for(let i=1;i<=7;i++){let on=!!(faults>>i&1);$('f'+i).setAttribute('aria-pressed',on);if(on)s^=i}
+const r=faults^(s?1<<s:0),w=bitcount(r)
+$('response').textContent='Syndrome '+s.toString(2).padStart(3,'0')+' · '+(s?'correct site '+s:'no correction')+' · '+(!w?'restored':w==4?'stabilizer remains, state restored':'logical X remains')+'. Residual weight '+w+'.'
+}
+for(let i=1;i<=7;i++){let e=document.createElement('button');e.id='f'+i;e.textContent=i.toString(2).padStart(3,'0');e.onclick=()=>{faults^=1<<i;check()};$('sites').appendChild(e)}
+$('pair').onclick=()=>{faults=(1<<5)|(1<<7);check()};$('clear').onclick=()=>{faults=0;check()};update();check()
+</script></html>
