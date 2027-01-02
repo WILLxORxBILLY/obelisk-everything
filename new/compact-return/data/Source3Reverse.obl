@@ -1,0 +1,53 @@
+model Source { port [p0,p1,p2,p3,p4,p5,p6,p7]
+compare = [22,41,73,134,97,146,148,104] }
+read zero = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+case moved0 = [turn(other(p4,p5),other(other(other(p1,p2),p4),p5)),other(p1,p2),other(other(other(other(other(p1,p2),p4),p5),p6),p7),turn(other(other(other(other(p1,p3),p4),p6),p7),other(other(other(other(other(p1,p2),p4),p5),p6),p7)),other(other(p2,p3),p5),turn(other(other(p1,p3),p5),other(other(p2,p3),p5)),other(p1,p2),other(other(other(other(other(other(p0,p1),p2),p4),p5),p6),p7),turn(other(other(other(p0,p4),p6),p7),other(other(other(other(other(other(p0,p1),p2),p4),p5),p6),p7)),other(other(p1,p2),p5),turn(p5,other(other(p1,p2),p5)),other(p1,p2),other(other(other(other(p3,p4),p5),p6),p7),turn(other(other(p4,p6),p7),other(other(other(other(p3,p4),p5),p6),p7)),other(p3,p5),turn(other(other(other(p1,p2),p3),p5),other(p3,p5)),other(p1,p2),other(other(other(other(other(p0,p3),p4),p5),p6),p7),turn(other(other(other(p0,p4),p6),p7),other(other(other(other(other(p0,p3),p4),p5),p6),p7)),other(p3,p5),turn(other(other(other(p1,p2),p3),p5),other(p3,p5)),other(p1,p2),other(other(other(other(other(p1,p3),p4),p5),p6),p7),other(other(other(other(other(p1,p3),p4),p5),p6),p7),turn(other(other(other(other(p0,p3),p4),p6),p7),other(other(other(other(other(p1,p3),p4),p5),p6),p7)),other(other(p0,p1),p5),turn(other(p1,p2),other(other(p0,p1),p5)),turn(other(other(p0,p1),p5),other(other(p0,p2),p5)),other(p1,p2),other(other(other(other(other(other(p0,p1),p3),p4),p5),p6),p7),turn(other(other(other(other(other(p0,p2),p3),p4),p6),p7),other(other(other(other(other(other(p0,p1),p3),p4),p5),p6),p7)),other(other(p1,p2),p5),turn(p5,other(other(p1,p2),p5)),other(p1,p2),other(other(other(other(other(p2,p3),p4),p5),p6),p7),other(other(other(other(other(p2,p3),p4),p5),p6),p7),turn(other(other(other(other(p2,p3),p4),p5),p7),other(other(other(other(other(p2,p3),p4),p5),p6),p7)),p6,turn(other(p1,p2),p6),turn(p6,other(other(p1,p2),p6)),other(p1,p2),other(other(other(other(other(other(p0,p2),p3),p4),p5),p6),p7),turn(other(other(other(p0,p4),p6),p7),other(other(other(other(other(other(p0,p2),p3),p4),p5),p6),p7)),other(other(p2,p3),p5),turn(other(other(p1,p3),p5),other(other(p2,p3),p5)),other(p1,p2),other(other(other(other(other(other(p1,p2),p3),p4),p5),p6),p7),turn(other(other(other(other(p1,p3),p4),p6),p7),other(other(other(other(other(other(p1,p2),p3),p4),p5),p6),p7)),other(p2,p5),turn(other(p1,p5),other(p2,p5)),other(p1,p2),other(other(other(other(other(other(other(p0,p1),p2),p3),p4),p5),p6),p7),turn(other(other(p4,p6),p7),other(other(other(other(other(other(other(p0,p1),p2),p3),p4),p5),p6),p7)),other(other(other(other(p0,p1),p2),p3),p5),turn(other(other(p0,p3),p5),other(other(other(other(p0,p1),p2),p3),p5)),other(p1,p2)]
+read want00 = [0,0,1,1,1,0,0,1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,1,1,1,0,0,1,0,0,0,0]
+read delta00 = other(want00,compare(p0,moved0))
+refute force(zero,0,delta00,0)
+read want01 = [0,0,1,0,0,0,0,0,1,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,1,0,0,1,1,1,0,0]
+read delta01 = other(want01,compare(p1,moved0))
+refute force(zero,0,delta01,0)
+read want02 = [0,0,1,1,1,0,0,0,0,0,0,0,0,1,1,0,0,1,1,1,0,0,0,0,1,1,1,0,0,1,0,0,0,0,0,0,1,1,1,0,0,1,1,1,0,0,0,0,0,0,0,1,0,0,0,0]
+read delta02 = other(want02,compare(p2,moved0))
+refute force(zero,0,delta02,0)
+read want03 = [0,0,1,1,1,0,0,1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,1,1,1,0,0,1,0,0,0,0]
+read delta03 = other(want03,compare(p3,moved0))
+refute force(zero,0,delta03,0)
+read want04 = [0,0,0,1,1,0,0,1,1,1,0,0,0,1,1,0,0,1,1,1,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,1,1,1,0,0,1,1,1,0,0,0,1,1,0,0,1,0,0,0,0]
+read delta04 = other(want04,compare(p4,moved0))
+refute force(zero,0,delta04,0)
+read want05 = [1,1,1,0,0,1,1,1,1,1,1,1,0,0,0,1,1,0,0,0,1,1,1,1,1,1,0,1,1,1,1,1,1,1,0,0,0,0,1,1,1,0,0,0,1,1,1,0,0,1,1,1,1,1,1,1]
+read delta05 = other(want05,compare(p5,moved0))
+refute force(zero,0,delta05,0)
+read want06 = [1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,1,1,0,0,0,1,1,0,0,0,0,1,1,1,0,1,1,1,1,1,1,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read delta06 = other(want06,compare(p6,moved0))
+refute force(zero,0,delta06,0)
+read want07 = [0,0,0,0,0,0,0,0,1,1,0,0,1,0,0,0,0,1,0,0,0,0,1,1,1,1,1,0,0,1,1,1,0,0,1,1,1,1,1,0,0,1,0,0,0,0,1,1,1,0,0,1,0,0,0,0]
+read delta07 = other(want07,compare(p7,moved0))
+refute force(zero,0,delta07,0)
+case moved1 = [other(other(other(other(other(p0,p2),p4),p5),p6),p7),other(other(other(other(other(p0,p2),p4),p5),p6),p7),turn(other(other(p0,p1),p5),other(p1,p2)),other(other(p0,p2),p5),turn(other(other(other(other(p0,p1),p4),p6),p7),other(other(p0,p2),p5)),other(other(other(other(other(p1,p2),p4),p5),p6),p7),other(other(other(other(other(p1,p2),p4),p5),p6),p7),turn(other(other(other(other(p0,p1),p3),p6),p7),other(p1,p2)),other(other(other(other(p0,p2),p3),p6),p7),turn(other(other(other(p1,p3),p4),p5),other(other(other(other(p0,p2),p3),p6),p7)),other(other(other(other(other(other(p0,p1),p2),p4),p5),p6),p7),other(other(other(other(other(other(p0,p1),p2),p4),p5),p6),p7),turn(other(other(other(p1,p4),p5),p7),other(p1,p2)),other(other(other(p2,p4),p5),p7),turn(other(other(p2,p3),p6),other(other(other(p2,p4),p5),p7)),other(other(other(other(p3,p4),p5),p6),p7),other(other(other(other(p3,p4),p5),p6),p7),turn(other(p2,p6),other(p1,p2)),other(p1,p6),turn(other(other(other(other(other(p0,p1),p3),p4),p5),p7),other(p1,p6)),other(other(other(other(other(p0,p3),p4),p5),p6),p7),other(other(other(other(other(p0,p3),p4),p5),p6),p7),turn(other(other(other(p1,p3),p6),p7),other(p1,p2)),turn(other(p1,p2),other(other(other(p2,p3),p6),p7)),other(other(other(p1,p3),p6),p7),turn(other(p4,p5),other(other(other(p1,p3),p6),p7)),other(other(other(other(other(p1,p3),p4),p5),p6),p7),other(other(other(other(other(p1,p3),p4),p5),p6),p7),other(other(other(other(other(p1,p3),p4),p5),p6),p7),turn(other(other(other(other(p0,p1),p4),p6),p7),other(p1,p2)),other(other(other(other(p0,p2),p4),p6),p7),turn(other(other(other(p1,p2),p3),p5),other(other(other(other(p0,p2),p4),p6),p7)),other(other(other(other(other(other(p0,p1),p3),p4),p5),p6),p7),other(other(other(other(other(other(p0,p1),p3),p4),p5),p6),p7),turn(other(p4,p6),other(p1,p2)),turn(other(p1,p2),other(other(other(p1,p2),p4),p6)),other(p4,p6),turn(other(other(other(p2,p3),p5),p7),other(p4,p6)),other(other(other(other(other(p2,p3),p4),p5),p6),p7),other(other(other(other(other(p2,p3),p4),p5),p6),p7),other(other(other(other(other(p2,p3),p4),p5),p6),p7),turn(other(p4,p5),other(p1,p2)),other(other(other(p1,p2),p4),p5),turn(other(other(other(other(p0,p1),p3),p6),p7),other(other(other(p1,p2),p4),p5)),other(other(other(other(other(other(p0,p2),p3),p4),p5),p6),p7),other(other(other(other(other(other(p0,p2),p3),p4),p5),p6),p7),turn(other(other(other(p3,p4),p5),p7),other(p1,p2)),other(other(other(other(other(p1,p2),p3),p4),p5),p7),turn(p6,other(other(other(other(other(p1,p2),p3),p4),p5),p7)),other(other(other(other(other(other(p1,p2),p3),p4),p5),p6),p7),other(other(other(other(other(other(p1,p2),p3),p4),p5),p6),p7),turn(other(other(other(other(p0,p2),p3),p4),p5),other(p1,p2)),other(other(other(other(p0,p1),p3),p4),p5),turn(other(other(p2,p6),p7),other(other(other(other(p0,p1),p3),p4),p5)),other(other(other(other(other(other(other(p0,p1),p2),p3),p4),p5),p6),p7),other(other(other(other(other(other(other(p0,p1),p2),p3),p4),p5),p6),p7)]
+read want10 = [0,0,1,1,1,1,1,1,1,1,1,1,0,0,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,1,1,0,0,0,1,1,1,1,1,0,0,1,1,1]
+read delta10 = other(want10,compare(p0,moved1))
+refute force(zero,0,delta10,0)
+read want11 = [0,0,0,0,1,1,1,0,0,0,0,0,1,1,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,1,1,1,1,1,0,0,0,0,0,0,0,1,1,1,1,1,0,0,0,0,0,1,1,1,1,1]
+read delta11 = other(want11,compare(p1,moved1))
+refute force(zero,0,delta11,0)
+read want12 = [0,0,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,0,1,1,1,1,1,0,0,0,0,0,1,1,1]
+read delta12 = other(want12,compare(p2,moved1))
+refute force(zero,0,delta12,0)
+read want13 = [0,0,1,1,1,1,1,0,0,1,1,1,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1]
+read delta13 = other(want13,compare(p3,moved1))
+refute force(zero,0,delta13,0)
+read want14 = [1,1,0,0,0,0,0,0,0,1,1,1,1,1,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,0,1,1,1]
+read delta14 = other(want14,compare(p4,moved1))
+refute force(zero,0,delta14,0)
+read want15 = [0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,1,1,0,0,0,1,0,0,1,1,1,1,0,0,1,1,1,0,1,1,0,0,0,0,0,0,0,0,0,1,1,1,1,1,0,0,1,1,1]
+read delta15 = other(want15,compare(p5,moved1))
+refute force(zero,0,delta15,0)
+read want16 = [1,1,1,1,1,1,1,0,0,1,1,1,1,1,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1,1,0,0,0,0,1,1,1,1,1,1,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read delta16 = other(want16,compare(p6,moved1))
+refute force(zero,0,delta16,0)
+read want17 = [0,0,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,1,1,1,0,0,1,1,1]
+read delta17 = other(want17,compare(p7,moved1))
+refute force(zero,0,delta17,0)

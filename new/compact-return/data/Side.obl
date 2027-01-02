@@ -1,0 +1,6 @@
+model Side { case [c0,c1] }
+read visible = [12288,12288]
+read role = [0,1]
+read extra = [1,0]
+refute covers(visible,role)
+prove covers([visible,extra],role)

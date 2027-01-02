@@ -1,0 +1,77 @@
+model Source { port [p0,p1,p2,p3,p4,p5,p6,p7]
+compare = [22,41,73,134,97,146,148,104] }
+case before = [p1,p0,p0,p0,p0,p1,p1,p0,p0,p0,p0,p1,p0,p0,p1,p1,p0,p0,p3,p3,p1,p0,p0,p2,p1,p0,p0,p2,p0,p0,p1,p2,p2,p1,p0,p0,p2,p0,p0,p1,p2,p0,p0,p1,p0,p0,p1,p2,p2,p1,p0,p0,p4,p4,p7,p5,p0,p0,p1,p1,p0,p0,p3,p3,p3,p3,p1,p0,p0,p0,p0,p1,p5,p6,p4,p4,p1,p0,p0,p2,p2,p0,p0,p1,p0,p0,p1,p2,p0,p0,p1,p2,p2,p0,p0,p1,p1,p0,p0,p2,p0,p0,p1,p2,p0,p0,p1,p2,p1,p0,p0,p0,p0,p1,p3,p3,p4,p4,p5,p6,p5]
+case after = [turn(p0,p1),turn(p1,p0),turn(other(p0,p1),p0),turn(p2,p0),turn(other(p0,p2),p0),turn(other(other(p0,p1),p2),p1),turn(p3,p1),turn(other(p1,p3),p0),turn(other(other(p0,p1),p3),p0),turn(other(p2,p3),p0),turn(other(other(p0,p2),p3),p0),turn(other(other(p1,p2),p3),p1),turn(p4,p0),turn(other(p0,p4),p0),turn(other(other(p0,p1),p4),p1),turn(other(other(p0,p2),p4),p1),turn(other(other(p1,p2),p4),p0),turn(other(other(other(p0,p1),p2),p4),p0),turn(other(other(other(p0,p1),p3),p4),p3),turn(other(other(other(p0,p2),p3),p4),p3),turn(p5,p1),turn(other(p1,p5),p0),turn(other(other(p0,p1),p5),p0),turn(other(other(other(p0,p1),p2),p5),p2),turn(other(other(p0,p3),p5),p1),turn(other(other(p1,p3),p5),p0),turn(other(other(other(p0,p1),p3),p5),p0),turn(other(other(other(p1,p2),p3),p5),p2),turn(other(p4,p5),p0),turn(other(other(p0,p4),p5),p0),turn(other(other(p1,p4),p5),p1),turn(other(other(other(p0,p2),p4),p5),p2),turn(other(other(other(p1,p3),p4),p5),p2),turn(other(other(other(other(p0,p2),p3),p4),p5),p1),turn(other(other(other(other(p1,p2),p3),p4),p5),p0),turn(other(other(other(other(other(p0,p1),p2),p3),p4),p5),p0),turn(p6,p2),turn(other(p2,p6),p0),turn(other(other(p0,p2),p6),p0),turn(other(other(other(p0,p1),p2),p6),p1),turn(other(other(p0,p3),p6),p2),turn(other(other(p2,p3),p6),p0),turn(other(other(other(p0,p2),p3),p6),p0),turn(other(other(other(p1,p2),p3),p6),p1),turn(other(p4,p6),p0),turn(other(other(p0,p4),p6),p0),turn(other(other(other(p0,p1),p4),p6),p1),turn(other(other(p2,p4),p6),p2),turn(other(other(other(other(p0,p1),p3),p4),p6),p2),turn(other(other(other(p2,p3),p4),p6),p1),turn(other(other(other(other(p1,p2),p3),p4),p6),p0),turn(other(other(other(other(other(p0,p1),p2),p3),p4),p6),p0),turn(other(other(p0,p5),p6),p4),turn(other(other(other(other(p0,p1),p2),p5),p6),p4),turn(other(other(p3,p5),p6),p7),turn(other(other(other(other(p1,p2),p3),p5),p6),p5),turn(other(other(p4,p5),p6),p0),turn(other(other(other(p0,p4),p5),p6),p0),turn(other(other(other(p1,p4),p5),p6),p1),turn(other(other(other(p2,p4),p5),p6),p1),turn(other(other(other(other(p1,p2),p4),p5),p6),p0),turn(other(other(other(other(other(p0,p1),p2),p4),p5),p6),p0),turn(other(other(other(other(p1,p3),p4),p5),p6),p3),turn(other(other(other(other(p2,p3),p4),p5),p6),p3),turn(p7,p3),turn(other(other(p1,p2),p7),p3),turn(other(p3,p7),p1),turn(other(other(p1,p3),p7),p0),turn(other(other(other(p0,p1),p3),p7),p0),turn(other(other(p2,p3),p7),p0),turn(other(other(other(p0,p2),p3),p7),p0),turn(other(other(other(p1,p2),p3),p7),p1),turn(other(other(p1,p4),p7),p5),turn(other(other(p2,p4),p7),p6),turn(other(other(other(other(p0,p1),p3),p4),p7),p4),turn(other(other(other(other(p0,p2),p3),p4),p7),p4),turn(other(p5,p7),p1),turn(other(other(p1,p5),p7),p0),turn(other(other(other(p0,p1),p5),p7),p0),turn(other(other(other(other(p0,p1),p2),p5),p7),p2),turn(other(other(p3,p5),p7),p2),turn(other(other(other(p2,p3),p5),p7),p0),turn(other(other(other(other(p0,p2),p3),p5),p7),p0),turn(other(other(other(other(other(p0,p1),p2),p3),p5),p7),p1),turn(other(other(p4,p5),p7),p0),turn(other(other(other(p0,p4),p5),p7),p0),turn(other(other(other(p1,p4),p5),p7),p1),turn(other(other(other(other(p0,p2),p4),p5),p7),p2),turn(other(other(other(p3,p4),p5),p7),p0),turn(other(other(other(other(p0,p3),p4),p5),p7),p0),turn(other(other(other(other(other(p0,p1),p3),p4),p5),p7),p1),turn(other(other(other(other(p2,p3),p4),p5),p7),p2),turn(other(p6,p7),p2),turn(other(other(p2,p6),p7),p0),turn(other(other(other(p0,p2),p6),p7),p0),turn(other(other(other(other(p0,p1),p2),p6),p7),p1),turn(other(other(p3,p6),p7),p1),turn(other(other(other(p1,p3),p6),p7),p0),turn(other(other(other(other(p0,p1),p3),p6),p7),p0),turn(other(other(other(other(other(p0,p1),p2),p3),p6),p7),p2),turn(other(other(p4,p6),p7),p0),turn(other(other(other(p0,p4),p6),p7),p0),turn(other(other(other(other(p0,p1),p4),p6),p7),p1),turn(other(other(other(p2,p4),p6),p7),p2),turn(other(other(other(p3,p4),p6),p7),p0),turn(other(other(other(other(p0,p3),p4),p6),p7),p0),turn(other(other(other(other(p1,p3),p4),p6),p7),p1),turn(other(other(other(other(other(p0,p2),p3),p4),p6),p7),p2),turn(other(other(p5,p6),p7),p1),turn(other(other(other(p1,p5),p6),p7),p0),turn(other(other(other(other(p0,p1),p5),p6),p7),p0),turn(other(other(other(p2,p5),p6),p7),p0),turn(other(other(other(other(p0,p2),p5),p6),p7),p0),turn(other(other(other(other(p1,p2),p5),p6),p7),p1),turn(other(other(other(p3,p5),p6),p7),p3),turn(other(other(other(other(other(p1,p2),p3),p5),p6),p7),p3),turn(other(other(other(other(other(p0,p1),p4),p5),p6),p7),p4),turn(other(other(other(other(other(p0,p2),p4),p5),p6),p7),p4),turn(other(other(other(other(other(p1,p3),p4),p5),p6),p7),p5),turn(other(other(other(other(other(p2,p3),p4),p5),p6),p7),p6),turn(other(p1,p2),p5)]
+read zero = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read code0b1 = other(compare(other(p0,p5),before),compare(other(p0,p5),after))
+read reqcode0b1 = [0,0,0,1,1,1,0,0,0,1,1,1,0,0,0,1,1,1,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0,1,1,1,0,1,1,1,0,1,1,1,0,0,0,1,0,1,1,1,0,1,0,1,0,0,0,1,1,1,0,1,1,0,1,1,1,0,0,0,1,0,1,0,1,1,1,0,1,0,0,0,1,1,1,0,1,1,1,0,1,0,0,0,1,1,1,0,1,1,1,0,1,1,1,0,1,1,1,0,0,0,1,0,1,0,1,0,1]
+read badcode0b1 = other(code0b1,reqcode0b1)
+prove force(zero,0,badcode0b1,0)
+read code1b1 = other(compare(other(other(other(other(p0,p1),p2),p4),p7),before),compare(other(other(other(other(p0,p1),p2),p4),p7),after))
+read reqcode1b1 = [1,1,0,1,0,1,1,0,1,0,1,1,1,0,1,1,1,0,0,0,1,0,1,0,1,1,0,0,0,1,1,0,0,1,1,0,1,0,1,0,1,1,0,0,0,1,0,1,1,0,1,0,1,1,1,1,1,0,0,0,1,0,1,1,0,0,1,0,1,0,1,1,0,0,0,0,1,0,1,0,0,1,0,1,0,1,1,0,1,0,1,0,1,0,1,0,0,1,0,1,0,1,0,1,1,0,0,1,0,1,0,1,0,0,1,1,1,1,1,1,0]
+read badcode1b1 = other(code1b1,reqcode1b1)
+prove force(zero,0,badcode1b1,0)
+read code2b0 = other(compare(p0,before),compare(p0,after))
+read reqcode2b0 = [0,1,1,1,1,0,0,1,1,1,1,0,1,1,0,0,1,1,0,0,0,1,1,0,0,1,1,0,1,1,0,0,0,0,1,1,0,1,1,0,0,1,1,0,1,1,0,0,0,0,1,1,0,0,0,0,1,1,0,0,1,1,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,1,1,0,0,1,1,0,1,1,0,0,1,1,0,0,0,1,1,0,0,1,1,0,1,1,0,0,1,1,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0]
+read badcode2b0 = other(code2b0,reqcode2b0)
+prove force(zero,0,badcode2b0,0)
+read code2b1 = other(compare(p0,before),compare(p0,after))
+read reqcode2b1 = [0,1,1,1,1,0,0,1,1,1,1,0,1,1,0,0,1,1,0,0,0,1,1,0,0,1,1,0,1,1,0,0,0,0,1,1,0,1,1,0,0,1,1,0,1,1,0,0,0,0,1,1,0,0,0,0,1,1,0,0,1,1,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,1,1,0,0,1,1,0,1,1,0,0,1,1,0,0,0,1,1,0,0,1,1,0,1,1,0,0,1,1,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0]
+read badcode2b1 = other(code2b1,reqcode2b1)
+prove force(zero,0,badcode2b1,0)
+read code3b0 = other(compare(p1,before),compare(p1,after))
+read reqcode3b0 = [1,0,1,0,1,1,1,1,0,1,0,1,0,1,1,1,0,1,0,0,1,1,0,0,1,0,1,0,1,0,1,0,0,1,0,1,0,0,1,1,0,1,0,1,0,1,1,0,0,1,1,0,0,0,0,0,1,0,1,1,1,0,0,0,0,0,1,1,0,1,0,1,0,0,0,0,1,1,0,0,0,0,1,1,1,0,1,0,0,1,1,0,0,0,1,1,1,1,0,0,0,1,1,0,1,0,1,0,1,1,0,1,0,1,0,0,0,0,0,0,0]
+read badcode3b0 = other(code3b0,reqcode3b0)
+prove force(zero,0,badcode3b0,0)
+read code3b1 = other(compare(other(other(p1,p3),p6),before),compare(other(other(p1,p3),p6),after))
+read reqcode3b1 = [1,1,0,0,1,0,1,0,1,1,0,0,1,0,1,0,0,1,0,1,1,0,1,1,1,1,0,1,0,1,1,1,0,0,0,1,0,0,1,0,0,1,0,0,1,0,1,1,0,0,1,0,0,1,0,1,0,1,1,0,1,0,0,1,0,1,1,0,1,1,0,0,0,1,0,1,1,0,1,1,0,0,1,0,0,1,1,1,1,0,1,1,0,0,1,0,1,0,1,1,1,0,1,1,0,1,1,1,1,0,1,1,0,0,0,1,0,1,0,1,1]
+read badcode3b1 = other(code3b1,reqcode3b1)
+prove force(zero,0,badcode3b1,0)
+read code4b0 = other(compare(p2,before),compare(p2,after))
+read reqcode4b0 = [1,0,1,0,1,1,1,1,0,1,0,1,0,1,1,1,0,1,0,0,0,0,1,1,0,1,0,1,0,1,0,1,1,0,1,0,1,1,0,0,1,0,1,0,1,0,0,1,1,0,0,1,0,0,0,0,1,0,1,1,1,0,0,0,0,0,1,1,0,1,0,1,0,0,0,0,0,0,1,1,1,1,0,0,0,1,0,1,1,0,0,1,1,1,0,0,0,0,1,1,1,0,0,1,0,1,0,1,1,1,0,1,0,1,0,0,0,0,0,0,0]
+read badcode4b0 = other(code4b0,reqcode4b0)
+prove force(zero,0,badcode4b0,0)
+read code4b1 = other(compare(other(other(p1,p3),p6),before),compare(other(other(p1,p3),p6),after))
+read reqcode4b1 = [1,1,0,0,1,0,1,0,1,1,0,0,1,0,1,0,0,1,0,1,1,0,1,1,1,1,0,1,0,1,1,1,0,0,0,1,0,0,1,0,0,1,0,0,1,0,1,1,0,0,1,0,0,1,0,1,0,1,1,0,1,0,0,1,0,1,1,0,1,1,0,0,0,1,0,1,1,0,1,1,0,0,1,0,0,1,1,1,1,0,1,1,0,0,1,0,1,0,1,1,1,0,1,1,0,1,1,1,1,0,1,1,0,0,0,1,0,1,0,1,1]
+read badcode4b1 = other(code4b1,reqcode4b1)
+prove force(zero,0,badcode4b1,0)
+read code5b0 = other(compare(p3,before),compare(p3,after))
+read reqcode5b0 = [0,1,1,1,1,0,0,1,1,1,1,0,0,0,1,1,0,0,1,1,0,1,1,0,0,1,1,0,0,0,1,1,1,1,0,0,0,1,1,0,0,1,1,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,1,1,0,0,1,1,1,1,1,0,0,0,0,1,0,0,0,0,1,0,0,1,1,0,0,1,1,1,0,0,1,1,0,0,1,0,0,1,1,0,0,1,1,1,0,0,1,1,0,0,1,0,0,0,0,1,1,1,0,0,0,0,0]
+read badcode5b0 = other(code5b0,reqcode5b0)
+prove force(zero,0,badcode5b0,0)
+read code5b1 = other(compare(p3,before),compare(p3,after))
+read reqcode5b1 = [0,1,1,1,1,0,0,1,1,1,1,0,0,0,1,1,0,0,1,1,0,1,1,0,0,1,1,0,0,0,1,1,1,1,0,0,0,1,1,0,0,1,1,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,1,1,0,0,1,1,1,1,1,0,0,0,0,1,0,0,0,0,1,0,0,1,1,0,0,1,1,1,0,0,1,1,0,0,1,0,0,1,1,0,0,1,1,1,0,0,1,1,0,0,1,0,0,0,0,1,1,1,0,0,0,0,0]
+read badcode5b1 = other(code5b1,reqcode5b1)
+prove force(zero,0,badcode5b1,0)
+read code6b0 = other(compare(p4,before),compare(p4,after))
+read reqcode6b0 = [1,0,1,0,1,1,0,0,1,0,1,0,0,1,1,1,0,1,1,1,1,1,0,0,0,1,0,1,1,0,1,0,1,0,1,0,1,1,0,0,0,1,0,1,1,0,0,1,0,1,1,0,1,1,0,0,0,1,0,0,0,1,0,0,0,0,0,0,1,0,1,0,0,0,1,1,1,1,0,0,1,1,0,0,1,0,1,0,1,0,0,1,1,1,0,0,1,1,0,0,1,0,0,1,1,0,1,0,0,0,1,0,1,0,0,0,1,1,0,0,0]
+read badcode6b0 = other(code6b0,reqcode6b0)
+prove force(zero,0,badcode6b0,0)
+read code6b1 = other(compare(other(other(p0,p3),p4),before),compare(other(other(p0,p3),p4),after))
+read reqcode6b1 = [1,0,1,0,1,1,0,0,1,0,1,0,1,0,0,0,1,0,0,0,1,1,0,0,0,1,0,1,0,1,0,1,0,1,0,1,1,1,0,0,0,1,0,1,0,1,1,0,1,0,0,1,1,1,0,0,1,0,1,1,1,0,1,1,1,1,1,1,0,1,0,1,0,0,1,1,0,0,1,1,0,0,1,1,1,0,1,0,1,0,0,1,0,0,1,1,0,0,1,1,1,0,0,1,1,0,1,0,1,1,0,1,0,1,1,1,1,1,0,0,0]
+read badcode6b1 = other(code6b1,reqcode6b1)
+prove force(zero,0,badcode6b1,0)
+read code7b0 = other(compare(p5,before),compare(p5,after))
+read reqcode7b0 = [0,1,1,0,0,1,0,1,1,0,0,1,1,1,0,1,0,0,0,1,0,1,1,1,0,1,1,1,1,1,0,1,0,1,0,0,0,0,0,1,0,0,0,1,1,1,0,1,0,1,0,0,0,1,0,1,1,1,0,1,0,0,0,1,1,0,1,0,0,1,1,0,1,0,1,0,1,0,0,0,1,1,1,0,0,0,1,0,0,0,1,0,1,1,1,0,1,0,0,0,0,0,1,0,0,0,1,0,1,0,0,1,1,0,1,0,1,0,1,0,1]
+read badcode7b0 = other(code7b0,reqcode7b0)
+prove force(zero,0,badcode7b0,0)
+read code7b1 = other(compare(other(other(p0,p1),p2),before),compare(other(other(p0,p1),p2),after))
+read reqcode7b1 = [0,1,1,1,1,0,0,1,1,1,1,0,1,1,0,0,1,1,0,0,1,0,0,1,1,0,0,1,0,0,1,1,1,1,0,0,1,0,0,1,1,0,0,1,0,0,1,1,1,1,0,0,0,0,0,0,1,1,0,0,1,1,0,0,0,0,0,1,1,1,1,0,0,0,0,0,1,0,0,1,1,0,0,1,0,0,1,1,0,0,1,1,1,0,0,1,1,0,0,1,0,0,1,1,0,0,1,1,0,1,1,1,1,0,0,0,0,0,0,0,0]
+read badcode7b1 = other(code7b1,reqcode7b1)
+prove force(zero,0,badcode7b1,0)
+read code8b0 = other(compare(p6,before),compare(p6,after))
+read reqcode8b0 = [0,0,0,1,1,1,0,0,0,1,1,1,1,1,1,0,0,0,1,0,0,0,0,1,0,0,0,1,1,1,1,0,1,0,0,0,0,1,1,1,0,1,1,1,1,1,1,0,1,0,0,0,0,1,0,1,1,1,1,0,0,0,1,0,1,0,1,1,1,0,0,0,0,1,0,1,1,1,1,0,1,0,0,0,0,0,0,1,0,0,0,1,1,0,0,0,1,1,1,0,0,0,0,1,0,0,0,1,1,1,1,0,0,0,1,0,0,1,0,1,1]
+read badcode8b0 = other(code8b0,reqcode8b0)
+prove force(zero,0,badcode8b0,0)
+read code8b1 = other(compare(other(other(p1,p2),p6),before),compare(other(other(p1,p2),p6),after))
+read reqcode8b1 = [0,0,0,1,1,1,0,0,0,1,1,1,1,1,1,0,0,0,1,0,1,1,1,0,1,1,1,0,0,0,0,1,0,1,1,1,1,0,0,0,1,0,0,0,0,0,0,1,0,1,1,1,0,1,0,1,1,1,1,0,0,0,1,0,1,0,1,1,1,0,0,0,0,1,0,1,0,0,0,1,0,1,1,1,1,1,1,0,1,1,1,0,0,1,1,1,0,0,0,1,1,1,1,0,1,1,1,0,1,1,1,0,0,0,1,0,0,1,0,1,1]
+read badcode8b1 = other(code8b1,reqcode8b1)
+prove force(zero,0,badcode8b1,0)
+read code9b0 = other(compare(p7,before),compare(p7,after))
+read reqcode9b0 = [0,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,1,0,0,1,1,1,1,1,1,0,0,1,1,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,1,1,0,0,1,1,0]
+read badcode9b0 = other(code9b0,reqcode9b0)
+prove force(zero,0,badcode9b0,0)
+read code9b1 = other(compare(other(p3,p4),before),compare(other(p3,p4),after))
+read reqcode9b1 = [1,1,0,1,0,1,0,1,0,1,0,0,0,1,0,0,0,1,0,0,1,0,1,0,0,0,1,1,1,0,0,1,0,1,1,0,1,0,1,0,0,0,1,1,1,0,1,0,1,0,1,0,1,1,0,0,0,1,1,1,0,1,1,1,1,1,1,0,1,0,1,1,0,0,1,1,0,1,0,1,0,1,0,1,0,1,1,0,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,1,0,1,0,1,0,1,1,1,1,1,1,0,0,0]
+read badcode9b1 = other(code9b1,reqcode9b1)
+prove force(zero,0,badcode9b1,0)
