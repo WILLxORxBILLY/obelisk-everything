@@ -324,3 +324,8 @@ print(json.dumps({'native_and_standard_compiler_cases':[{'dimension':n,'diag':d,
 }
 
 ```
+
+
+## External priority correction (2027-01-02, 18:21 UTC)
+
+The abstract reflection-length part of Theorem B is **known mathematics**, not a new worldwide result. D. E. Taylor, *The Geometry of the Classical Groups* (Heldermann, 1992), Theorem 11.41, p.158, explicitly gives the F2 reflection-length classification including rank+4 for maximal totally singular moved space, and the O+(4,2) exception. See [author's text, theorem 11.41](https://mail.maths.usyd.edu.au/u/don/papers/gcg.pdf#page=166), [publisher's bibliographic record](https://www.heldermann.de/SSPM/SSPM09/sspm09.htm), and [McCammond and Paolini, Factoring isometries of quadratic spaces into reflections (2022), §2](https://www.sciencedirect.com/science/article/abs/pii/S0021869322001260), which expressly refers the F2 case to Taylor. Thus our result is an independent native-algorithm rederivation/specialization with explicit commuting block compiler, not priority on reflection length. Likewise the cold Lagrangian alternating-matrix group is a classical parabolic subgroup construction. The record-access distinction, concrete J8 turn words, and exact binary acquisition statement are the Obelisk-specific composition; their independent external priority has not been established. No change to the validity of the derivation or arithmetic replay. The new work should now target constrained installed actors and intermediate preservation/authentication contracts beyond classical reflection length.
