@@ -1,0 +1,185 @@
+{
+ "nodes": [
+  {
+   "id": "rv-quarter",
+   "title": "A root on the full bank",
+   "statement": "The scalar root 2γ = β exists on G, all roots form a packet of size 2^84, and each cyclic singular restriction table determines precisely two opposite classes.",
+   "source": "ROOTS.md",
+   "status": "Written proof and exact controls"
+  },
+  {
+   "id": "rv-gram",
+   "title": "A fixed binary moment",
+   "statement": "Columns of the singular support sum to zero, their number is even and their outer products sum to the inverse comparison matrix.",
+   "source": "ROOTS.md",
+   "status": "Written proof and exact controls"
+  },
+  {
+   "id": "rv-cells",
+   "title": "Extremal leakage determines the split",
+   "statement": "The 24,192 minimum scalar roots expose ten singular grades each and correspond to the ordered perpendicular pairs of minus-type cells. The quaternion cycle distinguishes their order.",
+   "source": "ROOTS.md",
+   "status": "Written proof and exact controls"
+  },
+  {
+   "id": "rv-read",
+   "title": "Six simultaneous comparisons",
+   "statement": "On singular nonzero grade inputs six linear readers suffice and are necessary to predict exposure. They can also be used for marked-axis detection.",
+   "source": "ROOTS.md",
+   "status": "Written proof and exact controls"
+  },
+  {
+   "id": "rv-external",
+   "title": "The previous plane threshold",
+   "statement": "The mixed fifth class is abelian blind, with nonzero restriction to any quaternion plane times the external cycle precisely for period divisible by eight.",
+   "source": "https://github.com/WILLxORxBILLY/obelisk-everything/blob/93fe36cb4052e4a806e7f5981b0280e425f7d1b1/new/quaternionic-descent/ARCHIVE.md",
+   "status": "Incoming theorem independently extended"
+  },
+  {
+   "id": "rv-carry",
+   "title": "Four levels see beyond quaternion planes",
+   "statement": "For a period divisible by four but not eight the fifth class detects exactly projections containing a perpendicular quaternion and dihedral pair. The minimal witnesses are precisely the 24,192 possible first cells.",
+   "source": "CARRY.md",
+   "status": "Written proof and exact controls"
+  },
+  {
+   "id": "rv-positions",
+   "title": "A change of moving interface",
+   "statement": "Trivializing the level-four response with a stationary external cycle costs four frame positions or 256 with all native transports. A freely moving parity bit costs just two.",
+   "source": "CARRY.md",
+   "status": "Written proof and exact controls"
+  },
+  {
+   "id": "rv-decoder",
+   "title": "One noncommuting cycle",
+   "statement": "H³(G,D) is C₄ ⊕ C₂⁸³. Eighty-three selected singular probes and one quaternion cycle determine any class. The bound of 84 requests and 85 bits is sharp.",
+   "source": "DECODE.md",
+   "status": "Written proof and exact controls"
+  },
+  {
+   "id": "rv-closure",
+   "title": "All scalar singular records",
+   "statement": "Parity zero on each maximal singular four-space is necessary and sufficient for a singular report. One six-dimensional slice then determines the branch.",
+   "source": "DECODE.md",
+   "status": "Written proof and exact controls"
+  },
+  {
+   "id": "rv-distance",
+   "title": "Sharp line corruption limits",
+   "statement": "The whole singular report code has binary parameters [135,84,10]. Within a fixed doubling branch the difference code has parameters [135,83,12].",
+   "source": "DECODE.md",
+   "status": "Written proof and exact controls"
+  },
+  {
+   "id": "rv-exchange",
+   "title": "The sign of cell exchange",
+   "statement": "A minimum root extends over the calibrated semidirect exchange exactly for conjugating coefficients among the two allowed choices. An explicit binary pair term repairs its crossed coboundary.",
+   "source": "EXCHANGE.md",
+   "status": "Written proof, native chart, integer controls and Lean components"
+  }
+ ],
+ "edges": [
+  {
+   "from": "pe4-anom",
+   "to": "rv-quarter",
+   "type": "construction",
+   "claim": "Correct the integer cubic in quarters by a central bit and two binary cup-switch terms."
+  },
+  {
+   "from": "rv-quarter",
+   "to": "rv-gram",
+   "type": "implication",
+   "claim": "The quartic top term of every restriction table survives every cubic correction."
+  },
+  {
+   "from": "rv-gram",
+   "to": "rv-cells",
+   "type": "implication",
+   "claim": "Saturating rank and parity leaves an orthogonal projection of rank two with exactly two unit columns up to equality."
+  },
+  {
+   "from": "to4-orbit",
+   "to": "rv-cells",
+   "type": "instantiation",
+   "claim": "The native orbit of signed roots forgets cell order to yield the original unsigned acquisition panels."
+  },
+  {
+   "from": "rv-cells",
+   "to": "rv-read",
+   "type": "construction",
+   "claim": "A two-dimensional anisotropic kernel in one cell avoids every mixed question pair."
+  },
+  {
+   "from": "pe4-nest",
+   "to": "rv-read",
+   "type": "instantiation",
+   "claim": "The same six produced readers have exactly this kernel."
+  },
+  {
+   "from": "pe4-five",
+   "to": "rv-external",
+   "type": "construction",
+   "claim": "The eight-cycle local witness extends to every plane."
+  },
+  {
+   "from": "rv-external",
+   "to": "rv-carry",
+   "type": "implication",
+   "claim": "Integral carry reduces global vanishing to higher divisibility of the third class."
+  },
+  {
+   "from": "rv-quarter",
+   "to": "rv-carry",
+   "type": "implication",
+   "claim": "The square root resolves the even periods with only one factor two."
+  },
+  {
+   "from": "rv-cells",
+   "to": "rv-carry",
+   "type": "instantiation",
+   "claim": "The minimum first cell is a central product of quaternion and dihedral planes."
+  },
+  {
+   "from": "rv-carry",
+   "to": "rv-positions",
+   "type": "resource",
+   "claim": "Stationary external motion requires a projected stabilizer containing no mixed cell."
+  },
+  {
+   "from": "transport4",
+   "to": "rv-positions",
+   "type": "shared-lemma",
+   "claim": "A projected stabilizer forces a separate orbit for each of its native images."
+  },
+  {
+   "from": "rv-quarter",
+   "to": "rv-decoder",
+   "type": "implication",
+   "claim": "The inflation kernel of the singular readings and the quarter-valued cycle give an optimal reconstruction."
+  },
+  {
+   "from": "rv-decoder",
+   "to": "rv-closure",
+   "type": "implication",
+   "claim": "The computed dimension matches the rank left by the maximal commuting planes."
+  },
+  {
+   "from": "rv-closure",
+   "to": "rv-distance",
+   "type": "implication",
+   "claim": "A hypothetical weight-eight affine flat violates a maximal commuting test."
+  },
+  {
+   "from": "rv-cells",
+   "to": "rv-distance",
+   "type": "instantiation",
+   "claim": "Pairs of minimum exposed sets with four common points attain distance twelve."
+  },
+  {
+   "from": "rv-cells",
+   "to": "rv-exchange",
+   "type": "construction",
+   "claim": "Opposite quaternion readings force inversion. The cup-one swap correction makes it sufficient for the calibrated involution."
+  }
+ ]
+}

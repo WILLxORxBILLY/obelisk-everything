@@ -1,0 +1,103 @@
+{
+ "nodes": [
+  {
+   "id": "sv-pred",
+   "title": "Ten position keys",
+   "statement": "The order-four marker writes half-weight charge on all dirty starts. All ten native dual position predicates are singular in the five-plus-five split.",
+   "status": "Written proof and finite replay",
+   "source": "README.md"
+  },
+  {
+   "id": "sv-circuit",
+   "title": "One extra slot fails",
+   "statement": "Any shortest universal dirty four-state charge word excludes singleton control patterns. In nondegenerate rank divisible by four even rank plus one charged tests cannot suffice.",
+   "status": "Written proof and finite replay",
+   "source": "README.md"
+  },
+  {
+   "id": "sv-arf",
+   "title": "Arf sign changes the minimum",
+   "statement": "With one charged comparison and a conditional four-state permutation per instruction the plus and minus minima are 6 and 7 in rank four, 11 and 10 in rank eight.",
+   "status": "Written proof and finite replay",
+   "source": "README.md"
+  },
+  {
+   "id": "sv-joint",
+   "title": "Nonlocal charge",
+   "statement": "Restricting to within-cell tests costs 14 instructions for joint charge. Nonlocal keys reduce this to 11. A 2424-attempt F18 construction works on all 57600 starts.",
+   "status": "Written proof and finite replay",
+   "source": "README.md"
+  },
+  {
+   "id": "sv-log",
+   "title": "Which diary spoils the phase?",
+   "statement": "Two equally loaded six-pulse histories have opposite scalar signs. Unordered contact counts agree on every grade. Ordered hit strings differ in four places exactly on the first hit fibre.",
+   "status": "Written proof and finite replay",
+   "source": "SOURCE.md"
+  },
+  {
+   "id": "sv-stop",
+   "title": "Source-bound stop",
+   "statement": "With calibrated isolated data pulses and binary output only, r independent tests accepting every completed packet attain sharp worst false acceptance (3/4)^r for a proper synchronous prefix.",
+   "status": "Written proof and finite replay",
+   "source": "SOURCE.md"
+  },
+  {
+   "id": "sv-uniform",
+   "title": "All ranks divisible by four",
+   "statement": "In rank r=4k>0 the sign (−1)^(k+1) costs exactly r+2 charged instructions. Sign (−1)^k costs r+2 or r+3 in the same dirty marker service.",
+   "source": "UNIFORM.md",
+   "status": "Written proof and controls to rank 128"
+  }
+ ],
+ "edges": [
+  {
+   "from": "sv-pred",
+   "to": "sv-arf",
+   "type": "resource",
+   "claim": "The charged control restriction excludes the position-key construction."
+  },
+  {
+   "from": "sv-circuit",
+   "to": "sv-arf",
+   "type": "implication",
+   "claim": "Combine the general rank lower bound with the finite two-extra-slot exclusion."
+  },
+  {
+   "from": "sv-arf",
+   "to": "sv-joint",
+   "type": "construction",
+   "claim": "Restrict either input cell to zero to force seven local tests on the other."
+  },
+  {
+   "from": "reverse4",
+   "to": "sv-log",
+   "type": "construction",
+   "claim": "Swap the two helper pairs of the positive inverse to give a balanced negative phase."
+  },
+  {
+   "from": "sv-log",
+   "to": "sv-stop",
+   "type": "instantiation",
+   "claim": "Truncate the two orders at every common prefix length."
+  },
+  {
+   "from": "sv-pred",
+   "to": "sv-log",
+   "type": "shared-lemma",
+   "claim": "Polarization of the same half-weight yields the actor commutation sign."
+  },
+  {
+   "from": "sv-circuit",
+   "to": "sv-uniform",
+   "type": "implication",
+   "claim": "The odd-length collision excludes r+1."
+  },
+  {
+   "from": "sv-uniform",
+   "to": "sv-arf",
+   "type": "instantiation",
+   "claim": "Apply the finite r+2 exclusions at ranks four and eight."
+  }
+ ]
+}

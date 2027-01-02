@@ -1,0 +1,863 @@
+model Literal_words { case 256 }
+word g0 = word("XIIII")
+word g1 = word("YIIII")
+word g2 = word("ZXIII")
+word g3 = word("ZYIII")
+word g4 = word("ZZXII")
+word g5 = word("ZZYII")
+word g6 = word("ZZZXI")
+word g7 = word("ZZZYI")
+word g8 = word("ZZZZX")
+word g9 = word("ZZZZY")
+word w0 = word("IIIII")
+read sq0 = [enact(enact(w0,w0),"sign")]
+prove force([0],0,sq0,0)
+word w1 = enact(g1,g9)
+read sq1 = [enact(enact(w1,w1),"sign")]
+prove force([0],0,sq1,1)
+word w2 = enact(g2,g9)
+read sq2 = [enact(enact(w2,w2),"sign")]
+prove force([0],0,sq2,1)
+word w3 = enact(g1,g2)
+read sq3 = [enact(enact(w3,w3),"sign")]
+prove force([0],0,sq3,1)
+word w4 = enact(g1,g3)
+read sq4 = [enact(enact(w4,w4),"sign")]
+prove force([0],0,sq4,1)
+word w5 = enact(g3,g9)
+read sq5 = [enact(enact(w5,w5),"sign")]
+prove force([0],0,sq5,1)
+word w6 = enact(enact(enact(g1,g2),g3),g9)
+read sq6 = [enact(enact(w6,w6),"sign")]
+prove force([0],0,sq6,0)
+word w7 = enact(g2,g3)
+read sq7 = [enact(enact(w7,w7),"sign")]
+prove force([0],0,sq7,1)
+word w8 = enact(enact(enact(enact(enact(g0,g1),g6),g7),g8),g9)
+read sq8 = [enact(enact(w8,w8),"sign")]
+prove force([0],0,sq8,1)
+word w9 = enact(enact(enact(g0,g6),g7),g8)
+read sq9 = [enact(enact(w9,w9),"sign")]
+prove force([0],0,sq9,0)
+word w10 = enact(enact(enact(enact(enact(g0,g1),g2),g6),g7),g8)
+read sq10 = [enact(enact(w10,w10),"sign")]
+prove force([0],0,sq10,1)
+word w11 = enact(enact(enact(enact(enact(g0,g2),g6),g7),g8),g9)
+read sq11 = [enact(enact(w11,w11),"sign")]
+prove force([0],0,sq11,1)
+word w12 = enact(enact(enact(enact(enact(g0,g3),g6),g7),g8),g9)
+read sq12 = [enact(enact(w12,w12),"sign")]
+prove force([0],0,sq12,1)
+word w13 = enact(enact(enact(enact(enact(g0,g1),g3),g6),g7),g8)
+read sq13 = [enact(enact(w13,w13),"sign")]
+prove force([0],0,sq13,1)
+word w14 = enact(enact(enact(enact(enact(g0,g2),g3),g6),g7),g8)
+read sq14 = [enact(enact(w14,w14),"sign")]
+prove force([0],0,sq14,1)
+word w15 = enact(enact(enact(enact(enact(enact(enact(g0,g1),g2),g3),g6),g7),g8),g9)
+read sq15 = [enact(enact(w15,w15),"sign")]
+prove force([0],0,sq15,0)
+word w16 = enact(enact(enact(enact(enact(g0,g2),g5),g7),g8),g9)
+read sq16 = [enact(enact(w16,w16),"sign")]
+prove force([0],0,sq16,1)
+word w17 = enact(enact(enact(enact(enact(g0,g1),g2),g5),g7),g8)
+read sq17 = [enact(enact(w17,w17),"sign")]
+prove force([0],0,sq17,1)
+word w18 = enact(enact(enact(g0,g5),g7),g8)
+read sq18 = [enact(enact(w18,w18),"sign")]
+prove force([0],0,sq18,0)
+word w19 = enact(enact(enact(enact(enact(g0,g1),g5),g7),g8),g9)
+read sq19 = [enact(enact(w19,w19),"sign")]
+prove force([0],0,sq19,1)
+word w20 = enact(enact(enact(enact(enact(enact(enact(g0,g1),g2),g3),g5),g7),g8),g9)
+read sq20 = [enact(enact(w20,w20),"sign")]
+prove force([0],0,sq20,0)
+word w21 = enact(enact(enact(enact(enact(g0,g2),g3),g5),g7),g8)
+read sq21 = [enact(enact(w21,w21),"sign")]
+prove force([0],0,sq21,1)
+word w22 = enact(enact(enact(enact(enact(g0,g1),g3),g5),g7),g8)
+read sq22 = [enact(enact(w22,w22),"sign")]
+prove force([0],0,sq22,1)
+word w23 = enact(enact(enact(enact(enact(g0,g3),g5),g7),g8),g9)
+read sq23 = [enact(enact(w23,w23),"sign")]
+prove force([0],0,sq23,1)
+word w24 = enact(enact(enact(g1,g2),g5),g6)
+read sq24 = [enact(enact(w24,w24),"sign")]
+prove force([0],0,sq24,0)
+word w25 = enact(enact(enact(g2,g5),g6),g9)
+read sq25 = [enact(enact(w25,w25),"sign")]
+prove force([0],0,sq25,0)
+word w26 = enact(enact(enact(g1,g5),g6),g9)
+read sq26 = [enact(enact(w26,w26),"sign")]
+prove force([0],0,sq26,0)
+word w27 = enact(g5,g6)
+read sq27 = [enact(enact(w27,w27),"sign")]
+prove force([0],0,sq27,1)
+word w28 = enact(enact(enact(g2,g3),g5),g6)
+read sq28 = [enact(enact(w28,w28),"sign")]
+prove force([0],0,sq28,0)
+word w29 = enact(enact(enact(enact(enact(g1,g2),g3),g5),g6),g9)
+read sq29 = [enact(enact(w29,w29),"sign")]
+prove force([0],0,sq29,1)
+word w30 = enact(enact(enact(g3,g5),g6),g9)
+read sq30 = [enact(enact(w30,w30),"sign")]
+prove force([0],0,sq30,0)
+word w31 = enact(enact(enact(g1,g3),g5),g6)
+read sq31 = [enact(enact(w31,w31),"sign")]
+prove force([0],0,sq31,0)
+word w32 = enact(g2,g4)
+read sq32 = [enact(enact(w32,w32),"sign")]
+prove force([0],0,sq32,1)
+word w33 = enact(enact(enact(g1,g2),g4),g9)
+read sq33 = [enact(enact(w33,w33),"sign")]
+prove force([0],0,sq33,0)
+word w34 = enact(g4,g9)
+read sq34 = [enact(enact(w34,w34),"sign")]
+prove force([0],0,sq34,1)
+word w35 = enact(g1,g4)
+read sq35 = [enact(enact(w35,w35),"sign")]
+prove force([0],0,sq35,1)
+word w36 = enact(enact(enact(g1,g2),g3),g4)
+read sq36 = [enact(enact(w36,w36),"sign")]
+prove force([0],0,sq36,0)
+word w37 = enact(enact(enact(g2,g3),g4),g9)
+read sq37 = [enact(enact(w37,w37),"sign")]
+prove force([0],0,sq37,0)
+word w38 = enact(enact(enact(g1,g3),g4),g9)
+read sq38 = [enact(enact(w38,w38),"sign")]
+prove force([0],0,sq38,0)
+word w39 = enact(g3,g4)
+read sq39 = [enact(enact(w39,w39),"sign")]
+prove force([0],0,sq39,1)
+word w40 = enact(enact(enact(enact(enact(enact(enact(g0,g1),g2),g4),g6),g7),g8),g9)
+read sq40 = [enact(enact(w40,w40),"sign")]
+prove force([0],0,sq40,0)
+word w41 = enact(enact(enact(enact(enact(g0,g2),g4),g6),g7),g8)
+read sq41 = [enact(enact(w41,w41),"sign")]
+prove force([0],0,sq41,1)
+word w42 = enact(enact(enact(enact(enact(g0,g1),g4),g6),g7),g8)
+read sq42 = [enact(enact(w42,w42),"sign")]
+prove force([0],0,sq42,1)
+word w43 = enact(enact(enact(enact(enact(g0,g4),g6),g7),g8),g9)
+read sq43 = [enact(enact(w43,w43),"sign")]
+prove force([0],0,sq43,1)
+word w44 = enact(enact(enact(enact(enact(enact(enact(g0,g2),g3),g4),g6),g7),g8),g9)
+read sq44 = [enact(enact(w44,w44),"sign")]
+prove force([0],0,sq44,0)
+word w45 = enact(enact(enact(enact(enact(enact(enact(g0,g1),g2),g3),g4),g6),g7),g8)
+read sq45 = [enact(enact(w45,w45),"sign")]
+prove force([0],0,sq45,0)
+word w46 = enact(enact(enact(enact(enact(g0,g3),g4),g6),g7),g8)
+read sq46 = [enact(enact(w46,w46),"sign")]
+prove force([0],0,sq46,1)
+word w47 = enact(enact(enact(enact(enact(enact(enact(g0,g1),g3),g4),g6),g7),g8),g9)
+read sq47 = [enact(enact(w47,w47),"sign")]
+prove force([0],0,sq47,0)
+word w48 = enact(enact(enact(enact(enact(g0,g4),g5),g7),g8),g9)
+read sq48 = [enact(enact(w48,w48),"sign")]
+prove force([0],0,sq48,1)
+word w49 = enact(enact(enact(enact(enact(g0,g1),g4),g5),g7),g8)
+read sq49 = [enact(enact(w49,w49),"sign")]
+prove force([0],0,sq49,1)
+word w50 = enact(enact(enact(enact(enact(g0,g2),g4),g5),g7),g8)
+read sq50 = [enact(enact(w50,w50),"sign")]
+prove force([0],0,sq50,1)
+word w51 = enact(enact(enact(enact(enact(enact(enact(g0,g1),g2),g4),g5),g7),g8),g9)
+read sq51 = [enact(enact(w51,w51),"sign")]
+prove force([0],0,sq51,0)
+word w52 = enact(enact(enact(enact(enact(enact(enact(g0,g1),g3),g4),g5),g7),g8),g9)
+read sq52 = [enact(enact(w52,w52),"sign")]
+prove force([0],0,sq52,0)
+word w53 = enact(enact(enact(enact(enact(g0,g3),g4),g5),g7),g8)
+read sq53 = [enact(enact(w53,w53),"sign")]
+prove force([0],0,sq53,1)
+word w54 = enact(enact(enact(enact(enact(enact(enact(g0,g1),g2),g3),g4),g5),g7),g8)
+read sq54 = [enact(enact(w54,w54),"sign")]
+prove force([0],0,sq54,0)
+word w55 = enact(enact(enact(enact(enact(enact(enact(g0,g2),g3),g4),g5),g7),g8),g9)
+read sq55 = [enact(enact(w55,w55),"sign")]
+prove force([0],0,sq55,0)
+word w56 = enact(enact(enact(g1,g4),g5),g6)
+read sq56 = [enact(enact(w56,w56),"sign")]
+prove force([0],0,sq56,0)
+word w57 = enact(enact(enact(g4,g5),g6),g9)
+read sq57 = [enact(enact(w57,w57),"sign")]
+prove force([0],0,sq57,0)
+word w58 = enact(enact(enact(enact(enact(g1,g2),g4),g5),g6),g9)
+read sq58 = [enact(enact(w58,w58),"sign")]
+prove force([0],0,sq58,1)
+word w59 = enact(enact(enact(g2,g4),g5),g6)
+read sq59 = [enact(enact(w59,w59),"sign")]
+prove force([0],0,sq59,0)
+word w60 = enact(enact(enact(g3,g4),g5),g6)
+read sq60 = [enact(enact(w60,w60),"sign")]
+prove force([0],0,sq60,0)
+word w61 = enact(enact(enact(enact(enact(g1,g3),g4),g5),g6),g9)
+read sq61 = [enact(enact(w61,w61),"sign")]
+prove force([0],0,sq61,1)
+word w62 = enact(enact(enact(enact(enact(g2,g3),g4),g5),g6),g9)
+read sq62 = [enact(enact(w62,w62),"sign")]
+prove force([0],0,sq62,1)
+word w63 = enact(enact(enact(enact(enact(g1,g2),g3),g4),g5),g6)
+read sq63 = [enact(enact(w63,w63),"sign")]
+prove force([0],0,sq63,1)
+word w64 = enact(enact(enact(enact(enact(g1,g2),g4),g6),g7),g9)
+read sq64 = [enact(enact(w64,w64),"sign")]
+prove force([0],0,sq64,1)
+word w65 = enact(enact(enact(g2,g4),g6),g7)
+read sq65 = [enact(enact(w65,w65),"sign")]
+prove force([0],0,sq65,0)
+word w66 = enact(enact(enact(g1,g4),g6),g7)
+read sq66 = [enact(enact(w66,w66),"sign")]
+prove force([0],0,sq66,0)
+word w67 = enact(enact(enact(g4,g6),g7),g9)
+read sq67 = [enact(enact(w67,w67),"sign")]
+prove force([0],0,sq67,0)
+word w68 = enact(enact(enact(enact(enact(g2,g3),g4),g6),g7),g9)
+read sq68 = [enact(enact(w68,w68),"sign")]
+prove force([0],0,sq68,1)
+word w69 = enact(enact(enact(enact(enact(g1,g2),g3),g4),g6),g7)
+read sq69 = [enact(enact(w69,w69),"sign")]
+prove force([0],0,sq69,1)
+word w70 = enact(enact(enact(g3,g4),g6),g7)
+read sq70 = [enact(enact(w70,w70),"sign")]
+prove force([0],0,sq70,0)
+word w71 = enact(enact(enact(enact(enact(g1,g3),g4),g6),g7),g9)
+read sq71 = [enact(enact(w71,w71),"sign")]
+prove force([0],0,sq71,1)
+word w72 = enact(enact(enact(g0,g2),g4),g8)
+read sq72 = [enact(enact(w72,w72),"sign")]
+prove force([0],0,sq72,0)
+word w73 = enact(enact(enact(enact(enact(g0,g1),g2),g4),g8),g9)
+read sq73 = [enact(enact(w73,w73),"sign")]
+prove force([0],0,sq73,1)
+word w74 = enact(enact(enact(g0,g4),g8),g9)
+read sq74 = [enact(enact(w74,w74),"sign")]
+prove force([0],0,sq74,0)
+word w75 = enact(enact(enact(g0,g1),g4),g8)
+read sq75 = [enact(enact(w75,w75),"sign")]
+prove force([0],0,sq75,0)
+word w76 = enact(enact(enact(enact(enact(g0,g1),g2),g3),g4),g8)
+read sq76 = [enact(enact(w76,w76),"sign")]
+prove force([0],0,sq76,1)
+word w77 = enact(enact(enact(enact(enact(g0,g2),g3),g4),g8),g9)
+read sq77 = [enact(enact(w77,w77),"sign")]
+prove force([0],0,sq77,1)
+word w78 = enact(enact(enact(enact(enact(g0,g1),g3),g4),g8),g9)
+read sq78 = [enact(enact(w78,w78),"sign")]
+prove force([0],0,sq78,1)
+word w79 = enact(enact(enact(g0,g3),g4),g8)
+read sq79 = [enact(enact(w79,w79),"sign")]
+prove force([0],0,sq79,0)
+word w80 = enact(enact(enact(enact(enact(g0,g1),g4),g5),g6),g8)
+read sq80 = [enact(enact(w80,w80),"sign")]
+prove force([0],0,sq80,1)
+word w81 = enact(enact(enact(enact(enact(g0,g4),g5),g6),g8),g9)
+read sq81 = [enact(enact(w81,w81),"sign")]
+prove force([0],0,sq81,1)
+word w82 = enact(enact(enact(enact(enact(enact(enact(g0,g1),g2),g4),g5),g6),g8),g9)
+read sq82 = [enact(enact(w82,w82),"sign")]
+prove force([0],0,sq82,0)
+word w83 = enact(enact(enact(enact(enact(g0,g2),g4),g5),g6),g8)
+read sq83 = [enact(enact(w83,w83),"sign")]
+prove force([0],0,sq83,1)
+word w84 = enact(enact(enact(enact(enact(g0,g3),g4),g5),g6),g8)
+read sq84 = [enact(enact(w84,w84),"sign")]
+prove force([0],0,sq84,1)
+word w85 = enact(enact(enact(enact(enact(enact(enact(g0,g1),g3),g4),g5),g6),g8),g9)
+read sq85 = [enact(enact(w85,w85),"sign")]
+prove force([0],0,sq85,0)
+word w86 = enact(enact(enact(enact(enact(enact(enact(g0,g2),g3),g4),g5),g6),g8),g9)
+read sq86 = [enact(enact(w86,w86),"sign")]
+prove force([0],0,sq86,0)
+word w87 = enact(enact(enact(enact(enact(enact(enact(g0,g1),g2),g3),g4),g5),g6),g8)
+read sq87 = [enact(enact(w87,w87),"sign")]
+prove force([0],0,sq87,0)
+word w88 = enact(enact(enact(g4,g5),g7),g9)
+read sq88 = [enact(enact(w88,w88),"sign")]
+prove force([0],0,sq88,0)
+word w89 = enact(enact(enact(g1,g4),g5),g7)
+read sq89 = [enact(enact(w89,w89),"sign")]
+prove force([0],0,sq89,0)
+word w90 = enact(enact(enact(g2,g4),g5),g7)
+read sq90 = [enact(enact(w90,w90),"sign")]
+prove force([0],0,sq90,0)
+word w91 = enact(enact(enact(enact(enact(g1,g2),g4),g5),g7),g9)
+read sq91 = [enact(enact(w91,w91),"sign")]
+prove force([0],0,sq91,1)
+word w92 = enact(enact(enact(enact(enact(g1,g3),g4),g5),g7),g9)
+read sq92 = [enact(enact(w92,w92),"sign")]
+prove force([0],0,sq92,1)
+word w93 = enact(enact(enact(g3,g4),g5),g7)
+read sq93 = [enact(enact(w93,w93),"sign")]
+prove force([0],0,sq93,0)
+word w94 = enact(enact(enact(enact(enact(g1,g2),g3),g4),g5),g7)
+read sq94 = [enact(enact(w94,w94),"sign")]
+prove force([0],0,sq94,1)
+word w95 = enact(enact(enact(enact(enact(g2,g3),g4),g5),g7),g9)
+read sq95 = [enact(enact(w95,w95),"sign")]
+prove force([0],0,sq95,1)
+word w96 = enact(enact(enact(g1,g6),g7),g9)
+read sq96 = [enact(enact(w96,w96),"sign")]
+prove force([0],0,sq96,0)
+word w97 = enact(g6,g7)
+read sq97 = [enact(enact(w97,w97),"sign")]
+prove force([0],0,sq97,1)
+word w98 = enact(enact(enact(g1,g2),g6),g7)
+read sq98 = [enact(enact(w98,w98),"sign")]
+prove force([0],0,sq98,0)
+word w99 = enact(enact(enact(g2,g6),g7),g9)
+read sq99 = [enact(enact(w99,w99),"sign")]
+prove force([0],0,sq99,0)
+word w100 = enact(enact(enact(g3,g6),g7),g9)
+read sq100 = [enact(enact(w100,w100),"sign")]
+prove force([0],0,sq100,0)
+word w101 = enact(enact(enact(g1,g3),g6),g7)
+read sq101 = [enact(enact(w101,w101),"sign")]
+prove force([0],0,sq101,0)
+word w102 = enact(enact(enact(g2,g3),g6),g7)
+read sq102 = [enact(enact(w102,w102),"sign")]
+prove force([0],0,sq102,0)
+word w103 = enact(enact(enact(enact(enact(g1,g2),g3),g6),g7),g9)
+read sq103 = [enact(enact(w103,w103),"sign")]
+prove force([0],0,sq103,1)
+word w104 = enact(g0,g8)
+read sq104 = [enact(enact(w104,w104),"sign")]
+prove force([0],0,sq104,1)
+word w105 = enact(enact(enact(g0,g1),g8),g9)
+read sq105 = [enact(enact(w105,w105),"sign")]
+prove force([0],0,sq105,0)
+word w106 = enact(enact(enact(g0,g2),g8),g9)
+read sq106 = [enact(enact(w106,w106),"sign")]
+prove force([0],0,sq106,0)
+word w107 = enact(enact(enact(g0,g1),g2),g8)
+read sq107 = [enact(enact(w107,w107),"sign")]
+prove force([0],0,sq107,0)
+word w108 = enact(enact(enact(g0,g1),g3),g8)
+read sq108 = [enact(enact(w108,w108),"sign")]
+prove force([0],0,sq108,0)
+word w109 = enact(enact(enact(g0,g3),g8),g9)
+read sq109 = [enact(enact(w109,w109),"sign")]
+prove force([0],0,sq109,0)
+word w110 = enact(enact(enact(enact(enact(g0,g1),g2),g3),g8),g9)
+read sq110 = [enact(enact(w110,w110),"sign")]
+prove force([0],0,sq110,1)
+word w111 = enact(enact(enact(g0,g2),g3),g8)
+read sq111 = [enact(enact(w111,w111),"sign")]
+prove force([0],0,sq111,0)
+word w112 = enact(enact(enact(enact(enact(g0,g1),g2),g5),g6),g8)
+read sq112 = [enact(enact(w112,w112),"sign")]
+prove force([0],0,sq112,1)
+word w113 = enact(enact(enact(enact(enact(g0,g2),g5),g6),g8),g9)
+read sq113 = [enact(enact(w113,w113),"sign")]
+prove force([0],0,sq113,1)
+word w114 = enact(enact(enact(enact(enact(g0,g1),g5),g6),g8),g9)
+read sq114 = [enact(enact(w114,w114),"sign")]
+prove force([0],0,sq114,1)
+word w115 = enact(enact(enact(g0,g5),g6),g8)
+read sq115 = [enact(enact(w115,w115),"sign")]
+prove force([0],0,sq115,0)
+word w116 = enact(enact(enact(enact(enact(g0,g2),g3),g5),g6),g8)
+read sq116 = [enact(enact(w116,w116),"sign")]
+prove force([0],0,sq116,1)
+word w117 = enact(enact(enact(enact(enact(enact(enact(g0,g1),g2),g3),g5),g6),g8),g9)
+read sq117 = [enact(enact(w117,w117),"sign")]
+prove force([0],0,sq117,0)
+word w118 = enact(enact(enact(enact(enact(g0,g3),g5),g6),g8),g9)
+read sq118 = [enact(enact(w118,w118),"sign")]
+prove force([0],0,sq118,1)
+word w119 = enact(enact(enact(enact(enact(g0,g1),g3),g5),g6),g8)
+read sq119 = [enact(enact(w119,w119),"sign")]
+prove force([0],0,sq119,1)
+word w120 = enact(enact(enact(g2,g5),g7),g9)
+read sq120 = [enact(enact(w120,w120),"sign")]
+prove force([0],0,sq120,0)
+word w121 = enact(enact(enact(g1,g2),g5),g7)
+read sq121 = [enact(enact(w121,w121),"sign")]
+prove force([0],0,sq121,0)
+word w122 = enact(g5,g7)
+read sq122 = [enact(enact(w122,w122),"sign")]
+prove force([0],0,sq122,1)
+word w123 = enact(enact(enact(g1,g5),g7),g9)
+read sq123 = [enact(enact(w123,w123),"sign")]
+prove force([0],0,sq123,0)
+word w124 = enact(enact(enact(enact(enact(g1,g2),g3),g5),g7),g9)
+read sq124 = [enact(enact(w124,w124),"sign")]
+prove force([0],0,sq124,1)
+word w125 = enact(enact(enact(g2,g3),g5),g7)
+read sq125 = [enact(enact(w125,w125),"sign")]
+prove force([0],0,sq125,0)
+word w126 = enact(enact(enact(g1,g3),g5),g7)
+read sq126 = [enact(enact(w126,w126),"sign")]
+prove force([0],0,sq126,0)
+word w127 = enact(enact(enact(g3,g5),g7),g9)
+read sq127 = [enact(enact(w127,w127),"sign")]
+prove force([0],0,sq127,0)
+word w128 = enact(enact(enact(enact(enact(g1,g2),g3),g5),g8),g9)
+read sq128 = [enact(enact(w128,w128),"sign")]
+prove force([0],0,sq128,1)
+word w129 = enact(enact(enact(g2,g3),g5),g8)
+read sq129 = [enact(enact(w129,w129),"sign")]
+prove force([0],0,sq129,0)
+word w130 = enact(enact(enact(g1,g3),g5),g8)
+read sq130 = [enact(enact(w130,w130),"sign")]
+prove force([0],0,sq130,0)
+word w131 = enact(enact(enact(g3,g5),g8),g9)
+read sq131 = [enact(enact(w131,w131),"sign")]
+prove force([0],0,sq131,0)
+word w132 = enact(enact(enact(g2,g5),g8),g9)
+read sq132 = [enact(enact(w132,w132),"sign")]
+prove force([0],0,sq132,0)
+word w133 = enact(enact(enact(g1,g2),g5),g8)
+read sq133 = [enact(enact(w133,w133),"sign")]
+prove force([0],0,sq133,0)
+word w134 = enact(g5,g8)
+read sq134 = [enact(enact(w134,w134),"sign")]
+prove force([0],0,sq134,1)
+word w135 = enact(enact(enact(g1,g5),g8),g9)
+read sq135 = [enact(enact(w135,w135),"sign")]
+prove force([0],0,sq135,0)
+word w136 = enact(enact(enact(enact(enact(g0,g2),g3),g5),g6),g7)
+read sq136 = [enact(enact(w136,w136),"sign")]
+prove force([0],0,sq136,1)
+word w137 = enact(enact(enact(enact(enact(enact(enact(g0,g1),g2),g3),g5),g6),g7),g9)
+read sq137 = [enact(enact(w137,w137),"sign")]
+prove force([0],0,sq137,0)
+word w138 = enact(enact(enact(enact(enact(g0,g3),g5),g6),g7),g9)
+read sq138 = [enact(enact(w138,w138),"sign")]
+prove force([0],0,sq138,1)
+word w139 = enact(enact(enact(enact(enact(g0,g1),g3),g5),g6),g7)
+read sq139 = [enact(enact(w139,w139),"sign")]
+prove force([0],0,sq139,1)
+word w140 = enact(enact(enact(enact(enact(g0,g1),g2),g5),g6),g7)
+read sq140 = [enact(enact(w140,w140),"sign")]
+prove force([0],0,sq140,1)
+word w141 = enact(enact(enact(enact(enact(g0,g2),g5),g6),g7),g9)
+read sq141 = [enact(enact(w141,w141),"sign")]
+prove force([0],0,sq141,1)
+word w142 = enact(enact(enact(enact(enact(g0,g1),g5),g6),g7),g9)
+read sq142 = [enact(enact(w142,w142),"sign")]
+prove force([0],0,sq142,1)
+word w143 = enact(enact(enact(g0,g5),g6),g7)
+read sq143 = [enact(enact(w143,w143),"sign")]
+prove force([0],0,sq143,0)
+word w144 = enact(enact(enact(g0,g1),g3),g7)
+read sq144 = [enact(enact(w144,w144),"sign")]
+prove force([0],0,sq144,0)
+word w145 = enact(enact(enact(g0,g3),g7),g9)
+read sq145 = [enact(enact(w145,w145),"sign")]
+prove force([0],0,sq145,0)
+word w146 = enact(enact(enact(enact(enact(g0,g1),g2),g3),g7),g9)
+read sq146 = [enact(enact(w146,w146),"sign")]
+prove force([0],0,sq146,1)
+word w147 = enact(enact(enact(g0,g2),g3),g7)
+read sq147 = [enact(enact(w147,w147),"sign")]
+prove force([0],0,sq147,0)
+word w148 = enact(g0,g7)
+read sq148 = [enact(enact(w148,w148),"sign")]
+prove force([0],0,sq148,1)
+word w149 = enact(enact(enact(g0,g1),g7),g9)
+read sq149 = [enact(enact(w149,w149),"sign")]
+prove force([0],0,sq149,0)
+word w150 = enact(enact(enact(g0,g2),g7),g9)
+read sq150 = [enact(enact(w150,w150),"sign")]
+prove force([0],0,sq150,0)
+word w151 = enact(enact(enact(g0,g1),g2),g7)
+read sq151 = [enact(enact(w151,w151),"sign")]
+prove force([0],0,sq151,0)
+word w152 = enact(enact(enact(g3,g6),g8),g9)
+read sq152 = [enact(enact(w152,w152),"sign")]
+prove force([0],0,sq152,0)
+word w153 = enact(enact(enact(g1,g3),g6),g8)
+read sq153 = [enact(enact(w153,w153),"sign")]
+prove force([0],0,sq153,0)
+word w154 = enact(enact(enact(g2,g3),g6),g8)
+read sq154 = [enact(enact(w154,w154),"sign")]
+prove force([0],0,sq154,0)
+word w155 = enact(enact(enact(enact(enact(g1,g2),g3),g6),g8),g9)
+read sq155 = [enact(enact(w155,w155),"sign")]
+prove force([0],0,sq155,1)
+word w156 = enact(enact(enact(g1,g6),g8),g9)
+read sq156 = [enact(enact(w156,w156),"sign")]
+prove force([0],0,sq156,0)
+word w157 = enact(g6,g8)
+read sq157 = [enact(enact(w157,w157),"sign")]
+prove force([0],0,sq157,1)
+word w158 = enact(enact(enact(g1,g2),g6),g8)
+read sq158 = [enact(enact(w158,w158),"sign")]
+prove force([0],0,sq158,0)
+word w159 = enact(enact(enact(g2,g6),g8),g9)
+read sq159 = [enact(enact(w159,w159),"sign")]
+prove force([0],0,sq159,0)
+word w160 = enact(enact(enact(enact(enact(g1,g3),g4),g5),g8),g9)
+read sq160 = [enact(enact(w160,w160),"sign")]
+prove force([0],0,sq160,1)
+word w161 = enact(enact(enact(g3,g4),g5),g8)
+read sq161 = [enact(enact(w161,w161),"sign")]
+prove force([0],0,sq161,0)
+word w162 = enact(enact(enact(enact(enact(g1,g2),g3),g4),g5),g8)
+read sq162 = [enact(enact(w162,w162),"sign")]
+prove force([0],0,sq162,1)
+word w163 = enact(enact(enact(enact(enact(g2,g3),g4),g5),g8),g9)
+read sq163 = [enact(enact(w163,w163),"sign")]
+prove force([0],0,sq163,1)
+word w164 = enact(enact(enact(g4,g5),g8),g9)
+read sq164 = [enact(enact(w164,w164),"sign")]
+prove force([0],0,sq164,0)
+word w165 = enact(enact(enact(g1,g4),g5),g8)
+read sq165 = [enact(enact(w165,w165),"sign")]
+prove force([0],0,sq165,0)
+word w166 = enact(enact(enact(g2,g4),g5),g8)
+read sq166 = [enact(enact(w166,w166),"sign")]
+prove force([0],0,sq166,0)
+word w167 = enact(enact(enact(enact(enact(g1,g2),g4),g5),g8),g9)
+read sq167 = [enact(enact(w167,w167),"sign")]
+prove force([0],0,sq167,1)
+word w168 = enact(enact(enact(enact(enact(g0,g3),g4),g5),g6),g7)
+read sq168 = [enact(enact(w168,w168),"sign")]
+prove force([0],0,sq168,1)
+word w169 = enact(enact(enact(enact(enact(enact(enact(g0,g1),g3),g4),g5),g6),g7),g9)
+read sq169 = [enact(enact(w169,w169),"sign")]
+prove force([0],0,sq169,0)
+word w170 = enact(enact(enact(enact(enact(enact(enact(g0,g2),g3),g4),g5),g6),g7),g9)
+read sq170 = [enact(enact(w170,w170),"sign")]
+prove force([0],0,sq170,0)
+word w171 = enact(enact(enact(enact(enact(enact(enact(g0,g1),g2),g3),g4),g5),g6),g7)
+read sq171 = [enact(enact(w171,w171),"sign")]
+prove force([0],0,sq171,0)
+word w172 = enact(enact(enact(enact(enact(g0,g1),g4),g5),g6),g7)
+read sq172 = [enact(enact(w172,w172),"sign")]
+prove force([0],0,sq172,1)
+word w173 = enact(enact(enact(enact(enact(g0,g4),g5),g6),g7),g9)
+read sq173 = [enact(enact(w173,w173),"sign")]
+prove force([0],0,sq173,1)
+word w174 = enact(enact(enact(enact(enact(enact(enact(g0,g1),g2),g4),g5),g6),g7),g9)
+read sq174 = [enact(enact(w174,w174),"sign")]
+prove force([0],0,sq174,0)
+word w175 = enact(enact(enact(enact(enact(g0,g2),g4),g5),g6),g7)
+read sq175 = [enact(enact(w175,w175),"sign")]
+prove force([0],0,sq175,1)
+word w176 = enact(enact(enact(enact(enact(g0,g1),g2),g3),g4),g7)
+read sq176 = [enact(enact(w176,w176),"sign")]
+prove force([0],0,sq176,1)
+word w177 = enact(enact(enact(enact(enact(g0,g2),g3),g4),g7),g9)
+read sq177 = [enact(enact(w177,w177),"sign")]
+prove force([0],0,sq177,1)
+word w178 = enact(enact(enact(enact(enact(g0,g1),g3),g4),g7),g9)
+read sq178 = [enact(enact(w178,w178),"sign")]
+prove force([0],0,sq178,1)
+word w179 = enact(enact(enact(g0,g3),g4),g7)
+read sq179 = [enact(enact(w179,w179),"sign")]
+prove force([0],0,sq179,0)
+word w180 = enact(enact(enact(g0,g2),g4),g7)
+read sq180 = [enact(enact(w180,w180),"sign")]
+prove force([0],0,sq180,0)
+word w181 = enact(enact(enact(enact(enact(g0,g1),g2),g4),g7),g9)
+read sq181 = [enact(enact(w181,w181),"sign")]
+prove force([0],0,sq181,1)
+word w182 = enact(enact(enact(g0,g4),g7),g9)
+read sq182 = [enact(enact(w182,w182),"sign")]
+prove force([0],0,sq182,0)
+word w183 = enact(enact(enact(g0,g1),g4),g7)
+read sq183 = [enact(enact(w183,w183),"sign")]
+prove force([0],0,sq183,0)
+word w184 = enact(enact(enact(enact(enact(g2,g3),g4),g6),g8),g9)
+read sq184 = [enact(enact(w184,w184),"sign")]
+prove force([0],0,sq184,1)
+word w185 = enact(enact(enact(enact(enact(g1,g2),g3),g4),g6),g8)
+read sq185 = [enact(enact(w185,w185),"sign")]
+prove force([0],0,sq185,1)
+word w186 = enact(enact(enact(g3,g4),g6),g8)
+read sq186 = [enact(enact(w186,w186),"sign")]
+prove force([0],0,sq186,0)
+word w187 = enact(enact(enact(enact(enact(g1,g3),g4),g6),g8),g9)
+read sq187 = [enact(enact(w187,w187),"sign")]
+prove force([0],0,sq187,1)
+word w188 = enact(enact(enact(enact(enact(g1,g2),g4),g6),g8),g9)
+read sq188 = [enact(enact(w188,w188),"sign")]
+prove force([0],0,sq188,1)
+word w189 = enact(enact(enact(g2,g4),g6),g8)
+read sq189 = [enact(enact(w189,w189),"sign")]
+prove force([0],0,sq189,0)
+word w190 = enact(enact(enact(g1,g4),g6),g8)
+read sq190 = [enact(enact(w190,w190),"sign")]
+prove force([0],0,sq190,0)
+word w191 = enact(enact(enact(g4,g6),g8),g9)
+read sq191 = [enact(enact(w191,w191),"sign")]
+prove force([0],0,sq191,0)
+word w192 = enact(enact(enact(enact(enact(g3,g4),g5),g6),g7),g8)
+read sq192 = [enact(enact(w192,w192),"sign")]
+prove force([0],0,sq192,1)
+word w193 = enact(enact(enact(enact(enact(enact(enact(g1,g3),g4),g5),g6),g7),g8),g9)
+read sq193 = [enact(enact(w193,w193),"sign")]
+prove force([0],0,sq193,0)
+word w194 = enact(enact(enact(enact(enact(enact(enact(g2,g3),g4),g5),g6),g7),g8),g9)
+read sq194 = [enact(enact(w194,w194),"sign")]
+prove force([0],0,sq194,0)
+word w195 = enact(enact(enact(enact(enact(enact(enact(g1,g2),g3),g4),g5),g6),g7),g8)
+read sq195 = [enact(enact(w195,w195),"sign")]
+prove force([0],0,sq195,0)
+word w196 = enact(enact(enact(enact(enact(g1,g4),g5),g6),g7),g8)
+read sq196 = [enact(enact(w196,w196),"sign")]
+prove force([0],0,sq196,1)
+word w197 = enact(enact(enact(enact(enact(g4,g5),g6),g7),g8),g9)
+read sq197 = [enact(enact(w197,w197),"sign")]
+prove force([0],0,sq197,1)
+word w198 = enact(enact(enact(enact(enact(enact(enact(g1,g2),g4),g5),g6),g7),g8),g9)
+read sq198 = [enact(enact(w198,w198),"sign")]
+prove force([0],0,sq198,0)
+word w199 = enact(enact(enact(enact(enact(g2,g4),g5),g6),g7),g8)
+read sq199 = [enact(enact(w199,w199),"sign")]
+prove force([0],0,sq199,1)
+word w200 = enact(enact(enact(enact(enact(g0,g1),g3),g4),g5),g9)
+read sq200 = [enact(enact(w200,w200),"sign")]
+prove force([0],0,sq200,1)
+word w201 = enact(enact(enact(g0,g3),g4),g5)
+read sq201 = [enact(enact(w201,w201),"sign")]
+prove force([0],0,sq201,0)
+word w202 = enact(enact(enact(enact(enact(g0,g1),g2),g3),g4),g5)
+read sq202 = [enact(enact(w202,w202),"sign")]
+prove force([0],0,sq202,1)
+word w203 = enact(enact(enact(enact(enact(g0,g2),g3),g4),g5),g9)
+read sq203 = [enact(enact(w203,w203),"sign")]
+prove force([0],0,sq203,1)
+word w204 = enact(enact(enact(g0,g4),g5),g9)
+read sq204 = [enact(enact(w204,w204),"sign")]
+prove force([0],0,sq204,0)
+word w205 = enact(enact(enact(g0,g1),g4),g5)
+read sq205 = [enact(enact(w205,w205),"sign")]
+prove force([0],0,sq205,0)
+word w206 = enact(enact(enact(g0,g2),g4),g5)
+read sq206 = [enact(enact(w206,w206),"sign")]
+prove force([0],0,sq206,0)
+word w207 = enact(enact(enact(enact(enact(g0,g1),g2),g4),g5),g9)
+read sq207 = [enact(enact(w207,w207),"sign")]
+prove force([0],0,sq207,1)
+word w208 = enact(enact(enact(enact(enact(g0,g2),g3),g4),g6),g9)
+read sq208 = [enact(enact(w208,w208),"sign")]
+prove force([0],0,sq208,1)
+word w209 = enact(enact(enact(enact(enact(g0,g1),g2),g3),g4),g6)
+read sq209 = [enact(enact(w209,w209),"sign")]
+prove force([0],0,sq209,1)
+word w210 = enact(enact(enact(g0,g3),g4),g6)
+read sq210 = [enact(enact(w210,w210),"sign")]
+prove force([0],0,sq210,0)
+word w211 = enact(enact(enact(enact(enact(g0,g1),g3),g4),g6),g9)
+read sq211 = [enact(enact(w211,w211),"sign")]
+prove force([0],0,sq211,1)
+word w212 = enact(enact(enact(enact(enact(g0,g1),g2),g4),g6),g9)
+read sq212 = [enact(enact(w212,w212),"sign")]
+prove force([0],0,sq212,1)
+word w213 = enact(enact(enact(g0,g2),g4),g6)
+read sq213 = [enact(enact(w213,w213),"sign")]
+prove force([0],0,sq213,0)
+word w214 = enact(enact(enact(g0,g1),g4),g6)
+read sq214 = [enact(enact(w214,w214),"sign")]
+prove force([0],0,sq214,0)
+word w215 = enact(enact(enact(g0,g4),g6),g9)
+read sq215 = [enact(enact(w215,w215),"sign")]
+prove force([0],0,sq215,0)
+word w216 = enact(enact(enact(enact(enact(g1,g2),g3),g4),g7),g8)
+read sq216 = [enact(enact(w216,w216),"sign")]
+prove force([0],0,sq216,1)
+word w217 = enact(enact(enact(enact(enact(g2,g3),g4),g7),g8),g9)
+read sq217 = [enact(enact(w217,w217),"sign")]
+prove force([0],0,sq217,1)
+word w218 = enact(enact(enact(enact(enact(g1,g3),g4),g7),g8),g9)
+read sq218 = [enact(enact(w218,w218),"sign")]
+prove force([0],0,sq218,1)
+word w219 = enact(enact(enact(g3,g4),g7),g8)
+read sq219 = [enact(enact(w219,w219),"sign")]
+prove force([0],0,sq219,0)
+word w220 = enact(enact(enact(g2,g4),g7),g8)
+read sq220 = [enact(enact(w220,w220),"sign")]
+prove force([0],0,sq220,0)
+word w221 = enact(enact(enact(enact(enact(g1,g2),g4),g7),g8),g9)
+read sq221 = [enact(enact(w221,w221),"sign")]
+prove force([0],0,sq221,1)
+word w222 = enact(enact(enact(g4,g7),g8),g9)
+read sq222 = [enact(enact(w222,w222),"sign")]
+prove force([0],0,sq222,0)
+word w223 = enact(enact(enact(g1,g4),g7),g8)
+read sq223 = [enact(enact(w223,w223),"sign")]
+prove force([0],0,sq223,0)
+word w224 = enact(enact(enact(enact(enact(g2,g3),g5),g6),g7),g8)
+read sq224 = [enact(enact(w224,w224),"sign")]
+prove force([0],0,sq224,1)
+word w225 = enact(enact(enact(enact(enact(enact(enact(g1,g2),g3),g5),g6),g7),g8),g9)
+read sq225 = [enact(enact(w225,w225),"sign")]
+prove force([0],0,sq225,0)
+word w226 = enact(enact(enact(enact(enact(g3,g5),g6),g7),g8),g9)
+read sq226 = [enact(enact(w226,w226),"sign")]
+prove force([0],0,sq226,1)
+word w227 = enact(enact(enact(enact(enact(g1,g3),g5),g6),g7),g8)
+read sq227 = [enact(enact(w227,w227),"sign")]
+prove force([0],0,sq227,1)
+word w228 = enact(enact(enact(enact(enact(g1,g2),g5),g6),g7),g8)
+read sq228 = [enact(enact(w228,w228),"sign")]
+prove force([0],0,sq228,1)
+word w229 = enact(enact(enact(enact(enact(g2,g5),g6),g7),g8),g9)
+read sq229 = [enact(enact(w229,w229),"sign")]
+prove force([0],0,sq229,1)
+word w230 = enact(enact(enact(enact(enact(g1,g5),g6),g7),g8),g9)
+read sq230 = [enact(enact(w230,w230),"sign")]
+prove force([0],0,sq230,1)
+word w231 = enact(enact(enact(g5,g6),g7),g8)
+read sq231 = [enact(enact(w231,w231),"sign")]
+prove force([0],0,sq231,0)
+word w232 = enact(enact(enact(enact(enact(g0,g1),g2),g3),g5),g9)
+read sq232 = [enact(enact(w232,w232),"sign")]
+prove force([0],0,sq232,1)
+word w233 = enact(enact(enact(g0,g2),g3),g5)
+read sq233 = [enact(enact(w233,w233),"sign")]
+prove force([0],0,sq233,0)
+word w234 = enact(enact(enact(g0,g1),g3),g5)
+read sq234 = [enact(enact(w234,w234),"sign")]
+prove force([0],0,sq234,0)
+word w235 = enact(enact(enact(g0,g3),g5),g9)
+read sq235 = [enact(enact(w235,w235),"sign")]
+prove force([0],0,sq235,0)
+word w236 = enact(enact(enact(g0,g2),g5),g9)
+read sq236 = [enact(enact(w236,w236),"sign")]
+prove force([0],0,sq236,0)
+word w237 = enact(enact(enact(g0,g1),g2),g5)
+read sq237 = [enact(enact(w237,w237),"sign")]
+prove force([0],0,sq237,0)
+word w238 = enact(g0,g5)
+read sq238 = [enact(enact(w238,w238),"sign")]
+prove force([0],0,sq238,1)
+word w239 = enact(enact(enact(g0,g1),g5),g9)
+read sq239 = [enact(enact(w239,w239),"sign")]
+prove force([0],0,sq239,0)
+word w240 = enact(enact(enact(g0,g3),g6),g9)
+read sq240 = [enact(enact(w240,w240),"sign")]
+prove force([0],0,sq240,0)
+word w241 = enact(enact(enact(g0,g1),g3),g6)
+read sq241 = [enact(enact(w241,w241),"sign")]
+prove force([0],0,sq241,0)
+word w242 = enact(enact(enact(g0,g2),g3),g6)
+read sq242 = [enact(enact(w242,w242),"sign")]
+prove force([0],0,sq242,0)
+word w243 = enact(enact(enact(enact(enact(g0,g1),g2),g3),g6),g9)
+read sq243 = [enact(enact(w243,w243),"sign")]
+prove force([0],0,sq243,1)
+word w244 = enact(enact(enact(g0,g1),g6),g9)
+read sq244 = [enact(enact(w244,w244),"sign")]
+prove force([0],0,sq244,0)
+word w245 = enact(g0,g6)
+read sq245 = [enact(enact(w245,w245),"sign")]
+prove force([0],0,sq245,1)
+word w246 = enact(enact(enact(g0,g1),g2),g6)
+read sq246 = [enact(enact(w246,w246),"sign")]
+prove force([0],0,sq246,0)
+word w247 = enact(enact(enact(g0,g2),g6),g9)
+read sq247 = [enact(enact(w247,w247),"sign")]
+prove force([0],0,sq247,0)
+word w248 = enact(enact(enact(g1,g3),g7),g8)
+read sq248 = [enact(enact(w248,w248),"sign")]
+prove force([0],0,sq248,0)
+word w249 = enact(enact(enact(g3,g7),g8),g9)
+read sq249 = [enact(enact(w249,w249),"sign")]
+prove force([0],0,sq249,0)
+word w250 = enact(enact(enact(enact(enact(g1,g2),g3),g7),g8),g9)
+read sq250 = [enact(enact(w250,w250),"sign")]
+prove force([0],0,sq250,1)
+word w251 = enact(enact(enact(g2,g3),g7),g8)
+read sq251 = [enact(enact(w251,w251),"sign")]
+prove force([0],0,sq251,0)
+word w252 = enact(g7,g8)
+read sq252 = [enact(enact(w252,w252),"sign")]
+prove force([0],0,sq252,1)
+word w253 = enact(enact(enact(g1,g7),g8),g9)
+read sq253 = [enact(enact(w253,w253),"sign")]
+prove force([0],0,sq253,0)
+word w254 = enact(enact(enact(g2,g7),g8),g9)
+read sq254 = [enact(enact(w254,w254),"sign")]
+prove force([0],0,sq254,0)
+word w255 = enact(enact(enact(g1,g2),g7),g8)
+read sq255 = [enact(enact(w255,w255),"sign")]
+prove force([0],0,sq255,0)
+word com01 = enact(enact(enact(w1,w2),enact(w1,"inv")),enact(w2,"inv"))
+read sig01 = [enact(com01,"sign")]
+prove force([0],0,sig01,1)
+word com02 = enact(enact(enact(w1,w4),enact(w1,"inv")),enact(w4,"inv"))
+read sig02 = [enact(com02,"sign")]
+prove force([0],0,sig02,1)
+word com03 = enact(enact(enact(w1,w8),enact(w1,"inv")),enact(w8,"inv"))
+read sig03 = [enact(com03,"sign")]
+prove force([0],0,sig03,0)
+word com04 = enact(enact(enact(w1,w16),enact(w1,"inv")),enact(w16,"inv"))
+read sig04 = [enact(com04,"sign")]
+prove force([0],0,sig04,1)
+word com05 = enact(enact(enact(w1,w32),enact(w1,"inv")),enact(w32,"inv"))
+read sig05 = [enact(com05,"sign")]
+prove force([0],0,sig05,0)
+word com06 = enact(enact(enact(w1,w64),enact(w1,"inv")),enact(w64,"inv"))
+read sig06 = [enact(com06,"sign")]
+prove force([0],0,sig06,0)
+word com07 = enact(enact(enact(w1,w128),enact(w1,"inv")),enact(w128,"inv"))
+read sig07 = [enact(com07,"sign")]
+prove force([0],0,sig07,0)
+word com12 = enact(enact(enact(w2,w4),enact(w2,"inv")),enact(w4,"inv"))
+read sig12 = [enact(com12,"sign")]
+prove force([0],0,sig12,0)
+word com13 = enact(enact(enact(w2,w8),enact(w2,"inv")),enact(w8,"inv"))
+read sig13 = [enact(com13,"sign")]
+prove force([0],0,sig13,1)
+word com14 = enact(enact(enact(w2,w16),enact(w2,"inv")),enact(w16,"inv"))
+read sig14 = [enact(com14,"sign")]
+prove force([0],0,sig14,0)
+word com15 = enact(enact(enact(w2,w32),enact(w2,"inv")),enact(w32,"inv"))
+read sig15 = [enact(com15,"sign")]
+prove force([0],0,sig15,1)
+word com16 = enact(enact(enact(w2,w64),enact(w2,"inv")),enact(w64,"inv"))
+read sig16 = [enact(com16,"sign")]
+prove force([0],0,sig16,0)
+word com17 = enact(enact(enact(w2,w128),enact(w2,"inv")),enact(w128,"inv"))
+read sig17 = [enact(com17,"sign")]
+prove force([0],0,sig17,0)
+word com23 = enact(enact(enact(w4,w8),enact(w4,"inv")),enact(w8,"inv"))
+read sig23 = [enact(com23,"sign")]
+prove force([0],0,sig23,1)
+word com24 = enact(enact(enact(w4,w16),enact(w4,"inv")),enact(w16,"inv"))
+read sig24 = [enact(com24,"sign")]
+prove force([0],0,sig24,0)
+word com25 = enact(enact(enact(w4,w32),enact(w4,"inv")),enact(w32,"inv"))
+read sig25 = [enact(com25,"sign")]
+prove force([0],0,sig25,0)
+word com26 = enact(enact(enact(w4,w64),enact(w4,"inv")),enact(w64,"inv"))
+read sig26 = [enact(com26,"sign")]
+prove force([0],0,sig26,1)
+word com27 = enact(enact(enact(w4,w128),enact(w4,"inv")),enact(w128,"inv"))
+read sig27 = [enact(com27,"sign")]
+prove force([0],0,sig27,0)
+word com34 = enact(enact(enact(w8,w16),enact(w8,"inv")),enact(w16,"inv"))
+read sig34 = [enact(com34,"sign")]
+prove force([0],0,sig34,0)
+word com35 = enact(enact(enact(w8,w32),enact(w8,"inv")),enact(w32,"inv"))
+read sig35 = [enact(com35,"sign")]
+prove force([0],0,sig35,0)
+word com36 = enact(enact(enact(w8,w64),enact(w8,"inv")),enact(w64,"inv"))
+read sig36 = [enact(com36,"sign")]
+prove force([0],0,sig36,0)
+word com37 = enact(enact(enact(w8,w128),enact(w8,"inv")),enact(w128,"inv"))
+read sig37 = [enact(com37,"sign")]
+prove force([0],0,sig37,1)
+word com45 = enact(enact(enact(w16,w32),enact(w16,"inv")),enact(w32,"inv"))
+read sig45 = [enact(com45,"sign")]
+prove force([0],0,sig45,1)
+word com46 = enact(enact(enact(w16,w64),enact(w16,"inv")),enact(w64,"inv"))
+read sig46 = [enact(com46,"sign")]
+prove force([0],0,sig46,1)
+word com47 = enact(enact(enact(w16,w128),enact(w16,"inv")),enact(w128,"inv"))
+read sig47 = [enact(com47,"sign")]
+prove force([0],0,sig47,0)
+word com56 = enact(enact(enact(w32,w64),enact(w32,"inv")),enact(w64,"inv"))
+read sig56 = [enact(com56,"sign")]
+prove force([0],0,sig56,0)
+word com57 = enact(enact(enact(w32,w128),enact(w32,"inv")),enact(w128,"inv"))
+read sig57 = [enact(com57,"sign")]
+prove force([0],0,sig57,1)
+word com67 = enact(enact(enact(w64,w128),enact(w64,"inv")),enact(w128,"inv"))
+read sig67 = [enact(com67,"sign")]
+prove force([0],0,sig67,1)

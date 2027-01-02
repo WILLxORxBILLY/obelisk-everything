@@ -1,0 +1,12 @@
+# Cancellation witness -> comparison -> signed words -> continuation. Generated from exact case rows.
+# These are constructed cases for the historical comparison law, not newly observed physical data.
+model Witness { case 10 }
+read r0 = [0,1,0,0,0,0,0,0,0,1]
+read r1 = [0,0,1,0,0,0,0,0,0,1]
+read r2 = [0,1,0,1,0,0,0,0,0,0]
+read r3 = [1,1,0,0,0,0,1,1,1,1]
+read r4 = [1,0,1,0,0,1,0,1,1,1]
+read r5 = [0,0,1,0,1,0,0,0,0,0]
+read r6 = [0,1,1,0,1,0,1,1,0,1]
+read r7 = [0,1,1,1,0,1,0,0,1,1]
+prove cancel([r0,r1,r2,r3,r4,r5,r6,r7],[0,1,2,3,4,5,6,7,8,9])
