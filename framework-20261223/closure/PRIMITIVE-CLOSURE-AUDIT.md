@@ -2590,7 +2590,8 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   together"; 486's records are even and pass, 482's uses f, which is odd, and Pusey asks whether run 94's E6 world asks an odd thing.
   [Checked here by hand: for points each two other, products of a and of b disjoint points change places with (−1)^(a·b). Known, from
   memory and not checked: the tie of turning sign to exchange sign, and the rule that what can be measured is even, a superselection
-  rule (Wick, Wightman and Wigner 1952; Bravyi and Kitaev 2002).]
+  rule (Wick, Wightman and Wigner 1952; Bravyi and Kitaev 2002).] [Corrected by Pusey in step 526: on the net of 490 a whole turn
+  about a place is 1, not −1, so "an odd thing needs two turns" is so for the net of 506 and not for each net.]
 - *"Force the places" (Billy, in the Ellis session; run 107 under way, not a result).* Ellis's lead: (1) let places be things; if one act
   takes p to q, then e = p + q and p, q are other, and if going from p to a near q moves nobody else, B(p, r) = B(q, r) for every other
   place r, so along a chain every two places are other, also the farthest; (2) every full world of k cells has 2k + 1 places, each two
@@ -2685,7 +2686,8 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   hand: with what one link gives being what the other gets, the sum over any border round one source is that source; the depth at a
   point source is the walk's count of coming home, bounded only from three directions on.] In the same batch Pusey credits Lincoln's
   round 58 (`Fork.ways_stay_ways`) with "links alone make even things only", which 514 had as its own, and takes Ellis's answer on odd
-  things into 514.
+  things into 514. [Since then Pusey has put Lincoln's share below one on 522's put-in list, and the swap at c = 1 is recounted
+  in `LightScan.py` (step 526).]
   **Lincoln on 522 (short count on an 8 × 8 torus of places, not audited):** the static part stands; "the law of passing on drops out of
   the settled state, but not out of reaching it, and there it clashes with 'each way counts once'": with a pass c·(u_y − u_x), one link at
   a time with c = 1 swaps the two ends' counts, so nothing spreads and it never settles; with c = 1/2 it averages and settles; all links at
@@ -2733,6 +2735,30 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   passed on by the same round, and 490's net. Not said: what gives out; gravity's waves of ten numbers; which charges push; lumps of light;
   how light acts on things. Known and named there, from memory: P. Becher and H. Joos, Z. Phys. C 15, 343 (1982), for the points of such
   nets as cells with forms; K. S. Yee (1966) for Maxwell's law on links and squares.
+- *Finster on run 108's doubt (octa.py, all 135 full sets in the least world with records; not pushed): "ELLIS'S DOUBT HAS AN ANSWER
+  WITHOUT ANY CHOICE, AND IT IS NOT THE CUBE."* A written basis is a name, since for a law that reads meanings h, r and "they agree" are
+  alike (`agree_is_alike`). What the core does mark is what is made, by its charge: of the seven sure things of a full set just four are
+  made, always (h, r, J and h + r + J, adding up to nothing), and the three sums of two are not. Counting made facts between places: the
+  writer c is other to all four; the 15 made things silent to c are the links between six places (the six fives of FIFTEEN); between two
+  of the six lie 2 or 4 made facts, each place with four near ones and one opposite: an octahedron, three axes ±x, ±y, ±z, in all 30 full
+  sets that tell the places apart; a place is a pair of the four facts, an axis a pairing of them, the three pairings once more; and by
+  hand the own part of every record is the least world, E6 (Arf). "A record brings six places, two on each of three axes", a near without a
+  net. Attacks: the cheapest step costs 2 facts, never 1; the cube needs all 28 pairs to be acts, but only 16 are made in the least world
+  with records, while in E7 all 63 are made and near is a name again; six places are a cell, not a space, and how the octahedra of many
+  records fit together is the whole question of far; that a count of facts is a length is read in. *Finster, joining Lincoln's least
+  reach:* count the reach over all made things rather than over one choice of cells, and nothing is picked: a made fact is other to 20
+  made things, a fact not made to 16, so reach sees the charge's division without the word; the three facts not made part places 0 times
+  at the two ends of an axis and 2 times across axes, a distance between axes, and all seven give 4 everywhere. [Rechecked here with my own
+  program, written from the messages alone (`closure/recount/octa_check.py` and `.log`): 135 full silent sets, each with just four made;
+  reach 20 for made facts and 16 for the rest; for one made writer c, 30 full sets with c other to all four made facts; the 15 made things
+  silent to c, each other to 8 of them, with 6 sets of five each two other (the places) and each link in 2 places; and in each of the 30
+  sets the links cross (made, not made) facts as (2, 2) twelve times and (4, 0) three times. By hand: on a full silent set the charge adds
+  without a cross term, so it is a linear form, not zero since the odd form holds no silent-and-uncharged set of three dimensions; so four
+  of seven are made, and for v not made, x and x + v split the 32 things other to v into 16 pairs, one made in each.]
+  **Pusey on the sign (run 108, point 7):** right for light, half for a mass at rest: if only the links count less, light is pulled there,
+  but a thing at rest falls only if its mass counts less there as well, so that clocks are slow; both in equal parts is Einstein's factor
+  two, so "where much is written clocks have to be slow too" is the second half still needed (a lead, not tried: whether a beat on the
+  spot rewrites records there as well). Pusey also asks whether Ellis's cube is the same as the cell of 526 (place, links, squares, cube).
 - *Step 296 in progress (Maldacena, `d2c6be6c4`, "circuits so far, native file, search programs"; partly rechecked here).*
   `BothPayHalfScan.py` runs to "ALL OK" (no log committed yet): of the 28 comparings with 7 answers where both sides pay that step 284
   left open, 6 are now read with at most as many products as turns, all by the half-linear search, each rebuilt from its two walks and
