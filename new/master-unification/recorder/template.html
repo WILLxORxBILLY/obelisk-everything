@@ -1,0 +1,119 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk III / The borrowed bit</title>
+<style>
+*{box-sizing:border-box}body{--ink:#12263b;--sea:#096558;--verm:#ae3b18;--line:#bdc8cd;--panel:#e9f2ee;color:var(--ink);background:#fbfaf6;font:16px/1.47 system-ui,sans-serif;margin:0}main{width:min(1220px,100%);margin:auto;padding:2vw 4vw}header,nav,.row,.actions{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}header{border-bottom:2px solid var(--ink);padding:12px 0}small,header,h3{font:600 12px/1.5 monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--sea)}header b{font-size:17px;color:var(--ink);letter-spacing:.18em}h1,h2,.num{font:normal 42px/1.1 Georgia,serif;letter-spacing:-.032em;margin:16px 0 12px}h1{font-size:clamp(42px,6vw,75px)}h2{font-size:34px}p{max-width:87ch;margin:8px 0 17px}h3{margin:8px 0}.num{color:var(--verm);font-size:32px}strong{color:var(--verm)}button,input,select{font:inherit;color:inherit;cursor:pointer;max-width:100%;padding:7px;background:white;border:1px solid #96a7a9;border-radius:4px}button:hover,button:focus-visible{background:#f6dbbf}nav{justify-content:start;gap:18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0}nav button{border:none;border-radius:0;padding:13px 0;background:transparent}button.on{box-shadow:inset 0 -3px var(--verm);color:var(--verm)}.panel{background:var(--panel);border:1px solid var(--line);padding:17px;margin:14px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.grid>*{min-width:0}svg{width:100%;display:block;font:14px monospace;fill:var(--ink)}a{color:var(--sea)}.meta,footer{font-size:14px;color:#435768}footer{border-top:1px solid var(--line);padding-top:12px;margin-top:18px}input[type=range]{padding:0;display:block;width:100%;accent-color:var(--sea)}input[type=number]{width:82px}table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid var(--line);text-align:right;padding:6px 1px}td:first-child,th:first-child{text-align:left}#word{font:18px/1.4 monospace;overflow-wrap:anywhere}.actions{justify-content:start}.actions button{padding:8px 18px}#list{max-height:400px;overflow:auto}#list button,.link{display:block;width:100%;text-align:left;border:none;border-bottom:1px solid var(--line);border-radius:0;background:transparent}.link:hover,#list button:hover{background:var(--panel)}#proof{overflow-wrap:anywhere}#search{width:100%}#proof h2{font-size:27px}section[hidden]{display:none}#pairbars{margin-top:14px}.long{overflow-wrap:anywhere}
+@media(max-width:730px){.grid{grid-template-columns:1fr;gap:0}nav{gap:8px}nav button{font-size:14px;padding:9px 0}h2{font-size:28px}header{font-size:10px}#list{max-height:170px}.panel{padding:10px}.row{gap:7px}body{font-size:15px}td,th{font-size:12px}}
+@media print{body{background:white;font-size:16px}main{padding:0 25px}h1,nav,#intro,footer,input[type=range],.actions{display:none}a{text-decoration:none}.grid{grid-template-columns:1fr 1fr}header{margin-bottom:15px}p{margin-bottom:9px}}
+</style></head><body><main>
+<header><b>◩ OBELISK &nbsp; III</b><span id="heading">Master unification &nbsp; / &nbsp; original eight</span></header>
+<h1>The borrowed bit</h1><p id="intro">Follow two charged residents through an actual word of turns. Change the input or stop at a cut to see which evidence can survive the next command.</p>
+<nav><button>01 &nbsp; Feedback</button><button>02 &nbsp; Meter</button><button>03 &nbsp; Return</button><button>04 &nbsp; Signal</button><button>05 &nbsp; Proof graph</button></nav>
+<section><h2>Every grade correct. Twenty-four signs wrong.</h2>
+<p>The input writes its joint hit into the marker. The changed marker acts back on the input. Undoing the temporary bit restores the intended grade path. A final signed correction is still necessary.</p>
+<div class="row"><label>Start <select id="start"></select></label><label>Command <select id="cmd"><option>K</option><option>A</option><option>C</option></select></label><span id="ab"></span></div>
+<div class="panel"><div id="path"></div><input type="range" id="cut" min="0" value="572" aria-label="Instruction cut"><div class="row" id="cursor"></div></div>
+<div class="grid"><article><h3>Boundary values</h3><div id="cuts"></div></article><article><h3>Orientation check</h3><div id="compare"></div><p class="meta">Each bar shows the hit fraction in a consecutive group of slots. Intermediate values need not be legal boundary codes. The two issued directions are distinct. <a href="MACHINE.md">Proof</a></p></article></div></section>
+<section hidden><h2>What a permanent recorder destroys</h2>
+<p>Two C-linked inputs begin with difference 7. Their final markers differ by 6. An unchangeable hit log must split them somewhere. A reversible meter can use the hit and then release its slot.</p>
+<div class="grid"><article><h3>The protected pair · K</h3><div id="hits"></div><div class="panel" id="loss"></div></article>
+<article><h3>One live contact · three residents</h3><div class="row"><label>Actor <select id="left"></select></label><label>Target <select id="right"></select></label></div><div id="witness"></div><input type="range" min="0" max="3825" value="1912" id="mcut" aria-label="Meter cut"><p id="now"></p></article></div>
+<p class="meta">The meter starts at grade 1. Grade 7 means hit. The two endpoints can be compared using reader 39. The recorder’s own internal steps are sealed. <a href="SWITCH.md">Switch proof</a></p></section>
+<section hidden><h2>A return is sometimes a private answer</h2><p>Append up to 18 commands to every start. The private detector compares the complete current case to its origin. The public detector refuses whenever the answer would distinguish a protected pair somewhere on this bank.</p>
+<div class="actions"><button>A</button><button>C</button><button>K</button><button>Undo</button><button>Clear</button><button>Full cycle</button></div><div class="panel"><small>Issued word</small><div id="word"></div><div id="walk"></div></div>
+<div class="grid"><article><h3>304 starts grouped by hit sector</h3><div id="returns"></div></article><article><h3>Public report</h3><div id="public"></div><p class="meta">Exact private memory requires 24 states. Public memory requires 16, including the joint hit. Each count assumes a blind monitor of issued commands. <a href="return/RETURN.md">Proof</a></p></article></div></section>
+<section hidden><h2>How much signal must survive?</h2><p>Seventy orbit labels fill more than half a seven-bit cube. Compare two exact encodings under flagged losses, arbitrary replacements and aggregate noise on the surviving honest readings.</p>
+<div class="row" id="physics"><label>Losses <input type="number" id="er" value="2" min="0" max="64"></label><label>Replacements <input type="number" id="wrong" value="3" min="0" max="64"></label><label>Gain <input type="number" id="gain" value="1" min="0" max="50" step=".1"></label><label>Noise <input type="number" id="noise" value="4" min="0" max="200" step=".1"></label></div>
+<div class="grid"><article class="panel"><h3>64 slots · one shared product</h3><div id="d64"></div></article><article class="panel"><h3>36 slots · 30 to 63 products</h3><div id="d36"></div></article></div>
+<div class="grid"><article><h3>Required gain as noise grows</h3><div id="curve"></div></article><article><h3>Sharp margin</h3><p>Exact decoding requires g²(d − e − 2t) &gt; ε². At equality two nearest labels can yield the same received panel. The plot starts at zero noise. Each curve marks the boundary of its admissible region.</p><p class="meta">The gain is supplied by a calibrated receiver. A repeating algebraic trajectory alone supplies no lower bound. <a href="scale/SCALE.md">Detector and frame proof</a></p></article></div></section>
+<section hidden><h2>Proof dependencies</h2><p id="totals"></p><div class="grid"><article><input id="search" placeholder="Search titles, statements or IDs" aria-label="Filter proof nodes"><div id="list"></div></article><article id="proof"></article></div></section>
+<footer>Signed tests assume a chosen negative sheet sector. All trajectories use the native comparison table. Open the extracted research bundle for local proof links.</footer>
+</main><script>
+const [M,P,G]=/*DATA*/;
+const el=x=>document.getElementById(x), sea='#096558',verm='#ae3b18',ink='#12263b',pale='#d3e0dd';
+const svg=(w,h,s)=>'<svg viewBox="0 0 '+w+' '+h+'">'+s+'</svg>',txt=(x,y,t,color=ink)=>'<text x="'+x+'" y="'+y+'" style="fill:'+color+'">'+t+'</text>',rect=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>'
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const tabs=Array.from(document.querySelectorAll('nav button'))
+tabs.forEach((t,i)=>t.onclick=()=>{tabs.forEach(z=>z.classList.toggle('on',z===t));document.querySelectorAll('section').forEach((z,k)=>z.hidden=i!==k)})
+tabs[0].click()
+function parity(x){let s=0;while(x){s^=x&1;x>>=1}return s}
+function b(x,y){let t=0;for(let i=0;i<8;i++)if(x&(1<<i))t^=parity(M.B[i]&y);return t}
+function trace(s,w){
+ let z=[s],hits=[]
+ for(let [i,k] of w){let a=k>0?k:s[-k],h=b(a,s[i]);s=s.slice();hits.push(h);if(h)s[i]^=a;z.push(s)}
+ return {z,hits}
+}
+function table(head,rows){return '<table><tr>'+head.map(t=>'<th>'+t+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(t=>'<td>'+t+'</td>').join('')+'</tr>').join('')+'</table>'}
+const label=(x,y)=>'x '+x+' · t '+b(1,y)+' · e '+b(39,y)
+el('start').innerHTML=M.cases.map(([x,y],i)=>'<option value="'+i+'">'+label(x,y)+'</option>').join('')
+el('start').value='4'
+function source(reset){
+ let idx=+el('start').value,cmd=el('cmd').value,word=M.programs[cmd],n=word.length,{z,hits}=trace(M.cases[idx],word),x=z[0][0],limits=cmd=='K'?[0,232,286,518,572,n]:[0,n],tag=cmd=='K'?['Start','Write J','Act back','Undo J','Restore','Correct']:['Start','Final']
+ let slider=el('cut');slider.max=n;if(reset)slider.value=cmd=='K'?572:n
+ let k=+slider.value
+ el('ab').innerHTML='<small>Hits '+b(1,x)+b(7,x)+' &nbsp; / &nbsp; J = '+(b(1,x)*b(7,x))+'</small>'
+ let h='',X=i=>32+875*i/n
+ for(let i=0;i<140;i++){let f=Math.floor(i*n/140),t=Math.floor((i+1)*n/140),count=hits.slice(f,t).reduce((a,b)=>a+b,0),y=81*count/(t-f),u=81*hits.slice(f,t).reduce((a,b,j)=>a+(word[f+j][0]===0?b:0),0)/(t-f)
+ h+=rect(X(f),112-y,5,u,verm)+rect(X(f),112-y+u,5,y-u,sea)}
+ h+=rect(32,114,875,1,ink)+rect(X(k),16,2,106,ink)+txt(31,142,'0')+txt(852,142,n+' turns')
+ el('path').innerHTML=svg(970,155,h)
+ el('cursor').innerHTML='<b>Cut '+k+' / '+n+'</b><span>Source '+z[k][0]+' &nbsp; · &nbsp; Marker '+z[k][1]+'</span><span>'+hits.slice(0,k).reduce((a,b)=>a+b,0)+' hits</span>'
+ el('cuts').innerHTML=table(['Stage','Turn','x','y','t','e'],limits.map((l,i)=>[tag[i],l,...z[l],b(1,z[l][1]),b(39,z[l][1])]))
+ let wrong=cmd=='K'&&z[572][1]!==z[n][1]
+ el('compare').innerHTML='<div class="num">'+(cmd=='K'?(wrong?'Correction required':'Already aligned'):'Final sheet '+b(39,z[n][1]))+'</div><p>'+ (cmd=='K'?'The grade after 572 turns is '+z[572][0]+'. The required marker is '+z[n][1]+'.':'The grade and marker together encode the exact signed successor.')+'</p><small>Green · marker target &nbsp; Orange · grade target</small>'
+}
+el('cut').oninput=()=>source(false);el('start').onchange=el('cmd').onchange=()=>source(true);source(true)
+
+let pair=[trace([2,1],M.programs.K),trace([5,1],M.programs.K)],idx=pair[0].hits.findIndex((h,i)=>pair[1].hits[i]!==h)
+let h=''
+for(let k=0;k<16;k++){
+ h+=txt(53+k*24,21,k+1,k==idx?verm:ink)
+ pair.forEach((r,i)=>{let v=r.hits[k];h+=rect(50+k*24,31+i*42,22,37,k==idx?verm:v?sea:pale)+txt(56+k*24,55+i*42,v,v||k==idx?'white':ink)})}
+el('hits').innerHTML=svg(450,132,txt(7,54,'2')+txt(7,97,'5')+h)+table(['Before','After K','Hits'],pair.map(r=>[r.z[0].join(', '),r.z.at(-1).join(', '),r.hits.reduce((a,b)=>a+b)]))
+el('loss').innerHTML='<small>First different slot</small><div class="num">'+(idx+1)+'</div>Once that hit escapes, further identical instructions cannot remove the copy.'
+for(let id of ['left','right']){el(id).innerHTML=M.grades.map(v=>'<option>'+v+'</option>').join('');el(id).onchange=meter}
+el('left').value=2
+function meter(){
+ let a=+el('left').value,c=+el('right').value,m=M.programs.meter,t=trace([a,c,1],[...m,[1,0],...m.slice().reverse()]),i=+el('mcut').value
+ el('witness').innerHTML='<div class="num">B = '+b(a,c)+'</div>'+table(['Cut','Actor','Target','Meter'],[0,1912,1913,3825].map(j=>[j,...t.z[j]]))
+ el('now').textContent='Turn '+i+'  /  3,825  ·  actual grades '+t.z[i].join(', ')
+}
+el('mcut').oninput=meter;meter()
+let word='AKC'
+function walk(){
+ let roots=M.cases.map((s,i)=>i),rows=roots.slice(),seq=[304],frames=[0],charge=0,ok=true
+ for(let ch of word){rows=rows.map(i=>M.actions[ch][i]);seq.push(rows.filter((p,i)=>p==i).length);charge+=M.programs[ch].length+P.monitor[ch].length;if(ch!='K')ok=!ok;frames.push(+!ok)}
+ el('word').textContent=word||'Empty word'
+ let step=880/seq.length
+ el('walk').innerHTML=svg(955,151,seq.map((n,i)=>rect(30+i*step,137,step*.82,7,frames[i]?verm:sea)+rect(30+i*step,105-81*n/304,step*.82,1+81*n/304,n===304?sea:verm)+txt(31+i*step,128,i?word[i-1]:'0')+txt(31+i*step,99-81*n/304,n)).join(''))
+ let res=['00','01','10','11'].map(j=>{let set=roots.filter(i=>{let x=M.cases[i][0];return ''+b(1,x)+b(7,x)===j}),n=set.filter(i=>rows[i]===i).length;return [j,set.length,n,ok?(n?'yes':'no'):'?']})
+ el('returns').innerHTML=table(['a,c','Starts','Returned','Report'],res)
+ el('public').innerHTML='<div class="num">'+(ok?'Safe':'Refuse')+' · '+seq.at(-1)+' / 304</div><p>'+charge.toLocaleString('en-US')+' command and tracker turns. Launch and unload together add 464. Bars count returns. The strip tracks the <a href="PROTECTED.md">quartet reference</a>. Green means home, rust means flipped.</p>'
+}
+document.querySelectorAll('.actions button').forEach((btn,i)=>btn.onclick=()=>{word=i<3?(word.length<18?word+btn.textContent:word):i===3?word.slice(0,-1):i===4?'':P.cycle;walk()});walk()
+function num(k){let n=el(k);return Math.max(0,Math.min(+n.max,+n.value))}
+function margin(){
+ let e=Math.floor(num('er')),t=Math.floor(num('wrong')),g=num('gain'),z=num('noise'),h='',X=Math.max(8,z*1.2),Y=Math.max(3,g*1.1,X/Math.sqrt(Math.max(1,18-e-2*t)))
+ for(let d of [32,18]){
+ let rem=d-e-2*t,good=g*g*rem>z*z,th=g*Math.sqrt(Math.max(0,rem)),col=d===32?sea:verm
+ let vals=Array.from({length:d},(_,i)=>rect(1+i*425/d,6,425/d-2,24,i<e?'#a0aab3':i<e+2*t?verm:sea)).join('')
+ el('d'+(2*d)).innerHTML=svg(430,34,vals)+'<div class="num" style="color:'+(good?sea:verm)+'">'+(good?'Guaranteed':'Ambiguous')+'</div><p>Distance '+d+' · '+Math.max(0,rem)+' surviving differences<br>Noise must be below '+th.toFixed(3)+'.</p><small>Grey losses · rust disputed · green honest</small>'
+ if(rem>0)h+='<path d="M40 184 L425 '+(184-154*(X/Math.sqrt(rem))/Y)+'" stroke="'+col+'" stroke-width="3" fill="none"/>'
+ }
+ el('curve').innerHTML=svg(450,224,rect(39,30,1,155,ink)+rect(39,184,386,1,ink)+txt(4,18,'Gain '+Y.toFixed(1))+txt(311,209,'Noise '+X.toFixed(1))+txt(212,18,'64 slots',sea)+txt(322,18,'36 slots',verm)+h+'<circle cx="'+(40+385*z/X)+'" cy="'+(184-154*g/Y)+'" r="5" fill="'+ink+'"/>')
+}
+document.querySelectorAll('#physics input').forEach(e=>e.oninput=margin);margin()
+el('totals').textContent=G.nodes.length+' statements · '+G.edges.length+' typed, acyclic links. Choose a statement and follow a premise or consequence.'
+function show(x){
+ let a=G.nodes.find(v=>v.id===x),p=el('proof')
+ p.innerHTML='<small>Level '+G.level[x]+' · '+esc(a.status)+'</small><h2>'+esc(a.title)+'</h2><p>'+esc(a.statement)+'</p><a href="'+esc(a.source)+'">Read the source</a><h3>Linked statements</h3>'
+ for(let e of G.edges.filter(v=>[v.from,v.to].includes(x))){
+  let out=e.from===x,o=G.nodes.find(n=>n.id===(out?e.to:e.from)),b=document.createElement('button')
+  b.className='link';b.innerHTML='<small>'+(out?'To':'From')+' · '+esc(e.type)+'</small><br><b>'+esc(o.title)+'</b><br>'+esc(e.claim);b.onclick=()=>show(o.id);p.append(b)}
+}
+function filter(){
+ let list=el('list');list.replaceChildren()
+ for(let n of G.nodes.filter(o=>JSON.stringify(o).toLowerCase().includes(el('search').value.toLowerCase()))){
+ let b=document.createElement('button');b.textContent=n.title;b.onclick=()=>show(n.id);list.append(b)}
+}
+el('search').oninput=filter;filter();show('core3')
+</script></body></html>

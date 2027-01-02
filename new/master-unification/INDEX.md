@@ -1,5 +1,11 @@
 # Obelisk master unification
 
+**[III · The borrowed bit](recorder/README.md)** · [Four plates](recorder/plates.pdf) · [Offline atlas](recorder/atlas.html) · [241 statements and 294 links](recorder/graph.json) · [Branch cutoff](recorder/refs-out.tsv) · [Replay](recorder/logs/replay.log)
+
+* [The native switch](recorder/SWITCH.md) and [two-resident feedback](recorder/MACHINE.md) construct a joint controlled turn with reversible contact evidence. A permanent hit log destroys a required signed edge.
+* [Protected signs](recorder/PROTECTED.md) require one moving reference on the least dependent silent quartet. Its return coincides with the safe disclosure test of the [public return detector](recorder/return/RETURN.md).
+* [Orbit ambiguity](recorder/history/HISTORY.md), [detector cost and frame transport](recorder/scale/SCALE.md), [independent fermionic estimate](recorder/history/Marginal.md) and [peer checks](recorder/late/README.md) extend the historical map. [Handoffs](recorder/README.md#checkpoints-and-cross-session-handoff).
+
 **[II · Recorded contact and the signed action](routed/README.md)** · [Four plates](routed/plates.pdf) · [Offline atlas](routed/atlas.html) · [Integrated graph](routed/graph.json) · [Final branch checkpoint](routed/refs-final.tsv)
 
 * [Clean routing](routed/CLEAN.md) resolves the permanent-hit question posed in [release I](README.md). The [actual compiler](routed/native/README.md) distinguishes every moved input. The minimum for the full menu with prepared data is exponential.

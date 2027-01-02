@@ -2,15 +2,18 @@
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
 git version 2.56.1
 + cd ../routed
-+ python3 discover.py /workspace/scratch/n-build /tmp/tmp.sxG6vCyiEg/production
++ python3 discover.py /workspace/scratch/n-build /tmp/tmp.kusqpvsToz/production
 + diff logs/discovery.log -
-+ cmp generated/Panel.obl /tmp/tmp.sxG6vCyiEg/production/Panel.obl
-+ cmp generated/lift.json /tmp/tmp.sxG6vCyiEg/production/lift.json
++ cmp generated/Panel.obl /tmp/tmp.kusqpvsToz/production/Panel.obl
++ cmp generated/lift.json /tmp/tmp.kusqpvsToz/production/lift.json
 + lean -DwarningAsError=true Proof.lean
 + diff logs/lean.log -
-+ python3 build.py /workspace/scratch/n-build/obelisk-lang /tmp/tmp.sxG6vCyiEg/rebuilt
++ python3 build.py /workspace/scratch/n-build/obelisk-lang /tmp/tmp.kusqpvsToz/rebuilt
 + diff logs/build.log -
-+ diff -r data /tmp/tmp.sxG6vCyiEg/rebuilt
++ diff -r data /tmp/tmp.kusqpvsToz/rebuilt
++ python3 code.py /workspace/scratch/n-build/obelisk-lang /tmp/tmp.kusqpvsToz/protected
++ diff logs/code.log -
++ diff -r protected /tmp/tmp.kusqpvsToz/protected
 + cd history
 + lean -DwarningAsError=true Audit.lean
 + diff lean.log -
@@ -20,7 +23,10 @@ git version 2.56.1
 + python3 check.py /workspace/scratch/n-build/obelisk-lang
 + diff check.log -
 + cd scale
-+ python3 check.py
 + diff check.log -
++ python3 check.py
++ cd late
++ diff check.log -
++ python3 check.py
 + set +x
 PASS Master III • production, search, feedback, recorder, return, detector, history, Lean

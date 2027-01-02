@@ -77,3 +77,22 @@ theorem feedback (z : State) (legal : z.t = true → (z.a || z.c) = false) :
 #print axioms meter
 #print axioms feedback
 end MasterIII
+
+namespace MasterIII
+theorem quartet (i j k l : Bool) (dep : l = (i ^^ j ^^ k))
+    (self : i = true) (others : j = false ∧ k = false ∧ l = false) : False := by
+  simp_all
+#print axioms quartet
+end MasterIII
+
+namespace MasterIII
+-- Pairing a correction with the sum of the four augmented actors.
+theorem reference (i j k l u v w z f : Bool)
+    (rows : l = (i ^^ j ^^ k))
+    (dual : ((i ^^ (u && f)) ^^ (j ^^ (v && f)) ^^ (k ^^ (w && f)) ^^ (l ^^ (z && f))) = true) :
+    f = true ∧ (u ^^ v ^^ w ^^ z) = true := by
+  cases f
+  · cases i <;> cases j <;> cases k <;> simp_all
+  · cases i <;> cases j <;> cases k <;> cases u <;> cases v <;> cases w <;> cases z <;> simp_all
+#print axioms reference
+end MasterIII
