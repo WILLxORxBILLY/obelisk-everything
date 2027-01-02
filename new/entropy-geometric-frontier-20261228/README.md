@@ -102,6 +102,8 @@
 
 **51 · Who made the next contact?** · [Signed collisions, deadlock and a reversible veto](contact51/README.md) · [Report](contact51/Report.pdf) · [Interactive atlas](contact51/atlas/Atlas.html) · [Plates](contact51/atlas/Plates.pdf) · [Replay](contact51/Replay.md)
 
+**52 · Who updated the monitor?** · [The missing attachment, corrected cuts and hidden order](attach52/README.md) · [Report](attach52/Report.pdf) · [Interactive atlas](attach52/atlas/Atlas.html) · [Nine plates](attach52/atlas/Plates.pdf) · [Replay](attach52/Replay.md) · [Handoff](attach52/Handoff.md)
+
 ## Recovery before interpretation
 
 The [source reconstruction and dependency diagram](history/README.md) start with the midnight principle. A reading preserves a question exactly when every pair it merges agrees on the answer. For a reusable record, *all admitted continuations*, including their availability, become questions. The [early geometry](Geometry.md) supplies a sharp counterexample to careless reuse. Several rim directions fold to one pole, but their next accepted probes can differ.
