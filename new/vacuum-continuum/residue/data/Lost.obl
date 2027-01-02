@@ -1,0 +1,5 @@
+model Bank { port [p1,p2,p4,p8,p16,p32,p64,p128] compare = [[0, 1, 1, 0, 1, 0, 0, 0], [1, 0, 0, 1, 0, 1, 0, 0], [1, 0, 0, 1, 0, 0, 1, 0], [0, 1, 1, 0, 0, 0, 0, 1], [1, 0, 0, 0, 0, 1, 1, 0], [0, 1, 0, 0, 1, 0, 0, 1], [0, 0, 1, 0, 1, 0, 0, 1], [0, 0, 0, 1, 0, 1, 1, 0]] }
+read finalgrade = [0,0]
+read serial = [0,1]
+refute covers(finalgrade,serial)
+prove covers(finalgrade,serial)
