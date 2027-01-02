@@ -1,3 +1,9 @@
+# Report 52 · Who enforces the next turn?
+
+[Theorem](../REPORT-52.md) · [Group](../interlock/Group.md) · [Illustrated edition](Obelisk-52.pdf) · [Interactive lab](../interlock/index.html) · [Replay ZIP](obelisk-52-7b5c5920.zip) · [Receipt](Receipt-7b5c5920.md)
+
+Extract including hidden files and run **bash REPLAY.sh**. See the [evidence map](../interlock/ATLAS.md), [transcript](offline-7b5c5920.log) and [print script](Edition-7b5c5920.py).
+
 # Report 51 · When a return changes the next encounter
 
 [Theorem](../REPORT-51.md) · [First activation](../encounter/First.md) · [Illustrated edition](Obelisk-51.pdf) · [Interactive lab](../encounter/index.html) · [Replay ZIP](obelisk-51-22a68a58.zip) · [Receipt](Receipt-22a68a58.md)
