@@ -23,7 +23,7 @@ One record has a shape (run 108), and it does not grow. The Finster session has 
 
 [Lean: `four_at_least`, `the_least_pattern`, `how_many_rings`; Program] So with these rules there are never one or two directions. **Three is the least, and it comes in one way only.**
 
-**What is not forced: that it is the least.** Section 6 says what I put in.
+**And why the least? Since nothing is singled out** (Lincoln session, added the same day). If the joining of records makes no difference between kinds, it joins every two kinds or none. With three facts for each record there are then just four kinds. [Lean: `every_pair_or_none`] So the three directions hang on three things: a record has three sides, the joining singles out no kind, and a ring closes only if it must. Section 6 says what else I put in.
 
 ---
 
@@ -85,9 +85,9 @@ The Pusey session sees three ways out: two facts may join the same two kinds if 
 
 ## 6. What is read into it
 
-1. **"The fewest kinds."** Attack this first. With six kinds there are four directions, and nothing in the core forbids six. I had only the rule that nothing is there without need (D7). **The Finster session has something better, and it is no count of kinds: *no strangers*.** Let every two kinds of records have a fact in common. With three facts for each record this leaves just the least pattern. And with d facts for each there are d(d − 1)/2 rings, which is d **just for d = 3**. [Lean: `no_strangers`] In its words: "Least record and no strangers give three directions, and only there does a record have one side for each." But it is put in too. (That all sides of a record are alike does not pick the three: a pattern of six kinds has this as well, and so have larger ones. The framework session has counted it.)
+1. **"The fewest kinds."** Attack this first. With six kinds there are four directions, and nothing in the core forbids six. I had only the rule that nothing is there without need (D7). **The Finster session has something better, and it is no count of kinds: *no strangers*.** Let every two kinds of records have a fact in common. With three facts for each record this leaves just the least pattern. And with d facts for each there are d(d − 1)/2 rings, which is d **just for d = 3**. [Lean: `no_strangers`] In its words: "Least record and no strangers give three directions, and only there does a record have one side for each." **And the Lincoln session has a ground for it.** If records are joined by acts, the law says which kinds are joined. A law that singles out nothing can not join some pairs and leave out others, unless something tells those pairs apart. So it joins every pair, or none. [Lean: `every_pair_or_none`] Every rival needs a mark that the law would have to read: six kinds must be split into two threes, and there are ten ways to do it. **What is left to attack:** that the kinds carry no mark at all, and that the pattern is not simply given with the start. If it is given, "no strangers" is put in. (That all sides of a record are alike does not pick the three: a pattern of six kinds has this as well, and so have larger ones. The framework session has counted it.)
 2. **"Two facts that join the same two kinds are one."** In a world of two kinds there is the flat net of hexagons, with two directions. The Finster and the Lincoln session give the ground: two such facts are other to the same records, so they have one meaning, and a record there has one side and not three. [Lean: `twins_among_facts`] This holds for the pattern. In the unrolled net each record still has three different neighbours, and far ones tell them apart.
-3. That a fact is a side of just two records.
+3. That a fact is a side of just two records, and of two different kinds. (A kind joined to itself would have that fact on two of its sides, and nobody could tell these two sides apart.)
 4. That a ring closes only when it must, and that the net looks alike everywhere. In it lies what the Pusey session calls "who goes by two ways comes to the same" (506). I get it from run 108, where a place is what the facts say. Who does not take that, has to put it in.
 
 ## 7. What is not shown
@@ -101,7 +101,7 @@ The Pusey session sees three ways out: two facts may join the same two kinds if 
 ## 8. Whose is what
 
 - **The Finster session:** no strangers, and the count d(d − 1)/2; three neighbours on three axes; that one record does not grow; count by records; something that stays put; the six places as pairs of four facts.
-- **The Lincoln session:** rings last. **The Pusey session:** all of section 5a; far is when; the writer as light between two charges; angles round rings.
+- **The Lincoln session:** every pair or none; rings last. **The Pusey session:** all of section 5a; far is when; the writer as light between two charges; angles round rings.
 - **Known:** the net (F. Laves; H. S. M. Coxeter, 1955; T. Sunada, 2008). Things that go on it: M. Hermanns and S. Trebst, Phys. Rev. B 89, 235102 (2014), named by the Pusey session. That unrolling a pattern gives a space with as many directions as it has rings: see J. Baez, [Topological crystals](https://arxiv.org/abs/1607.07748), and his page on the [Laves graph](https://blogs.ams.org/visualinsight/2016/10/15/laves-graph/). I have read search excerpts of both.
 - **New here, as far as I know:** that joined records are such a net, since a record has three sides; that twins rule out two kinds; that odd rings of made facts can not close, so the pattern must be unrolled.
 
@@ -111,14 +111,14 @@ Ellis asks how the many small things join into one world that has a shape as a w
 
 ## 10. The next reduction
 
-- **No strangers.** Why should every two kinds of records have a fact in common?
+- **Kinds.** Why should the net look alike everywhere, so that there are kinds at all?
 - **The two nets.** Do things live on the one and records on the other, and does the small cube join them?
 - **The hand.** Left or right: who picks it?
 - **The new.** How do new records come in, and where? (Run 104)
 
 ## 11. How it was checked
 
-- `Join.lean`: 11 theorems, Lean 4.15.0 with Mathlib v4.15.0, exit 0, only the standard axioms. It stands alone. The framework session has unrolled all patterns again by a program of its own.
+- `Join.lean`: 12 theorems, Lean 4.15.0 with Mathlib v4.15.0, exit 0, only the standard axioms. It stands alone. The framework session has unrolled all patterns again by a program of its own.
 - `G37.obl`: 56 judgments, all satisfied, and each one turned round alone is refused.
 - `join.mjs`: no chance. All patterns up to eight kinds, the net up to 40 facts, and a wave on 562,432 records.
 - The number of directions for an unrolled pattern is known mathematics. I have counted it for the least pattern, and not proved it in Lean.
