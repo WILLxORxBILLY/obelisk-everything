@@ -22,7 +22,7 @@ expected = dict(rows=rows,layers=layers,parents=parents,tests=len(seen),actors=a
 assert receipt == json.loads(json.dumps(expected))
 assert __debug__
 PY
-for file in SignedDescent.lean CycleGauge.lean PairPivot.lean FlatWalsh.lean FlatArithmetic.lean higher.lean enact.lean Continuity.lean Circuit.lean Junction.lean Balanced.lean Bracket.lean Contact.lean Locator.lean Coherent.lean Excursion.lean Locality.lean Twice.lean MemoryCut.lean Handles.lean Loop.lean Lift.lean WordsAnchor.lean Token.lean Causal.lean Erase.lean CenterAnchor.lean Emergent.lean Reset.lean Reachable.lean Tracial.lean GroundCausal.lean Packed.lean ProgramPrice.lean FiniteCut.lean; do lean "$file"; done
+for file in SignedDescent.lean CycleGauge.lean PairPivot.lean FlatWalsh.lean FlatArithmetic.lean higher.lean enact.lean Continuity.lean Circuit.lean Junction.lean Balanced.lean Bracket.lean Contact.lean Locator.lean Coherent.lean Excursion.lean Locality.lean Twice.lean MemoryCut.lean Handles.lean Loop.lean Lift.lean WordsAnchor.lean Token.lean Causal.lean Erase.lean CenterAnchor.lean Emergent.lean Reset.lean Reachable.lean Tracial.lean GroundCausal.lean Packed.lean ProgramPrice.lean FiniteCut.lean Outside.lean Threshold.lean ClosureCut.lean; do lean "$file"; done
 for file in subgroup.py anomaly.py memory.py descent.py calibration.py archive.py archive_relative.py flat.py; do
     python3 "$file"
 done
@@ -56,7 +56,7 @@ g++ -O3 -std=c++17 panel.cpp -o "$work/panel"
 python3 matching.py "$exe" "$work/panel" > "$work/matching.log"
 cmp matching.log "$work/matching.log"
 cat "$work/matching.log"
-for program in occurrence junction balanced bracket fields contacts midpoint coherent excursion locality twice memory_cut handles mixer loop lift words_anchor anchor_token causal erase center_anchor emergent reset reachable nine tracial ground_causal packed buttons; do
+for program in occurrence junction balanced bracket fields contacts midpoint coherent excursion locality twice memory_cut handles mixer loop lift words_anchor anchor_token causal erase center_anchor emergent reset reachable nine tracial ground_causal packed buttons outside closure_cut; do
     python3 "$program.py" "$exe"
 done
 for program in continuity circuit balanced_circuit locator; do
@@ -68,6 +68,8 @@ python3 ground_trial.py
 python3 program_price.py
 python3 leakage.py
 python3 finite_cut.py
+python3 finite_rigidity.py
+python3 threshold.py
 python3 test_trial.py
 g++ -O3 -std=c++17 context_cover.cpp -o "$work/context_cover"
 python3 cover.py > "$work/contexts"
@@ -80,4 +82,4 @@ python3 circuit_score.py
 python3 route.py > "$work/route.log"
 cmp route.log "$work/route.log"
 cat "$work/route.log"
-echo 'PASS · pinned reports, 35 Lean files, native programs, controller, erasures, physical test simulations'
+echo 'PASS · pinned reports, 38 Lean files, native programs, controller, erasures, physical test simulations'
