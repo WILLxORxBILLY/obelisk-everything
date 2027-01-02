@@ -3688,6 +3688,27 @@ alone does not decide Λ(s) ≠ 0.
 **Status.** Every m-set for m ≤ 15. Span ≤ m + 1 for m ≤ 200 and span ≤ m + 2 for m ≤ 60. Every m for none of the wider
 spreads.
 
+## 52. Why the m + 1 bound resists a block proof (numerical evidence, `f18_musthit.py`, `.out`)
+
+Asked again for a proof for every m: still not proved. One more route was tested, and it fails.
+
+For probability laws the natural plan is the one the budget theorem uses at the top scale. Find m + 1 disjoint blocks of
+counts that every exact selector must hit, each with a Farkas certificate: a level function y with E_m[y(J_t)] ≥ 0 outside the
+block and E_τ[y] < 0. A partition of the 2m + 1 counts into m + 1 blocks needs at least m/2 + 1 blocks of size 1 or 2.
+Floating-point LPs (HiGHS) for m = 4 to 12:
+- Only a few counts are forced: 2m for every m ≥ 5 (the budget theorem), plus small counts such as 0 and 1 for m ≤ 8.
+- Must-hit pairs without a forced count are rare: 4 of 36 (m = 5), 2 of 45 (6), 3 of 78 (7), 6 of 105 (8) and 3 of 190
+  (m = 10). The 21 pairs (0, x) at m = 9 are most likely a floating-point artifact, because exact selectors put weight of
+  about 10^−6 on count 0.
+- So there are far fewer small must-hit blocks than a partition needs, and the block route cannot give m + 1.
+
+What this says. Every vertex of the polytope of exact selectors has m + 1 counts, yet the supports vary widely. The bound
+is a non-degeneracy property, τ in general position with respect to the count columns, not a covering property. So a proof
+for every m has to show that the relevant determinants never vanish (section 48's form). The routes tried so far
+(positivity, sign regularity, 2-adic dominance, must-hit blocks) all fail, for the reasons recorded in sections 50 to 52.
+The open form of the problem, stated exactly: for every m ≥ 3 and every m-set S of counts in 0..2m,
+det[τ | P_{t₁} … P_{t_m}] ≠ 0. Known: every S for m ≤ 15; span ≤ m + 1 for m ≤ 200; span ≤ m + 2 for m ≤ 60.
+
 ## 6. What is still open after this pass
 
 1. p = 5 is complete (collision side in Lean, section 30). p = 7: answered except for 6 lengths
