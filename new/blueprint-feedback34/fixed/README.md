@@ -1,12 +1,12 @@
 # Fixed handoffs · how much of the old interface can survive?
 
-[Forward reconstruction](check.py) \cdot  [Pressure calculation](pressure.cpp) \cdot  [Lean](Fixed.lean) \cdot  [Live](Live.obl) \cdot  [Padding](Padding.obl) \cdot  [Results](replay.log)
+[Forward reconstruction](check.py) · [Pressure calculation](pressure.cpp) · [Lean](Fixed.lean) · [Live](Live.obl) · [Padding](Padding.obl) · [Results](replay.log)
 
 The input is exactly the second received word of [Blueprint 33](../../blueprint-demand33/REUSE.md). The first lifted permutation permutes the live balls and leaves their union unchanged. The second systematic code appends five checks with data columns $3,5,6,7,9,10,11,12,13,14,15,17,18,19,20$ and check columns $1,2,4,8,16$. Every previous error, including no error, must remain recoverable. Thus the word ranges over $M=1848\cdot 16\cdot 21=620928$ points in twenty bits. We seek a **fixed** binary word correcting zero or one new flipped position. Two centres at distance at most two have intersecting received sets and fail the restoration target by a collision. Distance at least three suffices by disjointness.
 
 **Results.** Twenty-five positions are exact for a systematic extension, for any common-slope affine transport with arbitrary nonlinear dependence on the second syndrome, and even for arbitrary Boolean transport retaining at least thirteen original pins literally. A hypothetical unrestricted 24-position encoder must change at least eight input pins, have full affine output span, and use at least four independent new nonlinear directions. None of these arguments excludes all unrestricted 24-codes or applies to an adaptive transcript.
 
-## 1 \cdot  Three saturation obstructions
+## 1 · Three saturation obstructions
 
 A matching upper bound throughout is the binary shortened Hamming check with five rows, twenty distinct data columns of weight at least two and five unit check columns. Preserve every input pin and XOR the selected data columns as the new checks. The syndrome identifies the error, including a zero syndrome for no error. This costs at most 95 XORs for the check bits, excluding optional sharing, and 25 output positions. For example, a literal unoptimized syndrome decoder computes five parities and 25 equality indicators on five bits, at most 100 binary products plus affine operations. The original corrected bits and recovered error permit reconstruction of the received word. Inverse workspace and measurement are separate.
 
@@ -16,7 +16,7 @@ A matching upper bound throughout is the binary shortened Hamming check with fiv
 
 The **extension argument itself** is sharp at rank two. At rank three take the flag $(k_0,k_4+k_5,k_6+k_7)$ and an independent bit $t$ from the request. If the flag vanishes and $t=1$, replace $(k,t)$ by $(k+48,0)$, with 48 a binary XOR mask. Otherwise keep the input. The computed chart has no two occupied labels at difference 48 inside that zero flag. [Live](Live.obl) derives recovery of $t$ and verifies injectivity on all 462 cases. [Padding](Padding.obl) shows $(0,1)$ and $(48,0)$ coincide on the enlarged domain and leave $t$ free. Applying a linear distance-three encoder after this map preserves the counterexample to automatic extension. It makes no claim of attaining length 24.
 
-## 2 \cdot  Every output must supply rank
+## 2 · Every output must supply rank
 
 Let $A$ be cube adjacency in even length $n$, $C$ the centre indicator, $S=AC$ the one-flip shell and $H=1-C-S$ the holes. All are indicators. At a shell point exactly one neighbour is a centre. The number of neighbouring shell points is even since $A^2 C$ has diagonal $n$ and off-diagonal entries zero or two. At least one neighbour is therefore a hole. Pointwise $AH\ge S$, equivalently
 
@@ -28,7 +28,7 @@ If a proposed length-24 code obeyed even one nonconstant affine parity constrain
 
 Thus all 24 output columns and a unit are linearly independent as functions of actual inputs. Starting with twenty pins and a unit, a circuit of XOR and binary products needs at least four scalar products, each adding at most one rank. The bound already grants arbitrary affine mixing.
 
-## 3 \cdot  Pressure after retaining pins
+## 3 · Pressure after retaining pins
 
 Keep any $p$ distinct old coordinates as distinct output coordinates up to fixed complements and permutations. All other outputs may be arbitrary. At each retained value $y$, let $m(y)$ count the actual old words above $y$. Marginalization of a cube adjacency over hidden coordinates gives $B=A_p+(24-p)I$ because each hidden flip permutes the summed fibre. Therefore
 

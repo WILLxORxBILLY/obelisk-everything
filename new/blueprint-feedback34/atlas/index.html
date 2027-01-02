@@ -153,7 +153,7 @@ function draw(){
  let note=world===3?'No operation issued.':bank+' routes the toggle through rail '+act.i+'. Signed labels for one moving triple in order 2,1,0 are '+act.signed+'. The route takes '+act.L+' turns each way.'
  if(world===1)note+=' The moving triple belongs to B.'
  if(world===2)note+=' Both copies receive this route.'
- $('trace').textContent=note+' A’s 20-bit word is now '+fmt(back?y:post)+'.'
+ $('trace').textContent=note+' In the original chart this represents '+fmt(back?y:post)+'.'
  $('undo').disabled=back;$('again').disabled=!back
  $('limit').textContent=explanations[world]
  Array.from($('world').children).forEach((btn,i)=>btn.setAttribute('aria-pressed',world===i))
