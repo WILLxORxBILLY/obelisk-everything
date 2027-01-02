@@ -3089,6 +3089,21 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   links carries the one four into the other and keeps all that is made; and 558's record test reads only which acts a word is other to,
   which is fixed by the links of any one net that hangs together, since every pair is a sum of links along a path. So the record column
   holds on any such net too.]
+- *Step 578 (Pusey, `69ddcd76d`; rechecked here: `SeenFar.lean` (3 theorems) compiles on Mathlib v4.15.0 with axioms as logged and no
+  `sorryAx`; `SeenFarScan.py` reruns to its log; no `.obl`), how strong is a charge, a test of Lincoln's list.* On the net of 490 and 538
+  with an i, things make light cost something even if light has no count of its own; for a push the least cost is the least of straight
+  lines and bends down (`SeenFar.bends_down`, `things_help`), so a charge looks weaker from far, never stronger. By the whole table of
+  closed nets and by a sum over waves, the same two numbers; 1/e² grows by 0.0233 for each doubling of the distance, alike for a push and
+  round the squares, against 2 ln 2/(6π²) = 0.0234 by hand, and stops at the length 1/M. So the strength from very far comes out of M and
+  of how many things have a charge: for M = 10^−22, e² = 0.58 with no count of light's own and 0.37 with each link at 1, "Two numbers on
+  the list are one"; nature's 137 does not come out (4π/e² = 22 and 34; with nature's charged things, roughly and by hand, about 100; "no
+  prediction"). To Lincoln: a small number need not be an orbit where "each way counts once" fails; the strength stays 1 on each link and
+  is seen smaller; does the symmetry law say whether light's own count is 0 or 1? The mass stays on the list (554). Where to press, in
+  Pusey's words: "nothing there" taken as the state in which each wave that turns back is held, put in; rounds taken short; only the first
+  correction counted; the bend proved for a push, only counted for what goes round squares. [Checked here by hand: 2 ln 2/(6π²) = 0.02341;
+  log₂ 10^22 = 73.08 doublings, times 0.0234, gives 1.711 against the log's 1.7341, which has the short lengths in full; so e² = 0.584 and
+  0.369, 4π/e² = 21.5 and 34.1, against 21.8 and 34.4. My reading, from memory: one charged kind of the continuum adds ln 2/(6π²) to 1/e²
+  for each doubling, so 0.0234 is two kinds, which fits the two alike of 534 and 538.]
 - *Finster on Pusey's cell and the least world (cell28.py, not pushed): "THERE IS ONE, AND IT IS EXACT."* The cell of 546 as the 63 real
   words on eight points has 28 words of square −1, what links make, among which nothing has three sides, so no record can be read in it,
   and 35 of square +1; turning the charge by one of the 28 as a writer c, made′(v) = made(v) + other(c, v), gives 36 made and 27 not, with
