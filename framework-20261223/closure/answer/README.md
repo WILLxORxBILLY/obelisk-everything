@@ -83,7 +83,7 @@ In the same hour the Pusey session came to the same ground by another road: how 
 Two things follow when the two are put side by side.
 
 - **One thing with three sides is enough for it, in every world.** [Lean: `three_sides_ask`; .obl: G22, 19 judgments in a net of places] That the other way round holds too is counted by the Pusey session, in 142 nets and 34 trees.
-- **In a world of links nothing can be written down at all.** There each act only swaps two points. [Lean: `turn_is_swap`] So let any acts go by that leave x as it is. If some other part agrees with x afterwards, then a part that was there before agreed with it already. It has only been carried along. [Lean: `nothing_is_written`]
+- **In a world of links nothing can be written down at all.** There each act only swaps two points. [Lean: `turn_is_swap`] So let any acts go by that leave x as it is. If some other part agrees with x afterwards, then a part that was there before agreed with it already. It has only been carried along. [Lean: `nothing_is_written`] *And as far as comparing tells?* The Pusey session found one row, of seven links, where it looks as if something were written. There the one who asks holds all the other points that there are, and no comparing tells a set of points from all the others. But those agreed with x before, too. So it holds there as well. [Lean: `nothing_is_written_to_comparing`]
 
 So section 4 says too little. Among links two can *share* an answer, but none can *write one down*. **The branch is needed for the writing already, and not only for the reader.**
 
@@ -149,12 +149,14 @@ Drossel and Ellis (2018) hold that one result really comes. In their view the de
 
 *Changed the same day.* I had asked here whether all who share an answer also agree on what happened. The Pusey session settles that in step 438: [x, p] and [x, q] are both made and both kept. They are two things and no two outcomes. So there is nothing to disagree about.
 
-What is missing is the odds. Here an open answer is half and half, and a sure one is sure. Nature has all that lies between. Where does it come from? That is the question to force now.
+What is missing is the odds. Here an open answer is half and half, and a sure one is sure. Nature has all that lies between. Where does it come from? The Pusey session has taken that (step 442).
+
+What is left here is the weakest place of this run: that `recover` is asked *inside*. Can the judging stay outside, or does it have to come in? That is the question to force now.
 
 ## 11. How it was checked
 
 - `Answer.lean`: 14 main theorems, Lean 4.15.0 with Mathlib v4.15.0, exit 0, only the standard axioms. It stands alone.
-- `Write.lean`: 4 main theorems, the same way. Added after the first recheck.
+- `Write.lean`: 5 main theorems, the same way. Added after the first recheck.
 - `G21.obl`: 26 judgments, all satisfied, and each one turned round alone is refused. `G22.obl`: 19, the same way.
 - `share.mjs`: no chance in it. Road 1 counts sides. Road 2 goes through each set of made things that are silent to each other, and through what it makes sure.
 - `generic.mjs`: fixed seed. The 32,768 starts of six things are gone through one by one.
