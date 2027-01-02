@@ -1073,7 +1073,7 @@ Full text: `closure/rest/README.md`; page `closure/rest/atlas.html`; plate 31; r
 - **One thing at a border is enough for any number of records,** nine points for each, and none knows of another (`checks/ManyRecords.lean`, `in_a_block`, `side_by_side`). Step 482 had said no; that is corrected there.
 - **At most one for six points,** and one less at 12 and 18 points and 24 more each time (`checks/ManyRecordsScan.py`; argued on paper).
 - **Nets joined by single links can each have their own such thing,** and the round is still a turn. Joined by two links it is none.
-- **Open:** if a record lasts while all act in each round.
+- **If a record lasts while all act:** step 498.
 
 ## The ring sign makes space round (Jan 2, Pusey session, step 490)
 
@@ -1107,3 +1107,11 @@ Full text: `closure/staynear/README.md`; page `closure/staynear/atlas.html`; pla
 - **Two that share are parted only by who tells them apart** (`parted_by_who_tells_them_apart`, `handed_down`). So the length of run 87 is the chance to be parted in each act (my reading).
 - **Read into it:** that a tie between two sure things can carry a meeting (attack this first); the rate of readings; the start net for the net rows.
 - **Next:** what holds the world together?
+## The round sign is the best at every size, and what lasts rests at holes (Jan 2, Pusey session, steps 494 and 498)
+
+For hard problems 2 and 3.
+- **On closed nets of every even size the best choice of signs lets the slant go out on each square** (`checks/Mirror.lean`, `mirror`, `at_the_mirror`; the last step on paper, after Lieb 1994). So step 490 does not hang on small nets.
+- **Nothing that is made lasts while all act** (`checks/Lasting.lean`, `no_made_thing_lasts`).
+- **What lasts are sums that rest at holes,** at least as many as one colour has points to spare (`how_many_rest`). A whole record can be written in them, with a thing at a border at work.
+- **One hole holds its own in one place only in three directions or more** (`at_a_hole`, and Pólya 1921). In one or two it leaks away over the net. So "three" has a reason from below, and none from above.
+- **Put in:** the net and the holes. **Open:** why there are holes, and who writes there.
