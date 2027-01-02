@@ -63,7 +63,7 @@ def control():
 if __name__=='__main__':
     u=concrete(2,list(product(range(4),repeat=3)),True)
     assert u==([1,21,1064],3)
-    print("Three independent variables on the four-grade plane. Spans at 0, 1, 2 turns:",u[0],"minimum",u[1])
+    print("Three variable inputs on the four-grade plane. Spans at 0, 1, 2 turns:",u[0],"minimum",u[1])
     m=control()
     assert m==([1,255,239990],3)
     print("Rank-four controlled change with all constants free. Spans through two turns:",m[0],"minimum",m[1])

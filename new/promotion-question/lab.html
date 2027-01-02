@@ -1,0 +1,173 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Does reuse force promotion? · Obelisk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#ebf0eb;color:#163447;font:16px/1.42 system-ui,sans-serif}main{max-width:1290px;margin:auto;padding:22px 25px}header,nav,.tools,footer{display:flex;gap:9px;align-items:center;flex-wrap:wrap}header,footer{justify-content:space-between}
+small,.tag{color:#116960;font:bold 12px/1.5 monospace;letter-spacing:.08em}h1{font:normal clamp(32px,4.6vw,58px)/1.1 Georgia,serif;margin:8px 0 18px}button,select{cursor:pointer;appearance:auto;color:#18394c;border:1px solid #bccfc8;border-radius:6px;background:white;padding:8px 12px;font-size:14px}button[aria-pressed=true],button:hover{background:#163447;color:white}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ce642d}input{vertical-align:middle;accent-color:#007669;max-width:135px}nav{margin:8px 0 14px}label{font-size:14px;display:inline-flex;align-items:center;gap:7px}
+article{border-radius:12px;background:#fffefa;border:1px solid #cddbd6;overflow:hidden}.tools{padding:12px 22px;min-height:55px;border-bottom:1px solid #d9e5de;background:#f5f7f2;gap:20px}svg{display:block;width:100%;min-width:760px}#stage{overflow:auto}footer{border-top:1px solid #cddbd6;padding:12px 20px;gap:19px}#caption{max-width:900px;font-size:15px;margin:0}.note{font-size:13px;color:#465b69}a{color:#036963}#save{flex-shrink:0}
+@media(max-width:650px){main{padding:15px 10px}.tools{gap:8px;padding:11px}button{padding:7px}nav{gap:4px}footer{padding:14px}svg{min-width:850px}}
+@media print{@page{size:1250px 885px;margin:0}body{background:white;-webkit-print-color-adjust:exact}main{width:1250px;padding:16px 24px}nav,button,.note,.tools{display:none}article{border:0}h1{font-size:40px;margin-bottom:5px}#stage{overflow:visible}footer{padding:8px 20px}#caption{max-width:1140px;font-size:17px}}
+</style>
+<main><header><small>OBELISK &nbsp; / &nbsp; COMPARISON DYNAMICS</small><small id="ref">FE89F74E &nbsp; + &nbsp; REUSABLE CONTROL</small></header>
+<h1>Does reuse force promotion?</h1><nav id="nav" aria-label="Figures"></nav>
+<article><div class="tools" id="panel"></div><div id="stage" tabindex="0" aria-label="Scrollable mathematical diagram"></div><footer><p id="caption" aria-live="polite"></p><button id="save">Save SVG</button></footer></article>
+<p class="note">Offline lab · Use the controls to vary assumptions. On narrow screens scroll across each diagram. Each plate is a mathematical model. No physical run is inferred.</p></main>
+<script>
+const data=DATA_HERE, $=id=>document.getElementById(id)
+const names=["Live or frozen","Three turns","Reversible control","Silent projections"]
+const ink='#173848',teal='#00786d',rust='#b5461d',slate='#526774',sand='#fffefa',pale='#e2f1eb',rose='#fbe7d8',rule='#c6d7d2',blue='#405e99'
+let art='',page=0
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;')
+function txt(x,y,s,size=19,c=ink,w=400,a='start',font='Arial,sans-serif'){art+='<text x="'+x+'" y="'+y+'" font-size="'+size+'" font-family="'+font+'" fill="'+c+'" font-weight="'+w+'" text-anchor="'+a+'">'+esc(s)+'</text>'}
+const mono=(x,y,s,c=slate,sz=15,a='start')=>txt(x,y,s,sz,c,600,a,'monospace')
+function box(x,y,w,h,c=rule,r=0){art+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>'}
+function line(x,y,a,b,c=rule,w=2){art+='<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+c+'" stroke-width="'+w+'"/>'}
+function dot(x,y,r,c){art+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
+function title(a,b){mono(27,31,'0'+(page+1)+'   /   '+names[page].toUpperCase(),teal);txt(26,77,a,36,ink,400,'start','Georgia,serif');txt(28,110,b,19,slate);line(27,135,1172,135)}
+function banner(a,b){box(26,546,1148,73,ink,8);mono(45,575,a,'#89e6cf',16);txt(45,603,b,19,'white')}
+function range(id,l,min,max,val){return '<label>'+l+' <input type="range" id="'+id+'" min="'+min+'" max="'+max+'" value="'+val+'"><output id="'+id+'out">'+val+'</output></label>'}
+function menu(id,l,list){return '<label>'+l+' <select id="'+id+'">'+list.map((v,i)=>'<option value="'+i+'">'+v+'</option>').join('')+'</select></label>'}
+const get=id=>Number($(id).value)
+function go(p){
+ page=p
+ $('nav').innerHTML=names.map((n,i)=>'<button aria-pressed="'+(p===i)+'" onclick="go('+i+')">'+(i+1)+' &nbsp;'+n+'</button>').join('')
+ $('panel').innerHTML=[
+ menu('fix','Frozen grade',['0','a','b','h'])+menu('probe','Compare on',['0','a','b','h'])+menu('signal','Live rule',['Store the product','Select using p alone']),
+ menu('x','Input x',['0','a','b','h'])+menu('y','Input y',['0','a','b','h'])+menu('z','Payload z',['0','a','b','h']),
+ menu('r','Bank rank',[4,8])+range('x','Input x',0,255,34)+'<button id="move">Next moved input</button>',
+ menu('one','(u, 0)',['0','u'])+menu('two','(0, u)',['0','u'])+menu('both','(u, u)',['0','u'])+menu('lift','Trial output',['0','A','C','A + C'])
+ ][p]
+ if(p===0){$('fix').value=2;$('probe').value=1}
+ if(p===1){$('x').value=1;$('y').value=2;$('z').value=3}
+ if(p===2){
+   $('r').value=1
+   $('move').onclick=()=>{let m=data.cases.demo[get('r')+1].moved;$('x').value=m.find(i=>i>get('x'))??m[0];draw()}
+ }
+ if(p===3){$('one').value=$('two').value=$('both').value=1;$('lift').value=3}
+ $('panel').oninput=e=>{if(p===2&&e.target.id==='r'){$('x').max=get('r')?255:15;$('x').value=data.cases.demo[1+get('r')].moved[0]}draw()}
+ draw();$('stage').scrollLeft=0
+}
+const list=n=>Array.from({length:n},(_,i)=>i),lab=['0','a','b','h']
+const mid=(x,y,s,c=ink,sz=21)=>txt(x,y,s,sz,c,600,'middle')
+function draw(){
+ art='';box(0,0,1200,638,sand)
+ let note=[frozen,gate,feedback,lift][page]()
+ document.querySelectorAll('input').forEach(i=>$(i.id+'out').value=i.value)
+ $('stage').innerHTML='<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+names[page]+'" viewBox="0 0 1200 638"><title>'+names[page]+'</title><desc>'+esc(note)+'</desc>'+art+'</svg>'
+ $('caption').innerText=note
+}
+function frozen(){
+ let d=data.cases.demo[0],k=get('fix'),x=get('probe'),live=get('signal')?d.s:d.c,row=d.grid[k],err=list(4).filter(i=>row[i]!==d.f[i])
+ title('The answer changes with its argument','In the positive plane, h = a + b. Compare the live output against the same input, then try one grade on every input.')
+ mono(32,176,'LIVE PROGRAM',teal);mono(647,176,'ALL FIXED GRADES',rust)
+ line(592,163,592,516)
+ let col=i=>242+i*90
+ box(col(x)-34,192,68,326,pale,7)
+ ;['Input x','p = B(a, x)','q = B(b, x)','Product pq','Actor c(x)','B(c(x), x)'].forEach((s,j)=>{
+   let y=223+j*54
+   txt(34,y,s,20,j===5?teal:ink,j===5?600:400)
+   list(4).forEach(i=>mid(col(i),y,[lab[i],d.p[i],d.q[i],d.f[i],lab[live[i]],d.grid[live[i]][i]][j],j===5?teal:ink))
+ })
+ line(34,352,555,352)
+ txt(647,218,'Grade',19,slate)
+ list(4).forEach(i=>mid(825+90*i,218,lab[i]))
+ d.grid.forEach((R,j)=>{
+   let y=268+j*58
+   if(j===k)box(644,y-33,508,51,ink,6)
+   mid(688,y,lab[j],j===k?sand:ink)
+   R.forEach((v,i)=>{
+     let bad=v!==d.f[i],u=825+90*i
+     dot(u,y-7,20,bad?rose:pale);mid(u,y,v,bad?rust:teal)
+     if(j===k&&i===x)line(u-23,y+16,u+23,y+16,'white',3)
+   })
+ })
+ dot(659,507,6,rust);txt(676,513,'Wrong on '+err.map(i=>lab[i]).join(', '),18,rust,600)
+ dot(959,507,6,teal);txt(975,513,'Matches product',18,teal)
+ banner('LIVE  '+d.f[x]+'     /     FROZEN  '+row[x]+'     /     INPUT  '+lab[x], 'No fixed row gives 0 on a and b and 1 on their sum. Each candidate misses at least one input.')
+ return (get('signal')?'The grade pb chooses a reader using one factor.':'The grade pqb stores the product. At h it is b.')+' At the selected input '+lab[x]+', the live comparison returns '+d.f[x]+'. The fixed grade '+lab[k]+' gives '+row[x]+'. Change the grade to inspect every possible row.'
+}
+function gate(){
+ let [x,y,z,u,v,w,o]=data.audit.gate[16*get('x')+4*get('y')+get('z')],d=data.cases.demo[0].grid
+ title('A comparison can control any payload','Each P(A, C) is one turn followed by XOR with C. It returns A when the pair compares positively and zero otherwise.')
+ let rows=[[x,y,u],[y^z,u,v],[z^v,u,w]],s=['u = P(x, y)','v = P(y + z, u)','w = P(z + v, u)']
+ mono(30,174,'THREE TURNS',teal);mono(790,174,'OUTPUT',teal)
+ ;['Actor A','Target C','B(A, C)','P(A, C)'].forEach((t,i)=>mid(331+110*i,217,t,slate,17))
+ rows.forEach(([a,b,r],j)=>{
+  let yy=272+j*81
+  box(30,yy-38,692,66,j===1?'#edf1ef':pale,7)
+  mono(51,yy,'0'+(j+1),teal);txt(96,yy,s[j],20,ink,600)
+  ;[lab[a],lab[b],d[a][b],lab[r]].forEach((t,i)=>{
+   let cx=331+110*i
+   if(i===3)dot(cx,yy-8,23,teal)
+   mid(cx,yy,t,i===3?sand:ink,22)
+  })
+ })
+ line(753,164,753,512)
+ box(789,207,378,258,'#edf1ef',9)
+ mono(978,249,'w + v  =  '+lab[w]+' + '+lab[v],slate,19,'middle')
+ dot(978,336,60,teal);mid(978,351,lab[o],sand,47)
+ mid(978,440,'B(x, y) z = '+d[x][y]+' × '+lab[z],ink,20)
+ txt(34,509,'Inputs range over 0, a, b and h = a + b.',18,slate)
+ mono(979,504,'ALL 64 TRIPLES VERIFIED',teal,15,'middle')
+ banner('TURN MINIMUM   3     /     NO NAMED CONSTANTS','Exhausting all 1,064 independent two-turn spans on this plane finds no solution, even with free XOR and sharing.')
+ return 'For ('+[x,y,z].map(k=>lab[k]).join(', ')+'), the first pair reads '+d[x][y]+'. The circuit outputs '+lab[o]+'. The scalar in the right panel checks the answer. No scalar selector is used to form it.'
+}
+function feedback(){
+ let d=data.cases.demo[1+get('r')],n=d.g.length,l=Math.sqrt(n),x=get('x'),h=d.g[x],m=320/l
+ title('The third direction makes feedback reversible','The grades a = 1 and b = 2 define the product. Choose t = '+d.t+' silent to both. H(x) = x + pq B(t, x) t changes only active inputs.')
+ mono(33,175,'RANK '+d.r+'   /   '+n+' GRADES',teal)
+ const pos=i=>[34+(i%l+.5)*m,192+(Math.floor(i/l)+.5)*m]
+ d.g.forEach((j,i)=>{
+   let [u,v]=pos(i),c=i===x?ink:i===h?blue:i!==j?teal:d.f[i]?'#d1e5da':'#edf0ed'
+   box(u-m/2+1,v-m/2+1,m-2,m-2,c,2)
+   if(l===4||i===x||i===h)mid(u,v+(l===4?7:4),i,i===x||i===h||i!==j?sand:ink,l===4?20:10)
+ })
+ ;[[ink,'Selected input'],[blue,'Partner if moved'],[teal,'Other moved'],['#d1e5da','Active and fixed'],['#edf0ed','Inactive']].forEach(([c,v],i)=>{
+   box(389,221+i*42,16,16,c,3);txt(416,236+i*42,v,18)
+ })
+ mono(390,478,'ROW MAJOR',slate);mono(390,505,'0 TO '+(n-1),slate)
+ line(601,160,601,517)
+ mono(640,177,'FOLLOW ONE INPUT',teal)
+ ;['x','H(x)','H(H(x))'].forEach((v,j)=>{
+   let u=713+j*180
+   if(j<2){line(u+55,298,u+125,298,teal,3);line(u+115,291,u+125,298,teal,3);line(u+115,305,u+125,298,teal,3)}
+   mid(u,224,v,slate,18);dot(u,298,50,j===1?blue:ink);mid(u,308,[x,h,d.g[h]][j],sand,30)
+ })
+ txt(641,400,'p = '+d.p[x]+'     q = '+d.q[x]+'     pq = '+d.f[x],23,ink,600)
+ txt(641,449,'Direct use of c(x) on x merges a and h.',20,rust)
+ txt(641,486,'The silent direction keeps the three bits fixed.',19,slate)
+ banner('INVOLUTION   /   '+d.cycles+' SWAPPED PAIR'+(d.cycles===1?'':'S')+'   /   '+(n-d.moved.length)+' FIXED GRADES','An update using only a, b and x cannot reversibly move any input while fixing all inactive grades.')
+ return 'Each square is one binary grade, indexed left to right. Input '+x+' goes to '+h+' and back to '+d.g[h]+'. The rank-eight pairing table differs from the rank-four table. Neither layout assigns physical positions.'
+}
+function lift(){
+ let rows=data.continuation.projection.map(r=>r.slice(1)),r=get('lift'),goal=['one','two','both'].map(get)
+ let selected=rows[r],ok=rows.findIndex(t=>t.every((v,i)=>v===goal[i])),v=['0','A','C','A + C']
+ title('A silent pair reveals a missing constraint','On the original plane, silent inputs share at most one nonzero direction u. In rank four, A and C can be independent and silent.')
+ mono(30,178,'PROJECT THE PAIR',teal)
+ mid(260,249,'(A, C)',ink,25)
+ ;['(u, 0)','(0, u)','(u, u)'].forEach((s,i)=>{
+    let x=94+166*i
+    line(260,265,x,343,slate,2);dot(x,343,5,slate)
+    mid(x,382,s)
+    box(x-59,405,118,53,goal[i]===selected[i]?pale:rose,7)
+    mid(x,439,goal[i]?'u':'0',goal[i]===selected[i]?teal:rust)
+ })
+ mid(261,501,'Required outputs on the plane',slate,17)
+ line(517,159,517,514)
+ mono(562,177,'ALL POSSIBLE OUTPUTS IN THE SPAN OF A AND C',teal)
+ ;['Trial','(u, 0)','(0, u)','(u, u)'].forEach((s,i)=>mid(630+151*i,228,s,slate,18))
+ rows.forEach((row,j)=>{
+   let y=277+j*60
+   if(r===j)box(555,y-34,600,53,ink,6)
+   mid(630,y,v[j],j===r?sand:ink)
+   row.forEach((z,i)=>{
+     let u=781+151*i,g=z===goal[i]
+     dot(u,y-7,21,g?pale:rose);mid(u,y,z?'u':'0',g?teal:rust)
+   })
+ })
+ mono(564,516,'MATCH  '+selected.filter((z,i)=>z===goal[i]).length+' / 3     ·     ORANGE MARKS A CONFLICT',slate)
+ banner(ok===-1?'NO EXTENSION   /   ODD PARITY':'EXTENDS   /   CHOOSE '+v[ok]+'   /   EVEN PARITY','The third output must be the XOR of the first two. Four of eight locally consistent patterns pass this larger test.')
+ return 'Every displayed assignment of three plane outputs respects substitutions within that plane if the positive case is zero. '+(ok<0?'No single grade on independent silent inputs projects to the chosen pattern.':'The choice '+v[ok]+' realizes this pattern and can be gated to zero on positive pairs.')+' The extra plane tests the law. It is unnecessary during evaluation.'
+}
+$('save').onclick=()=>{let a=document.createElement('a'),url=URL.createObjectURL(new Blob([document.querySelector('svg').outerHTML],{type:'image/svg+xml'}));a.href=url;a.download='Obelisk-'+(page+1)+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+go(0)
+</script></html>
