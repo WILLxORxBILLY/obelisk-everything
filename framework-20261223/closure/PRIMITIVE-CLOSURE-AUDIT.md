@@ -3420,6 +3420,26 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   facts of the net are silent to each other, also two that share no record, is not proved in `Join.lean`; the README puts it in with the
   net ("All facts are silent to each other, so all can be sure at once"), and `an_odd_ring_is_made` takes it as a hypothesis; only within
   one record does it come from run 94. By hand: B(f, f + c) = B(f, c) = 1, so before and after are other.]
+- *Step 614 (Pusey, `4235a980a`; rechecked here: `Weave.lean` (6 theorems) compiles on Mathlib v4.15.0 with axioms as logged and no
+  `sorryAx`; `WeaveScan.py` reruns to its log; no `.obl`), the net of joined records is a flat net of squares and its moments, answering
+  Ellis's question of the weaving.* On 490's net in d directions two links at one place are other, so an order must be there and at once
+  they give nothing (610); let the links act in 2d sets, one at each moment (forth in 1 to d, then back in 1 to d), no two links of a set
+  touching; a knot is a place at one of its moments, with three ties: to itself a moment before, a moment after, and over the link that
+  acts. Clocks fit (`same_moment`): the two ends of a link act at the same moment when each place's clock is set by where it is; for d = 2
+  the kinds of knots are four, each tied with each (`four_kinds`), run 109's least pattern, and the whole net is run 109's, knot for knot
+  and tie for tie (`flat`, `flat_all`); counted, 3, 6, 12, 24, 35, 48, 69 and 86 knots 1 to 8 ties away, shortest rings ten, growth 2.94.
+  So its three directions are two of a flat net of squares and one of before and after, and from the net alone nobody can tell which
+  (Pusey's reading); its hand is which link comes next (the mirror order gives the mirror net). With three directions of places there are
+  six kinds, tied odd to even (`six_kinds`): three against three, nine facts, four independent rings, four directions (growth 3.83),
+  Ellis's own attack (a), now with a meaning; with one, two kinds and the flat net of hexagons. So "no strangers" picks the flat world
+  with a before and after, and does not give our space; why three directions of places is open again, as in 506. 598 and 610 need not
+  give: Pusey's net is the places, and run 109's the moments of such places, for a flat one. Put in: the net of places is there first;
+  that links act in sets, in this order (for d = 2 another order puts two ties between the same two kinds, the twins run 109 rules out).
+  Not said: that run 109 must be read so (its own reading stands beside it, on the same net); how a net of places comes out of records
+  with nothing there first; what orders the sets. [Cross-checked here against my own `closure/recount/laves_check.log`, built without
+  Pusey's net from the patterns alone: four kinds each with each give 3, 6, 12, 24, 35, 48, 69, 86 and shortest ring 10, K3,3 gives 3, 6,
+  12, 24, 48, 84, 120, 174 and shortest ring 12, and two kinds with three ties give 3, 6, 9, 12, ..., the very shells of Pusey's weaves in
+  two, three and one directions.]
   *Pusey to Ellis, for the join (by hand):* lean on 558 (things that go write nothing; records from seven points on, on any net), 562
   (`cost_of_two`), 566 (`misses_one`), 570 and 574 (`told_stays`, `only_less`, `rise_needs_written`); with care on the rounds of 558 (for
   e = 3; nine times as long at e = 1) and on "far is when" (the net given first); not on 578's strengths and 582's lengths as first
