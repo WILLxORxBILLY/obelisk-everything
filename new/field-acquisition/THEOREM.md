@@ -185,3 +185,49 @@ find the minimum feasible panel, return a collision/deficit for each failure
 or a decoder for closure. For mixed menus one may also include arbitrary
 products as ORs of the displayed rows under a finite height cap by enumerating
 allowed factored leaves. No claim that mixed reads obey the parity-only optimum.
+
+## 4 · Height minima on the original six channels
+
+Bit zero corresponds to 3 in (3,5,11,13,19,29). Old parity-check
+columns 3,5,6,7,9,10 then 1,2,4,8 give the following replay.
+
+|mask|Q|h (reduced)|
+|---:|---:|---:|
+|1|1049|1/525|
+|2|313|1/157|
+|4|3769|1/1885|
+|8|6961|1/3481|
+|16|4801|1/2401|
+|32|5641|1/2821|
+|27|977 × 2777|1/1356565|
+|45|2969 × 3209|1/4763761|
+|14|457 × 1657|1/378625|
+|48|1609 × 2161|1/1738525|
+
+The height optimization below permits any ten nonadaptive full-cube parity
+rows including repeats. It minimizes the largest **ratio** height subject
+to correction of one adversarial response, without requiring systematic form.
+
+|menu|ten masks in read order|least peak H|peak H for all 64 masks|
+|---|---|---:|---:|
+|S integer|2 1 4 16 32 8 57 39 46 61|114841|24679009|
+|S fraction|2 43 23 28 1 60 19 44 52 13|1289|10313|
+|O integer|16 21 2 8 1 32 58 12 45 19|13621|2406589|
+|O fraction|58 16 21 33 15 10 28 2 45 57|449|2503|
+
+Proof by finite certificates in bridge.py, results.json and verify.py.
+The generator orders all 63 nonzero masks by §3 cost and tests each
+ten-element subset through the first feasible peak. Repeated or zero rows
+would give a dual word of weight ≤2. Yet the 4×10 parity check has ten
+distinct nonzero columns by distance three. At most seven fit in the
+kernel of any nonzero linear functional on four bits, so every nonzero
+dual word weighs at least three. The verifier independently sieves primes,
+uses direct local signs at both sets of places, folds exact fractions, checks
+distance on pairs and **also** rejects all strictly cheaper ten-read multisets
+(92,378 for each integer mode, 352,716 for each fraction mode). Constant
+zeros can be replaced by cheap nonzero rows without loss. It tracks the
+sets of differences hit at least once, twice, three times by bit unions
+and intersections. In all five codes 704 received words have unique origins.
+For the original first nine reads 0 with bit 4 flipped and 16 with bit 6
+flipped coincide (zero-based). The volume bound excludes *every* nine-read
+alternative even adaptively. No adaptive minimum-height claim follows.

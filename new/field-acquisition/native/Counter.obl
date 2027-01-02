@@ -1,0 +1,12 @@
+model Field { case [s0,s1,s2,s3] }
+read g1 = [0, 0, 0, 0]
+read g2 = [1, 1, 1, 1]
+read g3 = [0, 1, 0, 1]
+read g4 = [0, 0, 1, 1]
+read g5 = other(g3,g4)
+read g6 = other(g3,g4)
+read g7 = change(g3,g4)
+read g8 = other(g6,g7)
+refute covers(g8,g5)
+refute covers(g5,g8)
+prove force(g5,0,g8,"free")
