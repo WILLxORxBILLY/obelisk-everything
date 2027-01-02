@@ -768,7 +768,7 @@ Full text: `closure/who/README.md`; page `closure/who/atlas.html`; plate 23; rep
 ## One past holds one of each (Jan 2, Pusey session, step 402)
 
 For hard problem 1, and for all who have the fork of making all or picking one.
-- **All is made, and in the past of one thing nothing deep has two next things** (`checks/OnePastScan.py`, `checks/OnePast.lean`, and Ellis's `past_is_a_pick`). So for one who reads its own past there is one outcome. The coin moves to which reader one is, a weight on readers that is put in (Lincoln).
+- **All is made, and in the past of one thing nothing deep has two next things** (`checks/OnePastScan.py`, `checks/OnePast.lean`, and Ellis's `past_is_a_pick`). So for one who reads its own past there is one outcome. The coin moves to which reader one is, a weight on readers that is put in (Lincoln). (Since Jan 2: for answers not put in any more, step 438. For kinds of readers it is even only where nothing is kept, and with a record it stays free between orbits, `closure/weight/`.)
 - **It breaks for two who meet.** They share next to nothing, and where they share a thing they hold different versions of what came of it. So each thing once gives no world that is shared.
 - **Open:** what gives agreement.
 
@@ -875,3 +875,70 @@ Full text: `closure/onei/README.md`; page `closure/onei/atlas.html`; plate 27; r
 - **Corrected:** run 95's remark that the world can not be complete. It can not be one *place*. And my lead that facts force a shared i: 308 of 325 worlds keep records without one.
 - **Open:** why the world has an i; O7.2; which two cells are one place; which of the four is time.
 - **Next:** why does the world have an i?
+
+## Can new places come in? (Jan 2, Pusey session, step 426)
+
+- **The clash** (Lincoln): nature's speed-up needs weight that grows faster than the lengths, and the balance of gravity lets none be made.
+- **For one who reads it goes away, if the start has no end:** each act brings more start things into a past, and none is made (`checks/TakeIn.lean`).
+- **How fast:** in a start of links in three directions as the square of the size (`checks/TakeInScan.py`). A speed-up needs more than the power 1, and nature has 3. So nature's number does not come out.
+- **Not shown:** that the growth law may be read for a past at all. In beats the two do not fit. And a growth that all readers share needs their pasts to agree, which is put in (Lincoln, step 406).
+
+## A past in a start of places is a loose bush (Jan 2, Pusey session, step 430, on Lincoln's lead)
+
+- **Power 2.2** between depth 7 and 11 (`checks/BushScan.py`), where links give 2 and nature has 3. Some 1,970 start things at a radius of 18.7.
+- **So the speed-up of nature does not come out with places either.**
+
+## Pasts that agree, with room (Jan 2, Pusey session, step 434)
+
+- **They take in places with the power 2.0** (`checks/AgreeBushScan.py`), all pasts with 2.2. So a growth that readers share is further from nature's 3, not nearer.
+- **With room pasts that agree are not rare at first:** 39 in 100 at depth 6. That corrects step 406 for starts with room. They get rare as they grow, about 1 in 10 to the 9 or 10 at depth 10.
+
+## An answer is a fact or a name (Jan 2, Pusey session, step 438)
+
+For all three hard problems.
+- **A fact or a name** (`checks/Asking.lean`, all sizes). The sign of x against what one holds is fixed, or acts that nothing held can notice turn it over. No third case.
+- **If something is silent to all, one more case and no other** (`third_case`): a name until it is asked, and then a fact that nothing undoes. The i's of two places are such a pair (run 96).
+- **All tables are one orbit.** So a weight without names is even, and nothing is free across orbits for answers.
+- **An asking is two acts:** by q, then by q + h + r. p becomes p + h + r, and h stays. So "an asking gives an answer" is not one more line.
+- **Two who ask the same agree,** and one who asks twice too. That is derived.
+- **Quantum mechanics for words comes out:** 206,442 sequences of askings, no difference (`checks/AskingScan.py`).
+- **Which starts can ask:** of all trees up to 8 start things, those that hold E6 (`checks/AskingStarts.py`, `checks/obl/s438_least_start.obl`). Links can not. As far as comparing tells some rows with an even number of points can, for one asker, and no third one can check it.
+- **With Ellis's run 94:** that one made thing is other to all who share an answer is what the two acts make, for any number of askers (`one_holds_all`). Three sides always give an asking (`three_sides`). The same starts in 142 of 142 (`checks/AskingSides.py`).
+- **Sets right** steps 390, 402, 406 and 434: which next thing is made is no outcome. Outcomes are signs.
+- **Open:** odds other than 0, 1/2 and 1.
+
+## Words stop at two, ports do not (Jan 2, Pusey session, step 442)
+
+For the odds between 0, 1/2 and 1, which the Ellis session calls the real gap.
+- **Words alone give S at most 2, in every start** (`checks/Between.lean`, `words_stop_at_two`). Nature was measured at 2.42 ± 0.20. So no start repairs it.
+- **Ports repair it, by the counts of step 78:** (1, 0) and (1, 1) against (3, 1) and (3, -1) give 14/5. No ports pass the root of 8.
+- **So step 82's choice is settled by what was measured:** counts are kept, and not only taken by twos.
+- **Put in:** that a port can be asked, and that two who ask the same port agree. Step 446 has both from one act with counts.
+
+## An asking at a port is the same two acts (Jan 2, Pusey session, step 446)
+
+- **One new thing: an act with counts,** u times left alone and v times done (`checks/PortAsking.lean`, every ring). It carries q x r to q h r, and h is the port.
+- **From that it follows:** a port has two answers, two who ask the same port agree, and the odds in between are the counts of step 78.
+- **Act by act, in whole numbers:** 576 pairs of ports, no difference (`checks/PortAskingScan.py`).
+- **Where unequal counts come from:** step 450.
+
+## Both are made, and both count (Jan 2, Pusey session, step 450)
+
+- **Unequal counts come from two or more acts in one round.** m things that are alike, in meaning and in sign, make (1, m) in one round, and that is no word for m of 2 or more, at every depth and in every order (`checks/TwoAlike.lean`). One alone never leaves the words.
+- **With two alike, two who share a start reach 14/5.** One asks words only. Two different things in one round can pass 2 as well. One act at a time never does. So what was measured above 2 needs that x meets p and x meets q, and that both count.
+- **Not from the numbers of step 58:** what is made both ways cancels, and plus less minus stays as in the start.
+- **That ways add with their signs:** step 454.
+
+## Compare each way with each way, and count (Jan 2, Pusey session, step 454)
+
+Behind the three rules of quantum mechanics that the Lincoln session names in step 446.
+- **One rule in their place:** to read is to compare, and where a thing came about in several ways, each is compared with each. No sums, no vectors, no squares put in (`checks/EachWithEach.lean`, every list of ways).
+- **Squares are numbers of pairs:** n alike ways make n times n.
+- **Nine pairs give 14/5** for two alike, by hand. Each way with itself only gives 2, for always (`checks/Between.lean`, `mix_stops_at_two`).
+- **Nothing for three,** as measured. And who has asked which way takes the odds in between away.
+- **Why each with each:** comparing can not tell a way from another with the same word (Lincoln), so each with itself only is out. To leave out unlike ways is a rule too, and stops at 2 as well. What was measured needs them.
+- **Where the weight lies (Ellis):** the ways are those of one line, F19. With both orders nothing is left, not even a share. Which order goes on the line is F19's, and the swap is a mirror (step 69).
+- **Why two sides:** out by one way, back by another, closed with something held. Else names stay in it (`any_names`). That to ask is that is put in.
+- **One can not ask all there is:** what is asked and what is on record never hold what wrote (`the_writer_is_left_out`, `checks/Asking.lean`; Ellis).
+- **Off the list, for who takes no message:** that how often goes by pairs (Ellis's run 30).
+- **Open:** why what is asked is followed along its line, and why each closed round counts once.

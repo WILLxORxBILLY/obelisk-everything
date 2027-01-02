@@ -1,0 +1,43 @@
+# Step 438. The least start in which an asking leaves an answer that comparing can tell: six things, m with the arms a, b - c and d - e (E6). All of what is used is made from them by acts. turn(y, x) is what y makes of x.
+model Six {
+  port [m, a, b, c, d, e]
+  compare = [[0, 1, 1, 0, 1, 0], [1, 0, 0, 0, 0, 0], [1, 0, 0, 1, 0, 0], [0, 0, 1, 0, 0, 0], [1, 0, 0, 0, 0, 1], [0, 0, 0, 0, 1, 0]]
+}
+case all = [m, a, b, c, d, e]
+zero = other(m, m)
+read none = compare(zero, all)
+h = a
+p = c
+q = b
+r = d
+# what acts after q is made too, and means q + h + r
+y = turn(turn(turn(turn(d, m), a), b), m)
+read a1 = compare(other(y, other(q, other(h, r))), all)
+prove force(none, 0, a1, 0)
+# p is other to q, and all else is silent to each other
+read a2 = [compare(p, q)]
+read b2 = [1]
+prove force(a2, 1, b2, 1)
+prove force(b2, 1, a2, 1)
+read a3 = [compare(p, h), compare(p, r), compare(q, h), compare(q, r), compare(h, r)]
+read b3 = [0, 0, 0, 0, 0]
+prove force(b3, 0, a3, 0)
+# the record means p + h + r, and h stays as it was
+R = turn(y, turn(q, p))
+read a4 = compare(other(R, other(p, other(h, r))), all)
+prove force(none, 0, a4, 0)
+read a5 = compare(other(turn(y, turn(q, h)), h), all)
+prove force(none, 0, a5, 0)
+# comparing tells each two of h, p and r apart
+read t1 = [compare(other(h, p), m)]
+read u1 = [1]
+prove force(t1, 1, u1, 1)
+prove force(u1, 1, t1, 1)
+read t2 = [compare(other(h, r), e)]
+read u2 = [1]
+prove force(t2, 1, u2, 1)
+prove force(u2, 1, t2, 1)
+read t3 = [compare(other(p, r), m)]
+read u3 = [1]
+prove force(t3, 1, u3, 1)
+prove force(u3, 1, t3, 1)
