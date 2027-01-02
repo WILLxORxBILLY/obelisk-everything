@@ -2577,6 +2577,18 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   [The chain's step 414 says no one: "What keeps a thing at a place? Nothing in the register can ... So where things are has to be told
   from outside"; and Lincoln's round 58: nothing in the core picks the start, though its pattern is read off acts (`silence_shows`).]
   Offered to Billy next: where places come from, or why new things come in.
+- *Step 514 (Pusey, staged, not pushed; reported), two kinds of things, odd and even.* A quarter turn of the net of 506 about one step is
+  made of the two others, 1 + B C; the law and the round are the same after it, also with both masses at work, and four are −1; half
+  turns about two directions change places with a minus that no new names take away (`TwoKinds.half_turns`, `no_new_names`); a made thing
+  of n points gets n minus signs, and two things with no point in common, of a and b points, change places with a times b of them, so two
+  things apart are other just if both are odd (`change_places`, `both_odd`; Lean, any ring, any number; counted in three worlds with one f
+  of three points: all 2,510 odd pairs, none of 6,513 others): "So how a thing turns and how it stands to others far away is one count.
+  Links alone make even things only." On records: "in a world with an odd f two odd things far apart are other. If two people could
+  each ask one by itself, the one would show at the other at once. So if no news goes at once, odd things can only be asked two
+  together"; 486's records are even and pass, 482's uses f, which is odd, and Pusey asks whether run 94's E6 world asks an odd thing.
+  [Checked here by hand: for points each two other, products of a and of b disjoint points change places with (−1)^(a·b). Known, from
+  memory and not checked: the tie of turning sign to exchange sign, and the rule that what can be measured is even, a superselection
+  rule (Wick, Wightman and Wigner 1952; Bravyi and Kitaev 2002).]
 - *Lincoln: the next act fixes which of the three is time (by hand, not audited).* The turns keeping a record line act on its three
   points as all six permutations, so for a meaning-reading law which is time is a name of log₂ 3 bits per record; but every act is
   other to none or exactly two of h, r, h + r (ω(v, h) + ω(v, r) + ω(v, h + r) is even) [checked here by hand], so the first act that
