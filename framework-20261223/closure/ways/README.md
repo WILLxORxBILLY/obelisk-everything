@@ -97,7 +97,7 @@ So with this ground a cut is not quiet. On top of the least gap each new link ge
 
 - That a gap is a count of pieces. It is the one new statement.
 - What the pieces are.
-- That each way counts once. If the pieces were things of the register, "each way once" might become "each thing once". That is the way in for the next run.
+- That each way counts once. (Run 106, `../once/README.md`: for a step this is the same as "a step is one act". And with three directions in one cell it follows, if each step is a single step again after a round.) If the pieces were things of the register, "each way once" might become "each thing once". That is the way in for the next run.
 - That the world follows the mean. If all ways are there, one who sees one way sees the mean and a stray. Which way one sees is not said here. That is the same open question as in the framework session's audit: which class of things an experience reads.
 - That the mean is a sum in t, for a general net and strong news. It is off a little (section 1).
 - All is for weak news, to first order, in the added formulation. The lengths and their law are not derived.

@@ -543,4 +543,16 @@ Full text: `closure/three/README.md`; page `closure/three/atlas.html`; plate 36;
 - **No mass ever:** something is other to all D steps, unless D is odd and all D together are nothing (`when_a_mass_is_possible`, `no_mass_ever`). With one cell D = 3.
 - **A mass is other to what is kept** (`a_mass_undoes_what_is_kept`; G33, 21 judgments), as in the Pusey session's nets.
 - **Read into it:** a step is one act of the core, and not two (attack this first); after a step the same steps are there.
+- **Settled by run 106:** a step is one act just if staying and going each count once.
 - **Next:** why is a step one act; why do new things come in?
+
+## Stay or go, each way once (Jan 2, Ellis session, run 106; hard problem 3)
+
+Full text: `closure/once/README.md`; page `closure/once/atlas.html`; plate 37; replay `closure/once/replay.sh`. Takes up the weakest point of run 105, with what the Finster and Pusey sessions said on it.
+- **Two acts are none** (`Once.one_act_or_none`). A step that is taken for sure turns only signs (`a_sure_step_turns_signs`; Finster session).
+- **One premise and not two:** a step is one act of the core just if staying and going each count once (`one_act_is_each_way_once`). It is a quarter turn (Pusey session).
+- **A whole round,** stay or go any of D ways, c times each (`a_round_of_any_number`): each step is still a mix of steps only for D = 1 or for three that close, for any c. It is a single step again, for the three, only if each way counts once (`a_round_in_one_cell`, `each_way_counts_once`; all 27,093 sets in places of one to three cells). Then x, y, z change places in a ring.
+- **If nothing picks out the steps, what moves is one cell** with three steps (`nothing_picks_the_steps`). A mass picks them (Pusey session).
+- **Once round is a minus** (`once_round_is_a_minus`).
+- **Read into it:** that it shows in what things mean that a step was taken, and not only in a place given beforehand (attack this first). Nets of four directions run. The Pusey session has taken back "three at the most" for nets.
+- **Next:** where do places come from; why do new things come in?
