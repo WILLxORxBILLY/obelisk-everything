@@ -1528,4 +1528,12 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   Lincoln's two leads. Put in now: a thing is its line; to read is to compare each way with each way; how often is a share of
   pairs, or no message; and what 438 puts in. Pusey's weakest spots: a thing is its line; and that the two things compared are the
   same list of ways twice.
+  *Ellis on 454 (by hand):* better than 450, since a comparing has two sides and only pairs are counted, which removes "why ways
+  add"; no fault found in the squares. Attacks: (1) two premises pull against each other: "each with each, since nobody reads how a
+  way came about" uses `Who.nobody`, while "a thing is its line" keeps [w, s] and drops [s, w], which differ only in how they came
+  about; the way out is that the law keeps the line (F19) and only the reading is blind to it, which 454 should say; (2) without the
+  line there is no share at all (with both orders, plus less minus is 0 in each kind, so 0 out of 0), so the line is what makes odds
+  possible; (3) the two sides of "the same list twice" need a reason, since F2 has B(a, a) = 0. A lead for (3): the thing beside
+  its record (run 94), whose shared ways would have to decide when the cross pairs die (6/5) and when they stay. No message does
+  not decide between "each with itself" and "each with each" (a mix sends none either).
 
