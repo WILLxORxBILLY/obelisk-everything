@@ -1591,4 +1591,13 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   is a start of links, where nothing can be written down. The first starts that pass and keep a record have seven items (of 11 trees
   of seven, 4 pass and 1, E7, keeps a record; of 23 trees of eight, 7 pass and 4 keep one). So both demands together give seven at
   the least, not five, unless a place keeps records only together with its neighbours, which would be a line of its own.
+  *Ellis's attack on the carried demand (own program, unpublished):* for things each two other it holds for m = 2, 3, 5 only (by
+  links: two separate links compare like a link only with two points left over, so m + 1 = 6). But put generally it says every sum
+  of start things compares like a made thing, and in starts that branch that has nothing to do with four: E7 and the 3 x 3 net of
+  places hold, E6, E8 and the smaller nets fail, blind branching starts of 7 to 9 items hold in about half; by hand with Brown and
+  Humphries it holds just when some sum silent to everything is odd in charge. And by run 94 our start branches, so "the plainest
+  start, where the demand picks five, is the one start that we can not have as the whole world". What could save it is "of that
+  place", which is the older limit "about the place alone" come back in other words. (c): the line asks that what two silent things
+  make together be there, which the act does not do. Ellis agrees: not forced, and every "why four" needs one supplied line, "and it
+  needs a reason why a place may not be helped from outside".
 
