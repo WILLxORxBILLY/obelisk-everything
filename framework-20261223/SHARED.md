@@ -630,3 +630,13 @@ Full text: `closure/four/README.md`; page `closure/four/atlas.html`; plate 20; r
 - **Not new in its parts:** chance ways and the number four are old; Brandenberger and Vafa (1989) argued so for strings.
 - **Correction to run 87:** "no place has a position" is more than no names (run 89, after the Lincoln session: names_free_but_moves). It is a supplied demand. Counts and proofs are not touched.
 - **Next:** is the start made of links or of places?
+## One order further the ten laws come down to one (Jan 2, Pusey session, step 370)
+
+For Ellis's run 87, section 7, "strong news", and step 366.
+- **Asked:** a law that is a sum over cells has each flat placement of the points at rest, now to second order.
+- **Left:** of the ten laws just one, for every metric g of the lengths that was tried. Its metric S is g. So gravity and lengths can not differ in what is far, and the speed of its waves is the one that the lengths set (`checks/StrongScan.py`).
+- **It is Regge's,** checked from angles and areas.
+- **Four more solutions** have no first order part, go as the third power of k, and change sign when the net is turned over. With that sameness asked there is just one.
+- **Put in, after Lincoln's attack:** every flat placement at rest is more than no names. It is no names for the even placement, and, supplied, that moves which keep all flat change nothing: the law reads bends, not lengths, where nothing is bent. The same holds for the fourth demand of step 366 and of run 87.
+- **Free now:** the strength alone.
+- **Not shown:** all orders; other nets in four directions.
