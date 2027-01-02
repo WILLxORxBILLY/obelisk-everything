@@ -1,0 +1,411 @@
+{
+ "Directed": {
+  "judgments": [
+   {
+    "evidence": {
+     "answers": [
+      0,
+      1
+     ],
+     "collision": [
+      0,
+      1
+     ],
+     "shared_record": 0,
+     "status": "collision",
+     "supplement_labels": 2
+    },
+    "goal": "covers(domain=2)",
+    "head": "covers",
+    "index": 0,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "least_false": 0,
+     "least_true": 1,
+     "status": "free"
+    },
+    "goal": "force(fibre=1, domain=2)",
+    "head": "force",
+    "index": 1,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 0,
+     "status": "forced",
+     "value": false
+    },
+    "goal": "force(fibre=0, domain=4)",
+    "head": "force",
+    "index": 2,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 0,
+     "status": "forced",
+     "value": false
+    },
+    "goal": "force(fibre=0, domain=4)",
+    "head": "force",
+    "index": 3,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   }
+  ],
+  "reversed": 4,
+  "source": "023ef6290027cdc4036c34740e09bb068c562f2470c2f07c844f94a0c6bcec9b",
+  "values": "2ec64aa6f1094aa17d5b2973403b70aa2dd7e1a399533c55e8efc3819c20f444"
+ },
+ "FourCorners": {
+  "judgments": [
+   {
+    "evidence": {
+     "least_witness": 0,
+     "status": "forced",
+     "value": true
+    },
+    "goal": "force(fibre=0, domain=128)",
+    "head": "force",
+    "index": 0,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_false": 1,
+     "least_true": 0,
+     "status": "free"
+    },
+    "goal": "force(fibre=0, domain=128)",
+    "head": "force",
+    "index": 1,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_false": 0,
+     "least_true": 1,
+     "status": "free"
+    },
+    "goal": "force(fibre=0, domain=128)",
+    "head": "force",
+    "index": 2,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "answers": [
+      1,
+      0
+     ],
+     "collision": [
+      0,
+      16
+     ],
+     "shared_record": 0,
+     "status": "collision",
+     "supplement_labels": 2
+    },
+    "goal": "covers(domain=128)",
+    "head": "covers",
+    "index": 3,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   }
+  ],
+  "reversed": 4,
+  "source": "12988e419dfec970849416e0e3d07b8e44075acb0275169a1b8f6f89a9d1442c",
+  "values": "08f1aa358bfcbd757807616f0c55b1dd1c3f730b81ea695165421cf532944875"
+ },
+ "Historical": {
+  "judgments": [
+   {
+    "evidence": {
+     "least_witness": 0,
+     "status": "forced",
+     "value": false
+    },
+    "goal": "force(fibre=0, domain=256)",
+    "head": "force",
+    "index": 0,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_false": 0,
+     "least_true": 1,
+     "status": "free"
+    },
+    "goal": "force(fibre=0, domain=2)",
+    "head": "force",
+    "index": 1,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "least_false": 0,
+     "least_true": 1,
+     "status": "free"
+    },
+    "goal": "force(fibre=0, domain=2)",
+    "head": "force",
+    "index": 2,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   }
+  ],
+  "reversed": 3,
+  "source": "e47821ebb9f249419e2350aaef4a0fcbe622183821f59751ceb8893fc273bec3",
+  "values": "a138fb88cbf80939ad93c39669e844f001abcf165fdcbad94b9740ac4ce50433"
+ },
+ "Silent": {
+  "judgments": [
+   {
+    "evidence": {
+     "least_witness": 0,
+     "status": "forced",
+     "value": false
+    },
+    "goal": "force(fibre=0, domain=16)",
+    "head": "force",
+    "index": 0,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_false": 0,
+     "least_true": 1,
+     "status": "free"
+    },
+    "goal": "force(fibre=0, domain=2)",
+    "head": "force",
+    "index": 1,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "least_false": 0,
+     "least_true": 1,
+     "status": "free"
+    },
+    "goal": "force(fibre=0, domain=2)",
+    "head": "force",
+    "index": 2,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   }
+  ],
+  "reversed": 3,
+  "source": "5da999c4ef7e92647e74335adde1e96b5974189dae18a105c7d0614efb8a57bf",
+  "values": "432005551c54128287d39586bd15a42c4c39ebb1906c68b83c742376bcdf3c6c"
+ },
+ "Whole": {
+  "judgments": [
+   {
+    "evidence": {
+     "least_witness": 0,
+     "status": "forced",
+     "value": true
+    },
+    "goal": "force(fibre=0, domain=3)",
+    "head": "force",
+    "index": 0,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 0,
+     "status": "forced",
+     "value": false
+    },
+    "goal": "force(fibre=0, domain=2)",
+    "head": "force",
+    "index": 1,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "answers": [
+      0,
+      1
+     ],
+     "collision": [
+      0,
+      1
+     ],
+     "shared_record": 0,
+     "status": "collision",
+     "supplement_labels": 2
+    },
+    "goal": "covers(domain=2)",
+    "head": "covers",
+    "index": 2,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "least_false": 0,
+     "least_true": 1,
+     "status": "free"
+    },
+    "goal": "force(fibre=1, domain=2)",
+    "head": "force",
+    "index": 3,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "attained_classes": 2,
+     "decoder": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "status": "determined"
+    },
+    "goal": "covers(domain=2)",
+    "head": "covers",
+    "index": 4,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "answers": [
+      0,
+      1
+     ],
+     "collision": [
+      0,
+      1
+     ],
+     "shared_record": 0,
+     "status": "collision",
+     "supplement_labels": 2
+    },
+    "goal": "covers(domain=4)",
+    "head": "covers",
+    "index": 5,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   },
+   {
+    "evidence": {
+     "least_false": 0,
+     "least_true": 1,
+     "status": "free"
+    },
+    "goal": "force(fibre=0, domain=4)",
+    "head": "force",
+    "index": 6,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 0,
+     "status": "forced",
+     "value": false
+    },
+    "goal": "force(fibre=0, domain=4)",
+    "head": "force",
+    "index": 7,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 3,
+     "status": "forced",
+     "value": true
+    },
+    "goal": "force(fibre=1, domain=4)",
+    "head": "force",
+    "index": 8,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "least_witness": 2,
+     "status": "forced",
+     "value": true
+    },
+    "goal": "force(fibre=1, domain=4)",
+    "head": "force",
+    "index": 9,
+    "mode": "prove",
+    "satisfied": true,
+    "verdict": "proved"
+   },
+   {
+    "evidence": {
+     "answers": [
+      0,
+      1
+     ],
+     "collision": [
+      2,
+      3
+     ],
+     "shared_record": 1,
+     "status": "collision",
+     "supplement_labels": 2
+    },
+    "goal": "covers(domain=4)",
+    "head": "covers",
+    "index": 10,
+    "mode": "refute",
+    "satisfied": true,
+    "verdict": "refuted"
+   }
+  ],
+  "reversed": 11,
+  "source": "4c9fd5f2909379b920885a230e99d4d0132a6838a446df1b71908e86bc4921c0",
+  "values": "0e372fbeb9f31214fa54d6edd213876c564efdb8c00a872f82f08d0ed3b499b4"
+ }
+}

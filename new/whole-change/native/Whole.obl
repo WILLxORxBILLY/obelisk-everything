@@ -1,0 +1,34 @@
+model Whole { port [a,b] compare = [[0,1],[1,0]] }
+c = other(a,b)
+z = other(a,a)
+whole = turn(a,b)
+w = turn(c,b)
+back = turn(c,w)
+alias = turn(a,back)
+read hits = [compare(c,b),compare(c,w),compare(a,back)]
+prove force([0,0,0],0,hits,1)
+read direct = [compare(a,whole),compare(b,whole)]
+read folded = [compare(a,alias),compare(b,alias)]
+prove force([0,0],0,other(direct,folded),0)
+read start = [compare(a,b),compare(a,b)]
+read endA = [compare(a,whole),compare(a,alias)]
+read endB = [compare(b,whole),compare(b,alias)]
+read decomposition = [0,1]
+refute covers([start,endA,endB],decomposition)
+prove force(endA,1,decomposition,"free")
+read actorAtCut = [compare(a,b),compare(a,w)]
+prove covers([actorAtCut],decomposition)
+read before = [compare(z,b),compare(a,b),compare(b,b),compare(c,b)]
+read after = [compare(z,whole),compare(a,whole),compare(b,whole),compare(c,whole)]
+read intermediate = [compare(z,w),compare(a,w),compare(b,w),compare(c,w)]
+read net = other(before,after)
+read via = other(before,intermediate)
+refute covers([net],via)
+prove force(net,0,via,"free")
+read branchbit = [compare(b,z),compare(b,a),compare(b,b),compare(b,c)]
+read yes = change(net,branchbit)
+read no = other(net,yes)
+prove force([0,0,0,0],0,change(yes,no),0)
+prove force(yes,1,net,1)
+prove force(no,1,net,1)
+refute covers([net],yes)
