@@ -14,7 +14,7 @@ if (actual['fixtures']!=receipt['fixtures'] or
     actual['totals']!=dict(same=c['common_phase'],one=c['differential_one'],two=c['differential_two'],checks=c['cyclic'])):
     raise SystemExit('Core XXVI mismatch')
 print('PASS',actual['totals'])
-for script,number in [('core27-replay.js',27),('core28-gl4-nonsplit.js',28),('core28-triangle-and-center.js',28)]:
+for script,number in [('core27-replay.js',27),('core28-gl4-nonsplit.js',28),('core28-triangle-and-center.js',28),('core29-replay.js',29)]:
     result=json.loads(sp.check_output(['node',base/script],input=raw))
     expected=json.loads((base/f'core{number}-receipt.json').read_text())
     if isinstance(result,list):

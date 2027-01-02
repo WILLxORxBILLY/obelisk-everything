@@ -32,11 +32,12 @@ The dictionary order is `model port line case word bit read compare other change
 python3 -I canonical/tools/replay.py --concordance
 python3 -I canonical/tools/recovered.py
 python3 -I canonical/tools/phase.py
+python3 -I canonical/tools/center.py
 elan toolchain install leanprover/lean4:v4.36.0
 elan toolchain install leanprover/lean4:v4.15.0
 ELAN_TOOLCHAIN=leanprover/lean4:v4.36.0 python3 -I canonical/tools/lean.py
 ELAN_TOOLCHAIN=leanprover/lean4:v4.15.0 python3 -I canonical/tools/lean.py chain
-python3 -B canonical/tools/catalog.py --check
+python3 -B canonical/tools/check.py
 git fsck --connectivity-only --no-dangling
 ```
 
@@ -51,9 +52,11 @@ Use the exact Lean binary on PATH when working without elan. The chain takes sev
 | Concordance | Eight of 17 whole files passed. MovingAtlas contributed 960, PortConcordance 2,404 and the six XX, XXIII and XXV files 372. All 372 individual reversals failed. Ten isolated model blocks contributed 314 more judgments. Blocks are checked separately, without claiming cross-block execution. |
 | Known incompatibilities | Concordance, ConeCorrespondence, MatchingContinuum, PhaseControl and SimultaneousControl contain multiple models. Six isolated blocks still fail due to scalar versus case-vector typing, four-argument enact or a 70-case mask. SplitBridge also uses four arguments. StaticCharged, StaticEntire and StaticSingular require 120, 256 and 136 cases against a 64-case truth mask. Original sources are preserved unchanged. |
 | finite-signed | Independent Python replay of XXV checked E and U, 65,536 reports each, deletion controls and signed paths. The 203-pulse result concerns this supplied compilation. |
-| finite-phase | Node replay matched XXVI fixture fields and counts, XXVII computed fields, XXVIII GL and triangle/center fields. Expanded sign lists are not stored in the XXVI receipt. Cyclic checks include deterministic samples. Finite verification does not kernel-check the general categorical proofs. |
+| finite-phase | Node replay matched XXVI fixture fields and counts, XXVII computed fields, XXVIII GL and triangle/center fields, and XXIX matrices, spans, norms and coinvariants. Expanded sign lists are not stored in the XXVI receipt. Cyclic checks include deterministic samples. Finite verification does not kernel-check the general categorical proofs. |
 | lean-dictionary | Lean 4.36.0 built the 20-module ForceDictionary closure with v7 first, v6 fallback. 53 printed axiom reports. The token uniqueness theorem uses no axioms. The reported formula and covers proofs use propext and Quot.sound. |
 | lean-chain | The independent Chain.lean passed Lean 4.15.0 with warnings as errors. All 465 printed axiom reports matched the pinned log. Across both builds the printed dependencies were limited to propext, Classical.choice and Quot.sound, with no sorryAx. A 4.36 warning-strict trial rejects the old Chain syntax including deprecated if_true. Keep the pins separate. |
 | Other statuses | Primitive and definition identify admitted semantics. Conditional means a written consequence under stated hypotheses. Reported, external-comparison and separate-model entries retain source status. Corrected or retired-rule preserves the former reading. Open entries and open equivalences are unresolved. Physical-model entries require the declared apparatus and are not hardware demonstrations. |
 
 The five full Rust conformance tests that invoke generated Lean certificates were not certified here. That path additionally imports StandardComplexity, PanelCost and Mathlib. The two Lean checks above concern the stated declarations, not a proof that the Rust binary implements them. No CI or device run was used.
+
+The XXIX bridge added 24 native judgments with 24 individual inversions and 238 binary basis deletion controls. Its supplied matrices come from the archived signed compiler. The .obl fragments verify observability and reconstruction under explicitly supplied read tables. The original grade logic does not automatically provide a phase read.

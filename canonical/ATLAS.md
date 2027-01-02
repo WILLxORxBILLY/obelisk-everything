@@ -25,7 +25,7 @@ flowchart LR
   L --> M["C15 · retained versus reset gauge"]
   M --> V["C17 · sufficient current expression"]
   V --> C
-  C --> X["C25–28 · fixed fusion model and phase lift"]
+  C --> X["C25–29 · fixed fusion model and phase lift"]
   X --> U["U01 · observable kernel and inverse"]
   K -. "new access and cost hypotheses" .-> U
   U -. "requires physical evidence" .-> Z["Device with authenticated occurrences"]
@@ -59,4 +59,8 @@ For reuse, case 0 and B agree now and disagree after one turn. Since the turn is
 
 C25 preserves Q. C26 lifts individual generators with quarter phases. C27 separates chart-specific relation repairs from an impossible common correction in fixed gauges. C28 goes beyond the finite relations to a nonsplit full extension. The 120-dimensional kernel is an upper envelope for a particular compiler.
 
-Fix the menu and source, enumerate its actual return words or generate their image, and restrict the permitted center questions to that image. If the reachable kernel is a binary subspace K, the read map is linear L and every member of a grade fibre is reachable as a translate of K, exact extra labels per grade equal 2^rank(L restricted to K). Indeed two histories agree precisely modulo K intersect ker L. Choose any transversal for sufficiency. With an empty center menu the price is zero bits even for a large kernel. Test the same quotient for successor stability and K05 rollback. The open step is to establish those reachability and observation hypotheses for the actual installed controls.
+Fix the menu and source, enumerate its actual return words or generate their image, and restrict the permitted center questions to that image. If the reachable kernel is a binary subspace K, the read map is linear L and every member of a grade fibre is reachable as a translate of K, exact extra labels per grade equal 2^rank(L restricted to K). Indeed two histories agree precisely modulo K intersect ker L. Choose any transversal for sufficiency. With an empty center menu the price is zero bits even for a large kernel. Test the same quotient for successor stability and K05 rollback. Core XXIX supplies a specific reachability argument. Physical observation and acquisition remain separate.
+
+[Core XXIX](registry/THEOREMS.md#c29) reduces each 120-bit alternating form by a single cross-diagonal parity equation. In the specified repaired library, the reported joint group argument makes both 119-dimensional residues independently attainable. This yields 238 bits only for full center-action questions at fixed grade. The [bridge test](tools/center.py) multiplies the actual mod-four lifts along the two transport paths in each chart, checks grade identity, and reads a nonzero coordinate of the surviving form. The zero-based witnesses are (2,3) for E and (0,6) for U. They are separate chart witnesses. Independence of synchronized words needs the additional joint argument in §4.
+
+The generated two-case .obl tests compare each loop with identity. The omitted cross-diagonal bit equals the XOR of the other seven. Two 64-row native derivations cover both values of the seventh input and expose collisions on deleting any of the six free inputs. Testing each binary basis direction separately is sufficient for the linear reconstruction map. This does not enumerate the joint group or implement a physical phase sensor.
