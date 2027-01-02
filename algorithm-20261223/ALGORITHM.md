@@ -1091,7 +1091,17 @@ Sections 1.23 and 1.24 used the all-anticommuting chart. This section covers eve
 2. **Coherent contacts are universal on every chart, for exactly that group.** Use the real lifts $(g_a+g_b)/\sqrt2$ of contacts with $q(a)=q(b)$ (or only the live ones, with both charges odd), with their two-sector controls and the routing Hadamard. At rank 4, all 32 (chart, structure) cases are computed exactly: an infinite group and a commutant of exactly 2. Every nonzero grade lies in a nondegenerate rank-4 subspace. So, at every rank $2m \ge 4$, the closure is exactly SO($2^{m+1}$) when $\mathrm{Arf}(q)=0$ and USp($2^{m+1}$) when $\mathrm{Arf}(q)=1$. With one non-real phase it is SU($2^{m+1}$).
 3. **The actual charts.** On J8, 136 of the 256 signed structures give SO(32) and 120 give USp(32). The declared charge gives SO(32). REALTURNS' 64 structures with the square's actors odd split 32/32, and the 32 where R's own turn is live split 16/16. On J6, the split is 36/28.
 
-So the question of how much quantum computation the Obelisk primitives support, under the coherent premise, has a complete answer in native terms. A degenerate chart is not covered; its radical commutes with every gate. On a nondegenerate chart the group is set by one bit of the signed structure, and complex amplitudes need one more supplied phase. The square's real-turn conditions leave that bit free; the declared charge fixes it at 0.
+So the question of how much quantum computation the Obelisk primitives support, under the coherent premise, has a complete answer in native terms. Degenerate charts are covered in section 1.26. On a nondegenerate chart the group is set by one bit of the signed structure, and complex amplitudes need one more supplied phase. The square's real-turn conditions leave that bit free; the declared charge fixes it at 0.
+
+## 1.26 The native imaginary unit (Jan 2, 2027, mine)
+
+REALTURNS found that the silent pair's route to the square's receipts needs the phase i. This section finds where the Obelisk primitives supply it themselves. The check is `joint-closure/native_radical.py`, and the ledger's rows are M17 and M18.
+
+1. **An odd silent charge is an i.** A grade silent to every grade in play commutes with all their lifts. If it is odd, its lift squares to $-1$, so on each sector it acts as $\pm i$, and no antiunitary fixes the lifts. At rank 4 plus one such grade, all 64 (chart, structure) cases are computed exactly. With an odd silent grade the closure is SU(8), with no supplied phase; with an even one it is the real or quaternionic type of section 1.25. The window argument extends both to every rank.
+2. **Every signed structure of J8 has such units.** Each odd grade $h$ (120 or 136 of them) is silent to the 127 nonzero grades of $h^\perp$, and is the radical of that sub-chart. Coherent contacts there are universal for SU(16) on each sector of $g_h$ (checked directly). On the whole register, $\Theta$ swaps the two sectors.
+3. **The actual square.** Its plane (receipts 7, 39, 103, 71) has radical exactly $\{96\}$, Report 20's silent $h$. Since $q(96) = q(32) + q(64)$, $h$ is odd, and so a native i, exactly when the square's actors have opposite parity (128 of 256 structures). That never happens in REALTURNS' 64 structures where both actors' turns are real. So the square cannot have both real turns and its own i. Under Blueprint 16's declared charge, $h$ is even, but the actor 32 is odd, so it is an i for every charge silent to it.
+
+So the primitives do not need a supplied non-real phase for complex quantum computation. What they need is an odd silent charge and a choice of its sector. The declared charge provides one, and REALTURNS' real turns for the square rule out the square's own.
 
 # Part 2. How it is invoked
 

@@ -154,7 +154,7 @@ for label, cs in rows8:
     if a0: body.append(text(X0 + 8, y + 17, f'{a0} SO(32)', 12, '#ffffff', 'start', 'bold'))
     if a1: body.append(text(X0 + W - 8, y + 17, f'{a1} USp(32)', 12, '#ffffff', 'end', 'bold'))
     y += 40
-cap, yend = para(24, y + 8, 'The same rule holds for every nondegenerate chart of every rank (native_charts.py; ledger M14 to M16). With one supplied non-real phase, every structure gives SU(32).')
+cap, yend = para(24, y + 8, 'The same rule holds for every nondegenerate chart of every rank (native_charts.py; ledger M14 to M16). With one supplied non-real phase, every structure gives SU(32); and every odd charge h is a native i for the charges silent to it (native_radical.py; ledger M17, M18).')
 body += cap
 out['plate-native-charts.svg'] = svg(760, yend + 14, body, 'The actual chart J8, classified')
 ok = True
