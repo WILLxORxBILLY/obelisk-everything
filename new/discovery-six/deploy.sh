@@ -1,8 +1,8 @@
 set -euo pipefail
 # Same physical ABI. Replace the old separate caps by a check on the sum.
-sed -e "s/parse('small')/parse('plan')/" -e 's/len(reps)==16/len(reps)==90/' ../discovery-internal/pack.py >"$OUT/pack_budget.py"
+sed -e "s/parse('small')/parse('plan')/" -e 's/len(reps)==16/len(reps)==85/' ../discovery-internal/pack.py >"$OUT/pack_budget.py"
 python3 -B "$OUT/pack_budget.py" "$1" >"$OUT/pack.log"
-sed -e 's/chart\[16\]/chart[90]/' -e 's/r<16/r<90/' -e 's/3317760/18662400/' \
+sed -e 's/chart\[16\]/chart[85]/' -e 's/r<16/r<85/' -e 's/3317760/17625600/' \
     -e 's/t<=6/t<=8/' -e 's/d.t<=5+(r==0)/d.t<=6\&\&d.t+d.b<=24+(r==0)/' -e 's/peak==16/peak>=16/' -e 's/reads==49680/reads>=49680/' \
     ../discovery-internal/test.cpp >"$OUT/test.cpp"
 sed '/^int main/,$d' "$OUT/test.cpp" >"$OUT/instrument.h"

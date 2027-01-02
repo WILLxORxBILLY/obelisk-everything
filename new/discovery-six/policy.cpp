@@ -84,7 +84,7 @@ void cold(){
  abort();
 }
 int main(int argc,char**argv){
- start("possible.ids",argv[1]);string path=argv[2];report.open(path+".choices");
+ start("six.ids",argv[1]);string path=argv[2];report.open(path+".choices");
  if(argc>3){
     ifstream inp(argv[3]);int f,j,n;
     while(inp>>f>>j>>n)for(int i=0,x;i<n;i++){inp>>x;selected[{f,j}].push_back(x);}

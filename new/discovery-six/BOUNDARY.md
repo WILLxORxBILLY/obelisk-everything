@@ -1,0 +1,17 @@
+# A change in which starting frames can survive
+
+[Geometric exclusion](prune.cpp) · [Independent minimal witnesses](blind.py) · [All twelve words](evidence/cores.log) · [Paid six-turn witness](first/plan.txt) · [Signed audit](first/signed.log)
+
+Exactly **3,888 of the 4,104 candidate warm charts** admit indefinite operation under six turns and the shared 24-unit limit. They form 84 of 89 orbits. The old fixed reading rule found 3,528. A hard ceiling removes five orbits even before full payment for readings.
+
+The all-absence history must have its first positive answer by turn three, by the [common adverse path](../discovery-exact/THEOREM.md). On that history the first three actions of motion form a word, independent of the hidden support. Every support must be visible by the end of this word. Consider just those invisible in the first three visited frames. They all remain possible through the third turn. Give the controller all ten observations free on arrival and at each successor. It has three turns left to acquire four independent signed grades and exit to any of the original 4,104 candidates. Treat an exit one move beyond the horizon as failure even if the object is already identified.
+
+The descent in prune.cpp tests this necessary condition on every covering word, dropping starts with no successful word, then repeating with the reduced exit set. [The first step](evidence/prune.log) excludes five types. The second is stable. Necessity alone does not imply sufficiency. The first paid controller above independently realizes all surviving starts including all earlier exits and actual readings, and also starts cold under 25 operations and six turns. Its mean is 2.8927287397092316, an upper bound.
+
+## Compact independent obstruction
+
+At a given frame partition the surviving supports by the set of positive grades observable there. The observed signs can be fixed consistently on the common span, because each possible character extends on each surviving support. They give no further guaranteed separation. A part succeeds if its span has rank four and the frame is legal for handoff, or if some action leaves a successful problem on that part with one fewer turn. Every part must succeed. With free observations this recursion is exact. Ignoring information is always possible.
+
+[The Python checker](blind.py) reconstructs the 12,096 frames directly from the eight comparison rows. It tests all covering words of each excluded representative against the original generous exit set. It enumerates subsets within each initial observation class in increasing size. A smallest losing subset lies in one class, since distinct observations allow independent decisions. Indices in the log are zero-based support rows in the regenerated input. One word at type 2936 requires a **triple** (0, 12, 52) with common positive grades 153 and 249. Every pair can be resolved there. At 1212 a single support suffices. At 387, 759 and 2062 every singleton can be handled but conflicting pairs cannot. All words on all presentations are covered by the 48 comparison symmetries and the signed lift.
+
+The [initial search](attempt/i1.log) broke at 387. Its failure suggested looking at handoff feasibility. The independent witnesses prove the exclusions. They do not rely on failure of the priced optimizer. The stable residual set plus paid construction turns a necessary test into the exact boundary on this instance.
