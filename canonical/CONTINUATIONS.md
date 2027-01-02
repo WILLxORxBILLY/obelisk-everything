@@ -1,0 +1,97 @@
+# What survives a turn?
+
+[Historical semantics](FOUNDATION-REVIEW.md) · [Controllers and frames](RECEIVERS.md) · [Source pins](registry/THEOREMS.md) · [Proof recovery](RECOVERY.md) · [Import routes](MODULES.md)
+
+## What was actually observed?
+
+A positive update takes receiver x to y = x + a. Alternation gives B(a,y) = 1. Conversely any a with that comparison works, since its unique old receiver y + a has the same positive comparison. Remove the knowledge that a hit occurred and every actor works by involutivity. [N45](registry/THEOREMS.md#n45) therefore limits what a receiver can infer even when an exact native calculation supplies y.
+
+A change can preserve a distinction without preserving a single resident that always witnesses it. On a hit the new answer is the XOR of two old answers. A target losing a one requires a one at the unchanged actor. With independent initial grades and all binary response patterns available, the directed effective-hit graph determines whether every difference has some permanent witness. In a topological ordering take the first initial responder. Earlier residents remain silent by induction. For the converse the [relay argument](registry/THEOREMS.md#r39) expands each actual actor in the initial basis before finding the minimal cycle. Replacing actual hits with the graph of permitted hits changes the question. Even repeated contact in every direction can miss a comparison [N35](registry/THEOREMS.md#n35).
+
+The cube supplies a stronger obstruction. Run `python3 -I canonical/tools/occurrence.py`. For each of the 256 initial masks it compares two words, records every positive hit and checks the terminal map. Both words give the identity and the same count on every input. Exactly 16 launches move eight times. Even the ordered charges and the full mutual comparison table of the eight actors and nine states coincide there. Only the first word uses 255. At mask 1 an intermediate named read can separate 254 from 247 after the first hit.
+
+Why the full count meter fails follows from the change of coordinates. For prefix P before actor a the next flag on input x is B(P⁻¹a,x). Each bit equals half of one minus its sign character. By orthogonality, for nonzero r the multiplicity of r among the pulled-back actors is
+`−2 Σ_x count(x)(−1)^B(r,x) / 256`.
+The checker recovers 215, 222, 223, 246, 247, 247, 254 and 255. The inverse loses order. It cannot tell whether the pulled-back 255 was an actor. [R44](registry/THEOREMS.md#r44) explains the extra evidence needed to infer firstness on the clockless interval. The [anonymous layer](registry/THEOREMS.md#r42) calculation independently enumerates the 48 relabelings and 32 permitted sets.
+
+## Where a signed record enters
+
+Under the [finite suffix experiment](registry/THEOREMS.md#n43), translate the directed Euler tour by the common initial grade of a surviving pair. Every outgoing letter at every grade carries a distinction. At the two-state-per-grade minimum each append is bijective. For any substitution its image contains the blank and is closed under appending its own actor and each supplied two-letter spelling. Finiteness supplies the inverse of that actor in the image. Cancel it on the appropriate side to see closure under every append. Reachability now makes the substitution onto. This justifies applying [the square and interchange identities](registry/THEOREMS.md#n38) without assuming reversibility at the outset.
+
+There is a different source of a retained bit in [N47](registry/THEOREMS.md#n47). The minimal product circuit evaluates a predicate. Tracking which pin is refreshed first adds history. If a product is ab and the grade step is h, exchanging the refresh order changes the attributed count by a(h)b(h). The [periodic clock](registry/THEOREMS.md#n48) and [iterated filter](registry/THEOREMS.md#n39) are separate ways to expose past steps. Their 52 clock positions and 51 scalar answers at 18 hits are different resources.
+
+[XCIII](registry/THEOREMS.md#c93) fixes the final panel. In the cold case every nontrivial charged turn violates continuous preservation somewhere. The abstract reflection-length theorem is credited to [Taylor in the corrected source](registry/THEOREMS.md#u37). [XCV](registry/THEOREMS.md#c95) distinguishes the dimension displaced at once from the number of directions ever disturbed. To monitor a nonmaximal shortest block, take a held k hit by the common actor functional. Pair p positively with just the first and last actors. This is consistent with their unique relation since the prescribed bits sum to zero. The XOR of the current reading and the launch reading is one on every proper nonempty prefix and zero at both ends. A return can therefore hide an excursion. The monitor still requires a read on that same execution.
+
+## Observable distance in Core XCI
+
+[The two stability theorems](registry/THEOREMS.md#c91) first repair invalid rows, then infer a shared orientation distribution. A five-sign sum has odd square. The one-row tests bound its expected excess above one by 20δ, while each invalid row costs at least eight. The repair rate is at most 5δ/2. After conditioning on the empirical multiset, replacing sampling without replacement by independent draws costs at most k(k−1)/(2N). Rounding each triple to its majority orientation and controlling the probability of an unfair rounded design gives one mixing law for every k. Taking one convergent subsequence of that finite simplex suffices for all fixed horizons. The [tilted source](registry/THEOREMS.md#u35) has errors t² while its two-row centered statistic separates by at least t/3 in total variation. Thus the original tests cannot guarantee a better exponent for extendible sources.
+
+There is a useful qualification to [Theorem 2](registry/THEOREMS.md#u32). Total variation equals the absolute change in α on the hidden twelve designs. For a finite observation it contracts by a calculable factor. Each valid table reveals the edge complementary to its majority triple and a sign. Conditional on the design the edge is uniform. The sign reveals its membership in that design. Reversing every membership exchanges the two six-design orbits.
+
+For a subset S of observed edges, count the even and odd designs giving each restricted sign vector. Sum the absolute count differences over vectors and divide by 12 to get conditional total variation. The ordered edge sequence has the same law in each orbit. For a fixed d-element S there are u(k,d) sequences visiting precisely S, where
+`u(0,0)=1`, all other initial values vanish, and
+`u(k+1,d)=d(u(k,d)+u(k,d−1))`.
+Sum the conditional distances against u(k,d)/10^k over the 1,024 subsets. Affinity of the mixture gives exactly this factor times the absolute change in α.
+
+Tables | 1 | 2 | 3 | 4 | 5
+---|---:|---:|---:|---:|---:
+Factor | 0 | 0 | 6/25 | 117/250 | 813/1250
+
+The single repeated edge has positive probability at every finite horizon and zero conditional distance. Observing all ten edges has conditional distance one and probability tending to one. This proves strict finite contraction and convergence. The prediction bound in XCI remains valid. [XCII](registry/THEOREMS.md#c92) instead charges the full orbit of a passive reusable reader. Its critical value c=2 comes from optimizing two squared bias magnitudes. It does not give the statistical price of measuring α.
+
+## Exact randomness and physical scope
+
+[XCIV](registry/THEOREMS.md#c94) links the December selector to the positive spectral expansion. For s positive the constant term of T evaluated at 2^s is odd and all other terms even. This accounts for the numerator of the valuation. The last target mass has denominator S_m, and dyadic transition columns cannot supply its odd part. For attainment start with a strictly positive selector, write its difference from the interpolant as a multiple of the nodal polynomial and approximate only that multiplier by dyadics within the positivity margin. Every interpolation constraint survives. This prices a finite uniform alphabet. The minimum count support and the cost of sampling with variable stopping remain separate.
+
+On the physical side, [Q13](registry/THEOREMS.md#q13) bounds a causal future, while one bit can suffice at the named herald site. [Q16](registry/THEOREMS.md#q16) needs preserved support for each question, even when the observed sequence agrees with the ideal sequence. [M61](registry/THEOREMS.md#m61) needs separate conditional balance bounds and strict tag overlap. Equality allows an old bit to survive. The [fusion result](registry/THEOREMS.md#j23) assumes a polarized variation and compares it with the primary column. The [sector shift](registry/THEOREMS.md#j24) corrects the loss of raw jet rank on the boundary. No measurement of a physical apparatus follows from these calculations.
+
+## When does a finite reading suffice?
+
+**Curvature.** Under the [Lorentzian reading contract](registry/THEOREMS.md#c96), sectional polarization turns a Jacobi measurement into a radical constraint on a quadric. A direction u supplies the point u squared on the quadratic Veronese. Requiring a quadric to vanish on the variety differs from requiring its polar form to vanish against that point in every slot. The latter encodes the full reading. After removing the scalar ambiguity of angular measurements, a kernel of symmetric multiplication measures exactly what is missing.
+
+This is why a dimension count needs an independent minor. In dimension seven six additional directions can give rank 68 where the reciprocity count permits 69. The seventh additional direction completes the 70-column system. The rational nullspace test and the modular witnesses use different arithmetic. See the [finite table](registry/THEOREMS.md#g13) and [squares argument](registry/THEOREMS.md#g14). General maximal rank remains open.
+
+**Connectivity.** In the [L2/L3 comparison](CONTINUUM.md), the computed subspace can miss functions concentrated near the separating plane. Its positive gap can coexist with an exact zero gap. The same word “gap” covers different tests in this experiment and the December signed window. Neither the compass rank nor a finite eigenvalue identifies a physical firing.
+
+**Sampling.** In [PairFold](PAIRFOLD.md), distinguishing two exact expectation tables needs only a separating entry. Reading one random bit at the fixed deadline is a different experiment. Its sample price depends on the small separation and the noise of that same reading. This supplies a concrete resource test for any proposed conversion from a formal record to an observed event.
+
+**Source identity.** [The equivariance theorem](registry/THEOREMS.md#r50) compares one-step responses on all profiles. [The hidden controller](registry/THEOREMS.md#r53) changes the observation boundary to first returns. A colour-covariant bit can then remove the common actor from every effective move. For an occurrence claim, hold the initial state and final answer fixed and change the internal path. Check whether the proposed instrument distinguishes the two paths at the charged event and remains bound to the receiver that spent it.
+
+## Reproduce the checks
+
+Run from the repository root with the pinned Git objects available.
+
+```sh
+python3 -I canonical/tools/exchangeability.py
+python3 -I canonical/tools/occurrence.py
+python3 -B canonical/tools/continuations.py --controls
+```
+
+The last command compares the embedded Python and complete JSON results. It also verifies the [Lean source pins and imports](registry/continuations.json). For an actual rebuild, use Lean 4.36.0 and the Mathlib checkout from [the replay instructions](REPLAY.md). Set `PANELS` to the directory containing the standard replay's ForceDictionary build and `MATHLIB` to the Mathlib root.
+
+```sh
+python3 -B canonical/tools/continuations.py --mathlib "$MATHLIB" --panels "$PANELS"
+```
+
+Each fresh build compares the printed axiom reports. The ledger covers the names requested by each source. Tail and Budget34 use compiler-backed native decisions, whose extra axioms are retained verbatim. The earlier Budget uses the separate [controller replay](RECEIVERS.md). Passing a numerical lemma does not verify the search that supplied its input.
+
+
+For XCVI use Python with SymPy and a C++17 compiler. The optional large run adds the slow 15–17 dimensional matrices. The two following controls use the Python standard library.
+
+```sh
+python3 -B canonical/tools/compass.py --large
+python3 -I canonical/tools/continuum.py
+python3 -I canonical/tools/pairfold.py
+```
+
+The large compass replay matched every pinned witness and rank trace through dimension 17 after trimming outer whitespace. The nullity-two calculation uses rational arithmetic. The second modular construction covers 4–14 and nine seeds in dimension seven. The general observer conjecture is still open.
+
+For the original XCVII and XCVIII numerical tables, run `python3 -B canonical/tools/continuations.py --tables` with NumPy and SciPy installed. Both scripts use the filename `replay.csv`. The checker runs them in separate temporary directories and compares each complete file against its [pinned output](registry/companions.json). It also compares the complete XCIX grouped-width output.
+
+## What can be combined at a single visit?
+
+The [grouped decoder](GROUPED.md) uses several bits from one returned probe. [Directed capture](registry/THEOREMS.md#x49) supplies a conditional way to hold that probe for serial readout. The decoder's width counts bits of each reply. The directed network must also pay for source-facing targets, an initialized ring and exclusive writes. To test this join, replace one response bit with a bit from a later hit. Each bit may remain locally valid while the resulting vector belongs to no one return. Require a shared return before decoding.
+
+Run `python3 -I canonical/tools/sweeps.py` for the [J8 sweep](registry/THEOREMS.md#n62). The 40,320 orders reduce to 38 successful field actions and 19 partitions. A before-and-after comparison yields the charge without identifying every step. The [first occurrence criterion](registry/THEOREMS.md#r56) still needs evidence excluding periodic alternatives.
+
+For the [dimension-twelve result](registry/THEOREMS.md#k30), the 143 allowance replaces the earlier 139 lower test. Combining the outside cost and silent correction on each admissible pair is essential. The Lean replay checks absorption and the conditional arithmetic. Run `python3 -B canonical/tools/join_receipts.py` to compare the 73 requested layers, both aggregate counts, 725 progress checkpoints and the final row. The reported 310,235,099-pair exhaustive join was not independently regenerated here. Its search program requests 2³¹ unsigned counters before layer storage, and its intermediate keys alone exceed the available workspace disk.

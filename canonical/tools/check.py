@@ -27,7 +27,13 @@ for p in [ROOT/x for x in ('README.md','START-HERE.md','AGENTS.md')]+list((ROOT/
                 raise SystemExit('Outside repository '+dest)
             if not target.exists():
                 links.add('HEAD:'+str(target.relative_to(ROOT)))
-            if frag:
+            line = re.fullmatch(r'L([1-9][0-9]*)(?:-L([1-9][0-9]*))?',frag)
+            if line and target.suffix != '.md':
+                first = int(line[1])
+                last = int(line[2] or line[1])
+                if not first <= last <= len(target.read_bytes().splitlines()):
+                    raise SystemExit('Invalid line range '+frag)
+            elif frag:
                 if target not in heading_cache:
                     heading_cache[target]={re.sub('[^a-z0-9 -]','',x.lower()).replace(' ','-')
                                            for x in re.findall(r'^#+ (.*)$',target.read_text(),re.M)}
@@ -117,6 +123,23 @@ if git('cat-file','blob',report['blob']).split(b'```python\n')[1].split(b'```')[
     raise SystemExit('C90 embedded program differs')
 print('PASS all 40 handoff files, 76 subsequent Core research files through the XC supplement and V7 receipts')
 
+companions = json.loads((PINS/'companions.json').read_bytes())
+for item in companions.values():
+    if git('rev-parse', item['commit']+':'+item['path']).decode().strip() != item['blob']:
+        raise SystemExit('Unpinned companion '+item['path'])
+    entries.add((item['path'],item['blob']))
+start = pins['anchors']['U31']['commit']
+end = pins['anchors']['C99']['commit']
+folder = 'new/joint-acquisition-frontier/core-concordance-v1'
+delta = git('diff','--no-renames','--name-status',start,end,'--',folder).decode().splitlines()
+if len(delta) != 18:
+    raise SystemExit('Unexpected continuation delta')
+for change in delta:
+    code, path = change.split('\t')
+    if code != 'A' or (path, git('rev-parse', end+':'+path).decode().strip()) not in entries:
+        raise SystemExit('Missing continuation '+path)
+print('PASS 18 Core XCI through XCIX reports and companions')
+
 if (PINS/'advances.json').is_file():
     delta=json.loads((PINS/'advance-native.json').read_bytes())
     newer=json.loads((PINS/'current/native.json').read_bytes())
@@ -130,3 +153,7 @@ if (PINS/'advances.json').is_file():
     if delta!=expected:
         raise SystemExit('Stale supplementary bank comparisons')
     print('PASS supplementary refs, ancestry and native controls')
+
+from continuations import check_controls, modules
+check_controls(False)
+modules()

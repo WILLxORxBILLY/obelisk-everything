@@ -34,3 +34,15 @@ Use [graph.json](registry/graph.json) directly for structured claim data and [ma
 ## Look up a source by content
 
 Copy the Blob value from a claim lookup or use `git hash-object` on a local source. For instance, `python3 -I canonical/tools/explore.py blob 64a2fbcb` locates the source for C85. The command accepts a unique Git blob prefix of at least seven hexadecimal digits. It separates branches where the content is at the tip from branches where it survives only in history. It lists direct claim anchors and the independent evaluator dispositions available for that content. A dash means no receipt in that column. The [current membership table](registry/current/coverage.tsv.gz) also covers sources without a curated claim. An unanchored file may still contain several unreviewed results.
+
+## Inspect the proof queue
+
+```sh
+python3 -I canonical/tools/explore.py proofs
+python3 -I canonical/tools/explore.py proofs --show retry-error --limit 5
+python3 -I canonical/tools/explore.py proofs --show section-replay --limit 2
+python3 -I canonical/tools/explore.py proofs --show fragment --limit 2
+python3 -I canonical/tools/explore.py proofs --show no-retry --limit 2
+```
+
+This joins the original failures and pending entries to the [recovery ledgers](RECOVERY.md) by Git blob. Successful declared-import runs take precedence over compatibility runs. Unresolved entries are separated into pending bodies, fragments with candidate enclosing modules, unsuccessful retries and sources without a completed retry. Use the printed blob with `explore.py blob` to see its branch placements. A containing module requires a separate [project build](MODULES.md).

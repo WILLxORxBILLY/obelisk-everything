@@ -109,7 +109,32 @@ def check(out):
     if (PINS/'supplementary-blocks.json').is_file():
         for oid,parts in read(PINS/'supplementary-blocks.json').items():
             require(not native[oid]['judgments'] and all(len(v['judgments'])==v['controls'] for v in parts),oid)
-    for k in ['lineage','coverage']:
+    routes = read(out/'module-routes.json')
+    require(routes['manifest_sha256'] == hashlib.sha256((out/'manifest.json').read_bytes()).hexdigest()
+            and routes['lineage_sha256'] == read(out/'lineage.json')['sha256']
+            and routes['batch_sha256'] == batch['sha256'], 'stale import context')
+    for f in sorted(PINS.glob('recovery-*.tsv.gz')):
+        info = read(f.with_name(f.name.removesuffix('.tsv.gz')+'.json'))
+        require(hashlib.sha256(f.read_bytes()).hexdigest() == info['sha256'], f.name)
+        if f.name == 'recovery-coverage.tsv.gz':
+            require(info['batch_sha256'] == batch['sha256'], 'stale recovery scope')
+            remaining = {row[0]:row[2] for row in records(PINS/'batch.tsv.gz') if row[3]=='error'}
+            observed = list(records(f))
+            require(len(observed) == info['sources'] == len(remaining)
+                    and {r[0]:r[1] for r in observed} == remaining
+                    and Counter(r[2] for r in observed) == info['distinct_bodies'], 'recovery population')
+        elif 'sources' in info:
+            require(Counter(row[2] for row in records(f)) == info['sources'], f.name+' counts')
+    receipt = read(PINS.parent/'proofs/retention/receipt.json')
+    spans = {r[0] for r in records(PINS/'recovery-context.tsv.gz')}
+    built = set()
+    for name, part in receipt['replays'].items():
+        require(part['exit_code'] == 0 and part['axiom_reports'] > 0 and
+                set(part['axioms']) <= {'propext', 'Classical.choice', 'Quot.sound'}, name)
+        built.update(part['fragments'])
+    require(len(built) == 52 and built <= spans and all(panel[o]=='error' for o in built)
+            and not built.intersection(receipt['outstanding_fragments']), 'retention spans')
+    for k in ['lineage','coverage','module-routes']:
         hashes[k+'.tsv.gz']=read(out/(k+'.json'))['sha256']
     for f,h in hashes.items():
         require(hashlib.sha256((out/f).read_bytes()).hexdigest()==h,f)

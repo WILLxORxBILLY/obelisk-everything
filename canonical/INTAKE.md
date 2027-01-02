@@ -96,6 +96,8 @@ python3 -B canonical/tools/catalog.py
 Rebuild the [independent fibre ledger](FIBRES.md) and [synthesis ledger](SYNTHESIS.md). Use their incremental options with the prior verified results and a separate output directory. Inspect errors and compare digest and disposition changes before promoting the new pair of tables and summaries. When the Mathlib population changes, use the [separate replay](REPLAY.md#standalone-mathlib-elaboration). Then run
 
 ```sh
+python3 -B canonical/tools/module_routes.py --fetch-missing
+python3 -B canonical/tools/continuations.py --controls
 python3 -B canonical/tools/coverage.py link
 python3 -B canonical/tools/coverage.py check
 python3 -B canonical/tools/check.py

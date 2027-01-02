@@ -363,3 +363,7 @@ lean "$work/Enact.lean"
 ### J8 block comparison
 
 Run `python3 -I canonical/tools/charged_blocks.py`. It uses the original eight masks, odd axis squares and union of positive-turn endpoints. It checks complete orbit sizes grouped by reading for the empty record, both quaternionic blocks, the native triad and a single held axis. For the last case the zero reading has two fixed grades and two orbits of size 63. The other reading has one orbit each of sizes 56 and 72. For both quaternionic blocks the test also removes the charge constraint and verifies the merger from (1,5,10) to (1,15) separately on every reading.
+
+## Further sources and replay
+
+Start with the [historical examples and entropy bounds](FOUNDATION-REVIEW.md) or [signed controller and frame experiments](RECEIVERS.md). The [continuation guide](CONTINUATIONS.md#reproduce-the-checks) gives the original embedded programs and separate Lean replay. To locate a module at the correct point in its branch history, follow the [import routes](MODULES.md). A failed standalone check can have a successful [declared-import replay](RECOVERY.md). The original outcome remains attached to its original environment.

@@ -12,6 +12,9 @@
 | Trace a quaternionic construction or an L3 version | [C04 on the common quaternionic source](canonical/registry/THEOREMS.md#c04), [C13 on the later L3 definition](canonical/registry/THEOREMS.md#c13) and [I16 on cyclic splitting](canonical/registry/THEOREMS.md#i16) |
 | Follow memory, fusion or source identity | [G02 on observable width](canonical/registry/THEOREMS.md#g02), [the fusion and phase route](canonical/ATLAS.md) and [U04 on persistent source access](canonical/registry/THEOREMS.md#u04) |
 | Compare claims about computational cost | [K01 on complexity quantifiers](canonical/registry/THEOREMS.md#k01), [the prepared actuator menu](canonical/REPLAY.md#fixed-actuator-menu) and [the coherent count model](canonical/REPLAY.md#coherent-counts) |
+| Distinguish possible responses from an actual occurrence | [Surviving a turn](canonical/CONTINUATIONS.md), [controller prices](canonical/RECEIVERS.md) and [foundations review](canonical/FOUNDATION-REVIEW.md) |
+| Check a finite measurement against its physical assumptions | [Curvature](canonical/CONTINUATIONS.md#when-does-a-finite-reading-suffice), [L2/L3](canonical/CONTINUUM.md) and [PairFold](canonical/PAIRFOLD.md) |
+| Rebuild an archived proof | [Find historical imports](canonical/MODULES.md), [diagnose a failed replay](canonical/RECOVERY.md) and [run the continuation checks](canonical/CONTINUATIONS.md#reproduce-the-checks) |
 | Intake new or divergent work | [Pinned branches](canonical/registry/LANES.md), [review scope and exceptions](canonical/AUDIT.md) and [the staging procedure](canonical/INTAKE.md#produce-a-candidate) |
 
 ## Work from a verified example

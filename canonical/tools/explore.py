@@ -260,6 +260,71 @@ def lane(registry, term):
                 print("  Reading and pinned tip have different commits.")
 
 
+def proof_queue(show, limit):
+    """Join receipts by the original blob, without overwriting earlier failures."""
+    retention = json.loads((REGISTRY.parent / "proofs/retention/receipt.json").read_bytes())
+    sections = defaultdict(list)
+    for name, receipt in retention["replays"].items():
+        if receipt["exit_code"] == 0:
+            for fragment in receipt["fragments"]:
+                sections[fragment].append(name)
+    outside = {}
+    attempts = defaultdict(list)
+    parents = defaultdict(set)
+    for table in sorted(REGISTRY.glob("recovery-*.tsv.gz")):
+        tag = table.name[len("recovery-"):-len(".tsv.gz")]
+        with gzip.open(table, "rt", encoding="utf-8") as rows:
+            for line in rows:
+                r = line.rstrip("\n").split("\t")
+                if tag == "coverage":
+                    if r[2] == "outside-recovery":
+                        outside[r[0]] = r[-1]
+                elif tag == "context":
+                    parents[r[0]].add(r[1])
+                else:
+                    attempts[r[0]].append((tag, r[2]))
+    summary = Counter()
+    printed = 0
+    with gzip.open(REGISTRY / "batch.tsv.gz", "rt", encoding="utf-8") as rows:
+        for line in rows:
+            oid, _, _, status, _ = line.split("\t", 4)
+            if status not in ("error", "pending"):
+                continue
+            results = attempts[oid]
+            passes = {tag for tag, result in results if result == "elaborated"}
+            if passes - {"ports"}:
+                group = "declared-imports"
+            elif passes:
+                group = "compatibility"
+            elif oid in sections:
+                group = "section-replay"
+            elif any(v == "resource-limit" for _, v in results):
+                group = "resource-limit"
+            elif status == "pending" or any(v == "pending" for _, v in results):
+                group = "pending"
+            elif parents[oid]:
+                group = "fragment"
+            elif results:
+                group = "retry-error"
+            else:
+                group = "no-retry"
+            summary[group] += 1
+            if group == show and printed < limit:
+                print(oid, " ".join(k+"="+v for k, v in results))
+                if oid in outside:
+                    print("  reason", outside[oid])
+                for section in sorted(sections[oid]):
+                    print("  replayed in", section)
+                for parent in sorted(parents[oid]):
+                    print("  included in", parent)
+                printed += 1
+    print("Originally failed or pending Lean sources, one disposition per Git blob")
+    for group, n in sorted(summary.items()):
+        print(f"{n:5}  {group}")
+    print("Section replays use the compatibility contexts in canonical/proofs/retention/README.md.")
+    print("Fragment containment is not a proof. See canonical/RECOVERY.md and canonical/MODULES.md.")
+
+
 def gaps(registry):
     print("Curated entries explicitly marked open, open-equivalence or partial")
     for key, row in registry.claims.items():
@@ -303,6 +368,10 @@ def main():
     refs = commands.add_parser("lane", help="show a pinned branch or filter names by substring")
     refs.add_argument("term", nargs="?", default="")
     commands.add_parser("gaps", help="list open entries and published review limits")
+    proofs = commands.add_parser("proofs", help="compare standalone Lean failures and retries")
+    proofs.add_argument("--show", choices=["declared-imports", "compatibility", "pending",
+                                            "fragment", "section-replay", "retry-error", "resource-limit", "no-retry"])
+    proofs.add_argument("--limit", type=positive_int, default=10)
     args = parser.parse_args()
 
     try:
@@ -317,6 +386,8 @@ def main():
             blob(registry, args.prefix)
         elif args.command == "lane":
             lane(registry, args.term)
+        elif args.command == "proofs":
+            proof_queue(args.show, args.limit)
         elif args.command == "gaps":
             gaps(registry)
         else:
