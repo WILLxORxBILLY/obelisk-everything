@@ -2471,7 +2471,9 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   x y and anticommutes with z; and g(p) g(p + e_m) = (−1)^[m > n] by hand. Ellis's guess, one kept thing times the steps, tried by
   program: k x, k y, k z are each their own mirror with square 1 and each two other, other to k and silent to l, and each is other to
   its own step and silent to the two others.]
-- *Step 510 (Pusey, staged, not pushed; reported), at 506's weakest spot, names by two ways.* In the place of four points, let who goes
+- *Step 510 (Pusey, `26c27eda6`; landed with 506's correction, and rechecked here: `RingAngle.lean` (6 theorems) compiles on Mathlib
+  v4.15.0 with axioms as logged and no `sorryAx`; `RingAngleScan.py` reruns to its log; `s510_only_the_i.obl`, 4 judgments, each
+  refused when turned round alone), at 506's weakest spot, names by two ways.* In the place of four points, let who goes
   round a square come back with the names changed by a table M, with the three steps looking the same under the new names; then
   M = a + b i with a² + b² = 1 (`RingAngle.only_an_angle`, `is_a_turn`; Lean, all real tables), so all that can be left over is one angle
   F; F is what is left over when squares are added (`leftover`), and with F a wave goes round at the distance k/F (counted for three
