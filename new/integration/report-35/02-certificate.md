@@ -40,7 +40,7 @@ For any family $F$, $F_{ij}^*=F_{ji}$ and
 $$
                    F_{ij}F_{lm}=G^F_{jl} F_{im}.
 $$
-The metrics for p,m are $b_0|G_{\rm perm}|$ and that for s is $b_0\,{\rm diag}(6,18)$. Products between different families vanish. This follows by permutation orthogonality on the trace complement. The [independent multiplication check](audit.py) composes each diagram by gluing ends, explicitly charges all loops, checks adjoints and all products, and verifies full span by reduction modulo 1009. It covers both input orientations and all used dimensions.
+The metrics for p,m are $b_0|G_{\mathrm{perm}}|$ and that for s is $b_0\,{\mathrm{diag}}(6,18)$. Products between different families vanish. This follows by permutation orthogonality on the trace complement. The [independent multiplication check](audit.py) composes each diagram by gluing ends, explicitly charges all loops, checks adjoints and all products, and verifies full span by reduction modulo 1009. It covers both input orientations and all used dimensions.
 
 Tensor one family per leg. Index the resulting family in lexicographic product order, last index fastest. For every real list $v$ of matching size the operator $\sum v_i v_j F_{ij}$ is positive. For any fixed $l$ it equals $(\sum v_i F_{il})(\sum v_i F_{il})^*/G^F_{ll}$, using the tensor metric. This proves positivity on the entire space, including after the proof averages. A row is labelled by the type and its four families, in order $A,B,E,Q$. Each row is a squared norm of a vector of cubics up to positive scaling and averaging. It need not be a single scalar square.
 

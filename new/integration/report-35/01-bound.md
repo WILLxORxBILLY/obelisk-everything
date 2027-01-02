@@ -16,7 +16,7 @@ We use the [turn theorem](../report-34/02-group.md) including its external ordin
 
 ## Minimum repair and proof
 
-Set $d=16$, $D=d^2$. Factor the retained channel using its message index. Let $V:\mathbb C^D\to\mathbb C^r\otimes\mathbb C^Q$ be the resulting isometry and $x={\rm vec}(V)/d$, with tensor legs $A,B,E,Q$ in that order. Write $\rho=xx^*$ and denote partial traces by subscripts. Let $\mathcal S_i(X)=(X+X^{\Gamma_i})/2$. The exact equations are
+Set $d=16$, $D=d^2$. Factor the retained channel using its message index. Let $V:\mathbb C^D\to\mathbb C^r\otimes\mathbb C^Q$ be the resulting isometry and $x={\mathrm{vec}}(V)/d$, with tensor legs $A,B,E,Q$ in that order. Write $\rho=xx^*$ and denote partial traces by subscripts. Let $\mathcal S_i(X)=(X+X^{\Gamma_i})/2$. The exact equations are
 $$
  \rho_{AB}=I_D/D,\qquad
  \mathcal S_A\mathcal S_B(\rho_{ABE})=I_D/D\otimes\rho_E .                 \tag{1}

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang=en><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can five qubits recover two writes? • Obelisk 35</title>
+<style>
+*{box-sizing:border-box}body{background:#e2e8e8;margin:0;font:16px/1.48 system-ui,sans-serif;color:#152c3a;font-variant-numeric:tabular-nums}
+main{max-width:1190px;margin:auto}article{background:#fcfcfa; padding:clamp(16px,4vw,48px);margin:18px 0;box-shadow:0 3px 16px #20384012}
+h1{font-size:clamp(28px,3.7vw,45px);line-height:1.07;letter-spacing:-.04em;max-width:960px;margin:13px 0}p{max-width:900px;margin:10px 0 18px}b{color:#075a58}.k,nav,label{font:bold 13px/1.5 ui-monospace,monospace;color:#126662;letter-spacing:.03em}
+nav{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;padding:16px 0 0}a{color:inherit}
+.box{background:#eaf2f1;padding:18px 22px;border-top:3px solid #08776c}h2{font-size:20px;letter-spacing:-.025em;margin:0 0 9px}
+.row{display:grid;grid-template-columns:1.4fr 1fr;gap:26px;align-items:center}.ctrl{display:flex;align-items:center;gap:15px;flex-wrap:wrap;padding:14px 0}
+button,select,input{accent-color:#00776b;font:600 15px system-ui;background:white;color:#183545;border:1px solid #97adad;padding:9px;border-radius:4px;max-width:100%;cursor:pointer}
+button{background:#133547;color:white}svg{width:100%;display:block}svg text{font:14px system-ui;fill:#19384a}svg .tiny{font:12px monospace}svg .val{font:bold 17px system-ui}
+.fact{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#d2e0df;margin:15px 0}
+.fact div{padding:15px;background:#eef3f3;font-size:14px}.fact b{font-size:clamp(24px,3vw,35px);line-height:1.1;display:block;margin-bottom:5px}
+footer{margin-top:20px;padding-top:13px;border-top:1px solid #bdcece;font-size:14px;color:#425967}
+.warn{color:#993d23}.notice{padding:14px;background:#153446;color:#f4f8f7}
+@media(max-width:790px){.row{grid-template-columns:1fr;gap:12px}.fact{grid-template-columns:1fr}.fact div{padding:9px}.fact b{display:inline-block;margin-right:15px}.box{padding:13px}.ctrl{gap:8px}article{margin:10px 0}nav{font-size:12px}svg text{font-size:15px}}
+.matrix{display:grid;grid-template-columns:25px repeat(21,1fr);gap:2px;align-items:stretch}
+.matrix>span{text-align:center;font:12px/1.16 monospace;align-self:center}
+.matrix .cell{min-width:0;border:0;padding:0;border-radius:1px;min-height:14px}
+.matrix .sel{outline:2px solid #111d2c;outline-offset:0;z-index:1}
+.row{grid-template-columns:1.6fr 1fr;gap:24px}output{min-width:22px}h1{max-width:1020px}input[type=range]{width:140px;padding:4px}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin:10px 0}.leg i{display:inline-block;height:11px;width:11px;margin-right:5px}
+.ctrl label{display:flex;align-items:center;gap:6px;flex-wrap:wrap} .box{min-width:0}.box p{margin:11px 0}code{overflow-wrap:anywhere;font-size:12px}
+.panel{background:#f1eee6;padding:10px 12px;font-size:14px}
+button:hover{background:#00695e}svg .label{font:bold 14px monospace}
+@media(max-width:800px){.row{display:block}.matrix{grid-template-columns:18px repeat(21,1fr);gap:1px}.matrix>span{font-size:10px}.row>div+div{margin-top:14px}.ctrl{gap:6px}button{font-size:13px}.matrix .cell{min-height:13px}.leg{gap:8px}input[type=range]{width:112px}}
+</style>
+<main>
+<nav><a href="#map">01 · Dimensions</a><a href="#dual">02 · Certificate</a><a href="#loops">03 · Joint force</a><a href="#moments">04 · Moment barrier</a><a href="#tails">05 · Spectrum</a><a href="#fourth">06 · Fourth copy</a></nav>
+<article id="map">
+<div class=k>OBELISK &nbsp; / &nbsp; INTEGRATION 35 &nbsp; • &nbsp; 01 &nbsp; / &nbsp; EXACT TREATMENT OF TWO WRITES</div>
+<h1>Dimension 19 fails. What is left at 32?</h1>
+<p>Select a cell to test one message dimension Q and retained support r. Each exclusion uses a necessary condition. A teal cell means the listed tests pass and physical feasibility remains undecided.</p>
+<div class=row><div>
+<div class=k>RETAINED r &nbsp; ↓ &nbsp; &nbsp; MESSAGE Q →</div>
+<div id=matrix class=matrix></div>
+<div class=leg><span><i style="background:#d3dce0"></i>Volume</span><span><i style="background:#b34a31"></i>Exterior</span><span><i style="background:#682438"></i>Moment exclusion</span><span><i style="background:#73bdb0"></i>Passes tests</span></div></div>
+<div><div class=ctrl><button id=corner>19 × 14</button><button id=first>20 × 13</button><button id=five>32 × 8</button></div>
+<div class=ctrl><label>Q <input id=q type=range min=16 max=36 value=32></label><label>r <input id=r type=range min=8 max=32 value=8></label></div>
+<div class=box><h2 id=pair></h2><div id=status></div></div>
+<div class=notice><b style="color:#97e3cf">20 ≤ Q ≤ 64</b><br>Five qubits allow 32 sent dimensions. Exact recovery at 64 is known with four retained dimensions. The 32-dimensional question is open.</div></div></div>
+<footer>Original experiment • 256 persistent dimensions • one terminal quantum message • no released output or free flags. The path owner alone has coherent control. The matrix shows retained ranks 8–32. The six-qubit construction lies outside the displayed grid.</footer></article>
+<article id="dual">
+<div class=k>02 &nbsp; / &nbsp; EXACT NEGATIVE CERTIFICATE &nbsp; • &nbsp; TWO INDEPENDENT BOXES</div>
+<h1>Twenty-one nonnegative terms sum to −1</h1>
+<p>The terms are squared norms of cubics with positive rational weights. The isometry and product marginal equations eliminate all but the normalization coordinate. The negative remainder is impossible for a physical encoder.</p>
+<div class=ctrl><button id=d19>19 sent · 14 retained</button><button id=d18>18 sent · 18 retained</button><label>Inspect term <input type=range id=which min=1 max=21 value=3></label></div>
+<div class=row><div><svg id=weights viewBox="0 0 594 356" role=img aria-label="Logarithmic chart of all positive certificate weights"></svg>
+<div class=panel>Weighted comparisons + signed equation rows &nbsp; → &nbsp; <b>111 zeros</b> and <b>−1 at coordinate 81</b> after division by the positive denominator.</div></div>
+<div class=box id=term></div></div><footer>The bars use log₁₀ of the positive weights. The selected coefficient is printed as an exact fraction. The integer identities are independently checked in Lean. Three copies represent a polynomial in a single encoder.</footer></article>
+<article id="loops"><div class=k>03 &nbsp; / &nbsp; OBELISK FORCE &nbsp; • &nbsp; JOINT CONTRACTIONS</div>
+<h1>Pairwise readings lose one necessary bit</h1>
+<p>Follow A, B and E once each around the six ends of a moment diagram. The highlighted route starts at the selected end. The two diagrams in each pair agree on every two-color reading, yet term 3 of the certificate distinguishes them.</p>
+<div class=ctrl><button id=t1>25 and 31</button><button id=t2>27 and 30</button><label>Start <select id=start><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><button id=toggle>Hide loop reading</button></div>
+<div class=row><div><svg id=roads viewBox="0 0 620 360" role=img aria-label="Colored matching diagrams with selected three-step walks"></svg>
+<div class=leg><span><i style="background:#136567"></i>A · first input</span><span><i style="background:#a74026"></i>B · second input</span><span><i style="background:#75489a"></i>E · retained</span><span>Q joins each top end to the one below</span></div></div>
+<div class=box id=collision></div></div>
+<footer>One stored comparison asks whether any start returns after A, B, E. The reading is invariant under exchange of A and B. The native proof checks all seven binary target columns. This bit repairs the mathematical certificate record only.</footer></article>
+<article id="moments"><div class=k>04 &nbsp; / &nbsp; DEGREE SIX &nbsp; • &nbsp; REALIZABILITY VERSUS POSITIVITY</div>
+<h1>Even all 288 positive blocks can mislead</h1>
+<p>Each square shows the rank of one small positive-semidefinite block relative to its size. Both orientations matter. Select a rational moment table or the physical six-qubit control.</p>
+<div class=ctrl><label>Table <select id=table></select></label><button id=bad>Impossible 32 × 32</button><button id=real>Physical 64 × 4</button></div>
+<div class=row><div><svg id=heat viewBox="0 0 610 339" role=img aria-label="Two twelve by twelve positive block arrays"></svg>
+<div class=leg><span><i style="background:#e0e9e9"></i>Zero</span><span><i style="background:#76b8ac"></i>Partial rank</span><span><i style="background:#05524f"></i>Full rank</span></div></div><div class=box id=pass></div></div>
+<footer>Rows index the four real-leg families on A and three complex-leg families on E. Columns index B and Q. Each orientation gives 12 × 12 blocks. A rational functional assigns consistent moments up to degree six. It need not come from any vector.</footer></article>
+<article id="tails"><div class=k>05 &nbsp; / &nbsp; SPECTRAL TRANSPORT &nbsp; • &nbsp; EXACT SOLUTIONS</div>
+<h1>Weight that cannot fit in the leading levels</h1>
+<p>For a trial message cut q, the curve shows the part of the normalized Choi spectrum that must remain beyond it. Change the number k of real inputs in the bundle test. The lower bound at 19 requires the signed certificate as well.</p>
+<div class=ctrl><label>Trial q <input type=range id=trial min=8 max=32 value=19><output id=qo></output></label><label>Real directions k <input type=range id=dirs min=1 max=16 value=15><output id=ko></output></label><button id=cap>18 · volume</button><button id=margin>19 · certificate</button></div>
+<div class=row><div><svg id=tailplot viewBox="0 0 585 340" role=img aria-label="Log tail lower bounds as a function of message cutoff"></svg>
+<div class=leg><span><i style="background:#087568"></i>Best lower bound</span><span><i style="background:#b04725"></i>Chosen k, volume only</span><span><i style="background:#344968"></i>Physical uniform 64</span></div></div>
+<div class=box id=transport></div></div>
+<footer>Positive lower bounds use a log scale. Empty positions mean no positive floor from these tests. The spectrum is normalized to trace one. This result concerns exact recovery, without introducing a distribution on commands.</footer></article>
+<article id="fourth"><div class=k>06 &nbsp; / &nbsp; THE FOURTH COPY &nbsp; • &nbsp; Q = 32</div>
+<h1>A stronger test breaks the first tables</h1>
+<p>The missing output subspace defines a positive projection. One comparison of its third moments is a squared norm only after using degree eight. Choose a retained rank and inspect the obstruction and the physical coordinate control.</p>
+<div class=ctrl><label>Retained rank <input type=range id=rr min=8 max=32 value=9><output id=ro></output></label><button id=coord>Coordinate</button><button id=line>Real pair sum</button></div>
+<div class=row><div>
+<svg id=breach viewBox="0 0 595 280" role=img aria-label="Negative complementary projection residual by rank"></svg>
+<div class=leg><span><i style="background:#b04725"></i>First negative table</span><span><i style="background:#75489a"></i>Targeted search</span><span><i style="background:#087568"></i>Replacement value zero</span></div><div id=ver class=panel></div></div>
+<div class=box><h2>Real encoder · coordinate test</h2><svg id=bars2 viewBox="0 0 395 171" role=img aria-label="Retained probabilities for the explicit coordinate encoder"></svg>
+<div id=pairtest></div></div></div>
+<footer>Left • 23 formal tables cannot extend to degree eight. Every replacement passes this particular inequality. Right • a separate physical isometry achieves both flat average spectra but fails on the normalized sum of two old coordinate lines. The table is never used as a circuit.</footer></article>
+</main>
+<script>const D=@@DATA@@;
+@@JS@@
+</script></html>
