@@ -2,6 +2,8 @@
 
 [Previous study](../README.md) · [Verification](../INDEX.md) · [December 21 sources](../PROVENANCE.md)
 
+[Report 27 · When can the first answer arrive?](dual27/REPORT.md) · [Full-bank criterion](dual27/FULL.md) · [47 features require ≥50 products](dual27/peer/README.md) · [Interactive atlas](dual27/atlas/index.html) · [Replay](dual27/README.md) · [Handoff](dual27/HANDOFF.md)
+
 [Report 26 · Can seven shared products answer two fives?](fives26/REPORT.md) · [Projection theorem](fives26/saturated/README.md) · [Probe counterexample](fives26/probes/README.md) · [Full bank](fives26/atlas/index.html) · [Shift explorer](fives26/atlas/shifts.html) · [Replay](fives26/README.md)
 
 [Report 25 · Why two triples cost 1,659 products](price25/REPORT.md) · [Exact general price](price25/EXACT.md) · [Unequal groups](price25/SLICE.md) · [Many triples](price25/MANY.md) · [Atlas](price25/atlas/index.html) · [Replay](price25/README.md)

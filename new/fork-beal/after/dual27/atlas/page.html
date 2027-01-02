@@ -1,0 +1,95 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obelisk · Where one more product matters</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f4f0;color:#172f43;margin:auto;padding:24px 4vw;max-width:1320px;font:16px/1.43 system-ui,sans-serif;font-variant-numeric:tabular-nums}h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.13;margin:10px 0}h1{font-size:clamp(29px,4vw,51px);letter-spacing:-.025em}h2{font-size:29px}h3{font-size:17px;margin:5px 0 10px}p{margin:9px 0}small,footer{color:#445768;font-size:14px}strong{color:#085f62}header{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}button,select,input{font:inherit;color:inherit;max-width:100%;padding:6px 11px;border:1px solid #98afb4;background:white}button,select{cursor:pointer}input{width:98px}button:hover,button.on{color:white;background:#153e57}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #c46926}nav,.controls{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:12px 0}nav{border-bottom:1px solid #98afb4;padding-bottom:14px}nav button{font-weight:600;font-size:15px}.grid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:16px;margin:14px 0}.box{background:white;border:1px solid #d6dedc;padding:clamp(12px,1.6vw,24px);min-width:0}table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:right;border-bottom:1px solid #d9e2e1;padding:5px 4px}td:first-child,th:first-child{text-align:left}th{font-weight:600;color:#476172}.chosen{background:#d9eee9}code,.mono{font:14px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}canvas{width:100%;display:block;image-rendering:pixelated;cursor:crosshair}#map{max-width:512px;margin:auto}figure{margin:12px auto}.lead{font-size:17px;max-width:960px}.eyebrow{letter-spacing:.115em;text-transform:uppercase;font-weight:700;font-size:12px}.warn{color:#9d430f}i{display:inline-block;width:12px;height:12px;margin:0 4px 0 7px}.readout{background:#eef3f2;padding:10px 14px;border-left:4px solid #07766c;margin:12px 0;overflow-wrap:anywhere}footer{border-top:1px solid #97a6ac;margin-top:20px;padding-top:12px}summary{cursor:pointer}details{overflow-wrap:anywhere}a{color:#075971}.bar{position:relative;background:#e2e8eb;height:18px}.bar b{display:block;height:100%;background:#177b79}.axis{font-size:13px;color:#415f71;display:flex;justify-content:space-between}.lst{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}.lst button{font:14px monospace;padding:9px 0}.lst button:not(.lit){background:#e7edef;color:#17354a}.lst .lit{background:#047467;color:white}.lst button.sel{outline:3px solid #e89028;outline-offset:-3px}#mix{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;max-width:392px;margin:auto;text-align:center;align-items:center}#mix button{aspect-ratio:1;padding:0;border:none}#mix button.sel{outline:3px solid #161c2b;outline-offset:-3px}#mix button:hover{outline:3px solid #c87b00;outline-offset:-3px}#mix .bit{background:#b64913;color:white}.no{background:#e6edee;color:#204657}.denied{background:#cddbe6;color:#204657}#matrix{border:1px solid #bdced1}#sources button{font-size:13px}#sources div{margin:8px 0}.scroller{overflow:auto}#controls input{width:100px}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}body{padding:14px 3vw}table{font-size:13px}td,th{padding:5px 2px}#map{max-width:512px}#mix{max-width:380px}}
+@media print{body{padding:8px}nav,.controls,details{display:none}.grid{grid-template-columns:1fr 1fr}*{print-color-adjust:exact}}
+</style></head><body>
+<header><span class="eyebrow">Obelisk &nbsp; / &nbsp; Fork &amp; Beal &nbsp; / &nbsp; 27</span><b class="warn">Full bank · 4,453 or 4,454 products</b></header>
+<h1>Where one more product matters</h1>
+<nav id="nav"></nav><main id="main"></main>
+<footer>All counts are exact on the stated finite domains. The colours encode categories. Proximity of binary addresses has no metric meaning. No sampling, timing or physical execution is represented.
+<details id="sources"><summary>Inspect and download source data</summary><div id="list"></div></details></footer>
+<script>
+const sources=/*DATA*/;
+const D=Object.fromEntries(Object.entries(sources).map(([k,v])=>[k,v.data]));
+const $=id=>document.getElementById(id),fmt=x=>x.toLocaleString('en-US'),seq=n=>Array.from({length:n},(_,i)=>i),colors=['#dfe6e9','#e3a348','#047467','#293e70'];
+const sw=(c,t)=>'<i style="background:'+c+'"></i>'+t;
+function download(k){let a=document.createElement('a');a.download=k+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(sources[k],null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),300)}
+$('list').innerHTML='The embedded extracts omit native receipts. Large binary masks use hexadecimal. Each digest identifies the original file in the study.'+Object.entries(sources).map(([k,v])=>'<div><button onclick="download(\''+k+'\')">'+v.source+'</button> <code>'+v.sha256+'</code></div>').join('');
+const table=(h,R,i=-1)=>'<div class="scroller"><table><thead><tr>'+h.map(y=>'<th>'+y+'</th>').join('')+'</tr></thead><tbody>'+R.map((r,j)=>'<tr class="'+(j==i?'chosen':'')+'">'+r.map(t=>'<td>'+t+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const pick=(i,n)=>Math.max(0,Math.min(n,Math.floor(Number(i)||0)));
+const opts=(l,n)=>l.map((t,i)=>'<option value="'+i+'" '+(i==n?'selected':'')+'>'+t+'</option>').join('');
+function tap(id,n,m,fn){$(id).onclick=e=>{let r=e.target.getBoundingClientRect();fn(pick((e.clientX-r.left)*n/r.width,n-1),pick((e.clientY-r.top)*m/r.height,m-1))}}
+function draw(id,n,m,s,color,focus=-1){let c=$(id);c.width=n*s;c.height=m*s;let g=c.getContext('2d');for(let j=0;j<n*m;j++){g.fillStyle=color(j);g.fillRect((j%n)*s,Math.floor(j/n)*s,s,s)}if(focus>=0){g.strokeStyle='#171923';g.lineWidth=2;g.strokeRect((focus%n)*s+1,Math.floor(focus/n)*s+1,s-2,s-2)}}
+function bar(v,n){return '<div class="bar"><b style="width:'+(v/n*100)+'%"></b></div>'}
+let k=1,side=1,w=16383,ix=145,cmd=5,bit=48,order=7,tapno=4,cell=13;
+const bitAt=(h,i)=>parseInt(h[h.length-1-(i>>2)],16)>>(i&3)&1;
+const stage=(a,i)=>a.layers.reduce((x,h)=>x+bitAt(h,i),0);
+const parity=m=>{let u=0;while(m){m&=m-1;u^=1}return u};
+function trace(G,w){let g=0,t=0;let r=G.gates.map(([a,b],i)=>{let j=w>>(2*i)&3,u=1^(j>>1),v=1^(j&1),p=u^parity(a&g),q=v^parity(b&g);g|=(u*v)<<i;t|=(p+2*q)<<(2*i);return [i+1,a+','+b,''+p+q,''+u+v,j,G.corners[i][j],u*v]});return {r,g,t}}
+function sieve(){
+let G=D.cases[k],a=G.axes[side],p=D.pairs[k],cnt=p.counts,tag=['I','II','III'][k];
+$('main').innerHTML=`<h2>Can one template answer both axes?</h2><p class="lead">Each square is one possible orientation of seven products. Select a square to see the operands and its row-test result. Both axes must work with the same masks.</p>
+<div class="controls"><label>Template <select onchange="k=+this.value;sieve()">${opts(['I','II','III'],k)}</select></label><label>Axis <select onchange="side=+this.value;sieve()">${opts(G.axes.map(v=>'Free '+v.z+' · hard '+v.q),side)}</select></label><label>Row <input type="number" id="row" value="${w}" min="0" max="16383" onchange="inspect(this.value)"></label><button onclick="inspect(16383)">Origin</button><button onclick="inspect((w+1)%16384)">Next</button></div>
+<div class="grid"><section class="box"><h3>All 16,384 formal orientations · template ${tag}</h3>
+<small>Row number = 128 × y + x. Both indices run from 0 to 127.</small>
+<figure><canvas id="map" aria-label="Grid of survival stages, x from left and y from top"></canvas><div class="axis"><span>0,0 · top left</span><span>127,127 · bottom right</span></div></figure>
+<small>${sw(colors[0],'Corner exclusion')} ${sw(colors[1],'Removed in pass 1')} ${sw(colors[2],'Removed in pass 2')} ${sw(colors[3],'Survives')}</small>
+<div id="counts"></div></section>
+<section class="box"><h3>Selected orientation</h3><div id="detail"></div>
+<h3>All output pairs for template ${tag}</h3>${table(['Cumulative test','Pairs left'],['Independent','Signed','Origins','Ranks','Fixed point'].map((x,i)=>[x,fmt(cnt[i])]))}
+<p><strong>${cnt[4]} of 8,001 pairs remain.</strong> The row map shows only the selected pair. A signed bound below 5 rejects the entire axis even if every square survives.</p><small>Sources · filters/sieve.json and pairs.json. This census covers three templates. The unrestricted seven-product question is open.</small></section></div>`;
+draw('map',128,128,4,i=>colors[stage(a,i)==a.layers.length?3:stage(a,i)]);tap('map',128,128,(x,y)=>inspect(y*128+x));
+$('counts').innerHTML=table(['After','Rows left','Raw + 1 rank','Paid rank','Origin'],a.widths.map(([n,r,b,o],i)=>[i?'Pass '+i:'Corners',fmt(n),r,b,o?'Yes':'No']));
+inspect(w)}
+function inspect(i){w=pick(i,16383);$('row').value=w;let G=D.cases[k],a=G.axes[side],s=stage(a,w),{r,g,t}=trace(G,w);
+$('detail').innerHTML=`<div class="readout"><strong>Row ${w} · ${s==a.layers.length?'passes row tests':s?'removed in pass '+s:'corner exclusion'}</strong><br>Grid (${w%128}, ${w>>7}) · signed bound ${a.score} · threshold 5<br>Free word ${t} · gate word ${g} · masks read ${parity(a.z&g)}, ${parity(a.q&g)} before correction</div>${table(['Gate','Masks','Free','Actual','Corner','Mask','Bit'],r)}
+<small>Factor bits are left then right. The corner mask is the paid part of the occupied indicator. Mask bits count from gate one at the low end.</small>`}
+
+function keys(){
+let K=D.keys,C=D.core,I=C.active,j=I[ix],J=C.actions[cmd][ix],key=I[J],d=K.values[ix],m=BigInt(K.masks[cmd][bit]),parts=K.names.filter((n,i)=>m>>BigInt(i)&1n);
+const val=(r,b)=>Number(BigInt(d[r])>>BigInt(b)&1n);
+$('main').innerHTML=`<h2>One collision survives all eight commands</h2><p class="lead">Keys 278 and 284 give the same current deltas. Their successors reveal the difference. Choose a key and an output bit to inspect the exact linear readout or advance the command.</p>
+<div class="controls"><label>Active key <select id="key" onchange="ix=+this.value;keys()">${opts(I,ix)}</select></label><button onclick="ix=145;cmd=5;bit=48;keys()">278</button><button onclick="ix=148;cmd=5;bit=48;keys()">284</button>
+<label>Command <select onchange="cmd=+this.value;keys()">${opts(seq(8),cmd)}</select></label><label>Bit <input type="number" min="0" max="63" value="${bit}" onchange="bit=pick(this.value,63);keys()"></label></div>
+<div class="grid"><section class="box"><h3>All 1,024 keys · 32 × high index + low index</h3><small>${sw(colors[0],'Inactive · 793')}${sw(colors[2],'Active · 231 including twins')}${sw(colors[1],'Twins')}</small>
+<figure><canvas id="map" aria-label="Key grid from 0 to 1023, row-major"></canvas><div class="axis"><span>Key 0 · top left</span><span>Key 1,023 · bottom right</span></div></figure>
+<small>The outline marks the inspected key. Inactive keys copy themselves and have no delta. Selection is restricted to active keys.</small></section>
+<section class="box"><h3>Key ${j} · delta bits, commands 0–7 down</h3>
+<figure><canvas id="matrix" aria-label="Eight commands by 64 delta bits"></canvas><div class="axis"><span>Bit 0</span><span>${sw(colors[0],'0')}${sw(colors[2],'1')}</span><span>Bit 63</span></div></figure>
+<div class="readout"><strong>Command ${cmd}, bit ${bit} = ${val(cmd,bit)}</strong><br>Delta <code>0x${d[cmd].slice(2).padStart(16,'0')}</code><br>Mask <code>${K.masks[cmd][bit]}</code><br>XOR of <code>${parts.join(' ⊕ ')||'zero terms'}</code></div>
+<button id="step" onclick="ix=${J};cmd=0;bit=4;keys()">Follow command ${cmd} to ${key} →</button>
+<p>Next command 0, bit 4 = <strong>${Number(BigInt(K.values[J][0])>>4n&1n)}</strong></p>
+${table(['Key','Current ID','Pin 1','After 5','Next 0, bit 4'],[145,148].map(v=>[I[v],C.record[v],I[v]>>1&1,I[C.actions[5][v]],K.after5[v]]),[145,148].indexOf(ix))}
+<p>Core splits 230 current classes into 231 stable classes. Pin 1 or 3 is a minimum repair for the original class record.</p><small>Source · core/keys.json and core/core.json. p denotes a raw pin, f one computed product, h a supplied pivot. The 46 supplied pivots are not free in the formation problem.</small></section></div>`;
+draw('map',32,32,16,i=>colors[[278,284].includes(i)?1:I.includes(i)?2:0],j);tap('map',32,32,(x,y)=>{let i=I.indexOf(x+y*32);if(i>=0){ix=i;keys()}});draw('matrix',64,8,12,i=>colors[2*val(i>>6,i%64)],cmd*64+bit);tap('matrix',64,8,(x,y)=>{cmd=y;bit=x;keys()})}
+function cost(){
+let r=D.cut.degree_rank_intersection,l=D.lines,G=[0,5,13,12,14,10],a=G[Math.floor(cell/6)],b=G[cell%6];
+$('main').innerHTML=`<h2>Which distinctions cost extra products?</h2><p class="lead">The first test prices shared formation on 231 keys. The second tests a different proposal on the two five-site classes. Each uses the actual admitted inputs.</p><div class="grid"><section class="box"><h3>Active keys · 47 extra features, ≥50 products</h3>
+<p>Grant the unit, ten pins and f. As allowed degree grows, compare the dimension of all products against the part in the 58-dimensional answer span.</p>
+<small>${sw('#177b79','All monomials up to degree j')} ${sw('#293e70','Intersection with answers')}</small>
+${r.map(([j,x,y])=>`<p>j = ${j} &nbsp; · &nbsp; ${x} directions, ${y} in the span</p>${bar(x,231)}${bar(y,231).replace('<b style="','<b style="background:#293e70;')}`).join('')}
+<div class="axis"><span>0</span><span>Dimension over GF(2)</span><span>231</span></div>
+<div class="readout">To exclude 49, the proof grants a larger 14-dimensional space. <strong>${D.test.ok} of ${fmt(D.test.planes)}</strong> eligible projected planes pass the cubic test. A planted control passes.</div><small>Source · peer/cut.json and peer/cut.log. The bars alone prove no quartic obstruction. The constructive ceiling is ${D.test.upper} products.</small></section>
+<section class="box"><h3>Mixed inputs · what two axes miss</h3><p>Term = sign at A site one × low bit at B site one. Rows are A labels and columns are B labels. Every tile represents exactly 6⁸ settings of the other sites.</p>
+<div id="mix"><b>A＼B</b>${G.map(v=>'<b>'+v+'</b>').join('')}${G.map((x,i)=>'<b>'+x+'</b>'+G.map((y,j)=>`<button class="${x==13&&y%2?'bit':x*y==0?'denied':'no'} ${i*6+j==cell?'sel':''}" onclick="cell=${i*6+j};cost()" aria-label="A ${x} B ${y}">${+(x==13&&y%2==1)}</button>`).join('')).join('')}</div>
+<div class="readout"><strong>A ${a}, B ${b}</strong> · ${a==13&&b%2?'off-axis error':a*b==0?'zero on the local axis':'zero at this pair'}<br>Each tile has ${fmt(6**8)} completions.<br>${fmt(l.errors)} errors in ${fmt(l.n*l.n)} joint inputs.</div>
+<small>Source · lines.json and Lines.obl. Blue marks local zero-coordinate rows or columns. Origin axes sit inside them. Red marks error. This control tests an extra term and gives no unrestricted lower bound on the full bank.</small>
+</section></div>`}
+function moments(){
+let {pairs,N,offsets}=D.moments,p=pairs[tapno%5],visible=i=>order>=4+i%5,n=seq(40).filter(visible).length;
+let nums=p.map((l,b)=>l.reduce((s,u)=>s+BigInt(u+16)**BigInt(order),0n)*BigInt(p[1-b].length));
+$('main').innerHTML=`<h2>When a scalar carries forty independent bits</h2><p class="lead">Each original tap selects one of two lists. An exact power sum with a known denominator occupies a separate block of digits for each tap. Select a tap and order to see when its choices first differ.</p>
+<div class="controls"><label>Order <select id="ord" onchange="order=+this.value+1;moments()">${opts(seq(8).map(x=>x+1),order-1)}</select></label><button onclick="order=8;moments()">Reveal all</button></div>
+<div class="grid"><section class="box"><h3>Tap index · low bit first, four per site</h3><div class="lst">${seq(40).map(i=>`<button class="${visible(i)?'lit':''} ${i==tapno?'sel':''}" onclick="tapno=${i};moments()">${i}</button>`).join('')}</div><p>${sw(colors[2],'Distinguished')}${sw('#e7edef','Still paired')} · ${n} of 40 bits visible</p>
+${table(['Order','Visible','Hidden','Tuples per record'],seq(8).map(i=>{let b=8*Math.max(0,i-2);return [i+1,b,40-b,fmt(2**(40-b))]}),order-1)}
+<p>Fixed numerator size at order ${order} is ${fmt(14*order*40)} bits. All ${fmt(N)} list entries are counted. A known common denominator and the promised coding are required.</p></section>
+<section class="box"><h3>Tap ${tapno} · site ${Math.floor(tapno/4)+1}, bit ${tapno%4}</h3><div class="readout"><strong>Order ${order} · ${visible(tapno)?'different digits':'same digit'}</strong><br>Local digit before the positional shift<br>A &nbsp;<code>${nums[0]}</code><br>B &nbsp;<code>${nums[1]}</code><br>Shift left by ${tapno*14*order} bits</div>
+<p>First split at order ${4+tapno%5}. Read bit ${offsets[tapno][0]} of that numerator, then XOR with ${offsets[tapno][1]}.</p>
+${p.map((l,i)=>'<h3>Original list '+(i?'B':'A')+' · length '+l.length+'</h3><p class="mono">'+l.join(', ')+'</p>').join('')}
+<p>Translate each entry by 16. Repeat each list by the other length before scaling its entries by 2<sup>${14*tapno}</sup>.</p><small>Source · history/evidence.json. Without positional scaling, swapping choices at taps 0 and 5 can preserve all means while changing an answer. This construction assumes exact arithmetic.</small></section></div>`}
+const views=[sieve,keys,cost,moments];
+function tab(n){$('nav').innerHTML=['Seven products','Active keys','Cost & mixed inputs','Beal witnesses'].map((a,i)=>`<button class="${n==i?'on':''}" onclick="tab(${i})">${a}</button>`).join('');views[n]()}
+tab(0);
+</script></body></html>

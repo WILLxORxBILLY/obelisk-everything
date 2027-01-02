@@ -1,5 +1,7 @@
 # What survives a shared product?
 
+[Report 27 · When can the first answer arrive?](after/dual27/REPORT.md) · [Full-bank criterion](after/dual27/FULL.md) · [47 features require ≥50 products](after/dual27/peer/README.md) · [Interactive atlas](after/dual27/atlas/index.html) · [Replay](after/dual27/README.md) · [Handoff](after/dual27/HANDOFF.md)
+
 [Report 26 · Can seven shared products answer two fives?](after/fives26/REPORT.md) · [Projection theorem](after/fives26/saturated/README.md) · [Probe counterexample](after/fives26/probes/README.md) · [Full bank](after/fives26/atlas/index.html) · [Shift explorer](after/fives26/atlas/shifts.html) · [Replay](after/fives26/README.md)
 
 [Report 25 · Why two triples cost 1,659 products](after/price25/REPORT.md) · [Exact general price](after/price25/EXACT.md) · [Unequal groups](after/price25/SLICE.md) · [Many triples](after/price25/MANY.md) · [Atlas](after/price25/atlas/index.html) · [Replay](after/price25/README.md)
