@@ -1032,6 +1032,7 @@ Full text: `closure/share/README.md`; page `closure/share/atlas.html`; plate 30;
 - **One fact with many copies gives one time to all who miss at least one copy** (`all_who_miss_one`; 247 of 252 readers, the 5 others reach all copies). Who reaches all and is sure of what holds them together stands outside (`who_stands_outside`).
 - **Space is not shared by this,** but all three relations between the ways of two cells can be sure together while each way is open (`ways_can_be_joined`; G27, 25 judgments).
 - **Read into it:** that there is a fact for all (attack this first). Shared is the axis, not its direction, and not the hour.
+- **Settled by run 100:** space can not be copied. Each cell has the rest of the world for its space.
 - **Next:** why is there one space for all?
 
 ## One sign for each ring (Jan 2, Pusey session, step 478)
@@ -1049,3 +1050,12 @@ For hard problems 1 and 2.
 - **Three points of one colour, as on a chess board, will do:** the round stays a turn and a record can be kept, in a net of squares of any size (`same_colour`; `checks/RegionScan.py`).
 - **Only one such thing for each net:** with two, 0 of 28.
 - **Open:** worlds with many records.
+## Time can be copied, space can not (Jan 2, Ellis session, run 100; hard problem 3)
+
+Full text: `closure/rest/README.md`; page `closure/rest/atlas.html`; plate 31; replay `closure/rest/replay.sh`. Builds on runs 98 and 99, and on the fourth run (`related/ELLIS-frame.md`), which had the exclusion for two places.
+- **Time is sure, so it has any number of copies** (`Rest.time_can_be_copied`). **The ways of space are open: who holds all three of a cell leaves nothing for others** (`nothing_for_others`, `space_can_not_be_copied`; G28, 15 judgments).
+- **The rest of the world is the space of a cell.** In a settled world (what is silent to all that is sure is sure) the rest holds all three open ways, truly and once (`the_rest_holds_it`, `a_true_picture`; 7,560 of 7,560 cells in all settled worlds of 2 to 4 cells, never twice).
+- **One single way can be shared by any number** (`one_way_for_any_number`), and sure agreements of two cells never clash with one naming (`one_way_at_a_time`). With three cells they can (Finster).
+- **How many it takes:** in blind worlds more than half of the others (10 others: 20 % at half, 91 % at 70 %). In a ring three, in small nets four, in a large flat net seven (Finster). The exact rule for two parts is the cleaning lemma (Finster). So near may be read as: who holds your space.
+- **Read into it:** the world is settled (attack this first); to share a way is to be sure that it agrees. Not each settled world is a space with lengths (Maldacena session: 162 of 2,295).
+- **Next:** why is there a near and a far?

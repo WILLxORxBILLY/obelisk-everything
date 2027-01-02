@@ -12,6 +12,8 @@ Run 98 found a time in the cell of each record: the thing in it that became sure
 
 ## The answer
 
+> **Run 100 (`../rest/README.md`) answers the last question.** Space can not be copied as time is. What each cell has for its space is the rest of the world.
+
 **Because facts do not clash.** What is sure together is silent to each other. Two times would need two sure things that are other.
 
 | | |
