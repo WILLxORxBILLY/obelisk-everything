@@ -3,8 +3,8 @@
 Download every numbered part and the manifest into one empty directory. On Mac/Linux run:
 
 ```sh
-cat Codex-Obeli[key removed].zip.part*-of-* > Codex-Obeli[key removed].zip
-shasum -a 256 Codex-Obeli[key removed].zip
+cat Codex-Obelisk-recovery-MASTER-v11-20261222.zip.part*-of-* > Codex-Obelisk-recovery-MASTER-v11-20261222.zip
+shasum -a 256 Codex-Obelisk-recovery-MASTER-v11-20261222.zip
 ```
 Expected SHA-256: 30167b039d7c7afe5a0f0f75c8493322a02c440db170b5f3a3d71e7aff14e37c
 
