@@ -51,9 +51,13 @@ finite for a weight that sums to one; on an endless start no kept weight sums to
 
 - The Lincoln session, as recorded in `closure/PRIMITIVE-CLOSURE-AUDIT.md`, section 18 (line 1089, Jan 2): "it comes down to one
   supplied item: a weight on readers across orbits."
-- Step 402 (`CHAIN.md`, line 2712, Jan 2, the Pusey session after the Lincoln session): "In their place comes a weight on
-  readers: which past is mine. It is equal for readers that a turn carries into each other, free between the others, and no
-  record settles it. ... That each thing of a depth counts once is such a weight, and it is put in."
+- Step 402 (`CHAIN.md`, line 2730, line 2712 before the Jan 2 batch of steps 426 to 454; the Pusey session after the Lincoln
+  session): "In their place comes a weight on readers: which past is mine. It is equal for readers that a turn carries into each
+  other, free between the others, and no record settles it. ... That each thing of a depth counts once is such a weight, and it is
+  put in." The same line now ends with a note set right in place on Jan 2: "by 'a turn' I meant a symmetry of what is there, as
+  the Lincoln session does, and not an act. For acts it is so: with nothing kept all kinds of reader weigh the same. But a reader
+  with a record keeps something, and then only the acts that leave the record alone count. Then there are more orbits, and the
+  weight is free between them again." That agrees with the corrected result of this report.
 - The measure row of the status table (same file, section 7): supplied, "the occurrence law for experienced events; the least
   gap"; countermodel, "oscillating frequencies (Entropy 37 B)".
 - Step 186 (`CHAIN.md`, line 1228, Dec 30): "A weight that no turn changes is the same for all things (`all_alike`, Ellis run

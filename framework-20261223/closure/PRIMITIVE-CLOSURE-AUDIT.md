@@ -1332,7 +1332,7 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
 - **The clash [mine].** The trace rule is forced by decision 3 applied to readings (step 26, corrected Dec 26; step 64: "a reading
   that no turn changes"). The weight on readers is a reading (round 52: "a weight on those who read"; section 15: "not a fact about
   what happens"), but section 18 above records it, after the Lincoln session, as "one supplied item", free across the orbits of
-  the state's symmetries, the rule for a random law's coin (symmetry law, item 6). Step 402 (line 2712) gives the rule in its own
+  the state's symmetries, the rule for a random law's coin (symmetry law, item 6). Step 402 (line 2730; 2712 before the Jan 2 batch) gives the rule in its own
   words: "equal for readers that a turn carries into each other, free between the others".
 - **Forced.** Every two readers of a linked start are carried into each other by turns (Ellis, `EllisChoice.all_alike`;
   exhaustive on all 142 linked starts of 2 to 6 items and on E6, E7, E8). So there are no others, and a weight kept by turns is
