@@ -263,3 +263,43 @@ Run `node canonical/concordance/core85-signed-arithmetic-tensor.js` to compare 4
 For the independent phase example [V92](registry/THEOREMS.md#v92), run the adjacent audit.py function main at the pinned source. The three x,z ranks are 3, 4 and 3. The observed single-packet weights are 0, 516947968/6103515625 and 7424/15625. The calculation in [M37](registry/THEOREMS.md#m37) uses its adjacent check.py and pressure.csv. The replay checked all sixteen support orders, including the nonzero deficit 4056/78125 from projecting before pooling.
 
 Run `node canonical/concordance/core86-robust-signed-tensor.js` for the actual qubit packet. The three 4 by 8 matrices have 494 nonempty square minors apiece. Gaussian valuations at 1+i of the oriented sums are infinite, 24 and 12. The first precision at which the arithmetic rank profile separates reversal from replay is q=14. No such precision separates the phase mutation by Smith data alone.
+
+### Native charge and connected packets
+
+Run the extracted [C87 program](concordance/core87-native-cut.js) with Node and the independent [refinement controls](tools/refinements.py) with Python.
+
+```sh
+node canonical/concordance/core87-native-cut.js
+python3 -I canonical/tools/refinements.py
+```
+
+The first checks 152 ordinary ranks by integer elimination. The second checks polarization on every pair of J8 grades, splits every perturbation on the overlapping cut, then compares coset constancy and the two descent conditions in 8,208 cases. The three lift ranks in the atlas follow from C85.
+
+The following commands extract the additional proof files from their pinned branches into a new temporary directory. Use Lean 4.36.0 and the Mathlib environment specified above for Bank. Run from a Git checkout with access to the pinned objects. The last two Python tests need assertions enabled.
+
+```sh
+set -e
+d=$(mktemp -d)
+paper=b410f04abf2d871ec26e00b45b71d14447edc3b8:new/correspondences/29
+band=6b95d72ddd61d5a2f312e72d66907878e45f682c:new/open-exploration-20261228/finster/packet32/band
+git show "$paper/Cut.lean" > "$d/Cut.lean"
+git show "$paper/chain.py" > "$d/chain.py"
+git show "$band/Bank.lean" > "$d/Bank.lean"
+git show "$band/check.py" > "$d/check.py"
+git show b4df24bfcb4eca475de58e0bd8b12ad209a37b35:new/field-acquisition/Reach.lean > "$d/Reach.lean"
+git show 0f64ea1994a42484e42f168ebba46490e523133a:new/peer-audit/Peer.lean > "$d/Peer.lean"
+for f in Cut Peer Reach Bank; do lean "$d/$f.lean"; done
+python3 -I "$d/chain.py"
+python3 -I "$d/check.py"
+```
+
+All four files elaborated unchanged. The printed axiom lists use at most propext, Classical.choice and Quot.sound. [V99](registry/THEOREMS.md#v99) covers polynomial identities and the width sequence. [A56](registry/THEOREMS.md#a56) assumes the inequalities from the schedule argument. [M45](registry/THEOREMS.md#m45) covers the scalar estimates. [N22](registry/THEOREMS.md#n22) uses the declared comparison laws. The rank witness modulo 101 and three two-ray controls have separate finite receipts.
+
+For [J03](registry/THEOREMS.md#j03) and [M48](registry/THEOREMS.md#m48), use the same environment and temporary directory. The ledger pins each source to a full commit. Only the eighteen-equation implication and the three scalar estimates are certified here.
+
+```sh
+git show 05813d2eddd6cabaa4643e2317c2d71d5e479f1c:new/correspondences/29/Incidence.lean > "$d/Incidence.lean"
+git show f37776ff0566dde420664a92df12c34f18aefa99:new/open-exploration-20261228/finster/packet32/sixteen/Orbit.lean > "$d/Orbit.lean"
+lean "$d/Incidence.lean"
+lean "$d/Orbit.lean"
+```

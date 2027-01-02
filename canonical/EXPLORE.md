@@ -30,3 +30,7 @@ python3 -I canonical/tools/explore.py gaps
 5. `gaps` lists explicitly unresolved curated entries and supplement records without selected entries. Find the scope of the broader corpus and the coverage limits in [the audit](AUDIT.md), [recovery notes](ORIGINS.md#recovery-limits) and [replay ledger](REPLAY.md#evidence-ledger).
 
 Use [graph.json](registry/graph.json) directly for structured claim data and [manifest.json](registry/manifest.json) with [advances.json](registry/advances.json) for pinned refs. The bulk census and supplement use separate cutoffs. Update them through [intake](INTAKE.md) when reviewing newer work. A search hit retains the status and scope assigned by the registry.
+
+## Look up a source by content
+
+Copy the Blob value from a claim lookup or use `git hash-object` on a local source. For instance, `python3 -I canonical/tools/explore.py blob 64a2fbcb` locates the source for C85. The command accepts a unique Git blob prefix of at least seven hexadecimal digits. It separates branches where the content is at the tip from branches where it survives only in history. It lists direct claim anchors and the independent evaluator dispositions available for that content. A dash means no receipt in that column. The [current membership table](registry/current/coverage.tsv.gz) also covers sources without a curated claim. An unanchored file may still contain several unreviewed results.

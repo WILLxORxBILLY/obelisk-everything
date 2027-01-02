@@ -1,6 +1,8 @@
 """Browse the published Obelisk registry without Git history or network access."""
 
 import argparse
+import gzip
+import re
 from collections import Counter, defaultdict, deque
 import json
 from pathlib import Path
@@ -195,6 +197,36 @@ def impact(registry, name, direct):
     print("A path shows recorded links, including context or comparisons.")
 
 
+def blob(registry, prefix):
+    """Show every placement and evidence class for one content object."""
+    prefix = prefix.lower()
+    if not re.fullmatch("[0-9a-f]{7,40}", prefix):
+        raise ValueError("Use at least seven hexadecimal Git blob digits")
+    if not registry.current or not registry.coverage:
+        raise ValueError("Blob lookup requires the current inventory under canonical/registry/current")
+    refs = sorted(registry.current["refs"])
+    if registry.coverage["as_of"] != registry.current["cutoff_utc"] or refs != registry.refs:
+        raise ValueError("Inconsistent inventory. Restore a single published checkout.")
+    with gzip.open(REGISTRY / "current/coverage.tsv.gz", "rt", encoding="utf-8") as rows:
+        hits = [line.rstrip("\n").split("\t") for line in rows if line.startswith(prefix)]
+    if not hits:
+        raise ValueError("No matching blob at this source cut")
+    if len(hits) != 1:
+        raise ValueError("Ambiguous Git blob prefix. Supply more digits.")
+    oid, now, history, kinds, ids, native, lean, math = hits[0]
+    print(f"{oid}  {kinds}")
+    print(f"Native receipts  {native}    Lean baseline  {lean}    Mathlib  {math}")
+    if ids == "-":
+        print("No direct claim anchor. Review the source before drawing a conclusion.")
+    else:
+        for key in ids.split(","):
+            print(registry.describe(key))
+    for i, ref in enumerate(refs):
+        if int(history, 16) & (1 << i):
+            point = "tip" if int(now, 16) & (1 << i) else "history only"
+            print(f"  {point:<13} {ref}")
+
+
 def lane(registry, term):
     query = term.casefold()
     exact = [name for name in registry.refs if query in
@@ -266,6 +298,8 @@ def main():
     downstream = commands.add_parser("impact", help="follow recorded links to downstream claims")
     downstream.add_argument("name")
     downstream.add_argument("--direct", action="store_true")
+    content = commands.add_parser("blob", help="find a source in the current coverage table")
+    content.add_argument("prefix")
     refs = commands.add_parser("lane", help="show a pinned branch or filter names by substring")
     refs.add_argument("term", nargs="?", default="")
     commands.add_parser("gaps", help="list open entries and published review limits")
@@ -279,6 +313,8 @@ def main():
             show_claim(registry, args.name, args.transitive)
         elif args.command == "impact":
             impact(registry, args.name, args.direct)
+        elif args.command == "blob":
+            blob(registry, args.prefix)
         elif args.command == "lane":
             lane(registry, args.term)
         elif args.command == "gaps":

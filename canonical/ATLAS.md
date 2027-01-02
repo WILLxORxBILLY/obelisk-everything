@@ -340,3 +340,38 @@ Rank also misses phase orientation. [V92](registry/THEOREMS.md#v92) preserves al
 On the chosen square of order R=2^(λ+k), the target is a scaled orthogonal matrix with singular value 2^(k/2). Each kernel direction of M=Z+G consumes 2^k squared error. Thus its rank r is at least (1−ε²)R. In a nonzero r-minor at most rank(Z) independent rows can come from Z. The remaining rows cost q factors of two each, while Z rows can lose at most b each. The determinant upper bound follows from the root mean square singular value and the restricted error. Comparing these bounds gives [C86](registry/THEOREMS.md#c86), with full exponential rate at half precision under the stated growth assumptions. A sharp noisy rate below half remains open.
 
 The actual [packet](registry/THEOREMS.md#v93) has rank three, excluding equality with a single quadratic signed code flattening. It also has the same Smith profile as the phase-mutated packet. The oriented sum distinguishes them. A useful next test is to give the receiver a charged frame reference and measure the least additional record that forces the oriented answer while retaining it through every permitted continuation. Preserve the phase mutation as a negative control.
+
+### Why a sixth movement helps
+
+The [five-turn optimum](registry/THEOREMS.md#a43) fixes a ceiling on warm turns. The [combined budget](registry/THEOREMS.md#a50) instead prices turns and readings together. In the new [control experiment](registry/THEOREMS.md#a52) the handoff set stays fixed at 1,632 charts. The reported mean drops from 3.03308 to 3.00603 turns. Permitting a larger handoff set also gives the reported 2.90210 witness. The [floor](registry/THEOREMS.md#a51) leaves a gap.
+
+Stop the latter policy after movement five on the 389 supports that move again. [A53](registry/THEOREMS.md#a53) separates 251 collisions in the current answer from 134 cases that already identify the object but cannot sustain the next one. Four further transfers belong to the policy without a necessity proof. This is a direct distinction between [current sufficiency](registry/THEOREMS.md#f15) and [reusable sufficiency](registry/THEOREMS.md#f22). The 25 additional programs replayed 166 native requests with 166 joint-inversion controls. The policy-wide counts remain attributed to the upstream enumeration.
+
+### Which native comparisons pay for a signed cut?
+
+[Core LXXXVII](registry/THEOREMS.md#c87) starts from the operands of the comparison itself. Let L and R jointly span a nondegenerate binary alternating space V. Write λ for the dimension of their intersection and ρ for the rank of the pairing between them. A grade invisible on the right lies in U = R⊥. Similarly W = L⊥ is invisible on the left. Joint readings identify the grade. Since W⊥ = L, the phase pairing on U × W has rank
+
+    s = dim U − dim(U ∩ L)
+      = (dim L − λ) − (dim L − ρ)
+      = ρ − λ.
+
+Thus [C84](registry/THEOREMS.md#c84) charges λ shared bits, and [C85](registry/THEOREMS.md#c85) gives ordinary rank 2^ρ. At precision p retain the first p binomial coefficients of row ρ−λ, each with multiplicity 2^λ. For the overlapping J8 panels this gives 4, 12 and 16 at moduli 2, 4 and 8. The orthogonal pair of quaternionic cells has rank one. A change of operands can change this cost even when the algebra stays fixed. Physical implementation of a new basis carries its own obligations.
+
+Two controls limit the interpretation.
+
+* For incomplete readings on X with kernel K, compare q(x+k) with q(x). Setting x=0 first forces q(k)=0. Polarization then forces B(k,x)=0 for every x in X. Together these conditions suffice. In the [small subspace test](registry/THEOREMS.md#u23), 1,278 cases pass the first condition and fail the second.
+* Two refinements of one pairing differ by a linear form. Nondegeneracy represents that form by an operand, and joint span splits the operand between L and R. The two factors only flip row and column signs. Hence even all these Smith profiles miss the [real versus quaternionic distinction](registry/THEOREMS.md#n21). The 256 J8 refinements include 136 with Gauss sum 16 and 120 with sum −16. A full specification on eight axes determines the sign by polarization. It leaves the [actual preparation and occurrence](registry/THEOREMS.md#u22) open.
+
+### When does independent multiplication of ranks fail?
+
+[One resident](registry/THEOREMS.md#v97) connects successive 010-conditioned packets through a hidden qubit. At length three the middle map is a two by three matrix of bilinear forms. Its signed maximal minors give a kernel vector in exactly the allowed bidegree. On the generic set this loses at least one of 27 directions. The polynomial upper bound extends to special devices. [Two exact witnesses](registry/THEOREMS.md#v98) show both that 26 is attained and that the missing relation moves with the device. At four packets the 64 columns span fully. A rank-four vertical stack allows every next pair of spectator outputs to be filled independently, doubling the dimension at each step. Independent segments therefore reach 3^n precisely when no segment exceeds two packets. The span dimension does not measure the probability of a particular report.
+
+The [peer example](registry/THEOREMS.md#n23) gives a separate access test. The peer's row stays 1010 under a change of x on a four-vertex path. With turn(x,z) admitted as a probe, the answer flips. For a nonzero unchanged row, pick a positive anchor r. If the changed pair a,b is invisible at a, compare turn(r,b) and turn(a+r,b) across the cases. Either the anchor interaction changes, or additivity transmits the changed a,b interaction to a+r. An all-zero row remains zero by induction on the expression. [N22](registry/THEOREMS.md#n22) proves pairwise separation under this grammar. [F22](registry/THEOREMS.md#f22) still requires an update rule valid under continuation.
+
+### How can fewer states still implement every signed transformation?
+
+The [doubled-word experiment](registry/THEOREMS.md#n24) queries charge on the half of uu. It does not ask for the ordered product. Suppose two words induce the same transformation on all reachable states. Append a common suffix of grade a, then repeat the entire block. The answers force q(x+a)=q(y+a) for every a. Subtracting the a=0 equation gives B(x+y,a)=0 for every a. Nondegeneracy forces x=y. Thus any complete action remembers the grade even though each test asks for only one bit.
+
+With the [weaker ordinary-output promise](registry/THEOREMS.md#n25), a totally singular subspace U invisible to the specified rows and avoiding the prohibited grades can reduce the number of states by a factor of 2^dim U. The transformation group retains its full size. Prepending is well defined only for grades orthogonal to U. This distinction enters [continuation closure](registry/THEOREMS.md#f22) through the allowed directions of use. In the [history experiment](registry/THEOREMS.md#n27), compare W with the matrix obtained by stacking W over itself. Stacking preserves column rank, yet in characteristic two it changes the Gram matrix to zero. The record must support the actual comparison operation.
+
+The [V7 crosswalk](registry/THEOREMS.md#w13) separates the twelve source files by their evidence. For example, [W05](registry/THEOREMS.md#w05) bounds AND gates with intermediate reuse. [C85](registry/THEOREMS.md#c85) prices a congruent lift at a fixed cut. A reduction would have to transport the allowable operands and sharing. Similarly [W07](registry/THEOREMS.md#w07) changes the carrier algebra with a fixed report, and [W09](registry/THEOREMS.md#w09) changes the permitted Kraus amplitudes. An identical public record alone does not fix the hidden resource price.

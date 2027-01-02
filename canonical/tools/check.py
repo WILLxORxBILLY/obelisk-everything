@@ -86,12 +86,28 @@ for start,end,expected in [(base,requested,40),(requested,through,5),(through,la
         kind,path=change.split('\t')
         if kind!='A' or (path,git('rev-parse',end+':'+path).decode().strip()) not in entries:
             raise SystemExit('Missing or changed concordance source '+path)
-for key,name in [('C84','core84-interface-width.js'),('C85','core85-signed-arithmetic-tensor.js'),('C86','core86-robust-signed-tensor.js')]:
+# The parent also carried two administrative notes outside the research set.
+post = pins['anchors']['U22']['commit']
+after = set(git('diff','--no-renames','--name-only',product,post).decode().splitlines())
+notes = {'new/joint-acquisition-frontier/CLAUDE-'+suffix+'-20270102.md'
+         for suffix in ('CHECKPOINT-RECEIPTS', 'TAKEOVER')}
+if len(after) != 8 or not notes <= after:
+    raise SystemExit('Unexpected parent intake')
+for path in after - notes:
+    if (path,git('rev-parse',post+':'+path).decode().strip()) not in entries:
+        raise SystemExit('Unpinned later source '+path)
+manuscripts = pins['anchors']['W13']
+pdfs = [pins['anchors'][f'W{i:02}'] for i in range(1,13)]
+listed = dict(re.findall(rb'^- (\S+\.pdf): ([a-f0-9]{40})',
+                         git('cat-file','blob',manuscripts['blob']),re.M))
+if len(listed) != 12 or listed != {Path(v['path']).name.encode():v['blob'].encode() for v in pdfs}:
+    raise SystemExit('V7 paper receipts differ')
+for key,name in [('C84','core84-interface-width.js'),('C85','core85-signed-arithmetic-tensor.js'),('C86','core86-robust-signed-tensor.js'),('C87','core87-native-cut.js')]:
     report=pins['anchors'][key]
     embedded=git('cat-file','blob',report['blob']).split(b'```js\n')
     if len(embedded)!=2 or embedded[1].split(b'```')[0]!=(ROOT/'canonical/concordance'/name).read_bytes()+(b'\n' if key=='C84' else b''):
         raise SystemExit(key+' embedded program differs')
-print('PASS all 40 handoff files and 71 subsequent research files through Core LXXXVI')
+print('PASS all 40 handoff files and 72 subsequent research files through Core LXXXVII')
 
 if (PINS/'advances.json').is_file():
     delta=json.loads((PINS/'advance-native.json').read_bytes())
