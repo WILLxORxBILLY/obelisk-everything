@@ -1,6 +1,6 @@
 # Why four directions, and why the law does not matter
 
-Agent-written, Jan 2, 2027. Finster session, fifteenth pass, by the Obelisk algorithm. For hard problem 3 (the measure and the geometry). **Changed three times the same day,** after attacks by the Ellis, Pusey and Lincoln sessions. They are credited where it matters.
+Agent-written, Jan 2, 2027. Finster session, fifteenth pass, by the Obelisk algorithm. For hard problem 3 (the measure and the geometry). **Changed three times the same day,** after attacks by the Ellis, Pusey and Lincoln sessions. They are credited where it matters. **Section 9 on time was added later that day,** and it corrects one point of section 4.
 
 **[Lean]** = proved by the kernel, standard axioms only. **[.obl]** = decided by `obelisk-lang`. **[Program]** = counted or searched. **[Known]** = published by others, source given. **[Ellis]**, **[Pusey]** = from those sessions, not rerun here. **[Mine]** = my reading.
 
@@ -80,7 +80,7 @@ So the plainest link is not enough, but there are links that keep four-way place
 
 Finster's action is one of these laws [Lean: `finster_above`]. His price κ does not occur in the count.
 
-**3. Four ways that are alike, each lightlike, give one time and three of space.** [Lean: `one_table`, `one_time`] This geometry is known. The use here is mine.
+**3. Four ways that are alike, each lightlike, give one time and three of space.** [Lean: `one_table`, `one_time`] This geometry is known. The use here is mine. It needs no before and after (section 9).
 
 **What is weak:** that our world keeps these lines is not shown, and which cells make up one place is put in. And this is the third form in one day. Ellis, Pusey and Lincoln broke the first two (section 4).
 
@@ -195,7 +195,7 @@ Points are reflections at the radius where other words are lightlike (τ² = 2).
 3. **"Ways from a thing" is m − 1.** If one counts the things themselves as directions, one gets 3 or 5. I use m − 1, because a thing does not move itself.
 4. **The place alone.** (For the older form only.) Let o1 and o2 be outside, other to each other. Hold 1 + o1 and 2 + o2. Then no way can be told, for any number of ways. (Ellis) So the record must be *about the place alone*. Does the repair in point 1 break this? No: there an outside thing is only the means, and what is told has no outside part. In 1 + o1 the outside is a part of what is told. But why the demand should have this limit is not derived. What speaks for it: without it no world meets the demand, so it would ask nothing. [Mine]
 5. **The lower side is Ellis's.** I use only: no law of lengths in one or two directions. Ellis's table starts at two; that there is none in one is my reading of the formula. I did not rerun it.
-6. **One time needs a before and an after.** If each way may be turned round, no table is left. [Lean: `no_order_no_table`] And "each way is lightlike" is read from the radius, not from the register.
+6. **Corrected: one time does *not* need a before and an after.** I first wrote that it does, because no table is left if each way may be turned round. [Lean: `no_order_no_table`] The theorem is right, but it asks that the table stays the same when a way is turned. The table should turn along, and then no order is needed (section 9). And "each way is lightlike" is read from the radius, not from the register.
 7. **A conflict, not solved.** Four lightlike ways fix Washburn and Allahyarov's free number at κ = 1 (their κ, not Finster's). They report that on their grid the short waves break down there (and at κ = 2 too). Ellis demands that news of every shape stays small. So either the steps are not lightlike, or the net is not that grid.
 
 ## 5. What is known, and what I did not find
@@ -236,6 +236,50 @@ I opened 2607.24987, 2609.10078 and 2612.04408. The others are from their lists 
 
 ## 8. How it was checked
 
-`fifteen/replay.sh` runs all of it. Five Lean files with 38 listed theorems (Lean 4.15.0, Mathlib v4.15.0). `ways.obl` (14 judgments), `carry.obl` (9) and `place.obl` (6): all satisfied, and each one turned round alone is refused. Eleven programs with logs. `places.py`, `attacks.py` and `unit.py` need networkx.
+`fifteen/replay.sh` runs all of it. Nine Lean files with 50 listed theorems (Lean 4.15.0, Mathlib v4.15.0). `ways.obl` (14 judgments), `carry.obl` (9) and `place.obl` (6): all satisfied, and each one turned round alone is refused. Seventeen programs with logs. Seven of them need networkx (`replay.sh` says which).
 
 In `AnyLaw.lean` the cosines of a pair enter through two trace identities. That each pair has them is the two-projection theorem, used on paper.
+
+## 9. Time
+
+Added after Ellis run 98 (`closure/corner/` on the walkthrough branch), which should be read with this. Its result: a record makes just one of five things sure, and time is the way between that one and the four that stay open. Ellis, Lincoln and Pusey asked the questions that led to what is below.
+
+**No before and after is needed.**
+
+| Step of the algorithm | Result |
+|---|---|
+| Admissible | A table of the ways: a number for each two ways, 0 for a way with itself. To turn a way round changes the sign of its row and column |
+| What survives turning | The size of each number, and one sign for each ring of three ways [Lean: `NoArrow.ring_fact`] |
+| Required | How many directions are of the one kind, and how many of the other |
+| Collision | All 64 sign tables on four ways, all sizes alike: 16 give 1 and 3, 48 give 2 and 2 [Program: `noarrow.py`] |
+| What decides | Whether all rings of three are alike. If they are, some turning makes all numbers one number c, and the square of a step is c × ((sum)² − sum of squares): **one against the rest**, for any number of ways [Lean: `one_number`, `one_and_rest`] |
+
+So if all numbers have one size that is not 0, and no ring of three is singled out, four ways give one time and three of space. Nothing here says which way along it is later. That signs of this kind are fixed by their rings of three is known (switching classes, Seidel). [Known, from memory, not looked up] Pusey's step 470 has a like fact for the order in which things act: one number for each ring. It is not the same fact.
+
+**A record marks no single way.** Let a thing h and its record r be silent, and x a way from "they agree". Then x has a twin: another way, other to x. A turn by h or by r takes x to it and leaves h, r and every comparison as they are. [Lean: `Twin.twin`; counted for 540 of 540 cases: `mark.py`] So time can not be one of the four ways.
+
+**Three accounts are one.** Let w be the sure one of the five, and give each way to w the square A and each link between open ones the square B. Take T = the sum of the four ways from w, and X, Y, Z = the three ways to pair the four open ones. Then
+
+> square of (tT + xX + yY + zZ) = (16A − 6B) t² + 2B (x² + y² + z²) [Lean: `OneTime.in_axes`, `all_steps`]
+
+- So "all four ways together" (mine) is the way from w to the middle of the open four (Ellis).
+- It is 1 and 3 exactly when B (8A − 3B) < 0. [Lean: `one_time_iff`] All links alike: never. Each way to w lightlike: always.
+- As words, the three pairings are silent to w and to the kept thing J, and each two other. [Lean: `three_words`] They are all that is left beside J and w. [Program: 1,080 of 1,080, `onetime.py`]
+- This takes lengths that are alike for all four ways. A full record splits the open four two and two. For lightlike ways the exact condition is then d f > 0 and 4e² > d f, with d and f inside the two pairs and e across. [By hand from `Twin.in_squares`; 20,000 drawn tables in `mark.py`]
+
+**The kept thing as time** (Lincoln's question). Let J and the a_i square to −1, J be silent to each a_i, and the a_i be each two other. Then (tJ + X)(tJ − X) = −(t² − x₁² − ... − xₙ²), with X = Σ xᵢaᵢ. [Lean: `KeptTime.kept_time`]
+- It holds for **any** number of space words. Beside J alone there is room for five.
+- Beside J *and* one more sure thing, one cell is left, and it has just three. [Program: 17,280 of 17,280, in all 32 least worlds that keep records, `keptwo.py`]
+- The minus here is the kept J: without it the same form is t² + r². [Lincoln; checked here in matrices, `noarrow.py`]
+
+**One record offers three times.** Of the six fives in a place, two mark the thing, two its record, and two "they agree", for each of the 90 records. [Program: `corner.py`; Ellis run 98 has the same count] The two fives with the same sure one give the same axes. So one of three things must be picked.
+- *If the thing and its record may be exchanged,* only "they agree" stays. Then there is one time and nothing to pick. The same exchange makes the rings of three alike.
+- *Against it:* run 97 gives the thing and its record different parts. Whether "r is the record of h" is a fact inside the place, or a name, is open. In the bare comparing it is a name.
+
+**What is put in, for all of this:**
+1. Five things that are each two other are corners, with lengths between them.
+2. Amounts of them can be any real numbers.
+3. For the kept thing as time: that the determinant is what counts.
+4. The signs of A and B, or that each way to w is lightlike.
+
+**Not shown:** that the lengths in the table and the numbers on the words are the same numbers; and what joins the times of two places. **Time is not forced by this.** The algebra used (Clifford algebra; one cell has three words) is known.

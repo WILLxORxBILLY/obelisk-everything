@@ -8,7 +8,7 @@ Agent-written, 2026-12-30. Updated 2027-01-02. Start with `ELEVEN.md`, then `TWE
 
 **Which prices.** With a price κ on size in place of a bound, the ten words win for every κ from 23/200 to 3/20, for all points. The full window is conjectured to be 7/172 to 1/6. See `THIRTEEN.md` and `FOURTEEN.md`.
 
-**Without the law, and why four.** At the radius √2 a plain count, "is the pair timelike, yes or no", also gives the ten words. Finster's formula and his price are not needed there. And four ways from a thing follow from two supplied lines: the world has an i, and a record is self-contained (O7.2 in the spec). Which two cells make one place is put in as well. This does not force four. See `FIFTEEN.md`.
+**Without the law, and why four.** At the radius √2 a plain count, "is the pair timelike, yes or no", also gives the ten words. Finster's formula and his price are not needed there. And four ways from a thing follow from two supplied lines: the world has an i, and a record is self-contained (O7.2 in the spec). Which two cells make one place is put in as well. This does not force four. Its section 9 is about time: when four ways give one time and three of space, and what that still takes for granted. See `FIFTEEN.md`.
 
 ## Reports, in order
 
@@ -24,7 +24,7 @@ Agent-written, 2026-12-30. Updated 2027-01-02. Start with `ELEVEN.md`, then `TWE
 | `TWELVE.md` | the ten words win at exactly one size bound | `twelve/` |
 | `THIRTEEN.md` | the ten words win for every price from 1/8 to 7/50 | `thirteen/` |
 | `FOURTEEN.md` | the same for every price from 23/200 to 3/20 | `fourteen/` |
-| `FIFTEEN.md` | the law reduced to a count; why four ways, and what that rests on | `fifteen/` |
+| `FIFTEEN.md` | the law reduced to a count; why four ways, and what that rests on; one time | `fifteen/` |
 
 `unfinished-20270102/` holds work in progress, saved so that it is not lost. **Nothing in it is a result.** Its `NOTES.md` says what is there and how to go on.
 

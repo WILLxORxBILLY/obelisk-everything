@@ -487,7 +487,8 @@ theorem one_time (hD : 2 ≤ D) (a : ℝ) (ha : 0 < a) (g : Fin D → Fin D → 
       exact sum_pos' (fun i _ => mul_self_nonneg _) ⟨i, mem_univ i, mul_self_pos.2 hi⟩
     nlinarith
 
-/-- **It needs a before and an after.** If each way may be turned round by itself, no table is left. -/
+/-- If the table must stay the same when one way is turned round, no table is left. (First read as "it needs a before and an after". That was too strong:
+let the table turn along, and no order is needed. See `NoArrow.lean`.) -/
 theorem no_order_no_table (g : Fin D → Fin D → ℝ) (h0 : ∀ i, g i i = 0)
     (ht : ∀ (s : Fin D → ℝ), (∀ i, s i = 1 ∨ s i = -1) → ∀ i j, g i j = s i * s j * g i j) (i j : Fin D) : g i j = 0 := by
   by_cases hij : i = j
