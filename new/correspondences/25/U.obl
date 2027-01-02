@@ -1,0 +1,114 @@
+model Echo { port [p0,p1,p2,p3,p4,p5,p6,p7] compare = [230, 217, 185, 118, 110, 157, 155, 103] }
+a = turn(p0,p2)
+b = turn(a,p6)
+d = turn(b,p7)
+cold = produce(p7,a)
+case actions = [a,b,d,cold,turn(p7,turn(b,turn(p7,p0))),turn(d,p0),turn(b,turn(p7,turn(b,p0))),turn(p7,turn(b,turn(p7,p1))),turn(d,p1),turn(b,turn(p7,turn(b,p1))),turn(p7,turn(b,turn(p7,p2))),turn(d,p2),turn(b,turn(p7,turn(b,p2))),turn(p7,turn(b,turn(p7,p3))),turn(d,p3),turn(b,turn(p7,turn(b,p3))),turn(p7,turn(b,turn(p7,p4))),turn(d,p4),turn(b,turn(p7,turn(b,p4))),turn(p7,turn(b,turn(p7,p5))),turn(d,p5),turn(b,turn(p7,turn(b,p5))),turn(p7,turn(b,turn(p7,p6))),turn(d,p6),turn(b,turn(p7,turn(b,p6))),turn(p7,turn(b,turn(p7,p7))),turn(d,p7),turn(b,turn(p7,turn(b,p7)))]
+read zero = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read exp0 = [1, 0, 1, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0]
+read diff0 = other(compare(p0,actions),exp0)
+prove force(zero,0,diff0,0)
+read exp1 = [1, 0, 1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0]
+read diff1 = other(compare(p1,actions),exp1)
+prove force(zero,0,diff1,0)
+read exp2 = [1, 1, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1]
+read diff2 = other(compare(p2,actions),exp2)
+prove force(zero,0,diff2,0)
+read exp3 = [1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0]
+read diff3 = other(compare(p3,actions),exp3)
+prove force(zero,0,diff3,0)
+read exp4 = [1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0]
+read diff4 = other(compare(p4,actions),exp4)
+prove force(zero,0,diff4,0)
+read exp5 = [0, 0, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0]
+read diff5 = other(compare(p5,actions),exp5)
+prove force(zero,0,diff5,0)
+read exp6 = [1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1]
+read diff6 = other(compare(p6,actions),exp6)
+prove force(zero,0,diff6,0)
+read exp7 = [0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1]
+read diff7 = other(compare(p7,actions),exp7)
+prove force(zero,0,diff7,0)
+j0 = word("XIIIIIII","ZIIIIIII")
+j1 = word("IXIIIIII","ZZIIIIII")
+j2 = word("IIXIIIII","ZIZIIIII")
+j3 = word("IIIXIIII","IZZZIIII")
+j4 = word("IIIIXIII","IZZZZIII")
+j5 = word("IIIIIXII","ZIZZZZII")
+j6 = word("IIIIIIXI","ZZIZZIZI")
+j7 = word("IIIIIIIX","ZZZIIZZZ")
+ja = enact(j0,j2)
+jb = enact(ja,j6)
+jd = word(j0,j2,j6,j7)
+right = enact(jb,j7)
+wrong = enact(j7,jb)
+face = enact(enact(j7,"inv"),jb)
+read signed = [enact(right,"sign"),enact(wrong,"sign")]
+read blind = [0,0]
+read truth = [0,1]
+refute covers(blind,truth)
+prove force(blind,0,truth,"free")
+prove force(truth,0,signed,0)
+prove force(truth,1,signed,1)
+read now = [enact(face,"sign"),enact(jd,"sign")]
+prove force(blind,0,now,0)
+prove covers(signed,truth)
+read x = [0, 0, 0, 0, 1, 1, 1, 1]
+read y = [0, 0, 1, 1, 0, 0, 1, 1]
+read z = [0, 1, 0, 1, 0, 1, 0, 1]
+read unit = [1,1,1,1,1,1,1,1]
+read nx = other(x,unit)
+read ny = other(y,unit)
+read nz = other(z,unit)
+read ph = other(other(x,y),z)
+read phbar = other(other(nx,ny),nz)
+prove derive([x,y,z],ph)
+prove force(unit,1,other(ph,phbar),1)
+read noId = [0,0]
+read source = [0,1]
+refute covers([noId],source)
+prove force(noId,0,source,"free")
+prove force(noId,1,source,"infeasible")
+prove covers([source],source)
+read live1 = z
+read probe1 = other(x,y)
+read witness1 = other(other(live1,probe1),ph)
+prove force(unit,1,witness1,0)
+prove derive([live1,probe1],ph)
+refute covers([probe1],ph)
+read live2 = y
+read probe2 = other(x,z)
+read witness2 = other(other(live2,probe2),ph)
+prove force(unit,1,witness2,0)
+prove derive([live2,probe2],ph)
+refute covers([probe2],ph)
+read live3 = other(y,z)
+read probe3 = x
+read witness3 = other(other(live3,probe3),ph)
+prove force(unit,1,witness3,0)
+prove derive([live3,probe3],ph)
+refute covers([probe3],ph)
+read live4 = x
+read probe4 = other(y,z)
+read witness4 = other(other(live4,probe4),ph)
+prove force(unit,1,witness4,0)
+prove derive([live4,probe4],ph)
+refute covers([probe4],ph)
+read live5 = other(x,z)
+read probe5 = y
+read witness5 = other(other(live5,probe5),ph)
+prove force(unit,1,witness5,0)
+prove derive([live5,probe5],ph)
+refute covers([probe5],ph)
+read live6 = other(x,y)
+read probe6 = z
+read witness6 = other(other(live6,probe6),ph)
+prove force(unit,1,witness6,0)
+prove derive([live6,probe6],ph)
+refute covers([probe6],ph)
+read live7 = other(x,other(y,z))
+read probe7 = other(unit,unit)
+read witness7 = other(other(live7,probe7),ph)
+prove force(unit,1,witness7,0)
+prove derive([live7,probe7],ph)
+refute covers([probe7],ph)
