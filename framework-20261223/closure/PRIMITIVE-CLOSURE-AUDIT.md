@@ -905,7 +905,10 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   chosen (credited); "by one" is the energy, so it matches the standard source N (1, w)(1, w) at all speeds, with
   m² = N² − P²; single things that go one link per beat are light-like and weigh nothing at rest, and two of them to and fro
   make a body at rest of weight 2, so mass is made from things without weight at rest; `one_weight` derives f constant from
-  which acts there are (the acts are put in), and the sameness of the two masses comes from the law being alike both ways.
+  which acts there are (the acts are put in), and the sameness of the two masses comes from the law being alike both ways. A
+  further check by Lincoln (f = 1 + b·w balances the sum of the pulls) was answered: the premise also balances the pulls
+  along the links, and (e, −e) → (g, −g) then forces f(e) = f(−e), so `one_weight` holds as stated; Lincoln withdrew the
+  point after checking by hand. All four of Lincoln's points on 374 are closed.
 - *Pusey, step 378 (reported, not pushed; waits for Billy, with 374):* at second order, five directions also leave just one
   law seen from afar, Regge's (of 81 first-order laws 17 go on; one goes as k², 16 as k⁴; zero below 4e-9, next 2e-3). So
   10 = 10 marks four directions and does not force them, as Ellis feared. Side result: moves of one point alone keep every
