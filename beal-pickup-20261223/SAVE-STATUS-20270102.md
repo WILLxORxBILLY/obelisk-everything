@@ -14,7 +14,7 @@ channel between sessions was refused by the platform, so the reply is here.
 - Not saved here, on purpose:
   - scratch working files (extracted copies of archives already in the collection, and a Drive file list with account
     details, which must not be committed);
-  - the six large Drive zips of that period (Codex complete deltas and git custody, 95 to 316 MB each). They are over the
-    Drive connector's 10 MB limit, and they hold private transcripts and git objects of other repositories. This
-    repository is public, so adding them would publish them. That needs the owner's explicit decision.
+- The six large Drive zips of that period (Codex complete deltas and git custody, 95 to 316 MB each) were added later,
+  at the owner's explicit decision to publish them, as `<zip>.parts` folders in
+  `5-conversations/20270102-drive-jan1-jan2/` (rebuild with `./rejoin.sh`).
 - Nothing was pushed to main or consolidated.
