@@ -2,7 +2,7 @@
 
 ## Apply the recovered algorithm
 
-Follow [§4.1](https://github.com/WILLxORxBILLY/obelisk-everything/blob/ec844222818629c583828e3a07016a747967b6ad/algorithm-20261223/ALGORITHM.md#L1307-L1360), the [F-register, original 32 words and December arc](../MAP.md#the-built-candidate), [charge synthesis pp. 3–5,13,21](https://github.com/WILLxORxBILLY/obelisk-everything/blob/1aa2273bc7935746ea3e607b9fda0ea186966dda/new/joint-acquisition-frontier/ORIGINAL-CHARGE-ARC-20261231.md#L5-L16) and [v6 §§ on positive comparison and future compression](https://github.com/WILLxORxBILLY/obelisk-v6/blob/5ef91bb9c3c6b99046c3fd0d788605ac82b76e89/THEORY.md#L225-L243). The historical question is whether one joint continuation separates the two orders when their projected endpoint agrees. Merely rewriting endpoint formulas cannot answer it.
+Follow [§4.1](https://github.com/WILLxORxBILLY/obelisk-everything/blob/ec844222818629c583828e3a07016a747967b6ad/algorithm-20261223/ALGORITHM.md#L1307-L1360), the [F-register, original 32 words and December arc](../MAP.md#the-built-candidate), [charge synthesis pp. 3–5,13,21](https://github.com/WILLxORxBILLY/obelisk-everything/blob/1aa2273bc7935746ea3e607b9fda0ea186966dda/new/joint-acquisition-frontier/ORIGINAL-CHARGE-ARC-20261231.md#L5-L16), [v6 positive comparison](https://github.com/WILLxORxBILLY/obelisk-v6/blob/5ef91bb9c3c6b99046c3fd0d788605ac82b76e89/THEORY.md#L225-L243) and [v6 future compression](https://github.com/WILLxORxBILLY/obelisk-v6/blob/5ef91bb9c3c6b99046c3fd0d788605ac82b76e89/THEORY.md#L2217-L2235). The historical question is whether one joint continuation separates the two orders when their projected endpoint agrees. Merely rewriting endpoint formulas cannot answer it.
 
 * **Cases and equality.** Let $V$ have radical $\langle r\rangle$ and put it as a hyperplane in a nondegenerate alternating extension with extra axis $e$, $B(e,r)=1$. Cases are $e,e+r$. Target is the sheet bit, 0 then 1. For a word require the very same action on all supplied columns. Equality of projected grades, signed algebra elements and acquisition records are three different requirements.
 * **Strip.** Keep only comparison against $V$, allow positive production in $V$, F18 turns and their inverses by bank actors, tracking refusal. All readings agree. After every permitted letter the two grades still differ by $r$. Turn decisions, hit-only products and refusals agree as well. Any available continuation controlled by such a transcript makes the same choices. This quotient is a congruence for one resident and fixed in-bank actors. A second independently addressable off-sheet resident or a signed phase sensor changes the contract. In particular comparing $e$ directly against the case already supplies the missing distinction.
@@ -37,6 +37,8 @@ Use the [peer game §§1–2](https://github.com/WILLxORxBILLY/obelisk-everythin
 | 1 | 10 | 68 | 11 |
 | 2 | 8 | 10,42 | 10 |
 | 3 or more | 6 | 10,68,78 | 9 with three |
+
+## Certifying the return price
 
 The shortest stocked route is $8,78,68,-68,-78,-8$. After two turns the visibility mask is 43, after three it is 30 (bits in row then column order). Their union is 63. The inverse gives signed reset. Replacing inverse signs by forward calls fails reset.
 

@@ -13,6 +13,10 @@ def route(a,b):
     if dot(H,a,b):return [a^b]
     x=next(x for x in range(1,256)if dot(H,a,x) and dot(H,b,x) and q(H,a)==q(H,x))
     return [a^x,x^b]
+@lru_cache(None)
+def tags(alpha,beta):
+    return next((u,v) for u in range(1,256) for v in range(1,256)
+             if q(H,u)==alpha and q(H,v)==beta and dot(H,u,v))
 def prepare(L):
     assert L>=4 and not L%4
     g=H+[0]*(L-1)
@@ -43,8 +47,7 @@ def prepare(L):
         if len(X)==1:return X[0]
         j=len(X)//2
         x,a=reduceTree(X[:j]);y,b=reduceTree(X[j:])
-        u,v=next((u,v) for u in range(1,256) for v in range(1,256)
-             if q(H,u)==q(H,a) and q(H,v)==q(H,b) and dot(H,u,v))
+        u,v=tags(q(H,a),q(H,b))
         return add(adjust(x,a,u),adjust(y,b,v)),u^v
     x,a=reduceTree(E)
     R=108+sum(1<<i for i in range(8,n,2))

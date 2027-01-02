@@ -1,0 +1,33 @@
+# Off-sheet sector. P=X, r=J. All turns hit these two originX grades.
+# Include the two unknown Pauli calibrations I,J in each promise sector.
+model Repeat { case 4 }
+word originX = word("X")
+word axisJ = word("J")
+word back = enact(axisJ,"inv")
+word second = enact(axisJ,originX)
+word negative = enact(axisJ,second)
+word flipped = enact(axisJ,originX,back)
+word partner = enact(axisJ,second,back)
+word once = enact(axisJ,flipped)
+word twice = enact(axisJ,once)
+word restored = enact(axisJ,twice,back)
+word evenpair = enact(axisJ,flipped,back)
+read zero = [0,0,0,0]
+read truth = [0,0,1,1]
+# Single P measurement is blind in worst case. These columns record
+# algebraic signs only. The two one-use grades are different.
+read stable = [enact(originX,"sign"),enact(evenpair,"sign"),enact(negative,"sign"),enact(restored,"sign")]
+read drifted = [enact(flipped,"sign"),enact(flipped,"sign"),enact(twice,"sign"),enact(twice,"sign")]
+prove force(zero,0,other(stable,truth),0)
+prove force(zero,0,other(drifted,truth),1)
+prove force(zero,0,truth,"free")
+prove derive([stable],truth)
+prove derive([drifted],truth)
+read nuisance = [0,1,0,1]
+read unknown = other(stable,nuisance)
+refute derive([unknown],truth)
+prove derive([unknown,nuisance],truth)
+prove force([0],0,[enact(enact(axisJ,axisJ),"sign")],1)
+prove force([0],0,[enact(enact(originX,originX),"sign")],0)
+prove force([0],0,[enact(enact(second,second),"sign")],0)
+prove force([0],0,[enact(enact(enact(originX,axisJ),enact(second,"inv")),"sign")],1)
