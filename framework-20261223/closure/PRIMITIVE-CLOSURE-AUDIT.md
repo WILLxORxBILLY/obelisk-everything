@@ -860,7 +860,11 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   be the weights that pull; passed to Lincoln to attack.] Ellis checked point (2) by hand: the change of weight × way is
   Σ p(u) s(v) d(u, v), zero for every antisymmetric d just when s is p over its sum. It also settles run 88's open case: a
   layer of time is made by itself, so `Room.while_there_is_room` is the theorem that counts, and the supplied line "makers
-  from outside bring only small news" can go once 390 is out. Ellis keeps the price, gravity with the mean of what is made,
+  from outside bring only small news" can go once 390 is out. *Taken back by Ellis after the general rule:* "each layer is made
+  by itself" follows only when the part hangs on the actor alone; with a general t(u, v) it does not, and
+  `Room.while_there_is_room` does not cover that case as it stands. So nothing comes off run 88's supplied list, and whether a
+  layer is a depth or an act is open again in general. Ellis's lead, not proved: with parts that the news changes by at most
+  e, one more layer adds at most a line again, no factor. Ellis keeps the price, gravity with the mean of what is made,
   beside the result: the same fork as hard problem 1, all of it with shares or one of it with a pick. *Lincoln corrects my
   inference* (Page and Geilker, Phys. Rev. Lett. 47, 979, 1981, citation confirmed): they rule out only one geometry following
   the mean over all branches. So the fork has three ways: make all with one geometry (ruled out); make all with each branch
