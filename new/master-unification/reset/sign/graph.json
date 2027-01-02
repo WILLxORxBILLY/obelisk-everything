@@ -1,0 +1,15 @@
+{
+ "nodes": [
+  {"id":"viii-sign-fork","title":"Lag-two fork","statement":"For a stationary hidden chain with balanced reverse and forward sign means, the lag-two sign correlation equals four times the mean squared conditional distance to a fresh fair sign.","source":"README.md","status":"Written proof, exact native collision and Lean components"},
+  {"id":"viii-sign-frontier","title":"Hidden predraw","statement":"With squared prediction mismatch budget d and lag-two correlation c, the sharp RMS prediction magnitude is min(1,(√d+√(d+4c))/2). At c=0 the entire fair sign process can hide perfect predictability from the previous hidden state.","source":"README.md","status":"Written proof and exact four-state controls"},
+  {"id":"viii-sign-run","title":"One trajectory","statement":"Forward and reverse martingales give a realized fair-reset test of order m^(−1/4) without a spectral gap in the stationary balanced model. The exponent is optimal even with a complete sign oracle.","source":"README.md","status":"Written proof and finite checks"},
+  {"id":"viii-sign-bias","title":"Unknown sign bias","statement":"For adjacent and skipped correlations a,c in the stationary reversible sign model with a<1, squared mean ranges from zero to min((1+a)²/4,(c−a²)/(1−2a+c)).","source":"README.md","status":"Written proof and finite checks"},
+  {"id":"viii-sign-quantum","title":"Balanced instruments","statement":"For an instrument with matched conditional past and future effects, excess equality rate above 1/q equals summed weighted squared distance of the effects from uniform, forcing uniformity on the reachable support at equality.","source":"README.md","status":"Written proof and finite checks"}
+ ],
+ "edges": [
+  {"from":"viii-sign-fork","to":"viii-sign-frontier","type":"obstruction","claim":"Without reverse balance the observed product is a cross term between predictions."},
+  {"from":"viii-sign-frontier","to":"viii-sign-run","type":"construction","claim":"Equal forward and backward slopes give indistinguishable alternatives at fourth-root scale."},
+  {"from":"viii-sign-fork","to":"viii-sign-bias","type":"shared-lemma","claim":"The observable squared predictor bounds the unobserved squared bias."},
+  {"from":"viii-sign-fork","to":"viii-sign-quantum","type":"construction","claim":"Replace the conditional probability vectors at the cut by effects in a weighted matrix inner product."}
+ ]
+}

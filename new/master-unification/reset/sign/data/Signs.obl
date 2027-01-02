@@ -1,0 +1,17 @@
+model Parity { case 8 }
+word idw = word("I")
+word minus = enact(enact(word("X"),word("Z")),enact(word("X"),word("Z")))
+read u = [0,1,0,1,0,1,0,1]
+read v = [0,0,1,1,0,0,1,1]
+read w = [0,0,0,0,1,1,1,1]
+read ab = [enact(enact(idw,idw),"sign"),enact(enact(minus,idw),"sign"),enact(enact(idw,minus),"sign"),enact(enact(minus,minus),"sign"),enact(enact(idw,idw),"sign"),enact(enact(minus,idw),"sign"),enact(enact(idw,minus),"sign"),enact(enact(minus,minus),"sign")]
+read bc = [enact(enact(idw,idw),"sign"),enact(enact(idw,idw),"sign"),enact(enact(minus,idw),"sign"),enact(enact(minus,idw),"sign"),enact(enact(idw,minus),"sign"),enact(enact(idw,minus),"sign"),enact(enact(minus,minus),"sign"),enact(enact(minus,minus),"sign")]
+read ac = [enact(enact(idw,idw),"sign"),enact(enact(minus,idw),"sign"),enact(enact(idw,idw),"sign"),enact(enact(minus,idw),"sign"),enact(enact(idw,minus),"sign"),enact(enact(minus,minus),"sign"),enact(enact(idw,minus),"sign"),enact(enact(minus,minus),"sign")]
+read blank = [0,0,0,0,0,0,0,0]
+refute covers(blank,ac)
+refute covers(ab,ac)
+refute covers(bc,ac)
+prove covers([ab,bc],ac)
+prove derive([ab,bc],ac)
+refute covers([ab,bc,ac],w)
+prove force(ac,0,u,"free")

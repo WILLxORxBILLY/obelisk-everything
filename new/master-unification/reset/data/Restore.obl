@@ -1,0 +1,35 @@
+model Restore { case 16 }
+read id = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+read bit0 = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read bit1 = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read bit2 = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read bit3 = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read matchE0 = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read doneE0 = other(matchE0,bit0)
+prove covers(matchE0,bit0)
+read matchE1 = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read doneE1 = other(matchE1,bit1)
+prove covers(matchE1,bit1)
+read matchE2 = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read doneE2 = other(matchE2,bit2)
+prove covers(matchE2,bit2)
+read matchE3 = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read doneE3 = other(matchE3,bit3)
+prove covers(matchE3,bit3)
+read matchU0 = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read doneU0 = other(matchU0,bit0)
+prove covers(matchU0,bit0)
+read matchU1 = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read doneU1 = other(matchU1,bit1)
+prove covers(matchU1,bit1)
+read matchU2 = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read doneU2 = other(matchU2,bit2)
+prove covers(matchU2,bit2)
+read matchU3 = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read doneU3 = other(matchU3,bit3)
+prove covers(matchU3,bit3)
+prove covers([bit0,bit1,bit2,bit3],id)
+refute covers([bit1,bit2,bit3],id)
+refute covers([bit0,bit2,bit3],id)
+refute covers([bit0,bit1,bit3],id)
+refute covers([bit0,bit1,bit2],id)

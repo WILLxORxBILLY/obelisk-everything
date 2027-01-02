@@ -1,0 +1,78 @@
+{
+ "nodes": [
+  {
+   "id": "viii-horizon-cut",
+   "title": "Two-sided horizon",
+   "statement": "A realized contact in a rank-r controlled stochastic process resets all admitted future laws exactly when the short contact rectangle through r−1 letters on each side has rank one.",
+   "source": "README.md",
+   "status": "Written proof. Finite or Lean components are identified in the source."
+  },
+  {
+   "id": "viii-horizon-delay",
+   "title": "Hidden delay",
+   "statement": "A cyclic r-state table and its one-bit modification have identical experiments through 2r−2 steps. They differ on reset and on the next step, with rank exactly r.",
+   "source": "README.md",
+   "status": "Written proof. Finite or Lean components are identified in the source."
+  },
+  {
+   "id": "viii-horizon-quantum",
+   "title": "Full quantum horizon",
+   "statement": "For fixed instruments on d≥2 quantum memory levels with classical commands, the worst exact reset-test length 2d²−1 is attained even with strictly positive Choi matrices.",
+   "source": "README.md",
+   "status": "Written proof. Finite or Lean components are identified in the source."
+  },
+  {
+   "id": "viii-horizon-stream",
+   "title": "No external restart",
+   "statement": "For a cyclic r-position source with unknown Boolean contact table and unknown start, full acquisition at the minimum r contact calls costs exactly r²+r(r−1)/2+r−1 commands in the worst case.",
+   "source": "README.md",
+   "status": "Written proof. Finite or Lean components are identified in the source."
+  },
+  {
+   "id": "viii-horizon-frame",
+   "title": "Stability from a short frame",
+   "statement": "With an invertible full-rank short Hankel block and contact probability at least λ, a centered residual ε bounds every adaptive future transcript distance to the anchor by K² ε / λ, where K sums the entrywise absolute inverse.",
+   "source": "README.md",
+   "status": "Written proof. Finite or Lean components are identified in the source."
+  },
+  {
+   "id": "viii-horizon-rare",
+   "title": "Rare click",
+   "statement": "At rank two with certain contact every length-t test can have distance at most tη from a true resetter while the supremum of post-contact future distances equals one.",
+   "source": "README.md",
+   "status": "Written proof. Finite or Lean components are identified in the source."
+  }
+ ],
+ "edges": [
+  {
+   "from": "viii-horizon-cut",
+   "to": "viii-horizon-delay",
+   "type": "obstruction",
+   "claim": "A fault can take r−1 steps both to reach and then to reveal."
+  },
+  {
+   "from": "viii-horizon-cut",
+   "to": "viii-horizon-quantum",
+   "type": "instantiation",
+   "claim": "The Hermitian memory spans d² real directions, all attainable and observable by the weak probe."
+  },
+  {
+   "from": "viii-horizon-delay",
+   "to": "viii-horizon-stream",
+   "type": "construction",
+   "claim": "Read the last wrap report and update the address without erasing the table."
+  },
+  {
+   "from": "viii-horizon-cut",
+   "to": "viii-horizon-frame",
+   "type": "implication",
+   "claim": "Invert a short full-rank minor to bound interpolation on every history and adaptive event."
+  },
+  {
+   "from": "viii-horizon-frame",
+   "to": "viii-horizon-rare",
+   "type": "obstruction",
+   "claim": "A divergent inverse norm permits arbitrarily slow exposure of one hidden bit."
+  }
+ ]
+}
