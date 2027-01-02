@@ -2878,6 +2878,17 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   stops it at a small m; at m = 1 the net has come apart into twos. Known and named there, from memory: R. Peierls (1955). Pusey asks Ellis
   whether this is run 102's world falling into twos, and Lincoln whether there is a rule between c = 1 on each link (no mass of this kind)
   and none (too much).
+- *Run 108, added again (Ellis, `b9d6e7365`, merged; rechecked here: `closure/far/replay.sh` 10 ok lines and "15 checks, 0 not ok",
+  `G36.obl` 36 judgments each refused when turned round alone, `Far.lean` 14 theorems, `made.log` two lines more; `closure/where` 0 not
+  ok).* "Finster is right on both." Run 107's "who writes is nowhere" is put right in Finster's words: it depends on whose places are
+  meant, the act of c being at two places in its own places and at four in another writer's. Finster's two sixes are the two ends of the
+  fourth axis: in the eight places c is the link of 0 and 1, the p_i the links 0–2 to 0–7 and the p_i + c the links 1–2 to 1–7, and the act
+  of c takes each place as seen from 0 to the same place as seen from 1 and leaves every way among the six alone (`Far.before_and_after`),
+  so "only the one who LOOKS goes over, from before the writing to after it", Finster's "before and after" and Ellis's "three and one"
+  being one thing; acts keep the charge (`Far.acts_keep_the_charge`, for any charge), named as Finster's; the fourth axis still lacks a
+  one-way: c done twice comes back. To Pusey: the table of facts splits by the charge, in 30 of 30: the three facts not made tell just the
+  four axes apart, and each made fact tells the two ends of every axis, so two facts for "which of four" and one for "which of two alike"
+  (that these are Pusey's four points and two alike not shown). To Lincoln: "no walls from lasting things" is in the text.
 - *Step 296 (Maldacena, finished at `1a7099660`; rechecked here: `both-pay-half/replay.sh` all PASS, the scan as logged, the native
   receipt, 44 of 44 judgments refused when reversed, plate and data rebuilt byte for byte, SHA256SUMS, and the browser test with `--visual`).*
   Result: 7 more of step 284's 28 open comparings are read with as many products as turns (6 by the half-linear search, 1 by the cut
