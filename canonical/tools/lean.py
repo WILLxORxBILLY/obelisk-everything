@@ -30,6 +30,9 @@ with tempfile.TemporaryDirectory(dir=repo) as tmp:
             sys.exit('Lean rejected '+module)
         done.add(module)
     check('Chain' if chain else 'ForceDictionary')
+    if sys.argv[1:] == ['charge']:
+        from charge_proofs import sources
+        sources('dictionary',Path(tmp))
     if sys.argv[1:] in (['compass'],['prefix']):
         name,blob = ('PrefixChecked','9ce1ea35727e9bbfefa17673e03a37fc0b858c97') if sys.argv[1]=='prefix' else (
             'Compass','3b1944020d3fef5a6d8e3dc4a748afaa3011afb5')

@@ -184,3 +184,43 @@ Start with a positive pair a,b. The product of their two comparison questions va
 At n=8 a single additional product costs two dimensions. All linear and square-free quadratic questions together cost 64. The full zero-preserving space costs 502. The added argument coordinates are generally nonlinear in the old grade. This is precisely the assumption that changes between A30 and C63. The [monomial panel](registry/THEOREMS.md#u10) computes answers without demanding that each answer also be a reciprocal argument.
 
 For memory, [C60](registry/THEOREMS.md#c60) offers a separate check on the meaning of dimension. Under one fine involution the pair of present and next coarse blocks is sufficient forever because the pair swaps. Distinct successors require distinct records. The real invariant span instead adds the rank of the return defect. [C59](registry/THEOREMS.md#c59) requires projection between acts for coarse relaxation. On the original fine points two acts return exactly.
+
+## When a comparison must carry charge
+
+Start with the eight actual basis turns. [C65](registry/THEOREMS.md#c65) assumes linearity in the measured argument and exact covariance. If an actor a fixes x, covariance says that the question at x cannot see the difference between y and its turn by a. Choose a y that moves. The question at x must vanish on a. In E and U the charged actors fixing each nonzero x span its seven-dimensional perpendicular space. Separation now determines the entire binary question. Swap the functionals at 3 and 5 to see why self-silence and bijectivity alone fail.
+
+The next steps depend on what counts as an implementation.
+
+Contract at rank eight | Comparison dimensions | Reason
+---|---:|---
+Evaluate a product of two available bits | 8 original | Native `change` uses joint access without promoting its answer.
+Promote one independent product statically | 10 | [C63](registry/THEOREMS.md#c63) needs a defect direction and a dual.
+Transport a positive product and preserve comparisons | 64 | [A33](registry/THEOREMS.md#a33) uses x⊗x and g⊗g. The 6,720 native pairs span 28 independent wedges.
+Also preserve old charge with bilinear tensor readers and tensor pairings | 66 | [C67](registry/THEOREMS.md#c67) adds one plane. Without this pairing law the 64 versus 66 question remains open.
+
+The 64-dimensional action is compatible with [C64](registry/THEOREMS.md#c64). The map x ↦ x⊗x has cross terms under addition. It supplies no additive equivariant section. To see why a change of refinement alone cannot preserve the old diagonal charge, take a charged actor a and a y with B(a,y)=1. The lifted turn takes a⊗y to a⊗y+a⊗a. Their increment pairs silently with the starting point. Assigning charge one to that increment flips total charge. [The Lean proof](proofs/TensorCharge.lean) checks this implication. In the 66-dimensional construction pure tensors have charge zero and the marked argument gains q(x)e. The additional f reads this difference.
+
+## The experiment behind the degree bound
+
+In [U12](registry/THEOREMS.md#u12), each profile supplies eight bits. Fundamental computes the squarefree products. Elimination on the resulting columns finds rank 119 of 120 and 134 of 135 at degree five, with total parity the last missing constraint. Degree six supplies every singleton on either named sector. An unrestricted decoder can already distinguish individual points from the eight coordinates. Polynomial degree measures which XOR combinations of monomial answers are available for a whole unknown support.
+
+When the sector is hidden, [C68](registry/THEOREMS.md#c68) asks for a set of at most M grades from one sector, given degree-six parity moments. There is at most one candidate in each sector. If both survive, their difference is the support of a nonzero affine word with zero omitted. Every nonconstant difference is detected by a degree-seven monomial missing a coordinate with nonzero coefficient. The full constant difference needs degree eight. An even-cardinality promise removes it because the neutral sector has odd size.
+
+M | Fixed extra bits | Fixed with even promise | Adaptive, either
+---|---:|---:|---:
+0–63 | 0 | 0 | 0
+64–71 | 7 | 6 | 1
+72–134 | 8 | 8 | 1
+135 or more | 9 | 8 | 1
+
+These are [additional questions](registry/THEOREMS.md#c69) after a supplied bank. Recovering the candidates may itself be exponentially expensive. In [C70](registry/THEOREMS.md#c70), a degree-d collision extends at zero to a dual word of weight at least 2^(d+1). Two supports of size M contribute at most 2M+1. A balanced affine flat realizes the first ambiguous cap M=2^d through degree n−2.
+
+### A reversible witness
+
+[Run the ten-port experiment](REPLAY.md#charge-and-transport). In both charts, actor 6 is neutral. The 128 points it moves split evenly by charge. All moments through degree six coincide across these two halves. Mask 191, the product omitting bit six in zero-based order, separates them.
+
+Add a comparison plane e,f. Let e carry charge one and f charge zero. On a marked input x+be, the turn with actor a+(1+q(a))e acts on x just like the old turn and changes b by q(x)+q(Tₐx). Intermediate terms cancel along a word. [U13](registry/THEOREMS.md#u13) checks the old and lifted turns in Fundamental, reads the receipt via f and tests the reverse word. The host supplies the plane, charge filter and input cases. Neither the interpreter nor the proof produces a physical reader.
+
+[C71](registry/THEOREMS.md#c71) also exposes a continuation test. The identity and the turn by e agree on every marked input but send f to f and f+e respectively. If later access includes f, the two implementations cannot be identified. This is the [continuation criterion](registry/THEOREMS.md#f22) applied to a projected charge record. It does not derive L2/L3 dynamics. The [orientation ambiguity](registry/THEOREMS.md#n12) on a real spare wire and [transported bearer](registry/THEOREMS.md#q09) give related tests with different allowed interventions. For [U04](registry/THEOREMS.md#u04), the outstanding task is to specify a persistent physical intervention that distinguishes the alternatives while preserving coherence and accounting for the reference.
+
+[Core LXXII](registry/THEOREMS.md#c72) supplies a word that realizes this difference. The seven nonzero axes of the isotropic span of 1, 6 and 8 commute. Their projected displacements sum to zero because each diagonal contribution occurs four times and each cross term twice. The lifted word has odd displacement rank parity, so it is the central turn. [U14](registry/THEOREMS.md#u14) runs those seven turns and the correction in the interpreter. A canonical even lift exists on the whole plane. Choosing that policy still requires an actuator for the correction.

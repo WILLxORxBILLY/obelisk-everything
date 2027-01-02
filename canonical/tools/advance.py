@@ -20,9 +20,10 @@ def validate(root):
         paths=Counter(info.split()[-1].decode() for info in rows[:-1:2])
         require(paths==item['paths'],key)
         batches=[rows]
-        if 'intermediate' in item:
-            mid=item['intermediate']
-            for start,end in ((base,mid),(mid,tip)):
+        mids=item.get('checkpoints',[]) or ([item['intermediate']] if 'intermediate' in item else [])
+        if mids:
+            chain=[base,*mids,tip]
+            for start,end in zip(chain,chain[1:]):
                 git('merge-base','--is-ancestor',start,end)
                 batches.append(git('diff','--raw','--no-abbrev','--no-renames','-z',start,end).split(b'\0'))
         for batch in batches:

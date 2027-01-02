@@ -128,7 +128,7 @@ lean -DwarningAsError=true canonical/proofs/SparseDecoder.lean
 
 The four proof tables cover 242 distinct source blobs across separately versioned namespaces. The integration run reused successful modules with matching transitive inputs while repairing the dependency selection. The commands above start fresh. The [framework table](proofs/framework.json) includes 63 unchanged sources and eight ports. Compare the three earlier ports against the original [framework checkpoint](https://github.com/WILLxORxBILLY/obelisk-everything/tree/f2b192be668cde2f5475de1b3341c2349a4cbaef/framework-20261223/checks). GrowsFar imports the relocated Kronecker module and closes a remaining arithmetic goal with ring. SeesBoth uses complex norm, the ordered product lemma and a renamed bound variable. Unwritten imports the linear isometry theorem explicitly. These ports target 4.36. They establish the statements of the ported lemmas. The larger physical readings of the framework remain distinct.
 
-[Helix](tools/helix.py) failed in the reconstructed environment. Run `python3 -B canonical/tools/helix.py` separately to investigate the [diagnostics](AUDIT.md#formal-evidence-and-historical-conflicts). The original umbrella import is reconstructed from three pinned modules. This does not reproduce the original complete project. [The independent Python enumeration](tools/cyclic.py) needs no such umbrella.
+The complete [Helix](tools/helix.py) tail failed in the reconstructed environment. The selected cyclic theorem passes with the port below. Run `python3 -B canonical/tools/helix.py` separately to investigate the [diagnostics](AUDIT.md#formal-evidence-and-historical-conflicts). The original umbrella import is reconstructed from three pinned modules. This does not reproduce the original complete project. [The independent Python enumeration](tools/cyclic.py) needs no such umbrella.
 
 
 The [Join port](proofs/framework/Join.lean) targets [the expanded proof](registry/THEOREMS.md#e16). It updates the loopless graph argument, finite sum and list lemmas and the reduction of an odd coefficient modulo two. The separate Compass run builds the 20-module dictionary closure and compiles the original certificate with a larger recursion limit. Its 166 printed Compass reports are separate from the four proof tables. The original Forced collision checks used native proof dependencies. Trying grind in their place failed on the last two, so that file is excluded from the standard-axiom replay.
@@ -153,3 +153,33 @@ git show "$pin:new/hidden-return/31/data/seeds.txt" > "$cross/data/seeds.txt"
 ```
 
 Expected ranks in order are 396, 50, 1100 and 1105. This is an exact field computation. It does not certify the density-operator inequalities.
+
+## Charge and transport
+
+After the Rust build at the top of this guide, run the following with Python 3.12 and Node 24.22.3.
+
+```sh
+python3 -B canonical/tools/sectors.py
+python3 -B canonical/tools/plane.py
+```
+
+[sectors.py](tools/sectors.py) checks eleven pinned JavaScript companions. The native part generates four banks of 255 squarefree monomials using `change`. A native derivation and its inverted request test a singleton in each bank. Python independently checks every output column, the parity obstruction, and all 510 interpolations by substitution. [plane.py](tools/plane.py) supplies the two ten-port tables and uses native `turn` and `compare`. In each chart both force judgments pass and both individual flips fail. All ten readings match independently computed values after each of two turns for all 64 inputs. The host verifies the balanced-flat moments and chooses mask 191. These two tests verify supplied fixtures. See [the atlas](ATLAS.md#the-experiment-behind-the-degree-bound) for the distinction between acquisition and generation.
+
+Use the toolchains and Mathlib checkout from [the formal build](#formal-variants-and-certificates). Run each block with the indicated Lean on PATH.
+
+```sh
+# Lean 4.15.0
+python3 -B canonical/tools/charge_proofs.py
+# Lean 4.36.0 and Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+python3 -B canonical/tools/lean.py charge
+python3 -B canonical/tools/charge_proofs.py "$mathlib"
+python3 -B canonical/tools/helix.py --cyclic
+```
+
+[Proof pins](proofs/charge.json) separate five standard-library sources, two dictionary clients, 23 fusion modules and eleven follow-up modules. Repeated module names belong to separate builds. The later Chern and Flow do not change the inputs used for NineLink. The new [tensor obstruction](proofs/TensorCharge.lean) needs no axioms. Report 35 Core and Relay use the same ForceDictionary and UnifiedDots bytes as the local dictionary build. A compiled certificate verifies the stated artifact. Its compilation alone does not reproduce the discovery process.
+
+The 4.36 framework build retains the existing Join port and adds [three later results](proofs/framework/JoinLater.lean). [PlaceKeeps](proofs/framework/PlaceKeeps.lean) updates the filter cardinality lemma. [Weave](proofs/framework/Weave.lean) uses the relocated integer definitions. [ComesBack](proofs/framework/ComesBack.lean) and [NobodyGoes](proofs/framework/NobodyGoes.lean) use the current trace formula, nonnegative product inequalities and unitary conjugation API. The original files are pinned by E21–E23 and E27–E28. Check each port against its source when changing Mathlib.
+
+The [cyclic port](tools/helix.py) starts from the pinned tail, retains the required earlier declarations and both decidable equality instances, closes a definitional equality by reflexivity, updates the list reversal lemma and explicitly specializes the four zero signs. Lean checks the selected statements from source. The change avoids the unrelated later cost theorem. The final axiom report for [I16](registry/THEOREMS.md#i16) must contain only the standard trio. This verifies a lift separately for each cyclic generator.
+
+The second bank in plane.py checks [the seven-turn word](registry/THEOREMS.md#u14) in each chart on all ten basis vectors. It tests a collision for the old f reading and recovery after the correction. Two requests and two inverted controls per chart supplement the first bank. In total the two commands execute twelve native requests and twelve individual inversions.
