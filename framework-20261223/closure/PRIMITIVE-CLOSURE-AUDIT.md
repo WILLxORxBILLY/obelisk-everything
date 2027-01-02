@@ -2198,7 +2198,8 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   for r ≤ 1.1 (r = 1.0: 3.2, 4.3, 7.8, 17) and does not for r ≥ 1.5 (r = 2: 1.4, 1.4, 1.5, 1.5); without readings it is the whole
   world. So there is a near, with the edge between 1.1 and 1.5 readings per meeting. The gap: two cells can share through a common past
   (back along one leg, forward along another), so 3 legs go on at each meeting and the clean bound is 3 × 2/(2 + r) < 1, r > 4; below
-  that it is a count, not a proof. Attacks: r is put in ("a near because there are ENOUGH facts", a number from outside); the price, at
+  that it is a count, not a proof. [Finster withdraws this: "I was wrong about the gap. You count per cell, I counted per
+  meeting, and the factor two is all of it"; see run 102 below.] Attacks: r is put in ("a near because there are ENOUGH facts", a number from outside); the price, at
   least r/(2 + r) of cells have a sure way and so no held space (Holders), so near and space pull against each other and only a band near
   the edge has both; with blind partners the near is new each round, and Finster's lead is to "let who meets depend on who shares".
   [Rechecked here with my own program, written from that description alone (`closure/recount/readings_check.py` and `.log`; Sp(4,2)
@@ -2341,6 +2342,46 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   [arithmetic checked here: √0.64 = 0.8, √0.19 = 0.436]. Put in: the second sheet and m. Known and named there: Dirac 1928, left and
   right joined by a mass, Kaluza and Klein (from memory). Pusey's next question: why a second sheet, and whether the sheet of the
   records is the mirror.
+- *Finster, steps that compare like a step (`StepLike.lean`, standard axioms, not pushed), answering Pusey:* "Let steps in different
+  directions be other, and a step silent to itself. Ask that WHAT TWO STEPS MAKE COMPARES WITH ALL STEPS LIKE A STEP. From two
+  directions on, that is so for D = 3, and for no other D" (`StepLike.just_three`): for D = 2, x + y is other to both and no third
+  step is there; for D ≥ 4 it is silent to the steps left, and no step is silent to two others; for D = 3, x + y compares like z, and
+  x + y + z is silent to every step. [Checked here by hand: against the steps, x + y compares as (1, 1, 0, …, 0), and a step e_j as all
+  1 with one 0, at j; so only D = 3 matches, with e_3.] With 498 from below and this from above: "two grounds that do not know of each
+  other and meet at 3". Finster's attack, "and it is the whole thing": why should what two steps make compare like a step? In the cell
+  of an act it holds by itself (before + act = after); on a net it is a demand, "turns are steps", and with turns allowed beside steps,
+  five comes back.
+- *Ellis on 502 and "just three" (by hand, nothing counted):* E² = p² + m² fits run 88 (`one_against_all`), the mass being one more way
+  on the space side and not a second time; and it fits the cell: the going-over is other to all steps, at most three are each two other
+  in one cell (run 95), three steps fill it, so a mass needs a second cell, "That is your two sheets ... In known words this is Weyl
+  against Dirac". So both halves speak of massless things: "at least three so that what has no mass can rest, at most three since it
+  has one cell". Put in: that a massless thing has just one cell. Ellis offers "the three" as a run if Billy orders it, with Pusey's
+  lower half under Pusey's name.
+- *Lincoln (by hand, not audited):* on 502, a second sheet is a supplied, testable kind of start, not a name, and with each way counted
+  once (462, 474's c = 1) m is one unit, so masses sit at the net's own scale and "a small m is a number put in"; on run 103, by acts
+  passing on is certain (an act keeps exactly one of three, `leaves_one`), while blind reading gives 1/3 per reading, a coin the
+  handoff does not allow to be put in, so which way is read is a name per reading or is set by who acts; `just_three` is the parity of
+  "an act touches none or two of the record's three".
+- *Finster, how often a reading passes a fact on (passon.py, not pushed):* one cell holds one fact; if the reader held something
+  before, the group a cell sees has mean size 1 + 1/(2(1 − s)), and every fact dies unless s = 1; if readers are fresh, the edge is
+  s = 1/2, and above it a fact with two copies lives on with chance 1 − ((1 − s)/s)². Blind reading has s = 1/3 (three ways), so no
+  fact holds in a blind world; to hold, readers must mostly read in the way that is already a fact and come fresh, both put in; and
+  copies of one fact hold one way of a cell, not its space. [Rechecked here with my own program, written from that description
+  (`closure/recount/passon_check.py` and `.log`): (a) at s = 1/3, 1/2, 0.8, 0.9, 0.95 the mean size is 1.75, 2.00, 3.50, 6.02, 11.09
+  against 1.75, 2.00, 3.50, 6.00, 11.00; (b) two copies live on with 0.331, 0.557, 0.888, 0.987 at s = 0.55, 0.6, 0.75, 0.9 against
+  0.331, 0.556, 0.889, 0.988.] Finster's lead: s from the links. On Pusey's mirror: a thing and its record are exchanged by four acts
+  that keep all comparisons (Exchange), but the same acts exchange each with "they agree", so there are three alike, and a mirror with
+  two sheets must say why the third is left out; the act says it (Stays).
+- *Run 103 (Ellis, `10618f933`, merged; rechecked here: `closure/hold/replay.sh` 9 ok lines and "12 checks, 0 not ok", `G31.obl` 15
+  judgments each refused when turned round alone, `Hold.lean` 6 theorems, two with no axioms and four on standard axioms;
+  `closure/staynear` and `closure/nearby` 0 not ok).* "Force the hold." A tie is a group, since agreement carries over (run 94), so a
+  fact passed on wins new neighbours; a world that forgets, where cells are overwritten, falls into twos or threes (room for up to 32
+  facts in each body if one in three is passed on), and what fell apart stays apart (`what_fell_apart_stays_apart`); if more is passed
+  on, large bodies hold, but stirred (after 100 rounds 31 % of the neighbours are the same, 28 % by chance); a world that forgets nothing
+  holds (`joined_stays_joined`) and its near comes to rest (`no_drift`, `smaller_and_smaller`, `what_can_still_change`), passing on
+  bringing the far nearer slowly; the price: n cells hold at most n facts (`a_finite_world_must_forget`), "so to keep its past a world
+  must grow". Attack first: that each fact gets new cells and is then left alone. For Pusey's 498: if all act, only resting sums stay
+  readable, so "the past is not undone" needs Pusey's holes, bounded only in three directions or more (for massless things).
 - *Lincoln: the next act fixes which of the three is time (by hand, not audited).* The turns keeping a record line act on its three
   points as all six permutations, so for a meaning-reading law which is time is a name of log₂ 3 bits per record; but every act is
   other to none or exactly two of h, r, h + r (ω(v, h) + ω(v, r) + ω(v, h + r) is even) [checked here by hand], so the first act that
