@@ -1,0 +1,85 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk · Can a distinction fire itself?</title>
+<style>
+*{box-sizing:border-box}body{background:#0b1820;color:#e5ebe7;font:15px/1.55 system-ui;margin:auto;max-width:1070px;padding:24px}
+header,nav,.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px}header{justify-content:space-between;border-bottom:1px solid #3e5157;padding-bottom:10px}
+h1{font-size:clamp(31px,4.5vw,47px);margin:21px 0 10px;letter-spacing:-.044em;font-weight:520;line-height:1.08}p{color:#b1cad3;margin:7px 0 14px}
+section,article{padding:16px;border:1px solid #344c56;background:#102632;border-radius:12px;min-width:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:15px 0}
+small,label,.eyebrow{font:12px/1.55 monospace;letter-spacing:.035em;color:#a0bac6}
+.eyebrow,b,output{color:#74dec6}strong{font-weight:500;color:#ffbd79}button,select{font:14px system-ui;max-width:100%;background:#1a3846;color:#e3edec;border:1px solid #486371;border-radius:6px;padding:8px 12px;cursor:pointer}
+button:hover,select:focus-visible{outline:2px solid #7ddcc4}button[aria-pressed=true]{background:#81e2c9;color:#0b2635}button:disabled{opacity:.4}h2{font-size:19px;font-weight:500;margin:4px 0}
+svg{max-width:375px;width:100%;display:block;margin:auto}input{accent-color:#85ddcc;flex:1;min-width:95px}.matrix{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;max-width:321px;margin:6px auto}
+.matrix span{background:#203e4b;aspect-ratio:1;display:grid;place-items:center;font:13px monospace;color:#5a7783;border-radius:3px}.matrix .on{color:#0b1922;background:#7ce1cb}.matrix .tag{background:none;color:#a4c0ce}
+#score{display:flex;justify-content:space-around;font:14px/1.6 monospace;color:#b6cdd3;margin:11px 0}#score b{font-size:21px;display:block}
+#words{overflow-wrap:anywhere;font:14px/1.8 monospace;color:#9fbac5}#why{margin-bottom:4px}
+@media(max-width:740px){.grid{grid-template-columns:1fr}body{padding:12px}article,section{padding:13px}button,select{font-size:13px;padding:8px}.bar{gap:8px}}
+</style>
+<header><span class="eyebrow">OBELISK &nbsp; / &nbsp; NATIVE TURN</span><small>08 PROFILES · 12 DISTINCTIONS</small></header>
+<h1>Can a distinction fire itself?</h1>
+<p>Follow each change in the original eight grades. The graph shows what the current residents can distinguish. The matrix tracks how those residents were made.</p>
+<nav><label for="mode">RESPONSE</label><select id="mode"><option value="all">Combine all exchanges</option><option value="2">Serial · neighbour sum</option><option value="8">Serial · antipode</option><option value="single">One distinction</option><option value="actor">Neighbour actors instead</option></select>
+<select id="pair" aria-label="Distinction"></select><button id="start">Reset</button><button id="next">Advance</button></nav>
+<div class="grid">
+<article><span class="eyebrow">01 &nbsp; COMPARISON GRAPH</span><svg id="graph" viewBox="0 0 350 318" aria-label="Positive comparison graph" role="img"></svg>
+<div id="score"><div>Hot pairs<b id="hot"></b></div><div>Changed slots<b id="diff"></b></div><div>Rank<b id="rank"></b></div></div>
+<small>Orange identifies the applied edge in a serial step. Every global native turn preserves all comparisons.</small></article>
+<article><span class="eyebrow">02 &nbsp; CURRENT RESIDENTS</span><div class="matrix" id="mat"></div>
+<small>Column j is the current grade in slot j. A mint cell marks an original grade included in its XOR sum.</small>
+<div class="bar"><label for="step">STEP</label><input type="range" id="step" min="0" max="2" value="1"><output id="index"></output></div></article>
+</div>
+<section><h2 id="title" aria-live="polite"></h2><div id="words"></div><p id="note"></p>
+<small>All runs are chosen counterfactual experiments. Moving the slider supplies an application. The static table does not operate this control.</small></section>
+<section style="margin-top:14px"><span class="eyebrow">03 &nbsp; TEST A SELF-TRIGGER</span>
+<h2>Assume a positive contact. What does the proposed rule command?</h2>
+<p>Set its response to silent and active inputs. Compare the simultaneous equation x = f(x) with the delayed update x′ = f(x).</p>
+<div class="bar"><button id="off"></button><button id="on"></button></div>
+<p id="why"></p><div id="delay"></div></section>
+<script>
+const d=/*DATA*/,el=id=>document.getElementById(id),ids=d.rows.map((_,i)=>i),I=ids.map(i=>1<<i)
+d.edges.forEach(([u,v],k)=>el('pair').add(new Option(u+' + '+v,k)))
+const bit=(x,i)=>x>>i&1,apply=(f,x)=>ids.reduce((s,i)=>bit(x,i)?s^f[i]:s,0),prod=(f,g)=>g.map(x=>apply(f,x))
+const all=I.map((x,i)=>d.maps.reduce((s,m)=>s^x^m[i],x))
+function draw(){
+ let mode=el('mode').value,k=+el('step').value,cols=I,hit=null,sequence=d.examples[mode]||[]
+ el('pair').hidden=mode!='single';el('next').disabled=k==+el('step').max
+ for(let t=0;t<k;t++){
+  if(mode=='all')cols=prod(cols,all)
+  else if(mode=='actor'){if(!t)cols=I.map((x,i)=>x^d.rows[i])}
+  else{hit=mode=='single'?+el('pair').value:sequence[t];cols=prod(d.maps[hit],cols)}
+ }
+ let m='',graph='',count=0
+ for(let i=-1;i<8;i++)for(let j=-1;j<8;j++){
+  if(i<0||j<0)m+='<span class="tag">'+(i==j?'':Math.max(i,j))+'</span>'
+  else m+=bit(cols[j],i)?'<span class="on">1</span>':'<span>·</span>'
+ }
+ el('mat').innerHTML=m
+ const pos=ids.map(i=>{let r=i<4?122:58,t=(i^(i>>1&1))%4*Math.PI/2-3*Math.PI/4;return [175+r*Math.cos(t),155+r*Math.sin(t)]})
+ const B=(a,b)=>ids.reduce((s,i)=>s^(bit(a,i)&bit(apply(d.rows,b),i)),0)
+ for(let i=0;i<8;i++)for(let j=i+1;j<8;j++)if(B(cols[i],cols[j])){
+  const [x,y]=pos[i],[u,v]=pos[j];count++
+  graph+='<line x1="'+x+'" x2="'+u+'" y1="'+y+'" y2="'+v+'" stroke="#668fa5" stroke-width="3"/>'
+ }
+ if(hit!=null){
+  const [a,b]=d.edges[hit],[x,y]=pos[a],[u,v]=pos[b]
+  graph+='<line x1="'+x+'" x2="'+u+'" y1="'+y+'" y2="'+v+'" stroke="#ffbd79" stroke-width="5"/>'
+ }
+ pos.forEach(([x,y],i)=>graph+='<circle cx="'+x+'" cy="'+y+'" r="18" fill="#102632" stroke="'+(cols[i]==I[i]?'#849dac':'#71e1bb')+'" stroke-width="2"/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" font-family="monospace" fill="white" font-size="15">'+i+'</text>')
+ el('graph').innerHTML=graph;el('hot').textContent=count;el('diff').textContent=cols.filter((x,i)=>x!=I[i]).length+' / 8'
+ el('rank').textContent=Math.log2(new Set(Array.from({length:256},(_,i)=>apply(cols,i))).size)
+ el('index').textContent=k+' / '+el('step').max
+ el('words').innerHTML=sequence.map((a,i)=>'<span style="color:'+(i<k?'#80e2c9':'#90aab8')+'">'+d.edges[a].join('–')+'</span>').join(' · ')
+ el('title').textContent=k==0?'Original grade basis':cols.every((x,i)=>x==I[i])?'Every grade has returned':count==0?'Internal contact is extinguished':'Grades changed while all comparisons survived'
+ el('note').textContent=mode=='all'?'Add the twelve exchange increments on the same old bank. The first round gives each slot the sum of its neighbours. A second round restores the bank.':mode=='actor'?'Use adjacent residents as actors instead of the pair differences. After one batch all mutual contacts vanish. Further hot steps are unavailable.':mode=='single'?'The sum of the two selected profiles exchanges the ends, fixes their sum and can also change other grades. Repeat it to undo the exchange.':'Apply the twelve original actors in the displayed order. The final action respects all cube symmetries even though the schedule chooses a first edge.'
+}
+el('mode').onchange=()=>{const m=el('mode').value;el('step').max=d.examples[m]?12:m=='actor'?1:2;el('step').value=d.examples[m]?12:1;draw()}
+el('step').oninput=el('pair').onchange=draw;el('next').onclick=()=>{el('step').stepUp();draw()};el('start').onclick=()=>{el('step').value=0;draw()}
+let f=[1,0]
+function logic(){
+ for(let i=0;i<2;i++){let b=el(i?'on':'off');b.textContent=(i?'Active':'Silent')+' input → '+(f[i]?'fire':'idle');b.setAttribute('aria-pressed',!!f[i])}
+ let x=0,t=[x];for(let i=0;i<7;i++){x=f[x];t.push(x)}
+ el('why').textContent=['Silence alone is consistent.','Both silence and activity are consistent.','No fixed point. The delayed alternating solution can extend forever into the past.','Activity alone is consistent. The rule already commands firing when nothing has been performed.'][2*f[0]+f[1]]
+ el('delay').innerHTML='<small>DELAYED EXAMPLE FROM SILENCE &nbsp;</small> <b>'+t.join(' → ')+'</b>'
+}
+el('on').onclick=()=>{f[1]^=1;logic()};el('off').onclick=()=>{f[0]^=1;logic()};logic();draw()
+</script></html>
