@@ -1,0 +1,40 @@
+1. crowds: (things, acts that changed ways, places and beats where the news is not balanced) [(150, 462, 0), (150, 465, 0), (150, 502, 0)] ; with one act spoiled [(150, 463, 1), (150, 452, 1), (150, 508, 1)]
+2. balanced at each point: {'a thing at rest': True, 'a pair to and fro along x': True, 'four things, in x and y': True, 'a pair that goes on by 1 in 2 beats': True, 'full speed along x': True, 'full speed along -x': True, 'full speed along y': True}
+3. bodies: N, P, N^2 - P^2
+   a thing at rest : 1.0 [0.0, 0.0, 0.0] 1.0 ; pulls inside add up to nothing in space: True
+   a pair to and fro along x : 2.0 [0.0, 0.0, 0.0] 4.0 ; pulls inside add up to nothing in space: True
+   four things, in x and y : 4.0 [0.0, 0.0, 0.0] 16.0 ; pulls inside add up to nothing in space: True
+   a pair that goes on by 1 in 2 beats : 2.0 [1.0, 0.0, 0.0] 3.0 ; pulls inside add up to nothing in space: True
+   full speed along x : 1.0 [1.0, 0.0, 0.0] 0.0 ; pulls inside add up to nothing in space: True
+   full speed along -x : 1.0 [-1.0, 0.0, 0.0] 0.0 ; pulls inside add up to nothing in space: True
+   full speed along y : 1.0 [0.0, 1.0, 0.0] 0.0 ; pulls inside add up to nothing in space: True
+   pull between two bodies, a thing at rest with a thing at rest being 1: (worked out from the net, Einstein)
+   a thing at rest | a thing at rest : 1.0 1.0 
+   a thing at rest | a pair to and fro along x : 2.0 2.0 
+   a thing at rest | four things, in x and y : 4.0 4.0 
+   a thing at rest | a pair that goes on by 1 in 2 beats : 2.5 2.5 
+   a thing at rest | full speed along x : 2.0 2.0 
+   a thing at rest | full speed along -x : 2.0 2.0 
+   a thing at rest | full speed along y : 2.0 2.0 
+   a pair to and fro along x | a pair to and fro along x : 4.0 4.0 
+   a pair to and fro along x | four things, in x and y : 8.0 8.0 
+   a pair to and fro along x | a pair that goes on by 1 in 2 beats : 5.0 5.0 
+   a pair to and fro along x | full speed along x : 4.0 4.0 
+   a pair to and fro along x | full speed along -x : 4.0 4.0 
+   a pair to and fro along x | full speed along y : 4.0 4.0 
+   four things, in x and y | four things, in x and y : 16.0 16.0 
+   four things, in x and y | a pair that goes on by 1 in 2 beats : 10.0 10.0 
+   four things, in x and y | full speed along x : 8.0 8.0 
+   four things, in x and y | full speed along -x : 8.0 8.0 
+   four things, in x and y | full speed along y : 8.0 8.0 
+   a pair that goes on by 1 in 2 beats | a pair that goes on by 1 in 2 beats : 2.25 2.25 
+   a pair that goes on by 1 in 2 beats | full speed along x : 1.0 1.0 
+   a pair that goes on by 1 in 2 beats | full speed along -x : 9.0 9.0 
+   a pair that goes on by 1 in 2 beats | full speed along y : 4.0 4.0 
+   full speed along x | full speed along x : 0.0 0.0 
+   full speed along x | full speed along -x : 8.0 8.0 
+   full speed along x | full speed along y : 2.0 2.0 
+   full speed along -x | full speed along -x : 0.0 0.0 
+   full speed along -x | full speed along y : 2.0 2.0 
+   full speed along y | full speed along y : 0.0 0.0 
+   all 28 agree to 1 in 1,000: True
