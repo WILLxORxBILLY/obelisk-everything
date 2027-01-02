@@ -708,13 +708,13 @@ is enacted next when several are possible (the midnight question, first half; li
   list: one number per link, news adds, no place has a position, near (only links that share a cell), two-way. Ellis's own
   weakest points: "near" is not forced for acts (run 78); two-way is a reading; the count is on one pattern of cells; first
   order; no novelty claimed for smooth space.
-- **Pusey, step 366 (reported, not pushed; waits for Billy):** the same count, reached separately: linear laws for small
+- **Pusey, step 366** (pushed at `c35c79b93`; `checks/LawCountScan.py` as logged here): the same count, reached separately: linear laws for small
   changes of squared lengths that read one cell, are alike at each place, two-way, and blind to moving a point: 0, 1, 10
   (and 81 in decimals) for 2 to 5 directions; the ten are one to one with symmetric 4 x 4 tables S, and Regge's law is S
   the metric of the net. Two sessions, two programs, one count. [The agreement is mine to note; neither file rechecks the
   other.] Pusey has since rewritten 366 as a second check of run 87, citing it in its first lines; it adds the ten laws by
   hand in whole numbers (the one law of three directions laid into the ten families of flat slices), and takes from run 88
-  that one sign of the metric is turned. Still unpushed.
+  that one sign of the metric is turned.
 - **Ellis run 88** (`91e25e890`; `closure/time/` tree `d8fdd12bd`; replay passes, 11 checks, 0 not ok; Time.lean as logged):
   news never grows in the core (`Time.acts_never_grow`: a turn done twice is nothing, so a row of acts shuffles meanings, and
   on a finite register no reading grows); if each layer is settled by the ones before and news of each shape has a real
@@ -799,7 +799,7 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   settle, equal within the classes the acts join, and each class keeps the part it has from the starts (Ellis run 88,
   `settles`, `part_kept`); across classes the start decides by counting (step 58: the weights are the start's).
 - *Geometry, forced on stated premises:* round a ring there is one thing to tell, the bend (run 87); in four directions the
-  near, name-free, two-way linear laws are the ten metrics, Regge's law for each (run 87; Pusey's step 366, unpushed, the
+  near, name-free, two-way linear laws are the ten metrics, Regge's law for each (run 87; Pusey's step 366, rechecked here, the
   same count by another program); with layers settled in order, one direction is time and the rest space, and news grows at
   most by a line, or by e² while there is room (run 88, parts 1 to 4); read by lengths, a mass at rest gives Newton's law and
   the factor two, with the pull as the work of the bend (362), which 366 forces up to the metric.
@@ -808,5 +808,5 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
 - *Open:* why four directions (Ellis, next); what a mass is, in things and acts (named by Pusey); the strength.
 
 **Who is on what (as last reported), to keep the sessions from doing the same work twice:** Ellis, why four directions;
-Pusey, step 366 (waits for Billy) and what a mass is; Maldacena, the bill beyond six answers; Lincoln, who acts and
+Pusey, what a mass is (step 366 landed); Maldacena, the bill beyond six answers; Lincoln, who acts and
 history; Turok, last on Common_14 (no report since); Finster, the ten words (not merged here).
