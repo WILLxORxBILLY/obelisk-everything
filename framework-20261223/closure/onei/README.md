@@ -83,7 +83,7 @@ Turn it round. Let the world have one odd sum J that is silent to everything. Th
 
 ## 7. What is not shown
 
-- **Why the world should have an i.** It is one bit, and nothing here sets it. Of blind starts that branch about half have it. [Program: run 95, `judge.log`]
+- **Why the world should have an i.** It is one bit, and nothing here sets it. Of the 900 blind starts of run 95, 144, 99 and 152 of each 300 are complete: a third to a half. [Program: `../judge/judge.log`]
 - **That records go with a kept i at every size.** Counted for three places. By run 95 it follows wherever the world is complete and has three cells or more.
 - **More links than one between two places, and rings of places.** `one_i` and `third_place` hold for them. The table is for a row.
 - **Which of the four is time.**
