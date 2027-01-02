@@ -71,7 +71,7 @@
     },
     /* who read whom: the reading table, one commit with its past, and the agreements */
     lanes: () => {
-      const X = D.lanes, R = A.reading, W = 1760, H = 1408, pad = 44, S = [], body = (t, x, y, w, n, size, c) => { const l = A.wrap(t, `400 ${size}px 'Inter Atlas'`, w, n); l.forEach((q, i) => S.push(T(x, y + i * (size + 3), q, size, { c: c || 'ink-2' }))); return y + l.length * (size + 3); };
+      const X = D.lanes, R = A.reading, W = 1760, pad = 44, S = [], body = (t, x, y, w, n, size, c) => { const l = A.wrap(t, `400 ${size}px 'Inter Atlas'`, w, n); l.forEach((q, i) => S.push(T(x, y + i * (size + 3), q, size, { c: c || 'ink-2' }))); return y + l.length * (size + 3); };
       const sub = `${X.lanes.length} lanes and ${A.fmt(X.commits)} commits. Who names whose commit gives an order of reading, and no clock is used. Every lane had other lanes in its past, and each pair of lanes shares a past. So no agreement between them is independent.`;
       S.push(T(pad, 46, 'Who read whom before writing', 30, { w: 660 }), ...A.wrap(sub, "400 15px 'Inter Atlas'", W - 2 * pad, 2).map((t, i) => T(pad, 70 + i * 19, t, 15, { c: 'ink-2' })));
       const t = A.readingTable({ cell: 19.2, font: 11, left: 176, top: 160, col }), rx = pad + t.w + 30, rw = W - pad - rx;
@@ -81,17 +81,19 @@
       let y = body(`Across: the lanes, in the order of the table. Up: hand-overs before a commit. Dark: what lay in its past, ${R.others(p, best)} of ${X.lanes.length - 1} other lanes. Lines: what it holds itself (whole) or names (broken).`, rx, 139, rw, 3, 10.4);
       S.push(`<g data-object="threads" data-threads="${th.counts.threads}" data-beads="${th.counts.beads}" data-past="${th.counts.past}" transform="translate(${f(rx)} ${f(y - 4)})">${th.svg}</g>`);
       y += 372 + 24;
-      const by = new Map(D.claims.nodes.map((n) => [n.id, n])), cutTo = (s) => (s.length > 134 ? s.slice(0, 133) + '\u2026' : s);
+      const by = new Map(D.claims.nodes.map((n) => [n.id, n])), inLines = (s, n) => s.match(new RegExp(`.{1,${n}}$|.{1,${n}}(?<=[ /])`, 'g')); // nothing is cut: a long place goes on in the next line
       S.push(T(rx, y, `${X.agree.length} agreements in the claim graph, ${X.agree.filter((a) => a.verdict === 'none').length || 'none'} independent`, 14, { w: 640 }));
       y = body('For each, the lanes on its two sides, and what the record says.', rx, y + 17, rw, 1, 10.4) + 4;
       for (const a of X.agree) {
         const q = a.tests.find((u) => u.say === a.verdict), [m, n] = q.who === 'b' ? ['b', 'a'] : ['a', 'b'], c = q.chain && q.chain[0];
-        S.push(`<g data-agree="${a.source}>${a.target}">${T(rx, y, A.wrap(`${by.get(a.source).short} ~ ${by.get(a.target).short}`, "560 9.6px 'Inter Atlas'", rw - 4, 1)[0], 9.6, { w: 560 })}${T(rx, y + 11, cutTo(a.verdict === 'same' ? `One lane, ${X.lanes[q.la].id}, agreeing with itself` : `${X.lanes[q['l' + m]].id} had ${X.lanes[q['l' + n]].id} ${q['c' + n]} before it wrote ${q['c' + m]}${c ? `: ${c[0]}${c[3] ? ':' + c[3] + ':' + c[4] : ' ' + c[2]}` : ''}`), 7.6, { m: 1, c: 'ink-2' })}</g>`);
+        const l1 = A.wrap(`${by.get(a.source).short} ~ ${by.get(a.target).short}`, "560 9.6px 'Inter Atlas'", rw - 4), l2 = inLines(a.verdict === 'same' ? `One lane, ${X.lanes[q.la].id}, agreeing with itself` : `${X.lanes[q['l' + m]].id} had ${X.lanes[q['l' + n]].id} ${q['c' + n]} before it wrote ${q['c' + m]}${c ? `: ${c[0]}${c[3] ? ':' + c[3] + ':' + c[4] : ' ' + c[2]}` : ''}`, Math.floor(rw / 4.6));
+        S.push(`<g data-agree="${a.source}>${a.target}">${l1.map((u, i) => T(rx, y + 11 * i, u, 9.6, { w: 560 })).join('')}${l2.map((u, i) => T(rx, y + 11 * l1.length + 9.6 * i, u, 7.6, { m: 1, c: 'ink-2' })).join('')}</g>`);
+        y += 11 * (l1.length - 1) + 9.6 * (l2.length - 1);
         y += 23.6;
       }
-      const ky = 92 + t.h + 26;
+      const ky = 92 + t.h + 26, H = Math.max(1408, Math.ceil(y + 216 + 30 + 12)); // the title block stands below the list
       S.push(T(pad, ky, 'What each mark stands for', 13, { w: 640 }));
-      const V = D.encodings.views.lanes.filter((r) => !/Skin|3D/.test(r.look)), cw = (rx - pad - 30) / 4;
+      const V = D.encodings.views.lanes.filter((r) => !/Skin|3D|Light and shadow/.test(r.look)), cw = (rx - pad - 30) / 4;
       let col_ = 0, yy = ky + 19;
       for (const r of V) { const need = 17 + 13 * Math.min(3, A.wrap(r.fact, "400 9.6px 'Inter Atlas'", cw - 18, 3).length); if (yy + need > H - 20) { col_++; yy = ky + 19; } S.push(T(pad + col_ * cw, yy, r.look, 10.6, { w: 600 })); yy = body(r.fact, pad + col_ * cw, yy + 12.5, cw - 18, 3, 9.6) + 7; }
       const src = D.meta.sources.find((q) => q.file.endsWith('PINNED-COMMITS.tsv'));
@@ -128,7 +130,7 @@
       S.push(T(sx, y1 + 4, 'The shares on the walk through everything', 13.5, { w: 640 }), `<g transform="translate(${f(sx)} ${y1 + 18})">${A.shareCharts(A.shareRuns('levels', 'all'), { w: half, h: 262, col, cols: 2, size: 9.8, gap: 20 })}</g>`);
       S.push(T(sx + half + 40, y1 + 4, N.rule.look.title, 13.5, { w: 640 }), `<g transform="translate(${f(sx + half + 40)} ${y1 + 18})">${A.lookChart({ w: half, h: 232, col, cols: 3, size: 9.8 })}</g>`);
       body('Across: the number of things. Equal steps double the number of its digits. Up: the share of all things that give this answer. Dark line: the equal share.', sx, y1 + 292, half, 2, 9.6);
-      body('Across: the round. ' + N.rule.look.text + ' The heights agree with the log of the framework lane (step 306).', sx + half + 40, y1 + 264, half, 4, 9.6);
+      body('Across: the round. ' + N.rule.look.text + ' 34 of the 36 heights agree with the log of the framework lane (step 306); the page names the other two.', sx + half + 40, y1 + 264, half, 4, 9.6);
       /* key and block */
       const y2 = y1 + 330, H = y2 + 232, src = D.meta.sources.find((q) => q.file.endsWith('AUDIT.md'));
       rule(y2 - 14);

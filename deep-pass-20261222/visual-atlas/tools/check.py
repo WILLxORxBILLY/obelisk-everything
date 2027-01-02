@@ -130,6 +130,10 @@ def data_checks():
         t = read(svg)
         same('claims.svg: claims drawn', len(re.findall(r'data-n="', t)), len(dag['nodes']))
         same('claims.svg: relations drawn', len(re.findall(r'data-e="', t)), len(dag['edges']))
+        words = re.sub(r'\s+', ' ', ' '.join(re.findall(r'<text[^>]*>([^<]*)</text>', t)))
+        whole = lambda s: re.sub(r'\s+', ' ', s).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+        lost = [n['id'] for n in dag['nodes'] if n['id'] not in ('Q', 'Q-join') and whole(n['label']) not in words]
+        ok('claims.svg: the full claim of dag.json stands on every card, word for word', not lost, lost or '%d cards and bars' % (len(dag['nodes']) - 2))
         same('claims.svg: revision triangles', len(re.findall(r'class="rev"', t)), sum(1 for n in read_js('claims.js')['nodes'] if n['changes']))
         ok('claims.svg names the checksum of its source', sha256(os.path.join(AUDIT, 'dag.json')) in re.sub(r'</text>\s*<text[^>]*>', '', t))
         pdf = subprocess.run(['pdftotext', '-layout', svg[:-3] + 'pdf', '-'], capture_output=True, text=True) if shutil.which('pdftotext') else None
@@ -176,7 +180,10 @@ def place_checks(name, L, lay):
         if sorted(M, key=key) != sorted(M, key=lambda i: (round(B[i][1]), B[i][0])):
             wrong.append(box)
     ok('%s layout: in each box, reading order is role, then round, then name' % name, not wrong, wrong or '')
-    ok('%s layout: one claim, one size of card' % name, len({(B[i][2], B[i][3]) for i in cards}) == 1 and len({(B[i][2], B[i][3]) for i in bars}) <= 1)
+    flat = {}                                                  # a height may differ from row to row on the plate only, for the longest text in the row
+    for i in cards:
+        flat.setdefault(round(B[i][1], 2), set()).add(B[i][3])
+    ok('%s layout: one width of card, and one height in each row' % name, len({B[i][2] for i in cards}) == 1 and all(len(v) == 1 for v in flat.values()) and (name == 'print' or len(set().union(*flat.values())) == 1) and len({(B[i][2], B[i][3]) for i in bars}) <= 1)
 
 
 def headline_checks():
@@ -856,6 +863,9 @@ def pictures_check():
         M = jload(p) if os.path.exists(p) else {}
         other = [f for f in want if not os.path.exists(os.path.join(ATLAS, d, f)) or sha256(os.path.join(ATLAS, d, f)) != M.get(f, {}).get('sha256')]
         ok('%s: each file is the one that the render script wrote' % d, not other and set(M) == set(want), ', '.join(other) or '%d files' % len(want))
+        if d == 'plates':                                     # a plate must carry each claim with all of its conditions
+            cut = {f: len(re.findall(r'<text[^>]*>[^<]*(?:\u2026|\.\.\.)[^<]*</text>', read(os.path.join(ATLAS, d, f)))) for f in want if f.endswith('.svg')}
+            ok('plates: no text is cut', not any(cut.values()), cut)
         old = [f for f, (page, s) in want.items() if M.get(f, {}).get('from') != made_from(page, s)]
         ok('%s: none is older than its page or its data' % d, not old, ', '.join(old) or 'all made from the present files')
 

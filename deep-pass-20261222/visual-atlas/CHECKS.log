@@ -1,5 +1,5 @@
 Obelisk visual atlas: checks. Agent-written log of tools/check.py.
-Built from deep pass v113, commit 63f9c0972cc804374ee9bcf7693baddc9cdf9379. Run at 2027-01-01 23:37 UTC (when the check ran; not part of the theory).
+Built from deep pass v114, commit 8047628ad77e13162d8dedb2a375fed8dbb10730. Run at 2027-01-02 00:12 UTC (when the check ran; not part of the theory).
 
 1. Data modules against their sources
   pass the source files still have the checksums the atlas was built from: 6 files
@@ -45,7 +45,7 @@ Built from deep pass v113, commit 63f9c0972cc804374ee9bcf7693baddc9cdf9379. Run 
   pass screen layout: higher means a higher storey, then a higher support level, and nothing else: levels [(0, 0), (0, 1), (0, 2), (0, 3), (1, 1)]
   pass screen layout: the levels shown are the levels of the graph
   pass screen layout: in each box, reading order is role, then round, then name
-  pass screen layout: one claim, one size of card
+  pass screen layout: one width of card, and one height in each row
   pass screen layout: no wire runs through a card
   pass screen layout: no wire ends at a beam or a bar that it only passes behind
   pass print layout: one place per claim: 79
@@ -57,11 +57,12 @@ Built from deep pass v113, commit 63f9c0972cc804374ee9bcf7693baddc9cdf9379. Run 
   pass print layout: higher means a higher storey, then a higher support level, and nothing else: levels [(0, 0), (0, 1), (0, 2), (0, 3), (1, 1)]
   pass print layout: the levels shown are the levels of the graph
   pass print layout: in each box, reading order is role, then round, then name
-  pass print layout: one claim, one size of card
+  pass print layout: one width of card, and one height in each row
   pass print layout: no wire runs through a card
   pass print layout: no wire ends at a beam or a bar that it only passes behind
   pass claims.svg: claims drawn: 79
   pass claims.svg: relations drawn: 75
+  pass claims.svg: the full claim of dag.json stands on every card, word for word: 77 cards and bars
   pass claims.svg: revision triangles: 42
   pass claims.svg names the checksum of its source
   pass claims.pdf holds every claim as real text
@@ -96,7 +97,7 @@ Built from deep pass v113, commit 63f9c0972cc804374ee9bcf7693baddc9cdf9379. Run 
   pass no label of a countermodel, an open question or a supply says that something is forced: the one label with "must" (L-covar) names a supplied demand
 
 4b. The encoding contract (tools/encodings.json): every colour and every mark stands for one fact
-  pass no colour in any style, script, page or plate that is not a role or a pure grey: 20412 colours read in 34 files
+  pass no colour in any style, script, page or plate that is not a role or a pure grey: 20456 colours read in 34 files
   pass colour tokens in the style sheet and in the contract: ['control', 'countermodel', 'derived', 'ink', 'ink-2', 'ink-3', 'line', 'line-2', 'open', 'page', 'price', 'stage-bottom', 'stage-top', 'supplied', 'surface', 'surface-2', 'surface-3']
   pass the key on the pages is the contract, word for word
   pass relation kinds: five different shares of a line, from whole to none: {'rests': 4, 'refines': 3, 'restricts': 2, 'agrees': 1, 'analogy': 0}
@@ -183,7 +184,7 @@ Built from deep pass v113, commit 63f9c0972cc804374ee9bcf7693baddc9cdf9379. Run 
   pass the log itself, looked up again in git: [[0.6154, 0.8471, 0.9767, 0.9995, 1.0, 1.0], [0.6154, 0.6588, 0.6658, 0.9514, 0.9989, 1.0], [0.6154, 0.6588, 0.3854, 0.4294, 0.9048, 0.9979], [0.6154, 0.6588, 0.3854, 0.2722, 0.2168, 0.8186], [0.6154, 0.6588, 0.3854, 0.2722, 0.0802, 0.0617], [0.6154, 0.6588, 0.3854, 0.2722, 0.0802, 0.0125]]
   pass by a rule: no thing is lost, and the last row ends with all things of six rounds: 2280 states
   pass by lot: each run has 30,000 acts, and every pair is counted once: drawn or waiting: three simulated runs
-  pass by lot: twelve of the 1,000 seeds, chosen by the commit of the deep pass, run again with the same counts: [257, 748, 139, 736, 247, 522, 643, 968, 957, 913, 420, 731]
+  pass by lot: twelve of the 1,000 seeds, chosen by the commit of the deep pass, run again with the same counts: [581, 520, 388, 660, 19, 761, 69, 828, 797, 181, 50, 430]
   pass by lot: every run has all its things counted at each mark, and the page holds the counts of the file
   pass by lot: a run is drawn without a role, for a simulation proves nothing
   pass the role of each order is the role of its claim: {'rounds': 'derived', 'single': 'countermodel', 'levels': 'countermodel', 'rule': 'price', 'lot': 'price'}
@@ -197,7 +198,7 @@ Built from deep pass v113, commit 63f9c0972cc804374ee9bcf7693baddc9cdf9379. Run 
   pass shares.svg: bars, exact and at least: [36, 10]
 
 4e. Who read whom
-  pass commits that stand in one order of reading, with no circle: 3111
+  pass commits that stand in one order of reading, with no circle: 3121
   pass pinned commits shown, and the lines of PINNED-COMMITS.tsv: 158
   pass every pinned commit was written by the lane whose branch is pinned, or is the place where that lane starts: 159 pins
   pass ranks shown are the ranks of the tables: highest 130
@@ -209,7 +210,7 @@ Built from deep pass v113, commit 63f9c0972cc804374ee9bcf7693baddc9cdf9379. Run 
   pass no agreement is shown as more independent than its most dependent comparison: {'had': 24, 'same': 1}
   pass each place where a lane names a file, but no commit, was read by hand: 27 places, and 3 left out with a reason
   pass nothing invented: the same view when the rows of both tables are shuffled
-  pass every named commit stands in the file and the line that the table gives, looked up again in git: 6765 places
+  pass every named commit stands in the file and the line that the table gives, looked up again in git: 6779 places
   pass every start and every merge is a parent in git: 149 places
   pass lanes.svg: rows, filled cells, bare lists: [44, 1413, 242]
   pass lanes.svg: agreements listed: 25
@@ -239,22 +240,23 @@ Built from deep pass v113, commit 63f9c0972cc804374ee9bcf7693baddc9cdf9379. Run 
   pass stills: each file is the one that the render script wrote: 8 files
   pass stills: none is older than its page or its data: all made from the present files
   pass plates: each file is the one that the render script wrote: 11 files
+  pass plates: no text is cut: {'claims.svg': 0, 'twins.svg': 0, 'shares.svg': 0, 'lanes.svg': 0, 'algebra.svg': 0}
   pass plates: none is older than its page or its data: all made from the present files
 
 5. Pages, opened from file:// in Chromium with the network off
   pass index.html: no error, no warning, no network request: ready in 0.9 s with software rendering
   pass index.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass results.html: no error, no warning, no network request: ready in 1.9 s with software rendering
+  pass results.html: no error, no warning, no network request: ready in 1.8 s with software rendering
   pass results.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass claims.html: no error, no warning, no network request: ready in 4.9 s with software rendering
+  pass claims.html: no error, no warning, no network request: ready in 4.6 s with software rendering
   pass claims.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass twins.html: no error, no warning, no network request: ready in 7.6 s with software rendering
+  pass twins.html: no error, no warning, no network request: ready in 7.3 s with software rendering
   pass twins.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass shares.html: no error, no warning, no network request: ready in 4.9 s with software rendering
+  pass shares.html: no error, no warning, no network request: ready in 6.3 s with software rendering
   pass shares.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass lanes.html: no error, no warning, no network request: ready in 11.8 s with software rendering
+  pass lanes.html: no error, no warning, no network request: ready in 13.2 s with software rendering
   pass lanes.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass algebra.html: no error, no warning, no network request: ready in 9.3 s with software rendering
+  pass algebra.html: no error, no warning, no network request: ready in 10.7 s with software rendering
   pass algebra.html: nothing wider than the window, every control named: overflow 0, unnamed 0
   pass home: obligations shown: 4
   pass home: records counted: 3150
@@ -268,7 +270,7 @@ Built from deep pass v113, commit 63f9c0972cc804374ee9bcf7693baddc9cdf9379. Run 
   pass results.html, dark: every coloured pixel has the hue of a role (Atlas.$('#theorem-7').scrollIntoView()): 99 coloured pixels, 0 of another hue 
   pass results.html, dark: every coloured pixel has the hue of a role (Atlas.$('#theorem-12').scrollIntoView()): 117 coloured pixels, 0 of another hue 
   pass claims.html, light: every coloured pixel has the hue of a role (as opened): 1284 coloured pixels, 0 of another hue 
-  pass claims.html, light: every coloured pixel has the hue of a role (select('P1-cover')): 6537 coloured pixels, 0 of another hue 
+  pass claims.html, light: every coloured pixel has the hue of a role (select('P1-cover')): 6038 coloured pixels, 0 of another hue 
   pass claims.html, dark: every coloured pixel has the hue of a role (as opened): 11360 coloured pixels, 0 of another hue 
   pass claims.html, dark: every coloured pixel has the hue of a role (select('P1-cover')): 11360 coloured pixels, 0 of another hue 
   pass twins.html, light: every coloured pixel has the hue of a role (select('O1')): 4387 coloured pixels, 0 of another hue 
@@ -346,9 +348,9 @@ Built from deep pass v113, commit 63f9c0972cc804374ee9bcf7693baddc9cdf9379. Run 
   pass lanes, keyboard: Search opens the agreements: 25 agreements, none independent
   pass twins: parts inside each box in 3D: {'O1': [39, 24], 'O2': [14, 170], 'O3': [24, 24], 'O4': [55, 55]}
   pass twins: face on, the two boxes of each pair are equal in every pixel of the face: O1 0 of 334,320 differ, O2 0 of 334,320 differ, O3 0 of 334,320 differ, O4 0 of 334,320 differ
-  pass twins: turned, and from behind, they are not: O1 39,389, O2 42,082, O3 36,487, O4 75,864
+  pass twins: turned, and from behind, they are not: O1 49,225, O2 51,902, O3 45,587, O4 81,854
   pass twins: a reading makes the faces differ, and a rule rules out the worlds that the text names: 12 additions
-  pass twins: drawing budget: 30 draw calls, 94542 triangles
+  pass twins: drawing budget: 36 draw calls, 96142 triangles
   pass twins, keyboard: Enter on a tab opens the pair: 12 first, then 34. 
   pass twins, keyboard: F shows the boxes face on: Face on
   pass twins, keyboard: A number key opens a pair: The shares even out. 
@@ -368,7 +370,7 @@ Built from deep pass v113, commit 63f9c0972cc804374ee9bcf7693baddc9cdf9379. Run 
   pass shares, keyboard: A number key opens an order: At completed levels the shares tend to equal. In between they can go anywhere. 
   pass shares, keyboard: An arrow key moves the slider: about 1.19 × 10⁴¹⁸, level 10
   pass results: statements and definitions on the page, in order: ['definition-1', 'definition-2', 'definition-3', 'definition-4', 'definition-5', 'definition-6', 'theorem-1', 'theorem-2', 'theorem-3', 'theorem-4', 'lemma-1', 'lemma-2', 'lemma-3', 'theorem-5', 'theorem-6', 'theorem-7', 'proposition-8', 'proposition-9', 'proposition-10', 'proposition-11', 'theorem-12', 'proposition-13']
-  pass results: every formula is set, and no raw markup is left: 615 formulas
+  pass results: every formula is set, and no raw markup is left: 636 formulas
   pass results: no dead link, and every record opens
   pass results: statements that say "Review by a human expert: None yet": 16
   pass results: Lean theorems named in the margins: 26
@@ -458,4 +460,4 @@ Built from deep pass v113, commit 63f9c0972cc804374ee9bcf7693baddc9cdf9379. Run 
   caught a claim vanishes from the print plate: FAIL claims.svg: claims drawn: page or data has 78, source has 79
   pass every planted fault is caught: PASS self-test: 50 planted faults, 50 caught
 
-PASS 372 checks, 0 failed
+PASS 374 checks, 0 failed

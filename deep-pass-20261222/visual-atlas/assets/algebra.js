@@ -213,7 +213,7 @@
     const word = (w) => h('button', { class: 'word', 'aria-pressed': String(S.act === w), title: 'Contacts you press go to this word', onclick: () => { S.act = w; draw(); } }, h('b', {}, w), h('span', { class: 'ln', html: `<svg width="34" height="8" viewBox="0 0 34 8" aria-hidden="true"><path d="M1 4H33" stroke="var(--ink-2)" stroke-width="4"${w === 'B' ? ' stroke-dasharray="5 3.3"' : ''}/></svg>` }), S[w].length ? S[w].map((k) => h('span', { class: 'tk' }, name(k))) : h('span', { class: 'none' }, 'nothing: stay at the start'));
     const PRE = [['12\u00b734 and 34\u00b712', [0, 5], [5, 0]], ['12\u00b723\u00b712 and 23\u00b712\u00b723', [0, 3, 0], [3, 0, 3]], ['Three times 12\u00b723, and nothing', [0, 3, 0, 3, 0, 3], []], ['Control: 12\u00b712, and nothing', [0, 0], []]];
     const same = (p, r) => p.length === r.length && p.every((v, i) => v === r[i]);
-    const gaugeText = () => { const n = crossing().size; return `Crossed contacts: ${n} of 36. Faces with an odd number of them: ${oddFaces()} of 14.${n === 7 ? ' Seven is the least possible.' : ''}`; };
+    const gaugeText = () => { const n = crossing().size; return `Crossed contacts: ${n} of 36. Faces with an odd number of them: ${oddFaces()} of 14.${n === 7 ? ' For these lift signs, seven is the least possible.' : ''}`; };
     function draw() {
       const push = (k) => { if (S[S.act].length < LEN) { S[S.act] = [...S[S.act], k]; draw(); } };
       const [a, b, x, y] = ends(), one = E.vert[x] === E.vert[y] && E.shell[x] === E.shell[y], rel = x === y ? 1 : E.twin[x] === y ? -1 : 0, talk = S.A.length + S.B.length > 0, F = !S.all && one ? between(a, b) : [];

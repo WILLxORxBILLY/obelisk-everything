@@ -63,7 +63,7 @@ A finite set $M\subset V\setminus\{0\}$ with at least three elements is a *close
 $$Q(x)_w=\sum_{u\in M,\ \omega(u,w)=1}x_u\,x_{u+w}.$$
 If $x$ counts the present things by meaning, then $Q(x)_w$ counts the ordered pairs of present things that make the meaning $w$. A start *generates* $M$ if the meanings of $\mathcal T$ are exactly $M$.
 
-**Examples.** All nonzero vectors of $V$. The pairs out of $n\ge3$ points, other when they share one point: here $u+v$ is the third side of the triangle. Closed families that span $V$ are classified [MCL69].
+**Examples.** All nonzero vectors of $V$. The pairs out of $n\ge3$ points, other when they share one point. They lie in the space of the even subsets of an odd number of points, with $\omega(a,b)=|a\cap b|$ modulo 2, and $u+v$ is the third side of the triangle. Closed families that span $V$ are classified [MCL69].
 
 ### Definition 6 (determined, forced, countermodel)
 
@@ -211,8 +211,8 @@ Together $x_{e+z}=K^2x_{e+z}$, and $K=1$.
 
 **Proof.** (a) Let $z,z'\in M$ be other, and let $A$ be the set of all members that are other to both. It contains $d=z+z'$. Suppose that no two members of $A$ are other.
 *Each $a\in A$ is a twin of $d$.* Let $x\in M$. If $x$ is other to both $z,z'$, then $\omega(x,a)=0=\omega(x,d)$. If $x$ is other to $z$ only, then $x+z\in A$, so $\omega(x,a)=\omega(z,a)=1=\omega(x,d)$; in the same way for $z'$. If $x$ is silent to both, then $\omega(x,d)=0$; and if $x$ were other to $a$, then $x+a$ would be a member of $A$ that is other to $a$.
-*So $A=\{d\}$.* Let $u\in M$ be other to $z$ and $u\ne d$. Then $u$ is silent to $z'$, so $u+z\in A$, and $u=z'$. In the same way $z$ and $d$ are the only neighbours of $z'$, and $z$ and $z'$ are the only neighbours of $d$. The graph is connected, so $M=\{z,z',d\}$, against the assumption.
-(b) The sum of two other members depends, up to twins, on their classes only. So the classes form a closed family $M'$ without twins, and $M$ is mixing if and only if $M'$ is. By (a) this fails only if $M'$ has three members, and then it does fail.
+*So $A=\{d\}$.* Let $u\in M$ be other to $z$ and $u\ne d$. Then $u$ is silent to $z'$, so $u+z\in A$, and $u=z'$. In the same way $z$ and $d$ are the only neighbours of $z'$. A neighbour of $d=z+z'$ is other to exactly one of $z,z'$, so by the above it is $z'$ or $z$. The graph is connected, so $M=\{z,z',d\}$, against the assumption.
+(b) Let $W$ be the span of $M$, and $R$ the set of the vectors of $W$ that are silent to all of $M$. Two members are twins exactly when their sum is in $R$. No member is in $R$, for the graph is connected. So the images of $M$ in $W/R$ form a closed family $M'$ without twins, with one member for each class. Members that are pairwise other lie in different classes. So $M$ is mixing if and only if $M'$ is. By (a) this fails only if $M'$ has three members, and then it does fail.
 
 **Examples.** All nonzero vectors of $V$ are mixing for $2m\ge4$, for the form is nondegenerate, so there are no twins. The pairs out of $n\ge5$ points are mixing. The six pairs of four points are not: each pair and the opposite pair are twins. Three meanings are not.
 
@@ -220,7 +220,9 @@ Together $x_{e+z}=K^2x_{e+z}$, and $K=1$.
 
 ### Theorem 5 (in rounds the shares become equal, exactly for mixing families)
 
-Let the start, with counts $b$, generate a closed family $M$. In each round let every ready pair act. Then the counts after round $t$ are $x_0=b$, $x_{t+1}=b+Q(x_t)$. If $M$ is mixing, the shares converge to $\mathbf u$ from every start that generates $M$. If $M$ is not mixing, then for some start that generates $M$ the shares do not converge.
+Let the start, with counts $b$, generate a closed family $M$. In each round let every ready pair act, in any order. Then the counts after round $t$ are $x_0=b$, $x_{t+1}=b+Q(x_t)$. If $M$ is mixing, the shares after round $t$ converge to $\mathbf u$ for $t\to\infty$, from every start that generates $M$. If $M$ is not mixing, then for some start that generates $M$ the shares after round $t$ do not converge.
+
+**Only after complete rounds.** Inside a round the order is free, and it can move the shares far. If one meaning is always made first, its share comes near to 1 in every late round, and at the end of the round it is back near $1/|M|$. Theorem 7 says more.
 
 **Proof.** After round $t+1$ exactly the pairs of things that were present after round $t$ have acted. That is the recursion. After finitely many rounds every meaning is present, and from then on $\min x_{t+1}\ge2(\min x_t)^2$, and the counts grow faster than any exponential. So $\delta_t=\max_wb_w/Q(x_t)_w$ has a finite sum. By Lemma 1
 $$K(x_{t+1})\le(1+\delta_t)\,K(x_t).\tag{1}$$
@@ -259,7 +261,7 @@ Let the start generate a mixing family $M$. Complete all things of depth $d$ bef
 
 ### Theorem 7 (a rule that looks back a fixed number of steps fails)
 
-Let the start generate a mixing family $M$, and do rounds. The *shape* of a thing is its tree without the names of the start things. The shape *cut after $k$ steps* is the top of that tree, $k$ steps down from the root, with the depth of each removed part written at its cut. Within each round let a rule rank the cut shapes. The acts with one cut shape form a group, one group acts after the other, and inside a group the order is free. Then for every probability vector $\pi$ some order that the rule allows has $\pi$ as a limit point of the shares. So for $\pi\ne\mathbf u$ the shares do not converge.
+Let the start generate a mixing family $M$, and do rounds. The *shape* of a thing is its tree without the names of the start things and without the order of the two makers. The shape *cut after $k$ steps* is the top of that tree, $k$ steps down from the root, with the depth of each removed part written at its cut. Within each round let a rule rank the cut shapes. The acts with one cut shape form a group, one group acts after the other, and inside a group the order is free. Then for every probability vector $\pi$ some order that the rule allows has $\pi$ as a limit point of the shares. So for $\pi\ne\mathbf u$ the shares do not converge.
 
 **Proof.** Let $F_{d,0}$ be the set of things of depth exactly $d$, and let $F_{d,k}$ be the set of all $[s,t]$ with $s,t\in F_{d-1,k-1}$. All elements of $F_{d,k}$ have the same cut shape: the full binary tree of height $k$, with depth $d-k$ at each cut. So they lie in one group. By Theorem 5, and because $s_{d-1}=o(s_d)$, the set $F_{d,0}$ contains all but a vanishing part of the things of each meaning. If this holds for $F_{d-1,k-1}$, then it holds for $F_{d,k}$, because $Q$ is monotone and homogeneous. So in round $d$ one group $G$ contains all but $o(s_d)$ of the acts. When $G$ begins there are $o(s_d)$ things. The group offers $(1+o(1))s_d/|M|$ acts for each meaning. Let the acts of $G$ come first in the proportions $\pi$, until one meaning is used up. This is after at least $(1+o(1))s_d/|M|$ acts. At that moment the shares are within $o(1)$ of $\pi$. This happens in every late round.
 
@@ -346,16 +348,16 @@ Theorems 1 to 4 use three different settings. The next statement puts the four q
 
 **Added first.** Definition 4, a signed value for each start thing, and *answers*.
 
-**Models.** Fix a start $S$ that generates a mixing family, and for each start thing a value $\lambda(s)=\pm g_{\mu(s)}$ in the algebra of Proposition 8. Put $\lambda([s,t])=\lambda(s)\lambda(t)$. A model is a run together with a sequence of answers. Each answer is given by a thing that is present.
+**Models.** Choose $n\ge1$. Fix a start $S$ that generates a mixing family, and for each start thing a value $\lambda(s)=\pm g_{\mu(s)}$ in the algebra of Proposition 8. Put $\lambda([s,t])=\lambda(s)\lambda(t)$. A model is a run of at least $n$ acts together with a finite list of at least one answer. Each answer is given by a thing that is present.
 
-**Observed.** Choose $n$. Observed is what the comparison can tell about the first $n$ acts: the meanings of the things, in the order in which they are made. Observed are also the meaning of each answer, and, for O4, that the run is fair.
+**Observed.** Observed is what the comparison can tell about the first $n$ acts: the meanings of the things, in the order in which they are made. Observed are also the meaning of each answer, and, for O4, that the run is fair.
 
-**Fact.** (O1) After $n$ acts there is another one. (O2) The first and the last answer come from the same thing. (O3) The signed value of the $n$-th thing that is made. (O4) The limit of the shares.
+**Fact.** (O1) After $n$ acts there is another one. (O2) The first and the last answer come from the same thing. (O3) The signed value of the $n$-th thing that is made. (O4) The limit of the shares. This is asked only of runs whose shares converge.
 
-**Statement.** (a) None of the four facts is determined. (b) Add one observation, *the past*: for each thing its tree, with the start things named. And add one rule, *rounds*: in each round every ready pair acts, and another round always follows. The two together determine all four facts. (c) Neither of them alone does.
+**Statement.** (a) None of the four facts is determined. (b) Add one observation, *the past*: the tree, with the start things named, of each of the first $n$ things that are made and of each thing that answers. And add one rule, *rounds*: in each round every ready pair acts, and another round always follows. The two together determine all four facts. (c) Neither of them alone does.
 
-**Proof.** (a) O1 is Theorem 1. For O2, let $s,t$ be other. Then $[[s,t],t]$ has the meaning $\mu(s)+\mu(t)+\mu(t)=\mu(s)$, and it is not $s$. In one model $s$ gives both answers. In the other $s$ gives the first, and $[[s,t],t]$ the last. For O3, $[s,t]$ and $[t,s]$ have the same meaning and opposite values, because $s,t$ are other. One model makes the one first, the other model the other. O4 is Theorem 4: two fair runs can agree on the first $n$ acts and have different limits.
-(b) Two answers come from the same thing exactly when their trees are equal. The signed value is computed from the tree. Under the rule a next act always follows, and the shares converge to $\mathbf u$ by Theorem 5.
+**Proof.** (a) O1 is Theorem 1. For O2, let $s,t$ be other. Then $[[s,t],t]$ has the meaning $\mu(s)+\mu(t)+\mu(t)=\mu(s)$, and it is not $s$. In one model $s$ gives both answers. In the other $s$ gives the first, and $[[s,t],t]$ the last. For O3, take a run in rounds whose $n$-th act makes $[p,q]$. Then $[q,p]$ is made in the same round. Exchange the two. They have the same meaning, so the meanings keep their places. They have opposite values, because $p,q$ are other. So the $n$-th value changes its sign. O4 is Theorem 4: two fair runs can agree on the first $n$ acts and have different limits.
+(b) Two answers come from the same thing exactly when their trees are equal. The signed value is computed from the tree. Under the rule a next act always follows. After complete rounds the shares tend to $\mathbf u$ by Theorem 5. So if the shares converge, $\mathbf u$ is their limit.
 (c) With the past alone O1 and O4 stay open: the models of Theorems 1 and 4 agree on the trees of the first $n$ acts. With the rounds alone O2 and O3 stay open: all things named in (a) are made in rounds, and inside a round the order is free.
 
 **What it does not say.** It does not answer the open question of the audit (section 7). There a source must be told without reading its whole past, a sign must be read by a control that can be carried out, and the supplies must be the least ones. Here the past and the signed values are supplied, and we do not show that they are least.
@@ -376,9 +378,18 @@ Theorems 1 to 4 use three different settings. The next statement puts the four q
 ## 8. Tests, formal proofs, limits and disclosure
 
 - **Tests.** Every statement has a test in `tools/results.py`. It uses exact integers, and it is not part of the proof. The test covers the cases that its line names, and no others.
-- **Formal proofs.** The folder `lean/` holds proofs in Lean 4.15.0 with Mathlib v4.15.0, without gaps and with the three standard axioms only. Not in Lean: Theorems 4, 6 and 7, Proposition 9, and of Theorem 5 the rate and the converse for families other than three meanings. Where Lean needs the centre of the algebra, it is a hypothesis. A reader must still check that each formal statement says what the words say.
+- **Formal proofs.** The folder `lean/` holds proofs in Lean 4.15.0 with Mathlib v4.15.0, without gaps and with the three standard axioms only. Not in Lean: Theorems 4, 6 and 7, Proposition 9, part (b) of Lemma 3, the testable rules of Theorem 1, most of Proposition 13, and of Theorem 5 the rate and the converse for families other than three meanings. For Theorem 5, Lean proves the statement about the recursion, and not that the recursion counts the things. Where Lean needs the centre of the algebra or the independence of four products, it is a hypothesis. The results page gives the limits for each statement. A reader must still check that each formal statement says what the words say.
 - **Written by AI agents.** The proofs, the programs, the pictures and the texts are agent-written. The owner of the project set the questions and the rules of display.
 - **No human expert has reviewed this page.** Tests, formal proofs and AI referees do not replace a referee.
 - **The lanes are not independent.** Every two lanes of the collection share a past ([who read whom](lanes.html)). So their agreement is not evidence of independence.
 - **Prior work.** We checked that each cited work exists. Two works that a referee named are not in the index that we used, and we say so where we name them. We searched for earlier forms of Theorems 4 to 7 in OpenAlex with about 20 keyword queries on 1 January 2027, and found none. That is not proof that there is none.
 - **No claim about physics.** The signed acts are elements of a Clifford algebra. That an actual device realises them is not shown anywhere here.
+
+## 9. Corrections
+
+The first edition of this page (atlas 10, 1 January 2027) had two false statements. A second AI referee found them.
+
+- **Proposition 13 (b), O4.** It said that in rounds the shares converge. That is true after complete rounds only. Inside a round the order is free, and one meaning that goes first can come near to all things. So the shares need not converge act by act. Now O4 is asked only of runs whose shares converge, and Theorem 5 says *after round $t$*.
+- **Theorem 7, the word *shape*.** A shape must leave out the order of the two makers. With the trees of Definition 4 as they stand, the rule would see that order, and the numbers below the theorem would be others.
+
+Five proofs had small gaps, and the limits of six Lean proofs were not all named. They are filled and named now. The list is in `REVIEW.md`, part F.

@@ -13,13 +13,13 @@ CLAIM = {'theorem-1': 'O1-happen', 'theorem-2': 'EV-continuity', 'theorem-3': 'P
 LEAN = {
     'theorem-1': (['every_run_can_go_on'], 'The stopped run is the run itself.'),
     'theorem-2': (['same_values_other_bearers'], 'The three calls. Not the paragraph on all words.'),
-    'theorem-3': (['disjoint_contacts', 'opposite_act_alike', 'one_bit_open'], 'That only real numbers commute with all marks is a hypothesis.'),
+    'theorem-3': (['disjoint_contacts', 'opposite_act_alike', 'one_bit_open'], 'That only real numbers commute with all marks is a hypothesis. So is the product of a contact and its reverse. Not that -1 is in the group.'),
     'lemma-1': (['lemma_one'], ''), 'lemma-2': (['lemma_two'], ''), 'lemma-3': (['told_apart_mixing', 'nonzero_mixing'], 'Part (a), and all nonzero vectors. Not part (b).'),
-    'theorem-5': (['rounds_become_equal', 'told_apart_become_equal', 'nonzero_become_equal', 'three_meanings_swing'], 'The convergence in full, and the swing for three meanings. Not the converse for other families, and not the rate.'),
-    'proposition-8': (['scalar_exchange', 'alike_iff_scalar'], 'That only real numbers commute with everything is a hypothesis.'),
+    'theorem-5': (['rounds_become_equal', 'told_apart_become_equal', 'nonzero_become_equal', 'three_meanings_swing'], 'The convergence of the recursion, and the swing for three meanings. Not that the recursion counts the things, not the converse for other families, and not the rate.'),
+    'proposition-8': (['scalar_exchange', 'alike_iff_scalar'], 'That only real numbers commute with everything is a hypothesis. So are the independence of the four products, and that both contacts have square 1.'),
     'proposition-10': (['third_square', 'one_or_three'], 'The squares. Not the names of the groups.'), 'proposition-11': (['half_twist'], ''),
-    'theorem-12': (['start_must_fit', 'order_exists', 'at_most_two', 'reverse_lawful', 'same_product', 'ring_sign'], ''),
-    'proposition-13': (['same_meaning', 'opposite_values'], 'The two models for O2 and for O3.')}
+    'theorem-12': (['start_must_fit', 'order_exists', 'at_most_two', 'reverse_lawful', 'same_product', 'ring_sign'], 'Two orders count as the same when all neighbours stand alike. Not that this means exchanges of commuting residents.'),
+    'proposition-13': (['same_meaning', 'opposite_values'], 'Two facts about things only. No runs, no observation, and not (b) or (c).')}
 n_ = lambda v: format(v, ',')
 bits = lambda v: bin(v).count('1')
 
@@ -290,6 +290,15 @@ def theorem_5():
             assert total(x) == y and len({sum(kind[a] == c for a in M) for c in C}) == 1
             assert t < 2 or (F(y[0], y[1]) > F(19, 10) * y0[2] if t % 2 == 0 else F(y[0], y[1]) < F(10, 19) / y0[2])
         swings += 1
+    M, w = symplectic(2)                                               # inside a round the order is free: one meaning first, from the start with five things
+    N, b = near(M, w), {v: int(v in (1, 2, 4, 8, 5)) for v in M}
+    x, peak = b, []
+    for t in range(1, 7):
+        y = {v: b[v] + q for v, q in Q(x, N).items()}
+        peak.append(max(F(y[v], sum(x.values()) + y[v] - x[v]) for v in M))
+        x = y
+    back = max(x.values()) / min(x.values())
+    assert peak[2] > F(8, 10) and peak[3] > F(99, 100) and 1 - peak[4] < F(1, 10 ** 5) and max(x.values()) < 2 * min(x.values())
     R = sh.many_starts()
     last = sorted(sh.uneven(p[-1]) for _, p in R)
     M, w = symplectic(2)
@@ -299,7 +308,7 @@ def theorem_5():
             k0, k1 = (max(F(c[u], c[v]) for u in M for v in M if w(u, v)) for c in (a, b))
             assert k1 < k0 or k0 - 1 < F(1, 10 ** 9)
     ratio = [sh.uneven(p[-1]) / sh.uneven(p[-2]) for _, p in R]
-    return '64 starts with 15 meanings, twelve rounds each, exact: from round six on the largest ratio falls in every two rounds; the median start is then within %.1g of equal, the slowest within %.1g; the last round divides the distance by %.1f in the median; the identity for the matrix with 3, 15 and 63 meanings; the swing from (6, 1, 1) for ten rounds, and from one start in each of %d other families that are not mixing' % (last[32], last[-1], 1 / sorted(ratio)[32], swings)
+    return '64 starts with 15 meanings, twelve rounds each, exact: from round six on the largest ratio falls in every two rounds; the median start is then within %.1g of equal, the slowest within %.1g; the last round divides the distance by %.1f in the median; inside rounds three, four and five one meaning that goes first reaches %.0f %%, %.1f %% and %.4f %% of all things, but after round six the largest share is only %.2f times the least; the identity for the matrix with 3, 15 and 63 meanings; the swing from (6, 1, 1) for ten rounds, and from one start in each of %d other families that are not mixing' % (last[32], last[-1], 1 / sorted(ratio)[32], *(100 * float(p) for p in peak[2:5]), back, swings)
 
 
 def theorem_6():
@@ -446,7 +455,9 @@ def proposition_13():
         things += [((s[0], t[0]), s[1] ^ t[1], A.mul(s[2], t[2])) for s in things for t in things if w(s[1], t[1]) and (s[0], t[0]) not in made]
     by = {t[0]: t for t in things}
     assert len(by) == len(things) == 85
+    deep = lambda t: 1 + max(map(deep, t)) if isinstance(t, tuple) else 0
     opposite = [(t, by[t[0][::-1]]) for t in things if isinstance(t[0], tuple)]
+    assert all(deep(a[0]) == deep(b[0]) for a, b in opposite)          # both are made in the same round
     assert all(a[1] == b[1] and a[2] == neg(b[2]) for a, b in opposite)
     back = [t for t in things if isinstance(t[0], tuple) and isinstance(t[0][0], tuple) and t[0][0][1] == t[0][1]]
     assert back and all(t[1] == by[t[0][0][0]][1] and t[0] != t[0][0][0] for t in back)
@@ -454,7 +465,7 @@ def proposition_13():
     for t in things:
         signs.setdefault(t[1], set()).add(t[2])
     assert all(len(v) <= 2 for v in signs.values()) and any(len(v) == 2 for v in signs.values())
-    return 'all 85 things of two rounds from five start things, with their signed values: %d pairs [s,t], [t,s] with one meaning and opposite values, and %d things [[s,t],t] with the meaning of s' % (len(opposite) // 2, len(back))
+    return 'all 85 things of two rounds from five start things, with their signed values: %d pairs [s,t], [t,s] with one meaning and opposite values, each pair made in one round, and %d things [[s,t],t] with the meaning of s' % (len(opposite) // 2, len(back))
 
 
 TESTS = dict(definition_2=definition_2, theorem_1=theorem_1, theorem_2=theorem_2, theorem_3=theorem_3, theorem_4=theorem_4, lemma_1=lemma_1, lemma_2=lemma_2, lemma_3=lemma_3, theorem_5=theorem_5, theorem_6=theorem_6, theorem_7=theorem_7, proposition_8=proposition_8, proposition_9=proposition_9, proposition_10=proposition_10, proposition_11=proposition_11, theorem_12=theorem_12, proposition_13=proposition_13)

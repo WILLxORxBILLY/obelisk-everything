@@ -224,8 +224,37 @@ def route(L, edges, seed=3):
     return sol
 
 
-def geometry(L, edges, sol, card=(214, 64), beam=58, bar=34, margin=124, gutter=26, channel=24, step=7.5, seed=5, patience=400):
-    """tracks inside channels and gutters, then real coordinates. Returns node boxes and edge polylines (y down)."""
+_ADV = {}
+
+
+def width(text, size):
+    """how wide a text is, by the letter widths of the atlas font. Three parts in a hundred more than the semibold letters need, so that no line is longer than this"""
+    if not _ADV:
+        t = read(os.path.join(ATLAS, 'assets', 'font-msdf.js'))
+        m = json.loads(t[t.index('ATLAS.msdf=') + 11:].rstrip().rstrip(';'))
+        _ADV.update({int(k): v[6] / m['size'] for k, v in m['chars'].items()})
+    return 1.03 * size * sum(_ADV.get(ord(c), .62) for c in text)
+
+
+def lines_needed(text, size, room):
+    n, line = 1, ''
+    for w in text.split():
+        t = (line + ' ' + w).strip()
+        if line and width(t, size) > room:
+            n, line = n + 1, w
+        else:
+            line = t
+    return n
+
+
+def needs(nodes, cw):
+    """the height of each printed card, so that its short label and the full claim of dag.json both stand on it, uncut, with a line below for the record and its round. The same sizes as in assets/claims2d.js"""
+    return {n['id']: 20 + 15.5 * lines_needed(n['short'], 13, cw - 58 - (12 if n['changes'] else 0)) + 2 + 12.2 * lines_needed(n['label'], 10.4, cw - 58) + 16 for n in nodes}
+
+
+def geometry(L, edges, sol, card=(214, 64), need=None, beam=58, bar=34, margin=124, gutter=26, channel=24, step=7.5, seed=5, patience=400):
+    """tracks inside channels and gutters, then real coordinates. Returns node boxes and edge polylines (y down). With 'need', a row of cards is as high as
+    the longest text in it. That height carries no fact"""
     C, R = L['C'], L['R']
     # split every path into straight runs: ('h', channel, x0, x1) and ('v', xpos, h0, h1) in lattice units
     runs = {}
@@ -288,7 +317,7 @@ def geometry(L, edges, sol, card=(214, 64), beam=58, bar=34, margin=124, gutter=
         ys[h] = y + w / 2
         y += w
         if h < len(R):
-            hh = {'beam': beam, 'bar': bar}.get(R[h][0], chh)
+            hh = {'beam': beam, 'bar': bar}.get(R[h][0]) or max([chh] + [need[i] for i, (r, _) in L['pos'].items() if need and r == h])
             rowy[h] = (y, y + hh)
             y += hh
     H = y
@@ -447,7 +476,7 @@ def geometry(L, edges, sol, card=(214, 64), beam=58, bar=34, margin=124, gutter=
     P = build(track)
     boxes = {}
     for i, (r, c) in L['pos'].items():
-        boxes[i] = [round(xs[2 * c + 1] - cw / 2, 2), round(rowy[r][0], 2), cw, chh]
+        boxes[i] = [round(xs[2 * c + 1] - cw / 2, 2), round(rowy[r][0], 2), cw, round(rowy[r][1] - rowy[r][0], 2)]
     gx = gutter / 2
     for b_, r in L['beamrow'].items():
         boxes[b_] = [round(margin + gx, 2), round(rowy[r][0], 2), round(W - margin - 2 * gx, 2), round(rowy[r][1] - rowy[r][0], 2)]
@@ -466,10 +495,10 @@ def final(job):
 
 
 def trial(job):
-    nodes, edges, cols, ratio, firm = job
+    nodes, edges, cols, ratio, firm, kw = job
     L = place(nodes, edges, cols)
     sol = route(L, edges)
-    g = geometry(L, edges, sol, seed=1, patience=30)
+    g = geometry(L, edges, sol, seed=1, patience=30, **kw)
     length = sum(abs(a[0] - b[0]) + abs(a[1] - b[1]) for p in g['paths'] for a, b in zip(p, p[1:]))
     empty = sum(1 for r in L['R'] if r[0] == 'cards') * L['C'] - len(L['pos'])
     return g['crossings'] + .25 * sum(len(p) - 2 for p in g['paths']) + length / 900 + .5 * empty + firm * abs(math.log(g['w'] / g['h'] / ratio)), tuple(cols.values()), g['crossings'], (g['w'], g['h']), L, sol
@@ -480,17 +509,17 @@ def main():
     import hashlib
     cl = read_js('claims.js')
     nodes, edges = cl['nodes'], cl['edges']
-    key = hashlib.sha256(json.dumps([[(n['id'], n['obligation'], n['status'], n['round'], n['short']) for n in nodes], [(e['source'], e['target'], e['kind']) for e in edges], PLANE, read(os.path.abspath(__file__))]).encode()).hexdigest()
+    key = hashlib.sha256(json.dumps([[(n['id'], n['obligation'], n['status'], n['round'], n['short'], n['label'], bool(n['changes'])) for n in nodes], [(e['source'], e['target'], e['kind']) for e in edges], PLANE, read(os.path.abspath(__file__))]).encode()).hexdigest()
     try:
         if read_js('claims-layout.js').get('key') == key and '--force' not in sys.argv:
             print('layout: the graph and this script are unchanged, so the layout is kept')
             return
     except (OSError, ValueError):
         pass
-    big = dict(card=(250, 104), beam=74, bar=50, margin=150, gutter=28, channel=28, step=8)
+    big = dict(card=(250, 104), need=needs(nodes, 250), beam=74, bar=50, margin=150, gutter=28, channel=28, step=8)
     sheets = {'screen': (1.2, 120, {}), 'print': (1.6, 30, big)}     # half a window, where the shape decides how large the words are; and a wide page
     with Pool(min(4, os.cpu_count() or 1)) as pool:
-        jobs = [(k, (nodes, edges, c, r, f)) for k, (r, f, _) in sheets.items() for c in grids(nodes, edges, r, f)]
+        jobs = [(k, (nodes, edges, c, r, f, dict(card=kw['card'], need=kw['need']) if kw else {})) for k, (r, f, kw) in sheets.items() for c in grids(nodes, edges, r, f)]
         res = pool.map(trial, [j for _, j in jobs], chunksize=1)
         pick = {k: min((t for (q, _), t in zip(jobs, res) if q == k), key=lambda t: t[:2]) for k in sheets}
         fin = [(k, (pick[k][4], edges, pick[k][5], s, dict(patience=260, **kw))) for k, (_, _, kw) in sheets.items() for s in range(1, 9)]

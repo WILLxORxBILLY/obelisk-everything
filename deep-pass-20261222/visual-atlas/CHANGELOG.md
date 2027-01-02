@@ -2,6 +2,12 @@
 
 Agent-written. Newest first.
 
+## 11. Two false statements corrected, and whole claims on the plates
+- **Corrected:** Proposition 13 (b) said that in rounds the shares converge. That holds after complete rounds only: inside a round one meaning that goes first reaches 99 % of all things. And Theorem 7 defined *shape* wrongly. A second AI referee found both. RESULTS.md lists them under *Corrections*, and REVIEW.md, part F, has all seven points.
+- The limits of six Lean proofs are now named next to them.
+- The claims plate prints every claim with all of its conditions. Before, 13 were cut. No text on any plate is cut now, and a check guards it.
+- Takes in deep pass v114. The claim graph did not change in it. The new candidates of 1 January come next.
+
 ## 10. Results for specialists, formal proofs, and five referees
 - `RESULTS.md`, `results.html` and a PDF: 22 numbered definitions and statements in standard mathematics, with complete proofs, references, and a test for each. The page says what each question adds to the primitives before it can be asked.
 - A sharper central theorem: when every ready pair acts in rounds, the shares become equal from every start exactly for the *mixing* families. Every connected family that the comparison tells apart, with more than three meanings, is mixing.

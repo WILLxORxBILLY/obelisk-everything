@@ -110,14 +110,14 @@
       if (bar) {
         const fs = print ? 14 : 12.6, t = n.short, l = width(t, `640 ${fs}px ${font}`);
         c += txt(tx, y + hh / 2 + fs * 0.35, t, fs, { w: 640 });
-        if (print) { const a = tx + l + 16, k = A.wrap(n.label, `400 10.8px ${font}`, x + w - a - 150, 3); k.forEach((q, i) => (c += txt(a, y + hh / 2 + 3.8 + (i - (k.length - 1) / 2) * 12.6, q, 10.8, { c: 'ink-2' }))); }
+        if (print) { const a = tx + l + 16, k = A.wrap(n.label, `400 10.8px ${font}`, x + w - a - 150); k.forEach((q, i) => (c += txt(a, y + hh / 2 + 3.8 + (i - (k.length - 1) / 2) * 12.6, q, 10.8, { c: 'ink-2' }))); }
         c += txt(x + w - 28, y + hh / 2 + 3.7, (print ? n.id + '  ' : '') + tag.replace(' round', print ? '' : ' round'), print ? 9.6 : 10.4, { c: 'ink-3', a: 'end' });
       } else if (print) {
-        const fs = 13, ti = A.wrap(n.short || n.label, `640 ${fs}px ${font}`, tw - (n.changes ? 12 : 0), 2);
+        const fs = 13, ti = A.wrap(n.short || n.label, `640 ${fs}px ${font}`, tw - (n.changes ? 12 : 0)); /* nothing is cut: tools/layout_claims.py makes each row as high as its longest text needs */
         ti.forEach((t, i) => (c += txt(tx, y + 20 + i * 15.5, t, fs, { w: 640 })));
-        const y2 = y + 20 + ti.length * 15.5 + 1, room = Math.floor((y + hh - 7 - y2) / 12.2) + 1; // the title keeps clear of the revision triangle
-        A.wrap(n.label, `400 10.4px ${font}`, tw, room).forEach((t, i) => (c += txt(tx, y2 + 1 + i * 12.2, t, 10.4, { c: 'ink-2' }))); // the label of dag.json, word for word
-        c += txt(x + 25, y + hh - 9, tag.replace(' round', ''), 9, { c: 'ink-3', a: 'middle' }) + txt(x + 25, y + hh - 20, n.id, n.id.length > 8 ? 7.4 : 8.6, { c: 'ink-3', a: 'middle', m: true });
+        const y2 = y + 20 + ti.length * 15.5 + 1; // the title keeps clear of the revision triangle
+        A.wrap(n.label, `400 10.4px ${font}`, tw).forEach((t, i) => (c += txt(tx, y2 + 1 + i * 12.2, t, 10.4, { c: 'ink-2' }))); // the label of dag.json, word for word
+        c += txt(tx, y + hh - 9, n.id, 8.8, { c: 'ink-2', m: true }) + txt(x + w - 8, y + hh - 9, tag, 9.2, { c: 'ink-2', a: 'end' }); // the record, and the round that wrote it
       } else {
         const fs = 12.2, ti = A.wrap(n.short || n.label, `560 ${fs}px ${font}`, tw - (n.changes ? 9 : 0), 3), lh = 14.6, y0 = y + hh / 2 - ((ti.length - 1) * lh) / 2 + fs * 0.35 - (tag && ti.length < 3 ? 5 : 0);
         ti.forEach((t, i) => (c += txt(tx, y0 + i * lh, t, fs, { w: 560 })));

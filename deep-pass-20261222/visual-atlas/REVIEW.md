@@ -27,6 +27,20 @@ The referee tried to break every proof, wrote its own exact programs, and confir
 
 Found by the author while correcting: in Proposition 13 the observation must cover the first acts only, or it would show the shares.
 
+## F. A second look at the newest proofs
+
+After edition 10 a sixth AI referee attacked the statements that were new in it, and compared each Lean theorem with the words. It checked Lemma 3 by program on every closed family in dimensions 2, 4 and, up to isometry, 6.
+
+| # | Found | Done |
+|---|---|---|
+| F1 | **False:** Proposition 13 (b) for O4. Inside a round the order is free, so the shares need not converge act by act. From the start with five things, one meaning that goes first reaches 83 %, 99.4 % and 99.9997 % inside rounds three to five | fixed, tested, and listed under *Corrections* in RESULTS.md |
+| F2 | **False as defined:** Theorem 7. A shape must leave out the order of the two makers | fixed, and listed there |
+| F3 | Proposition 13: the run must have n acts, the list of answers must not be empty, the past must be that of the first n things, and the pair for O3 must stand at the n-th act | fixed |
+| F4 | Theorem 5: "the shares converge" must say *after round t* | fixed |
+| F5 | Lemma 3 (a), one step about the neighbours of d; (b), classes are not vectors | fixed: the classes now live in a quotient space |
+| F6 | Definition 5: an example needs an odd number of points | fixed |
+| F7 | Six Lean theorems assume or leave out more than the page said | fixed: each limit is named next to the theorem |
+
 ## B. The mathematics of the pictures
 
 | # | Found | Done |
@@ -59,7 +73,7 @@ Found by the author while correcting: in Proposition 13 the observation must cov
 
 | # | Found | Done |
 |---|---|---|
-| D1 | Claims plate: 13 conditions are cut off | open, next |
+| D1 | Claims plate: 13 conditions are cut off | fixed: a row is as high as its longest text, and a check compares every card with `dag.json` word for word. The lanes plate had five cut texts as well: fixed |
 | D2 | Claims page: a withdrawn premise draws red dashes, and sheets in 3D fade the colours | open, next |
 | D3 | Shares: three simulated runs under the heading "equal"; two rules drawn alike; a scale that is not explained | fixed: 1,000 runs with bands, grey because a simulation proves nothing; thick and thin lines; the scale is named |
 | D4 | Twins: equal faces were drawn unequal by perspective; stray circles on the plate; no scale in O4 | fixed: parallel projection, plain tubes, a scale, and both numbers |
