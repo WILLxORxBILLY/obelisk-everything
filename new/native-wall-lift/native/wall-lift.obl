@@ -1,0 +1,14 @@
+model WallLift { port [a0,a1,b0,b1] compare = [[0, 0, 1, 0], [0, 0, 0, 1], [1, 0, 0, 0], [0, 1, 0, 0]] }
+read coarse = [1,1,1,1]
+read on_p = [1,0,1,0]
+read on_q = [0,1,0,1]
+read fine_b1 = [0,1,0,1]
+read common = [0,0,0,0]
+refute covers(coarse, on_p)
+prove force(coarse, 1, on_p, "free")
+prove covers(fine_b1, on_p)
+prove covers(fine_b1, on_q)
+refute covers(coarse, fine_b1)
+prove force(coarse, 1, fine_b1, "free")
+prove covers([on_p,on_q], common)
+prove force(coarse, 1, common, 0)
