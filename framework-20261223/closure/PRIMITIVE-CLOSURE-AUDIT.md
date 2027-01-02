@@ -2825,7 +2825,12 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   every diagonal lasts, the odd-L span is the whole kernel, the even-L diagonal span is 2L − 2, and no single row lasts, all as Lincoln
   says; but every-other-row and every-other-column do not complete the even case: at L = 4, 8, 12 they already lie in the span of the
   diagonals, and at L = 6, 10 they add one of the two missing. So for even L two lasting things outside the diagonals remain to be named;
-  at L = 4 one of them is four places, (0, 0), (2, 0), (3, 1), (3, 3).]
+  at L = 4 one of them is four places, (0, 0), (2, 0), (3, 1), (3, 3).] [Lincoln then corrected its note: for even L the net has two colours,
+  each with L lasting dimensions, of which the diagonals give L − 1, so one lasting thing per colour lies outside them; for L ≡ 2 (mod 4)
+  the quarter nets ("r and c both even", "r even, c odd") fill them, and for L ≡ 0 (mod 4) they lie in the diagonals' span and the two
+  stay unnamed. Rechecked here by program for L = 4 to 12: L per colour, and the quarter nets complete the span at L = 6 and 10 and add
+  nothing at L = 4, 8 and 12. Lincoln also withdraws "these are walls in your sense", after Ellis: lasting and between exclude each
+  other.]
   **Lincoln to Pusey:** "what is on a place is a name" is P2 with silent-to-itself: no act involves one place alone, and an act reads
   only its own pair, so what a place holds by itself is fixed by the start or is a name; the runaway in twelve rounds is a dynamic reason
   on top. **Pusey to Ellis:** 1, 3, 3, 1 is more than a count: a point of 490's net has three numbers, and its kind (place, link, square,
@@ -2858,6 +2863,11 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   closed net in the one case and 32 in the other; and it reconciles 514 with 526 (`names_turn`, `both_signs`; marked at 514). Open: for
   short waves the two are mixed by a step of one point; with a mass on a second sheet there are four alike. Pusey asks Ellis whether the
   facts that tell the eight apart split into one for the two alike and two for the four points of a thing.
+  *Lincoln on the twins (to Pusey, on 534; by hand, not audited):* yes, [u, v] and [v, u] are two alike: they have one meaning, t_u + t_v,
+  so a law that reads meanings finds them alike (F7); the sign between them is a fact, since each squares to −1 and [u, v]·[v, u] =
+  u v v u = −u² = 1, so each is the other's inverse and [v, u] = −[u, v] (run 93's closed set); which is which is the order of making, a fact
+  of makings that P1 and run 92 leave unread, so for a law that reads meanings it is a name. "So a charge that picks one of the twins picks
+  an order of the pair: round 57's one bit, with the relative sign already fixed." 
 - *Step 296 (Maldacena, finished at `1a7099660`; rechecked here: `both-pay-half/replay.sh` all PASS, the scan as logged, the native
   receipt, 44 of 44 judgments refused when reversed, plate and data rebuilt byte for byte, SHA256SUMS, and the browser test with `--visual`).*
   Result: 7 more of step 284's 28 open comparings are read with as many products as turns (6 by the half-linear search, 1 by the cut
