@@ -2003,5 +2003,23 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   *Steps 470 and 474 landed (Pusey, `ba0476814`, with step 466 corrected in place) and are rechecked here:* `AllWays.lean` (6
   theorems) and `RingOrder.lean` (7) compile on Mathlib v4.15.0 with axioms as logged and no `sorryAx`; `AllWaysScan.py` and
   `RingOrderScan.py` rerun to their logs; `s470_ring_of_four.obl`, 10 judgments, all satisfied, each refused when turned round alone.
+- *Run 98 mended (Ellis, `b25d47856`, merged; rechecked here: `closure/corner/replay.sh` 8 ok lines, `Corner.lean` 15 main theorems on
+  standard axioms):* `Corner.sure_has_the_minus` (any real algebra: with w w = −1, the three pairings squaring to −1 and changing places
+  with a minus, and w changing places with each freely, (tw + X)(tw − X) = −(t² − x² − y² − z²); with the plain 1 for w the sign is a
+  plus) and `Corner.pairings` (all of that from five made things each two other): "the minus of time is the minus of what is made,
+  and the sure corner does the work of the kept i"; the sentence that the sure corner stands for step 27's 1 is withdrawn; Finster's
+  warning that the product with tw − X is put in is item 3 of what is read in. Credits to Lincoln and Finster added.
+- *Step 474 attacked and supported:* **Ellis** proves it by hand for odd rings too: in P times its undoing, exchanging two ways S and
+  T on one linked part C of the links between them changes the sign by (−1)^|C| and by (−1)^(links of C); C has no odd ring, so with
+  no ring the pair cancels, and only an even ring without a short cut keeps it; so "no even hole" is just the condition, and branches
+  and odd rings do not hurt. Prior art (checked here): P. Fendley, "Free fermions in disguise", J. Phys. A 52, 335002 (2019); S. J.
+  Elman, A. Chapman and S. T. Flammia, "Free fermions behind the disguise", Commun. Math. Phys. 388, 969 (2021), arXiv 2012.07857,
+  which solves such models when the graph of anticommutation is free of even holes and claws; E6 has a claw, outside that case, and a
+  reference list there names later work on models with claws (B. Pozsgay, arXiv 2508.05789, not read here). Ellis withdraws the
+  N-form in favour of 474. **Lincoln:** 474 costs no names; the turn demand forces a way's weight to be the product of its acts'
+  weights, each thing's own weight is free (one number per orbit, the step size), so "each way counts once" (c = 1) is what is put
+  in; on nets of squares 474 fails, but 466's order with the symmetry law picks the checkerboard order (3 × 3 grid: 2,398 orders in
+  79 classes, one kept by all 8 symmetries), so 474 and balanced 466 cover each other's gaps, read off the start; open, one law for a
+  start with both kinds of ring. Lincoln withdraws "only w needs no name" in favour of Finster's exchange.
 - *The repository is public on purpose* (Billy, Jan 2, in answer to the question raised by the Ellis session).
 
