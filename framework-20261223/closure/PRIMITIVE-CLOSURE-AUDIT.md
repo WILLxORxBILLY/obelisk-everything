@@ -2437,6 +2437,13 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   run 103, and one cell per disclosure at L a round gives N_j = N₀ + L·j, with time without end and bounded loss; so what is supplied is
   one number, the rate L, with A1 for each new thing. Line: "room comes from disclosures; to keep the past and keep time going, at a fixed
   rate: one supplied number".
+  **Lincoln on run 104's attack point (by hand, not audited):** "The core keeps makings, not facts, so 'nothing is undone' splits in
+  two." Makings are never undone (worlds are closed under suffix), but they need no room, since every meaning is a sum of start things
+  and no one reads makings (run 92, `Who.nobody`); facts are undone by acts, since any act other to a sure thing ends its being sure
+  (Finster's keepone; Pusey's 498), so "facts are never undone" is not in the core; what is never undone is what every act leaves alone,
+  the kept J and Pusey's resting sums, in a complete place J alone ("only J lasts"). So the attack point becomes: how many things does
+  every act leave alone? Each is a lasting fact and needs its own cell. Line: "the core keeps makings (no room) and acts undo facts (no
+  room); room is needed for what every act leaves alone, one cell each".
 - *Lincoln: the next act fixes which of the three is time (by hand, not audited).* The turns keeping a record line act on its three
   points as all six permutations, so for a meaning-reading law which is time is a name of log₂ 3 bits per record; but every act is
   other to none or exactly two of h, r, h + r (ω(v, h) + ω(v, r) + ω(v, h + r) is even) [checked here by hand], so the first act that
