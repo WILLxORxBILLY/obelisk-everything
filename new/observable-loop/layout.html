@@ -1,0 +1,96 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Obelisk • Signal under repair</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f5f3ec;color:#132b3a;margin:auto;padding:2.4vw 3.7vw;max-width:1480px;font:16px/1.46 Arial,sans-serif}
+header,nav,.bar,.metrics{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header,small{font:bold 12px monospace;text-transform:uppercase;letter-spacing:1.5px}header{padding:0 0 14px;border-bottom:2px solid}
+h1,h2,strong{font:normal 30px Georgia,serif;letter-spacing:-.035em}h1{font-size:clamp(40px,4.65vw,78px);margin:18px 0 8px}h2{margin:8px 0 14px}
+p{margin:7px 0 12px;color:#405767}nav{justify-content:flex-start;margin:20px 0}
+button,select{cursor:pointer;background:#fffefa;color:inherit;font:600 14px Arial;border:1px solid #afc0c2;border-radius:5px;padding:10px 14px}button[aria-pressed=true],button:hover{background:#0c675f;color:white}
+main{display:grid;grid-template-columns:1.6fr 1fr;gap:18px}main[hidden]{display:none}
+section,article{padding:20px;border:1px solid #cbd2cb;border-radius:12px;background:#fffefa;min-width:0}
+article{background:#102a3a;color:white;border:0}article p,article small{color:#bdd2db}
+canvas{width:100%;height:295px;display:block}input{width:100%;accent-color:#13857b;cursor:pointer}article input{accent-color:#63ddd0}
+.metrics{margin:18px 0}.metrics label{font-size:14px;color:#475f67}.metrics strong{display:block;font-size:32px;color:#076e65}
+.rule{border-top:1px solid #9cafa8;padding-top:14px;margin-top:16px}
+.note{padding:14px 16px;background:#e9f3ef;line-height:1.5;border-left:3px solid #14786b}
+footer{font-size:14px;color:#4d6270}a{color:inherit}
+code{font-size:15px}.chip{display:inline-block;margin:0 2px 3px 0;padding:3px 6px;text-align:center;border-radius:3px;background:#27465b;color:#d8e7ec;font:14px monospace}.yes{background:#f3b15b;color:#202933}.tip{font-size:14px}
+#grid{height:auto;aspect-ratio:1;max-width:440px;margin:0 auto;cursor:crosshair}#tooltip{color:#fff;font:14px monospace;text-align:center;margin-top:9px}
+#gate{display:flex;gap:4px;margin:16px 0;align-items:center;justify-content:space-between}#gate span{border:1px solid #adbfbb;border-radius:6px;flex:1;text-align:center;padding:8px;font:14px monospace}#gate b{display:block;font:normal 29px Georgia;color:#087264}
+#traces{word-break:break-word;line-height:1.8}.trace{margin:12px 0;padding:6px;background:#e6f3ef}#probe{font:13px/1.7 monospace;word-break:break-word}
+@media(max-width:950px){main{grid-template-columns:1fr}body{padding:16px}article,section{padding:14px}button,select{padding:8px;font-size:13px}canvas{height:250px}small,header{font-size:11px}.metrics strong{font-size:25px}h2{font-size:25px}}
+</style>
+<header>OBELISK &nbsp; / &nbsp; OBSERVABLE ACT &nbsp; · &nbsp; 06 <span>Return &nbsp; / &nbsp; Repair &nbsp; / &nbsp; Readout</span></header>
+<h1>What survives a repair?</h1>
+<p>Follow a live signal through a local gate, recover what the endpoint forgot, and test a closed sequence of 3,840 productive turns.</p>
+<nav><button data-tab="run">01 &nbsp; Root visits</button><button data-tab="loss">02 &nbsp; Same endpoint</button><button data-tab="bank">03 &nbsp; Reader margin</button></nav>
+<main id=run><article><div class=bar><small>Measured variable &nbsp; / &nbsp; Radius</small><small>Log scale · 24 visits</small></div>
+<h2>How low does the signal go?</h2><canvas id=line aria-label="Radius after each root service on a logarithmic axis"></canvas>
+<div class=bar><small id=pos></small><small>Amber = expansion</small></div><input type=range min=1 max=24 value=12 id=k aria-label="Root visit">
+<p class=tip>Each interval after the first visit halves the radius once. The dashed line is the sharp guarantee across permitted orders and losses. The trace uses exact squared radii.</p></article>
+<section><div class=bar><select id=mode aria-label="Schedule"><option value=late>Latest return</option><option value=early>Earliest return</option><option value=mix>Mixed order</option></select><select id=avail aria-label="Denials"><option value=1>One denial in three</option><option value=0>All available</option></select></div>
+<div class=metrics><label>Seed acts<strong id=acts></strong></label><label>Expansions<strong id=hits></strong></label><label>Radius<strong id=rad></strong></label></div>
+<small>Three contacts &nbsp; / &nbsp; Final grades</small><div id=gate></div><div class=note id=outcome></div>
+<div class=rule><small id=nq></small><p id=probe></p></div>
+<p class=tip>The phase decoder recovers the visit number from a frozen seed. Its probe addresses appear above. The seed and gate have separate error budgets.</p></section></main>
+<main id=loss hidden><article><small>Exact collisions &nbsp; / &nbsp; Same seed schedule</small><h2>Different histories reach one radius</h2><canvas id=overlay aria-label="Coincident terminal radii under varying attenuation"></canvas><div id=words></div></article>
+<section><div class=bar><small>Visit</small><select id=horizon aria-label="Collision horizon"><option>6</option><option>11</option><option selected>12</option><option>21</option><option>26</option></select></div>
+<div class=metrics><label>Counts possible<strong id=ways></strong></label><label>With parity, worst<strong id=remain></strong></label></div><div id=why class=note></div><p>Each alternative inserts another five losses with total divisor 25. One extra expansion instead of a contraction supplies exactly that factor.</p><div id=traces></div>
+<p class=tip>At visit 12 the controls, the target grade and radius coincide on the first and third histories. The number of expansions differs by two.</p></section></main>
+<main id=bank hidden><article><div class=bar><small>255 oriented differences</small><small>Prefix of closed word</small></div><canvas id=grid aria-label="Heatmap of 255 signed comparison margins"></canvas><div id=tooltip></div><p class=tip>Move over a difference. Teal is positive, orange negative. Color saturates at magnitude 0.2. The outlined cell is a worst case.</p></article>
+<section><small>Exact count &nbsp; / &nbsp; 25% repair at full period</small><h2>One resident, two reader lists</h2>
+<div class=bar><button data-log="0">One repair actor</button><button data-log="1">64 repair actors</button></div>
+<div class=metrics><label>Worst margin<strong id=margin></strong></label><label>Live grade<strong id=grade></strong></label><label>Actor<strong id=actor></strong></label></div>
+<div class=bar><label for=n id=ntext></label><button id=finish>Complete period</button></div><input type=range min=1 max=3840 value=3840 id=n>
+<div class=note id=contrast></div><p class=rule>Every turn hits. Both words return the same resident to grade 6. The margin counts the acting profiles, so changing who does the repair changes what remains detectable.</p>
+<p class=tip>At full period the best worst-case margin is −1/5 with one repair actor and +1/30 with 64. There is no time or probability weighting.</p></section></main>
+<footer class=rule>Mathematical replay · No physical actuation assumed &nbsp; / &nbsp; <a href="SIGNAL.md">Signal proof</a> &nbsp; · &nbsp; <a href="METER.md">Acquisition</a> &nbsp; · &nbsp; <a href="CONTRAST.md">Contrast</a> &nbsp; · &nbsp; <a href="README.md">Research guide</a></footer>
+<script>
+const D=__DATA__,$=s=>document.getElementById(s),all=s=>Array.from(document.querySelectorAll(s))
+let tab='run',which=1,pick=6,Z=[]
+const colors=['#51d9bb','#f5b051','#caa8ff','#91c8ff','#ef898f','#fff199']
+function ratio(s){let [a,b]=s.split('/');return Math.sqrt(Number(a)/Number(b||1))}
+function plot(id,lines,k,floor=0){
+let c=$(id),w=c.clientWidth,h=c.clientHeight;c.width=2*w;c.height=2*h;let a=c.getContext('2d');a.scale(2,2)
+let N=lines[0].length,X=i=>49+(w-67)*i/(N-1),Y=r=>16-(h-48)*Math.log10(r)/3
+a.font='12px monospace';a.fillStyle='#d0e2e8'
+for(let n=0;n<=3;n++){let y=Y(10**(-n));a.fillText(['1','0.1','0.01','0.001'][n],0,y+4);a.fillStyle='#385365';a.fillRect(49,y,w-67,1);a.fillStyle='#d0e2e8'}
+for(let i=0;i<N;i++)if(i==0||i==N-1||(i+1)%Math.ceil(N/(w<500?4:8))==0&&i<N-2)a.fillText(i+1,X(i)-5,h-8)
+if(floor){a.setLineDash([6,5]);a.strokeStyle='#d68a78';a.beginPath();a.moveTo(49,Y(floor));a.lineTo(w-18,Y(floor));a.stroke();a.setLineDash([]);a.fillStyle='#ffb6a3';a.fillText('floor '+floor.toFixed(5),52,Y(floor)+15)}
+lines.forEach((L,j)=>{a.lineWidth=2.2;a.strokeStyle=colors[j];a.beginPath();L.forEach(([r,b],i)=>a.lineTo(X(i),Y(r)));a.stroke()
+ L.forEach(([r,b],i)=>{a.fillStyle=lines.length===1&&b?'#ffb551':colors[j];a.beginPath();a.arc(X(i),Y(r),i===k?6:3.5,0,7);a.fill();if(i===k){a.strokeStyle='white';a.stroke()}})})
+}
+function run(){let m=$('mode').value+$('avail').value,t=D.trials[m].hist,h=Number($('k').value)-1,[k,e,i,j,z,u,v,s,q]=t[h]
+plot('line',[t.map(x=>[ratio(x[7]),x[4][1]=='1'])],h,m.endsWith(0)?1/50:2/525)
+$('acts').textContent=e;$('hits').textContent=u;$('rad').textContent=ratio(s).toFixed(5);$('pos').textContent='Visit '+k+' / 24'
+$('gate').innerHTML=['A','R','T'].map((x,n)=>'<span>'+x+'<b>'+[[7,243][i],[197,41][j],v][n]+'</b></span>').join('→')
+$('outcome').innerHTML='Available '+i+' &nbsp; · &nbsp; Fits '+j+' &nbsp; · &nbsp; Hits <code>'+z+'</code><br>'+(z[1]=='1'?'Expand × 200/21':'Contract × 8/21')+'. Stored parity '+u%2+'.'
+$('nq').textContent=q.length+' phase probes recover k = '+k;$('probe').textContent=q.join(' → ')}
+function loss(){let k=Number($('horizon').value),v=D.aliases[k]
+plot('overlay',v.map((t,j)=>{let r=Math.sqrt(16/21);return t.word.map((b,i)=>[r=r*(b?200/21:8/21)/(i>0&&i<=5*j?(i%5?2:25/16):1),b])}),-1)
+$('ways').textContent=v.length;$('remain').textContent=Math.ceil(v.length/2)
+$('why').textContent='All histories end at radius '+ratio(v[0].r).toFixed(7)+'. A bit of accumulated parity distinguishes alternating counts.'
+$('words').innerHTML=v.map((x,i)=>'<div style="color:'+colors[i]+';font:13px monospace;overflow-wrap:anywhere">'+x.word.join('')+' · '+x.m+' hits</div>').join('')
+$('traces').innerHTML=v.map(x=>'<div class=trace>m = '+x.m+' &nbsp; · &nbsp; final grades '+x.v.join(' / ')+'</div>').join('')}
+const J=[22,41,73,134,97,146,148,104],C=new Set(D.charged)
+function hot(x,y){let r=0;for(let i=0;i<8;i++)if(x>>i&1)r^=J[i];r&=y;r^=r>>4;r^=r>>2;return (r^(r>>1))&1}
+function bank(){let n=+$('n').value,t=D.logs[which],freq=Array(256).fill(0)
+for(let x of t.word.slice(0,n))freq[x]++
+Z=Array.from({length:256},(_,d)=>d?freq.reduce((a,f,x)=>a+(f?(1-2*hot(x,d))*f:0),0)*(C.has(d)?1:-1)/n:Infinity)
+let m=Math.min(...Z),c=$('grid');c.width=960;c.height=960;let a=c.getContext('2d');a.font='20px monospace';a.textAlign='center'
+for(let d=1;d<256;d++){let x=d%16*60,y=(d>>4)*60,v=Z[d],b=Math.min(1,Math.abs(v)*5)
+a.fillStyle=v>=0?'rgba(73,225,194,'+(.1+.9*b)+')':'rgba(250,137,72,'+(.1+.9*b)+')';a.fillRect(x+1,y+1,57,57);a.fillStyle=b>.68?'#132c3c':'#f2fafa';a.fillText(d,x+30,y+36)
+if(d==Z.indexOf(m)){a.strokeStyle='white';a.lineWidth=4;a.strokeRect(x+3,y+3,53,53)}}
+$('margin').textContent=m.toFixed(5);$('actor').textContent=t.word[n-1];$('grade').textContent=t.state[n-1];$('ntext').textContent='Turn '+n+' of 3,840'
+$('contrast').textContent=Z.slice(1).filter(z=>z>0).length+' / 255 positive differences. '+(n===3840?'Closed at grade 6.':'The full-period guarantee applies at turn 3,840.')
+all('[data-log]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.log==which));tip()}
+function tip(){$('tooltip').textContent='Difference '+pick+'  /  score '+Z[pick].toFixed(6)}
+$('grid').onpointermove=e=>{let r=e.target.getBoundingClientRect();pick=Math.max(1,Math.min(255,Math.floor((e.clientX-r.left)*16/r.width)+16*Math.floor((e.clientY-r.top)*16/r.height)));tip()}
+function draw(){all('main').forEach(t=>t.hidden=t.id!==tab);all('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab==tab));({run,loss,bank})[tab]()}
+all('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;draw()})
+all('[data-log]').forEach(b=>b.onclick=()=>{which=+b.dataset.log;draw()})
+$('finish').onclick=()=>{$('n').value=3840;draw()};all('input,select').forEach(t=>t.oninput=draw)
+window.onresize=draw;draw()
+</script></html>
