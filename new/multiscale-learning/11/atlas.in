@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk XI · Two ways to turn</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#143546;background:#f6f4ef;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:clamp(12px,4vw,46px)}
+h1,h2{font:400 clamp(35px,6vw,72px)/1.08 Georgia,serif;letter-spacing:-.03em;margin:.24em 0}h2{font-size:29px}
+small,label,.label{font:650 12px/1.6 ui-monospace,monospace;letter-spacing:1px;text-transform:uppercase}
+p{max-width:74ch;margin:12px 0}.tools,.flex{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.flex{justify-content:space-between}
+section{border-top:1px solid #b2bfbd;padding:16px 0;margin-top:20px}
+input,select,button{font:600 14px system-ui;color:inherit;border:1px solid #a4b7b8;border-radius:6px;background:white;padding:9px;max-width:100%}
+select,button{cursor:pointer}button:hover,#play{color:white;background:#006f64}
+input[type=number]{width:69px;margin-left:5px}input[type=range]{width:100%;margin:12px 0;accent-color:#009685;padding:0}
+.board{background:#123346;color:white;padding:clamp(10px,2.3vw,24px);border-radius:13px;margin:17px 0}.board small{color:#a9e3d9}
+svg{display:block;width:100%;max-height:310px}
+#detail{min-height:47px;color:#d8e8e6;font-size:14px;max-width:none}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.box{background:white;border-radius:7px;padding:12px}.box b{font:600 clamp(16px,2vw,23px)/1.6 monospace;display:block}.good{color:#007366}.bad{color:#a22e1b}
+#events{display:grid;grid-template-columns:repeat(18,1fr);gap:3px;margin-top:12px}
+#events button{padding:6px 0;font:600 13px monospace;border:0;border-radius:4px;background:#dce6e5;color:#133749}
+#events .hit{background:#08766d;color:white}#events .bank{border-bottom:4px solid #da9027}#events .here{outline:3px solid #ca482a;outline-offset:-2px}
+footer{color:#45626e;font-size:14px}.muted{color:#48616e;font-size:14px}
+@media(max-width:620px){.cards{grid-template-columns:1fr}.box{display:flex;align-items:center;justify-content:space-between;padding:9px}
+#events{grid-template-columns:repeat(9,1fr)}.tools{gap:6px}button,select,input{font-size:13px;padding:8px}input[type=number]{width:62px}}
+</style>
+<main>
+<small>Obelisk &nbsp; / &nbsp; Multiscale geometry and learning &nbsp; / &nbsp; XI</small>
+<h1>Two ways to turn</h1>
+<p>Choose any three grades. Choose a two-register interaction or a design that borrows a bit from the third grade. Both implement the same grade law. A quarter turn reverses a bit. A half turn leaves the bit unchanged and reverses the white mark.</p>
+<section>
+<div class="flex"><h2>01 &nbsp; Load three grades</h2><select id="examples" aria-label="Example triples"><option value="65,2,1">32-lap marked return</option><option value="1,2,8">Independent triple</option><option value="1,2,1">Dependent triple</option><option value="1,1,0">Still grades, moving marks</option><option value="0,0,0">Zero</option><option value="255,255,255">All ports</option></select></div>
+<p><select id="design" aria-label="Contact design"><option value="local">Two registers · 27 strokes per lap</option><option value="borrow">Borrowed wheel · 54 strokes per lap</option></select></p><form id="seed" class="tools">
+<label>A<input id="A" type="number" min="0" max="255" required value="65"></label>
+<label>B<input id="B" type="number" min="0" max="255" required value="2"></label>
+<label>C<input id="C" type="number" min="0" max="255" required value="1"></label>
+<button>Load</button></form>
+<div class="board">
+<div class="flex"><small id="label"></small><strong id="stage"></strong></div>
+<svg id="v" viewBox="0 0 704 255" role="img" aria-label="Twenty-four wheel orientations and read and write contacts"></svg>
+<div class="flex"><small>Teal 1 &nbsp; · &nbsp; Blue 0</small><small>Gold reads &nbsp; · &nbsp; Orange advances</small></div>
+<input type="range" id="pos" min="0" max="540" value="0" aria-label="Crank displacement through one lap">
+<p id="detail"></p>
+</div>
+<div class="tools"><button id="play">Play</button><button id="zero">Home</button><button id="back">− Stroke</button><button id="next">+ Stroke</button><button id="turn">+ Turn</button><button id="lap">Full lap</button></div>
+<div class="cards">
+<div class="box"><small>Last turn port</small><b id="actual"></b></div><div class="box"><small>Direct grade law</small><b id="ref"></b></div><div class="box"><small>Port comparison</small><b id="match"></b></div>
+</div>
+<div class="flex"><h2>02 &nbsp; Stroke ledger</h2><select id="fault" aria-label="Omit a contact"><option value="">All contacts fitted</option></select></div>
+<div id="events"></div>
+<p class="muted">Each turn has nine or eighteen strokes. Cells count advancing wheels. Gold edges mark parallel writes. Select any cell to jump to its start. The borrowing design also lets you omit a peg. An omission can be silent on some inputs.</p>
+<p id="faultResult"></p>
+</section>
+<section>
+<div class="flex"><h2>03 &nbsp; Return of the marks</h2><small id="periods"></small></div>
+<p id="description"></p>
+<svg id="plot" viewBox="0 0 680 152" role="img" aria-label="Differences from initial grades and wheel marks over 32 laps"></svg>
+<p class="muted">The top row counts changed parity bits and the lower row counts changed wheel angles. The return study always uses the selected intact mechanism, starting with the grades above.</p>
+</section>
+<footer>Indexed contact model, unbuilt. The intermediate wheel swing uses a sampled nominal dry-hold path. Every contact in this page is inferred from the exported matrix, and the independent direct update uses the original comparison bank. Labels at ports refer to decimal grade coordinates.</footer>
+</main>
+<script>
+const d=__DATA__, $=id=>document.getElementById(id), put=(id,v)=>$(id).textContent=v;
+const names=['A','B','C'],fmt=s=>s.join(' · '),bit=i=>names[Math.floor(i/8)]+(i%8);
+for(let i=0;i<48;i++)for(let [j,name] of ['Stop 1','Stop 2','Lift'].entries()){
+ let o=document.createElement('option');o.value=i+','+j;o.textContent='Rod '+i+' · omit '+name;$('fault').append(o)
+}
+let timer=null,start,record,reference,size=9;
+const parity=v=>v.toString(2).split('1').length-1&1;
+function direct(g,i){
+ let t=g.slice(),u=g[i],j=(i+1)%3;
+ const m=[22,41,73,134,97,146,148,104].reduce((p,v,k)=>p^((u>>k&1)?v:0),0);
+ if(parity(m&g[j]))t[j]^=u;return t
+}
+function pack(s){return names.map((_,j)=>d.decode[s.slice(8*j,8*j+8).reduce((z,v,i)=>z|((v&1)<<i),0)])}
+function localHead(s){
+ let rec=[];s=s.slice();
+ for(let j=0;j<3;j++)for(let k=0;k<9;k++){
+  let off=8*j,T=8*((j+1)%3),x=s.slice(off,off+8).map(v=>v&1),y=s.slice(T,T+8).map(v=>v&1);
+  let stops=[...x.map(a=>1-a),...x,...y],active=[],rods=[],touch=[];
+  for(let [slots,c,t] of d.local){
+   if(!slots.includes(k))continue;
+   for(let a of c)if(a<16)touch.push(off+a%8);
+   if(c.slice(0,-1).every(a=>stops[a])){
+      let r=c[c.length-1];touch.push(T+r-16);
+      if(stops[r])active.push(T+t)
+   }
+  }
+  rec.push({s:s.slice(),active,rods,touch,pivot:x.indexOf(1)});for(let t of active)s[t]++
+ }
+ rec.push({s,active:[],rods:[],touch:[]});return rec
+}
+function run(s,f=''){
+ if(size===9)return localHead(s);
+ let rec=[];s=s.slice();
+ for(let k=0;k<54;k++){
+  let active=[],rods=[];
+  for(let [r,a,b,t,x,y] of d.pins){
+   if(k!==x&&k!==y)continue;
+   let on=((s[a]&1)||f===r+',0')&&((s[b]&1)||f===r+',1')&&f!==r+',2';
+   if(on)active.push(t);
+   rods.push([a,b,t,r])
+  }
+  rec.push({s:s.slice(),active,rods});for(let j of active)s[j]++
+ }
+ rec.push({s,active:[],rods:[]});return rec
+}
+function load(){
+ stop();size=$('design').value==='local'?9:18;
+ $('pos').max=30*size;$('fault').disabled=size===9;
+ if(size===9)$('fault').value='';
+ $('events').style.gridTemplateColumns='repeat('+(size===9||innerWidth<620?9:18)+',1fr)';
+ start=names.map(x=>+$(x).value);
+ let s=start.flatMap(v=>Array.from({length:8},(_,j)=>d.encode[v]>>j&1));
+ reference=[start];for(let i=0;i<3;i++)reference.push(direct(reference[i],i));
+ record=run(s,$('fault').value);
+ let err=[1,2,3].filter(j=>fmt(reference[j])!==fmt(pack(record[size*j].s)));
+ put('faultResult',err.length?'First wrong turn port at turn '+err[0]+'.':$('fault').value?'This input hides the fault at the three turn ports.':'All three turns agree with the native law.');
+ $('events').replaceChildren();record.slice(0,-1).forEach(({active},i)=>{
+ let b=document.createElement('button');b.textContent=active.length;b.title='Stroke '+(i+1);b.onclick=()=>go(i*10);
+ b.className=(active.length?'hit ':'')+((i%9===8||(size===9&&i%9===0))?'bank':'');$('events').append(b)
+ });
+ let z=s,period=[0,0],plot='';
+ for(let i=0;i<=32;i++){
+  [1,3].forEach((mask,r)=>{
+   let n=z.filter((a,j)=>((a-s[j])&mask)!==0).length;
+   if(n===0&&i>0&&!period[r])period[r]=i;
+   plot+='<rect x="'+(71+18*i)+'" y="'+(53+66*r-2*n)+'" width="13" height="'+(2*n+3)+'" fill="'+(n?(r?'#bc5825':'#008075'):'#11394c')+'"/>';
+   if(i%4===0&&r)plot+='<text text-anchor="middle" x="'+(77+18*i)+'" y="144">'+i+'</text>'
+  });
+  z=run(z)[size*3].s
+ }
+ $('plot').innerHTML='<g fill="#19394c" font-size="14"><text y="48">Bits</text><text y="116">Marks</text><text y="144">Laps</text>'+plot+'</g>';
+ put('periods','Grades '+period[0]+' · Marks '+period[1]);
+ put('description',period[1]>period[0]?'At the first grade return at least one wheel is a half turn away from its starting angle. The next identical tour restores it.':'Grades and marked orientations return together for this input.');
+ go(0)
+}
+function show(){
+ let z=+$('pos').value,k=Math.floor(z/10),j=Math.floor(k/size),l=k%size,p=z%10;
+ let {s,active,rods}=record[k],read=record[k].touch||rods.flatMap(r=>r.slice(0,2));
+ let art='',angle=d.swing[p];for(let i=0;i<24;i++){
+  let x=93+(i%8)*79,y=50+Math.floor(i/8)*78,turn=active.includes(i);
+  if(i%8===0)art+='<text x="10" y="'+(y+8)+'" fill="#fff" font-size="24">'+names[i/8]+'</text>';
+  let a=90*s[i]+(turn?angle:0);
+  art+='<g transform="translate('+x+' '+y+')"><circle r="33" fill="'+((s[i]&1)?'#008477':'#31516a')+'" stroke="'+(turn?'#ff885e':read.includes(i)?'#ffcc68':'#163c51')+'" stroke-width="4"/><g transform="rotate('+a+')"><path d="M0 -13V-29" stroke="white" stroke-width="4"/><path d="M-23 -23L-13 -13M23 -23L13 -13M23 23L13 13M-23 23L-13 13" stroke="#123346" stroke-width="4"/></g><text fill="white" y="6" text-anchor="middle" font-size="17">'+(i%8)+'</text></g>';
+ }
+ $('v').innerHTML=art;
+ put('label',k===3*size?(3*size)+' strokes complete':'Stroke '+(k+1)+' / '+(3*size)+' · '+(p*36)+'°');
+ put('stage',k===3*size?'Lap complete':names[j]+' → '+names[(j+1)%3]+' · '+(size===9?(l===0?'First fan':l===8?'Final fan':'Pivot shear'):['Compare','Write','Recompare','Final write'][l<8?0:l===8?1:l<17?2:3]));
+ let desc=k===3*size?'Check all three output grades below.':size===9?(record[k].pivot<0?'Zero actor. Every column is blocked.':'Pivot '+bit(8*((j+1)%3)+record[k].pivot)+'. '+names[(j+2)%3]+' is untouched.'):rods.length===1?'Rod '+rods[0][3]+' reads '+read.map(i=>bit(i)+' = '+(s[i]&1)).join(' and ')+'. Target '+bit(rods[0][2])+'.':'Eight rods read '+names[j]+' and borrowed '+bit(rods[0][1])+' = '+(s[rods[0][1]]&1)+'.';
+ if(k<3*size)desc+=' Advancing this stroke — '+(active.map(bit).join(', ')||'none')+'.';put('detail',desc);
+ let a=fmt(pack(record[j*size].s)),b=fmt(reference[j]);put('actual',a);put('ref',b);
+ put('match',a===b?'Agrees':'Mismatch');$('match').className=a===b?'good':'bad';
+ Array.from($('events').children).forEach((e,i)=>e.classList.toggle('here',i===k))
+}
+function stop(){clearInterval(timer);timer=null;put('play','Play')}
+function go(n){stop();$('pos').value=n;show()}
+$('play').onclick=()=>{if(timer)return stop();if(+$('pos').value>=size*30)go(0);put('play','Pause');timer=setInterval(()=>{$('pos').value=+$('pos').value+1;show();if(+$('pos').value>=size*30)stop()},55)};
+$('seed').onsubmit=e=>{e.preventDefault();load()};$('examples').onchange=()=>{$('examples').value.split(',').forEach((v,i)=>$(names[i]).value=v);load()};
+$('design').onchange=$('fault').onchange=()=>{names.forEach((n,i)=>$(n).value=start[i]);load()};
+$('pos').oninput=()=>go(+$('pos').value);$('zero').onclick=()=>go(0);$('lap').onclick=()=>go(size*30);
+$('next').onclick=()=>go((Math.floor(+$('pos').value/10)+1)*10);$('back').onclick=()=>go((Math.ceil(+$('pos').value/10)-1)*10);
+$('turn').onclick=()=>go((Math.floor(+$('pos').value/(10*size))+1)*10*size);load();
+</script>

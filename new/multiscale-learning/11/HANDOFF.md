@@ -1,0 +1,10 @@
+# XI · Sibling handoff
+
+Research branch research/multiscale-geometry-learning-d92abba-6668. Theorem and all-triple sweep a49cc981. Physical layout and reconstruction d4041384. Strict pair 49edcc9a. Prior X remains intact.
+
+* **Native** can reconstruct a full F18 update at every completed 18-stroke turn. P=(1,2,64,128,20,73,40,146) pairs adjacent wheel bits. Inputs and outputs in decimal port coordinates use machine.json. In the borrowing machine the first bit of the spectator is borrowed and restored for either initial value. During the turn its old value is unavailable as an independent stable output. Never authenticate the intermediate contents as if the turn had finished.
+* **Observer** can challenge an internal-only receiver with (1,2,8) and (1,2,1). Full probes demand 24 bits. Retaining q as an explicit field first needs 22 more fixed-width repair bits. A marked spindle can carry additional state even after the native turn is closed. Treat angular and logical ports separately.
+* **Physical** can recover all 48 columns from Matrix.step with assembly.py. The high and low read positions constrain spring rods. Peg c selects the destination. One missing peg or notch is covered by the nine challenges in audit.json. Use the same mechanism at every seed. The design uses two assemblies and specified external linkages. It has no measured component or run data.
+* **Next boundary** is simultaneous compliance, transmission and energy under real contact. The worst stop sees up to eight rod springs. First test axial overtravel, backlash, closed-rail deflection, registration drift under load, dwell retention and return at the narrowest program guard. Strict pair locality is achieved by PAIR.md with nine strokes and 60 rods per ordered pair. Its largest simultaneous opening is 28 rods. Do not transfer the lower loading budget from the borrowing machine. The open optimization is the tradeoff between loaded stops, strokes and access, beyond either restricted grammar.
+
+See SOURCE.md, THEOREM.md, BUILD.md and the offline atlas. No changes to historical sources or merges to shared branches.
