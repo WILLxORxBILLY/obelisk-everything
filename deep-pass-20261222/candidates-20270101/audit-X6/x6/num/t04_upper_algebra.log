@@ -1,0 +1,17 @@
+det H0 = -s**2/2 - 5*s/3 + 10/9 | claimed 10/9 - 5s/3 - s^2/2: True
+det H0 at s=1/2 = 11/72 (claimed 11/72); derivative in s: -s - 5/3
+Delta claimed: True
+sum of entries of inverse = (7/3+2 lam)/Delta: True
+x-part form matches v^*H1 v: True
+max = 25/36 (7/3+2lam)/Delta: True
+(11) bound matches: True
+gap identity: True
+discriminant of 189e^2-45e+37: -25947 (negative -> positive for all e)
+s <= 1/2 on [0,1]: (1 - eta)/(2*(3*eta + 1)) = (1-e)/(2(1+3e)) >= 0
+bound at eta=0:  35/24  at eta=1/3: 25/18  (1+1/9)*that = 125/81
+limit of (11) at eta->1: 25/42  times 2 = 25/21 < 125/81 = 1.54320987654321
+maximizer (p_x, m_x) at eta=1/3: [7/6 - I/6, 1/2 + I/6]  claimed (7-i)/6, (3+i)/6
+g = 5/6  T^*g = 1/3 - I/6  Tx = (x-g)/(T^*g/x)... = 2/5 + I/5
+moments 7/10 1/10 3/10 7/30 ; integral of (u+1/3)^2(1-u)/(1+u^2): 0
+expand (u+1/3)^2(1-u) = -u**3 + u**2/3 + 5*u/9 + 1/9
+<x,(y^-1)_A x> = (1+Tx)/2 = 7/10 + I/10

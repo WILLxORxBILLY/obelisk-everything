@@ -1,0 +1,16 @@
+covariances tested: 6000
+q_A_eq_q_B (rel)             min slack -2.705e-15
+(2) identity                 min slack -7.105e-15
+KK^T = 2 - J                 min slack -4.441e-15
+(3) 1 - S psd                min slack -6.808e-16
+(3) S - Q - ... psd          min slack -9.448e-16
+term1 >= 1/4|KB^T OBA|^2     min slack 4.359e-09
+term2 >= 1/4|KA^T OAB|^2     min slack 4.359e-09
+(4)                          min slack 1.459e-09
+(5)                          min slack 4.943e-08
+(6) equality 1 (rel)         min slack -6.572e-16
+(6) ineq 2                   min slack 2.884e-07
+(6) ineq 3                   min slack 4.954e-04
+S from G == S from Gab       min slack -4.441e-15
+(a) 16GM2 - S                min slack 3.716e-04
+(a) ratio 16GM2/S - 1        min slack 1.824e-01
