@@ -23,7 +23,7 @@ cp -R "$target/src/$shim" "$target/obelisk-v8/rust/crates/obelisk-core"
 cp -R "$target/src/$src" "$target/a/b/rust"
 (cd "$target/a/b/rust" && cargo build)
 mkdir -p "$target/exchange" "$target/passive"
-for m in faces joint exchange/switch passive/line passive/prime passive/lastbits passive/pulse passive/boundary passive/digits passive/reveal passive/fold
+for m in faces joint exchange/switch passive/line passive/prime passive/lastbits passive/pulse passive/boundary passive/digits passive/reveal passive/fold passive/trace_pair
 do
     "$target/a/b/rust/target/debug/obelisk-lang" run "$m.obl" > "$target/$m.json"
     cmp "$target/$m.json" "$m.json"
