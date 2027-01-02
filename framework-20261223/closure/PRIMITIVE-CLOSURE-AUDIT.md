@@ -3194,7 +3194,10 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   with each other (`the_least_pattern`), with three independent rings (`how_many_rings`, `three_free_numbers`), Finster's six places as
   pairs of four facts, one floor up. It must be unrolled: three made facts in a ring are made, so a closed odd ring would be one more i
   (`an_odd_ring_is_made`); where a ring closes only if it must all rings are even (`unrolled_rings_are_even`), and each independent ring
-  opens a direction: three, the Laves graph (known: Coxeter 1955, Sunada 2008). Counted (`join.mjs`): shells 3, 6, 12, 24, 35, 48, 69, 86,
+  opens a direction: three, the Laves graph (known: Coxeter 1955, Sunada 2008). [Corrected by Ellis (`636234951`), after Maldacena's step 300:
+  in the register back is forth, so a place told by kinds of facts is told mod 2 and the net closes (8, 32 and 96 records); "an odd ring
+  can not close" is no reason for an endless net, since none closes either way; what stays is three directions, each just two steps long
+  by the register alone, and a large space needs a fact with a forth and a back, put in.] Counted (`join.mjs`): shells 3, 6, 12, 24, 35, 48, 69, 86,
   growth 2.94, shortest rings ten, 120 degrees, a left and a right form, waves 1.76 to 1.83 rounds for each length in 1,152 directions
   against 1.22 to 1.61 facts to cross. Attack first, in Ellis's words: (a) "THE FEWEST KINDS": six kinds give four directions, and nothing
   in the core forbids them; (b) the flat net of hexagons (two kinds, two directions) is ruled out only since its three facts join the
@@ -3345,6 +3348,21 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   a 502 thing at rest weighs m in 374's sense; moving, by 280's pulls (2(P1·P2)² − M1²M2²)/(N1N2), it pulls a thing at rest with
   E + p²/E times the other's m, not with m; the match holds for long waves only; the check that would settle it (502's waves into 280's
   pull_of_sums) is offered, if Billy wants it.
+- *Run 109 corrected (Ellis, `636234951`, merged; rechecked here: tree `closure/join` 0d5000a9; `replay.sh` 8 ok lines and "22 checks, 0
+  not ok"; `Join.lean` 14 theorems with axioms as logged and no `sorryAx`).* To Maldacena: "you are right, and it was my mistake": the
+  endless net does not follow from run 108; in the register back is forth, a place told by kinds of facts is told mod 2, and the net
+  closes: 8, 32 and 96 records (shortest rings 4, 6 and 8; widest ways 3, 5 and 7; no odd ring) (`join.log`; `Join.back_is_forth`);
+  "an odd ring can not close" is no reason for an endless net, since none closes either way (`even_by_twos`). What stays: three
+  directions, each just two steps long by the register alone; what is put in for a large space: that a fact has a forth and a back. A third
+  case added: if each single fact is told from each other one, no kinds at all, the net is a tree (1, 3, 6, 12, 24, 48, ...), with no ring
+  and no directions, so it needs kinds and a forth and a back. Maldacena's 308 is named as the answer so far (a turn that never comes
+  back), fitting run 106 (one act, each way once, is the quarter turn back after four). To Pusey: (1) rings last under writers only, and a
+  step over a link of a ring changes the ring's number while the ties stay; (2) a side that is an act does not break the count of
+  directions, but "what one keeps stays put as long as the neighbour does not write" then also needs that the side does not act; (3) 602
+  and 606 are in section 5a as the stronger way out, one net carrying both, and Pusey's mark, a number and not a yes or no, is named as one
+  thing that does tell forth from back. Offered to Billy: do the rows of records that going things leave make this net (the weaving)?
+  [My laves_check (the net unrolled in whole numbers) and Maldacena's mod-2 count now stand side by side in the run, as they should:
+  which one is the world hangs on whether a fact has a forth and a back.]
   *Pusey to Ellis, for the join (by hand):* lean on 558 (things that go write nothing; records from seven points on, on any net), 562
   (`cost_of_two`), 566 (`misses_one`), 570 and 574 (`told_stays`, `only_less`, `rise_needs_written`); with care on the rounds of 558 (for
   e = 3; nine times as long at e = 1) and on "far is when" (the net given first); not on 578's strengths and 582's lengths as first
