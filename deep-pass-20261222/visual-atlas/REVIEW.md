@@ -1,6 +1,6 @@
 # Review log
 
-Agent-written. Five referees read this atlas on 1 January 2027, and four more read its papers after that. **All of them are AI agents of the same family as the author, each with a context of its own. They are not human experts.** Their reports found real faults. This page lists what they found and what was done. No human expert has reviewed anything here yet.
+Agent-written. Five referees read this atlas on 1 January 2027, and ten more read its papers after that. **All of them are AI agents of the same family as the author, each with a context of its own. They are not human experts.** Their reports found real faults. This page lists what they found and what was done. No human expert has reviewed anything here yet.
 
 State: *fixed*, *fixed in part*, or *open*. A fixed point names the place.
 
@@ -211,6 +211,27 @@ The referee did not check the literature, the Lean build, the figures, or Theore
 | No. | What was wrong | What was done |
 |---|---|---|
 | G80 | **Credit.** What the note calls "built from pairs" was classified on 16 December 2026: these are the pure Gaussian states that a network of two-party sources can make (Witczak-Krempa). And on 23 November 2026 Gaudin and Berthière proved for a fixed number of particles that the Markov gap is zero exactly if the same three products vanish | fixed: on the first page, in Theorem 2, in section 8 and in the table. So $GM_2>0$ has a meaning that can be checked: a source that all three parties share is needed |
+
+### The ninth reading: the newest proofs
+
+A fifteenth AI referee read version 19 of the note: Theorem 2 (d), Theorem 8 (b), all of section 8 and the first page. It derived every step again. Then it tested them with its own programs: each inequality of Theorem 2 (d) on thousands of random states, 4,753 climbs for the best number there, 69,542 pairs of states for Theorem 8 (b), about 180 states that are not Gaussian for Proposition 11, and all 256 choices of signs for three parties. **All four proofs are right.** It found one false sentence, nine smaller points, and two better results.
+
+| No. | What was wrong | What was done |
+|---|---|---|
+| G81 | **A false sentence.** The note said that the trace of the three products of correlations is $\tfrac2{3\pi}$ times the Chern number of an insulator. In every finite sample the whole trace is 0, for the edge cancels the rest. The sentence is right for the infinite plane | fixed in section 3, with the reason. We looked at a lattice of 24 by 24 sites: the whole trace is 0, and a disk of radius 10 gives 0.212207, which is $\tfrac2{3\pi}$. The test file checks in exact numbers that the whole trace is 0 |
+| G82 | "Without the signs this is the multi-entropy of [GKS22]." Not so if one drops only the signs of the matrices, for the operator still exchanges fermions | fixed: with no signs at all |
+| G83 | That the signs change nothing for three parties was said for every state, and shown for Gaussian states | it holds for every state of fixed parity. The proof stands at the end of Proposition 11 |
+| G84 | "Only these signs give the ordinary entropy." That they do give it was not shown | fixed, by (29) |
+| G85 | Theorem 10 (b): no reason why the example for three parties serves for more | fixed |
+| G86 | The proof of Proposition 11 (a) used that all parties are alike. That was shown only up to a sign | fixed: a new order of the copies gives both sides the same sign |
+| G87 | A heading said that the positive eigenvalues are more evenly spread. That is not what is proved, and false for most states | the new heading says what is proved |
+| G88 | Five letters with two meanings: $C$, $\kappa$, $\Delta$, $m$ and $B$ | fixed |
+| G89 | Three sentences on the first page lacked a condition: "pure Gaussian", "after rotations inside the parties", "as states of fermions" | fixed |
+| G90 | **A better number** in Theorem 2 (d): 0.2701 in place of 0.2729. So 0.406 in place of 0.41 in Theorem 8 (b) | added, with the proof of the referee. We derived it again, wrote its two cases as one identity, and tested each step on 9,744 states |
+| G91 | **New.** In Proposition 11 $Z_q$ is positive, and a merger lowers the multi-entropy by at most $\log2$ for each mode of the smaller party | added, with the proof of the referee, and with states that reach each bound. For spins both are known [ERI26, JUN26], and the note says so |
+| G92 | Found by our new test: one of the five states in the old test of Proposition 11 had no fixed parity, so the proposition says nothing about it | fixed. The test checks the parity of its states now |
+
+The referee did not check the cited works, the Lean files, the programs of this atlas, the upper bound in Theorem 10 (b) except by numbers, or whether 0.26602 is the best number in Theorem 2 (d).
 
 ## B. The mathematics of the pictures
 

@@ -2,6 +2,12 @@
 
 Agent-written. Newest first.
 
+## 24. The note on fermions after its ninth reading
+- **One sentence in [GAUSSIAN.md](GAUSSIAN.md) was false, and is corrected.** It was about insulators: the link between the three products of correlations and the Chern number holds for an infinite sheet. In a finite sample the edge cancels the whole of it, and one must look only at a large disk far from the edge. Found by the fifteenth AI referee, who read the newest proofs and found all of them right. Nine smaller points are repaired too, and [REVIEW.md](REVIEW.md) lists them (G81 to G92).
+- **A better number in the upper bound: 0.2701, before 0.2729.** No number below 0.26602 is possible. So the largest error that is left is 1.5 percent. The proof by the same referee is shorter than the old one. We derived it again and wrote its two halves as one identity, which the test checks in exact numbers. With it the number in Theorem 8 (b) is 0.406.
+- **Merging two parties now has a bound from both sides** (Proposition 11): the multi-entropy of fermions falls by at least nothing and at most $\log2$ for each mode of the smaller party, for every pure state of fixed parity. Both bounds are reached. For spins this was known, and the note names who proved it.
+- A new test found an old mistake in a test: one of its five states did not have the fixed parity that the proposition asks for. It is replaced, and the test checks this now.
+
 ## 23. One record, all its places
 - **Every record card now says where else the atlas shows that record:** in which claims, which twin worlds, which trial of the join, which solid object, which statement of the results, and among which quotes. One click leads there, in the right state. So the views are one net now, and a record can be followed through all of them.
 - The places are worked out from the same reviewed texts that the views are built from. A check works them out again, looks for dead ends, and follows a part of the links in every view to see that the record really stands there.

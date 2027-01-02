@@ -424,7 +424,7 @@ def pure(n, size, near=1):
     return mul(Q, J, T(Q))
 
 
-UPPER = F(2729, 10 ** 4)                                                     # the number in Theorem 2 (d)
+UPPER = F(2701, 10 ** 4)                                                     # the number in Theorem 2 (d)
 BEST = float(UPPER)
 
 
@@ -447,7 +447,9 @@ def integral(W, a, b):
     for u in (F(3, 4), F(5, 2)):                                             # part (d): the square with b = 1
         Q = add(sc(u, G0), sc(-1, W))
         assert mul(T(Q), Q) == add(I(n), sc(u * u - 2 * u, add(sc(2, D), sc(-1, I(n)))), sc(2 * u, X))
-    larger(D, X, float(s), 2 * math.log(EA * EB * EC / Z), [own[i] for i in range(n)])
+    one_to_the_other(D, X, W, G0)
+    larger(D, X, float(s), 2 * math.log(EA * EB * EC / Z))
+    assert tr(mul(block(W, P[0], P[1]), block(W, P[1], P[2]), block(W, P[2], P[0]))) == 0                     # the whole trace of the three products, as in the remark on insulators
     r2 = (EA * EB * EC / Z) ** 2
     assert r2 >= e_up(s / 4) and r2 <= e_low(4 * UPPER * s)                  # (a) and (d): 4 GM2 is the logarithm of r2
     # (c): twice the square of the largest norm, a fraction that is a little too large
@@ -460,27 +462,61 @@ def integral(W, a, b):
     return r2, s, weak
 
 
-def larger(D, X, s, value4, own):
+ROOT = 2 ** .5 - 1
+psi = lambda v: v - math.log1p(v)
+xi = lambda g: 2 * g * (1 - g) / (1 + g * g)                                 # also for negative numbers, for the positive eigenvalues
+
+
+def above_(x):
+    """the function y in the proof of Theorem 2 (d): the largest positive eigenvalue of E that the eigenvalue x of Delta allows"""
+    g = ((1 + 4 * x) ** .5 - 1) / 2
+    return 2 * x / (1 + g * g)
+
+
+def one_to_the_other(D, X, W, G0):
+    """the identity in the proof of Theorem 2 (d) that leads from the eigenvalues of E to those of Delta, with exact numbers. G0: the diagonal blocks of W"""
+    n = len(D)
+    for g in (F(1, 7), F(2, 5), F(-1, 3), F(-4, 5)):
+        Q = add(sc(1 / g, G0), sc(-1, W))
+        left = sc((1 + g * g) * (1 - 2 * g), add(X, sc(2 * g * (1 - g) / (1 + g * g), D)))
+        assert left == add(sc(1 - 2 * g - g * g, add(X, sc(g - g * g, I(n)))), sc(g ** 3 * (1 - g), mul(T(Q), Q)))
+        assert (1 + g * g) * (1 - 2 * g) > 0 and 1 - 2 * g - g * g > 0
+
+
+def larger(D, X, s, value4):
     """the steps with eigenvalues in the proof of Theorem 2 (d), in double precision. D, X: the diagonal blocks and the rest. s: the sum. value4: four times GM2"""
-    fl, n = (lambda A: [[float(v) for v in r] for r in A]), len(D)
+    fl, tol = (lambda A: [[float(v) for v in r] for r in A]), 1e-9
     root = apply(lambda v: v ** -.5, fl(D))
-    e, V = eigen(mul(root, fl(X), root))
-    V, D, psi, tol = T(V), fl(D), (lambda v: v - math.log1p(v)), 1e-9
-    c = [sum(x * sum(a * b for a, b in zip(r, v)) for x, r in zip(v, D)) - .5 for v in V]
-    assert abs(sum(e)) < tol and abs(sum(map(psi, e)) - value4) < tol * (1 + value4) and s / 2 >= sum(x * x * (.25 + y) for x, y in zip(e, c)) - tol               # (4)
-    xi, R = (lambda g: 2 * g * (1 - g) / (1 + g * g)), (lambda x: -(math.log1p(-x) + 2 * math.log1p(x / 2)) / (x * x))
-    kappa, bad = 8 * BEST, 0.
-    for x, y, v in zip(e, c, V):
-        if x < -1e-7:
-            w = [sum(a * b for a, b in zip(r, v)) for r in root]
-            g = math.sqrt(max(0., 2 / sum(z * z for z in w) - 1))
-            assert -x <= xi(g) + 1e-7 and y >= g * g / 2 - 1e-7
-            bad += x * x * (R(-x) - kappa * (3 + 4 * g * g) / 8)
-    assert value4 - kappa * s / 2 <= bad + 1e-7 and bad <= 1e-9
-    p, m = sorted((x for x in e if x > 0), reverse=True), sorted((-x for x in e if x < 0), reverse=True)
-    assert all(sum(p[:2 * l]) >= sum(m[:l]) - tol for l in range(1, len(m) + 1))
-    worst = max(R(xi(k * (2 ** .5 - 1) / 4000)) / (3 + 4 * ((k - 1) * (2 ** .5 - 1) / 4000) ** 2) for k in range(1, 4001))                                      # the largest quotient
-    assert worst < BEST - 5e-5 and R(2 ** .5 - 1) / (3 + 4 * (2 ** .5 - 1) ** 2) < .2504
+    e, d = (sorted(eigen(M)[0]) for M in (mul(root, fl(X), root), fl(X)))
+    m, p, m1, p1 = [-x for x in e if x < -1e-7], [x for x in e[::-1] if x > 1e-7], [-x for x in d if x < -1e-7], [x for x in d[::-1] if x > 1e-7]
+    assert len(m) == len(m1) and len(p) == len(p1) and abs(sum(e)) < tol and abs(sum(d)) < tol
+    assert abs(sum(map(psi, e)) - value4) < tol * (1 + value4) and abs(sum(x * x for x in d) - s / 2) < tol * (1 + s)                                            # (4)
+    total = 0.
+    for x, y in zip(m, m1):
+        assert x <= ROOT + 1e-7
+        lo, hi = 0., ROOT                                                   # the number g with xi(g) = x
+        for _ in range(60):
+            lo, hi = ((lo + hi) / 2, hi) if xi((lo + hi) / 2) < x else (lo, (lo + hi) / 2)
+        assert y >= lo - lo * lo - 1e-7
+        part = psi(-x) + 2 * psi(above_(y / 2)) - 12 * BEST * y * y
+        assert part <= 1e-9
+        total += part
+    assert all(x <= above_(y) + 1e-7 and y <= .5 + tol for x, y in zip(p, p1))
+    assert all(sum(p1[:2 * l]) >= sum(m1[:l]) - tol for l in range(1, len(m1) + 1))
+    assert value4 - 4 * BEST * s <= total + 1e-7
+
+
+def quotient(parts_=20000):
+    """(4a): the largest quotient over equal parts from 0.05 on, a bound for the rest, and the largest value that was met. The function H is convex: the slope of y falls from 2"""
+    num, mu = (lambda g: psi(-xi(g)) + 2 * psi(above_((g - g * g) / 2))), (lambda g: 12 * (g - g * g) ** 2)
+    at = [.05 + (ROOT - .05) * k / parts_ for k in range(parts_ + 1)]
+    N, M = [num(g) for g in at], [mu(g) for g in at]
+    assert all(x < y for x, y in zip(N, N[1:])) and all(x < y for x, y in zip(M, M[1:]))
+    worst, met, small = max(y / x for x, y in zip(M, N[1:])), max(y / x for x, y in zip(M, N)), (1 + 2 / (1 - xi(.05))) / 12
+    assert worst < BEST - 2e-5 and small < .2675 and all(num(g) / mu(g) < small for g in (k / 1000 for k in range(1, 51)))
+    slope = [(above_(x + 1e-6) - above_(x)) / 1e-6 for x in (k / 400 for k in range(201))]
+    assert slope[0] < 2 and all(x >= y - 1e-8 for x, y in zip(slope, slope[1:])) and 16 * UPPER > 4
+    return worst, met
 
 
 def quadrature(W, a, b, steps_=64):
@@ -557,6 +593,7 @@ def theorem_2():
             x, y = quadrature(W, a, b)
             assert abs(x - y) < 1e-7 * (1 + x)
     assert weak > 2
+    worst, met = quotient()
     old = 0                                                               # the older proof, the one in Lean
     for (a, b, c) in [(1, 1, 1)] * 12 + [(1, 2, 1)] * 3 + [(2, 1, 1)] * 3 + [(1, 1, 2)] * 3 + [(1, 1, 3)] * 2 + [(2, 2, 1)]:
         r, w = steps(pure(a + b + c, rnd.choice((1, 3, 6))), a, b)
@@ -588,7 +625,7 @@ def theorem_2():
             Z, EA, EB, EC = quantities([F(x * x, k * k) for x in v])
             assert r == EA * EB * EC / Z and (r == 1) == (w == 0) and w == closed([F(x * x, k * k) for x in v])
             t += 1
-    return 'the proof on the page, on %d random rational pure states with up to six modes, %d of them with weak correlations: the blocks beside the diagonal, the sum as the trace of the square, the square in the proof of (d), the trace under the integral at three places, and the bounds (a), (c) and (d), with fractions above and below the values of the exponential function; in double precision the steps of (d) with eigenvalues, and its largest quotient over 4,000 parts; for two states both sides of (3). The older proof, the one in Lean: every step, on %d random rational pure states with up to five modes. %d states that are built from pairs, in random rational frames: the quotient is exactly 1 and the three products are 0. %d states of three single modes from their amplitudes, with the closed form of the sum. Five states of part (c): for the small weight %s the quotient of the two sides is at most %s. The critical ring: in double precision with up to %d modes, and with three modes in fractions' % (p, weak, old, z, t, '4/10^8', '1 + 1/10^6', 3 * critical()[-1][0])
+    return 'the proof on the page, on %d random rational pure states with up to six modes, %d of them with weak correlations: the blocks beside the diagonal, the sum as the trace of the square, the square in the proof of (d) and the identity that leads from one list of eigenvalues to the other, the trace under the integral at three places, and the bounds (a), (c) and (d), with fractions above and below the values of the exponential function; that the whole trace of the three products is 0; in double precision the steps of (d) with eigenvalues, and the quotient (4a): at most %.5f over 20,000 parts, and %.5f is its largest value; for two states both sides of (3). The older proof, the one in Lean: every step, on %d random rational pure states with up to five modes. %d states that are built from pairs, in random rational frames: the quotient is exactly 1 and the three products are 0. %d states of three single modes from their amplitudes, with the closed form of the sum. Five states of part (c): for the small weight %s the quotient of the two sides is at most %s. The critical ring: in double precision with up to %d modes, and with three modes in fractions' % (p, weak, worst, met, old, z, t, '4/10^8', '1 + 1/10^6', 3 * critical()[-1][0])
 
 
 PAIRS = [((1, 1, 1), [(0, 2), (1, 4), (3, 5)]), ((2, 1, 1), [(0, 4), (1, 6), (2, 7), (3, 5)]), ((2, 2, 1), [(0, 4), (1, 5), (2, 8), (3, 6), (7, 9)]), ((1, 2, 1), [(0, 2), (1, 3), (4, 6), (5, 7)]), ((2, 2, 2), [(0, 4), (1, 5), (2, 8), (3, 9), (6, 10), (7, 11)])]
@@ -1589,15 +1626,20 @@ def proposition_11():
             for L in sets:
                 q = H(word(b, L))
                 assert sum((VK[i][j] * q[j][i] for i in range(len(one)) for j in range(len(one)) if VK[i][j] and q[j][i]), G(0)) == (2 ** r if K == L else 0)
-    k = pairs = free = 0
+    k = pairs = free = third = 0
     for psi, party in [({'0000': G(2), '1100': G(1), '0011': G(1, 1), '1111': G(3)}, (0, 1, 2, 3)), ({'1000': G(1), '0100': G(2), '1110': G(0, 1), '1101': G(-1)}, (0, 1, 2, 3)), ({'0110': G(1), '1001': G(1), '1111': G(2, -1)}, (0, 1, 2, 3)),
-                       ({'00000': G(1), '11000': G(2), '00110': G(0, 1), '10101': G(1), '01111': G(-3), '01010': G(1, 1)}, (0, 0, 1, 1, 2)), ({'10000': G(1), '01000': G(1), '00111': G(2), '11100': G(1, -1), '11111': G(1)}, (0, 1, 1, 2, 2))]:
-        norm, q = sum((v * v.conj()).x for v in psi.values()), max(party) + 1
+                       ({'00000': G(1), '11000': G(2), '00110': G(0, 1), '10111': G(1), '01111': G(-3), '01010': G(1, 1)}, (0, 0, 1, 1, 2)), ({'10000': G(1), '01000': G(1), '00111': G(2), '11100': G(1, -1), '11111': G(1)}, (0, 1, 1, 2, 2))]:
+        q = max(party) + 1
+        assert len({b.count('1') % 2 for b in psi}) == 1                    # a fixed parity
         free += psi.get('0000', G(0)) * psi.get('1111', G(0)) != psi.get('1100', G(0)) * psi.get('0011', G(0)) if q == 4 else 0
         todo = [(party, q, by_copies(psi, q, party))]
         while todo:
             w, q, Z = todo.pop()
-            assert Z >= 0
+            assert Z > 0
+            if q == 3 and list(w) == sorted(w):                            # three parties side by side: the Z of Definition 2
+                n = [w.count(x) for x in range(3)]
+                assert Z == by_states({(b[:n[0]], b[n[0]:n[0] + n[1]], b[n[0] + n[1]:]): v for b, v in psi.items()}, *n)[0]
+                third += 1
             k += 1
             if q == 2:
                 continue
@@ -1605,11 +1647,21 @@ def proposition_11():
                 v = tuple(x if s == y else s for s in w)
                 v = tuple(y if s == q - 1 and y != q - 1 else s for s in v)
                 Z1 = by_copies(psi, q - 1, v)
-                assert Z <= Z1 ** 2
+                n = min(w.count(x), w.count(y))
+                assert Z <= Z1 ** 2 <= Z * 2 ** (n * 2 ** (q - 2))             # (31)
                 pairs += 1
                 todo.append((v, q - 1, Z1))
-    assert free >= 1
-    return '(29) with matrices, for all products of two and of four Majorana operators. Five pure states of fixed parity that are not Gaussian, with four and five modes, from the definition and in exact numbers: that Z is not negative for %d ways to share them, and that in %d mergers of two parties, down to two parties, it is never larger than the square of the next one' % (k, pairs)
+    assert free >= 1 and third >= 1
+    # the signs give the ordinary entropy if only two parties share something: for four parties the fourth power of the purity of one of them
+    two = {'00': G(2), '11': G(1, 1)}
+    some = {b + '00': v for b, v in two.items()}
+    for w in ((0, 1, 2, 3), (2, 0, 1, 3), (3, 1, 0, 2)):
+        assert by_copies(some, 4, w) == sum(((v * v.conj()).x) ** 2 for v in two.values()) ** 4
+    # both bounds in (b) are reached: a pair of two entangled modes, merged, and a party that shares nothing
+    bell = {'0000': G(1), '1100': G(1)}
+    Z4, same, other = by_copies(bell, 4), by_copies(bell, 3, (0, 0, 1, 2)), by_copies(bell, 3, (0, 1, 2, 2))
+    assert same == 2 ** 4 and Z4 * 16 == same ** 2 and Z4 == other ** 2       # 2^4 is the norm with four copies, that is the value 1
+    return '(29) with matrices, for all products of two and of four Majorana operators. Five pure states of fixed parity that are not Gaussian, with four and five modes, from the definition and in exact numbers: that Z is positive for %d ways to share them, and both sides of (31) in %d mergers of two parties, down to two parties; for three parties side by side, %d times, that it is the Z of Definition 2. That both bounds are reached. That the signs give the ordinary entropy if only two parties share something, for three choices of the two' % (k, pairs, third)
 
 
 TESTS = dict(theorem_1=theorem_1, theorem_2=theorem_2, theorem_3=theorem_3, proposition_4=proposition_4, theorem_5=theorem_5, theorem_6=theorem_6, theorem_7=theorem_7, theorem_8=theorem_8, theorem_9=theorem_9, theorem_10=theorem_10, proposition_11=proposition_11)

@@ -141,7 +141,7 @@
   };
   /* the sum of the squares of the three products of correlations, for three single modes: 32 times the sum over the six pairs of (p_i - p_j)^2 p_k p_l */
   A.gmSum = (p) => { let s = 0; for (let i = 0; i < 4; i++) for (let j = 0; j < i; j++) { const [k, l] = [0, 1, 2, 3].filter((q) => q !== i && q !== j); s += (p[i] - p[j]) ** 2 * p[k] * p[l]; } return 32 * s; };
-  A.GM_LINES = { low: 1 / 16, seen: 0.2660206861, high: 0.2729 };
+  A.GM_LINES = { low: 1 / 16, seen: 0.2660206861, high: 0.2701 };
   const FAN = 36, fanGrid = []; for (let a = FAN; a >= 0; a--) for (let b = Math.min(a, FAN - a); b >= 0; b--) for (let c = Math.min(b, FAN - a - b); c >= 0; c--) { const d = FAN - a - b - c; if (d >= 0 && d <= c) fanGrid.push([a, b, c, d]); }
   const family = (al) => { const e = (1 - al) / 4; return [1 - 3 * e, e, e, e]; };
   /* the sum across, the amount up. One point for each state of three single modes on a grid, with all orders of the four numbers once. Every state of every size lies between the two straight lines */
@@ -154,7 +154,7 @@
     S.push(`<path data-family="1" d="${line({ pts: Array.from({ length: 241 }, (_, i) => { const p = family(1 - (i / 240) * (4 / 3)); return [x(A.gmSum(p)), y(A.gm(p).v)]; }) })}" fill="none" stroke="${col('ink')}" stroke-width="2.2"/>`);
     /* large systems lie there too: the critical ring, whose limit is known from conformal field theory */
     const R = X.ring, sq = (cx, cy, a) => `<rect ${a}x="${f(cx - 2.7)}" y="${f(cy - 2.7)}" width="5.4" height="5.4" fill="${col('ink')}" stroke="${col(o.page ? 'surface' : 'page')}" stroke-width="0.9"/>`; S.push(...R.map(([m, s, g]) => sq(x(s), y(g), `data-ring="${m}" `)), sq(x(0.4), y(0.0105), ''), T(x(0.4) + 9, y(0.0105) + 4, `critical ring, 3 to ${3 * R[R.length - 1][0]} modes`, s, col, { c: 'ink' }));
-    const u = o.page ? 'the sum' : '\u03a3'; S.push(T(x(1.24), y(K.low * 1.24) + 25, `${u} / 16`, s, col, { a: 'end', c: 'ink' }), T(x(0.785), y(0.222), `0.273 \u00d7 ${u}`, s, col, { c: 'ink', a: 'end' }), T(x(0.9), y(0.222), `0.266 \u00d7 ${u}`, s, col, { c: 'ink' }));
+    const u = o.page ? 'the sum' : '\u03a3'; S.push(T(x(1.24), y(K.low * 1.24) + 25, `${u} / 16`, s, col, { a: 'end', c: 'ink' }), T(x(0.785), y(0.222), `0.2701 \u00d7 ${u}`, s, col, { c: 'ink', a: 'end' }), T(x(0.9), y(0.222), `0.266 \u00d7 ${u}`, s, col, { c: 'ink' }));
     if (o.now) S.push(ring(x(o.now[0]), y(o.now[1]), 4.6, col));
     S.push(T(w - r, h - 5, o.page ? 'sum of the squares of three products of correlations' : 'the sum \u03a3', s, col, { a: 'end' }), T(l - 7, 10, 'GM2', s, col, { a: 'end' }));
     return { svg: S.join(''), w, h, n: fanGrid.length, rings: R.length };

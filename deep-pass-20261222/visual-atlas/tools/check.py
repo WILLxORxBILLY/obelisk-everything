@@ -1396,7 +1396,7 @@ def figure3_check():
         a_, b_, c_ = (pur(range(2 * m * i, 2 * m * (i + 1))) for i in range(3))
         near = max(near, abs(-.5 * math.log(d.real / 4. ** (2 * m) / (a_ * b_ * c_)) - g), abs(d.imag), abs(sum(sum(W[i][k] * W[k][j] for k in range(2 * m * q, 2 * m * (q + 1))) ** 2 for q in range(3) for i in range(n) for j in range(n) if i // (2 * m) != q != j // (2 * m) != i // (2 * m)) / 2 - s))
     ok('Figure 3: the squares stand at the critical ring, and the small rings are right by another formula', [m for m, _, _ in R] == [m for m, _, _ in X] == [1, 2, 4, 8, 16, 32, 64] and near < 1e-10 and max(max(abs(x - x0 - kx * s), abs(y - y0 + ky * g)) for (_, x, y), (_, s, g) in zip(R, X)) < .011 and abs(2 * X[-1][2] - X[-2][2] - math.log(2) / 8) < 2e-5, '%d rings; difference %.0e; (log 2)/8 = %.5f and the squares end at %.5f' % (len(R), near, math.log(2) / 8, X[-1][2]))
-    ok('Figure 3: the straight lines are the two bounds of Theorem 2 and the largest quotient that was found', abs(k['low'] - 1 / 16) < 1e-4 and abs(k['high'] - .2729) < 2e-4 and abs(k['seen'] - .26602) < 3e-4, k)
+    ok('Figure 3: the straight lines are the two bounds of Theorem 2 and the largest quotient that was found', abs(k['low'] - 1 / 16) < 1e-4 and abs(k['high'] - .2701) < 2e-4 and abs(k['seen'] - .26602) < 3e-4, k)
     f = lambda a: .5 * math.log1p(a * a * (1 - a) ** 2 * (3 + 2 * a + a * a) / (1 + 4 * a ** 3 + 3 * a ** 4)) / (6 * a * a * (1 - a) ** 2)
     ok('the largest quotient in the family in the proof of Theorem 2 (c)', abs(max(f(i / 1e5) for i in range(10 ** 4, 3 * 10 ** 4)) - .2660206861) < 1e-9 and '0.26602' in read(os.path.join(ATLAS, 'GAUSSIAN.md')))
 

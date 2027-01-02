@@ -1,5 +1,5 @@
 Obelisk visual atlas: checks. Agent-written log of tools/check.py.
-Built from deep pass v122, commit e115008890b52701df533105693509b1f03bb58d. Run at 2027-01-02 08:58 UTC (when the check ran; not part of the theory).
+Built from deep pass v122, commit e115008890b52701df533105693509b1f03bb58d. Run at 2027-01-02 09:23 UTC (when the check ran; not part of the theory).
 
 1. Data modules against their sources
   pass the source files still have the checksums the atlas was built from: 11 files
@@ -301,7 +301,7 @@ Built from deep pass v122, commit e115008890b52701df533105693509b1f03bb58d. Run 
   pass the PDF of the note holds every statement and says that no human expert has reviewed it
   pass Figure 3: every state of the grid stands at its sum and its amount, and none is outside the lines: 478 states, largest distance 0.005
   pass Figure 3: the squares stand at the critical ring, and the small rings are right by another formula: 7 rings; difference 3e-15; (log 2)/8 = 0.08664 and the squares end at 0.08564
-  pass Figure 3: the straight lines are the two bounds of Theorem 2 and the largest quotient that was found: {'low': 0.06249871983750334, 'high': 0.2728956362304897, 'seen': 0.266016100796526}
+  pass Figure 3: the straight lines are the two bounds of Theorem 2 and the largest quotient that was found: {'low': 0.06249871983750334, 'high': 0.2701015598625117, 'seen': 0.266016100796526}
   pass the largest quotient in the family in the proof of Theorem 2 (c)
   pass Figure 4: one bar for each number of parties from 2 to 12, as high as its value, and two parties have none: 132.50 units for 1
   pass Figure 4: the light lines stand at log q - 1
@@ -350,7 +350,7 @@ Built from deep pass v122, commit e115008890b52701df533105693509b1f03bb58d. Run 
   pass plates: no text is cut: {'figure-1.svg': 0, 'figure-2.svg': 0, 'figure-3.svg': 0, 'figure-4.svg': 0, 'papers.svg': 0, 'claims.svg': 0, 'twins.svg': 0, 'shares.svg': 0, 'join.svg': 0, 'lanes.svg': 0, 'islands.svg': 0, 'corrections.svg': 0, 'algebra.svg': 0}
   pass plates: none is older than its page or its data: all made from the present files
   pass print: no PDF holds a Type 3 font: 15 files
-  pass print: no word leaves its sheet: 61382 words
+  pass print: no word leaves its sheet: 62491 words
   pass print: no word covers another one, on any plate or figure: []
   pass words: each special word of the list stands in a claim: 33 words
   pass words: each meaning names a source that exists: 23 sources
@@ -377,37 +377,37 @@ Built from deep pass v122, commit e115008890b52701df533105693509b1f03bb58d. Run 
   pass index.html: no error, no warning, no network request: ready in 0.7 s with software rendering
   pass index.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [], 'tab': True}
   pass index.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass results.html: no error, no warning, no network request: ready in 1.6 s with software rendering
+  pass results.html: no error, no warning, no network request: ready in 1.2 s with software rendering
   pass results.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [], 'tab': True}
   pass results.html: nothing wider than the window, every control named: overflow 0, unnamed 0
   pass gaussian.html: no error, no warning, no network request: ready in 3.6 s with software rendering
   pass gaussian.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [], 'tab': True}
   pass gaussian.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass papers.html: no error, no warning, no network request: ready in 6.6 s with software rendering
+  pass papers.html: no error, no warning, no network request: ready in 6.3 s with software rendering
   pass papers.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [], 'tab': True}
   pass papers.html: nothing wider than the window, every control named: overflow 0, unnamed 0
   pass claims.html: no error, no warning, no network request: ready in 0.8 s with software rendering
   pass claims.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [], 'tab': True}
   pass claims.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass twins.html: no error, no warning, no network request: ready in 5.1 s with software rendering
+  pass twins.html: no error, no warning, no network request: ready in 4.2 s with software rendering
   pass twins.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [456], 'tab': True}
   pass twins.html: nothing wider than the window, every control named: overflow 0, unnamed 0
   pass shares.html: no error, no warning, no network request: ready in 4.6 s with software rendering
   pass shares.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [456], 'tab': True}
   pass shares.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass join.html: no error, no warning, no network request: ready in 3.4 s with software rendering
+  pass join.html: no error, no warning, no network request: ready in 14.0 s with software rendering
   pass join.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [456], 'tab': True}
   pass join.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass lanes.html: no error, no warning, no network request: ready in 15.2 s with software rendering
+  pass lanes.html: no error, no warning, no network request: ready in 13.5 s with software rendering
   pass lanes.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [], 'tab': True}
   pass lanes.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass islands.html: no error, no warning, no network request: ready in 4.7 s with software rendering
+  pass islands.html: no error, no warning, no network request: ready in 4.6 s with software rendering
   pass islands.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [456], 'tab': True}
   pass islands.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass corrections.html: no error, no warning, no network request: ready in 4.1 s with software rendering
+  pass corrections.html: no error, no warning, no network request: ready in 4.5 s with software rendering
   pass corrections.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [456], 'tab': True}
   pass corrections.html: nothing wider than the window, every control named: overflow 0, unnamed 0
-  pass algebra.html: no error, no warning, no network request: ready in 5.0 s with software rendering
+  pass algebra.html: no error, no warning, no network request: ready in 4.5 s with software rendering
   pass algebra.html on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high: {'wide': 0, 'cut': [], 'stage': [456], 'tab': True}
   pass algebra.html: nothing wider than the window, every control named: overflow 0, unnamed 0
   pass home: obligations shown: 4
@@ -592,7 +592,7 @@ Built from deep pass v122, commit e115008890b52701df533105693509b1f03bb58d. Run 
   pass results, keyboard: Enter on a record id opens the record: **Nothing that has happened forces that.** The same record, 
   pass results, keyboard: Escape closes it: false
   pass gaussian: statements and definitions on the page, in order: ['definition-1', 'definition-2', 'theorem-1', 'theorem-2', 'theorem-3', 'proposition-4', 'theorem-5', 'theorem-6', 'theorem-7', 'theorem-8', 'theorem-9', 'definition-3', 'theorem-10', 'proposition-11']
-  pass gaussian: every formula is set, and no raw markup is left: 2023 formulas
+  pass gaussian: every formula is set, and no raw markup is left: 2114 formulas
   pass gaussian: no formula is wider than its column
   pass gaussian: no dead link, and every record opens
   pass gaussian: statements that say "Review by a human expert: None yet": 11
@@ -667,7 +667,7 @@ Built from deep pass v122, commit e115008890b52701df533105693509b1f03bb58d. Run 
   pass no e-mail address, home path, scratch path, machine name or key in any text file: 166 files
   pass no record quotes the protected lines of founder-message-locators.jsonl
   pass nothing outside visual-atlas is changed
-  pass no file over 50 MB: atlas total 48.5 MB in 240 files
+  pass no file over 50 MB: atlas total 48.1 MB in 238 files
 
 7. Would these checks notice damage? One fault planted at a time in a copy of the data (tools/selftest.py)
   pass an undamaged copy: passes
