@@ -1574,3 +1574,12 @@ For hard problem 3, "why three" and "why the same everywhere".
 - **Each fault costs ways as well** (`checks/RolledUpScan.py`): of 20,000 changes of two links in a closed net none gives more, and no turned sign does.
 - **A rolled-up direction is a mass** (`heavy`). So the runaway of step 554 and a direction that rolls up are one thing.
 - **Open:** how many are rolled up, and why there are light things.
+
+## Does a large space fall apart by itself? (Jan 2, Pusey session, step 638)
+
+For the Ellis session's test on step 626, and for hard problem 3.
+- **Not by single changes** (`checks/WallScan.py`): every change of two links loses ways, 0.26 in the logarithm at least, and so do some 5,000 of three close by.
+- **But a block of 64 places that closes on itself has about as many ways or more in the end,** and a larger one has more.
+- **The wall is 1.4 to 1.7 in the logarithm on the way tried,** row by row. That is not high.
+- **So room that is there stays, if links change a few at a time,** but it does not come by itself.
+- **Open:** the least wall, what light and things do to it, and how room is there at the start.
