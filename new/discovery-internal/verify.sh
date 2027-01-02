@@ -22,6 +22,9 @@ python3 -B check.py "$src" >"$OUT/check.log"
 bash formal.sh "$src"
 python3 -B pack.py "$src" >"$OUT/pack.log"
 bash test.sh
+python3 -B mean.py
+OUT="$OUT/unmarked" python3 -B unmarked.py "$src" >"$OUT/unmarked.log"
+diff -qr unmarked "$OUT/unmarked"
 for f in evidence/*;do cmp "$f" "$OUT/${f#evidence/}";done
 (cd "$OUT" && sha256sum -c images.sha256)
 bash native.sh "$src"
