@@ -668,6 +668,50 @@ def join_checks():
     ok('join: the claims that lead to this view exist, and each leads to a trial that exists', set(links) <= set(X['claims']) <= nodes and all(not v or v in {c['id'] for c in X['cases']} for v in links.values()), links)
 
 
+def ledger_checks():
+    """what each result costs: every premise and every sentence where it stands, and no premise too many or too few. Own code, apart from tools/ledger.py"""
+    say()
+    say('4d3. The ledger: what each result costs, and who supplied it')
+    X, N = read_js('ledger.js'), jload(os.path.join(HERE, 'ledger_notes.json'))
+    L = read(os.path.join(DEEP, 'PREMISE-LEDGER.md')).splitlines()
+    line = lambda at: read(os.path.join(REPO, at.rsplit(':', 1)[0])).splitlines()[int(at.rsplit(':', 1)[1]) - 1]
+    cells = lambda l: [c.strip() for c in l.strip()[1:-1].split(' | ')]
+    table = [cells(l) for l in L if re.match(r'\| (W \(|I \(|P1 \(|P2 \||S\d+ \|)', l)]
+    own = [[c[0].split()[0], c[1]] + ([c[2]] if c[0].startswith(('W', 'I', 'P1')) else [c[3]]) for c in table if len(c) == 4]
+    same('ledger: the premises with a sign, their words and their status, as the two tables of PREMISE-LEDGER.md have them', [[p['id'], p['text'], p['status']] for p in X['premises'] if p['kind'] != 'unnumbered'], own)
+    same('ledger: how many readings, premises of sessions, and premises without a number', [sum(p['kind'] == k for p in X['premises']) for k in ('reading', 'session', 'unnumbered')], [3, 20, len(N['unnumbered'])])
+    gave = [cells(l) for l in L[L.index('## From the register (R)'):L.index(next(l for l in L if l.startswith('## Readings')))] if re.match(r'\| (?!Premise \||-)', l)]
+    same('ledger: the stones are the rows of its table on the register', [[s['text'], s['where']] for s in X['stones']], [c[:2] for c in gave])
+    same('ledger: entries whose words do not stand word for word in the line that is named', [x['words'][:60] for x in [q for r in X['results'] for q in r['quotes']] + [p for p in X['premises'] if p['kind'] == 'unnumbered'] + X['left'] + list(X['sayings'].values()) if x['words'] not in line(x['at'])] + [p['id'] for p in X['premises'] if p['kind'] != 'unnumbered' and not (line(p['at']).startswith('| ' + p['id']) and p['text'] in line(p['at']))] + [s['id'] for s in X['stones'] if s['text'] not in line(s['at'])], [])
+    # which premises does a sentence name? Read letter by letter, with "S0 to S5" written out
+    nn, bad = {r['id']: r for r in N['results']}, []
+    for r in X['results']:
+        t = ' '.join(q['words'] for q in r['quotes'])
+        for a, b in re.findall(r'S(\d+) to S(\d+)', t):
+            t = t.replace('S%s to S%s' % (a, b), ' '.join('S%d' % i for i in range(int(a), int(b) + 1)))
+        words = set(re.split(r'[^A-Za-z0-9]+', re.sub(r'\bI(?= of\b)|`[^`]*`', ' ', t)))
+        says = {i for i in words if re.fullmatch(r'W|I|P[12]|S\d+', i)} | set(nn[r['id']].get('means', {}))
+        if says - set(nn[r['id']].get('not', [])) != set(r['needs']) or any(w not in ' '.join(q['words'] for q in r['quotes']) for w in nn[r['id']].get('means', {}).values()):
+            bad.append([r['id'], sorted(says ^ set(r['needs']))])
+    same('ledger: results whose sentences name other premises than the tower has', bad, [])
+    ok('ledger: a premise that a sentence names only to set it aside is under no such result', all(not set(nn[r['id']].get('not', [])) & set(r['needs']) for r in X['results']) and sum(len(r.get('not', [])) for r in N['results']) >= 6)
+    cost = [len(r['needs']) for r in X['results']]
+    ok('ledger: fewest premises first, and no result twice', cost == sorted(cost) and len({r['id'] for r in X['results']}) == len(cost), ' '.join(map(str, cost)))
+    used = {i for r in X['results'] for i in r['needs']}
+    same('ledger: which premises are used, not needed here, or withdrawn', {p['id']: p['state'] for p in X['premises']}, {p['id']: 'withdrawn' if p.get('status', '').startswith('Withdrawn') else 'used' if p['id'] in used else 'idle' for p in X['premises']})
+    S_ = read(os.path.join(DEEP, 'STATE.md')).splitlines()
+    chain = [l for l in S_[S_.index('## The current chain'):] if l.startswith('| ')]
+    chain = [cells(l)[0] for l in chain[:next((i for i, l in enumerate(chain) if l.startswith('| ---')), len(chain))] if not l.startswith('| Step')]
+    ids = {r['id'] for r in X['results']} | {p['id'] for p in X['premises']}
+    ok('ledger: each row of the chain in STATE.md is there, as a result or as the premise that it names', len(chain) == len(N['chain']) >= 10 and all(c.startswith(w) and l and set(l) <= ids for c, (w, l) in zip(chain, N['chain'])), '%d rows' % len(chain))
+    logs = [[c, read(os.path.join(DEEP, 'tools', c + '.log')).rstrip().splitlines()[-1][:400]] for r in X['results'] for c, _ in r['check']]
+    ok('ledger: the last line of every log of the deep pass is the one shown, and says PASS', logs == [c for r in X['results'] for c in r['check']] and all('PASS' in l and 'FAIL' not in l for _, l in logs), '%d logs' % len(logs))
+    ok('ledger: the role of a result is countermodel for the one that says what is not forced, and derived for the others', [r['id'] for r in X['results'] if r['role'] != 'derived'] == ['static'] and X['results'][0]['role'] == 'countermodel')
+    t = read(os.path.join(ATLAS, 'plates', 'ledger.svg'))
+    want = sorted('%s/%s' % (r['id'], i) for r in X['results'] for i in r['needs'])
+    same('ledger.svg: cages in the towers, cages in the grid, results, stones, entries below, and how many results each premise carries', [sorted(re.findall(r'data-cage="([^"]+)"', t)), sorted(re.findall(r'data-cell="([^"]+)"', t)), re.findall(r'data-result="(\w+)"', t), len(re.findall(r'data-stone=', t)), re.findall(r'data-entry="(\w+)"', t), re.findall(r'data-carries="([^"]+)"', t)], [want, want, [r['id'] for r in X['results']], len(X['stones']), [r['id'] for r in X['results']], ['%s/%d' % (p['id'], sum(p['id'] in r['needs'] for r in X['results'])) for p in X['premises'] if p['state'] == 'used']])
+
+
 def lanes_checks():
     """who read whom, worked out again with other means: plain sets and a count of arrows, where the builder uses bits and a search"""
     say()
@@ -1099,6 +1143,7 @@ def page_checks(dag):
     algebra_page(P['algebra'])
     lanes_page(P['lanes'])
     join_page(P['join'])
+    ledger_page(P['ledger'])
     twins_page(P['twins'])
     shares_page(P['shares'])
     results_page(P['results'])
@@ -1673,7 +1718,7 @@ def tour_check(G):
     same('reading path: the steps of tools/tour.json are on the pages', [(s['page'], s['at'], s['title'], s['text']) for s in steps], [(s['page'], s['at'], s['title'], s['text']) for s in read_js('meta.js')['tour']])
     href = lambda k: '%s?tour=%d%s' % (steps[k]['page'], k + 1, '#' + steps[k]['at'] if steps[k]['at'] else '')
     C, n = read_js('corrections.js'), lambda v: format(v, ',')
-    num = dict(claims=n(len(read_js('claims.js')['nodes'])), trials=n(len(read_js('join.js')['cases'])), lanes=n(len(read_js('lanes.js')['lanes'])), audits=n(len(C['audits'])), findings=n(len(C['findings'])))
+    num = dict(claims=n(len(read_js('claims.js')['nodes'])), trials=n(len(read_js('join.js')['cases'])), results=n(len(read_js('ledger.js')['results'])), alone=n(sum(not r['needs'] for r in read_js('ledger.js')['results'])), lanes=n(len(read_js('lanes.js')['lanes'])), audits=n(len(C['audits'])), findings=n(len(C['findings'])))
     for i, (s, g) in enumerate(zip(steps, G)):
         want = s['title'] + '. ' + re.sub(r'\{(\w+)\}', lambda m: num[m[1]], s['text'])
         ok('reading path, step %d: %s' % (i + 1, s['title']), not g['log'] and s['want'] in g['shows'] and g['text'] == want and g['next'] == (href(i + 1) if i + 1 < len(steps) else 'index.html') and g['wide'] <= 0 and all(h >= 320 for h in g['stage']), {k: g[k] for k in ('shows', 'next', 'wide', 'high', 'stage', 'log')} if s['want'] in g['shows'] and g['text'] == want else g)
@@ -1685,6 +1730,7 @@ def home_page(p):
     t = re.sub(r'\s+', ' ', c['said'])
     ok('home: says at the top that agents wrote it, that no human expert has reviewed it, and that it makes no claim about physics', 'Agent-written research notes. No human expert has reviewed them. They make no claim about physics.' in t)
     ok('home: quotes F1, F2 and the verdict', all(q['text'].replace('`', '') in t for q in read_js('meta.js')['primitives']) and 'under the existing primitives, none of the four is forced.' in t)
+    same('home: the same number of claims in all three places', c['claims'], [str(len(cl['nodes']))] * 3)
     say_ = dict(none='Written proofs, reported. Not rechecked.', part='Rechecked by the deep pass, an AI agent, in part:', full='Rechecked by the deep pass, an AI agent:')
     ok('home: each badge in words', all(b.startswith(say_[cl['evidence'][o]['state']]) for o, b in zip(('O1', 'O2', 'O3', 'O4'), c['badges'])) and len(c['badges']) == 4, '; '.join(c['badges']))
     same('home: every view has its marks in the key', sorted(c['contracts']), sorted(read_js('encodings.js')['views']))
@@ -1771,6 +1817,35 @@ def join_page(p):
     same('join: rows of the table', q['rows'], len(X['cases']) + len(X['likes']) + len(X['facts']))
     for k, w in zip(p['keys'], ('No trial on record', X['cases'][0]['name'], 'false', X['outs']['record']['name'])):
         ok('join, keyboard: ' + k['name'], w in str(k['got']), k['got'])
+
+
+def ledger_page(p):
+    X, q, c = read_js('ledger.js'), p['probe'], p['counts']
+    R, need = X['results'], [(r['id'], i) for r in X['results'] for i in r['needs']]
+    used = [x['id'] for x in X['premises'] if x['state'] == 'used']
+    same('ledger: on the page, cages, results with a glyph and a plate, stones, cells of the grid, boxes', [c[k] for k in ('cages', 'glyphs', 'plinths', 'stones', 'cells', 'boxes')], [len(need), len(R), len(R), len(X['stones']), len(need), len(used)])
+    same('ledger: the cages of each tower, from the ground up, and their signs', q['towers'], [r['needs'] for r in R])
+    kind = {x['id']: x['kind'] for x in X['premises']}
+    ok('ledger: each cage has the same height, and the only gap lies between the readings and the rest', all(abs(b - a - (19 + (7 if kind[i] == 'reading' and kind[j] != 'reading' else 0))) < 1e-3 for r, y in zip(R, q['heights']) for a, b, i, j in zip(y, y[1:], r['needs'], r['needs'][1:])) and all(not y or abs(y[0] - 9.5) < 1e-3 for y in q['heights']))
+    same('ledger: for each premise, refused alone, the results that fall', q['falls'], {i: [r['id'] for r in R if i in r['needs']] for i in used})
+    same('ledger: crosses for each premise refused alone: thick ones and thin ones', q['crosses'], {i: [sum(i in r['needs'] for r in R)] * 2 for i in used})
+    read_ = {x['id'] for x in X['premises'] if x['kind'] == 'reading'}
+    same('ledger: how many results stand with everything, with the three readings, with nothing', q['grants'], [len(R), sum(set(r['needs']) <= read_ for r in R), sum(not r['needs'] for r in R)])
+    same('ledger: every premise opens its words, its status or its sentence, and its place', q['premises'], [[x['id'], True] for x in X['premises']])
+    same('ledger: every result opens its sentences with their places, its premises and its logs', q['results'], [[r['id'], True, len(r['needs'])] for r in R])
+    zero = sum(not r['needs'] for r in R)
+    costs = [len(r['needs']) for r in R if r['needs']]
+    ok('ledger: the numbers in the first sentence', '%d of its %d main results stand on the register alone. The others stand on %d to %d premises' % (zero, len(R), min(costs), max(costs)) in q['sub'], q['sub'][:160])
+    same('ledger: dashes under a ball are grey exactly for what stands on the register alone', q['grey'], [r['id'] for r in R if r['role'] == 'derived' and not r['needs']])
+    ok('ledger: no name of a result is cut by the edge, from either direction', all(v >= 4 for v in q['ends']), ', '.join('%.0f' % v for v in q['ends']) + ' pixels to the edge')
+    same('ledger: the number at the end of each row and under each column', q['sums'], [[sum(i in r['needs'] for r in R) for i in used], [len(r['needs']) for r in R]])
+    same('ledger: rows of the two tables', q['rows'], [len(R), len(X['premises'])])
+    bad = [h for h in p['hover'] if h['want'] != h['got']]
+    ok('ledger: pointing at a glyph, a cage or a stone finds it', len(p['hover']) >= 30 and not bad, bad or '%d of %d' % (len(p['hover']), len(p['hover'])))
+    s = c['stats']
+    ok('ledger: drawing budget', s['calls'] <= 90 and s['triangles'] <= 900000, '%d draw calls, %d triangles' % (s['calls'], s['triangles']))
+    for k, w in zip(p['keys'], ('%d of %d' % (sum('S4' not in r['needs'] for r in R), len(R)), '%d of %d' % (len(R), len(R)), '%d of %d' % (zero, len(R)), R[0]['name'], 'false', 'Front')):
+        ok('ledger, keyboard: ' + k['name'], w in str(k['got']), k['got'])
 
 
 def lanes_page(p):
@@ -1890,7 +1965,7 @@ def main():
     if os.environ.get('ATLAS_READS'):
         sys.addaudithook(watch)
     dag = part(data_checks)
-    for f in (headline_checks, encoding_checks, algebra_checks, twins_checks, shares_checks, join_checks, places_checks, lanes_checks, results_checks, gaussian_checks, figure3_check, figure4_check, papers_checks, islands_checks,
+    for f in (headline_checks, encoding_checks, algebra_checks, twins_checks, shares_checks, join_checks, ledger_checks, places_checks, lanes_checks, results_checks, gaussian_checks, figure3_check, figure4_check, papers_checks, islands_checks,
               corrections_checks, pictures_check, print_check, words_check):
         part(f)
     if '--quick' not in sys.argv:

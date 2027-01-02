@@ -186,6 +186,79 @@
   ]
  },
  {
+  "id": "ledger",
+  "page": "ledger.html",
+  "stills": [
+   {
+    "w": 1680,
+    "h": 720,
+    "out": 1680
+   }
+  ],
+  "plates": [
+   {
+    "name": "ledger",
+    "page": "plate.html?p=ledger"
+   }
+  ],
+  "probe": "PROBES.ledger()",
+  "hues": [
+   "(atlasView.choose(null),atlasView.grantOnly(atlasView.USED))",
+   "atlasView.choose({p:'S4'})",
+   "(atlasView.choose(null),atlasView.grantOnly([]))",
+   "(atlasView.grantOnly(atlasView.USED),atlasView.look('front',true))"
+  ],
+  "hover": "atlasView.spots()",
+  "keys": [
+   {
+    "focus": ".lg input[data-k=\"cS4\"]"
+   },
+   {
+    "press": " ",
+    "wait": 250,
+    "name": "Space on a box refuses the premise",
+    "read": "document.querySelector('.ledger .say b').textContent"
+   },
+   {
+    "press": "1",
+    "wait": 200,
+    "name": "1 grants everything again",
+    "read": "document.querySelector('.ledger .say b').textContent"
+   },
+   {
+    "press": "3",
+    "wait": 200,
+    "name": "3 grants nothing",
+    "read": "document.querySelector('.ledger .say b').textContent"
+   },
+   {
+    "press": "1",
+    "wait": 200
+   },
+   {
+    "focus": ".lg thead button[data-k=\"r0\"]"
+   },
+   {
+    "press": "Enter",
+    "wait": 300,
+    "name": "Enter on a result opens its record",
+    "read": "document.querySelector('#drawer h2').textContent"
+   },
+   {
+    "press": "Escape",
+    "wait": 300,
+    "name": "Escape closes it",
+    "read": "String(document.querySelector('#drawer').classList.contains('open'))"
+   },
+   {
+    "press": "f",
+    "wait": 250,
+    "name": "F shows the front",
+    "read": "document.querySelector('#cam [aria-pressed=\"true\"]').textContent"
+   }
+  ]
+ },
+ {
   "id": "twins",
   "page": "twins.html",
   "stills": [

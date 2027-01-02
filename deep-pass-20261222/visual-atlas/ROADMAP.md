@@ -20,8 +20,9 @@ Agent-written. Most valuable first. New data from the deep pass always comes bef
 | 10 | A data dictionary, a manifest, and a way to do all of it again from one command: `python3 tools/build.py`, then `python3 tools/check.py` | done |
 | 11 | Every record on one map: how alike the quotes are, and who had read whom | done |
 | 11a | The join: which supplies were tried together, how each trial came out, and what nobody has tried | done |
-| 11b | A reading path for a newcomer: ten steps, one view each | done |
+| 11b | A reading path for a newcomer: eleven steps, one view each | done |
 | 11c | One record, all its places: each record card leads to every view that shows the record | done |
+| 11d | The ledger: what each result of the deep pass costs in supplied premises, and what falls when one is refused | done |
 | 12 | Corrections: what each later round and audit changed, old text beside new | done |
 | 13 | Print plates for every view | done for all built views |
 

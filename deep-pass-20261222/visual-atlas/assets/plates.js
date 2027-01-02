@@ -129,6 +129,46 @@
       const mm = 594;
       return { svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${f(H)}" width="${mm}mm" height="${f((mm * H) / W)}mm" font-family="'Inter Atlas', Inter, system-ui, 'Segoe UI', sans-serif"><title>${esc(X.title)}</title><desc>${esc(sub)}</desc><rect width="100%" height="100%" fill="#fff"/>${plain(S.join('\n'))}</svg>`, mm: [mm, f((mm * H) / W)] };
     },
+    /* what each result costs: the towers from the front, the same as a grid, and every result with its premises and its places */
+    ledger: () => {
+      const X = D.ledger, R = X.results, W = 1760, pad = 44, S = [], n0 = R.filter((r) => !r.needs.length).length, body = (t, x, y, w, k, size, c) => { const l = A.wrap(t, `400 ${size}px 'Inter Atlas'`, w, k); l.forEach((q, i) => S.push(T(x, y + i * (size + 2.6), q, size, { c: c || 'ink-2' }))); return y + l.length * (size + 2.6); };
+      const title = 'What each result costs, and who supplied it', sub = `The deep pass keeps a ledger of every premise that it uses. ${n0} of its ${R.length} main results stand on the register alone. The others stand on ${Math.min(...R.filter((r) => r.needs.length).map((r) => r.needs.length))} to ${Math.max(...R.map((r) => r.needs.length))} premises that were supplied: readings of the register, and what sessions added. Nothing here says that a premise is true. Nobody adopted them.`;
+      S.push(T(pad, 46, title, 30, { w: 660 }), ...A.wrap(sub, "400 15px 'Inter Atlas'", W - 2 * pad, 2).map((t, i) => T(pad, 70 + i * 19, t, 15, { c: 'ink-2' })));
+      const k = 1.27, left = (A.ledgerPitch * R.length + 24) * k, ground = 702;
+      S.push(`<g data-object="ledger-front">${A.ledgerFront(pad, ground, k, col, 1.62)}</g>`);
+      /* the grid, with the names of the results upright over it */
+      const gx = pad + left + 46, gw = W - pad - gx, lead = 292, cw = (gw - lead - A.ledgerSum) / R.length, gy = 318;
+      R.forEach((r, j) => { const x = gx + lead + cw * (j + 0.5) + 4; S.push(`<text x="${f(x)}" y="${gy - 8}" font-size="11.5" font-weight="560" transform="rotate(-90 ${f(x)} ${gy - 8})" fill="${col('ink')}">${esc(r.name)}</text>`); });
+      S.push(`<text x="${f(W - pad - 4)}" y="${gy - 8}" font-size="11.5" font-weight="560" transform="rotate(-90 ${f(W - pad - 4)} ${gy - 8})" fill="${col('ink-2')}">Results that need it</text>`);
+      const g = A.ledgerGrid(gx, gy, gw, 15.6, lead, col);
+      S.push(`<g data-object="ledger-grid">${g.svg}</g>`, T(gx, g.end + 9, 'Premises supplied', 11, { w: 640, c: 'ink-2' }));
+      R.forEach((r, j) => S.push(T(gx + lead + cw * (j + 0.5), g.end + 9, String(r.needs.length), 11.5, { a: 'middle', w: 600 })));
+      /* every result: what it says, what it needs, where that stands */
+      const top = Math.max(ground + 86, g.end + 52), cw4 = (W - 2 * pad) / 4;
+      S.push(`<path d="M${pad} ${f(top - 24)}H${W - pad}" stroke="${col('line-2')}" stroke-width=".8"/>`);
+      const place = (at) => at.replace('deep-pass-20261222/', ''), tall = R.map((r) => 17 + A.wrap(r.say, "400 10.6px 'Inter Atlas'", cw4 - 30, 5).length * 13.2 + 15 + Math.ceil(new Set(r.quotes.map((q) => q.at)).size / 3) * 11 + 14), share = tall.reduce((a, b) => a + b, 0) / 4;
+      let c4 = 0, y = top, low = top, sum = 0;
+      R.forEach((r, j) => {
+        if (sum + tall[j] / 2 > share * (c4 + 1) && c4 < 3) { c4++; y = top; }
+        sum += tall[j];
+        const x = pad + c4 * cw4; S.push(`<g data-entry="${r.id}">${A.ledgerGlyph(r, x + 7, y - 5, 6.2, col)}</g>`, T(x + 22, y, r.name, 12.6, { w: 640 }));
+        let q = body(r.say, x + 22, y + 15, cw4 - 52, 6, 10.6);
+        S.push(T(x + 22, q + 1, r.needs.length ? 'Supplied: ' + r.needs.join(', ') : 'Supplied: nothing', 10.6, { w: 600 })); q += 13;
+        const P = [...new Set(r.quotes.map((v) => place(v.at)))]; for (let i = 0; i < P.length; i += 2) { S.push(T(x + 22, q, P.slice(i, i + 2).join('   '), 8.6, { m: 1, c: 'ink-2' })); q += 11; }
+        y = q + 13; low = Math.max(low, y);
+      });
+      const ky = low + 14;
+      S.push(`<path d="M${pad} ${f(ky - 20)}H${W - pad}" stroke="${col('line-2')}" stroke-width=".8"/>`, T(pad, ky, 'What each mark stands for', 13, { w: 640 }));
+      const M = D.encodings.views.ledger.filter((r) => !/^(Light|Crossed|Faded)/.test(r.look)), kw = (W - 2 * pad - 470) / 3, per = Math.ceil(M.length / 3); let ke = ky;
+      for (let c = 0; c < 3; c++) { let yy = ky + 20; for (const r of M.slice(c * per, (c + 1) * per)) { const x = pad + c * kw, l = A.wrap(r.look, "600 10.6px 'Inter Atlas'", 132, 3); l.forEach((t, i) => S.push(T(x, yy + i * 12.6, t, 10.6, { w: 600 }))); yy = Math.max(yy + l.length * 12.6, body(r.fact, x + 140, yy, kw - 164, 5, 10.4)) + 5; } ke = Math.max(ke, yy); }
+      S.push(T(pad, ke + 12, 'What the picture does not say', 13, { w: 640 })); let e1 = ke + 28; for (const t of X.limits) e1 = body(t, pad, e1, kw - 20, 3, 10.4) + 3;
+      S.push(T(pad + kw, ke + 12, 'Named in the ledger and not drawn', 13, { w: 640 })); let e2 = ke + 28; for (const t of X.left) e2 = body(t.say, pad + kw, e2, kw - 20, 3, 10.4) + 3;
+      const idle = X.premises.filter((p) => p.state !== 'used'); S.push(T(pad + 2 * kw, ke + 12, 'Premises that none of these results needs', 13, { w: 640 })); let e3 = ke + 28; for (const p of idle) e3 = body(`${p.id}: ${p.name}${p.state === 'withdrawn' ? ' (withdrawn)' : ''}`, pad + 2 * kw, e3, kw - 20, 2, 10.4) + 3;
+      const src = D.meta.sources.find((q) => q.file.endsWith('PREMISE-LEDGER.md')), by = ky - 14, H = Math.max(e1, e2, e3, by + 216) + 34;
+      S.push(block(W - pad - 440, by, { title, source: 'PREMISE-LEDGER.md and STATE.md of the deep pass; tools/ledger_notes.json', sum: 'sha256 ' + src.sha256, counts: `${R.length} results, ${X.premises.length} premises, ${R.reduce((n, r) => n + r.needs.length, 0)} cages, ${X.stones.length} stones` }));
+      const mm = 594;
+      return { svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${f(H)}" width="${mm}mm" height="${f((mm * H) / W)}mm" font-family="'Inter Atlas', Inter, system-ui, 'Segoe UI', sans-serif"><title>${esc(title)}</title><desc>${esc(sub)}</desc><rect width="100%" height="100%" fill="#fff"/>${plain(S.join('\n'))}</svg>`, mm: [mm, f((mm * H) / W)] };
+    },
     /* who read whom: the reading table, one commit with its past, and the agreements */
     lanes: () => {
       const X = D.lanes, R = A.reading, W = 1760, pad = 44, S = [], body = (t, x, y, w, n, size, c) => { const l = A.wrap(t, `400 ${size}px 'Inter Atlas'`, w, n); l.forEach((q, i) => S.push(T(x, y + i * (size + 3), q, size, { c: c || 'ink-2' }))); return y + l.length * (size + 3); };

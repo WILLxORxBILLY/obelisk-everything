@@ -13,15 +13,15 @@ What the atlas was built from.
 | Field | Shape | Meaning |
 |---|---|---|
 | `primitives` | list, 4 entries | The words of F1 and F2, each with its place |
-| `sheets` | list, 16 entries | The print sheets in `plates/`: the view, the name of the file, and whether there is an SVG beside the PDF, from `tools/views.json` |
-| `tour` | list, 10 entries | The reading path: the page, the state and the words of each step, from `tools/tour.json` |
+| `sheets` | list, 17 entries | The print sheets in `plates/`: the view, the name of the file, and whether there is an SVG beside the PDF, from `tools/views.json` |
+| `tour` | list, 11 entries | The reading path: the page, the state and the words of each step, from `tools/tour.json` |
 | `deep_pass_commit` | text | The newest commit that touches the files the atlas reads |
 | `deep_pass_version` | whole number | The newest numbered version of the deep pass at that commit |
 | `deep_pass_subject` | text | The first line of that commit message |
 | `rounds` | list, 11 entries | The reading rounds: name, what was read, the readers, the number of pinned commits, and the place. When something was collected stands there as a fact about the collection, not about the theory |
 | `readers` | list, 74 entries | Each reader file with its number of records |
 | `record_count` | whole number | All reader records |
-| `sources` | list, 11 entries | Each source file with its sha256 |
+| `sources` | list, 12 entries | Each source file with its sha256 |
 
 ## `data/claims.js`
 
@@ -102,6 +102,23 @@ All reader records.
 | `link` | text | What it connects to |
 | `assessment` | text | The judgement of the reader |
 | `at` | text | The line of the reader file |
+
+## `data/ledger.js`
+
+What each result of the deep pass costs: the premises that were supplied for it, and who supplied them.
+
+- **Made by:** `tools/ledger.py`
+- **From:** the tables of `PREMISE-LEDGER.md`, the chain in `STATE.md`, the logs in `deep-pass-20261222/tools/`; names and the choice of sentences from `tools/ledger_notes.json`
+- **On a page:** `window.ATLAS.ledger`
+
+| Field | Shape | Meaning |
+|---|---|---|
+| `stones` | list, 10 entries | What the register gives, leaves open or only proposes: one entry for each row of the first table of the ledger, with its line |
+| `premises` | list, 29 entries | Every premise of the ledger with its words, its status, where the ledger says it is used, and its line. Then the premises that the texts name without a number, each with the sentence that names it. `state` says whether a result here needs it |
+| `results` | list, 18 entries | The results, fewest premises first: role, what it says, the premises it needs, the sentences that name them with their places, and the last line of each log of its checks |
+| `left` | list, 4 entries | Results that the ledger names and that are not drawn, with the reason |
+| `sayings` | map, 3 entries | Sentences that the page quotes, with their places |
+| `limits` | list, 4 entries | What the picture does not say |
 
 ## `data/lanes.js`
 
@@ -395,7 +412,7 @@ The encoding contract: what every colour and every mark stands for.
 | `colour` | map, 9 entries | For each evidence role: hue, name, meaning |
 | `neutral` | map, 2 entries | What the greys stand for |
 | `ties` | map, 3 entries | What ink, dash and weight stand for |
-| `views` | map, 10 entries | For each view: each mark, its fact and its map |
+| `views` | map, 11 entries | For each view: each mark, its fact and its map |
 | `hex` | map, 2 entries | The colours, light and dark |
 | `words` | list, 33 entries | The special words in the claims: the word, the pattern that finds it, its meaning, and the record or statement that the meaning comes from |
 

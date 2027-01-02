@@ -6,6 +6,7 @@
   "claims-layout.js",
   "editions.json",
   "records.js",
+  "ledger.js",
   "lanes.js",
   "lanes-commits.tsv",
   "lanes-reading.tsv",
@@ -373,6 +374,20 @@
     "words": "Every different passage, word for word as it stood in git",
     "audits": "The names of the audits, in the order in which their files were committed",
     "findings": "Every finding: id, audit, grade, file, what the text said, what was wrong, what to do, the line of the file that holds it, and the passages that named it in some edition, as pairs of a document and a line"
+   }
+  },
+  "ledger.js": {
+   "key": "ledger",
+   "what": "What each result of the deep pass costs: the premises that were supplied for it, and who supplied them.",
+   "by": "`tools/ledger.py`",
+   "from": "the tables of `PREMISE-LEDGER.md`, the chain in `STATE.md`, the logs in `deep-pass-20261222/tools/`; names and the choice of sentences from `tools/ledger_notes.json`",
+   "fields": {
+    "stones": "What the register gives, leaves open or only proposes: one entry for each row of the first table of the ledger, with its line",
+    "premises": "Every premise of the ledger with its words, its status, where the ledger says it is used, and its line. Then the premises that the texts name without a number, each with the sentence that names it. `state` says whether a result here needs it",
+    "results": "The results, fewest premises first: role, what it says, the premises it needs, the sentences that name them with their places, and the last line of each log of its checks",
+    "left": "Results that the ledger names and that are not drawn, with the reason",
+    "sayings": "Sentences that the page quotes, with their places",
+    "limits": "What the picture does not say"
    }
   }
  }

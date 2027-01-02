@@ -2,6 +2,16 @@
 
 Agent-written. Newest first.
 
+## 27. What each result costs, and who supplied it
+- **A new view: [ledger.html](ledger.html).** The deep pass keeps a ledger of every premise that it uses. Until now the atlas did not show it. Here each of its 18 main results lies on a tower. The tower has one hollow cage for each premise that was supplied: first the readings of the register, then a gap, then what sessions added. The ground is the register itself.
+- **What one sees at a glance.** Three results lie on the ground: the algebra, that no meaning is silent to all, and that nothing static forces a step. All the others need something that was put in, from one premise to ten. Everything about a running process stands high.
+- **Grant or refuse.** Each premise has a box. Refuse one, and every result that needs it is crossed out, in the towers and in the grid beside them. With the three readings alone still only three of the 18 stand. A result that falls has lost this proof. Another proof may need less.
+- **Every cage has a source.** A tower holds exactly the premises that are named in a sentence of the deep pass, and the panel quotes that sentence with its place. The build stops if a sentence names other premises than the tower has. A second program reads the same tables in another way and compares.
+- The panel says how the results were chosen, which ones the ledger names and the picture leaves out, and that a tower counts premises and does not weigh them.
+- The reading path has an eleventh step: the ledger stands between the shares and the join.
+- The view has its print sheet, its rows in the key, keys for the keyboard, a table, and four planted faults in the self-test.
+- Two tests of the home page and of the reading view looked at too little, and are repaired.
+
 ## 26. The building of claims, and a home page that opens with it
 - **The 3D view of the claims is rebuilt.** Before, it was a cloud of thin lines and cards with letters of four pixels. Now the glyph of the role fills each card from far away, as a solid thing: a hollow cage for what is supplied, a ball for what is derived, half a ball and half a cage for a countermodel, a stack for a price, an open ring for what is open. So one sees the building at a glance: cages on the floor, results above them, countermodels under the verdict, and the open question on top. Come nearer, and the words appear.
 - **Each of the four directions has a use now.** From the front: questions by levels. From the side: reading rounds by levels. From the top: rounds by questions, with the verdict drawn as an outline only. The names face the reader in each of them.

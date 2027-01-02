@@ -1,0 +1,702 @@
+{
+ "_note": "Read by tools/ledger.py. Agent-written. The premises, their words and their status come from the tables of PREMISE-LEDGER.md. Here stand a short name for each, the results, and for each result the sentences that name what it needs. 'words' must be in the named file, word for word. 'means' says which words of a sentence stand for a premise that it does not name by its number. 'not' lists premises that a sentence names only to say that they are not used.",
+ "names": {
+  "W": "A positive comparison was performed",
+  "I": "An act leaves a new thing that may act",
+  "P1": "Choice reads only present profiles",
+  "P2": "Nothing has priority",
+  "S0": "There is a law of acts at all",
+  "S1": "Acts come in rounds, all at once",
+  "S2": "Shares are counts of things",
+  "S3": "One new thing for each pair",
+  "S4": "Each pair acts once",
+  "S5": "The start is finite",
+  "S6": "Only the newest things count",
+  "S7": "Items are operators",
+  "S8": "Order is what each step needs",
+  "S9": "Records stand beside comparisons",
+  "S10": "Records add up",
+  "S11": "From which starts one asks",
+  "S12": "A duty to go on",
+  "S13": "Any positive pair may act",
+  "S14": "One act is one pair",
+  "S15": "The form of an act",
+  "S16": "A lone fixed act is forced",
+  "S17": "Every run counts once",
+  "S18": "All runs are one object"
+ },
+ "stones": {
+  "F1": "items",
+  "F2": "otherness",
+  "D2, D3": "queries",
+  "F5": "distinctions",
+  "F7": "meanings",
+  "F8": "comparison",
+  "F13": "traces",
+  "F18": "the turn",
+  "F12": "law, choice",
+  "F4": "operators"
+ },
+ "stone_state": {
+  "F12": "open",
+  "F4": "proposed"
+ },
+ "unnumbered": [
+  {
+   "id": "T",
+   "name": "A rule that breaks ties",
+   "in": "PREMISE-LEDGER.md",
+   "words": "Given a supplied tie-break, an admitted selection that acts whenever an act is viable",
+   "say": "The register asks any admitted choice for a fixed tie-break. It does not give one."
+  },
+  {
+   "id": "D",
+   "name": "A fixed choice, without a seed",
+   "in": "PREMISE-LEDGER.md",
+   "words": "deterministic seedless selection, a whole-block step in global rounds, and P1 read pair by pair",
+   "say": "The same state always leads to the same acts, and nothing from outside picks them."
+  },
+  {
+   "id": "B",
+   "name": "A whole block at each step",
+   "in": "PREMISE-LEDGER.md",
+   "words": "deterministic seedless selection, a whole-block step in global rounds, and P1 read pair by pair",
+   "say": "All chosen pairs act in one step, and then the next round begins for everyone."
+  },
+  {
+   "id": "C",
+   "name": "A silent pair leaves a copy",
+   "in": "open-questions/FORMULATIONS.md",
+   "words": "with a selected silent pair leaving a copy (the copy convention)",
+   "say": "What a silent pair leaves if a law selects it: here a copy. In other places sessions chose nothing, or the sum."
+  },
+  {
+   "id": "L",
+   "name": "‘Retain’ read as ‘perform all’",
+   "in": "PREMISE-LEDGER.md",
+   "words": "Nothing in the register or the readings picks the first option, and \"retain\" is not \"perform\"",
+   "say": "A line of the Blueprint, which is not the register, says to retain the whole set of equal choices. Sessions read this as: perform all of them."
+  },
+  {
+   "id": "M",
+   "name": "An act is one map for all",
+   "in": "STATE.md",
+   "words": "if the action adds the actor to some targets and leaves the rest, as one map on all targets that keeps every comparison",
+   "say": "One act is one map on all targets, and no comparison changes by it. This is the condition of a theorem. That real acts are like this is a reading."
+  }
+ ],
+ "results": [
+  {
+   "id": "static",
+   "role": "countermodel",
+   "name": "Nothing static forces a step",
+   "say": "A table of comparisons can stand there with nothing ever done. So the register alone does not say that anything happens.",
+   "needs": [],
+   "check": [
+    "step_check"
+   ],
+   "quotes": [
+    {
+     "in": "STATE.md",
+     "words": "Nothing static forces a step (frozen and full worlds have one table) | settled in the sources."
+    }
+   ]
+  },
+  {
+   "id": "space",
+   "role": "derived",
+   "name": "No meaning is silent to all",
+   "say": "For each meaning but zero there is one that is other to it. In standard terms the comparison form is nondegenerate. This comes from the register and is not assumed.",
+   "needs": [],
+   "check": [
+    "roots_check"
+   ],
+   "quotes": [
+    {
+     "in": "STATE.md",
+     "words": "The comparison space is non-degenerate because of F7 and F8, not by assumption | derived"
+    }
+   ]
+  },
+  {
+   "id": "algebra",
+   "role": "derived",
+   "name": "The algebra",
+   "say": "The meanings and their comparison, the turn and its laws, and the five families of meanings that close. All this stands on the register and on standard mathematics.",
+   "needs": [],
+   "check": [
+    "foundations_operator_check",
+    "twentynine_check"
+   ],
+   "quotes": [
+    {
+     "in": "PREMISE-LEDGER.md",
+     "words": "**Rests on the register plus standard mathematics:** the algebra. That means the meaning space and its comparison (F7, F8); the turn and its laws (F18); the crossing (F19); preservation and force (F15, F16); positive closure; the five families as sets of meanings"
+    },
+    {
+     "in": "STATE.md",
+     "words": "the identities (B(T_a x, x) = B(a, x) and the probe rule) are derived from F8 and F18;"
+    }
+   ]
+  },
+  {
+   "id": "rigid",
+   "role": "derived",
+   "name": "An act changes all partners, or none",
+   "say": "If one act adds its actor to some targets, leaves the others, and keeps every comparison, then it changes every positive partner of the actor, or nothing at all.",
+   "needs": [
+    "M"
+   ],
+   "means": {
+    "M": "as one map on all targets that keeps every comparison"
+   },
+   "check": [
+    "rigidity_check"
+   ],
+   "quotes": [
+    {
+     "in": "STATE.md",
+     "words": "Inside one action: if the action adds the actor to some targets and leaves the rest, as one map on all targets that keeps every comparison, the targets changed are none or every positive partner, for any selector | theorem under those premises (A1 rigidity, Lean; checked over all selectors)."
+    }
+   ]
+  },
+  {
+   "id": "reads",
+   "role": "derived",
+   "name": "To prefer or to stop, read more",
+   "say": "In the rounds that sessions built, a priority or a stop needs a third thing to hold on to, or a law that reads how a thing was made.",
+   "needs": [
+    "S0",
+    "S1"
+   ],
+   "means": {
+    "S0": "In the session's round law",
+    "S1": "In the session's round law"
+   },
+   "check": [
+    "bare_law_check"
+   ],
+   "quotes": [
+    {
+     "in": "STATE.md",
+     "words": "In the session's round law, a priority or a stop needs a third anchor or a derivation-reading law."
+    }
+   ]
+  },
+  {
+   "id": "enlist",
+   "role": "derived",
+   "name": "New things may act too",
+   "say": "If a performed act leaves a thing that the rule is asked about, a rule that reads only profiles and nothing beyond the pair admits it, once one positive pair is admitted.",
+   "needs": [
+    "W",
+    "I",
+    "P1",
+    "P2"
+   ],
+   "half": {
+    "I": "only the half that says: an act leaves a new thing"
+   },
+   "check": [
+    "enlistment_check"
+   ],
+   "quotes": [
+    {
+     "in": "PREMISE-LEDGER.md",
+     "words": "a rule that reads only profiles (P1) and no anchor beyond the pair (P2) admits it once one positive pair is admitted (W)."
+    },
+    {
+     "in": "PREMISE-LEDGER.md",
+     "words": "So enlistment adds nothing beyond W, P1, P2 and the new-item half of I."
+    }
+   ]
+  },
+  {
+   "id": "tie",
+   "role": "derived",
+   "name": "It never stops, if ties are broken",
+   "say": "With a supplied tie-break and a duty to go on, some act happens at every step. This needs no rounds, and it allows priority.",
+   "needs": [
+    "W",
+    "I",
+    "S12",
+    "T"
+   ],
+   "not": [
+    "P2"
+   ],
+   "means": {
+    "T": "a supplied tie-break"
+   },
+   "check": [
+    "obl_tiebreak_check"
+   ],
+   "quotes": [
+    {
+     "in": "PREMISE-LEDGER.md",
+     "words": "Given a supplied tie-break, an admitted selection that acts whenever an act is viable (an obligation to act at every step, S12), readings W and I, and without P2 or the rounds:"
+    },
+    {
+     "in": "PREMISE-LEDGER.md",
+     "words": "**A step happens, and there is no last step in the sense \"never stops\"** (proved, OBL-TIEBREAK result 1;"
+    }
+   ]
+  },
+  {
+   "id": "all",
+   "role": "derived",
+   "name": "All positive pairs act, or none",
+   "say": "A law of rounds that reads only profiles, and lets nothing have priority, has no way to choose some of the positive pairs. If one of them acts, all do.",
+   "needs": [
+    "W",
+    "P1",
+    "P2",
+    "S0",
+    "S1"
+   ],
+   "check": [
+    "bare_law_check"
+   ],
+   "quotes": [
+    {
+     "in": "STATE.md",
+     "words": "Given premises P1 (the law reads profiles only) and P2, the only law of the session's form in which some positive comparison is performed (reading W) performs every positive comparison"
+    },
+    {
+     "in": "STATE.md",
+     "words": "derived for laws of the session's form (a set of pairs to perform, all at once; S0, S1), given P1 and P2."
+    }
+   ]
+  },
+  {
+   "id": "step",
+   "role": "derived",
+   "name": "A step happens",
+   "say": "Not from the register alone: it takes the readings, the two premises about choice, and a law of acts that sessions built.",
+   "needs": [
+    "W",
+    "I",
+    "P1",
+    "P2",
+    "S0"
+   ],
+   "means": {
+    "S0": "given a session-built law"
+   },
+   "check": [
+    "step_check",
+    "symmetry_premise_check"
+   ],
+   "quotes": [
+    {
+     "in": "PREMISE-LEDGER.md",
+     "words": "**Rests on the register plus readings, given a session-built law:** that a step happens, for the law \"every positive comparison is performed\" (reading W, reading I, premises P1 and P2)."
+    }
+   ]
+  },
+  {
+   "id": "only",
+   "role": "derived",
+   "name": "One act is forced only if it is alone",
+   "say": "With single acts in order and a duty to go on, a step is forced only if exactly one act is possible. That holds for 5 of 202 starts.",
+   "needs": [
+    "W",
+    "I",
+    "P1",
+    "P2",
+    "S12"
+   ],
+   "check": [
+    "sequential_forcing_check"
+   ],
+   "quotes": [
+    {
+     "in": "PREMISE-LEDGER.md",
+     "words": "With ordered single acts (F20), readings W and I, and premises P1 and P2, over all 202 starting tables up to 6 items"
+    },
+    {
+     "in": "PREMISE-LEDGER.md",
+     "words": "with an obligation added (S12), a step is forced only when exactly one act is viable: only the 5 one-edge starts force one step, and 197 force nothing;"
+    }
+   ]
+  },
+  {
+   "id": "fixed",
+   "role": "derived",
+   "name": "One fixed act: then it repeats",
+   "say": "Suppose an act is forced if it is the only one that every symmetry leaves in place. Then 136 of 202 starts force nothing, 14 force exactly one step, and 52 repeat one act for ever.",
+   "needs": [
+    "W",
+    "I",
+    "P1",
+    "P2",
+    "S13",
+    "S14",
+    "S16"
+   ],
+   "check": [
+    "sequential_forcing_check"
+   ],
+   "quotes": [
+    {
+     "in": "PREMISE-LEDGER.md",
+     "words": "With ordered single acts (F20), readings W and I, and premises P1 and P2, over all 202 starting tables up to 6 items"
+    },
+    {
+     "in": "PREMISE-LEDGER.md",
+     "words": "under the session's fixed-act rule (S13, S14, S16; a session reading): a directed turn is never forced, because an act and its reverse are always fixed together; produce forces nothing from 136 starts"
+    }
+   ]
+  },
+  {
+   "id": "repeat",
+   "role": "derived",
+   "name": "Equal shares, if rounds repeat",
+   "say": "If every positive pair acts again in every round, the shares become equal from all 126 connected starts of up to six things with more than three meanings.",
+   "needs": [
+    "W",
+    "P1",
+    "S0",
+    "S2",
+    "S12",
+    "D",
+    "B"
+   ],
+   "means": {
+    "D": "deterministic seedless selection",
+    "B": "a whole-block step in global rounds"
+   },
+   "check": [
+    "enlistment_check"
+   ],
+   "quotes": [
+    {
+     "in": "PREMISE-LEDGER.md",
+     "words": "Given W, a law of enactment and an obligation (S0, S12), deterministic seedless selection, a whole-block step in global rounds, and P1 read pair by pair, the per-pair rule performs every positive pair each round, repeats included. With counts per meaning (S2), every connected start up to 6 items with more than 3 meanings reaches equal weight (126 of 126)."
+    }
+   ]
+  },
+  {
+   "id": "machine",
+   "role": "derived",
+   "name": "Never stuck: an act is always open",
+   "say": "Take all runs together as one object. Then some act is always admitted. That it happens is another thing.",
+   "needs": [
+    "W",
+    "I",
+    "S0",
+    "S2",
+    "S3",
+    "S5",
+    "S15",
+    "S18"
+   ],
+   "half": {
+    "S0": "the acts that it admits are themselves a choice of this kind"
+   },
+   "not": [
+    "S17",
+    "S1",
+    "S4",
+    "S6"
+   ],
+   "check": [
+    "no_adopted_law_check"
+   ],
+   "quotes": [
+    {
+     "in": "PREMISE-LEDGER.md",
+     "words": "**The machine is a framing (S18).** It uses S15, W and I, and also S2, S3 and S5 and, for shares, a counting convention (S17). It needs no selection (A2) and does not use S1, S4 or S6."
+    },
+    {
+     "in": "PREMISE-LEDGER.md",
+     "words": "Its admitted acts, every produce on a positive pair, are themselves a choice of execution law of the S0 kind."
+    },
+    {
+     "in": "PREMISE-LEDGER.md",
+     "words": "Over it there is always an admitted act (proved): this is \"never stuck\"."
+    }
+   ]
+  },
+  {
+   "id": "third",
+   "role": "derived",
+   "name": "Exactly one third for each",
+   "say": "For the smallest start, two things that are other. If one counts every run once, with repeats, each of the three meanings has one third. Another way to count gives other shares.",
+   "needs": [
+    "W",
+    "I",
+    "S0",
+    "S2",
+    "S3",
+    "S5",
+    "S15",
+    "S17",
+    "S18"
+   ],
+   "half": {
+    "S0": "the acts that it admits are themselves a choice of this kind"
+   },
+   "not": [
+    "S1",
+    "S4",
+    "S6"
+   ],
+   "check": [
+    "fibre_count_check"
+   ],
+   "quotes": [
+    {
+     "in": "PREMISE-LEDGER.md",
+     "words": "**The machine is a framing (S18).** It uses S15, W and I, and also S2, S3 and S5 and, for shares, a counting convention (S17). It needs no selection (A2) and does not use S1, S4 or S6."
+    },
+    {
+     "in": "PREMISE-LEDGER.md",
+     "words": "Its admitted acts, every produce on a positive pair, are themselves a choice of execution law of the S0 kind."
+    },
+    {
+     "in": "PREMISE-LEDGER.md",
+     "words": "Over all runs, shares depend on the counting convention (S17): counting every run once, repeats allowed, gives exactly 1/3 on one qubit;"
+    }
+   ]
+  },
+  {
+   "id": "equal",
+   "role": "derived",
+   "name": "Equal shares, in rounds",
+   "say": "Each pair acts once, in rounds. From each start whose reach hangs together and has more than three meanings, the shares tend to equal. Checked for starts of up to nine things.",
+   "needs": [
+    "W",
+    "I",
+    "P2",
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5"
+   ],
+   "check": [
+    "whole_fibre_check",
+    "measure_check"
+   ],
+   "quotes": [
+    {
+     "in": "STATE.md",
+     "words": "From other starts whose reach hangs together and has more than 3 meanings, the shares end at equal weight (checked up to 9 items, `whole_fibre_check.py`)"
+    },
+    {
+     "in": "STATE.md",
+     "words": "derived given the session-built process (S0 to S5), readings W and I, and premise P2."
+    }
+   ]
+  },
+  {
+   "id": "loop",
+   "role": "derived",
+   "name": "One finite graph decides if it ends",
+   "say": "For a law of rounds that reads only profiles: draw an arrow from each thing to the new things it makes. The process never ends exactly if these arrows reach a loop.",
+   "needs": [
+    "W",
+    "I",
+    "P1",
+    "P2",
+    "S0",
+    "S1",
+    "S2",
+    "S4",
+    "S5",
+    "C"
+   ],
+   "not": [
+    "S3"
+   ],
+   "means": {
+    "C": "a selected silent pair leaving a copy"
+   },
+   "check": [
+    "loop_theorem_check",
+    "loop_theorem_any_start_check"
+   ],
+   "quotes": [
+    {
+     "in": "open-questions/FORMULATIONS.md",
+     "words": "Every result in this file rests on readings W, I and P1, on premise P2, and on a session-built round process (S0, S1, S2, S4 and S5 of `../PREMISE-LEDGER.md`): selected pairs are performed in rounds, each ordered pair once (so a pair the law selects both ways leaves two traces, not one as in S3), from a finite start, with a selected silent pair leaving a copy (the copy convention)."
+    },
+    {
+     "in": "WRITE-UP.md",
+     "words": "Then the process never stops exactly when these arrows, followed from the first round's products, reach a loop; otherwise it stops by round 1 + the longest arrow path."
+    }
+   ]
+  },
+  {
+   "id": "never",
+   "role": "derived",
+   "name": "It never stops, in rounds",
+   "say": "The process that sessions built has no last step. The sources alone do not force this.",
+   "needs": [
+    "W",
+    "I",
+    "P2",
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "L"
+   ],
+   "means": {
+    "L": "the stretched Blueprint line"
+   },
+   "check": [
+    "bare_law_check"
+   ],
+   "quotes": [
+    {
+     "in": "STATE.md",
+     "words": "The session-built round process (`PREMISE-LEDGER.md` S0 to S5), with readings W and I, premise P2, the stretched Blueprint line and its own record of performed pairs, is one such case."
+    }
+   ]
+  },
+  {
+   "id": "speed",
+   "role": "derived",
+   "name": "How fast the shares even out",
+   "say": "The ratios by which the shares close in, the region from which they do, and what a single reading then sees. These run on a shortcut that was checked against the exact process on two small starts only.",
+   "needs": [
+    "W",
+    "I",
+    "P2",
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6"
+   ],
+   "check": [
+    "contraction_ratio_check",
+    "far_region_check",
+    "reading_law_check"
+   ],
+   "quotes": [
+    {
+     "in": "PREMISE-LEDGER.md",
+     "words": "on S0 to S6, every weight result, namely equal weight, the Casimir as limit, convergence, the one-qubit swing, the far region and the reading law."
+    },
+    {
+     "in": "STATE.md",
+     "words": "derived given the session-built process (S0 to S5), readings W and I, and premise P2."
+    }
+   ]
+  }
+ ],
+ "chain": [
+  [
+   "Nothing static forces a step",
+   [
+    "static"
+   ]
+  ],
+  [
+   "A step has happened",
+   [
+    "W"
+   ]
+  ],
+  [
+   "A witness: a positive comparison turns its target",
+   [
+    "algebra"
+   ]
+  ],
+  [
+   "The comparison space is non-degenerate",
+   [
+    "space"
+   ]
+  ],
+  [
+   "Traces are items",
+   [
+    "I"
+   ]
+  ],
+  [
+   "Given premises P1",
+   [
+    "all"
+   ]
+  ],
+  [
+   "No last step, in two senses",
+   [
+    "machine",
+    "tie",
+    "never"
+   ]
+  ],
+  [
+   "Weights: from a connected start",
+   [
+    "equal"
+   ]
+  ],
+  [
+   "Inside one action",
+   [
+    "rigid"
+   ]
+  ],
+  [
+   "In the session's round law",
+   [
+    "reads"
+   ]
+  ]
+ ],
+ "left": [
+  {
+   "in": "PREMISE-LEDGER.md",
+   "words": "once per pair of meanings, equal weight on 142 of 142 connected starts",
+   "say": "Equal shares also if each pair of meanings acts once. The ledger says “with their conditions” and does not list them."
+  },
+  {
+   "in": "PREMISE-LEDGER.md",
+   "words": "symmetry alone forces full equal weight in only 6 of 202 starts",
+   "say": "Symmetry alone makes the shares equal in only 6 of 202 starts. Its conditions have no sign in the ledger."
+  },
+  {
+   "in": "PREMISE-LEDGER.md",
+   "words": "**The round process and the ONCE execution with \"older pairs first\"** have the same items per round",
+   "say": "Rounds and single acts with older pairs first make the same things. This compares two processes and has conditions of its own."
+  },
+  {
+   "in": "PREMISE-LEDGER.md",
+   "words": "**Over the machine:** repetition is Free. Which act comes first is Free, except from the 20 starts with one positive pair",
+   "say": "What stays free over the machine. It says what is not forced, so it has no tower."
+  }
+ ],
+ "sayings": {
+  "only": {
+   "in": "STATE.md",
+   "words": "Only the algebra rests on R alone."
+  },
+  "free": {
+   "in": "PREMISE-LEDGER.md",
+   "words": "With nothing adopted, every question about what happens is Free"
+  },
+  "billy": {
+   "in": "PREMISE-LEDGER.md",
+   "words": "force everything with math and logic there are no adopted laws"
+  }
+ },
+ "limits": [
+  "A tower counts premises. It does not weigh them: some are small choices, others are large.",
+  "Two premises may say nearly the same. They are counted as the ledger counts them.",
+  "The register has assumptions of its own. They are the ground here, and they are not counted.",
+  "That a result falls without a premise means: this proof no longer holds. Another proof may need less."
+ ]
+}

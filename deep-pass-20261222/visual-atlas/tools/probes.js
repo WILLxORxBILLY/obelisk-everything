@@ -197,6 +197,28 @@ window.PROBES = {
     return out;
   },
 
+  /* what each result costs: do the towers hold what the data says, and does refusing a premise take down just what needs it? */
+  ledger() {
+    const A = Atlas, X = ATLAS.ledger, R = X.results, V = atlasView, T = Kit.THREE, m = new T.Matrix4(), q = (s) => document.querySelector(s), all = (s) => [...document.querySelectorAll(s)], flat = (t) => A.plain(t.replace(/\*\*/g, '')), out = { falls: {}, crosses: {}, grants: [], premises: [], results: [], grey: [] };
+    V.choose(null); V.grantOnly(V.USED);
+    out.sub = q('#sub').textContent;
+    /* read the places of the cages back from what is drawn */
+    const at = V.need.map((o, k) => { V.cages.mesh.getMatrixAt(k, m); const e = m.elements; return { id: o.id, x: e[12], y: e[13] }; });
+    const mine = R.map((_, j) => at.filter((o) => Math.abs(o.x - V.TOP[j].x) < 0.5).sort((a, b) => a.y - b.y));
+    out.towers = mine.map((l) => l.map((o) => o.id)); out.heights = mine.map((l) => l.map((o) => o.y));
+    const down = () => all('.lg thead button.down').map((b) => R[+b.dataset.k.slice(1)].id);
+    for (const i of V.USED) { V.grantOnly(V.USED.filter((k) => k !== i)); const c = atlasCounts(); out.falls[i] = down(); out.crosses[i] = [c.refused, c.fallen]; }
+    for (const g of [V.USED, V.READ, []]) { V.grantOnly(g); out.grants.push(+/^(\d+) of/.exec(q('.ledger .say b').textContent)[1]); }
+    V.grantOnly(V.USED);
+    for (const p of X.premises) { V.choose({ p: p.id }); const t = q('#drawer').textContent; out.premises.push([p.id, t.includes(flat(p.text)) && t.includes(p.at) && t.includes(flat(p.status || p.words)) && t.includes(p.name)]); }
+    R.forEach((r, j) => { V.choose({ r: j }); const t = q('#drawer').textContent; out.results.push([r.id, r.quotes.every((c) => t.includes(flat(c.words)) && t.includes(c.at)) && r.check.every(([c, l]) => t.includes(l) && t.includes(c + '.log')) && t.includes(r.say), all('#drawer .needs button').length]); const g = q('#drawer .chip svg').innerHTML; if (r.role === 'derived' && g.includes('--ink-3') && !g.includes('--supplied')) out.grey.push(r.id); });
+    V.choose(null);
+    out.ends = ['angle', 'front'].map((v) => { V.look(v, true); V.stage.settle(); return Math.min(...V.ends()); }); V.look('angle', true); V.stage.settle();
+    out.sums = [all('.lg tbody td.s').map((e) => +e.textContent), all('.lg tfoot td').map((e) => +e.textContent)];
+    q('#table').click(); out.rows = all('#twin table').map((t) => t.querySelectorAll('tbody tr').length); q('#table').click();
+    return out;
+  },
+
   /* who read whom: does the table obey the contract, and does the page say what the exact sets say? */
   async lanes() {
     const A = Atlas, X = ATLAS.lanes, R = A.reading, L = X.lanes, N = L.length, V = atlasView, out = {};
