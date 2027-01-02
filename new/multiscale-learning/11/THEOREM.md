@@ -6,7 +6,7 @@ Three independently chosen grades in the eight-port Banks model. Let A have rows
 
     Tᵤ(v) = v + B(u,v)u.
 
-A lap means A through B in actor→target notation (A→B), then B→C on the live result, then C→A. All labels refer to the same material registers each lap. We also allow signed words of pair turns on specified positions at the algebraic level. The installed cam order is fixed to those three forward interactions. Grades and the spectator are promised at completed turns. During a turn the spectator can change. We make no simultaneous independent access promise.
+A lap means turning B through A (A→B), then B→C on the live result, then C→A. All labels refer to the same material registers each lap. We also allow signed words of pair turns on specified positions at the algebraic level. The installed cam order is fixed to those three forward interactions. Grades and the spectator are promised at completed turns. During a turn the spectator can change. We make no simultaneous independent access promise.
 
 X implemented a special orbit by indexing it. Here the same layout takes every initial triple, including zero, duplicates and linear dependencies. No phase of that orbit occurs in the layout. A shaft phase sequences *which contacts can occur*, independent of data. Supply of directed work and the mechanics of engagement are additional assumptions.
 
@@ -45,7 +45,7 @@ This uses only other and turn on grades before observation. Contacts.obl realize
 
 For actor x, target y and borrowed bit b the installed word is
 
-    K    for i=0…7, b ← b XOR xᵢ yᵢ₍ₓₒᵣ₎₁
+    K    for i=0…7, b ← b XOR xᵢ y[i XOR 1]
     W    for i=0…7 in parallel, yᵢ ← yᵢ XOR xᵢ b
     K    repeat the same eight serial contacts on the changed target
     W    repeat the same parallel contact bank

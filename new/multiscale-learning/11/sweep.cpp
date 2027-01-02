@@ -14,8 +14,8 @@ array<vector<Rod>,54> cam;
 int row[]={22,41,73,134,97,146,148,104};
 int col[]={1,2,64,128,20,73,40,146};
 U unpack[256],pack[256],mask_[256];
-int main(){
-    ifstream in("pins.csv");string line;getline(in,line);
+int main(int argc,char **argv){
+    ifstream in(argc>1?argv[1]:"pins.csv");string line;getline(in,line);
     for(int j=0;j<48;j++){
         getline(in,line);replace(line.begin(),line.end(),',',' ');
         istringstream f(line);int id,x,y;Rod r;
