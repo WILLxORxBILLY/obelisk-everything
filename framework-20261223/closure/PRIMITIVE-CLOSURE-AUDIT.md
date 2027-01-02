@@ -886,7 +886,14 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   against 21 for a row of six links. Silence shows as an act (`silence_shows`), so "the start is of links" can be found wrong
   by E6 and never shown right by a finite past. **The claw test does not work:** links that share both ends are silent to each
   other, so a start of links can join three sides, and by step 110 a claw start turns into a start of links with the same 12
-  meanings. [This bears on run 90's points 1 and 2, which use the claw; passed to Ellis.]
+  meanings. *Ellis's answer:* run 90's test has one more clause, "told apart by something that is made", which links
+  sharing both ends fail (`Start.two_sides`, `like_links`, `never_three` allow two start things to be the same link); the
+  told-apart claw and "holds E6 after some acts" pick the same nets in every linked net up to 8 items (`kinds.log`). So run
+  90 stands, and E6 is a second, independent check.
+- *Ellis, run 90 note* (`fa882bcca`; `closure/start/` tree `1564be761`, README and sums only): the premise that carries the
+  distinction is line 1 of run 23's supplied list, "three bare pairs, and one item that joins them". The silence between
+  the pairs comes with the set-up; the join is read from nature (the number 2.77). Neither comes out of the core, so the
+  thing to force is the join as much as the silence.
 - *Pusey, step 374 (reported, not pushed; waits for Billy): what a mass is.* Put in: a thing that goes by the way w in one
   beat pulls by one on the square of the link (w, 1), and on no other. Lean: news is balanced iff acts keep the number of
   things and the sum of their ways (`Mass.balanced_iff`); a law alike both ways and blind to moves of points answers only
