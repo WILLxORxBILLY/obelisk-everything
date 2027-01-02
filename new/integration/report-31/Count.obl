@@ -1,0 +1,25 @@
+model Count { case 10 }
+read h0 = [0,1,0,0,0,0,0,0,0,1]
+read h1 = [0,0,1,0,0,0,0,0,0,1]
+read h2 = [0,1,0,1,0,0,0,0,0,0]
+read h3 = [1,1,0,0,0,0,1,1,1,1]
+read h4 = [1,0,1,0,0,1,0,1,1,1]
+read h5 = [0,0,1,0,1,0,0,0,0,0]
+read h6 = [0,1,1,0,1,0,1,1,0,1]
+read h7 = [0,1,1,1,0,1,0,0,1,1]
+read sgn = other(other(h0,h3),h6)
+read old = other(other(other(h0,h1),h3),h4)
+read aug = other(h3,h7)
+read obs = [0,1,0,0,1,2,2,0,1,1]
+prove covers([old,aug],obs)
+prove covers(obs,[old,aug])
+refute covers(old,obs)
+refute covers(aug,obs)
+refute covers(obs,sgn)
+prove force(obs,0,sgn,"free")
+prove derive([old,aug,sgn],sgn)
+prove force(obs,1,sgn,1)
+prove force(obs,2,sgn,0)
+read goal = [1,3,1,0,3,4,4,0,3,3]
+prove covers([obs,sgn],goal)
+refute covers(obs,goal)

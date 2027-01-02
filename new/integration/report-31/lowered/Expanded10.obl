@@ -1,0 +1,38 @@
+model Expanded10 { case 2 }
+read h0 = [1,1]
+read h1 = [1,1]
+read h2 = [0,0]
+read h3 = [1,1]
+read h4 = [1,1]
+read h5 = [0,0]
+read h6 = [1,1]
+read h7 = [1,1]
+prove cancel([h0,h1,h2,h3,h4,h5,h6,h7],[0,1])
+prove cancel([change(h0,h1)],[0,1])
+prove cancel([change(h0,h2)],[0,1])
+prove cancel([change(h0,h3)],[0,1])
+prove cancel([change(h0,h4)],[0,1])
+prove cancel([change(h0,h5)],[0,1])
+prove cancel([change(h0,h6)],[0,1])
+prove cancel([change(h0,h7)],[0,1])
+prove cancel([change(h1,h2)],[0,1])
+prove cancel([change(h1,h3)],[0,1])
+prove cancel([change(h1,h4)],[0,1])
+prove cancel([change(h1,h5)],[0,1])
+prove cancel([change(h1,h6)],[0,1])
+prove cancel([change(h1,h7)],[0,1])
+prove cancel([change(h2,h3)],[0,1])
+prove cancel([change(h2,h4)],[0,1])
+prove cancel([change(h2,h5)],[0,1])
+prove cancel([change(h2,h6)],[0,1])
+prove cancel([change(h2,h7)],[0,1])
+prove cancel([change(h3,h4)],[0,1])
+prove cancel([change(h3,h5)],[0,1])
+prove cancel([change(h3,h6)],[0,1])
+prove cancel([change(h3,h7)],[0,1])
+prove cancel([change(h4,h5)],[0,1])
+prove cancel([change(h4,h6)],[0,1])
+prove cancel([change(h4,h7)],[0,1])
+prove cancel([change(h5,h6)],[0,1])
+prove cancel([change(h5,h7)],[0,1])
+prove cancel([change(h6,h7)],[0,1])
