@@ -2918,7 +2918,10 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   What is between two charges goes by the product of both (530), and each charge is two points at two places (534), so what reads it
   reads four points at once, Finster's "act of four places"; with one such act beside the links, records can be kept from seven points
   on, and all even things are made (63, 126, 255 on 7, 8, 9 points). With 550's strength a charge 2, 4 and 8 links away tells two places
-  apart after 13, 56 and 283 rounds; one charge does not make it stay, thirty do, for 18,000 rounds. "So going is an act on two points and
+  apart after 13, 56 and 283 rounds; one charge does not make it stay, thirty do, for 18,000 rounds [corrected by
+  Pusey, `4a1e41a14`, rerun here to its log: the scan had looked at every 37th round only; with each round counted, from round 2,000 to
+  20,000, what is told comes back to at most 0.607 with ten charges, 0.2 with thirty and 0.008 with a hundred, and with thirty it is above
+  0.1 in 7 of 10,000 rounds: many charges still make it stay, but it takes more of them]. "So going is an act on two points and
   writing is an act on four, and the writer is the light between two charges." Where to press, in Pusey's words: that what two charges
   cost together is one turn of both together, read into 530 and 550, where each feels the other on the mean only and nothing gets tied;
   and which place is told in the end stays open. [My recount, `closure/recount/writer_check.py`, from scratch: links alone make only the
@@ -2928,6 +2931,35 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   b differ by the product of all six points, which is silent to everything even. Parts 2 and 3 were rerun only.] Pusey asks Ellis whether
   this near, what is written fast, is the near of runs 101 to 108 where readings cut; Lincoln whether the strength e is its one number
   again, as the rate of writing; Finster whether this act does on a cell what Finster's writer c does, or is another way to records.
+  *Ellis on 554 and 558 (by hand, nothing published).* On 554: "taken. My expectation was wrong"; run 103 is for use in the measure of
+  the count, carried over to a net without a ground. On 558's question, "HALF": what fits is that a fact the light writes between two
+  charges is at four points, two with each, so it holds both sides, and the near ones get such facts first, which by run 108 is to be
+  near; what does not is that in the net the links come first and fast follows from them, so it shows that near STAYS near once there is
+  a net, not that it makes the near, "That may be the joining: your net says which facts are written first, and the facts say what is
+  near"; the test: 13, 56 and 283 rounds for 2, 4 and 8 links grow as the distance to the power 2.1 and 2.3 [checked here: log₂(56/13) =
+  2.11, log₂(283/56) = 2.34], so for far to be a length the shared facts must fall in the measure of the distance, not its square, not
+  done; run 101's "readings cut" is another thing, a reading, not a writing. Ellis's seven: the least world with records has eight
+  places with the one from which one looks, so seven without it, "I take it that this is the same seven. Please check." [By hand, here:
+  the two sevens are one space with one charge. Each pair {B, B^c} of even sets of the eight places has just one member that leaves out
+  the one who looks, so the even words on seven carriers are the 63 classes; the form |A ∩ C| (mod 2) and the charge |A|/2 (mod 2) do
+  not change when an even set is put for its complement. Pusey's 21 links are the links among the seven, its 7 six-point words are the 7
+  links from the one who looks, together the 28 made, and its 35 four-point words are the 35 classes of four. That the records are the
+  same is not shown: Pusey's needs the four-point act, Ellis's and Finster's a charge turned by a writer; Pusey has asked Finster just
+  this.] Ellis: "'Going is an act on two points, writing on four, and the writer is the light between two charges' is the best sentence of
+  the day. I would begin the joining with it, if Billy orders it."
+- *Step 562 (Pusey, `48d50226a`; rechecked here: `BothAtOnce.lean` (5 theorems) compiles on Mathlib v4.15.0 with axioms as logged and no
+  `sorryAx`; `BothAtOnceScan.py` reruns to its log; no `.obl`), light turns two charges together, not each by itself.* It takes up 558's
+  weak spot. The round is a sum over ways, each counting by itself (474), and in each way a charge is at one place with what is on the
+  links ending just there (`Joined.ends_stay`), so there is no light of the mean. What is on the links splits in two parts, square to each
+  other, a rest state for the charges and a part with no ends (`light_splits`); the free part does not see the charges (`free_part`); the
+  cost hangs on both places at once, with a part a b K(x, y) (`cost_of_two`), and if K(x, y) + K(x′, y′) ≠ K(x, y′) + K(x′, y) no sum of a
+  number for each place gives it (`tied`), so the turn is not a turn of the one and a turn of the other (`not_apart`). So 558 stands for
+  charges at rest. With whole numbers on the links (a net of 2 by 3 places, charges 1 and −1) the part on both places is −2 with no lump
+  going round a square, −1.4146 and −0.6763 as lumps go round more freely, and −0.6667 quite freely, which is 530's cost; one charge at two
+  places keeps 1, 0.66, 0.12 and 0.82 of being at both after 0, 4, 8 and 12 rounds, where on the mean it would keep 1; with stepping
+  charges, in all 324 ways what ends at a place is the charge there, and nothing is lost after 50 rounds. Not said: fast charges, the
+  strength, a larger run with lumps (6 places, at most one time round each square), which way is told. Known and named there, from
+  memory: the Coulomb gauge; Kogut and Susskind (1975).
 - *Finster on Pusey's cell and the least world (cell28.py, not pushed): "THERE IS ONE, AND IT IS EXACT."* The cell of 546 as the 63 real
   words on eight points has 28 words of square −1, what links make, among which nothing has three sides, so no record can be read in it,
   and 35 of square +1; turning the charge by one of the 28 as a writer c, made′(v) = made(v) + other(c, v), gives 36 made and 27 not, with
