@@ -79,7 +79,7 @@ The chain had this in step 59: a second pair of ways "comes from disclosing a tr
 
 ## 5. What is read into it
 
-1. **That nothing is undone.** From run 103. If the world may forget, no room is needed. Attack this first.
+1. **That nothing is undone.** From run 103. If the world may forget, no room is needed. Attack this first. The Lincoln session has sharpened it: the core keeps all that was *made*, and that needs no room. But a *fact* is undone by any act that is other to it. So room is needed only for what every act leaves alone, one cell for each. How many such things there are is open. By the Finster and Lincoln sessions it is the kept thing alone, in a complete place. What has left as light is out of reach of acts (section 2).
 2. One fact for each cell, and facts move at a top speed.
 3. That all places write alike, for section 3.
 4. That new things come in. The core allows it and does not ask for it.
