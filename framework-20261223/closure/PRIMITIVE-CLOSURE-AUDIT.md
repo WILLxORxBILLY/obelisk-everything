@@ -1743,4 +1743,17 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   that is held is other to x just when x is a sum of what is held plus something silent to everything; so there are three cases, a
   fact, a name, and a name that a record fixes, the last only where something besides nothing is silent to all; step 438 names run 96
   as where it is real.
+- *"Force the i" (Billy, in the Ellis session, as Ellis reports; run 97 under way, not yet a result).* Ellis's lead turns it round with
+  step 62: the i is no property of the start but of one who keeps something. A kept made J is odd, and beside J (all that is silent to
+  J) it is an i, so by run 96 any two cells there make a complete place; what is sure is spanned by made things (run 94), so whoever
+  is sure of anything keeps an odd thing; and nobody who keeps J can tell whether anything is other to it, so "the world has an i"
+  need not be put in. [Checked here: by hand, any world whose radical holds an odd J is exactly J^⊥ in that world plus one start
+  thing c with B(c, J) = 1; by program, in E6 mod 2 the 36 charged meanings have none silent to all, and keeping one leaves 15 charged
+  silent to it and 20 other, the place beside it having 15 classes each with exactly one charged lift, the complete two-cell place,
+  with five each two other among them.] Already in the chain: step 62, "Keep one made item J. Among the items silent to J, exactly one
+  of m and m + J is charged. J commutes with their words and squares to the sign, so it does the work of the i of step 28"
+  (`CHAIN.md` line 149); step 64, "The complex scalar is a kept item (step 62)"; step 68, "A kept item can be forced. The one meaning
+  of a plane joined to two others is charged and silent to every member, so it serves as step 62's J". Outside (checked here):
+  Aleksandrova, Borish and Wootters, "Real-Vector-Space Quantum Theory with a Universal Quantum Bit" (arXiv 1210.4535, Physical
+  Review A), recover standard quantum theory from the real theory by adding one universal bit and imposing Stueckelberg's rule.
 
