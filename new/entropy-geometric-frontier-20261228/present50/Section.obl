@@ -1,0 +1,33 @@
+model Section {
+ port [p0,p1,p2,p3,p4,p5,p6,p7]
+ compare = [[0,1,1,0,1,0,0,0],[1,0,0,1,0,1,0,0],[1,0,0,1,0,0,1,0],[0,1,1,0,0,0,0,1],[1,0,0,0,0,1,1,0],[0,1,0,0,1,0,0,1],[0,0,1,0,1,0,0,1],[0,0,0,1,0,1,1,0]]
+}
+g1 = p0
+g2 = p1
+g4 = p2
+g8 = p3
+g16 = p4
+g32 = p5
+g64 = p6
+g128 = p7
+g3 = produce(g1,g2)
+case lhs = [g1,g1,g1,g2,g2,g2,g3,g3,g3]
+case rhs = [g1,g2,g3,g1,g2,g3,g1,g2,g3]
+read ok = [0,1,0,0,0,1,1,0,0]
+read u = compare(g2,lhs)
+read v = compare(g1,lhs)
+read w = compare(g2,rhs)
+read z = compare(g1,rhs)
+read b = other(change(u,z),change(v,w))
+read eta = other(other(change(u,w),change(v,z)),change(v,w))
+read guard = other(b,change(b,eta))
+read zero = other(b,b)
+prove force(zero,0,other(guard,ok),0)
+refute covers(b,ok)
+prove force(b,1,ok,"free")
+prove force(b,0,ok,0)
+prove force(b,2,ok,"infeasible")
+prove derive([b,eta],ok)
+refute reuse(lhs,u,[turn(g1)])
+prove reuse(lhs,[u,v],[turn(g1),turn(g2)])
+prove perp([u,v,w,z])

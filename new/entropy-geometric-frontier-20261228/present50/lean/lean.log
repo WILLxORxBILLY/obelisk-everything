@@ -30,4 +30,15 @@ lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o R
 'FiftyReset.selectSlots' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FiftyReset.renew' depends on axioms: [propext, Classical.choice, Quot.sound]
 13 theorems in Reset
+df83647560d6d04fc89562e86daf6d532bd387749ae55a4c9af72e298e47b409  Face.lean
+lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Face.olean Face.lean
+'Face50.counted_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Face50.necessary_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Face50.gap_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Face50.merged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Face50.isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Face50.twentyFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Face50.twentyFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Face50.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+8 theorems in Face
 exit 0

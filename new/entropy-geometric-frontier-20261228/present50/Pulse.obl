@@ -1,0 +1,30 @@
+model Pulse {
+ port [p0,p1,p2,p3,p4,p5,p6,p7]
+ compare = [[0,1,1,0,1,0,0,0],[1,0,0,1,0,1,0,0],[1,0,0,1,0,0,1,0],[0,1,1,0,0,0,0,1],[1,0,0,0,0,1,1,0],[0,1,0,0,1,0,0,1],[0,0,1,0,1,0,0,1],[0,0,0,1,0,1,1,0]]
+}
+g1 = p0
+g2 = p1
+g4 = p2
+g8 = p3
+g16 = p4
+g32 = p5
+g64 = p6
+g128 = p7
+g3 = produce(g1,g2)
+read x = [0,0,1,1]
+read y = [0,1,0,1]
+read e0 = [0,0,0,1]
+read e1 = [0,0,1,0]
+read e2 = [1,0,0,0]
+read e3 = [0,1,0,0]
+read occ = other(other(e0,e1),other(e2,e3))
+read value = other(e1,e3)
+read parity = other(x,y)
+prove force(occ,1,other(value,parity),0)
+prove force(occ,0,parity,"infeasible")
+prove force(occ,1,parity,"free")
+refute covers(occ,parity)
+prove derive([e0,e1,e2,e3],x)
+prove derive([e0,e1,e2,e3],y)
+prove derive([e0,e1,e2,e3],parity)
+refute covers(parity,x)
