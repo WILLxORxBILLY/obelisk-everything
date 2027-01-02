@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inside the first turn · Physical access</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.55 system-ui;color:#143548;background:#f6f5f0;margin:0}main,.top{max-width:1100px;margin:auto;padding:24px 4%}header{background:#0e3547;color:#fff;border-bottom:5px solid #dd963b}h1,h2{font:normal clamp(34px,5vw,55px)/1.12 Georgia,serif;margin:.35em 0}h2{font-size:27px}small{font:bold 12px system-ui;letter-spacing:.14em;text-transform:uppercase;color:#007462}header small{color:#85ddc9}p{max-width:78ch;margin:.6em 0 1.1em}section{padding:16px 0 23px;border-bottom:1px solid #bdc9ca}
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:24px}aside{background:white;border-top:3px solid #007462;padding:18px;min-width:0}
+input,select,button{font:inherit;max-width:100%;accent-color:#067465;cursor:pointer}select,button{background:white;color:#153646;border:1px solid #86a6a8;border-radius:4px;padding:6px}button:hover{background:#e5f4ef}input[type=range]{width:100%}b{font-variant-numeric:tabular-nums}label{display:inline-block;margin:4px 5px 6px 0}svg{width:100%;height:auto;display:block}#cost{display:grid;grid-template-columns:1fr 1fr;gap:15px}#cost span{display:block;font:26px Georgia,serif;color:#006555;overflow-wrap:anywhere}.note{padding:14px;border-left:4px solid #ce7434;background:#f1e9dc;margin:12px 0}
+table{border-collapse:collapse;width:100%;text-align:left;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #d3ddda;padding:7px 3px}td:last-child{font-weight:bold;color:#056857}footer{padding-top:24px}
+@media(max-width:800px){.two{grid-template-columns:1fr}#cost span{font-size:23px}}
+</style>
+<header><div class="top"><small>Protected quantum codes &nbsp; / &nbsp; 03</small><h1>Inside the first turn</h1>
+<p>Whole turns preserve stabilizer states on the affine service. Explore what changes when the first turn can be interrupted or the signed reference exposes a legal square.</p></div></header>
+<main>
+<section class="two"><div><small>01 &nbsp; / &nbsp; Timing</small><h2>Harvest a CCZ state</h2>
+<p>For a uniform rotation, six identical starts stopped at the same fraction can give one exact CCZ state. Rejected batches stay offline.</p>
+<svg viewBox="0 0 450 205" role="img" aria-label="Batch probability peaks at 12.5 percent halfway through the turn">
+<g stroke="#c4d2cd"><path d="M52 18H430M52 90H430M52 162H430"/></g>
+<g font-size="12" fill="#143548"><text x="1" y="22">12.5%</text><text x="1" y="94">6.25%</text><text x="26" y="166">0%</text><text x="50" y="184">0</text><text x="208" y="184">Half turn</text><text x="401" y="184">Full</text></g>
+<path fill="none" stroke="#007462" stroke-width="4" id="curve"/><path id="guide" stroke="#a4431b" stroke-dasharray="3 3"/><circle r="6" id="dot" fill="#ad4318"/></svg>
+<label for="time">Fraction of the first turn &nbsp; <b id="fraction"></b></label><input id="time" type="range" min="0" max="100" value="50">
+<button id="mid">Halfway</button> <button id="end">Endpoint</button>
+<p id="odds" aria-live="polite"></p></div>
+<aside><small>One measured K · level one</small><p><label>Loaded label wires <select id="width"><option>74</option><option>4440</option></select></label><br>
+<label><input type="checkbox" checked id="verified"> Verify each encoded triple</label></p>
+<div id="cost" aria-live="polite"></div>
+<p class="note" id="note"></p>
+<p>Means assume uniform rotation, ideal repeated starts and no rejected verification lots. Factory turns include the pair filter, all raw attempts and either verification or three direct encoders per triple. Live slots exclude cuts and loading.</p></aside></section>
+<section class="two"><div><small>02 &nbsp; / &nbsp; Whole turns</small><h2>Does a square survive loading?</h2>
+<p>Use reference grade y = u + 2v, input sign zero. A clean Clifford circuit can prepare the four-point superposition only when the input XOR vanishes.</p>
+<label>Interface <select id="port"><option value="compact">Compact signed</option><option value="full">37 bits, all pairs</option><option value="omit">36 bits, omit uv</option></select></label>
+<div class="note" id="verdict" aria-live="polite"></div></div>
+<div><table><thead><tr><th>u v</th><th>Pair in</th><th>Grade out</th><th>Sign out</th></tr></thead><tbody id="table"></tbody></table><p>Turn 1 changes u to u ⊕ v and adds uv to the sign. A CNOT restores u. The smaller interface must implement the correct signed action on its legal inputs.</p></div></section>
+<section><small>03 &nbsp; / &nbsp; Protection</small><h2>Test the cube rejection rule</h2>
+<p>Choose a Pauli error in one of the eight injection columns. Each bridge compares two all-site parities. Any nonidentity component flips a parity.</p>
+<div id="errors"></div><p class="note" id="syndrome" aria-live="polite"></p>
+<p>One raw fault can hit all three source cubes at one point. A second column could cancel the signal. The verification guarantee counts at most one faulty location per lot.</p></section>
+<footer>Exact model calculator · No remote requests · See INTERRUPT.md, FACE.md and VERIFIED.md for hypotheses, proofs and the deterministic midpoint alternative.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),rate=t=>t===0||t===1?0:Math.sin(Math.PI*t)**2/8;
+$('curve').setAttribute('d',Array.from({length:201},(_,i)=>(i?'L':'M')+(52+378*i/200)+' '+(162-1152*rate(i/200))).join(' '));
+function calc(){
+ const t=+$('time').value/100,p=rate(t),n=$('width').value==='74'?20:1,check=$('verified').checked,raw=n*(check?8:1),x=52+378*t,y=162-1152*p;
+ $('fraction').textContent=(100*t).toFixed()+'%';$('dot').setAttribute('cx',x);$('dot').setAttribute('cy',y);$('guide').setAttribute('d','M'+x+' '+y+'V162');
+ $('odds').textContent='Success per six starts  '+(100*p).toFixed(4)+'%';
+ const enc=3*(3*33+30*52),cost=raw*(13*52+2*33)/p+n*(check?56130:enc);
+ $('cost').innerHTML=[[n,'encoded triples'],[raw,'raw successes'],[6*raw/p,'mean stopped starts'],[cost,'mean factory turns'],[(n===20?354:10894)*7,'live gate slots'],[n===20?1797:13337,'block recoveries']].map(([a,b])=>'<div><span>'+(isFinite(a)?a.toLocaleString('en-US',{maximumFractionDigits:1}):'∞')+'</span>'+b+'</div>').join('');
+ $('note').textContent=!p?'No success at a Clifford endpoint.':check?'Eight raw inputs per verified triple. One faulty location is covered.':'Direct encoding trusts each raw triple and its three encoders.';
+}
+$('time').oninput=$('width').onchange=$('verified').onchange=calc;
+$('mid').onclick=()=>{$('time').value=50;calc()};$('end').onclick=()=>{$('time').value=100;calc()};calc();
+function port(){let full=$('port').value==='full';$('table').innerHTML=[0,1,2,3].map(y=>{let u=y&1,v=y>>1;return '<tr><td>'+u+' '+v+'</td><td>'+(full?u*v:'—')+'</td><td>'+(y^v)+'</td><td>'+u*v+'</td></tr>'}).join('');
+$('verdict').textContent=full?'Blocked. The product bit already has XOR one on the four inputs.':'Exposed. Input XOR zero becomes output sign XOR one. A single signed call is enough.'}
+$('port').onchange=port;port();
+function syndrome(){let s=[0,1,2].map(i=>['00','01','11','10'][$('e'+i).selectedIndex]);$('syndrome').textContent=s.join('   ·   ')+(s.every(v=>v==='00')?'   Accept':'   Reject before injection into live data')}
+for(let i=0;i<3;i++)$('errors').innerHTML+='<label>Cube '+i+' <select id="e'+i+'"><option>I</option><option>X</option><option>Y</option><option>Z</option></select></label>';
+$('errors').onchange=syndrome;$('e1').selectedIndex=1;syndrome();
+</script></html>
