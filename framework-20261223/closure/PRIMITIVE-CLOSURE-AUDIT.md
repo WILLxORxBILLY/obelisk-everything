@@ -1045,6 +1045,10 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
 - *Turok, Common_16_Forced* (`1275fa7e5`, merged; rechecked here: 15 judgments satisfied, each refused when turned round
   alone, `gen18.py` rebuilds it byte for byte; in run_all): the midnight link theorem's part 6 in one native model, 19,970
   runs, with `Disagree` as the control. Named in `closure/midnight/MIDNIGHT-FOUNDATION.md`, section 8.
+- *Pusey, steps 382 to 394 landed* (`e4b99169e`, on Billy's yes; rechecked here: `Strength.lean` 8, `Growing.lean` 5,
+  `Shared.lean` 6 and `Branches.lean` 6 theorems compile as logged, no `sorryAx`; `StrengthScan.py`, `GrowingScan.py`,
+  `SharedScan.py` and `CountScan.py` match their logs; `s394_two_branches.obl`, 8 judgments, each refused when flipped
+  alone). The entries above marked "staged" or "reported" for 382, 386, 390 and 394 now stand as landed.
 **Who is on what (as last reported), to keep the sessions from doing the same work twice:** Ellis, what makes the first pair silent (after run 90 on the start; Billy: "Force the start"; my note to Ellis: a start whose symmetries are transitive on pairs must have all pairs other or none, so it is complete; transitive on things alone decides nothing, a closed grid of places passes);
 Pusey, the strength, after step 374 on mass (first try on mass, in Pusey's words: the law as the log of the number of ways that go with given lengths, a
 mass as whatever loses ways when its line gets longer; the strength may come with it); Maldacena, the bill beyond six answers; Lincoln, who acts and
