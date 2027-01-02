@@ -3570,20 +3570,21 @@ section adds no link of its own to the minimum-memory quarter turn (B14) or to e
 the native algorithm (§4.1) on these results. Still open: the exact minimum number of
 counts (the Codex lane brackets it between 3m/4 − O(log m) and m + 1), and a Lean proof of any part of F18 attainment.
 
-## 48. The minimum number of counts of an exact F18 selector is m + 1 (exact for 2 ≤ m ≤ 14) (`f18_min_support.py`, `lean/F18MinSupport.lean`)
+## 48. The minimum number of counts of an exact F18 selector is m + 1 (exact for 2 ≤ m ≤ 15) (`f18_min_support.py`, `lean/F18MinSupport.lean`)
 
 Setting: the 7:43 AM contract (section 47): counts chosen independently, at most 2m. The open item: the least number of
 distinct counts in a law that realizes the conditioned reference τ = π(· | J ≤ m) exactly. The Codex lane brackets it
 between 3m/4 − O(log m) (their proof uses positivity of the weights) and m + 1 (`beal/Memory.md`).
 
-**Theorem (exact, 2 ≤ m ≤ 14).** Every exact selector uses at least m + 1 distinct counts, so the minimum is exactly
-m + 1 (section 3's exact LP solutions have support m + 1). For 3 ≤ m ≤ 14 this holds even for signed weights: no
+**Theorem (exact, 2 ≤ m ≤ 15).** Every exact selector uses at least m + 1 distinct counts, so the minimum is exactly
+m + 1 (section 3's exact LP solutions have support m + 1). For 3 ≤ m ≤ 15 this holds even for signed weights: no
 combination of m count laws equals τ at all. For 3 ≤ m ≤ 8 it also holds with counts allowed up to 2m + 8.
 - *Reduction (written).* If a law on a set S of at most m counts were exact, τ would lie in the span of the columns P_t,
   t ∈ S. Adding counts to reach |S| = m gives det[τ | P_S] = 0. τ is rational: τ_j ∝ ∏_{i=j+1}^{m} (2^i − 1), because C
   cancels. The columns are integer vectors after scaling by 2^((m+1)t).
 - *Native (exact).* All C(2m+1, m) determinants, batched mod p = 2147483629; any zero is rechecked in rationals:
-  m = 3 to 14, that is 35, 126, 462, 1716, 6435, 24310, 92378, 352716, 1352078, 5200300, 20058300 and 77558760 sets.
+  m = 3 to 15, that is 35, 126, 462, 1716, 6435, 24310, 92378, 352716, 1352078, 5200300, 20058300, 77558760 and
+  300540195 sets (m = 15 in four parts by the two smallest counts, `f18_min_support_part.py`, `f18_min_support_m15.out`).
   None is zero. (The sets are streamed in blocks; a first m = 14 run that held them all in memory was stopped.)
   With counts up to 2m + 8: m = 3 to 8, none is zero. (`f18_min_support.out`, `f18_min_support_m13.out`, `f18_min_support_m14.out`, the `.json` files.)
 - *Lean* (`lean/F18MinSupport.lean`, core Lean 4.37.1, `decide +kernel`; `lean/f18minsupport_check.log`): the chain in
@@ -3598,7 +3599,7 @@ eigenvalues 1, about ±2^−k) and the target: τ lies in no hyperplane spanned 
 distinguishes the selected counts therefore needs ⌈log₂(m + 1)⌉ bits, exactly, in this range (the Codex lane's
 log₂ m + O(1)). The determinants have mixed signs (m = 3 to 7: about half each), so total positivity cannot give a general
 proof. Their 2-adic valuations follow no simple rule either, so a unique dominant 2-adic term is not evident. **Conjecture:**
-the minimum is m + 1 for every m ≥ 2. Open for m ≥ 15.
+the minimum is m + 1 for every m ≥ 2. Open for m ≥ 16 (see sections 50 and 51 for the classes of sets covered further).
 
 ## 49. Two controls on the new laws, and the first hunt at length 23
 
@@ -3646,8 +3647,46 @@ primes.
   m = 7, so no bounded-depth valuation argument works as stated.
 - No product formula: A does not factor over Q in the monomial basis for m = 3 to 6.
 
-**Still open:** sets S of span larger than m, for m ≥ 15 (section 48 covers every S for m ≤ 14). A proof will have to use the
+**Still open:** sets S of span larger than m, for m ≥ 16 (section 48 covers every S for m ≤ 15; section 51 spans m + 1 and m + 2). A proof will have to use the
 specific values μ_s and the q-lattice, not generic position or positivity alone.
+
+## 51. The m + 1 conjecture: spread sets of span m + 1 and m + 2, the zero-budget lemma, and two reformulations
+
+Still not a proof for every m. Added:
+
+**Span m + 1 and m + 2 (exact; `f18_nearwindow.py`, `f18_nearwindow_j1.out`, `f18_nearwindow_j2.out`, `.json`).** If the
+counts lie in [k, k + m + j], then W = x^k (V_k + N·H) with deg H ≤ j − 1.
+- j = 1: apart from the window case (H = 0), two coefficients must vanish together, so two ratios V_k[i]/N[i] must be
+  equal. For every m from 2 to 200 and every k, all ratios are distinct.
+- j = 2: beyond the j = 1 case, some triple of positions must make det[V_k | N | xN] vanish. For every m from 2 to 60, none
+  does.
+So no exact selector with at most m counts has span at most m + 1 (m ≤ 200) or at most m + 2 (m ≤ 60). Same valid-prime
+rule as section 50.
+
+**Zero-budget lemma (written proof, every m; `f18_zero_budget.py`, `.out`).** The nodes interleave:
+1 = L₀ > |L₁| > |L_m| > |L₂| > |L_{m−1}| > …, with signs +, +, −, +, −, …. This is because |L_d| = c_d + 2^−(m+1) and
+|L_{m+1−d}| = c_d − 2^−(m+1) with c_d = 2^−d − 2^(d−m−1), and c_d − c_{d+1} > 2^(1−(m+1)). It is checked exactly for
+m = 1 to 300. Split s_t = Σ_k β_k L_k^t into even t (an exponential sum with bases L_k², coefficients β_k) and odd t
+(coefficients β_k·sign L_k). Laguerre's rule bounds the real zeros of each by the sign changes of its coefficients in the order
+of decreasing base. Along that order the signs of L_k alternate except at the first step, so the two sign-change counts add up
+to at most m + 1. **So a non-zero combination of the m + 1 eigen-sequences has at most m + 1 integer zeros in total.** In the
+conjecture's dual form (det[τ | P_S] = 0 iff some non-zero s vanishes on S and has Λ(s) = E_τ[y] = 0), the sequence
+vanishing on an m-set has at most one spare zero. Random m-sets (m = 3 to 8, 240 trials) show none in t = −60..120. The lemma
+alone does not decide Λ(s) ≠ 0.
+
+**Two reformulations.**
+- *Coding form.* C' = {polynomials of degree ≤ 2m that are ≡ c·A (mod N)} is a code of dimension m + 1 and length 2m + 1, so
+  its minimum weight is at most m + 1 (Singleton bound). The signed conjecture says every vector with c ≠ 0 attains that
+  bound: an MDS-type property, restricted to the part of C' outside the multiples of N.
+- *q-grid form.* With q = 1/2 the nodes are L_s = q^s − q^(n−s) + q^n, the image of the geometric grid y_s = q^s under the
+  two-to-one map y ↦ y − q^n/y + q^n. Every column x^t and the target become Laurent polynomials in y on a geometric grid.
+  There, generalized Vandermonde determinants have product formulas, so det[μ | x^S] expands into signed products. A general
+  proof by this route needs one term to dominate the rest, which is not shown.
+- In the positive case, a Chebyshev-system argument predicts only about m/2 points (as in Gauss quadrature). So the m + 1
+  must come from the negative nodes together with the specific target; positivity alone will not reach it.
+
+**Status.** Every m-set for m ≤ 15. Span ≤ m + 1 for m ≤ 200 and span ≤ m + 2 for m ≤ 60. Every m for none of the wider
+spreads.
 
 ## 6. What is still open after this pass
 
