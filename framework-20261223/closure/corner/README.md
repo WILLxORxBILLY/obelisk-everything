@@ -108,6 +108,7 @@ All give one against three. I have **not** shown that they speak of the same len
 
 ## 6. What is read into it
 
+0. **Run 105 (`../three/README.md`) gets the three without this.** If a step is an act, and the same steps are there after a step, there are just three.
 1. **Ways are directions.** Five things that are each two other are the corners of a cell of space and time. This is still from runs 87 to 97, and everything here stands on it. Attack this first.
 2. **The record is full:** the thing, its record, and that they agree.
 3. **The product that counts** (section 4), or one of the three other grounds.

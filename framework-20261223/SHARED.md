@@ -1160,4 +1160,16 @@ Full text: `closure/room/README.md`; page `closure/room/atlas.html`; plate 35; r
 - **A new cell has two halves:** what tells twins apart, and one who reads it, who is no sum of old things (`who_tells_twins_apart_is_new`, `twins_and_a_reader_are_a_cell`, `one_reader_one_cell`; G32, 17 judgments). Step 59 had it.
 - **Steady growth twice:** the least growth that keeps the past is also the one that gives time without end and a bounded loss (Lincoln session). No proof that they must meet.
 - **Read into it:** that nothing is undone (attack this first). Why new things come in is supplied, as in the chain (A1).
+- **Sharper** (Lincoln session): the core keeps what was made, and that needs no room. Facts are undone by acts other to them. Room is needed only for what every act leaves alone.
+- **The three are settled by run 105,** if a step is one act and the same steps are there after it.
 - **Next:** why just three directions; why do new things come in?
+
+## One or three, never two and never four (Jan 2, Ellis session, run 105; hard problem 3)
+
+Full text: `closure/three/README.md`; page `closure/three/atlas.html`; plate 36; replay `closure/three/replay.sh`. Beside the Pusey session's 498, 502 and 506 and the Finster session's `just_three` and `StepLike`.
+- **Steps are acts, and acts turn each other.** A step along y makes x into x + y. If the same steps are there after a step, there are just three: x, y, x + y (`Three.just_three`). Of all 27,093 sets of things each two other in places of one to three cells only ones and threes stay the same (`three.log`). One alone is out if the ways of a cell act on each other (`all_or_none`).
+- **Different directions are other** just when lengths add as by Pythagoras (`pythagoras`).
+- **No mass ever:** something is other to all D steps, unless D is odd and all D together are nothing (`when_a_mass_is_possible`, `no_mass_ever`). With one cell D = 3.
+- **A mass is other to what is kept** (`a_mass_undoes_what_is_kept`; G33, 21 judgments), as in the Pusey session's nets.
+- **Read into it:** a step is one act of the core, and not two (attack this first); after a step the same steps are there.
+- **Next:** why is a step one act; why do new things come in?
