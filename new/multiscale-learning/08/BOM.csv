@@ -1,0 +1,49 @@
+board,per_board,total,part_or_value,package_or_use,references_per_board
+Cell,1,7,VIII Rev C,FR4 2-layer ENIG 1.6mm 2oz/side,PCB
+Cell,1,7,2.54 mm vertical header,2x5,J1
+Cell,1,7,2.54 mm vertical header,1x2,J2
+Cell,1,7,47u,BULK,C1
+Cell,1,7,0R22,RES,R1
+Cell,1,7,Panasonic TQ2-L2-5V ATQ229,memory,K1
+Cell,4,28,10k,RES,R2 R3 R4 R5
+Cell,1,7,TI SN74HC08N,IC,U1
+Cell,1,7,TI LM393P,IC,U2
+Cell,3,21,100n,CAP,C2 C3 C4
+Cell,1,7,TI LM4040AIZ-2.5/NOPB,reference,U3
+Cell,1,7,2k2,RES,R6
+Cell,8,56,Vishay 1N4148,DIO,D1 D2 D3 D4 D5 D6 D7 D8
+Cell,2,14,Infineon IRLZ44NPbF,drive,Q1 Q2
+Cell,4,28,4k7,RES,R7 R11 R8 R12
+Cell,2,14,100k,RES,R9 R10
+Cell,5,35,10k,RES 0.05%,R13 R15 R16 R18 R20
+Cell,2,14,5k00,RES 0.05%,R14 R17
+Cell,1,7,30k5,RES 0.05%,R19
+Cell,1,7,2.54 mm vertical header,2x4,J3
+Mesh,1,1,VIII Rev C,FR4 2-layer ENIG 1.6mm 2oz/side,PCB
+Mesh,11,11,TI SN74HC86N,IC,U1 U2 U3 U4 U7 U10 U18 U40 U42 U43 U45
+Mesh,56,56,100n,CAP,C1 C2 C3 C4 C5 C6 C7 C8 C9 C10 C11 C12 C13 C14 C15 C16 C17 C18 C19 C20 C21 C22 C23 C24 C25 C26 C27 C28 C29 C30 C31 C32 C33 C34 C35 C36 C37 C38 C39 C40 C41 C42 C43 C44 C45 C46 C47 C48 C49 C50 C51 C52 C53 C54 C55 C56
+Mesh,16,16,TI SN74HC08N,IC,U5 U6 U8 U9 U11 U16 U17 U19 U25 U27 U31 U35 U38 U39 U48 U50
+Mesh,9,9,TI SN74HC32N,IC,U12 U13 U15 U26 U36 U47 U51 U52 U54
+Mesh,10,10,TI SN74HC14N,IC,U14 U21 U24 U30 U32 U33 U34 U37 U55 U56
+Mesh,5,5,TI SN74HC157N,IC,U20 U22 U23 U41 U44
+Mesh,2,2,TI SN74HC574N,IC,U28 U46
+Mesh,3,3,TI SN74HC74N,IC,U29 U49 U53
+Mesh,8,8,2.54 mm vertical header,2x5,J1 J2 J3 J4 J5 J6 J7 J12
+Mesh,6,6,100k,RES,R1 R7 R8 R11 R12 R13
+Mesh,4,4,1000n,FILM,C61 C68 C72 C73
+Mesh,2,2,47k,RES,R2 R4
+Mesh,1,1,220n,FILM,C62
+Mesh,5,5,22k,RES,R3 R5 R9 R14 R15
+Mesh,6,6,100n,FILM,C63 C64 C65 C69 C74 C75
+Mesh,7,7,10k,RES,R6 R10 R21 R22 R23 R24 R25
+Mesh,4,4,470n,FILM,C66 C67 C70 C71
+Mesh,1,1,2.54 mm vertical header,1x2,J8
+Mesh,1,1,47u,BULK,C80
+Mesh,1,1,2.54 mm vertical header,2x1,J9
+Mesh,1,1,2.54 mm vertical header,2x4,J10
+Mesh,1,1,2.54 mm vertical header,2x9,J11
+Mesh,9,9,Kingbright WP710A10LID,LED,L1 L2 L3 L4 L5 L6 L7 L8 L9
+Mesh,9,9,2k2,RES,R31 R32 R33 R34 R35 R36 R37 R38 R39
+kit,7,7,2x5 straight female-female 10 conductor,signal links,Mesh J1-J7 to Cell J1
+kit,8,8,1x2 DC harness,common supply star,Mesh J8 and Cell J2
+kit,1,1,2.54 mm jumper,optional for live service,J9
