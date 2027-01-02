@@ -1,6 +1,35 @@
-# Quaternionic descent on the original eight
+# Obelisk · Quaternionic descent
 
-[Start the offline interactive lab](atlas.html) · [Verified handoff](HANDOFF.md) · [Sources and prior art](SOURCES.md) · [Replay log](replay.log) · [Native acquisition receipts](acquisition.json)
+[Ten signs, matching and erasure lab](matching.html) · [Original four-panel atlas](atlas.html) · [Verified handoff](HANDOFF.md) · [Session and prior-art ledger](SESSION.md) · [Replay log](replay.log)
+
+## A closed inverse from the cancellation cases
+
+The 61,440 flat real rays have a direct parametrization. Each is specified by **ten local signs and one of sixty oriented matchings** between the two five-sets. Conversely every such assignment occurs. Take the unique compatible joint stabilizer line ω and its five reoriented left axes Eᵢ. The recovered unit vector is
+
+    ψ = (I + E₁ + E₂ + E₃ + E₄ + E₅) ω / √6.
+
+In the corrected 5 × 5 matrix of local products the five negatives form exactly the matching. The formula gives every hidden coordinate too. The two cells come from the same ten cancellation cases as the comparison, literal words and closure. [Proof and query optima](MATCHING.md) · [Rust replay of all 4,687 case claims and the necessary syntax and parity adaptations](CONCORDANCE.md).
+
+| After the ten signs | Fixed extra readings | Adaptive worst case | Mean over a uniform fiber |
+|---|---:|---:|---:|
+| Local products only | 12 | 9 | 403/60 |
+| Hidden grades allowed | 8 | 7 | 358/60 |
+
+These count exact expectation signs under the flat promise. All-state tomography and a single shot have different prices. The same eight masks work across every fiber. A moving record that must identify both the chart and the ray takes exactly 743,178,240 distinguishable positions.
+
+## Other results in this pass
+
+| Research question | Answer |
+|---|---|
+| What happens between the real, complex and quaternionic pure states? | [Flat locus](FLAT.md) gives the two Barnes–Wall shells and surjections 61,440 → 15,360 → 2,560 with fibers 4 and 6 on each marked flag. |
+| How many missing tests can the signed algebra tolerate? | [Erasure](ERASURE.md) proves sharp label thresholds 17 and 33 under two coverage conditions. The full matrix factor survives every pattern through 54 deletions. |
+| Does imperfect play force a reference? | [Noisy rigidity](ROBUST.md) extracts a 16-pair with squared fidelity ≥1−2304ε and proves simultaneous memory bounds for imperfect play. The small-loss exponent is sharp. |
+| Which signs can an actual operation reveal? | [Bypass](BYPASS.md) separates a four-pulse order reference from an identity bypass. The latter yields composable amplitude error bounds with leakage. Both require physical controls. |
+| What can F18 alone execute? | [Execution](ENACT.md) classifies the full grade and signed register groups, implements a 13-turn Toffoli, and applies each frame update in 180 hits. |
+| Can one scalar associator be used everywhere? | [Higher covariance](HIGHER.md) gives a local obstruction on one hot pair and a moving solution with no proper equivariant quotient on the common controller for the fixed phase service. |
+
+## First pass and underlying conventions
+
 
 The same native bank supports a real 16-dimensional composite of two quaternionic cells, an obstruction to signed descent and a nontrivial third cohomology class. The main new connection is a **minimum 61,440-frame reference** that carries the signed returns as well as the translations needed to cancel the cubic at a moving boundary. Every frame has a real pure-state realization. The local panel determines these states even though it misses 100 linear directions on the unrestricted state space.
 
@@ -46,4 +75,4 @@ Keep the following distinctions through every rewrite.
 
 The distinct minima above are conditional on their rows. In particular 61,440 is a label count, not a dimension lower bound for enacting a known rotation. The 61,440 nonorthogonal pure states do not serve as a perfectly readable program register. A known reference can drive a reversible control table. An unknown physical occurrence still needs a calibrated read, an isolated bypass and cleanup that leaves no distinguishing external record.
 
-The next joint test is explicit. Choose a signed reference from [COMMON](COMMON.md), vary a single junction gauge pivot on the [cycle](CYCLE.md), and reverse only the complementary branch. Require the predicted unchanged first response and reversed second response while monitoring residual records. At the mathematical level, construct or obstruct compatible higher intertwiners for the **whole** signed lift action on the chosen junction cochains. Label covariance alone does not prove that statement. The complete relative spin/Pin defect category and an enacted source-bound experiment remain open.
+The next joint test is operational. Retain both path records and vary which receiver sees the actual performed command. Compare the order signal of [BYPASS](BYPASS.md) and the axis and diagonal cycle signals of [HIGHER](HIGHER.md) while varying the junction gauge. Tests on a detached simulator cannot authenticate the original event. The dependent silent menus, a gauge-invariant minimum for higher transport, the sharp intermediate imperfect-memory curve and full relative spin/Pin defect category remain open. The [source ledger](SOURCES.md) and [new session comparisons](SESSION.md) distinguish historical claims, new finite certificates and physical premises.

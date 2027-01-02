@@ -9,6 +9,23 @@ Pinned JavaScript replays match.
 'CycleGauge.gauge' depends on axioms: [propext, Quot.sound]
 'CycleGauge.pairing' depends on axioms: [propext]
 'CycleGauge.calibrated' depends on axioms: [propext, Quot.sound]
+'PairPivot.size' depends on axioms: [propext]
+'PairPivot.triple' depends on axioms: [propext]
+'PairPivot.sharp' depends on axioms: [propext]
+'PairPivot.pasch' does not depend on any axioms
+'FlatWalsh.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatWalsh.unweighted' depends on axioms: [propext]
+'FlatArithmetic.dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatArithmetic.profiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatArithmetic.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatArithmetic.counts' does not depend on any axioms
+'Higher.mixedMatrix' depends on axioms: [propext]
+'Higher.obstruction' depends on axioms: [propext, Quot.sound]
+'Higher.pentagon' depends on axioms: [propext, Quot.sound]
+'Enact.negate' depends on axioms: [propext]
+'Enact.add' depends on axioms: [propext]
+'Enact.swapToggle' depends on axioms: [propext]
+'Enact.toffoli' depends on axioms: [propext]
 subgroup 0 order 1451520, family orbits [[135], [135]]
 no section ('inconsistent', 292, 8, 83)
 subgroup 1 order 1451520, family orbits [[63, 72], [135]]
@@ -61,6 +78,17 @@ Projective axes, both stabilizers E
 1 17 16 [15, 1, 0]
 2 255 239 [238, 0, 1]
 3 3825 3586 [3584, 1, 1]
+Signed orthogonal representation, 65536 products, hyperbolic pairs [(6, 33), (9, 18), (105, 106), (151, 255)]
+Calibration directions [6, 33, 36, 37] [9, 18, 115, 143] all 256 biases, product POVM, twirl
+Bell probe dimensions 1..16 verified
+Accessible bits for calibrated ensemble 0.43872187554086717
+Primitive real norms [(6, 14336), (12, 30720), (24, 16384)]
+Both norm-six shells verified, all 120 charged generator actions
+Forward distances [(0, 1), (1, 10), (2, 77), (3, 520), (4, 2949), (5, 12301), (6, 25188), (7, 17888), (8, 2505), (9, 1)]
+Shortest forward word to COMMON seed [167, 128, 128, 128, 167, 53] primitive seed (1, 1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, -1, 3, 1, -1)
+Quaternionic spreads {True: 40, False: 160} flat H rays 2560
+Restriction counts R -> C -> H 61440 15360 2560
+All K-orbit seeds have axis direction counts 9,9,9,9
 singular orbits [135, 1575, 2025, 270] ordered sign-compatible maximal spaces 27
 frames 16 base [6, 9, 96, 144] representatives [0, 1, 2, 3, 16, 17, 18, 19, 32, 33, 34, 35, 48, 49, 50, 51]
 All 2147483648 boundary equations hold (k sign immaterial).
@@ -70,4 +98,63 @@ rustc 1.101.0 (4fe83d837 2026-12-22)
 normalized bars [(-1, 1, 1, 2), (1, 1, 2, 1), (-1, 1, 2, 2), (-1, 1, 3, 2), (-1, 1, 4, 2), (-1, 1, 5, 2), (-1, 1, 6, 2), (1, 2, 1, 2), (1, 2, 3, 1)] gauge pivots [(1, 1), (1, 2), (1, 3), (1, 4), (1, 5), (1, 6), (1, 7), (2, 1)]
 Native numerators on 6720 ordered planes Counter({-1: 2608, -3: 2056, 1: 2056})
 all 9 omissions fail, joint panel passes
-PASS · pinned reports, Lean certificates, finite proofs, phase tables and native programs
+pair sizes [(36, 225), (60, 30), (100, 1)] degrees [(9, 100), (12, 100), (16, 25), (18, 20), (24, 10), (36, 1)]
+common pivots [(9, 14400), (12, 21600), (16, 8100), (18, 10800), (24, 8100), (30, 240), (36, 2025), (40, 180), (60, 90), (100, 1)] regular gap >= 5/9
+native words 10000, grades 256, twin 24 25 1 manifest 2d63675ac480158ee9dbf440ff17f7a704ec02d110280b4e400739d27a5805a2
+Signed orthogonal representation, 65536 products, hyperbolic pairs [(6, 33), (9, 18), (105, 106), (151, 255)]
+Calibration directions [6, 33, 36, 37] [9, 18, 115, 143] all 256 biases, product POVM, twirl
+Bell probe dimensions 1..16 verified
+Accessible bits for calibrated ensemble 0.43872187554086717
+four-pulse paired orders [(0, 7680), (1, 6720)] clean eight checked
+exact two-port projections 10000
+single signed coefficient inversions by support size [(1, 2), (2, 30), (4, 33), (8, 40), (16, 51), (32, 103), (64, 228), (128, 275), (256, 134)]
+normalized bars [(-1, 1, 1, 2), (1, 1, 2, 1), (-1, 1, 2, 2), (-1, 1, 3, 2), (-1, 1, 4, 2), (-1, 1, 5, 2), (-1, 1, 6, 2), (1, 2, 1, 2), (1, 2, 3, 1)] gauge pivots [(1, 1), (1, 2), (1, 3), (1, 4), (1, 5), (1, 6), (1, 7), (2, 1)]
+nine-bar mixed numerator matrix [[0, -3], [1, 0]] ordered axis exchanges 6720
+single-turn quarter cocycle, cyclic cap and all 30720 axis tests
+seed sign bitmap (bit index = mask) 0x6910b08288e01000a4484420868b8234c908865927c48c421ad8a04004140000
+K-orbits 240 reachable labels 61440 actor blocks 28800
+seed stabilizer orbits 120,135 and exchange 27,29,252 verified
+one- and two-turn orbit tests 28800 four-turn fixed K-orbits 16 for (1, 7, 8, 97)
+inner-only solutions 16384 controlled pentagon samples 28800
+all 120 charged letters have explicit within-orbit variation
+native mixed holonomy matrix mod 2 on 6720 ordered generators
+native-plane.obl 29 native judgments 3b51fa2f82b82d593b0760cbdc4d9e4d51340efab5550867d0032d89c8b6c0ba
+native-bank.obl 15 native judgments 0d50a62ae61737b8583e0eb15932b1a29b9336e1c2d52abf37cb3c66a9fcdaf5
+two-role signed swap-and-toggle: no length through four, full stock
+native control discovery (32, 35, 63) (29, 4) shortest balanced body (2, 'y', 1, 'x', 'y', 'x', 3)
+enact.obl 14 native judgments de70c533568051adbcdd3643593414eaec0783b3b55a3ad2803b15fefc1897e5
+neg turns 2 hit traces ['11']
+cx turns 3 hit traces ['111']
+pair turns 5 hit traces ['11111']
+route turns 13 hit traces ['0111011011110', '1101100111011']
+phase turns 8 hit traces ['11111111']
+ordered distinct pairs, comparison 0 orbit 7560
+ordered distinct pairs, comparison 1 orbit 6720
+exact scalar and grade-unit responses 14400 pairs each
+all 120 frame schedules on 135 independent bits f8589600a247fe1eedc61ba6008a9219cf2d8ae09a1c671872cdc906be9077e7
+K-orbits 240 all mixed selector affine tests 1044480
+600 lines, 1200 signed Pasch checks, degree 8
+removed 0, cap 54, nodes 5968016, terminal stops (size:count) 18:3 34:102 35:18 36:21 48:384 50:4449 51:2295 52:1384 53:218 54:200
+Every reached stop contains a nonzero syndrome of <=3 label flips.
+removed 1, cap 38, nodes 5934524, terminal stops (size:count) 17:102 18:189 32:768 33:5294 34:5027 35:1352 36:953
+removed 2, cap 22, nodes 2130012, terminal stops (size:count) 16:1632 17:6477 18:5859
+removed 3, cap 6, nodes 151976, terminal stops (size:count)
+All reached restricted stops have a label in >=16 deleted lines.
+Ordered pairs connected in 4951 cases, maximum depth from first 4
+parity mask 1 fixed 12 count 2500 first 32471040
+parity mask 2 fixed 12 count 2500 first 32471040
+parity mask 3 fixed 12 count 2500 first 32471040
+adaptive worst 9 min total 403 /60, nontrivial states 2324781
+Signed orthogonal representation, 65536 products, hyperbolic pairs [(6, 33), (9, 18), (105, 106), (151, 255)]
+Calibration directions [6, 33, 36, 37] [9, 18, 115, 143] all 256 biases, product POVM, twirl
+Bell probe dimensions 1..16 verified
+Accessible bits for calibrated ensemble 0.43872187554086717
+Rust direct or regrouped 3919 parity-composed 768 total 4687
+case outputs [24, 205, 242, 132, 96, 144, 72, 88, 152, 219] [[231, 9, 18, 115, 143], [37, 38, 33, 6, 36]] manifest dee237da64665b9f7e124b6dd7400541d8f7a6bed6034f2c190a1d09981131b4
+native covers on ten, eight, twelve and all omissions b77711711c4b11c0e4ed702ebf6ecc9678046e59264c40f05b53195474bf8bd6
+hidden Hamming distances [(12, 160), (16, 240), (24, 1100), (26, 950), (34, 850), (36, 1300), (44, 210), (48, 140)]
+one adaptive hidden tree depths [(5, 6), (6, 50), (7, 4)]
+No fixed seven. Search nodes at 6..2 remaining 1 119 6408 81843 54158
+all ten-sign fibers 1024 size 60. Joint atlas 743178240
+adaptive cross tree depths [(3, 1), (4, 4), (5, 8), (6, 13), (7, 14), (8, 12), (9, 8)]
+PASS · pinned reports, seven Lean files, finite proofs, native programs, controller and erasures
