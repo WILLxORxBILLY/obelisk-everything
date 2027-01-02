@@ -1048,4 +1048,11 @@ For hard problems 1 and 2.
 - **One more thing in a world of links leaves all ring signs alone just where it touches the border of a region** (`checks/Region.lean`, `crossings`).
 - **Three points of one colour, as on a chess board, will do:** the round stays a turn and a record can be kept, in a net of squares of any size (`same_colour`; `checks/RegionScan.py`).
 - **Only one such thing for each net:** with two, 0 of 28.
-- **Open:** worlds with many records.
+- **Many records:** step 486, with the one thing a net has.
+
+## As many records as one likes (Jan 2, Pusey session, step 486)
+
+- **One thing at a border is enough for any number of records,** nine points for each, and none knows of another (`checks/ManyRecords.lean`, `in_a_block`, `side_by_side`). Step 482 had said no; that is corrected there.
+- **At most one for six points,** and one less at 12 and 18 points and 24 more each time (`checks/ManyRecordsScan.py`; argued on paper).
+- **Nets joined by single links can each have their own such thing,** and the round is still a turn. Joined by two links it is none.
+- **Open:** if a record lasts while all act in each round.
