@@ -1,5 +1,7 @@
 # What survives a shared product?
 
+[Report 29 · What must survive between two executions?](after/force29/REPORT.md) · [Exact width and price](after/force29/Free.md) · [Direct signed recovery](after/force29/geometry/Direct.md) · [Fork rank bound](after/force29/Spectral.md) · [Atlas](after/force29/atlas/index.html) · [Replay](after/force29/README.md) · [Handoff](after/force29/HANDOFF.md)
+
 [Report 28 · Protected records and shared products](after/shared28/REPORT.md) · [Exact price](after/shared28/PROTECTED.md) · [Moving anchors](after/shared28/PREFIX.md) · [Historical SAT and F08](after/shared28/historical/README.md) · [Interactive atlas](after/shared28/atlas/index.html) · [Replay](after/shared28/README.md) · [Handoff](after/shared28/HANDOFF.md)
 
 [Report 27 · When can the first answer arrive?](after/dual27/REPORT.md) · [Full-bank criterion](after/dual27/FULL.md) · [47 features require ≥50 products](after/dual27/peer/README.md) · [Interactive atlas](after/dual27/atlas/index.html) · [Replay](after/dual27/README.md) · [Handoff](after/dual27/HANDOFF.md)

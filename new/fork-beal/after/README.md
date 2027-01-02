@@ -2,6 +2,8 @@
 
 [Previous study](../README.md) · [Verification](../INDEX.md) · [December 21 sources](../PROVENANCE.md)
 
+[Report 29 · What must survive between two executions?](force29/REPORT.md) · [Exact width and price](force29/Free.md) · [Direct signed recovery](force29/geometry/Direct.md) · [Fork rank bound](force29/Spectral.md) · [Atlas](force29/atlas/index.html) · [Replay](force29/README.md) · [Handoff](force29/HANDOFF.md)
+
 [Report 28 · Protected records and shared products](shared28/REPORT.md) · [Exact price](shared28/PROTECTED.md) · [Moving anchors](shared28/PREFIX.md) · [Historical SAT and F08](shared28/historical/README.md) · [Interactive atlas](shared28/atlas/index.html) · [Replay](shared28/README.md) · [Handoff](shared28/HANDOFF.md)
 
 [Report 27 · When can the first answer arrive?](dual27/REPORT.md) · [Full-bank criterion](dual27/FULL.md) · [47 features require ≥50 products](dual27/peer/README.md) · [Interactive atlas](dual27/atlas/index.html) · [Replay](dual27/README.md) · [Handoff](dual27/HANDOFF.md)
