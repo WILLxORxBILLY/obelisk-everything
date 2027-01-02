@@ -245,3 +245,72 @@ theorem fromChart
 #print axioms sample_exists
 #print axioms fromChart
 end Curvature
+
+namespace Curvature
+variable {S : Type} [AddCommGroup S] [Module ℂ S]
+
+/-- For z a constant coordinate direction and w a second coordinate, D,A
+are the graded and lowering parts in direction z, D',A' the graded and
+raising parts in direction bar w. Degree +1 isolates D' A = A D'. -/
+theorem degreeOne (D D' A A' Q : S →ₗ[ℂ] S)
+    (onto : Function.Surjective Q)
+    (dQ : ∀ x, Q (D x) = D (Q x)) (dQ' : ∀ x, Q (D' x) = D' (Q x))
+    (aQ : ∀ x, Q (A x) = Complex.I • A (Q x))
+    (aQ' : ∀ x, Q (A' x) = -Complex.I • A' (Q x))
+    (flat : ∀ x, (D + A) ((D' + A') x) = (D' + A') ((D + A) x))
+    (x : S) : D' (A x) = A (D' x) := by
+  let E := fun t => D (D' t) + A (A' t) - D' (D t) - A' (A t)
+  let F := fun t => D' (A t) - A (D' t)
+  let G := fun t => D (A' t) - A' (D t)
+  have split (t : S) : E t = F t - G t := by
+    have h := flat t
+    simp only [LinearMap.add_apply,map_add] at h
+    dsimp [E,F,G]
+    linear_combination (norm := abel) h
+  have evenQ (t : S) : Q (E t) = E (Q t) := by
+    simp only [E,map_add,map_sub,dQ,dQ',aQ,aQ',map_smul,smul_smul,mul_neg,neg_mul,
+      Complex.I_mul_I,neg_neg,one_smul]
+  have low (t : S) : Q (F t) = Complex.I • F (Q t) := by
+    simp only [F,map_sub,dQ',aQ,map_smul,smul_sub]
+  have high (t : S) : Q (G t) = -Complex.I • G (Q t) := by
+    simp only [G,map_sub,dQ,aQ',map_smul,smul_sub]
+  have b (t : S) : E t = Complex.I • F t - -Complex.I • G t := by
+    obtain ⟨w,rfl⟩ := onto t
+    rw [← evenQ,split,map_sub,low,high]
+  have c : E x = -(F x) - -(G x) := by
+    obtain ⟨w,rfl⟩ := onto x
+    rw [← evenQ,b,map_sub,map_smul,map_smul,low,high,smul_smul,smul_smul,
+      neg_mul_neg,Complex.I_mul_I,neg_one_smul,neg_one_smul]
+  have eq : F x = G x := by
+    apply sub_eq_zero.mp
+    apply smul_right_injective S (show (2:ℂ) ≠ 0 by norm_num)
+    dsimp only
+    rw [smul_zero,two_smul]
+    have hc := (split x).symm.trans c
+    calc
+      _ = (F x - G x) + (-(F x) - -(G x)) := congrArg (fun a => _ + a) hc
+      _ = 0 := by abel
+  have h := (split x).symm.trans (b x)
+  rw [← eq,sub_self,neg_smul,sub_neg_eq_add,← two_smul ℂ,smul_smul] at h
+  exact sub_eq_zero.mp (show F x = 0 from
+    (smul_eq_zero.mp h.symm).resolve_left (by simp))
+
+/-- Check that the real-axis commutator in Chart has the same sign
+as gradedFlat. Two times Dz and Dbar are used to avoid denominators. -/
+theorem realAxes (X Y Z W : S →ₗ[ℂ] S)
+    (z : ∀ s, (2:ℂ) • Z s = X s - Complex.I • Y s)
+    (w : ∀ s, (2:ℂ) • W s = X s + Complex.I • Y s) (s : S) :
+    Complex.I • (X (Y s) - Y (X s)) = (2:ℂ) • (Z (W s) - W (Z s)) := by
+  apply smul_right_injective S (show (2:ℂ) ≠ 0 by norm_num)
+  dsimp only
+  rw [smul_sub (2:ℂ) (Z (W s)),z,w]
+  have xw : (2:ℂ) • X (W s) = X (X s + Complex.I • Y s) := by rw [← map_smul,w]
+  have yw : (2:ℂ) • Y (W s) = Y (X s + Complex.I • Y s) := by rw [← map_smul,w]
+  have xz : (2:ℂ) • X (Z s) = X (X s - Complex.I • Y s) := by rw [← map_smul,z]
+  have yz : (2:ℂ) • Y (Z s) = Y (X s - Complex.I • Y s) := by rw [← map_smul,z]
+  simp only [smul_sub,smul_add,smul_comm (2:ℂ) Complex.I,xw,yw,xz,yz,map_add,map_sub,map_smul]
+  module
+
+#print axioms degreeOne
+#print axioms realAxes
+end Curvature

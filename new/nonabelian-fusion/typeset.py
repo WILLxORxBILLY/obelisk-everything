@@ -120,17 +120,17 @@ checked/.style={anchor=west,text width=6.8cm,align=left}]
 \draw[sea,->,line width=1pt] (6.82,{-1.02-1.96*\r})--(7.48,{-1.02-1.96*\r});
 }
 \node[paper] at (0,-2.98) {\textbf{O / Fixed nodes}\\Flat ribbon action and compact variation on root charts};
-\node[checked] at (7.65,-2.98) {\textbf{Root · Degree · Grading}\\Projector descent, root orders, grading on trees and all comb ranks};
-\node[paper] at (0,-4.94) {\textbf{O / Curvature}\\First differential isometric, flatness and the maximum jet};
-\node[checked] at (7.65,-4.94) {\textbf{Analytic · Connect}\\Adjoint comparison, last-arrow bound and horizontal and vertical estimates};
-\node[paper] at (0,-6.90) {\textbf{O / Radial lift}\\Integrated bounds, compact subdisks and equivariant radial deformation};
-\node[checked] at (7.65,-6.90) {\textbf{Geometry · Analytic}\\Complete metric, unique terminal point and contraction of the fixed subtype};
+\node[checked] at (7.65,-2.98) {\textbf{Hodge · Skein · Root · Degree}\\Exchange ratio, scalar twist, joint splitting and root orders};
+\node[paper] at (0,-4.94) {\textbf{O / Curvature}\\Isometric first arrow, local connection laws and attained maximum};
+\node[checked] at (7.65,-4.94) {\textbf{Curvature · Chern · Maximum}\\Graded identities, two derivative tests and the sharp last-arrow estimate};
+\node[paper] at (0,-6.90) {\textbf{O / Radial lift}\\Proper base, local field, speed, compact fibers and symmetries};
+\node[checked] at (7.65,-6.90) {\textbf{Flow · Transport · Geometry}\\Time-one continuation, radial homotopy and fixed-space contraction};
 \node[paper] at (0,-8.86) {\textbf{P / Named rotations}\\Effective charts, smoothing and continuation in the stratum};
-\node[checked] at (7.65,-8.86) {\textbf{Support · Connect}\\Persistence, fixed locus equality and simultaneous conjugacy};
+\node[checked] at (7.65,-8.86) {\textbf{Support · Realization · Assembly}\\Subspace realization, persistence and simultaneous conjugacy};
 \node[paper] at (0,-10.82) {\textbf{N / Last coefficient}\\Relative openness by transversality, radial paths and crossing splits};
-\node[checked] at (7.65,-10.82) {\textbf{Index}\\The row divisor exhausts the hyperplane preimage. The column star misses it.};
+\node[checked] at (7.65,-10.82) {\textbf{NineLink · Assembly}\\The row divisor exhausts the hyperplane preimage. The column star misses it.};
 \node[paper] at (0,-12.78) {\textbf{N / Complete index}\\Charge supports, nonzero row entries and Gram coordinates};
-\node[checked] at (7.65,-12.78) {\textbf{Blocks · Index}\\Commutant pattern in both directions and the sharp quadratic factor six};
+\node[checked] at (7.65,-12.78) {\textbf{Blocks · Index · NineLink}\\Commutant pattern in both directions and the sharp quadratic factor six};
 \draw[sea,line width=1.3pt] (0,-14.15)--(15,-14.15);
 \end{tikzpicture}
 \end{center}

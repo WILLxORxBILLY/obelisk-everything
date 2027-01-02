@@ -8,7 +8,7 @@ import Mathlib.Analysis.ODE.ExistUnique
 import Mathlib.Tactic.Linarith
 set_option autoImplicit false
 open Function Set Filter
-open scoped Manifold Topology
+open scoped Manifold Topology ContDiff
 namespace LiftFlow
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -105,10 +105,22 @@ theorem neighborhood (x : M) :
   rw [← (extChartAt I x).right_inv hf3']
   exact hasFDerivWithinAt_tangentCoordChange ⟨hft1, hft2⟩
 
-omit [T2Space M] in
-theorem uniform {K : Set M} (compact : IsCompact K) :
-    ∃ d : ℝ, 0 < d ∧ ∀ y ∈ K, ∀ t ∈ Ioo (-d) d, Step v y t := by
-  refine compact.induction_on (p := fun A => ∃ d : ℝ, 0 < d ∧ ∀ y ∈ A, ∀ t ∈ Ioo (-d) d, Step v y t) ?_ ?_ ?_ ?_
+/-- A local endpoint may carry an additional regularity property.
+We need continuity at the start and stability of that property under
+composition. This lets the same continuation handle smooth endpoints. -/
+def RegularStep (v : (x : M) → TangentSpace I x)
+    (R : (M → M) → M → Prop) (x : M) (t : ℝ) : Prop :=
+  ∃ f : M → M, ContinuousAt f x ∧ R f x ∧ ∀ᶠ y in 𝓝 x, Travel v y t (f y)
+
+def SmallTime (v : (x : M) → TangentSpace I x) (R : (M → M) → M → Prop) : Prop :=
+  ∀ x : M, ∃ U ∈ 𝓝 x, ∃ d : ℝ, 0 < d ∧ ∀ y ∈ U, ∀ t ∈ Ioo (-d) d, RegularStep v R y t
+
+variable {R : (M → M) → M → Prop}
+
+omit hv [CompleteSpace E] [T2Space M] [IsManifold I 1 M] [BoundarylessManifold I M] in
+theorem uniform (small : SmallTime v R) {K : Set M} (compact : IsCompact K) :
+    ∃ d : ℝ, 0 < d ∧ ∀ y ∈ K, ∀ t ∈ Ioo (-d) d, RegularStep v R y t := by
+  refine compact.induction_on (p := fun A => ∃ d : ℝ, 0 < d ∧ ∀ y ∈ A, ∀ t ∈ Ioo (-d) d, RegularStep v R y t) ?_ ?_ ?_ ?_
   · exact ⟨1,one_pos,by simp⟩
   · intro _ _ sub large
     obtain ⟨d,hd,h⟩ := large
@@ -121,7 +133,7 @@ theorem uniform {K : Set M} (compact : IsCompact K) :
     · exact fun t ht => h y hy t (Ioo_subset_Ioo (neg_le_neg (min_le_left _ _)) (min_le_left _ _) ht)
     · exact fun t ht => k y hy t (Ioo_subset_Ioo (neg_le_neg (min_le_right _ _)) (min_le_right _ _) ht)
   · intro x _
-    obtain ⟨U,hU,h⟩ := neighborhood hv x
+    obtain ⟨U,hU,h⟩ := small x
     exact ⟨U,mem_nhdsWithin_of_mem_nhds hU,h⟩
 
 omit [CompleteSpace E] in
@@ -169,20 +181,23 @@ theorem append {x y z : M} {s t : ℝ} (p : Travel v x s y) (q : Travel v y t z)
 def Trapped (v : (x : M) → TangentSpace I x) (x : M) : Prop :=
   ∃ K : Set M, IsCompact K ∧ ∀ t ∈ Icc (0:ℝ) 1, ∀ y, Travel v x t y → y ∈ K
 
-theorem through_one {x : M} (trap : Trapped v x) : Step v x 1 := by
+omit [CompleteSpace E] in
+theorem regular_one (small : SmallTime v R)
+    (compose : ∀ f g x, R f x → R g (f x) → R (g ∘ f) x)
+    {x : M} (trap : Trapped v x) : RegularStep v R x 1 := by
   obtain ⟨K,hK,htr⟩ := trap
-  obtain ⟨d,hd,hdK⟩ := uniform hv hK
-  have start : Step v x 0 := by
-    obtain ⟨U,hU,e,he,h⟩ := neighborhood hv x
+  obtain ⟨d,hd,hdK⟩ := uniform small hK
+  have start : RegularStep v R x 0 := by
+    obtain ⟨U,hU,e,he,h⟩ := small x
     exact h x (mem_of_mem_nhds hU) 0 ⟨neg_lt_zero.mpr he,he⟩
-  have step {t r : ℝ} (localStep : Step v x t) (ht : t ∈ Icc (0:ℝ) 1)
-      (hr : r ∈ Ioo (-d) d) : Step v x (t+r) := by
-    obtain ⟨f,hf,h⟩ := localStep
-    obtain ⟨g,hg,k⟩ := hdK (f x) (htr t ht _ h.self_of_nhds) r hr
-    refine ⟨g ∘ f,hg.comp hf,?_⟩
+  have step {t r : ℝ} (localStep : RegularStep v R x t) (ht : t ∈ Icc (0:ℝ) 1)
+      (hr : r ∈ Ioo (-d) d) : RegularStep v R x (t+r) := by
+    obtain ⟨f,hf,rf,h⟩ := localStep
+    obtain ⟨g,hg,rg,k⟩ := hdK (f x) (htr t ht _ h.self_of_nhds) r hr
+    refine ⟨g ∘ f,hg.comp hf,compose f g x rf rg,?_⟩
     filter_upwards [h,hf.eventually k] with y hy ky
     exact append hv hy ky
-  have cover (n : ℕ) : ∀ t ∈ Icc (0:ℝ) 1, t ≤ n * (d/2) → Step v x t := by
+  have cover (n : ℕ) : ∀ t ∈ Icc (0:ℝ) 1, t ≤ n * (d/2) → RegularStep v R x t := by
     induction n with
     | zero =>
       rintro t ⟨h,_⟩ hl
@@ -199,6 +214,17 @@ theorem through_one {x : M} (trap : Trapped v x) : Step v x 1 := by
   obtain ⟨n,hn⟩ := exists_nat_gt (1/(d/2))
   exact cover n 1 ⟨zero_le_one,le_rfl⟩ ((div_lt_iff₀ (half_pos hd)).mp hn).le
 
+theorem through_one {x : M} (trap : Trapped v x) : Step v x 1 := by
+  have small : SmallTime v (fun _ _ => True) := by
+    intro z
+    obtain ⟨U,hU,d,hd,h⟩ := neighborhood hv z
+    refine ⟨U,hU,d,hd,?_⟩
+    intro y hy t ht
+    obtain ⟨f,c,e⟩ := h y hy t ht
+    exact ⟨f,c,trivial,e⟩
+  obtain ⟨f,c,_,e⟩ := regular_one hv small (by simp) trap
+  exact ⟨f,c,e⟩
+
 theorem endpoint (trap : ∀ x, Trapped v x) :
     ∃ F : M → M, Continuous F ∧ ∀ x y, Travel v x 1 y ↔ F x = y := by
   choose f hc he using (fun x => through_one hv (trap x))
@@ -210,6 +236,22 @@ theorem endpoint (trap : ∀ x, Trapped v x) :
     exact (hc x).congr eq
   · intro x y
     exact ⟨unique hv (path x), fun h => h ▸ path x⟩
+
+/-- Local smooth dependence suffices for global smooth dependence
+at time one. Parameters are part of the state. The local smooth
+dependence theorem itself is an additional input for this refinement. -/
+theorem smoothEndpoint (trap : ∀ x, Trapped v x)
+    (small : SmallTime v (fun f x => ContMDiffAt I I ∞ f x)) :
+    ∃ F : M → M, ContMDiff I I ∞ F ∧ ∀ x y, Travel v x 1 y ↔ F x = y := by
+  obtain ⟨F,_,h⟩ := endpoint hv trap
+  refine ⟨F,?_,h⟩
+  intro x
+  obtain ⟨f,_,smooth,e⟩ := regular_one hv small
+    (fun _ _ y hf hg => hg.comp y hf) (trap x)
+  exact smooth.congr_of_eventuallyEq (e.mono fun y hy => (h y (f y)).mp hy)
+
+#print axioms regular_one
+#print axioms smoothEndpoint
 
 -- For the augmented circle bundle, K × {b} with K over a compact
 -- disk ball is compact. Speed bound C x is allowed to depend on x.
