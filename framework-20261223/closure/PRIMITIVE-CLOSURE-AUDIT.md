@@ -841,7 +841,9 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   `kept_force_is_zero`, the symmetry law's part 1 for forces). The other flat placements at rest are Regge's
   vertex-translation symmetry (Roček and Williams 1981; Bahr and Dittrich 2009), a premise: the law reads bends, not
   lengths, where nothing is bent. A name-free law can still move a flat placement (`names_free_but_moves`, a chain of three
-  springs; core Lean, unpublished). So it is an added, testable demand.
+  springs; core Lean, unpublished). So it is an added, testable demand. Pusey took this in full (checked the example by hand), corrected step 370's
+  text and the fourth demand of published step 366 (both go up together), and left the counts untouched. Run 87's premise 2
+  ("No position ... (No names.)") carries the same label; passed to Ellis.
 
 **Who is on what (as last reported), to keep the sessions from doing the same work twice:** Ellis, why four directions;
 Pusey, what a mass is (first try, in Pusey's words: the law as the log of the number of ways that go with given lengths, a
