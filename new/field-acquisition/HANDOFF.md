@@ -1,0 +1,81 @@
+# Arithmetic field → Blueprint, reducibility, obl research
+
+Branch `research/field-acquisition-a25691d8`, under `new/field-acquisition`.
+Use [the theorem](THEOREM.md), [execution contract](EXECUTION.md) and
+[live certificate](live.json). This is a shared handoff, with no assertion
+that any sibling has consumed it.
+
+## New common test on the actual 231 keys
+
+Reproduced from Blueprint 32 at [70c02c9](https://github.com/WILLxORxBILLY/obelisk-everything/tree/70c02c9b01758eabfea55867b6a43cb0cfe19f79/new/blueprint-reciprocal32).
+The 65,536 bytes in blueprint.bin are that public raw.bin without changes.
+Decode little-endian 64-bit words Y and form
+T(k)=(Y[8k+j] XOR (k shifted left 48)) for j=0,…,7. Admit only nonzero
+tuples. All eight requested deltas must be recoverable together from
+fixed parity reads of the ten key bits. No reliable side information.
+Charge one unit per returned bit. Admit the S integer menu with primes
+(3,5,11,13,19,29,37,43,53,59), a **chosen** extension of the historical
+six. Peak ratio height is a secondary objective.
+
+|channel|minimum reads|least peak height at this length|masks|
+|---|---:|---:|---|
+|clean|9|750649|8 16 317 128 32 4 2 64 948|
+|one wrong response|13|8125129|662 636 953 755 427 962 599 433 64 1 256 32 16|
+
+**Proof.** The 231 live keys have 230 distinct demands. Only 278 and 284
+coincide. Form D={k XOR l for unequal live demands}. Its size is 919.
+All 511 nonzero low-nine differences occur. The smallest omitted nonzero
+difference is 522. Thus even though there are fewer than 256 demands,
+restriction of *any fixed linear read matrix* to the low-nine subspace
+must encode all 512 vectors injectively, with distance ≥3 for one error.
+This follows difference by difference and does not assume those vectors
+are all live. The clean lower bound is nine and 512·13>4096 excludes
+twelve protected reads. A nine-row solution has a one-dimensional kernel
+spanned by an omitted difference. Greedily take independent affordable
+rows annihilating each possible kernel generator, then minimize the last
+price over all 104 choices. Prefix rank proves optimality. The listed
+nine have kernel generator 769. The thirteen have rank nine and kernel
+generator 522, and minimum distance three on D. A syndrome decoder for
+their linear image followed by the inverse on the live keys works. A
+finite lookup also works. The latter is independently checked on all
+3,234 received words. Neither decoder is an unpriced part of the read.
+
+**Exhaustive lower check.** For thirteen reads the low restriction is
+a [13,9,≥3] code. Its four-dimensional dual has minimum weight ≥6
+since at most seven of the thirteen distinct nonzero check columns can
+lie in one hyperplane. A zero or repeated restricted row would give
+dual weight one or two. Below 8125129 there are 24 affordable masks,
+one zero on that restriction. The verifier sieves up to floor(8125129/17),
+enough for every minimum composite since its smaller prime is at least
+17, and already finding all coordinates. It checks every 13-subset
+of 23 (1,144,066) and every cheaper clean 9-subset of 11 (55) against
+D, independently of the compiler's deficit recursion. Live.obl checks
+the nine clean reads, all nine failures on deletion, all 78 ways of
+puncturing two protected reads and a three-deletion collision at indices
+0,1,6. It takes key-bit columns and the eight bits of the enumerated
+demand labels, not the 64-bit arithmetic computation. The joint-port
+realization follows from §3. Replaying the native binding and computing
+the needed rows separately cost 24,328 source bytes, 4,620 literal bits,
+49 XOR columns (11,319 scalar XORs), depth three, 89 judgments and one
+rejected mutation. The template scan for all ten-bit masks evaluates
+82,794 candidates through 662353, finding 13,391 primes. No timing claim.
+
+## Interfaces
+
+* **Blueprint** can use the two panels as distinct live transient records.
+  Carry the old key separately for copied identity, request, update and
+  undo, or pay to decode it. No conclusion about autonomous request choice,
+  1,848 packet storage, or the eight frozen/idle request semantics follows.
+* **Reducibility** can import D and the low-nine lower bound into
+  [the nonlinear width comparison](https://github.com/WILLxORxBILLY/obelisk-everything/blob/91ec46e864a437b9aa4f0e34488dee221bdc8b91/new/discovery-nonlinear/WIDTH.md).
+  Eight unrestricted clean bits still suffice by numbering 230 demands.
+  For one error, **twelve** unrestricted bits suffice by coding eight
+  bits and are necessary since 230·12>2048. The fixed linear interface
+  therefore costs exactly one extra bit in both tasks. No measured
+  speedup, new controller or nine-bit persistent state is asserted.
+* **obl research** can insert these explicit XOR wires before a paid
+  decoder and repeat the restricted product-rank test at
+  [Report 27](https://github.com/WILLxORxBILLY/obelisk-everything/blob/ece1dbb3aaec11439e91696c0e21baf27f631663/new/fork-beal/after/dual27/HANDOFF.md).
+  Giving a true norm answer access and constructing it by Boolean
+  operations have separate costs. The 50-product result has its own
+  pins and command-affine contract. No change to that bound or to Beal.

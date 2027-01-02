@@ -231,3 +231,231 @@ and intersections. In all five codes 704 received words have unique origins.
 For the original first nine reads 0 with bit 4 flipped and 16 with bit 6
 flipped coincide (zero-based). The volume bound excludes *every* nine-read
 alternative even adaptively. No adaptive minimum-height claim follows.
+
+## 5 · Size, search and precision are different resources
+
+Let M=8∏pᵢ and L=⌈log₂ M⌉, counting input primes in binary. For each
+requested mask choose residue 1 or any nonresidue at each pᵢ and 1 at
+8. Merge by CRT. For **two distinct** primes lift the 8 condition to
+1 and 9 modulo 16, separately. Both classes are units modulo 2M.
+Dirichlet gives existence only. Linnik's theorem gives absolute C,A with
+each least prime ≤C(2M)^A, so integer Q≤C²(2M)^(2A), fraction height
+≤C(2M)^A. A CRT representative need not itself be prime. The code uses
+a scan over whole character buckets, which can improve on either fixed
+progression. The lifting argument also supplies two primes for any fixed
+odd character and mod-4 type by reciprocity and two compatible 8 residues.
+
+**Bit-size dichotomy.** For explicitly listed masks on these inputs, a
+polynomial number of settings always has polynomial total representation
+size. More precisely, for B distinct required masks, the exact minimum
+total written ratio payload with separate binary numerator and denominator
+is the sum of the per-mask minima over the §3 templates and partitions,
+using bitlen(U)+bitlen(V) as objective (monotone under deletion and
+replacement). Add boundary lengths or use a fixed O(L) field width. This
+is O(BL) bits even with the factor certificates. Conversely, at least half
+of B distinct pairs need Ω(log B) bits by counting binary strings and
+splits. Thus an explicitly materialized bank has polynomial cost in n for
+polynomial L iff B is polynomial in n, ignoring repeated requests that
+can point into the bank. For arbitrary families of input sizes use the
+exact sum test and charge input length. All 2^n masks as a simultaneous
+list fail. A program generating one on demand is a different output type.
+
+There is a stronger **numeric** obstruction. Write B=2^n. Apart from zero,
+the n coordinates and possibly ε, each mask must have at least two
+visible primes. Indeed z=0, b=0 and the visible count must be even.
+A visible prime labels only one mask. Discard masks touching the first
+⌊B/4⌋ primes. For large n at least B/2 masks remain, each with two
+primes Ω(B log B) by the prime number theorem. Hence peak integer height
+is Ω(B² log² B) and peak fractional height Ω(B log B) even in O. With
+a polynomial numeric height a one-shot parity library has only polynomial
+capacity. These asymptotic lower bounds need not match Linnik. The sharp
+instance-specific thresholds are §3. By contrast, with an installed
+coordinate bank all linear joint demands cost ≤n clean reads plus XOR
+postprocessing. For any height bound, clean full recovery by parities is
+possible iff the affordable masks span the dual, then exactly n suffice.
+This follows by choosing a basis or exhibiting an annihilator. For arbitrary
+linear T existence is row containment modulo R. Minimizing the number
+in a restricted bank uses §1, since a basis of T itself may be unavailable.
+
+**Time ledger.** Let W bound candidate bit length and all accumulated
+integer lengths (including L and any supplied square multiplier length).
+Schoolbook operations on W bits cost O(W²) for multiplication or division.
+A deterministic CRT by successive merging costs conservatively O(n W³)
+with Euclid. Finding nonresidues by testing 2,3,… separately costs
+O(Σ pᵢ W³) by Euler powering, with no small deterministic bound assumed
+here. Uniform random nonzero trials have mean two per prime if random
+preprocessing is allowed. For J candidates the actual trial-division scan
+costs O(J(2^(W/2) W²+nW³)), plus the data primality checks, mask
+bookkeeping and outputs. With AKS substitute poly(W) per primality test.
+Neither implies polynomial J. Scanning to fill all masks needs at least
+Ω(2^n) primes. Verifying supplied prime witnesses is polynomial in their
+bit size by AKS and residue checks. For polynomial numeric M the elementary
+scan for any polynomial list is polynomial by Linnik. For growing n with
+distinct pᵢ that special regime cannot persist in n alone.
+
+**Conditional alternative for a polynomial list.** Assume the GRH
+progression estimate π(X;m,a)=li(X)/φ(m)+O(√X log²(mX)) uniformly
+for reduced a and X≥m. Take m=2M, X=m⁴ (increase by an absolute
+factor or handle small moduli separately). The main term dominates,
+so a uniformly chosen member of each indicated progression up to X
+is prime with probability Ω(1/log X). Independent uniform sampling,
+exact primality testing and CRT yield expected polynomial bit time and
+zero incorrect outputs. Random bits belong to the external compiler.
+This does not prove deterministic polynomial-time search. No primality
+hypothesis is needed for correctness of a returned witness.
+
+**A second conditional height window.** Under the GRH character estimate
+Σ_{q≤X prime} χ(q) log q = O(√X log²(MX)) for nonprincipal characters
+modulo M and main term X with that error for the principal character,
+the S bucket has log-weight X/(4B)+O(√X log²(MX)). Expand the indicator
+on units as the product of (1±χᵢ)/2 and the average of the four characters
+modulo 8. CRT makes all 4B products distinct and their absolute coefficients
+sum to one. Taking X=C B²(log(2MB))⁴ with sufficiently large C gives
+weight greater than log X and hence at least two primes per mask.
+This trades dependence on the sizes of the data primes for dependence
+on the number of masks. It is a size bound, with no fast enumeration claim.
+
+**Geometry and read contract.** For reduced U/V choose U≥V. Then
+h=2V/(U+V), x=(U−V)/(U+V); the reducing factor for h is gcd(2,U+V).
+For two settings the exact gap is
+
+    |Δh| = 2 |UV′−U′V| / ((U+V)(U′+V′)).
+
+For integer H the closest distinct positive integers ≤H are H−1,H
+in this chart (gap 2/(H(H+1)), H≥2). Restrict to odd integers and odd
+H≥3 and the sharp gap becomes 4/((H+1)(H−1)). For fraction height H
+the general bound 1/(2H²) follows by determinant integrality. For a
+specified codebook, minimize the displayed expression only over differently
+labelled settings. With one absolute scalar error ≤η and no other address,
+exact reconstruction is possible iff 2η is strictly less than that minimum.
+Touching closed intervals already fail. At η=2^(−b), choose the least b
+with this strict inequality. This prices identification, not the cost of
+detecting a norm in a laboratory. Known settings need no analog address read.
+For exact rounded grid outputs use distinct rounded values instead.
+
+|codebook (one selected minimum-height witness per row)|peak Q height|sum ratio bits|sum h bits|joins|least b|
+|---|---:|---:|---:|---:|---:|
+|old ten|9527521|169|159|4|24|
+|S integer ten|114841|147|137|4|21|
+|S fraction ten|1289|181|174|8|9|
+|O integer ten|13621|120|110|4|16|
+|O fraction ten|449|132|128|7|11|
+|S integer 64|24679009|1351|1288|57|32|
+|O fraction 64|2503|1106|1072|57|16|
+
+These are unsigned binary payloads including denominator 1, excluding
+framing, addresses, prime certificates and the decoder. The old maximum
+uses 24 bits for Q, 23 for the reduced h denominator. The canonical
+data bank ∏pᵢ=1181895 (21 bits) reaches h=1/590948. Its 64 settings
+need b=20 (gap 57/16846108). For the ten old settings the gap is
+76392/471684433325. The numbers are for the actual chosen representatives,
+without claiming they optimize spacing. Old all-pair search includes even
+zero and coordinates, reaches prime 17449 and product 224062609, whereas
+the S bank here replaces zero by 1 and singleton pairs by one leaf.
+M=9455160. The S template scan examined 1290 candidates, 303 primes,
+through 10321. O examined 2394 candidates, 637 outside primes through 4789.
+
+**Precision obstruction and escape via rescaling.** For the many large
+integer masks above, h=O(1/(B² log² B)) so some gap is O(1/(B³ log² B)).
+Even arbitrary placements in [0,1] have gap ≤1/(B−1). Conversely allow
+a square gauge on each positive integer Q≤H, separately charged. For B≥2
+assign h_j=1/4+j/(2B), 0≤j<B, target t_j=2/h_j−1∈[1,7].
+Take D=⌈128 B √H⌉ and round D√(t_j/Q) to nearest integer k
+(by integer comparison of squares). The error in √Q k/D from √t_j is
+≤1/(256B). Squaring costs <6/(256B) and h has derivative magnitude ≤2
+on nonnegative ratios, giving error <1/(16B). Thus settings are inside
+(0,1) with separation >3/(8B), using the same square classes,
+ratio height ≤8D² and O(log B+log H) bits. This achieves the optimal
+order of the spacing with explicit extra controls. To avoid radicals in
+D use 128 B ⌈√H⌉. The signed interpretation of x never requires a
+primitive spatial metric. The gauge uses a calibrated rational multiplier,
+outside the unmodified leaf cost. Conversely if arbitrary unknown square
+multipliers are admitted, every positive square class is dense in positive
+ratios by rational approximation to a square root, hence dense in the
+depth interval. Two differently labelled classes then defeat every fixed
+η>0 and every finite real polynomial sign test (between finitely many
+roots it is constant). A single mis-set shared data address can coherently
+replace an entire valid codeword. Distance three protects the response
+channel only.
+
+## 6 · Typed boundary
+
+For any relation Same and total f on the output type, the property
+“for every type R and table E:R×R→Y no row represents x↦f(E(x,x))
+up to Same” holds iff no b satisfies Same(f b,b). Evaluate a proposed
+row at its own index, and use a one-point constant table for the converse.
+On nonzero rational directions modulo scaling use A with zero images
+returned unchanged. A fixed direction exists exactly at a port. Thus
+a nonsquare operation defeats diagonal representation. The statement
+changes with output type. For A=[[0,3],[1,0]] the unordered pair of axes
+is fixed although neither axis is fixed. Over ℚ(√3) a fixed line exists.
+
+For a **restricted** class of tables/images the exact converse requires
+some allowed table with a row agreeing with its transformed diagonal.
+For example with f the identity and only E(i,j)=i XOR j on two bits
+(i,j each one bit), the constant-zero diagonal is absent despite fixed
+points. With all constant tables available the old iff is restored.
+More operationally, suppose syntax codes C are legal inputs, a total
+admissible evaluator E:C×C→Y represents every unary admissible program,
+and self-application, f and their composition are admissible. Then
+f∘diagonal(E) is one such program. Its code contradicts fixed-point
+freedom. This is a typed no-go even for Boolean complement (given 1).
+The finite 32-word snapshot fragment has no such universal in-type
+evaluation rule. A stored table on a finite domain can enumerate all
+functions using a larger separate code type. Exact compiled tests and
+unbounded reflective evaluation are different tasks.
+
+An additional F15 transfer is possible without self-interpretation. A
+direction-valued diagonal x↦A E(x,x) for nonsquare A is recoverable from
+a given record R iff E(x,x) is, since A² is a nonzero scalar and hence
+A acts bijectively on directions. For diagonal values indexed by distinct
+data ratios all pair collisions are preserved under the transform. Thus
+escape forbids a row representation but **adds zero required record bits**
+for an unrestricted decoder. On a singleton input with a nonsquare A,
+one constant diagonal value costs zero bits and still escapes its sole row.
+This separates diagonal escape from computational hardness.
+
+Julia Robinson's converse is external to the v6 formalization. With the
+classical definition of ℤ in ℚ and the standard undecidability of true
+integer arithmetic, effective relativization of quantifiers to that
+formula gives undecidability of full first-order rational-field truth.
+That extra reduction is essential to interpreting the archive's caution.
+It says nothing here about existential Hilbert's tenth over ℚ, efficient
+finite decoding, a provability predicate, or P versus NP. The local
+degree-two quaternion splitting tests above also do not transport a
+nonzero finite-group degree-three anomaly. For k=𝔽₁₁(t), cd₂ k=2,
+so inflation of a mod-2 degree-three representative through a Q₈ quotient
+vanishes in H³(k,ℤ/2). Keep that coefficient statement distinct from the
+finite ℚ/ℤ class and from the rational-field test.
+
+## 7 · Why the third prime matters
+
+Two primes suffice for expressiveness, yet three can be necessary to
+minimize height. For data (5,47,53), mask 3, ε=2. The first visible
+1 mod 4 primes are 13,113 and the first visible 3 mod 4 are 7,307.
+The least invisible 3 mod 4 prime is 11. The 2-adic row must vanish,
+so equal-type visible pairs cost at least min(1469,2149)=1469.
+A mixed pair plus 11 costs 7·11·13=1001. This is the exact integer
+optimum by §3. For the entirely inert bank (3,13,29), mask 3, ε=1,
+the corresponding lists start (5,149), (7,67), and 23. Two leaves
+need fractional height ≥67, while 35/23 costs 35, with two joins
+at depth two. In both cases the third prime has zero character on
+all data, yet it changes the local constraints. The verifier also
+enumerates every squarefree admissible side through each cutoff without
+using the template theorem. Thus three is a sharp universal leaf cap
+for attaining the least peak ratio height in O.
+
+## 8 · Adaptive height test
+
+For a finite menu and remaining response budget j, keep a set of
+triples (case, lies left, erasures left), initially all cases of one
+reliable fibre with t,e. A position is won when at most one target
+remains. Otherwise at j=0 it loses. For j>0 take the disjunction over
+affordable questions of the conjunction over responses 0,1,erasure
+of the successor's result at j−1. For an erasure decrement the
+erasure counter, otherwise decrement lies exactly on disagreement.
+Drop triples with a negative counter and accept empty successors.
+Induction on j proves exact necessity and sufficiency including
+adversarial adaptation. Start separately for every reliable fibre.
+This decision procedure can be exponential or worse. It does not
+turn the fixed-panel numbers of §4 into adaptive height bounds.

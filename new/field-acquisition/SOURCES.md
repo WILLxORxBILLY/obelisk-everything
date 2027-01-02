@@ -1,0 +1,35 @@
+# Source and claim ledger
+
+Public paths are relative to [the base](https://github.com/WILLxORxBILLY/obelisk-everything/tree/a25691d80cf4c57c65c226ab09d0766fe9bf9c2c). The identity preflight passed before committing. Initial remote survey found 54 heads. Subsequent frontier read through cf4338b added the assessment and two other checks. The pinned assignment remains the scope. This is a selective primary-source audit of the relevant lane. No claim of reading every cross-lane citation, recovering unseen transcript material or rebuilding the old archive.
+
+|Evidence|Locator|Use and limit|
+|---|---|---|
+|Coordination|new/joint-acquisition-frontier/FULL-RESEARCH-ROUTING-20270102-0204.md at 42b948df6bdf8d5c523135e0b606ebafbd14ac54, OLDER-FOUNDATIONS-RECOVERY-20270102.md at 50eaba19154defe7ba0881858de4385bd964c2b1, NATIVE-ARITHMETIC-PARITY-20270102.md at 24b23023f5055b763a38edb96ee47d721947e4c5|All three blob IDs match the base. Prior results include strict pair, single-prime support test, original ten, Hamming lower bound. Original native-arithmetic-parity-check.js inspected and run with Node 24.22.3. It uses residue enumeration. No native interpreter in that check.|
+|Historical scope|Same directory ORIGINAL-CHARGE-ARC, MASTER-HISTORICAL-COMPOSITION, FORGOTTEN-FRONTIERS and SIX-INDEPENDENT-SESSION-PROMPTS. 4-outside-problems/20261222-repo-obelisk-research-20261220/Top-25.md and obelisk-final-20261220/Report.md. recovery-20261228/reports/Codex-midnight-to-morning-breakthrough-chain.md|Routing and chronology. F00–F08 screen evidence is distinct from foundation F1–F22. The per-formula, physical, quaternionic and Diophantine programs have different contracts.|
+|Original charge register|3-studies/otherness/origin-survival/synthesis/whole-session/Charge-and-Otherness.pdf, pp. 3–5|Fibrewise exact alphabet and common continuations. Supports §1 without assuming physical probes.|
+|Original exchange|1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md, requests 13,7420,7783 and answers 1356,7776,8233 (Dec 20–21), esp. direction theorem and 6,561 table|Bare symmetric pair cannot select an actor. Direction from retained construction differs from autonomous unique succession. The 2,384 count is source-reported.|
+|Foundation|Under the same 1-obl-language directory, sources/spec/F1 through F22/text.md, fundamental-9d56c052/DICTIONARY.md, rust/src/dictionary.rs (eval_force at 1020, eval_covers at 1045), engine.rs 1263–1317,1590–1600,2071 onward, parser.rs, checker.rs, main.rs run path. Compare obl-20261223/WORDS.md and obl/4-Force.obl|All 32 words are a closed dictionary, with no primitive integer primality or general rational norm operator. F4 addition, F8 pairing, F9 resource, F11 DAG, F12 formulation, F13–17 proof and collision, F18–22 trace/futures. Paid gates here are counted by emitted names.|
+|Repair|algorithm-20261223/ALGORITHM.md §§1.1–1.8, 2.3–2.4, checks/lean/Chain.lean §§1–3,16,24. obl-20261223/obl/check.py and obelisk-core-stand-in/src/lib.rs|No inference from a rolled-back F24. Lexicographic first pair vs arrival order. Rebuild uses archived stand-in for receipt and Space only. The interpreter's actual force, covers, Boolean gates, parser and type checker run unmodified. No original v8 binary or Lean certification of generated Rust receipts claimed.|
+
+## Pinned v6 declarations
+
+Inspect [OPEN §§1918 onward](https://github.com/WILLxORxBILLY/obelisk-v6/blob/5ef91bb9c3c6b99046c3fd0d788605ac82b76e89/OPEN.md#L1918)
+and THEORY.md C62, C88 and lines 651–663 at 5ef91bb9c3c6b99046c3fd0d788605ac82b76e89.
+Access to the separate repository may be required. No private source bytes
+are included. These are declaration and hypothesis checks, not a new v6 build.
+
+* core/ObeliskV6/Forms/SquareClass.lean 51–58,131,166,180 and Diagonal.lean Represents, Escape, escape_iff_moves_all and the totalized act. Forms/GodelBridge.lean RobinsonHard and FieldLanguage.lean Z_definable are conditional for the converse.
+* Forms/JointPorts.lean 87 and 166, QuaternionSplit.lean split_iff_norm. Bridges/SetpointRatio.lean 55,69,172,184. Distinguish chart depth, meridian discriminant, operation class and existence of a partner.
+* ObeliskV6/Analysis/Substrate/QueryBudget.lean separation, InertValuationSignature.lean inert_even_vp, sigBit_mul_xor, family_isNorm_iff, partner_reads_coordinate_bit and the cited dense-depth result. Compare Bridges/QuaternionFieldAnomaly.lean opening dictionary against THEORY's inflation caveat.
+
+## Prior work and dependency status
+
+* Local place formula and global quadratic criterion are classical inputs. See Serre, *A Course in Arithmetic*, chapters III–IV, [DOI](https://doi.org/10.1007/978-1-4684-9884-4), and Hasse, *Über die Darstellbarkeit von Zahlen durch quadratische Formen im Körper der rationalen Zahlen* (1923). Hilbert symbols here are local signs, with no assumed Hilbert-space geometry.
+* Dirichlet (1837), Linnik (1944) on primes in arithmetic progressions. [Xylouris](https://arxiv.org/abs/0906.2749) gives a quantitative Linnik theorem. Only some absolute exponent is used. [Hanson, Vaughan and Zhang](https://arxiv.org/abs/1605.05584) study prescribed Legendre signs for integers and forms, a related size question with different prime and joint-read constraints. [Ernvall-Hytönen and Palojärvi](https://arxiv.org/abs/2003.01925) give conditional character and progression estimates. §5 states its own needed estimates explicitly. [Agrawal, Kayal and Saxena](https://doi.org/10.4007/annals.2004.160.781) is the polynomial primality reference, not a fast deterministic prime finder.
+* [Hamming (1950)](https://doi.org/10.1002/j.1538-7305.1950.tb00463.x) supplies the distance, sphere-packing and check-column background. The response-ball lower bound is proved here also for adaptive policies. [Lawvere (1969)](https://tac.mta.ca/tac/reprints/articles/15/tr15.pdf) supplies the fixed-point principle. [Robinson (1949)](https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/abs/definability-and-decision-problems-in-arithmetic/5D9B27F5D8F8B57461D666154E3889DE) concerns first-order definitions and decision problems. These references are contextual or imported results. No literature-wide priority determination.
+
+## This branch
+
+* Paper deductions in THEOREM §§1–3,5–8 include the odd-character classification, bounded synthesis, sharp three-leaf examples, spacing construction and typed boundary. The CRT and analytic reductions are not Lean proofs.
+* Finite certificates in §4 and HANDOFF reconstruct all data from P and the public pinned 231-key source, with independent searches. EXECUTION gives the model costs. No extrapolation from measured finite cases.
+* Components.lean under standalone Lean 4.36 proves decoder/ball consistency, the linear row criterion, cleared rational fold identity, norm matrix components, diagonal exclusion and syndrome injectivity. The only reported dependencies are propext, Classical.choice and Quot.sound or subsets. No new axioms, sorry, native_decide or historical imports.

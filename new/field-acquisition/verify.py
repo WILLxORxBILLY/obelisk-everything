@@ -122,3 +122,26 @@ assert N['Repair']['trace']==[dict(pair=[0,1<<i],K=64>>i,row=1<<i) for i in rang
 assert xor(3,3)==0 and any(2297%p not in sq[p] for p in [3,5])
 assert 2**9<64*10
 print("PASS 20480 local families/states, five SEC panels, price and fold checks")
+
+# Direct independent enumeration below and including two exceptional prices.
+# Factor lists are built forward from small primes.
+def triple(data_primes,cap,fraction):
+    prime_menu=[p for p in pr if p<=cap and p>2 and p not in data_primes]
+    sides={1:()}
+    for q in prime_menu:
+        sides.update({x*q:f+(q,) for x,f in list(sides.items()) if x*q<=cap})
+    matches=[]
+    for u,f in sides.items():
+        for v,g in (sides.items() if fraction else [(1,())]):
+            if u<v or set(f)&set(g):continue
+            def neg(s):
+                d=prod(p for i,p in enumerate(data_primes) if s>>i&1)
+                if d%4==3 and u*v%4==3:return True
+                return (any(pow(u*v,p//2,p)==p-1 for p in data_primes if d%p==0) or
+                        any(pow(d,q//2,q)==q-1 for q in f+g))
+            if all(neg(s)==bool(xor(3,s)) for s in range(8)):
+                matches.append((u,v,len(f+g)))
+    print(data_primes,'optimal',matches)
+    return matches
+assert triple([5,47,53],1001,False)==[(1001,1,3)]
+assert triple([3,13,29],35,True)==[(35,23,3)]
