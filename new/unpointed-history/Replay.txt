@@ -1,0 +1,28 @@
+Python 3.12.14
+rustc 1.90.0 (1159e78c4 2025-09-14)
+Lean (version 4.15.0, x86_64-unknown-linux-gnu, commit 11651562caae, Release)
+Swift version 6.0.3 (swift-6.0.3-RELEASE)
+Target: x86_64-unknown-linux-gnu
+native covers [0, 255] edge fibres 128 gate matching (0, 5, 8, 11)
+translation orbits 45 domains Counter({1: 22, 65: 16, 129: 7})
+arc 1 Counter({1: 29, 2: 16})
+solutions 2 nodes 62
+shifts {0: 255}
+shifts {255: 128, 0: 127}
+fixed 71 free 23 moving candidates 16
+rank four complete responses 56 rotations 40
+loss against stationary cases {16: 8640, 20: 14080, 24: 576, 36: 128}
+lower bound on large deviations 640
+Other loss 488 gains 504 actors [23, 43, 77, 113, 142, 178, 212, 232]
+Partial loss 488 gains 472 actors [255]
+plain0 direct 128 states 128 cycle lengths {2: 64}
+plain1 direct 96 states 160 cycle lengths {3: 32, 2: 32}
+plain2 direct 64 states 192 cycle lengths {3: 64}
+plain3 direct 32 states 224 cycle lengths {3: 32, 4: 32}
+plain4 direct 0 states 256 cycle lengths {4: 64}
+shore2 direct 0 states 256 cycle lengths {4: 64}
+tag, odd inputs routed {(1, 128): 2, (2, 120): 2, (2, 128): 4, (3, 120): 2, (3, 128): 6, (4, 120): 12, (4, 128): 100, (6, 120): 16, (6, 128): 112}
+hot choices 128 rotation actors [22, 233, 255] cycles {'plain0': {'cycles': 64, 'mixed': 0}, 'plain1': {'cycles': 64, 'mixed': 32}, 'plain2': {'cycles': 64, 'mixed': 64}, 'plain3': {'cycles': 64, 'mixed': 32}, 'plain4': {'cycles': 64, 'mixed': 0}, 'shore2': {'cycles': 64, 'mixed': 0}}
+unpointed supports {1: {'cycle': 1}, 2: {'cycle': 3, 'transient': 2}, 3: {'cycle': 8, 'transient': 18}, 4: {'cycle': 24, 'transient': 132}, 5: {'cycle': 89, 'transient': 980}, 6: {'cycle': 415, 'transient': 7830}}
+transient alternatives [(22, 512, 8), (127, 488, 0), (151, 488, 8)] [254, 1, 151, 104, 151]
+PASS native, Lean, Swift Core, exact response census, loss bounds, controllers and origins

@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk · The first actor</title>
+<style>
+*{box-sizing:border-box}body{background:#eff2ee;color:#132f37;margin:auto;max-width:1270px;padding:32px;font:16px/1.45 system-ui,sans-serif}header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header,footer,small,.tag{font:700 12px/1.5 monospace;letter-spacing:.08em;text-transform:uppercase;color:#30645e}
+header{border-bottom:1px solid #9aafaa;padding-bottom:14px}h1,h2,p{margin:0}h1{font:normal clamp(38px,5.1vw,67px)/1.08 Georgia;margin:27px 0 12px;letter-spacing:-.035em}h2{font:normal 30px Georgia;letter-spacing:-.02em;margin:7px 0 10px}p{color:#436066;max-width:850px}main{display:grid;grid-template-columns:1fr 1.1fr;gap:20px;margin:24px 0}section{background:white;border:1px solid #d2dfda;padding:25px;border-radius:13px;min-width:0}section p{font-size:15px}button,select{border:1px solid #9fb7b5;background:#fff;color:#17363d;font:600 14px system-ui;border-radius:6px;padding:9px;max-width:100%}button{cursor:pointer}button:hover{border-color:#147e74}button[aria-pressed=true]{background:#143941;color:#fff}button:focus-visible,select:focus-visible{outline:3px solid #ef902f}label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:650;color:#416166}.pick{display:flex;flex-wrap:wrap;gap:10px;margin:19px 0 13px}.pick label:first-child{flex:1;min-width:180px}
+.graph{background:#102f38;border-radius:10px;margin:14px 0;color:#ddf6f5;position:relative}svg{display:block;width:100%;height:auto}.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:19px 0;gap:6px}.stats div{border-top:2px solid #bbd0cc;padding-top:8px;color:#496064;font-size:13px}b{display:block;color:#113942;font:600 27px/1.2 monospace}.note{background:#ecf4ef;color:#1c4b46;padding:13px 16px;border-radius:6px;font-size:15px;margin:16px 0 0}.grid{display:grid;grid-template-columns:repeat(16,1fr);gap:3px;margin:18px auto;width:min(100%,332px)}.grid button{aspect-ratio:1;padding:0;border:0;background:#dce6e6;border-radius:3px}.grid .hot{background:#007d74}.grid .bad{background:#d25730}.grid button[aria-pressed=true]{outline:2px solid #0e333d;outline-offset:1px}.grid button:hover{outline:2px solid #67bab0}.legend{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font:13px monospace}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}.muted{font-size:13px;color:#537076}.cut{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}.cut button{font-size:13px}#detail,#outcome{min-height:69px}footer{font-size:11px;border-top:1px solid #bdcdca;padding-top:16px}
+@media(max-width:860px){main{grid-template-columns:1fr}body{padding:18px}section{padding:17px}.stats b{font-size:22px}footer{line-height:1.8}}
+</style>
+<header><span>OBELISK &nbsp; / &nbsp; Observable Act</span><span>Eight ports &nbsp; · &nbsp; Native replay</span></header>
+<h1>Does 255 have to fire first?</h1>
+<p>Compare all possible one-step responses, then trace the same public returns through hidden states. No history or preferred starting point is loaded as evidence.</p>
+<main>
+<section><small>01 &nbsp; Response space</small><h2>Which moves survive?</h2>
+<p>Allow a pause or one hot turn per profile. Require translation symmetry. Count positive contacts lost across the full bank.</p>
+<div class="pick"><label>Candidate law<select id="law"><option value="1">Turn by 255</option><option value="0">Identity</option><option value="2">Eight alternative actors</option><option value="3">255 on ports alone</option><option value="4">Transient law · 488 losses</option></select></label><label>Inspect mask<select id="mask"></select></label></div>
+<div class="stats"><div><b id="moved"></b>moving masks</div><div><b id="actors"></b>actors used</div><div><b id="lost"></b>contacts lost</div></div>
+<div class="grid" id="grid"></div>
+<div class="legend"><span><i style="background:#dce6e6"></i>Fixed</span><span><i style="background:#007d74"></i>Moves</span><span><i style="background:#d25730"></i>Moves with loss</span></div>
+<div class="note" id="detail" aria-live="polite"></div>
+<p class="muted" style="margin-top:12px">Masks 0–255 in row order. Zero is the silent extension. Select any cell. Of 16,320 positive pairs, any 487 can be omitted safely. For each failing law a particular set of 488 omissions admits it. Try the transient law at mask 254.</p>
+</section>
+<section><small>02 &nbsp; First return</small><h2>Where does the cycle start?</h2>
+<p>Require only that the next odd mask be the complement. Each arrow is a hot native turn labelled by its actor. Hidden contexts carry even masks.</p>
+<div class="pick"><label>Intermediate storage<select id="mode"><option value="plain0">None · direct</option><option selected value="plain1">Even mask only</option><option value="plain2">One invariant bit</option><option value="plain3">Three invariant symbols</option><option value="plain4">Two invariant bits</option><option value="shore2">One cube colour bit</option></select></label><label>Public mask<select id="probe"></select></label></div>
+<div class="stats"><div><b id="direct"></b>direct / 128</div><div><b id="contexts"></b>contexts</div><div><b id="period"></b>cycle length</div></div>
+<div class="graph"><svg viewBox="0 0 480 292" role="img" aria-label="Cycle with labelled turns" id="cycle"></svg></div>
+<label>Choose a boundary for comparison</label><div class="cut" id="cuts"></div>
+<div class="note" id="outcome" aria-live="polite"></div>
+<p class="muted" style="margin-top:12px">Each cut retains the same finite blocks and limiting frequencies. Hidden controllers preserve the odd return rule, with no requirement to preserve all positive contacts at intermediate steps.</p>
+</section>
+</main><footer><span>Derived from Rust .obl judgements &nbsp; / &nbsp; Swift Core controls</span><span>Stationary laws &nbsp; · &nbsp; No empirical event data</span></footer>
+<script>
+const D=@@DATA@@, el=id=>document.getElementById(id),V=Array.from({length:256},(_,i)=>i)
+function B(x,y){let k=D.rows[x]&y,a=0;while(k){k&=k-1;a^=1}return a}
+let cells=[],losses=[],seq=[],boundary=-1
+function opt(id,v){el(id).add(new Option(v,v))}
+for(let x of V){
+ opt('mask',x);if(B(255,x))opt('probe',x)
+ let b=document.createElement('button');b.onclick=()=>{el('mask').value=x;inspect()};b.tabIndex=-1;cells.push(b);el('grid').appendChild(b)
+}
+el('mask').value=1
+function inspect(){
+ let x=+el('mask').value,y=D.maps[+el('law').value][x]
+ cells.forEach((b,i)=>b.setAttribute('aria-pressed',x===i))
+ let F=D.maps[+el('law').value],pred=V.filter(i=>F[i]===x)
+ el('detail').textContent='Mask '+x+' → '+y+'  ·  '+(x===y?'No actor':'Actor '+(x^y))+'  ·  '+losses[x]+' incident losses. '+(B(255,x)?'Odd profile.':'Even profile.')+(el('law').value==='4'?(pred.length?' Predecessors ∙ '+pred.join(', ')+'.':' No predecessor. A visit here forces 255 first.'):'')
+}
+function response(){
+ let F=D.maps[+el('law').value],actors=new Set(),n=0,L=0
+ losses=V.map(()=>0)
+ for(let x of V){
+  if(x!==F[x]){actors.add(x^F[x]);n++}
+  for(let y=0;y<x;y++)if(B(x,y)&&!B(F[x],F[y])){losses[x]++;losses[y]++;L++}
+ }
+ cells.forEach((b,x)=>{b.className=x===F[x]?'':losses[x]?'bad':'hot';b.title='Mask '+x+' → '+F[x];b.setAttribute('aria-label',b.title)})
+ el('lost').textContent=L;el('actors').textContent=actors.size;el('moved').textContent=n;inspect()
+}
+function choose(){
+ let key=el('mode').value,r=D.states[key],x=+el('probe').value
+ let c=r.cycles.find(t=>t.some(([a])=>a===x)),j=c.findIndex(([a])=>a===x)
+ seq=c.slice(j).concat(c.slice(0,j));boundary=-1
+ el('direct').textContent=r.direct;el('period').textContent=c.length;el('contexts').textContent=r.cycles.reduce((a,b)=>a+b.length,0)
+ el('cuts').replaceChildren()
+ for(let i=-1;i<c.length;i++){let b=document.createElement('button');b.textContent=i<0?'No cut':'At '+seq[i][0];b.onclick=()=>{boundary=i;draw()};el('cuts').appendChild(b)}
+ draw()
+}
+function draw(){
+ let n=seq.length, P=n===2?[[96,146],[384,146]]:n===3?[[240,54],[386,222],[94,222]]:[[95,65],[385,65],[385,227],[95,227]]
+ let s='<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a2ccc5"/></marker></defs>'
+ const label=(x,y,t,f,z)=>'<text x="'+x+'" y="'+y+'" fill="'+f+'" text-anchor="middle" font-family="monospace" font-size="'+z+'">'+t+'</text>'
+ seq.forEach(([x,t],i)=>{
+  let j=(i+1)%n,[a,b]=P[i],[c,d]=P[j],l=Math.hypot(c-a,d-b),u=(c-a)/l,v=(d-b)/l,w=n===2?(i===0?-22:22):0,A=x^seq[j][0],m=(a+c)/2,h=(b+d)/2+w
+  s+='<path d="M'+(a+43*u)+' '+(b+w+43*v)+' L'+(c-45*u)+' '+(d+w-45*v)+'" stroke="#a2ccc5" stroke-width="2.5" marker-end="url(#arrow)"/>'
+  s+='<rect x="'+(m-23)+'" y="'+(h-14)+'" width="46" height="28" fill="#102f38"/>'+label(m,h+6,A,A===255?'#ffb97e':'#f1f5e9',18)
+  s+='<circle cx="'+a+'" cy="'+b+'" r="40" fill="'+(t<0?'#17685f':'#344f69')+'" stroke="'+(i===boundary?'#ffb97e':t<0?'#7dd5bd':'#97bada')+'" stroke-width="'+(i===boundary?5:1.5)+'"/>'
+  s+=label(a,b+1,x,'#fff',22)+label(a,b+20,t===-1?'public':el('mode').value==='shore2'?'C'+[105,150][t]:'tag '+t,'#d5e8ef',13)
+ })
+ el('cycle').innerHTML=s
+ ;[...el('cuts').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===boundary+1))
+ let acts=seq.map(([x],i)=>x^seq[(i+1)%n][0])
+ el('outcome').textContent=(boundary<0?'Two-sided line. Every act has a predecessor.':'Ray from '+seq[boundary][0]+'. First actor '+acts[boundary]+'.')+'  '+acts.filter(v=>v===255).length+' of '+n+' turns use 255 per cycle.'
+}
+el('mask').onchange=inspect;el('law').onchange=()=>{if(el('law').value==='4')el('mask').value=254;response()};el('mode').onchange=el('probe').onchange=choose;response();choose()
+</script></html>
