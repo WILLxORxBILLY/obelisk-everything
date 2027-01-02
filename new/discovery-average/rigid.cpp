@@ -36,5 +36,7 @@ int main(int argc,char**argv){
         for(int n:b)cout<<" "<<n;
         cout<<"\n";
     }
+    auto cold=flow(full,zero,0,6);assert(accumulate(cold.begin(),cold.end()-1,0)==270);
+    assert(!unequal);
     cerr<<flows.size()<<" residuals "<<ties<<" ties "<<unequal<<" unequal"<<endl;
 }
