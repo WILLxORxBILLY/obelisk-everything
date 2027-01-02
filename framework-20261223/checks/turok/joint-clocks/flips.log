@@ -1,0 +1,12 @@
+judgments: 11 ; broken by one flip: 9
+  broken by flipping part at case 0 (signature (0, 0)): prove force(part, 1, dl, 1)
+  broken by flipping part at case 0 (signature (0, 0)): prove force(part, 1, sl, 1)
+  broken by flipping part at case 0 (signature (0, 0)): prove force(part, 1, kl, 1)
+  broken by flipping lowest at case 0 (signature (1,)): prove force(one, 1, lowest, 1)
+  no single flip changes it (all 18 signature-read trials): refute force(change(other(dl, one), other(de, one)), 1, sl, 0)
+  no single flip changes it (all 18 signature-read trials): refute force(change(other(dl, one), other(de, one)), 1, kl, 0)
+  broken by flipping dl at case 20208 (signature (0, 0, 1)): prove force(lw, 1, change(other(dl, one), other(de, one)), 1)
+  broken by flipping lw at case 0 (signature (0, 0)): prove force(lw, 1, sl, 1)
+  broken by flipping part at case 2655 (signature (0, 0, 1)): prove force(part, 1, other(dl, sl), 0)
+  broken by flipping rel at case 20208 (signature (0, 0, 0, 1)): prove force(change(change(other(dl, one), other(de, one)), sl), 1, rel, 0)
+  broken by flipping rel at case 20209 (signature (0, 0, 0, 1)): prove force(change(change(other(dl, one), other(de, one)), kl), 1, rel, 0)
