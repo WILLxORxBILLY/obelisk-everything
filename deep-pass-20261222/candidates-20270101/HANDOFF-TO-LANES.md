@@ -17,7 +17,7 @@ The register lists only the overlap with the paper that posed each question. Ear
   - *Known:* the headline, that fermionic Gaussian GM₂ is nonzero (Liu, Zhang, Ohyama, Kusuki and Ryu, arXiv 2410.08284, Oct 2024); the W values appear in Iizuka and Nishida (arXiv 2502.07995).
   - *New as far as checked in outside works:* the (1,1,1) closed form, its sharp bounds, zero set and maximizers. The Dec 21 Atlas graded these B71.
   - *Already in the collection:* the one-bit repair of the purity record. The Atlas records it as an Obelisk recovery theorem (B67; `Codex-Obelisk-recovery-MASTER-20261222.zip!05-sprint30-completion/Atlas-morning-supplement.md:25-27`).
-  - *Not fully proved:* the paper's Theorem 1 (the determinant) and Theorem 4 (bounds with a one-mode party). Its Lean claims are overstated, and its bibliography is wrong for arXiv 2609.30754.
+  - *Proved here:* the paper's Theorem 1, the determinant (`THEOREM-1-PROOF.md`, 2027-01-02). *Not fully proved:* Theorem 4 (bounds with a one-mode party). Its Lean claims are overstated, and its bibliography is wrong for arXiv 2609.30754.
 - **C017 and C018, quadratic Bell rigidity.**
   - *Superseded:* by Haug (arXiv 2609.27128 v1, 22 September 2026, Theorem 1 and Appendix C), posted before the conjecture the paper cites.
   - *Definition:* under the paper's own definition (ψ ⊗ ψ*), its c = 1 witness has no quadratic constraint at all. The claims hold under identical copies.
@@ -28,15 +28,17 @@ The register lists only the overlap with the paper that posed each question. Ear
 
 For a pure fermionic Gaussian state with AB covariance Γ = [[X, Y], [−Yᵀ, W]], put K = Yᵀ(I − X)⁻¹Y and U = W − K.
 
+- **Paper 03's Theorem 1 (proved here, 2027-01-02; `THEOREM-1-PROOF.md`).** Z = 2^(−2(n_A+n_B)) det [[Π_A + Γ, Π_B], [−Π_B, Π_A − Γ]], which equals paper 03's det Q. It holds for both parity sectors and any order of consecutive party blocks, and for non-consecutive parties under the fermionic convention (relabel, then Jordan–Wigner). So everything below holds unconditionally. An equivalent general closed form, the canonical-purification determinant, came earlier (arXiv 2410.08284, App. C; arXiv 2612.38483, §4.1, 23 Dec 2026), and it equals det K′ identically (audit X3, finding X3-12); number-conserving evaluations are in arXiv 2307.11009 and 2612.23129. New as far as checked: the first complete proof of paper 03's specific 2N × 2N form, with both parity sectors, all party orders and the non-consecutive convention made explicit. The formula holds for every fermionic Gaussian ρ_AB, pure or mixed (finding X3-08). Paper 03's Theorem 4 still needs its singular boundary: the exact reduction at singular S, and the case M_A < M_B, are open (finding X3-03).
+
 - **The paper's Schur form** (paper 03, `main.tex:46-49`, restated): Z / (E_A E_B E_C) = det(I + UUᵀ) / (det(I + WWᵀ)^½ det(I − U)). New here: U + Uᵀ = −2S with S = Yᵀ(I + XᵀX)⁻¹Y, S ⪯ YᵀY, and det(I − U) ≥ 1. That ‖U‖ ≤ 1 is already in paper 03's Lean package (`schur_block_contraction`).
 - **Lemma F (proved).** det(I + MMᵀ) ≤ det(I + A) det(I + M) whenever 0 ⪯ sym(M) ⪯ I and A = antisym(M).
-- **Theorem G (proved, given the paper's Theorem 1).** GM₂ ≥ 0 whenever any one party's marginal is maximally mixed, with any number of modes. The Dec 21 Atlas's "Sharp maximally mixed subsystem bound" (B60) very likely matches paper 03's own Lean theorem `maximally_mixed_factor_bounds`, for both A and B maximally mixed, which Theorem G widens.
-- **Theorem H (proved, given Theorem 1; audited in X2).** On the strata of Theorem G and Proposition B, GM₂ = 0 exactly when the state is two-party decomposable: after local orthogonal changes of Majorana basis, its covariance is a direct sum of blocks that each involve at most two parties. Equivalently: Γ_ABᵀΓ_AC = Γ_ABΓ_BC = Γ_ACΓ_BCᵀ = 0. It answers, within Gaussian states and on these strata, the structure-theorem question of arXiv 2410.08284, §V. Every two-party-decomposable state has GM₂ = 0, in any stratum: a pure A–B block has orthogonal U = −(I − W)(I + W)⁻¹ and contributes exactly 1.
-- **Proposition H′ (added; not yet audited).** With A maximally mixed, GM₂ grows linearly off the zero set: GM₂ ≥ ‖P − P²‖_F / 4, where P = YᵀY. This is proved, given Theorem 1, when B is maximally mixed too (paper 03's special case), with a sharp constant; for general W, a constrained search converged to the same constant in six partitions.
-- **Proposition D′ (proved, given Theorem 1).** At fixed local covariances, GM₂ = ½ tr(Yᵀ(I − X)⁻¹Y(I + W)⁻¹) + O(‖Y‖⁴), and the symmetrized matrix of twice the form has eigenvalues (1 − ωξ)/((1 + ω²)(1 + ξ²)) ≥ 0. The positivity argument is the referee's (X1-11).
+- **Theorem G (proved).** GM₂ ≥ 0 whenever any one party's marginal is maximally mixed, with any number of modes. The Dec 21 Atlas's "Sharp maximally mixed subsystem bound" (B60) very likely matches paper 03's own Lean theorem `maximally_mixed_factor_bounds`, for both A and B maximally mixed, which Theorem G widens.
+- **Theorem H (proved; audited in X2).** On the strata of Theorem G and Proposition B, GM₂ = 0 exactly when the state is two-party decomposable: after local orthogonal changes of Majorana basis, its covariance is a direct sum of blocks that each involve at most two parties. Equivalently: Γ_ABᵀΓ_AC = Γ_ABΓ_BC = Γ_ACΓ_BCᵀ = 0. It answers, within Gaussian states and on these strata, the structure-theorem question of arXiv 2410.08284, §V. Every two-party-decomposable state has GM₂ = 0, in any stratum: a pure A–B block has orthogonal U = −(I − W)(I + W)⁻¹ and contributes exactly 1.
+- **Proposition H′ (added; not yet audited).** With A maximally mixed, GM₂ grows linearly off the zero set: GM₂ ≥ ‖P − P²‖_F / 4, where P = YᵀY. This is proved when B is maximally mixed too (paper 03's special case), with a sharp constant; for general W, a constrained search converged to the same constant in six partitions.
+- **Proposition D′ (proved).** At fixed local covariances, GM₂ = ½ tr(Yᵀ(I − X)⁻¹Y(I + W)⁻¹) + O(‖Y‖⁴), and the symmetrized matrix of twice the form has eigenvalues (1 − ωξ)/((1 + ω²)(1 + ξ²)) ≥ 0. The positivity argument is the referee's (X1-11).
 - **Also proved.**
-  - GM₂ ≥ 0 on the stratum where U is symmetric (Proposition B, given Theorem 1).
-  - GM₂ = (t²/2)‖Y‖²_F + O(t⁴) under covariance scaling (Proposition D, given Theorem 1).
+  - GM₂ ≥ 0 on the stratum where U is symmetric (Proposition B).
+  - GM₂ = (t²/2)‖Y‖²_F + O(t⁴) under covariance scaling (Proposition D).
   - GM₂ = 0 on Majorana-pairing (Clifford ∩ Gaussian) states in every tripartition (Theorem C). This is unconditional: fermionic reordering is Clifford, and the tripartite stabilizer collapse applies.
 - **Credit.** The tripartite stabilizer collapse is Bravyi-Fattal-Gottesman (2006) and, explicitly, Akella, Gadde and Pandey (arXiv 2601.16258, §V). Eriksson (Zenodo, 17 Dec 2026, not peer-reviewed) extends it to all party numbers and prime dimensions.
 - **Not claimed.** No result of the Bell-rigidity family is used.
@@ -47,7 +49,7 @@ For a pure fermionic Gaussian state with AB covariance Γ = [[X, Y], [−Yᵀ, W
    - *Atlas:* the Dec 21 Atlas claims the rank ≤ 2 case (A75, proof not recovered) and records the arbitrary-rank case as open.
    - *What a proof must use:* the contraction link between W and the A-side blocks; with W decoupled, the ratio exceeds 1.
 2. *Conjecture E\*.* GM₂ = 0 exactly on the two-party-decomposable states. It is proved on Theorem H's strata and at (1,1,1). The referee's global search in seven partitions up to (3,2,2) found no zero off the decomposable states, and suggests the quantitative form GM₂ ≥ T²/48, with T = ‖Γ_ABᵀΓ_AC‖ + ‖Γ_ABΓ_BC‖ + ‖Γ_ACΓ_BCᵀ‖. If true, GM₂ faithfully detects three-party blocks among Gaussian states, while it is identically 0 on qubit stabilizer states.
-3. *A proof of the paper's Theorem 1.*
+3. *An independent audit of the proof of the paper's Theorem 1* (`THEOREM-1-PROOF.md`).
 4. *The proof text of the Atlas's A75 and B60 entries, and of its four-party entries (the 105-matching classification; strict positivity of the binary replica contraction)*, if any lane holds it.
 5. *A full proof of the Bell lane's mixed-state classification (N2).*
 
