@@ -54,3 +54,11 @@ The spectrum of $N_{20}$ is $96,80^{[4]},16^{[4]},0^{[7]}$ (brackets give multip
 The inequality $UU^*\le\mu(z)(zI-O)$ follows by conjugation with the inverse square root. Taking expectations proves the upper bound. For a unit top eigenvector $y$ of the compression the normalized vector proportional to $(zI-O)^{-1}Uy$ attains the supporting equality. Its overlap is $\mu(z)^2/(-\mu'(z))$. The top eigenvalue is simple because the off-diagonal entry on the plane is positive. These overlaps vary continuously from $1/16$ as $z$ decreases to 100, to one at infinity, so every intermediate value has an attaining real vector. At the first endpoint use the top Bell state. At the other use the largest eigenvector of $U^*OU$, whose restriction is $10V+2W$ with top eigenvalue $6+\sqrt{244}/3$ and whose complement is smaller by the same estimate. No optimizer search or dimension extrapolation is involved.
 
 This fixed-reader curve also gives attainable simultaneous experiments with the independent return tape. A separately supplied pure frame and a separate winning pair are allowed on larger registers. Theorem 7 addresses the genuinely **same** local factor. Requiring the returned physical factor to be pure after the terminal measurement is another instrument problem.
+
+### Certified crossing of the classical value
+
+There is one threshold $f_*$ for strict advantage over the **free classical answer** score $14/15$. At $f<f_*$ perfect calibration and optimized states with the fixed native measurements do better. At $f>f_*$ they do worse. The frontier is continuous and strictly decreasing above $1/16$ since each interior point has a supporting line of strictly negative slope. The threshold obeys
+$$
+ 0.354280380 < f_* < 0.354280381 .
+$$
+The [rational certificate](data/crossing.json) uses $z=111.0500893415$ and $111.0500893416$. At the first support the attaining overlap exceeds the left endpoint and $3(z-F/\mu)>260$. At the second the attaining overlap is below the right endpoint and the inequality reverses. [Exact checks](crossing.py) reduce each comparison to signs and rational squares in a quadratic field. Decimal bisection only selects the trial inputs.

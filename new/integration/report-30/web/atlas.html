@@ -1,0 +1,118 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hidden across the same frame · Integration 30</title>
+<style>
+:root{--ink:#102d40;--dim:#446172;--rule:#bbcfd3;--blue:#066ca5;--green:#007464;--amber:#b34511;--mint:#58e5c0;--peach:#ffab73}*{box-sizing:border-box}
+body{font-family:system-ui,sans-serif;color:var(--ink);background:#cfdbdb;margin:0;line-height:1.54;font-size:16px;font-variant-numeric:tabular-nums}
+nav{position:sticky;top:0;z-index:4;background:#071e2c;display:flex;justify-content:center;flex-wrap:wrap;gap:5px 26px;padding:13px}
+nav a{font-weight:600;color:#a1efe5;text-decoration:none;font-size:14px}a:focus-visible,button:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid #ca9e31}
+article{max-width:1250px;margin:16px auto 30px;padding:34px 44px;background:#fcfdf9;scroll-margin-top:80px;box-shadow:0 6px 24px #112f3922}
+article.dark{--ink:#f2faf5;--dim:#b2cdd7;--rule:#31546b;--green:#58e5c0;--blue:#85ceff;--amber:#ffab73;color:var(--ink);background:#0b2434}
+header,footer,.line,.cap{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header,.cap,footer,.mono,output{font:600 13px/1.5 ui-monospace,monospace;letter-spacing:.03em}
+header,.cap{color:var(--green);text-transform:uppercase;letter-spacing:.085em}header{border-bottom:1px solid var(--rule);padding-bottom:13px}footer{border-top:1px solid var(--rule);color:var(--dim);padding-top:15px;margin-top:19px}
+h1,h2,h3,p{margin:0}h1,h2{font-size:clamp(29px,4.2vw,50px);line-height:1.1;letter-spacing:-.048em;font-weight:650;margin:20px 0 10px}
+h3{font-size:18px;font-weight:660;margin:0 0 9px}p{color:var(--dim);max-width:93ch}h1+p,h2+p{font-size:18px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:1.45fr 1fr;gap:27px;margin:12px 0 20px}.half{grid-template-columns:1fr 1fr}.grid>*{min-width:0}
+.panel{border-top:1px solid var(--rule);padding-top:14px}.inset{padding:13px 16px;background:#678ea614;border-radius:7px}.stack{display:grid;gap:14px;align-content:start}
+button,select{color:var(--ink);background:transparent;border:1px solid var(--rule);border-radius:5px;font:600 14px system-ui;padding:7px 10px;cursor:pointer}
+option{background:#fff;color:#132f45}button:hover,button.on{background:var(--green);color:#fff}
+.dark button:hover,.dark button.on{color:#0a2737}label{font-size:14px;color:var(--dim);font-weight:580}input{accent-color:var(--green)}input[type=range]{width:100%;cursor:pointer}
+.wrap{display:flex;flex-wrap:wrap;gap:6px;align-items:center}strong{color:var(--ink)}.hl{color:var(--green)}.warn{color:var(--amber)}.sky{color:var(--blue)}
+.big{font-size:clamp(20px,2.5vw,33px);line-height:1.15;letter-spacing:-.035em;font-weight:650;overflow-wrap:anywhere}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.metric{border-left:2px solid var(--rule);padding-left:13px}
+small,.note{display:block;font-size:14px;line-height:1.46;color:var(--dim);margin-top:6px}
+figure{margin:0;min-width:0}figcaption{font-size:13px;color:var(--dim)}svg,canvas{display:block;width:100%;height:auto;overflow:hidden}svg text{fill:var(--dim);font:14px system-ui}svg .v{font:600 15px monospace;fill:var(--ink)}canvas{touch-action:none;cursor:grab}
+.band{display:flex;height:15px;gap:2px;margin:10px 0}.band i{display:block;min-width:1px}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:14px}
+th,td{border-bottom:1px solid var(--rule);padding:8px 4px}th{color:var(--dim);font-weight:550}td:first-child,th:first-child{text-align:left}
+.strip{padding:14px 0;border-block:1px solid var(--rule);margin:10px 0 20px}
+.key{font-size:13px;font-weight:620}#proof{display:grid;grid-template-columns:repeat(4,1fr);margin-top:14px;gap:16px}#proof div{border-top:2px solid var(--green);padding:10px 0}#proof b{font-size:15px}
+@media(max-width:820px){article{padding:24px 19px;margin-top:0}.grid{grid-template-columns:1fr;gap:20px}.metrics{grid-template-columns:1fr 1fr}.metric:last-child{grid-column:span 2}.note,small{font-size:13px}#proof{grid-template-columns:1fr 1fr}nav{padding:8px;gap:4px 12px}nav a{font-size:12px}.big{font-size:23px}h1+p,h2+p{font-size:16px}select{max-width:100%}.metric{padding-left:9px}header,footer{font-size:11px}.grid figure{overflow:hidden}}
+@media print{nav{display:none}article{break-before:page;box-shadow:none}*{print-color-adjust:exact}}
+svg text.g{fill:var(--green)}svg text.a{fill:var(--amber)}#squares,#plot{touch-action:manipulation}svg [data-n]{cursor:pointer}svg [data-n]:hover{stroke:var(--blue);stroke-width:2px}svg text{pointer-events:none}
+#step{max-width:330px}.pill{padding:4px 9px;border-radius:4px;background:#6184a31a;font:600 14px monospace}
+.r{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}b{font-weight:650}#price{font-size:25px;overflow-wrap:anywhere}.foot{margin:15px 0}
+</style></head>
+<body>
+<nav><a href="#slices">01 · The game</a><a href="#turn">02 · Signed turns</a><a href="#cost">03 · Acquisition</a><a href="#boundary">04 · The reference</a></nav>
+<main>
+<article class="dark" id="slices">
+<header><span>Obelisk &nbsp; / &nbsp; Integration 30</span><span>01 &nbsp; · &nbsp; Incidence and parity</span></header>
+<h1>One grade in eighteen places</h1>
+<p>Alice sees a line and must give three signs with the correct product. Bob sees one grade. The same grade occurs in eighteen lines. His answer has to serve them all.</p>
+<div class="metrics strip">
+<div class="metric"><div class="big hl">14 / 15</div><small>Optimal classical agreement</small></div>
+<div class="metric"><div class="big">1,680 / 1,800</div><small>Matched incidences in this table</small></div>
+<div class="metric"><div class="big sky">16 × 16</div><small>Least local pair for perfect play</small></div>
+</div>
+<div class="grid half"><section>
+<div class="line"><h3>100 overlapping squares</h3><button id="pinned">Original square</button></div>
+<svg viewBox="0 0 470 428" id="squares" role="img" aria-label="Loss matrix for the 100 choices of two triangles"></svg>
+<div class="wrap"><label>Left <select id="left"></select></label><label>Right <select id="right"></select></label><button id="worst">Find a triple loss</button></div>
+<small>Select any square. Each row and column contains exactly one three-loss square. The other nine lose once each.</small>
+</section><section>
+<h3>Two triangles define six lines</h3>
+<svg viewBox="0 0 480 169" id="graphs" role="img" aria-label="Linked triangles in two five vertex graphs"></svg>
+<div id="lineBtns" class="wrap"></div>
+<svg viewBox="0 0 480 180" id="trio" role="img" aria-label="Alice and Bob signs at the three grade masks"></svg>
+<div class="inset"><b id="result"></b><small id="reason"></small></div>
+</section></div>
+<footer><span>Amber marks a compulsory correction in this strategy.</span><span>Selected line continues below ↓</span></footer>
+</article>
+<article id="turn">
+<header><span>Obelisk &nbsp; / &nbsp; Context compilation</span><span>02 &nbsp; · &nbsp; Transport and repair</span></header>
+<h2>A turn can hide sixteen entries</h2>
+<p>Conjugation changes the grade and can also change its sign. Follow the selected line into the product panel, then test what reversing the command order actually restores.</p>
+<div class="grid half"><section>
+<div class="line"><h3 id="lineName"></h3><button id="witness">Show sign failure</button></div>
+<div class="wrap"><button class="on" id="all">120 actors</button><button id="eight">Original eight</button><button id="undo">Use inverse lifts</button></div>
+<svg viewBox="0 0 520 293" id="route" role="img" aria-label="Signed grade trajectory with return"></svg>
+<div class="inset" id="ending"></div>
+<small>Every hidden line needs two forward turns with the generated bank. With only the original eight, the minimum ranges from two to six. Readout itself needs two compatible local bits.</small>
+</section><section>
+<div class="line"><h3>The overlap determines the rest</h3><label>Actor <select id="actor"></select></label></div>
+<svg viewBox="0 0 480 361" id="erasures" role="img" aria-label="Ten by ten grid with 16 erasures and intact rows"></svg>
+<div class="line"><button id="repair">Recover signs</button><output id="erased"></output></div>
+<small id="info"></small>
+</section></div>
+<footer><span>600 hidden lines → unique optimal completion on 1,575 lines</span><span>61,440 tables · 240 syndromes</span></footer>
+</article>
+<article id="cost" class="dark">
+<header><span>Obelisk &nbsp; / &nbsp; Source cost</span><span>03 &nbsp; · &nbsp; Sharp joint prices</span></header>
+<h2>Which signs were actually acquired?</h2>
+<p>Bob must report an installed reader's raw bit. Its unknown orientation is a binary character. Each source reply fixes one linear comparison before the history starts.</p>
+<div class="grid"><section>
+<div class="r"><h3>Worst orientation · uniform incidences</h3><output id="fraction"></output></div>
+<svg viewBox="0 0 590 308" id="steps" role="img" aria-label="Optimal success percentage and memory factor by paid replies"></svg>
+<label for="bits">Paid binary replies</label><input type="range" min="0" max="8" value="6" id="bits">
+<div class="inset"><div class="r"><b id="acq"></b><span class="pill" id="basis"></span></div><small>One attaining fixed query list, shown in grade order. Allowing adaptive queries gives the same ceiling.</small></div>
+</section><section class="panel">
+<h3>Where the known grades sit</h3>
+<svg viewBox="0 0 430 301" id="known" role="img" aria-label="Distribution of grades in the calibrated subspace"></svg>
+<small>Green entries are determined. Each other entry agrees half the time in the attaining strategy. Bob cannot bypass his reader.</small></section></div>
+<div class="panel">
+<div class="r"><h3>Joint memory at maximum score</h3><div class="wrap"><button id="vertex" class="on">Hidden predecessor</button><label>Writes <select id="time"></select></label></div></div>
+<div class="metrics"><div class="metric"><div id="price" class="big hl"></div><small id="formula"></small></div>
+<div class="metric"><div class="big" id="qubits"></div><small>Whole local qubits for Alice</small></div>
+<div class="metric"><div class="big">16</div><small>Bob's installed dimension</small></div></div>
+</div>
+<footer><span>Terminal only · no released history · false return 1/225</span><span>Persistent dimensions include all flags</span></footer>
+</article>
+<article id="boundary">
+<header><span>Obelisk &nbsp; / &nbsp; Competing uses of one factor</span><span>04 &nbsp; · &nbsp; Spectral envelope</span></header>
+<h2>Pure reference or perfect pair?</h2>
+<p>Fix the two native readers. Demand overlap with an optimal pure sign frame on Alice's very same 16-space. The exact upper envelope comes from a two-dimensional compression of 256 Bell modes.</p>
+<div class="grid"><section>
+<svg viewBox="0 0 600 390" id="plot" role="img" aria-label="Optimal joint agreement versus local fidelity"></svg>
+<div class="r"><label for="fid">Required local overlap</label><output id="fout"></output></div>
+<input id="fid" type="range" min="625" max="10000" step="1" value="7500">
+<div class="wrap"><button id="bell">Perfect game</button><button id="middle">Half overlap</button><button id="pure">Pure frame</button></div>
+</section><section class="panel stack">
+<div><small>Largest possible agreement</small><div class="big hl" id="pay"></div><small id="dual"></small></div>
+<div class="inset"><h3>Five spectral bands</h3><svg viewBox="0 0 380 159" id="bands" role="img" aria-label="Bell multiplicities and score eigenvalues"></svg><small>Labels at left are eigenvalues of the sum of 100 grade correlations. Bar length counts orthogonal modes.</small></div>
+<p id="constraint"></p></section></div>
+<div id="proof"><div><b>01 · Otherness</b><small>8 ports → 120 actors → two five-point cells.</small></div><div><b>02 · Context</b><small>Line products → skew factors → full matrix algebra.</small></div><div><b>03 · History</b><small>Tracial factor + entropy increments → dimension law.</small></div><div><b>04 · Reference</b><small>Sign completion → pure orbit → spectral obstruction.</small></div></div>
+<footer><span>Dots check the full 256-mode calculation. The line evaluates the theorem.</span><span>Offline research atlas · 30</span></footer>
+</article></main>
+<script>const db=@@DATA@@;
+@@JS@@</script></body></html>
