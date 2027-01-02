@@ -1534,6 +1534,8 @@ For hard problem 3, and for the Ellis, Finster and Lincoln sessions on "why thre
 
 ## Why three directions: a side of a record for each (Jan 2, Pusey session, step 618)
 
+**Broken the same day by the Finster session: it gives six neighbours at least, and not three directions. See step 646.**
+
 For hard problem 3, and for all who ask "why three".
 - **The steps at one place in d directions have room for d things that are silent to each other.** A record needs three (run 94). So a place that keeps a record by itself has three directions at least (`checks/PlaceKeeps.lean`, `line`, `flat`, `space`).
 - **The three things are to go straight through, one in each direction,** and the act is one step in each: four points, and 8 such acts.
@@ -1570,6 +1572,8 @@ For hard problem 3, and for the Finster session's "why the places form a net wit
 
 ## Three directions and no fault (Jan 2, Pusey session, step 634)
 
+**Broken the same day as a ground for three, by the Finster session. See step 646.**
+
 For hard problem 3, "why three" and "why the same everywhere".
 - **Each open direction costs ways** (`checks/RolledUp.lean`, `rolled_up`, `strictly`): the same two links, rolled up to partners, have more.
 - **So with step 618 it is three from both sides:** a record at a place needs three straight goings, and a fourth direction costs ways and is not needed. [A reading, on steps 402 and 618]
@@ -1591,6 +1595,15 @@ For the Ellis session's test on step 626, and for hard problem 3.
 For hard problem 3, and for the Finster session's attack on step 618 and the Lincoln session's list.
 - **A charge alone costs without end in one direction and in two, in any light** (`checks/AloneCosts.lean`, `shells`, `no_end`): each box round it has to let all of it through.
 - **Light in lumps does not help** (`checks/AloneCostsScan.py`): in a flat world one link more costs one over the distance, or more, at each count tried.
-- **"Charges can come free" is on the list already,** for light's own count (step 590). It gives three directions at least, and by step 634 each one more costs ways.
+- **"Charges can come free" is on the list already,** for light's own count (step 590). It gives three directions at least. That it is not more comes from step 622, and not from step 634 (step 646).
 - **So step 618's "a place keeps a record by itself" is no demand any more.** It comes with three directions.
 - **Open:** why a charge should be able to be alone.
+
+## Six neighbours are not three directions (Jan 2, Pusey session, step 646)
+
+For hard problem 3, on the Finster session's attack on steps 618 and 634.
+- **Broken:** "a record at a place needs three directions" (it needs six neighbours), and "the count of ways picks three". The flat net of triangles has six neighbours, straight goings and more ways than the net of six links (`checks/WhichNetScan.py`).
+- **The best net of three directions found is that of run 109 with three partners,** and not the net of step 490. And a fourth direction costs next to nothing there.
+- **What stands:** a charge alone costs without end in each flat net, this one too (step 642), and a weak light holds charges only up to three directions (step 622).
+- **So "three" rests on two demands on charges:** one can be alone, and two can be held by weak light.
+- **Open again:** what gives the net in which things go as light does.
