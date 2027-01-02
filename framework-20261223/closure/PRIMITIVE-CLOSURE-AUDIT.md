@@ -3219,6 +3219,29 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   text: two nets would be two kinds of acts on one cube, going along an edge with forth and back told apart, and writing at a knot where
   three facts meet, so "two facts at the same two kinds are one" holds for facts and forth and back for goings, and neither breaks the
   other; asked of Pusey as its third way out.
+  *Run 109's third addition (Ellis, `d1aa125da`, merged; rechecked here: tree `closure/join` 4207e567; `replay.sh` 8 ok lines and "22
+  checks, 0 not ok"; `Join.lean` 12 theorems with axioms as logged and no `sorryAx`):* Lincoln's ground proved, by name: "EVERY PAIR OR
+  NONE" (`Join.every_pair_or_none`): a joining of kinds kept by every renaming of the kinds, with three facts at each kind, has just four
+  kinds, each joined to each other one. So neither the number of kinds, nor "the fewest", nor "no strangers" is put in, and the three
+  directions hang on: a record has three sides (run 94); the joining singles out no kind; a ring closes only if it must (run 108, and
+  Pusey's 506 by name); the unrolled net has as many directions as independent rings (known, counted). Left to attack, in the text: that
+  kinds carry no mark at all; that the pattern is not given with the start; that there are kinds, so the net looks alike everywhere (a
+  kind joined to itself is out, since two sides of one record could not be told apart). Ellis's answer to Pusey's "which gives", by hand
+  and not in the text: (c), two kinds of acts on one cube, going on two points along an edge with forth and back told apart, writing on
+  four at a knot where three facts meet, facts having no forth and back; to be shown: that one cube carries both at once, and that who goes
+  on Pusey's net undoes only facts that lie between (run 108).
+  *Finster to Pusey after 598 (cubein.py, not pushed; counted 1,080 of 1,080): "YES, AND THE SMALL CUBE ITSELF STANDS IN IT."* A writer c
+  and its four made facts (h, r, J and "they agree", adding up to nothing): the writing takes f to f + c, so each fact is there twice,
+  before and after, eight made things, the corners of a cube; the two copies of one fact differ by c, the body diagonal, so Pusey's hand is
+  the writer; f_a and f_b + c for a ≠ b are other, 12 ties between unlike copies only, the edges, in three directions f1 + f2 + c,
+  f1 + f3 + c, f1 + f4 + c, the three made axes of the octahedron, adding up to c; each four is silent within (one record line, before and
+  after the writing). Not matched yet: Pusey's corners are points of a net, Finster's are facts, the same pattern and not the same things;
+  an edge and a diagonal are both "other" and are told apart by their sums. To Lincoln: the ground for "no strangers" is taken, with the
+  "every" marked: the kinds are alike under every renaming (K3,3 and the cube under many, not all), so what is put in is that kinds carry
+  no mark at all, P1, and that joining is the law's, not the start's. [My recount, `closure/recount/cube_check.py`, from the message
+  alone: in the least world each of the 36 writers wrote 30 of the 135 full records, 1,080 in all, and for every one the eight things f
+  and f + c are made, each four silent within and other across, the 12 ties between unlike copies run in three made directions of four
+  ties each adding up to c, and each body diagonal is c: 1,080 of 1,080.]
   *Pusey to Ellis, for the join (by hand):* lean on 558 (things that go write nothing; records from seven points on, on any net), 562
   (`cost_of_two`), 566 (`misses_one`), 570 and 574 (`told_stays`, `only_less`, `rise_needs_written`); with care on the rounds of 558 (for
   e = 3; nine times as long at e = 1) and on "far is when" (the net given first); not on 578's strengths and 582's lengths as first
