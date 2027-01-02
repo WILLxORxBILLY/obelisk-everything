@@ -1,0 +1,16 @@
+# The last unnamed plane costs one extra source orbit
+
+The avoidance step in [the infinite proof](INFINITE.md) has a genuine finite exception. Suppose a full finite separated space is W ⊥ U, with W fixed pointwise, k=dim W≥2 and U nondegenerate of positive dimension. The minimum number of source orbits for an invariant acyclic positive explanation is
+
+    k       if dim U ≥ 4
+    k + 1   if dim U = 2.
+
+Count orbits here, not individual acts. The singletons are w≠0 in W. Outside orbits are C_w={w+u | u≠0 in U}, by transitivity in U. The W projections of the sources must span W. For dimension at least four, choose C_w for basis vectors w of W. Given C_a,C_b and a desired nonzero plane component t in U, choose u with B(u,t)=1+B(a,b) and u≠0,t. At least 2^(dim U−1)−2 choices remain. Then a+u and b+u+t produce a+b+t. This gives all exterior orbits including C₀. Obtain each nonzero w in W from C_a,C_{a+w} with B(a,w)=1 using equal U components.
+
+**Plane obstruction.** Exactly k proposed source orbits must have independent W projections. Choose the quadratic refinement of B on W taking value one at each singleton projection and zero at each exterior projection. These values can be specified freely on a basis by extending with the pairwise cross terms. On U choose the refinement taking one on every nonzero vector, possible precisely for this plane among positive even dimensions. The orthogonal sum takes value one on every source act and therefore on every positive product generated from them. Some nonzero vector has value zero. For example take a nonzero w and, if it has value one, add a nonzero u. This contradiction proves the extra cost.
+
+**Attainment.** Choose a basis of W with connected comparison graph. One construction uses the adjacency matrix of a path on k vertices, nonsingular by expansion at an endpoint and induction in steps of two. Every separated alternating space of this dimension is isometric to that form by splitting off hot planes. Start with C_e for all basis vectors and one singleton basis vector e₁. If neighbours e,f meet, equal U components produce the singleton e+f. From e and e+f obtain f. Thus all singleton basis vectors are reached. Obtain C₀ from C_e with two distinct nonzero U components. Given C_a, append a basis vector e. If a meets e, use singleton e. Otherwise use C_e and a different nonzero U component. This produces C_{a+e}. Finish the singletons as before. In both constructions use all translated witnesses between the successive layers. Later redundant explanations may be omitted.
+
+## The failed rank-eight trial
+
+The first six named port directions span a nondegenerate W. The [test](ancestry.py) used six exterior signature classes 20, 2, 61, 29, 18 and 53 in the acquired port coordinates. Closure stalled at exactly 136 profiles. The [ledger](data/ancestry.json) records that set. Its indicator on all 256 cases polarizes to the acquired B on every ordered pair. Adding the seventh orbit {67,191,215} of signature 43 reaches all 255 nonzero profiles. This charge is fitted to that proposed basis. It need not coincide with the historical ten-mask charge. A loop over 2^r profiles and all pairs is exponential in rank r. The proof above supplies the all-size result.
