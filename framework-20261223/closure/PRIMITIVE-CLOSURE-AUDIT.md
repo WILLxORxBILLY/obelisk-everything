@@ -2907,7 +2907,11 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   is stiff: the polyacetylene model, W. P. Su, J. R. Schrieffer and A. J. Heeger, "Solitons in polyacetylene", Phys. Rev. Lett. 42, 1698
   (1979), doi 10.1103/PhysRevLett.42.1698 (checked by Lincoln in OpenAlex), whose solitons are the borders between the two patterns; put
   in: one stiffness, not derived from the core. Line: "c = 1 exact forbids the mass; c = 1 as a rest value with a cost gives a small mass
-  (Peierls), one supplied stiffness, and which links pair is a name fixed once".
+  (Peierls), one supplied stiffness, and which links pair is a name fixed once". [After step 554, Lincoln accepts Pusey's count and asks
+  that this note be read as "a rule between only in one direction": the logarithm comes from the one-direction net alone; in three
+  directions the gain is only like m², so it meets κ m² head to head, and pairing either runs away (κ below the coefficient) or never
+  starts (κ above it); a small m then needs κ set near the coefficient, Pusey's 1 part in 20,000, "a tuning, not a rule". Lincoln agrees
+  that in three directions a small mass is one number put in, or the counts are held by something outside this round.]
 - *Finster on Pusey's cell and the least world (cell28.py, not pushed): "THERE IS ONE, AND IT IS EXACT."* The cell of 546 as the 63 real
   words on eight points has 28 words of square −1, what links make, among which nothing has three sides, so no record can be read in it,
   and 35 of square +1; turning the charge by one of the 28 as a writer c, made′(v) = made(v) + other(c, v), gives 36 made and 27 not, with
