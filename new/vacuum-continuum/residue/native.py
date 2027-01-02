@@ -122,3 +122,58 @@ code=[book[0],'read finalgrade = [0,0]','read serial = '+arr([D[1][1],D[2][0]]),
 v,js=run('Lost',code,[1])
 assert js[0]['evidence']['collision']==[0,1]
 print('orders 12,21',v['serial'])
+# Three settings with a shared first-argument baseline.
+hs=[1<<i for i in range(8)]+[3<<i for i in range(7)]
+program=[book[0]]
+for i in range(8):
+    program+=[f'read bit{i} = '+arr(project(h,pins)>>i&1 for h in hs)]
+def mix(side,row):
+    return xor(f'bit{2*j+side}' for j in range(4) if row>>j&1)
+for j in range(4):
+    program+=[f'read direct{j} = '+gate(f'bit{2*j}',f'bit{2*j+1}')]
+    program+=[f'read dual{j} = '+gate(mix(0,[15,14,13,9][j]),mix(1,[11,9,6,12][j]))]
+program+=['read settingA = other(direct0,direct2)','read settingB = other(direct0,direct1)',
+          'read settingC = other(dual0,dual1)']
+for i in range(3):
+    program+=['prove covers([settingA,settingB,settingC,'+arr([0]*8+[1]*7)+'],'+arr((j%8)>>i&1 for j in range(15))+')']
+v,js=run('Joint',program)
+C=[sum(v['setting'+a][t]<<j for j,a in enumerate('ABC')) for t in range(15)]
+assert len(set(C[:8]))==8 and len(set(C[8:]))==7
+print('joint labels',C[:8],C[8:])
+(out/'joint.json').write_text(json.dumps(C)+'\n')
+# Evaluate both words over all terminal phases. Each column uses only unsigned pin values.
+U='761616161616161616'
+V='616161616161616167'
+def cumulative(w):
+    p=[0]
+    for c in w:p.append(p[-1]^pins[int(c)-1])
+    return p
+paths=[cumulative(w) for w in [U,V]]
+assert paths[0][-1]==paths[1][-1]
+program=[book[0]]
+cases=[(p,r,w) for p in [52,53] for r in range(p) for w in range(2)]
+def val(z,side,row):
+    return sum((z>>(2*j+side)&1)*(row>>j&1) for j in range(4))%2
+for t in range(18):
+    names=[]
+    for j in range(4):
+        name=f't{t}g{j}';names.append(name)
+        a=[];b=[];c=[]
+        for p,r,w in cases:
+            lag=(17-t+r)%p
+            setting={0:1,17:2,34:3}.get(lag,0)
+            x,y=paths[w][t:t+2]
+            l=[15,14,13,9][j] if setting==3 else 1<<j
+            z=[11,9,6,12][j] if setting==3 else 1<<j
+            a.append(val(x,0,l))
+            c.append(val(y,0,l))
+            b.append(val(y if [0,5,3,3][setting]>>j&1 else x,1,z))
+        program.append('read '+name+' = '+xor([gate(arr(a),arr(b)),gate(arr(c),arr(b))]))
+    program+=['read tick'+str(t)+' = '+xor(names)]
+program+=['read terminal = '+xor('tick'+str(i) for i in range(18)),
+          'prove covers(['+arr(p-52 for p,r,w in cases)+','+
+          ','.join(arr(r>>i&1 for p,r,w in cases) for i in range(6))+','+arr(w for p,r,w in cases)+'],terminal)']
+v,js=run('Terminal',program)
+ans=v['terminal']
+assert [cases[i][:2] for i in range(0,len(ans),2) if ans[i]!=ans[i+1]]==[(53,35)]
+print('native 105-phase pair separated only at (53,35)')

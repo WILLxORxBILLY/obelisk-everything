@@ -162,3 +162,17 @@ for m in range(2,102,2):
     assert basis([x&((1<<(16*m))-1) for x in colsOf(s,m-1)])[0]==3*(m-1)
 print('periodic and sparse ranks through 100 hits passed')
 Path(sys.argv[1]).write_text(json.dumps(dict(pins=cols,labels=labels,ranks=sorted(ranks.items()),table=table),separators=(',',':'))+'\n')
+# Independent integer counts and a floating check of the spectral estimates.
+import math
+rho=2*sum(math.cos(i*math.pi/9) for i in range(1,5))
+eta=rho-4*math.cos(4*math.pi/9)
+d={85:1}
+for t in range(1,101):
+    counts=Counter()
+    for x,n in d.items():
+        for y in G[x]:counts[y]+=n
+    d=counts
+    if t%2==0:
+        assert rho**t/8*(1-1e-12)<=d[85]<=(rho**t+7*eta**t)/8*(1+1e-12)
+        if t==18:assert d[85]==207251920759
+print('spectral checks through 100 hits, asymptotic excess %.10f bits/hit'%(3-math.log2(rho)))

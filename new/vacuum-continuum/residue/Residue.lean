@@ -65,4 +65,22 @@ theorem returns {A X K : Type} (step : X → A → X → Prop) (next : K → A �
 #print axioms fresh
 #print axioms preserve
 #print axioms returns
+
+-- The first unequal pair can be swapped across the two histories.
+theorem freeSign {X : Type} (D : X → X → Bool) (add : X → X → X)
+    (left : ∀ a b y, D (add a b) y = (D a y ^^ D b y))
+    (right : ∀ x a b, D x (add a b) = (D x a ^^ D x b))
+    (a b u v : X) (sum : add u v = add a b)
+    (square : D (add a b) (add a b) = true) :
+    ((D a u ^^ D b v) ^^ (D b u ^^ D a v)) = true := by
+  have h : D (add a b) (add u v) = true := by rw [sum, square]
+  rw [right, left, left] at h
+  revert h
+  generalize D a u = i
+  generalize D b u = j
+  generalize D a v = k
+  generalize D b v = l
+  decide +revert
+
+#print axioms freeSign
 end Residue

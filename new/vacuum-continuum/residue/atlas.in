@@ -1,0 +1,127 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk · A single comparison</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4ef;color:#15394d;font:16px/1.52 system-ui,sans-serif}
+main{max-width:1230px;margin:auto;padding:2rem}header{border-top:5px solid #15394d;padding-top:1.2em}
+h1{font:clamp(2.65rem,6vw,4.6rem)/1.05 Georgia,serif;margin:.2em 0;letter-spacing:-.035em}
+p{color:#425d6c;max-width:76ch;margin:.55em 0}small{letter-spacing:.12em;color:#007468;text-transform:uppercase;font-weight:bold;font-size:.74rem}
+article{display:grid;grid-template-columns:1fr 1fr;gap:1.05rem;margin:1.4em 0}section{padding:1.4em;background:white;border-radius:10px;border:1px solid #d1dedf;min-width:0}
+h2{font-size:1.28em;margin:0 0 .5em}nav,label{display:flex;flex-wrap:wrap;gap:.55em;align-items:center}nav{min-height:45px}
+button,select{font:inherit;color:inherit;background:white;cursor:pointer;padding:.48em .8em;border-radius:6px;border:1px solid #9eb4bd}button:hover,button[aria-pressed=true]{background:#00796f;color:white}
+input{accent-color:#00796f;max-width:100%}input[type=range]{width:116px}
+output{display:block;background:#edf6f2;border-left:3px solid #00796f;padding:.7em;min-height:4.35em;font:600 .92rem/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
+svg{width:100%;display:block;margin:.6em 0}svg text{font:14px system-ui;fill:#23445a}
+a{color:#007065}footer{font-size:.93em;color:#405c6b}
+@media(max-width:870px){main,section{padding:1rem}article{grid-template-columns:1fr}svg text{font-size:16px}}
+</style><main><header><small>Obelisk &nbsp; / &nbsp; Vacuum, Thermodynamics and Continuum &nbsp; · &nbsp; Atlas 08</small>
+<h1>A single comparison</h1>
+<p>Four unsigned products can distinguish opposite orders. A terminal clock can recover the whole word. Move from a single refresh to the exact 52 versus 53 boundary.</p>
+<nav><button id="run" aria-pressed="false">Run words</button><button id="sweep" aria-pressed="false">Sweep phases</button><button id="reset">Reset</button></nav></header>
+<article>
+<section><small>01 &nbsp; / &nbsp; What counts</small><h2>Choose which changes to retain</h2>
+<nav><label>First pins <input type="range" id="u" min="0" max="15"></label><label>Second pins <input type="range" id="v" min="0" max="15"></label></nav>
+<nav><button id="first">First only</button><button id="both">Both</button><button id="partial">Mixed</button></nav>
+<svg id="weights" viewBox="0 0 480 215" role="img" aria-label="Active pin masks and exchange matrix"></svg>
+<output id="one"></output><p>Each imbalance adds two to the rank. The matrix shows where swapping two frame letters changes the accumulated bit. Both phases together give just an endpoint difference.</p></section>
+<section><small>02 &nbsp; / &nbsp; Same end, different parity</small><h2>Step through the witness</h2>
+<nav><label>Letters <input type="range" id="t" min="0" max="18"><span id="step"></span></label></nav>
+<nav><button id="start">Beginning</button><button id="end">Full word</button></nav>
+<svg id="words" viewBox="0 0 480 215" role="img" aria-label="Letter strings, partial grades and serial signs"></svg>
+<output id="two"></output><p>The rows use the first phase only with the baseline order. The filled boxes show the eight gate coordinates. The two words are cyclic rotations of each other.</p></section>
+<section><small>03 &nbsp; / &nbsp; Joint timing program</small><h2>Can a future tell the words apart?</h2>
+<nav><button id="p52">Period 52</button><button id="p53">Period 53</button><button id="critical">Phase 35</button></nav>
+<label>Extra letters <input id="r" type="range" min="0" max="52"><span id="phase"></span></label>
+<svg id="phases" viewBox="0 0 480 235" role="img" aria-label="Three timing pulses and terminal replies for all phases"></svg>
+<output id="three"></output><p>One square per stop, with the common suffix contribution removed. The shorter clock hides opposite signs forever. One additional phase exposes the discrepancy at 35.</p></section>
+<section><small>04 &nbsp; / &nbsp; Path returns only</small><h2>Adversarial pairs at every period</h2>
+<nav><label>Period <input type="range" id="P" min="1" max="52"><span id="period"></span></label><button id="near">51</button><button id="full">52</button></nav>
+<p>Single factorization &nbsp; · &nbsp; pulses at 0, 17, 34 modulo period</p>
+<svg id="paths" viewBox="0 0 480 235" role="img" aria-label="Two path returns and reply differences"></svg>
+<output id="four"></output><p>Every column is a legal occupancy profile. Orange marks differences. At 52, the pair still agrees for the first 50 stopping lengths. The next answer separates it.</p>
+</section></article>
+<footer>Exact integer checks &nbsp; / &nbsp; <a href="README.md">Study notes</a> · <a href="JOINT.md">Joint theorem</a> · <a href="residue.svg">Vector plate</a></footer></main>
+<script>
+const data=REPORT_DATA,joint=JOINT_DATA
+const $=id=>document.getElementById(id), val=id=>Number($(id).value), teal='#00796f',rust='#bc4623',ink='#183c53',pale='#e4edec',purple='#7464a8'
+function rect(x,y,w,h,c,r=2){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>'}
+function text(x,y,t){return '<text x="'+x+'" y="'+y+'">'+t+'</text>'}
+function count(x){let n=0;while(x){n++;x&=x-1}return n}
+function weights(){
+ let u=val('u'),v=val('v'),m=u^v,s=text(2,21,'Gate')+text(66,21,'First')+text(125,21,'Second')+text(252,21,'Exchange matrix')
+ for(let j=0;j<4;j++){
+   const y=37+42*j
+   s+=text(10,y+18,j+1)+rect(70,y,24,24,u>>j&1?ink:pale)+rect(137,y,24,24,v>>j&1?teal:pale)+text(184,y+18,m>>j&1?'≠':'=')
+ }
+ for(let i=0;i<8;i++)for(let j=0;j<8;j++){
+   let x=data.pins[i],y=data.pins[j],b=0
+   for(let k=0;k<4;k++)if(m>>k&1)b^=((x>>(2*k)&y>>(2*k+1))^(y>>(2*k)&x>>(2*k+1)))&1
+   s+=rect(254+22*j,32+22*i,19,19,b?rust:pale)
+ }
+ $('weights').innerHTML=s;$('one').textContent='Masks '+u+' / '+v+' · rank '+2*count(m)+' of 8 · '+(m===15?'full exchange':m?'partial exchange':'all orders agree')
+}
+function word(w,t){
+ let x=0,p=0
+ for(let c of w.slice(0,t)){let h=data.pins[Number(c)-1];p^=count((x>>1)&h&85)&1;x^=h}
+ return [x,p]
+}
+function words(){
+ let t=val('t'),s='',out=[]
+ $('step').textContent=t+' / 18'
+ ;[joint.u,joint.v].forEach((w,j)=>{
+  let y=5+j*108,[x,p]=word(w,t);out.push([x,p])
+  s+=text(0,y+20,j?'B':'A')
+  for(let i=0;i<18;i++)s+=rect(26+25*i,y,22,28,i<t?'#cbe4df':pale)+text(33+25*i,y+20,w[i])
+  for(let i=0;i<8;i++)s+=rect(26+25*i,y+45,21,21,x>>i&1?ink:pale)
+  s+=text(235,y+61,'Grade '+x)+text(340,y+61,'Parity '+p)+rect(414,y+45,21,21,p?rust:pale)
+ })
+ $('words').innerHTML=s;$('two').textContent=(out[0][0]===out[1][0]?'Equal':'Distinct')+' grades · '+(out[0][1]===out[1][1]?'same':'opposite')+' baseline parity'
+}
+let index=0
+function phases(){
+ let {s,a,b}=joint.test[index],r=val('r'),P=s.length,t=text(1,16,'Settings by age')+text(1,74,'Replies by phase     A / B / difference')
+ $('phase').textContent=r+' / '+(P-1)
+ for(let i=0;i<P;i++){
+   let x=6+8.8*i
+   t+=rect(x,26,7.4,20,[pale,teal,purple,rust][s[i]],1)
+   if(i===r)t+=rect(x-1,82,9.5,103,'#cdd1bb')
+   ;[a[i],b[i],a[i]^b[i]].forEach((z,j)=>{t+=rect(x,91+j*32,7.4,25,z?(j===2?rust:ink):pale,1)})
+   if(i%7===0)t+=text(x-2,206,i)
+ }
+ $('phases').innerHTML=t
+ $('three').textContent='Period '+P+' · '+(a[r]===b[r]?'agree':'different')+' here · '+a.filter((z,i)=>z!==b[i]).length+' separating phases'
+}
+function setPeriod(p){
+ index=p-52;$('r').max=p-1
+ for(let j of [52,53])$('p'+j).setAttribute('aria-pressed',j===p)
+ phases()
+}
+function paths(){
+ let P=val('P'),o=data.table[P-1],s=''
+ $('period').textContent=P
+ ;[o.a,o.b].forEach((w,j)=>{
+   let y=3+j*92
+   s+=text(1,y+44,j?'B':'A')
+   w.forEach((x,i)=>{for(let k=0;k<8;k++){
+     let h=o.a[i]^o.b[i],q=x>>k&1
+     s+=rect(24+23.8*i,y+10*k,21,8,h>>k&1?q?rust:'#f1c4ad':q?ink:pale)
+   }})
+ })
+ s+=text(1,195,'Answer differences')
+ o.u.forEach((b,i)=>{s+=rect(3+470/P*i,206,Math.max(2,470/P-2),20,o.v[i]^b?rust:pale)})
+ $('paths').innerHTML=s
+ $('four').textContent='Rank '+o.rank+' / 51 · '+(o.rank<51?'collision at every phase':'separates at 50 and 51')
+}
+let timers={}
+function stop(id){clearInterval(timers[id]);timers[id]=null;$(id).setAttribute('aria-pressed',false)}
+function animate(id,key,fn,ms){$(id).onclick=()=>{if(timers[id])return stop(id)
+ $(id).setAttribute('aria-pressed',true);timers[id]=setInterval(()=>{$(key).value=(val(key)+1)%(1+Number($(key).max));fn()},ms)}}
+animate('run','t',words,390);animate('sweep','r',phases,150)
+function mask(u,v){$('u').value=u;$('v').value=v;weights()}
+$('first').onclick=()=>mask(15,0);$('both').onclick=()=>mask(15,15);$('partial').onclick=()=>mask(5,3)
+$('u').oninput=$('v').oninput=weights;$('t').oninput=words;$('r').oninput=phases;$('P').oninput=paths
+$('start').onclick=()=>{$('t').value=0;words()};$('end').onclick=()=>{$('t').value=18;words()}
+$('p52').onclick=()=>setPeriod(52);$('p53').onclick=()=>setPeriod(53);$('critical').onclick=()=>{stop('sweep');$('r').value=35;phases()}
+$('near').onclick=()=>{$('P').value=51;paths()};$('full').onclick=()=>{$('P').value=52;paths()}
+function reset(){stop('run');stop('sweep');mask(15,0);$('t').value=18;words();$('r').value=35;setPeriod(53);$('P').value=51;paths()}
+$('reset').onclick=reset;reset()
+</script></html>

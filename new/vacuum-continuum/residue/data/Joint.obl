@@ -1,0 +1,23 @@
+model Bank { port [p1,p2,p4,p8,p16,p32,p64,p128] compare = [[0, 1, 1, 0, 1, 0, 0, 0], [1, 0, 0, 1, 0, 1, 0, 0], [1, 0, 0, 1, 0, 0, 1, 0], [0, 1, 1, 0, 0, 0, 0, 1], [1, 0, 0, 0, 0, 1, 1, 0], [0, 1, 0, 0, 1, 0, 0, 1], [0, 0, 1, 0, 1, 0, 0, 1], [0, 0, 0, 1, 0, 1, 1, 0]] }
+read bit0 = [0,1,0,1,1,0,0,1,1,1,1,0,1,0,1]
+read bit1 = [1,0,0,1,1,0,0,1,1,0,1,0,1,0,1]
+read bit2 = [1,1,0,1,1,0,0,1,0,1,1,0,1,0,1]
+read bit3 = [1,1,0,0,0,1,0,1,0,1,0,0,1,1,1]
+read bit4 = [0,0,1,0,1,1,0,1,0,1,1,1,0,1,1]
+read bit5 = [1,1,1,0,0,1,0,1,0,0,1,0,1,1,1]
+read bit6 = [1,1,1,0,1,0,1,0,0,0,1,1,1,1,1]
+read bit7 = [0,0,0,1,0,1,1,1,0,0,1,1,1,0,0]
+read direct0 = change(bit0,bit1)
+read dual0 = change(other(other(other(bit0,bit2),bit4),bit6),other(other(bit1,bit3),bit7))
+read direct1 = change(bit2,bit3)
+read dual1 = change(other(other(bit2,bit4),bit6),other(bit1,bit7))
+read direct2 = change(bit4,bit5)
+read dual2 = change(other(other(bit0,bit4),bit6),other(bit3,bit5))
+read direct3 = change(bit6,bit7)
+read dual3 = change(other(bit0,bit6),other(bit5,bit7))
+read settingA = other(direct0,direct2)
+read settingB = other(direct0,direct1)
+read settingC = other(dual0,dual1)
+prove covers([settingA,settingB,settingC,[0,0,0,0,0,0,0,0,1,1,1,1,1,1,1]],[0,1,0,1,0,1,0,1,0,1,0,1,0,1,0])
+prove covers([settingA,settingB,settingC,[0,0,0,0,0,0,0,0,1,1,1,1,1,1,1]],[0,0,1,1,0,0,1,1,0,0,1,1,0,0,1])
+prove covers([settingA,settingB,settingC,[0,0,0,0,0,0,0,0,1,1,1,1,1,1,1]],[0,0,0,0,1,1,1,1,0,0,0,0,1,1,1])
