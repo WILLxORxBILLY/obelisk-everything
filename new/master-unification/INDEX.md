@@ -1,5 +1,10 @@
 # Obelisk master unification
 
+**[VI · Reading a hidden phase before decoding](reference/README.md)** · [Offline atlas](reference/atlas.html) · [Five plates](reference/plates.pdf) · [477 statements and 554 links](reference/graph.json) · [60 branch pins](reference/intake/closing.tsv) · [Replay](reference/replay.sh)
+
+* [Crossed comparisons](reference/CROSSED.md) recover the return and certify nonseparability in four aligned preparations. [The paired reader](reference/READER.md) returns its protected marker. [Pool matching](reference/POOLING.md) realizes the leading copy threshold.
+* [Quantum recovery](reference/RETURN.md) gives the exact phase-group and neutral-message price. [The continuation test](reference/DYNAMISM.md) resolves the two remaining energy answers when a matched advance responds. [Master VI handoff](reference/README.md#cross-session-handoff).
+
 **[V · The ten cases and the missing phase](descent/README.md)** · [Offline atlas](descent/atlas.html) · [Five plates](descent/plates.pdf) · [406 statements and 475 links](descent/graph.json) · [Branch checkpoint](descent/intake/closing.tsv) · [Replay](descent/replay.sh)
 
 * [Minimal cancellation](descent/CORE.md) and [minimum phase disclosure](descent/relative/ROOTS.md) recover the same two cells. [Spin descent](descent/SPIN.md) composes their phases with all signed changes of frame.

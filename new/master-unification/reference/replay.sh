@@ -12,7 +12,7 @@ fi
 test -x "$x"
 lean --version
 python3 -c 'import sys,numpy;print(sys.version,numpy.__version__)'
-for p in native route quartet; do
+for p in native route quartet dynamics; do
   python3 "$p.py" "$x" "$d/run" |diff "logs/$p.log" -
   echo "PASS $p including opposite native judgments"
 done

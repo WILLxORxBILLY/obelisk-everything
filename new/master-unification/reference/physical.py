@@ -1,5 +1,6 @@
 """Real integer matrices in the native paired coordinates. No pulse data assumed."""
 from pathlib import Path
+from collections import Counter
 from itertools import product
 from fractions import Fraction as F
 import json,numpy as np
@@ -68,6 +69,23 @@ for t,R in enumerate(P['B']):
         assert not B(spectator,3)
         assert same(tensor(mats[spectator])@(tensor(A)+tensor(J@A)),tensor(M)+tensor(J@M))
     print('EU'[t],'signed table 65536, matched paths 7, isolated exchange 256, all hot reads 72, individual phase negative PASS')
+    # Exact 3-register flat and reference-encoded 4-register operators.
+    # Bell change of basis on first two registers. Store 256 blocks of size 16,
+    # or the full Bell x Bell diagonal. Permutation symmetry covers every pairing.
+    f=np.array([int(k in (0,1,2,4,8,15)) for k in range(16)],dtype=np.int64)
+    H=np.array([[(-1)**B(i,j) for j in range(256)] for i in range(256)],dtype=np.int64)
+    V=np.array(mats)
+    S=np.outer(f,f)
+    chars=V.reshape(256,-1)@S.flatten()
+    assert Counter(map(abs,map(int,chars)))=={6:1,2:135,0:120}
+    W=(H@(chars[:,None]*V.reshape(256,-1))).reshape(256,16,16)
+    assert same(W,16*(V@S@V.transpose(0,2,1)))
+    assert same(V.transpose(0,2,1)@W@V,np.tile(16*S,(256,1,1)))
+    assert same(W.sum(axis=0),256*6*I)
+    assert all(np.trace(w)==16*6 and same(w.T,w) and same(w@w,96*w) for w in W)
+    assert same(H@H.T,256*II)
+    assert same(V.reshape(256,-1)@V.reshape(256,-1).T,16*II)
+    print('EU'[t],'flat Omega3 Bell blocks 256 uniform, rank-one correction and PPT, Choi4 even cuts 256 equal Bell labels PASS')
 # Independent check of the quartet contraction on an unpromised separable competitor.
 for p in range(1,11):
     w=F(p,10)

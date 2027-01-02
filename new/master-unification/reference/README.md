@@ -1,0 +1,54 @@
+# Master VI · What survives before decoding?
+
+[Interactive atlas](atlas.html) · [Five plates](plates.pdf) · [477 statements and 554 links](graph.json) · [Replay](replay.sh) · [Run log](logs/replay.log) · [Historical index](../INDEX.md) · [Closing branch pins](intake/closing.tsv)
+
+An invariant comparison of four **encoded preparations** can expose a distinction that is invisible on arbitrarily many bare outputs. The operative change is access to the odd-register state before decoding, with repeated preparations in a stable terminal convention. No preparation of that state from a bare phase-blind record is assumed.
+
+The strongest application is a physical distinction raised by [Core XIII](https://github.com/WILLxORxBILLY/obelisk-everything/blob/7469d688144cb1906e6d43c0a1ffcd49762502ad/new/joint-acquisition-frontier/core-concordance-v1/L2-L3-STATE-LAW-AND-NATIVE-INTERFACE.md). On the two stabilizer axes even the full invariant encoded record has identical answers, while the dynamism of the specified binary generator is zero on one and maximal on the other. A native grade-3 quarter before a matched continuation makes its response measurable without a calibrated time. If the source does not respond, the experiment abstains. The marker and the phase axis are different resources.
+
+## What to do at the common source
+
+1. **Run the native discovery.** Start with the original eight charged roots and their E and U comparisons. The [reader](READER.md) uses the interpreter's generated motion tables to find the same command words for two charts. The final gate action checks use the signed matrix representation separately. Preserve the same marker across the two hits of each paired measurement.
+2. **Check the return, variance and separability before decoding.** The [crossed theorem](CROSSED.md) uses two layouts comparing two or four independent joint preparations at a time. Three or fewer cannot suffice in the invariant model. The quartic returns 1 versus 3/4 on the [Core XI](https://github.com/WILLxORxBILLY/obelisk-everything/blob/b6ead674be0a8833ac40c58f023013af07e61e5e/new/joint-acquisition-frontier/core-concordance-v1/PHASE-LOSS-AND-HIGHER-ORDER-RESOURCE.md) witness. The variance changes by 2/27. Reusing one matching on the flat fixture reports 2/9 instead of 1/6.
+3. **Ask what remains oriented.** [Dynamism](DYNAMISM.md) recovers the two possible squared energy means, exhibits the exact binary obstruction and gives an intervention. Put T=u²+v², with u the J₉₆ mean and v its J₃ partner. R is the fresh/advanced correlation, R′ the same after turning both initial inputs by h. For a common unknown multiplier c, the measured gain G=2T−R−R′ is (1−c)T. Positive G forces u²=T(T−R′)/G. Full-period and unequal-step countermodels are included. A more general Gram procedure allows unequal responses. Without an advance, one calibrated real weight-two plane at one terminal suffices as a consumable reference. [The finite-return obstruction](TOKEN.md) prevents quietly using an exactly returned marker as a general phase standard.
+4. **Price binary evidence and quantum recovery separately.** In the first visible quartet the optimum acceptance gap is 3/256 for three local phases and 27/512 for one common phase. [Pooling](POOLING.md) attains optimal unambiguous success for the sharp pair, with the [leading copy threshold](distance/POOL.md) for the unrestricted minimum-error problem. In contrast [returning the quantum input](RETURN.md) depends on balance across the helpers and neutral message dimension. An odd phase group removes the gain past 1/2. An odd spatial block under block-separable readout gives a different 1/16 bound. The [fixed-partition reduction](odd/README.md) agrees with independent Core XII work.
+5. **Go back to the older mathematics.** The [projected distance](distance/DISTANCE.md) on every flat ray is 7/12 for one invariant observation, against 5/8 unrestricted. Exactly 1,080 projected stabilizer lines escape single-copy detection. The fourth moment closes that gap for classification. [Corrected December prices](intake/COST.md) witness every nonaxial phase on those lines. The raw sum of Wyner rates can miss the transition. A symmetric price is computable from the crossed record without identifying which grade paid which price.
+
+Every copy here is one entire n-terminal input. Width four gives identifiability of expectations, not certainty from four specimens. The two main layouts can use disjoint batches of six copies altogether. Individual phase axes may differ by terminal. Each must remain fixed across a pooled experiment. Independent resets of the phase on every preparation are a destructive control. The source, timing and admissible comparisons cannot be inferred from these laws.
+
+## Reproduction and scope
+
+From the root of a Git clone with the pinned objects fetched, use Python 3.12 with NumPy, Lean 4.36.0 and the [documented compiler inputs](../native/README.md).
+
+```bash
+cd new/master-unification/reference
+bash replay.sh /absolute/path/to/obelisk-lang
+(cd intake && python3 -B late.py)
+python3 -B assemble.py
+python3 -B atlas_check.py
+```
+
+Omit the argument to build the isolated readers using the existing Rust and Swift build script. The run recorded here used the prebuilt historical Rust reader from that build, with the repository's replacement Space/receipt crate for the absent v8 dependency. The archive includes the generated specimens and proof bundle. Git-dependent replay needs the underlying repository history, including the [intake](intake/refs.tsv), [closing](intake/closing.tsv) and [preceding](../descent/intake/closing.tsv) pins. Rendering uses Playwright, Chromium and Poppler. The HTML itself is offline. Local source links assume it is opened inside the bundle.
+
+|Evidence|What was run|
+|---|---|
+|[Native production](logs/native.log), [live target](logs/route.log), [crossing](logs/quartet.log), [advance](logs/dynamics.log)|180 judgments in the four scripts, plus exploratory tests including First Act Ask. First Act Join, Return and Polar are unmodified. Exit 2 on the full inversions is required.|
+|[Odd decoder](odd/replay.log) and [phase blocks](distance/check.log)|505 and 29 judgments, respectively, including source overlap. Positive and reversed runs twice. These counts are executions by suite, not a count of independent theorems.|
+|[Matrix checks](logs/physical.log), [helper allocations](logs/helper.log), [path replay](logs/pool.log)|All signed products in both charts, three-register flat blocks and four-register Choi cuts. Every ordered phase partition through ten helpers with all classical budgets through 256. All paths through six repetitions at three terminals for each grouping. Independent unrestricted gaps through eight.|
+|[Lean](Guard.lean), [odd decoder](odd/Fold.lean), [pool](distance/Pool.lean), [parity](intake/Witness.lean)|29 theorem declarations, checked with warnings as errors. [Axioms](logs/lean.log) and [component](odd/lean.log) [reports](distance/lean.log) [included](intake/lean.log). No sorry. These formalize components including Gram reconstruction and a stopped collision. General operator, asymptotic and physical claims have written proofs under hypotheses.|
+|[Atlas](logs/atlas.log)|Offline interaction checks at 390 and 1300 pixels and a five-page print check.|
+
+The external finite search selects the cases, panels and issued words from native records. Python explicitly computes signed lifts, matrix contractions and likelihoods. The .obl language was not used as an amplitude simulator. [The original dictionary, F1–F22, D1–D7, algorithm §4.1 and previous full reading scope](../native/README.md) remain controlling. This is a conditional circuit and observation construction. No hardware, free effect oracle, endogenous trigger, physical field or common clock was observed.
+
+## Source boundary and priority
+
+[Checkpoint](intake/README.md) records 60 heads with 22 changed at intake. The [closing delta](intake/late.json) adds 11 changed intervals, 28 distinct commits and 278 paths by head through the 11:43 UTC fetch. The [December hashes](intake/december.json) preserve variant source and archive witnesses. Peer claims in the graph are marked by evidence. These are selective readings and independent checks of the relevant interfaces. Neither the entire historical library nor any inaccessible live conversation has been certified.
+
+The [stabilizer entropy](https://arxiv.org/abs/2106.12587), [odd-copy convolution](https://arxiv.org/abs/2306.09292), [reference-frame averaging](https://doi.org/10.1103/RevModPhys.79.555), [no broadcasting of asymmetry](https://arxiv.org/abs/1812.08766) and use of [low correlation moments for entanglement detection](https://doi.org/10.1103/PhysRevLett.126.150501) have prior art. The moment inequality here also follows directly from the singular-value budget. The additions under test are the exact crossed read on the signed encoder, its completeness for the promised pure source, the clean marker construction, phase-group tariffs and the controlled continuation that resolves the remaining orientation. No universal priority claim is made.
+
+## Cross-session handoff
+
+* **Core XII and memory.** Use [the phase-group and neutral program law](RETURN.md). Check especially the zero-balance projection, the neutral-output requirement and the distinction between spatial and phase grouping. The unrestricted grouping theorem is shared work.
+* **Core XIII, geometry and observers.** Challenge [the intervention](DYNAMISM.md) using the supplied stopped and drift cases. Obtain independent evidence for η, Q⋆, the actual generator and the spatial Poincaré problem. The historical signed V and subsequent D remain different evaluations.
+* **Protected realization and First Act.** Require a trace showing the same Q on both hits, neutral mixing, a same-phase exchange and no retained which-path bit. Compare the [interrupted-turn route](https://github.com/WILLxORxBILLY/obelisk-everything/blob/80286508739934ee438b6c34cd1575c071219ec0/new/protected-realization/physical/INTERRUPT.md) and [whole-turn test](https://github.com/WILLxORxBILLY/obelisk-everything/blob/80286508739934ee438b6c34cd1575c071219ec0/new/protected-realization/physical/FACE.md). The algebra of K² must act coherently in both charts, including U.
+* **Next theorem.** Combine private port intervention with the two Gram panels. Bound the error of an ordered binary energy reading from measured response, calibration rejection and quantitative source drift, or construct indistinguishable leaking processes with the same full monitored transcript. The drift collision shows why a common-looking response alone cannot certify this. The inherited [spin obligations](../descent/SPIN.md), [quaternionic interfaces](../quaternion/README.md) and noninvertible questions in the [map](graph.json) remain open where marked.

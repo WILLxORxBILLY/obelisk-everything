@@ -46,3 +46,13 @@ Indeed the receiver fidelities define a POVM Eₛ on the direct sum of M program
     (1−p)min(t,1)+p min(t,2).
 
 Summing t gives MQ. The first unit in each of 128 cosets has slope one, the next unit in 64 of them has slope 2c, the rest have slope zero. Integer MQ fills these segments exactly with the previous code using orthogonal labels. This proves sharpness. A quantum message carrying an oriented reference would violate the neutral-output assumption.
+
+## Direct three and four register controls
+
+[physical.py](physical.py) constructs both signed matrix tables from the seven native rows. With f the indicator on 0,1,2,4,8,15 and P=ffᵀ/6 it checks 135 absolute nonidentity coefficients of 1/3. In the real pair Bell basis the 256 blocks of Ω₃ are W_b/(6·16³), with
+
+    W_b = Σₐ (−1)^B(a,b) tr(Jₐᵀ ffᵀ) Jₐ = 16 J_b ffᵀ J_bᵀ.
+
+All 256 matrices are checked entrywise. Each has trace 96, is symmetric, and squares to 96 times itself. The pair marginal is uniform, hence so is every proper marginal by permutation symmetry. This explicit common-basis mixture is separable across the cut and partial transpose on the single register fixes it. All pairings agree by permutation symmetry. Conjugating each block back gives the original pure state. The [independent full stabilizer census](distance/flat.py) supplies the nearest mixture control.
+
+For the reference-encoded Ω₃ channel the Choi density on four registers is Σₐ Jₐ^⊗4 /16⁴. In the Bell × Bell basis it is diagonal with entries (H Hᵀ)_{ij}/16⁴ for Hᵢₐ=(−1)^B(i,a). The exact 256² diagonal entries are checked. Each even cut is a mixture of equally labelled Bell projectors. With four separated parties an even cut can put receiver and reference on opposite sides. No branch of local operations and classical communication can produce an entangled pair across that cut. This reproduces the obstruction in [Core XII §3](https://github.com/WILLxORxBILLY/obelisk-everything/blob/76dbd9d73b7e1512726ed192987ba284b0ac640c/new/joint-acquisition-frontier/core-concordance-v1/PARITY-DESCENT-AND-COHERENT-RECOVERY.md) on the same signed fixture.
