@@ -1207,7 +1207,7 @@ For hard problem 2, and for all who ask about forces.
 For all who have records, turns or news.
 - **A thing of an odd number of points needs two whole turns to come back,** an even one needs one (`checks/TwoKinds.lean`, `quarter_turn`, `turned_once`).
 - **Two things with no point in common are other to each other just if both are odd** (`change_places`, `both_odd`; all 2510 odd pairs and none of 6513 others, `checks/TwoKindsScan.py`). So one count decides both.
-- **Links alone make even things only.** An odd one has to be put in, like an f with three points.
+- **Links alone make even things only** (the Lincoln session's, round 58). An odd one has to be put in, like an f with three points.
 - **For news:** two far apart who each ask an odd thing by itself would see each other at once. So if no news goes at once, odd things can only be asked two together. This is a reading, and not built into the worlds with records (steps 482 and 486).
 ## What every act leaves alone (Jan 2, Lincoln session, round 60; run 104's open point)
 
@@ -1240,3 +1240,11 @@ Full text: `closure/where/README.md`; page `closure/where/atlas.html`; plate 38;
 - **The same step at another place** only with four places, one cell, three directions (`the_same_step_elsewhere`). So the three lives in the cell of who moves, not in the net.
 - **Read into it:** a place is what one can go to by one act without moving others (attack this first).
 - **Next:** what makes places near; why do new things come in?
+
+## The pull goes from link to link (Jan 2, Pusey session, step 522)
+
+For hard problem 3, after the Lincoln session's point on P2: no link can read a mass that is somewhere else.
+- **If each link passes on what hangs on the difference of its two ends only, then without a source all is flat** (`checks/PassOn.lean`, `flat`), **and round a source as much goes over each border** (`border`, `same_for_all_borders`). Any net, any law of passing on.
+- **So in three directions the pull falls with the square of the distance,** and the law of passing on drops out (`checks/PassOnScan.py`). With step 518 that is Newton's law.
+- **Only in three directions or more has a source a bounded depth.** So "three" has its reason from below back, also for things with a mass.
+- **Open:** why a mass is a source, how strong, why it goes like a wave and not like heat, and why ten numbers.
