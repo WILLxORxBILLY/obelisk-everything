@@ -3015,6 +3015,22 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   edge and never come back, and see whether what is told stays with two charges only. Lincoln's line fits: what stays put is a place
   whose own links do not count 1. So the list for "who writes" is three: things that go (two points) write nothing; light between two
   charges (four points) writes; something that stays put keeps it.
+  *Lincoln on 566 (by hand, not audited):* "yes, the same. nothing_picks is the symmetry law's "none kept" case for an orbit of two,
+  said for places": swapping two alike places keeps neither one alone, so no allowed rule says "this one", round 57's third case (one
+  kept act is forced, several need a choice, none needs a name); the price is at least log₂ of the smallest orbit (`AuditChain.at_least`,
+  found here in `new/who-acts/AuditChain.lean`), so exactly 1 bit for two alike places, once; Pusey's reading of what is left is rounds 54
+  and 55 from the reader's side: a reader is sure only of what went into it, so "both are there and I have one in my past" and "one was
+  picked and put in" leave the same record in it, one bit, then fact relative to the record.
+  *Ellis on 566 and 406 (by hand, nothing published; 406 known from Pusey's summary and Ellis's own attack, `closure/attacks`, not read
+  again in full):* for what was told, yes, and it need not be asked for: if a and b each agree with x for sure, a agrees with b
+  (`Answer.all_agree`, run 94, found here in `closure/answer/Answer.lean`), and two with pasts that do not agree can not be brought
+  together by anybody who misses one copy (566's `misses_one` from the other side), so "only those meet whose pasts agree" is no law
+  beside the round but what is left for all who do not reach every copy; for what was not told, no, but there is no fact there to agree
+  on; 97 of 100 is no clash, since surer than 0.95 is not sure and three may err in up to 14 of 100 if each errs alone [checked here: three
+  each right with chance p, alone, disagree at most 3p(1 − p), 0.1425 at p = 0.95]; the other half of 406, that as many go on as there
+  were, comes from the round keeping sizes, not from telling, so for the net 406 is no extra premise, while in the bare register it stays
+  one; open: which of the sides I am on. Ellis's test, "with charges surer than 0.99 it must go to 100": [by the same count, at 0.99 up to
+  3 of 100 may still disagree (0.0297) and at 0.999 up to 3 of 1,000, so the test is at least 97 of 100 at 0.99.]
 - *Finster on Pusey's cell and the least world (cell28.py, not pushed): "THERE IS ONE, AND IT IS EXACT."* The cell of 546 as the 63 real
   words on eight points has 28 words of square −1, what links make, among which nothing has three sides, so no record can be read in it,
   and 35 of square +1; turning the charge by one of the 28 as a writer c, made′(v) = made(v) + other(c, v), gives 36 made and 27 not, with
