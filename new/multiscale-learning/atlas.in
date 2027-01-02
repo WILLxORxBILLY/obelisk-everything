@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk · Scale and transport atlas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f4;color:#142b42;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1160px;margin:auto;padding:4vw 3vw}header{padding:0 1rem 1rem}
+h1,h2,h3,p{margin:.35em 0 .65em}h1{font-size:clamp(30px,4.7vw,57px);line-height:1.04;letter-spacing:-.045em}h2{font-size:24px;line-height:1.15}
+small,.tag{letter-spacing:.1em;font-weight:700;color:#00736e;font-size:12px;text-transform:uppercase}
+section{background:white;border-radius:16px;padding:clamp(16px,2.4vw,32px);margin:9px 0;min-width:0;border:1px solid #d6e1e4}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}button,select{border-radius:7px;background:white;border:1px solid #adbfcb;color:#142b42;font:inherit;padding:7px 11px;cursor:pointer}
+button:hover,button:focus-visible,select:focus-visible{background:#dbf5ef}button.primary{background:#066c67;color:white;border-color:#066c67}button:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:.6rem 0}output,code,.stat{font:600 16px/1.55 ui-monospace,monospace;color:#08625f}
+.call{background:#edf5f5;padding:12px 15px;border-radius:9px;margin:12px 0}svg{display:block;width:100%;height:auto}text{font:14px system-ui,sans-serif;fill:#142b42}
+fieldset{border:1px solid #b6c9cd;border-radius:8px;flex:1;min-width:0}legend{font-weight:700}fieldset button{min-width:44px;font-size:21px;font-weight:650}
+input[type=range]{accent-color:#00736e;width:100%;margin:.7em 0}
+.note{font-size:.89rem;color:#4b6578}#log{overflow-wrap:anywhere;max-height:11em;overflow:auto}table{border-collapse:collapse;width:100%;font-size:.92rem}th,td{text-align:left;padding:5px;border-bottom:1px solid #dae4e6;font-variant-numeric:tabular-nums}
+@media(max-width:780px){.grid{grid-template-columns:1fr;gap:0}.banks{display:grid;grid-template-columns:1fr}main{padding:14px}section{padding:16px}header{padding:4px}h2{font-size:21px}}
+</style>
+<main><header><div class="tag">Obelisk &nbsp; / &nbsp; Research atlas &nbsp; · &nbsp; 01</div><h1>What must survive a merge?</h1>
+<p>Six active triples share one answer. Change who can act together, then check which histories the answer can still distinguish.</p></header>
+<section><div class="grid"><div><small>01 &nbsp; / &nbsp; Native comparisons</small><h2>Prepare and turn</h2>
+<p>Click a tile to cycle the missing edge. <b>0</b> has all edges. A, B and D lack c, h and t respectively. Each turn exchanges its letter with 0.</p>
+<div class="row banks" id="banks"></div>
+<div class="row"><label>Target <select id="group"><option value="0">Left</option><option value="1">Right</option><option value="2">Both</option></select></label>
+<button data-turn="1">A</button><button data-turn="2">B</button><button data-turn="3" class="primary">D</button></div>
+<div class="row"><button id="undo">Undo</button><button id="collision">Split witness</button><button id="zero">Clear</button></div>
+<div class="row"><button id="next" class="primary">Step through D A D D A D</button></div>
+<div id="log" class="note" role="status"></div></div>
+<div><small>02 &nbsp; / &nbsp; Information loss</small><h2>Read the same state at two scales</h2>
+<div id="codes" class="call" aria-live="polite"></div>
+<p>Compare <b>A00 | A00</b> with <b>000 | 000</b>. Both have the same merged code. D on the left separates them. D on both keeps their replies equal.</p>
+<table><thead><tr><th>Groups</th><th>Now</th><th>Depth 1</th><th>All words</th></tr></thead><tbody id="depth"></tbody></table>
+<p class="note">Counts from exhaustive refinement of 4,096 states. The 127 comes from the unattainable all-zero pair sums with odd global parity.</p>
+<label for="bits">Retain extra bits for two groups</label><input id="bits" type="range" min="0" max="4" value="2">
+<output id="loss"></output><p class="note">Uniform fine codes and character probes. The shared reply is already kept.</p></div></div></section>
+<div class="grid"><section><small>03 &nbsp; / &nbsp; Analytic chart</small><h2>Two perpendicular arms</h2>
+<svg id="cone" viewBox="0 0 420 265" role="img" aria-label="Meridian of the cone with two equal setpoint arms and swapped partner"></svg>
+<label for="scale">Dilation about the apex</label><input id="scale" type="range" min="25" max="100" value="100">
+<output id="units"></output><p class="note">Starting at r = .52, h = .62. A similar sector transports the apex parameter, port and clock together. Spatial angle and phase have separate meanings.</p></section>
+<section><small>04 &nbsp; / &nbsp; Response</small><h2>Follow a rotating paired frame</h2>
+<svg id="chart" viewBox="0 0 420 265" role="img" aria-label="Moving-frame error and its bound"></svg>
+<label>Connection <select id="connection"><option value="0">Omitted</option><option value="0.5">Half</option><option value="1">Full</option></select></label>
+<input id="time" aria-label="Time index" type="range" min="0" max="60" value="45">
+<output id="error"></output><p class="note">Solid curve gives amplitude error. Dashed line gives the integrated residual. The effect uses one fixed interior component.</p></section></div>
+<section><small>05 &nbsp; / &nbsp; Stored relationship</small><h2>Write, return and probe</h2>
+<div class="grid"><div><p>The live shared reply controls the first write. Change the other relationship with the context bit. The read pair stays dark during the write.</p>
+<div class="row"><label>Context <select id="context"><option>0</option><option>1</option></select></label><label>Pulse <select id="control"><option>Coupled</option><option>No coupling</option><option>Reset</option></select></label></div>
+<div id="signal" class="call" role="status"></div>
+<p class="note">Signal is a calibrated drift difference, not a sampled observation. These split pulses require added controls. The archived free evolution has a different gap.</p></div>
+<div><table><thead><tr><th>Stage</th><th>L2</th><th>L3</th><th>Dynamism</th></tr></thead><tbody id="lens"></tbody></table>
+<p id="costs" class="note"></p><p class="note">The return erases the expressed field. L3 has no value at rest. Three real memory coordinates survive unless reset. L3 uses a numerical Galerkin gap.</p></div></div></section>
+<footer class="note">Offline atlas · No network or data fitting. See THEOREM.md for the allowed operations and SOURCE.md for provenance.</footer></main>
+<script>
+const data=/*DATA*/;
+const $=id=>document.getElementById(id), labels="0ABD",fmt=x=>x==null?'—':x.toFixed(4),sx=v=>v.reduce((a,b)=>a^b,0);
+let bank=[1,0,0,1,0,0],historyLog=[],step=0;
+function reset(v){bank=v;historyLog=[];step=0;paint()}
+function turn(a,cycle=false){
+ const group=+$('group').value;
+ historyLog.push([bank,group,a]);
+ bank=bank.map((x,i)=>group!==2&&Math.floor(i/3)!==group?x:x===0?a:x===a?0:x);
+ step=cycle?(step+1)%6:0; paint()
+}
+function paint(){
+ let p=sx(bank.map(i=>+(i===3))),l=sx(bank.slice(0,3)),r=sx(bank.slice(3)),pair=x=>''+(x&1)+(x>>1);
+ $('banks').innerHTML=['Left','Right'].map((n,j)=>'<fieldset><legend>'+n+'</legend><div class="row">'+bank.slice(j*3,j*3+3).map((x,i)=>'<button aria-label="Change tile '+(j*3+i+1)+' from '+labels[x]+'" data-pos="'+(j*3+i)+'">'+labels[x]+'</button>').join('')+'</div></fieldset>').join('');
+ $('banks').querySelectorAll('button').forEach(b=>b.onclick=()=>{const a=bank.slice();a[b.dataset.pos]=(a[b.dataset.pos]+1)%4;reset(a);$('banks').querySelectorAll('button')[+b.dataset.pos].focus()});
+ $('undo').disabled=!historyLog.length;
+ $('next').textContent='Next '+('DADDAD'[step])+'  ·  '+(step+1)+'/6   (D A D D A D)';
+ $('log').textContent='Trace   '+(historyLog.map(([,j,a])=>['L','R','LR'][j]+'·'+labels[a]).join('   ')||'empty')+'   |   reply '+p;
+ $('codes').innerHTML='<div class="stat">p = '+p+'<br>Split &nbsp; '+pair(l)+' | '+pair(r)+' &nbsp; 5 bits<br>Merged &nbsp;'+pair(l^r)+' &nbsp; 3 bits</div>';
+ const u=+$('context').value,mode=$('control').selectedIndex,s=data.geometry.sectors[2*p+u];
+ $('signal').innerHTML='p = '+p+' &nbsp; u = '+u+'<br><b>Cross-velocity &nbsp; '+fmt(mode?0:s.signal)+'</b><br>z = ['+s.z.map((v,i)=>fmt(mode===2||mode===1&&i===0?0:v)).join(', ')+']';
+ $('lens').innerHTML=['write','quiet','probe'].map(k=>'<tr><th>'+k+'</th>'+s[k].map(x=>'<td>'+fmt(x)+'</td>').join('')+'</tr>').join('');
+ $('costs').textContent='Write norm '+fmt(s.write_norm)+'  ·  probe norm '+fmt(s.probe_norm)+'  ·  total impulse '+fmt(mode===2?2*(s.write_norm+s.probe_norm):s.total_impulse)+(mode===2?' excluding separate reset':' including reversal');
+}
+$('depth').innerHTML=data.finite.refinement.slice(0,4).map(r=>'<tr><td>'+r.groups.join('+')+'</td>'+r.depths.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('');
+document.querySelectorAll('[data-turn]').forEach(b=>b.onclick=()=>turn(+b.dataset.turn));
+$('undo').onclick=()=>{bank=historyLog.pop()[0];step=0;paint()};
+$('next').onclick=()=>turn([3,1,3,3,1,3][step],true);
+$('group').onchange=()=>{step=0;paint()};$('context').onchange=$('control').onchange=paint;
+$('zero').onclick=()=>reset(Array(6).fill(0));$('collision').onclick=()=>{$('group').value='0';reset([1,0,0,1,0,0])};
+function diagram(){
+ const s=$('scale').value/100,x=62+210*.52*s,y=22+210*.38*s;
+ $('cone').innerHTML='<path d="M62 22V232H272Z" fill="#ecf6f4" stroke="#7895ac"/><path d="M62 22v'+210*s+'h'+210*s+'Z" fill="#c6e5de" stroke="#00736e" stroke-width="2"/><path d="M'+y+' '+(x-40)+'L'+x+' '+y+'" stroke="none"/><text x="24" y="18">A</text><text x="79" y="216">Interior</text><text x="270" y="74">Exterior</text><path d="M'+(y+40)+' '+y+'H'+x+'V'+(x-40)+'" stroke="#bd4626" fill="none" stroke-width="3"/><path d="M'+(y+40)+' '+(x-40)+'L'+x+' '+y+'" stroke="#355daf" stroke-dasharray="4 3"/><circle cx="'+x+'" cy="'+y+'" r="4" fill="#bd4626"/><circle cx="'+(y+40)+'" cy="'+(x-40)+'" r="4" fill="#355daf"/><text x="'+(x+8)+'" y="'+(y-5)+'">P</text><text x="'+(y+1)+'" y="'+(x-22)+'">Φ(P)</text><text x="275" y="233">radius</text><text x="21" y="134" transform="rotate(-90 21 134)">depth</text>';
+ $('units').textContent='s '+s.toFixed(2)+'  ·  arm '+fmt(.14*s)+'  ·  α '+fmt(-2/s)+'  ·  clock ×'+fmt(s*s);
+ const rows=data.geometry.frames.filter(r=>r[0]===+$('connection').value),i=+$('time').value,v=rows[i],X=t=>44+114*t,Y=e=>220-105*e;
+ const path=j=>rows.map(r=>X(r[1])+','+Y(r[j])).join(' ');
+ $('chart').innerHTML='<path d="M44 25V220H386" stroke="#7895ac" fill="none"/><text x="15" y="224">0</text><text x="15" y="118">1</text><text x="39" y="242">0</text><text x="335" y="242">time 3</text><polyline points="'+path(4)+'" stroke="#bd4626" stroke-width="2" stroke-dasharray="5 4" fill="none"/><polyline points="'+path(2)+'" stroke="#00736e" stroke-width="3" fill="none"/><circle cx="'+X(v[1])+'" cy="'+Y(v[2])+'" r="5" fill="#142b42"/><text x="59" y="26">t = '+v[1].toFixed(2)+'</text>';
+ $('error').textContent='Error '+fmt(v[2])+' ≤ '+fmt(v[4])+'  ·  effect '+fmt(v[3]);
+ $('loss').textContent=$('bits').value+' bits  ·  MSE '+fmt(data.audit.sign_MSE[+$('bits').value])
+}
+for(const k of ['scale','time','bits','connection']) $(k).oninput=diagram;
+paint();diagram();
+</script></html>

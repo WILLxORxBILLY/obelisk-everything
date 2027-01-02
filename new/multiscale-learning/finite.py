@@ -135,6 +135,15 @@ def native():
             for k,a in steps:
                 pred = reduced(pred,[range(3),range(3,6)],k,a)
             assert joint(w,steps)==pred[0]
+    # A destructive read is excluded. Each read below is an independent expression.
+    word = 'BAD0A0'
+    p = joint(word,[])
+    for k in (0,1):
+        steps = [(k,a) for a in 'DADDAD']
+        bit_x = joint(word,steps[:3])^p
+        bit_y = joint(word,steps[:1])^p^bit_x^1
+        assert joint(word,steps)==p
+        assert bit_x+2*bit_y == parity(labels.index(i) for i in word[3*k:3*k+3])
     lines.append('read unit = [1]')
     for i,(name,val) in enumerate(claims):
         lines += [f'read r{i} = [{name}]',f'prove force(unit,1,r{i},{val})']
