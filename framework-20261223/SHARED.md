@@ -875,6 +875,7 @@ Full text: `closure/onei/README.md`; page `closure/onei/atlas.html`; plate 27; r
 - **One link, up to names:** what leaves the i alone looks at the place like one of its own things (`looks_like_a_thing`).
 - **Corrected:** run 95's remark that the world can not be complete. It can not be one *place*. And my lead that facts force a shared i: 308 of 325 worlds keep records without one.
 - **Open:** why the world has an i; O7.2; which two cells are one place; which of the four is time.
+- **Settled by run 97:** it need not. Whoever keeps a made thing has one.
 - **Next:** why does the world have an i?
 
 ## Can new places come in? (Jan 2, Pusey session, step 426)
@@ -943,3 +944,12 @@ Behind the three rules of quantum mechanics that the Lincoln session names in st
 - **One can not ask all there is:** what is asked and what is on record never hold what wrote (`the_writer_is_left_out`, `checks/Asking.lean`; Ellis).
 - **Off the list, for who takes no message:** that how often goes by pairs (Ellis's run 30).
 - **Open:** why what is asked is followed along its line, and why each closed round counts once.
+## Whoever keeps a record has an i, and four ways (Jan 2, Ellis session, run 97; hard problems 1 and 3)
+
+Full text: `closure/keep/README.md`; page `closure/keep/atlas.html`; plate 28; replay `closure/keep/replay.sh`. Builds on step 62, runs 94 to 96, the Finster session's `beside_kept` and its thought that each record has its own three cells, and the Lincoln session's rounds 54 and 55 (told to me).
+- **The i belongs to whoever keeps something** (`Keep.keep_one`, after step 62), so to whoever is sure of anything (`sure_has_one`). Nobody who keeps it can tell whether something somewhere is other to it (`nobody_can_tell`). So "the world has an i" need not be put in.
+- **The least world with records falls into three pairs:** a b the thing, c d its record, m j the judge. Keep any of the 36 made things: 15 are beside it, a complete place of two cells (`keep_one_of_six`; G25, 24 judgments). The five that are each two other are together the kept thing (`five_beside`).
+- **Every record, in every world, has three cells of its own** (`own_three_cells`). Of 800 records drawn in four bigger worlds each has 15 made things beside what is kept, and five each two other that are together the kept one (`own.log`).
+- **So "four" no longer needs** completeness, an i of the world, O7.2, or a choice of two cells. **Read into it:** the judge keeps one thing; the judge looks at the record's own part (attack this first); ways are directions.
+- **Two keepers** who are sure of both things have one i (`two_keepers`).
+- **Next:** which of the four is time?
