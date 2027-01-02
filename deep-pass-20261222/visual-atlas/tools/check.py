@@ -865,6 +865,7 @@ def algebra_checks():
     same('half twist: one lap of six contacts, by the matrices', [b['lap'] for b in X['band']['bands']], lap)
     chart_checks(X['charts'], log, g, mul, one, minus, red, plus)
     lap_checks(X['lap'])
+    apart_checks(X['apart'], log, g, mul, one, minus)
     k = X['ring']['check']
     ok('ring: the start condition holds on all 680 starts and no even ring has opposite orders (R35-31)', k == dict(starts=680, fit=336, failures=0, even_rings_with_opposite_orders=0) and k['starts'] == sum(2 ** n for n in (3, 5, 7, 9)), k)
     nodes = {n['id'] for n in read_js('claims.js')['nodes']}
@@ -879,7 +880,7 @@ def algebra_checks():
     spec = {i: hashlib.sha256(json.dumps(x['groups'], sort_keys=True).encode()).hexdigest() for i, x in X.items()}
     M = {r['id']: r for r in jload(os.path.join(ATLAS, 'models', 'index.json'))}
     ok('the CAD files were made from the present geometry', {i: r['spec'] for i, r in M.items()} == spec)
-    pieces = dict(cover=1 + 14, cross=17 + 2 * 9, turns=8, band=2 + 2, ring=1, charts=153 + 4, lap=1 + 1 + 4 + 1)     # the lap: the free chart, the tetrahedron with the ring, four beads in the faces, the middle with its coin
+    pieces = dict(cover=1 + 14, cross=17 + 2 * 9, turns=8, band=2 + 2, ring=1, charts=153 + 4, lap=1 + 1 + 4 + 1, apart=1 + 24)     # the lap: the free chart, the tetrahedron with the ring, four beads in the faces, the middle with its coin. apart: the cube in the cube, and 24 coins
     for i, x in X.items():
         n, r = sum(len(q['data']) for q in x['groups']), M[i]
         b = open(os.path.join(ATLAS, 'models', i + '.glb'), 'rb').read()
@@ -892,11 +893,12 @@ def algebra_checks():
         ok('%s: exact solids valid, mesh closed, in the expected number of pieces' % i, r['step']['valid'] and r['stl']['closed'] and r['stl']['pieces'] == pieces[i] and tri == r['stl']['triangles'] and os.path.getsize(st) == 84 + 50 * tri and r['mesh_vs_exact'] < .07, '%d pieces, %d triangles, volume within %.1f%% of exact' % (r['stl']['pieces'], tri, 100 * r['mesh_vs_exact']))
     ren = jload(os.path.join(ATLAS, 'stills', 'renders.json'))
     ok('the path-traced pictures show the present geometry', set(ren) == {'algebra-light', 'algebra-dark'} and all(v == spec for v in ren.values()))
-    t = read(os.path.join(ATLAS, 'plates', 'algebra.svg'))
+    t = read(os.path.join(ATLAS, 'plates', 'algebra.svg')) + read(os.path.join(ATLAS, 'plates', 'algebra-2.svg'))
     m = re.search(r'data-squares="(\d+)" data-white="(\d+)"', t)
     same('algebra.svg: the flat map of the charts in which every two contacts share a mark, all and white', [int(v) for v in m.groups()], [X['charts']['steps'][3], X['charts']['steps'][4]])
     same('algebra.svg: the five ways to hold the two acts of the real lap, and the fifteen operators', [[int(v) for v in re.findall(r'data-hold="(\d+)"', t)], int(re.search(r'data-grid="(\d+)"', t).group(1))], [[h['m'] for h in X['lap']['held']], len(X['lap']['points'])])
-    same('algebra.svg: parts drawn of each object', {m.group(1): int(m.group(2)) for m in re.finditer(r'data-object="(\w+)" data-parts="(\d+)"', t)}, {i: sum(len(q['data']) for q in x['groups']) for i, x in X.items()})
+    same('algebra-2.svg: the squares between an order and its reverse', int(re.search(r'data-steps="(\d+)"', t).group(1)), 3)
+    same('algebra.svg and algebra-2.svg: parts drawn of each object', {m.group(1): int(m.group(2)) for m in re.finditer(r'data-object="(\w+)" data-parts="(\d+)"', t)}, {i: sum(len(q['data']) for q in x['groups']) for i, x in X.items()})
 
 
 def sign_chart(i):
@@ -956,6 +958,34 @@ def chart_checks(c, log, g, mul, one, minus, red, plus):
         good += len(el) == size[x][0] and (json.dumps((0, minus(one))) in el) == hidden[i]
         tried.append(len(el))
     same('sign charts: one whole group of each size again with matrices, and whether it holds -1', good, len(size))
+
+
+def apart_checks(E, log, g, mul, one, minus):
+    """contacts that share no mark, again with other means: signs counted from the order alone, two contacts as integer matrices, and the spectrum behind the least number of crossings"""
+    U = [[[a + b for a, b in zip(r, t)] for r, t in zip(g[0], g[1])], [[a - b for a, b in zip(r, t)] for r, t in zip(g[2], g[3])]]             # contacts 12 and 34 on four marks, times the root of 2
+    ok('no shared mark: two such contacts square to one and anticommute, as integer matrices', all(mul(u, u) == [[2 * v for v in r] for r in one] for u in U) and mul(U[0], U[1]) == minus(mul(U[1], U[0])))
+    turn = lambda w: sum(a > b for a, b in itertools.combinations(w, 2)) % 2                                                                  # the parity of an order
+    def sign(s, i):                                                                                                                          # the set s in rising order, then contact i
+        return -1 if turn([j for j in range(4) if s >> j & 1] + [i]) else 1
+    seen = {}
+    for k in range(1, 5):
+        Q = E['squares'][k - 1]
+        ring = {(q['ring'][0], *q['pair']) for q in Q}
+        good = all(q['ring'] == [s, s | 1 << i - 1, s | 1 << i - 1 | 1 << j - 1, s | 1 << j - 1] and q['sign'] == sign(s, i - 1) * sign(s | 1 << i - 1, j - 1) * sign(s, j - 1) * sign(s | 1 << j - 1, i - 1) == -1 for q in Q for s, (i, j) in [(q['ring'][0], q['pair'])])
+        seen[k] = (len(Q), len(ring), good)
+    same('no shared mark: squares of the cube for 1 to 4 contacts, each once, each at -1', seen, {k: (k * (k - 1) * 2 ** k // 8,) * 2 + (True,) for k in range(1, 5)})
+    least = []
+    for k in range(1, 5):
+        M = [[sign(min(a, b), (a ^ b).bit_length() - 1) if bin(a ^ b).count('1') == 1 else 0 for b in range(1 << k)] for a in range(1 << k)]
+        assert mul(M, M) == [[k * (a == b) for b in range(1 << k)] for a in range(1 << k)]                                                   # the signed steps, squared, are k times one. So no choice beats k - root of k
+        x = [-1 if v in E['turned'][k - 1] else 1 for v in range(1 << k)]
+        cross = sum(M[a][b] * x[a] * x[b] < 0 for a in range(1 << k) for b in range(a))
+        floor = math.ceil(2 ** (k - 2) * (k - math.sqrt(k)) - 1e-9)
+        least.append((cross, floor, E['least'][k - 1], E['bound'][k - 1]))
+    same('no shared mark: fewest crossings. The bars of the page reach them, and the spectrum allows no fewer', least, [(0, 0, 0, 0), (1, 1, 1, 1), (3, 3, 3, 3), (8, 8, 8, 8)])
+    ok('no shared mark: 24 and 60 for five and six contacts, from the squares', E['bound'][4:] == [24, 60] and all(b >= 2 ** (k - 2) * (k - math.sqrt(k)) for k, b in enumerate(E['bound'], 1)), E['bound'])
+    same('no shared mark: signed and literal acts, and the least size of matrices', [E['size'], E['dim']], [[[2 ** (k + 1), 2 ** k] for k in range(1, 7)], [1, 2, 2, 4, 4, 8]])
+    ok('no shared mark: the log of the deep pass has the same law', re.search(r'graded concurrency law for k disjoint pairs:\s+u\^x u\^y = \(-1\)\^\(sum_\{i>j\} x_i y_j\) u\^\(x\+y\).*failures 0', log))
 
 
 def lap_checks(L):
@@ -1053,6 +1083,7 @@ def page_checks(dag):
     same('home: obligations shown', c['obligations'], len(dag['obligations']))
     same('home: records counted', c['records'], sum(len(jsonl(p)) for _, p in readers()))
     same('home: every view card has both of its pictures', c['images'], 2 * c['views'])
+    same('home: a link to every print sheet, and to nothing else', sorted(c['sheets']), sorted('plates/' + f for f in os.listdir(os.path.join(ATLAS, 'plates')) if f.endswith(('.pdf', '.svg'))))
     for v, p in P.items():
         for h in p.get('hues', []):
             ok('%s, %s: every coloured pixel has the hue of a role (%s)' % (p['page'], h['theme'], h['state'].replace('atlasView.', '').replace(',true', '')), h['bad'] <= max(40, next((x for x in jload(os.path.join(HERE, 'views.json')) if x['page'] == p['page']), {}).get('edges', .004) * h['colour']), '%d coloured pixels, %d of another hue %s' % (h['colour'], h['bad'], h['odd'][:2] if h['bad'] else ''))
@@ -1785,6 +1816,12 @@ def algebra_page(p):
     ok('algebra: the real lap, in the pane each meaning is seen where its act puts it, and the cone stands above the mark', v['pane'] < 1e-3 and v['cone'] < 1e-3 and v['tried'] == 60, '%.1e, %.1e' % (v['pane'], v['cone']))
     same('algebra: the real lap, each bead shows its eight rods', v['rods'], [8] * 15)
     same('algebra: the real lap, the grid of operators', v['grid'], [[p['v'], p['op']] for a in 'IXYZ' for b in 'IXYZ' for p in L['points'] if p['op'] == a + b])
+    A, v = X['apart'], q['apart']
+    turned = lambda w: sum(a > b for a, b in itertools.combinations(w, 2))
+    same('algebra: no shared mark, for every order of up to four contacts the sign, the squares between, and where both lines end', v['orders'], [[k, list(w), -1 if turned(w) % 2 else 1, turned(w) % 2, [(1 << k) - 1, 1], [(1 << k) - 1, -1 if turned(w) % 2 else 1]] for k in range(1, 5) for w in itertools.permutations(range(k))])
+    same('algebra: no shared mark, parts in 3D for 1 to 4 contacts: corners, steps, squares', v['parts'], [[2 ** k - 1, k * 2 ** (k - 1), k * (k - 1) * 2 ** k // 8] for k in range(1, 5)])
+    same('algebra: no shared mark, both copies: bars, beads, tracks, fewest crossings, squares with an odd number of them', v['copies'], [[2 ** k, 2 ** (k + 1), k * 2 ** k, A['least'][k - 1], k * (k - 1) * 2 ** k // 8] for k in range(1, 5)])
+    ok('algebra: no shared mark, bars turned at random never leave a square with an even number of crossings, and never fewer crossings than the least', v['gauge'][0] and v['gauge'][1] >= 8, v['gauge'])
     v = q['cover']
     ok('algebra: every word of up to five contacts against the shortest word to the same act: sign, number of faces between, and the sentence all agree', v['pairs'] == 364 and v['opposite'] > 50 and not (v['faces'] or v['paint'] or v['bad']), '%d pairs, %d with opposite signs' % (v['pairs'], v['opposite']))
     ok('algebra: bars turned at random never leave a face with an even number of crossings, and never fewer than seven crossings', v['gauge']['odd'] == [14] and v['gauge']['least'] >= 7 and v['after'] == 7, v['gauge'])

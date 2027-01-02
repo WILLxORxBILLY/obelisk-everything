@@ -507,7 +507,8 @@
    "atlasView.select('band',true)",
    "atlasView.select('ring',true)",
    "atlasView.select('charts',true)",
-   "atlasView.select('lap',true)"
+   "atlasView.select('lap',true)",
+   "atlasView.select('apart',true)"
   ],
   "hover": "(()=>{const V=atlasView,s=V.stage,c=V.made.cover.test,b=s.canvas.getBoundingClientRect();c.set([],[]);s.settle();const K=Kit.THREE,pt=(v)=>{const p=s.project(v);return {x:b.left+p[0],y:b.top+p[1]}};return [0,ATLAS.algebra.exhibits.cover.next[0][0]].filter(x=>c.at(x).length()>36).map(x=>({...pt(c.at(x)),want:x?'Shortest word: 12':'The unit, +1'}))})()",
   "keys": [
@@ -531,6 +532,10 @@
    {
     "name": "algebra",
     "page": "plate.html?p=algebra"
+   },
+   {
+    "name": "algebra-2",
+    "page": "plate.html?p=algebra-2"
    }
   ]
  }

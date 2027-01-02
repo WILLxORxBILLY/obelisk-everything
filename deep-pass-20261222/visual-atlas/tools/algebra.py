@@ -19,7 +19,8 @@ One grammar for every exhibit (tools/encodings.json, view 'algebra'):
   band    two contacts that share a mark: the strip of twin acts closes with half a twist, or without one
   ring    residents round a ring and the thing they hit
   charts  all 15,625 ways to put signed contacts on four marks, each at its own place, and the 153 that hide no sign
-  lap     the lap 7, 39, 103, 71 that the handoff names, among the fifteen sums of four parents, and what one lap leaves"""
+  lap     the lap 7, 39, 103, 71 that the handoff names, among the fifteen sums of four parents, and what one lap leaves
+  apart   contacts that share no mark: a cube of sets of contacts, each square of it costs -1"""
 import functools, itertools, math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
@@ -790,8 +791,97 @@ def lap():
                 points=[dict(v=g, at=[round(x, 3) for x in at[g]], sum=made[g], op=op[g][0], other=[y for y in at if other8(g, y)]) for g in at])
 
 
+# ------------------------------------------------------------------------------------------------ 8. contacts that share no mark
+def apart():
+    """k contacts, no two with a common mark: each signed act is a set of contacts, so the signed acts are the corners of a cube. Every square of it costs -1"""
+    def times(A, B):                                                       # the algebra of eight marks that square to one and anticommute: {set of marks as bits: whole number}
+        out = {}
+        for a, x in A.items():
+            for b, y in B.items():
+                s = sum(bin(a >> i + 1).count('1') for i in range(8) if b >> i & 1) % 2
+                out[a ^ b] = out.get(a ^ b, 0) + (-x * y if s else x * y)
+        return {m: v for m, v in out.items() if v}
+    turn = lambda A: {m: -v for m, v in A.items()}
+    K = 4
+    for signs in itertools.product((1, -1), repeat=K):                     # contact i exchanges the marks 2i and 2i + 1, times the root of 2
+        U = [{1 << 2 * i: 1, 2 << 2 * i: s} for i, s in enumerate(signs)]
+        assert all(times(u, u) == {0: 2} for u in U) and all(times(u, v) == turn(times(v, u)) for u, v in itertools.combinations(U, 2))
+    word = {0: {0: 1}}
+    for s in range(1, 1 << K):                                             # the contacts of a set in rising order
+        i = s.bit_length() - 1
+        word[s] = times(word[s ^ 1 << i], U[i])
+    sign = lambda s, i: -1 if bin(s >> i + 1).count('1') % 2 else 1        # the sign of: first the set s, then contact i, against the rising order
+    for s in range(1 << K):
+        for i in range(K):
+            got = times(word[s], U[i])
+            w = word[s ^ 1 << i]
+            k = 2 if s >> i & 1 else 1
+            assert got == {m: sign(s, i) * k * v for m, v in w.items()}
+    for x in range(1 << K):                                                # the law of the source: u^x u^y = (-1)^(sum over i > j of x_i y_j) u^(x + y)
+        for y in range(1 << K):
+            e = sum((x >> i & 1) * (y >> j & 1) for i in range(K) for j in range(i)) % 2
+            a, b = times(word[x], word[y]), word[x ^ y]
+            r = {v // b[m] for m, v in a.items()}
+            assert set(a) == set(b) and len(r) == 1 and (min(r) < 0) == (e == 1)
+    # how many bars must cross. A bar holds the two literal acts of a signed act. Turn bars so that as few steps as possible lead from the outer bead to an inner one
+    least, turned = [], []
+    for k in range(1, K + 1):
+        even, odd = [[s for s in range(1 << k) if bin(s).count('1') % 2 == p] for p in (0, 1)]
+        best = None
+        for c in itertools.product((1, -1), repeat=len(even) - 1):         # the even corners are free, each odd corner then takes the better side
+            x = dict(zip(even, (1,) + c))
+            pull = {t: sum(x[t ^ 1 << i] * sign(t & t ^ 1 << i, i) for i in range(k)) for t in odd}
+            v = sum(map(abs, pull.values()))
+            if best is None or v > best[0]:
+                best = (v, sorted([s for s in even if x[s] < 0] + [t for t in odd if pull[t] < 0]))
+        least.append((k * 2 ** (k - 1) - best[0]) // 2)
+        turned.append(best[1])
+    bound = []                                                             # the same numbers from the squares alone: the pulls have the parity of k, and their squares add up to k 2^(k-1)
+    for k in range(1, 7):
+        n, tot = 2 ** (k - 1), k * 2 ** (k - 1)
+        reach = {0: 0}
+        for _ in range(n):
+            new = {}
+            for q, v in reach.items():
+                for p in range(k % 2, k + 1, 2):
+                    if q + p * p <= tot and new.get(q + p * p, -1) < v + p:
+                        new[q + p * p] = v + p
+            reach = new
+        bound.append((tot - reach[tot]) // 2)
+    assert least == bound[:4] == [0, 1, 3, 8] and bound == [0, 1, 3, 8, 24, 60]
+    # the drawing: three contacts are the three directions of space, the fourth leads from the outer cube to the inner one
+    S = Spec('apart', 'Four contacts that share no mark: every square of the cube carries -1')
+    R1, IN = 44.0, .44
+    place = lambda s, k: [round((R1 if not (k > 3 and s >> 3 & 1) else R1 * IN) * ((1 if s >> i & 1 else -1) if i < k else 0), 3) for i in (0, 1, 2)]
+    at = [[place(s, k) for s in range(1 << k)] for k in range(1, K + 1)]
+    squares = []
+    for k in range(1, K + 1):
+        l = []
+        for i, j in itertools.combinations(range(k), 2):
+            for s in range(1 << k):
+                if not s >> i & 1 and not s >> j & 1:
+                    ring = [s, s | 1 << i, s | 1 << i | 1 << j, s | 1 << j]
+                    p = [at[k - 1][t] for t in ring]
+                    c = mul3(.25, add3(*p))
+                    n = cross3(add3(p[1], mul3(-1, p[0])), add3(p[3], mul3(-1, p[0])))
+                    cost = sign(s, i) * sign(s | 1 << i, j) * sign(s | 1 << j, i) * sign(s, j)
+                    assert cost == -1
+                    l.append(dict(ring=ring, pair=[i + 1, j + 1], c=[round(v, 3) for v in c], n=[round(v, 4) for v in unit3(n)], sign=cost))
+        squares.append(l)
+    for s in range(16):
+        S.ball('grey', 'a signed act: the set of contacts that were done', at[3][s], 2.9, [i + 1 for i in range(4) if s >> i & 1])
+    for s in range(16):
+        for i in range(4):
+            if not s >> i & 1:
+                S.rod('grey', 'one more contact', at[3][s], at[3][s | 1 << i], .8, i + 1)
+    for q in squares[3]:
+        S.coin('black', 'once round this square: -1', q['c'], q['n'], 6.0 if not any(t & 8 for t in q['ring']) else 3.0 if all(t & 8 for t in q['ring']) else 3.8, 1.2, -1)
+    S.frame(-56, 56, -56, 56, -58)
+    return dict(S.d, k=K, at=at, squares=squares, least=least, turned=turned, bound=bound, radius=[R1, IN], dim=[2 ** (k // 2) for k in range(1, 7)], size=[[2 ** (k + 1), 2 ** k] for k in range(1, 7)])
+
+
 def main():
-    o = dict(cover=cover(), cross=cross(), turns=turns(), band=band(), ring=ring(), charts=charts(), lap=lap())
+    o = dict(cover=cover(), cross=cross(), turns=turns(), band=band(), ring=ring(), charts=charts(), lap=lap(), apart=apart())
     notes = jload(os.path.join(HERE, 'algebra_notes.json'))['exhibits']
     recs = {r['id'] for _, f in readers() for r in jsonl(f)}
     lost = sorted({c for n in notes.values() for c in n['cites'] if c not in recs})
@@ -806,6 +896,7 @@ def main():
     print('ring: %s' % o['ring']['check'])
     c = o['charts']
     print('charts: %d in all, %d hide a sign, %d do not; steps %s; totals %s; %d classes; any number of marks %s' % (len(c['cells']), c['hidden'], c['steps'][-1], c['steps'], c['totals'], c['classes'], c['any']))
+    print('apart: fewest crossings %s, from the squares %s' % (o['apart']['least'], o['apart']['bound']))
     print('lap: %s' % [(h['u'], h['v'], h['sign'] or 'word %d' % h['word']) for h in o['lap']['held']])
     for k, x in o.items():
         print('  %-5s %4d parts, %s' % (k, sum(len(g['data']) for g in x['groups']), sorted({g['mat'] for g in x['groups']})))

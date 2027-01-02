@@ -1,6 +1,6 @@
 """Path-traced stills of the algebra models, from models/*.glb. Needs the bpy module (Blender 5.3) in an environment of its own.
 usage: python tools/render_cycles.py OUT_DIR NAME light|dark [samples] [width]      writes OUT_DIR/NAME-light.webp or NAME-dark.webp
-For the home page: OUT_DIR is stills, NAME is 'algebra' (all seven on one table), 56 samples, 1680 wide; about two minutes each on four cores.
+For the home page: OUT_DIR is stills, NAME is 'algebra' (all eight on one table), 56 samples, 1680 wide; about two minutes each on four cores.
 NAME can also be one exhibit. Every lamp, the sky and the backdrop are pure greys, so the only colour in a
 picture is the amber of supplied premises."""
 import math, os, sys
@@ -11,9 +11,9 @@ OUT, NAME, THEME = sys.argv[1:4]
 SAMPLES, WIDTH = int(sys.argv[4]) if len(sys.argv) > 4 else 64, int(sys.argv[5]) if len(sys.argv) > 5 else 1400
 DARK = THEME == 'dark'
 # direction the camera looks from (azimuth, elevation in degrees), lens in mm, aspect, tightness
-VIEW = {'cover': (16, 9, 70, 16 / 9, .98), 'cross': (22, 12, 70, 16 / 9, 1.0), 'turns': (22, 15, 70, 16 / 9, 1.0), 'band': (10, 30, 75, 21 / 9, 1.0), 'ring': (14, 38, 70, 16 / 9, 1.0), 'charts': (17, 11, 70, 16 / 9, 1.0), 'lap': (19, 17, 70, 16 / 9, 1.0), 'algebra': (4, 21, 95, 21 / 9, .93)}
+VIEW = {'cover': (16, 9, 70, 16 / 9, .98), 'cross': (22, 12, 70, 16 / 9, 1.0), 'turns': (22, 15, 70, 16 / 9, 1.0), 'band': (10, 30, 75, 21 / 9, 1.0), 'ring': (14, 38, 70, 16 / 9, 1.0), 'charts': (17, 11, 70, 16 / 9, 1.0), 'lap': (19, 17, 70, 16 / 9, 1.0), 'apart': (24, 15, 70, 16 / 9, 1.0), 'algebra': (4, 21, 95, 21 / 9, .93)}
 # where each model stands in the family portrait: x, y in millimetres, turn in degrees. The places carry no fact
-TABLE = {'cross': (-140, 56, -17), 'cover': (2, 66, -13), 'charts': (112, 86, 8), 'turns': (300, 76, -20), 'band': (-136, -90, 0), 'ring': (14, -92, 0), 'lap': (160, -100, 6)}
+TABLE = {'cross': (-140, 70, -17), 'cover': (4, 76, -13), 'charts': (120, 92, 8), 'apart': (262, 84, -26), 'turns': (392, 84, -20), 'lap': (-90, -118, 6), 'band': (128, -100, 0), 'ring': (300, -96, 0)}
 az, el, lens, aspect, tight = VIEW[NAME]
 bpy.ops.wm.read_factory_settings(use_empty=True)
 S = bpy.context.scene

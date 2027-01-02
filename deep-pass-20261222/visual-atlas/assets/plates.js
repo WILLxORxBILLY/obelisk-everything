@@ -42,6 +42,43 @@
     return { svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${f(W)} ${f(H)}" width="${mmw}mm" height="${f((mmw * H) / W)}mm" font-family="'Inter Atlas', Inter, system-ui, 'Segoe UI', sans-serif"><title>${esc(o.title)}</title><desc>${esc(o.sub)}</desc><rect width="100%" height="100%" fill="#fff"/>${plain(S.join('\n'))}</svg>`, mm: [mmw, f((mmw * H) / W)] };
   };
   const figure = (n) => { const d = A.gmFigures[n]((c) => (c === 'page' ? '#fff' : col(c))), mm = 183, h = f((mm * (d.h + 12)) / (d.w + 12)); return { svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -6 ${d.w + 12} ${f(d.h + 12)}" width="${mm}mm" height="${h}mm" font-family="'Inter Atlas', Inter, system-ui, 'Segoe UI', sans-serif"><title>Figure ${n} of GAUSSIAN.md</title><desc>${A.esc(d.label)}</desc><rect x="-6" y="-6" width="${d.w + 12}" height="${f(d.h + 12)}" fill="#fff"/>${d.svg}</svg>`, mm: [mm, h] }; };
+  function algebraSheet(no) {
+    const two = no === 2, X = D.algebra, W = 1720, H = two ? 2136 : 1310, pad = 44, S = [], cw = (W - 2 * pad) / 3, body = (t, x, y, w, n, size, c) => { const l = A.wrap(t, `400 ${size}px 'Inter Atlas'`, w, n); l.forEach((q, i) => S.push(T(x, y + i * (size + 3), q, size, { c: c || 'ink-2' }))); return y + l.length * (size + 3); };
+    const V = two ? { charts: [0, 0, 0.3, 0.19, 3.2, -8], lap: [0, 1, 0.1, 0.38, 2.66, -14], apart: [0, 2, 0.59, 0.24, 2.3, 4] } : { cover: [0, 0, 0.3, 0.16, 3.3, -22], cross: [1, 0, 0.36, 0.14, 1.8, -12], turns: [2, 0, 0.42, 0.2, 2.75, -14], band: [0, 1, 0.12, 0.5, 2.9, -40], ring: [1, 1, 0.16, 0.66, 3.6, -46] }, rowY = two ? [112, 712, 1288] : [112, 660], down = two ? [424, 378, 392] : [388, 330], title = `The algebra as solid objects, sheet ${no} of 2`;
+    const sub = `${two ? 'Three' : 'Five'} of eight objects, computed exactly and drawn in parallel projection from the same geometry as the CAD files. Grey: no sign is given. White: +1. Black: \u22121. Amber dashes: the premises under the object are supplied. Nothing here is derived from the primitives alone.`;
+    S.push(T(pad, 46, title, 30, { w: 660 }), ...A.wrap(sub, "400 15px 'Inter Atlas'", W - 2 * pad, 2).map((t, i) => T(pad, 70 + i * 19, t, 15, { c: 'ink-2' })));
+    const head = (x, y, t, say, n) => { S.push(T(x, y + 8, t, 16, { w: 640 })); body(say, x, y + 26, cw - 44, n || 3, 11.2); };
+    for (const [id, [cx, cy, yaw, pitch, scale, dy]] of Object.entries(V)) {
+      const x = pad + cx * cw, y = rowY[cy], n = X.notes[id], ty = y + down[cy], x1 = x + cw + 6, x2 = x + 2 * cw + 6;
+      if (id === 'cross') { S.push(A.crossMap(x + cw - 200, y + 96, 0.74, col)); body('The same sixteen, flat, so that none hides another. Number: the fewest contacts for a hidden sign. It occurs in the first row, the first column and on the diagonal only.', x + cw - 199, y + 250, 190, 6, 10.2); }
+      S.push(`<g transform="translate(${f(x + (id === 'cross' ? 132 : cw / 2 - 12))} ${f(y + 190 + dy)})">${A.objectDrawing(id, { yaw, pitch, scale }, col, A.objectLabels(id))}</g>`);
+      if (id === 'charts') {
+        head(x1, y, 'Why exactly 153', 'One square for each of the 729 charts in which every two contacts share a mark. White: it hides no sign. Half black: it hides one. All other 14,896 charts hide a sign too.'); S.push(A.chartsMap(x1, y + 60, 1.42, col));
+        const E = X.exhibits.charts, c3 = [60, 250, 400], line = (yy, l, o) => l.forEach((q, i) => S.push(T(x2 + c3[i], yy, q, 11.2, { a: 'end', c: 'ink-2', ...o })));
+        head(x2, y, 'Any number of marks', 'With n marks, 1 + 4\u00b7n(n\u22121)/2 + 32\u00b7n(n\u22121)(n\u22122)/6 charts hide no sign: the empty chart, one contact, or two or three contacts on three marks. It is a count after the rule of the source. By search it was checked for 2 to 7 marks.', 5);
+        line(y + 104, ['Marks', 'Sign charts', 'Hide no sign'], { w: 600, c: 'ink' }); E.any.forEach(([m, all, k], i) => line(y + 124 + 17 * i, [String(m), A.fmt(all), A.fmt(k)], m === 4 ? { w: 600, c: 'ink' } : {})); S.push(`<path d="M${f(x2 + 20)} ${f(y + 110)}h${f(c3[2] - 20)}" stroke="${col('ink-3')}" stroke-width="0.7"/>`);
+      }
+      if (id === 'lap') { head(x1, y, 'What holds the two acts', 'The four marks come home in every case. What one lap leaves is another thing. Small pictures: the parents of 32 on the left, of 64 on the right, and a line where two are other.'); S.push(A.lapCases(x1, y + 88, col, body)); head(x2, y, 'The fifteen as operators on two qubits', 'Row: the operator on the first qubit. Column: on the second. The lap is the block in the middle. The act 32 swaps X and Y on the first qubit, the act 64 on the second.'); S.push(A.lapGrid(x2, y + 92, col)); }
+      if (id === 'apart') {
+        const E = X.exhibits.apart, c3 = [52, 124, 200, 274, 340, 424, 506], row = (yy, l, o) => l.forEach((q, i) => S.push(T(x2 + c3[i], yy, q, 11.2, { a: 'end', c: 'ink-2', ...o })));
+        head(x1, y, 'From one order to its reverse', 'Three contacts, done in four orders. Each swap of two neighbours pushes the path across one square, and the sign changes. Backwards takes three swaps.'); S.push(A.apartSteps(x1 - 6, y + 74, cw - 20, col));
+        head(x2, y, 'One to six contacts', 'Two literal acts stand over each signed act, so the cube has two copies. Every square needs an odd number of steps that lead from one copy to the other. Crossing: the fewest such steps. Known for the fully frustrated cube of statistical physics: Derrida, Pomeau, Toulouse and Vannimenus, 1979. Matrices: the least size in which the contacts can be written, 2 to the power of half their number, rounded down.', 7);
+        row(y + 150, ['Contacts', 'Signed', 'Literal', 'Squares', 'Steps', 'Crossing', 'Matrices'], { w: 600, c: 'ink' }); S.push(`<path d="M${f(x2)} ${f(y + 156)}h${f(c3[6])}" stroke="${col('ink-3')}" stroke-width="0.7"/>`);
+        E.bound.forEach((b, i) => { const k = i + 1; row(y + 172 + 17 * i, [k, 2 ** k, 2 ** (k + 1), k * (k - 1) * 2 ** (k - 3), k * 2 ** (k - 1), b, 2 ** Math.floor(k / 2)].map(String)); });
+      }
+      S.push(T(x, ty, n.title, 16, { w: 640 }));
+      const e = body(n.lead, x, ty + 19, cw - 30, 9, 11.2);
+      S.push(A.glyph('supplied', 'none', x + 7, e + 7, 6.4, col));
+      body('Stands on: ' + n.conditions.map((c) => c[1]).join(' '), x + 21, e + 11, cw - 52, 6, 10.4);
+    }
+    /* the key: only the marks that stand on this sheet. live: marks that only the page has, because they belong to a choice */
+    const live = /other copy|Whole line|Cone above|Pane|Black frame|Thick track|beside a step/, only1 = /meeting|Half white|Hexagon|Hairline|Bar with a bead/, only2 = /[Bb]lock|real lap|operators|resident|cube of contacts/, R = D.encodings.views.algebra.filter((r) => !live.test(r.look) && !(two ? only1 : only2).test(r.look)), cols = two ? 4 : 2, kw = two ? (2 * cw) / 4 : cw / 2 + 4, kx = two ? pad : pad + 2 * cw, ky = two ? 1866 : rowY[1] - 6, per = Math.ceil(R.length / cols);
+    S.push(T(kx, ky + 12, 'What each mark stands for', 13, { w: 640 }));
+    for (let c = 0; c < cols; c++) { let yy = ky + 32; const x = kx + c * kw; for (const r of R.slice(c * per, (c + 1) * per)) { const q = A.wrap(r.look, "600 11.6px 'Inter Atlas'", kw - 18, 2); q.forEach((t, j) => S.push(T(x, yy + 14 * j, t, 11.6, { w: 600 }))); yy = body(r.fact, x, yy + 13.5 + 14 * (q.length - 1), kw - 18, 5, 10.4) + 8; } }
+    const src = D.meta.sources.find((q) => q.file.endsWith('dag.json')), mm = 594;
+    S.push(block(W - pad - 440, H - 216 - 44, { title, source: 'tools/algebra.py, exact integer arithmetic; claims from ' + src.file, sum: 'sha256 ' + src.sha256, counts: Object.keys(V).map((k) => `${X.notes[k].name.toLowerCase().replace(/^(the|all) /, '')} ${X.exhibits[k].groups.reduce((n, g) => n + g.data.length, 0)}`).join(', ') + ' parts' }));
+    return { svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${mm}mm" height="${f((mm * H) / W)}mm" font-family="'Inter Atlas', Inter, system-ui, 'Segoe UI', sans-serif"><title>${esc(title)}</title><desc>${esc(sub)}</desc><rect width="100%" height="100%" fill="#fff"/>${plain(S.join('\n'))}</svg>`, mm: [mm, f((mm * H) / W)] };
+  }
   const PLATES = {
     /* the three figures of GAUSSIAN.md as files of their own, as wide as a journal page (183 mm). The smallest letters are about 8 points high */
     'figure-1': () => figure(1), 'figure-2': () => figure(2), 'figure-3': () => figure(3), 'figure-4': () => figure(4),
@@ -49,36 +86,8 @@
       const C = D.claims, src = D.meta.sources.find((s) => s.file.endsWith('dag.json'));
       return A.sheet(A.claimPlate(C, D.claimsLayout.print, { print: true, col }), { title: 'What rests on what', sub: 'The claim graph of the joint primitive-closure audit. Across: the obligation. Up: the support level, so each claim stands above what it rests on. In a box: by role, then round, then name. Countermodels carry the verdict: under the existing primitives none of the four obligations is forced.', source: src.file, sum: 'sha256 ' + src.sha256, counts: `${C.nodes.length} claims, ${C.edges.length} relations, ${C.releases.length} releases`, mm: 841 });
     },
-    /* the seven objects of the algebra, each with what it says and what it stands on */
-    algebra: () => {
-      const X = D.algebra, W = 1720, H = 2380, pad = 44, S = [], cw = (W - 2 * pad) / 3, body = (t, x, y, w, n, size, c) => { const l = A.wrap(t, `400 ${size}px 'Inter Atlas'`, w, n); l.forEach((q, i) => S.push(T(x, y + i * (size + 3), q, size, { c: c || 'ink-2' }))); return y + l.length * (size + 3); };
-      const V = { cover: [0, 0, 0.3, 0.16, 3.3, -22], cross: [1, 0, 0.36, 0.14, 1.8, -12], turns: [2, 0, 0.42, 0.2, 2.75, -14], band: [0, 1, 0.12, 0.5, 2.9, -40], ring: [1, 1, 0.16, 0.66, 3.6, -46], charts: [0, 2, 0.3, 0.19, 3.2, -8], lap: [0, 3, 0.1, 0.38, 2.66, -14] }, rowY = [112, 660, 1196, 1804];
-      const sub = 'Seven objects, computed exactly and drawn in parallel projection from the same geometry as the CAD files. Grey: no sign is given. White: +1. Black: \u22121. Amber dashes: the premises under the object are supplied. Nothing here is derived from the primitives alone.';
-      S.push(T(pad, 46, 'The algebra as solid objects', 30, { w: 660 }), ...A.wrap(sub, "400 15px 'Inter Atlas'", W - 2 * pad, 2).map((t, i) => T(pad, 70 + i * 19, t, 15, { c: 'ink-2' })));
-      for (const [id, [cx, cy, yaw, pitch, scale, dy]] of Object.entries(V)) {
-        const x = pad + cx * cw, y = rowY[cy], n = X.notes[id], ty = y + [388, 330, 424, 378][cy];
-        if (id === 'cross') { S.push(A.crossMap(x + cw - 200, y + 96, 0.74, col)); body('The same sixteen, flat, so that none hides another. Number: the fewest contacts for a hidden sign. It occurs in the first row, the first column and on the diagonal only.', x + cw - 199, y + 250, 190, 6, 10.2); }
-        S.push(`<g transform="translate(${f(x + (id === 'cross' ? 132 : cw / 2 - 12))} ${f(y + 190 + dy)})">${A.objectDrawing(id, { yaw, pitch, scale }, col, A.objectLabels(id))}</g>`);
-        if (id === 'charts') { S.push(T(x + cw + 6, y + 8, 'Why exactly 153', 16, { w: 640 }), A.chartsMap(x + cw + 6, y + 60, 1.42, col)); body('One square for each of the 729 charts in which every two contacts share a mark. White: it hides no sign. Half black: it hides one. All other 14,896 charts hide a sign too.', x + cw + 6, y + 26, cw - 60, 3, 11.2);
-          const ax = x + 2 * cw + 6, E = X.exhibits.charts, yn = y + 352; S.push(T(ax, yn + 8, 'Any number of marks', 16, { w: 640 })); body('With n marks, 1 + 4\u00b7n(n\u22121)/2 + 32\u00b7n(n\u22121)(n\u22122)/6 charts hide no sign: the empty chart, one contact, or two or three contacts on three marks. It is a count after the rule of the source. By search it was checked for 2 to 7 marks.', ax, yn + 26, cw - 60, 5, 11.2);
-          const col3 = [60, 250, 400], line = (yy, l, o) => l.forEach((q, i) => S.push(T(ax + col3[i], yy, q, 11.2, { a: 'end', c: 'ink-2', ...o }))); line(yn + 104, ['Marks', 'Sign charts', 'Hide no sign'], { w: 600, c: 'ink' });
-          E.any.forEach(([n, all, k], i) => line(yn + 124 + 17 * i, [String(n), A.fmt(all), A.fmt(k)], n === 4 ? { w: 600, c: 'ink' } : {})); S.push(`<path d="M${f(ax + 20)} ${f(yn + 110)}h${f(col3[2] - 20)}" stroke="${col('ink-3')}" stroke-width="0.7"/>`); }
-        if (id === 'lap') { S.push(T(x + cw + 6, y + 8, 'What holds the two acts', 16, { w: 640 })); body('The four marks come home in every case. What one lap leaves is another thing. Small pictures: the parents of 32 on the left, of 64 on the right, and a line where two are other.', x + cw + 6, y + 26, cw - 40, 3, 11.2); S.push(A.lapCases(x + cw + 6, y + 88, col, body));
-          S.push(T(x + 2 * cw + 6, y + 8, 'The fifteen as operators on two qubits', 16, { w: 640 })); body('Row: the operator on the first qubit. Column: on the second. The lap is the block in the middle. The act 32 swaps X and Y on the first qubit, the act 64 on the second.', x + 2 * cw + 6, y + 26, cw - 40, 3, 11.2); S.push(A.lapGrid(x + 2 * cw + 6, y + 92, col)); }
-        S.push(T(x, ty, n.title, 16, { w: 640 }));
-        const e = body(n.lead, x, ty + 19, cw - 30, 9, 11.2);
-        S.push(A.glyph('supplied', 'none', x + 7, e + 7, 6.4, col));
-        body('Stands on: ' + n.conditions.map((c) => c[1]).join(' '), x + 21, e + 11, cw - 52, 6, 10.4);
-      }
-      const kx = pad + 2 * cw, ky = rowY[1] - 6;
-      S.push(T(kx, ky + 12, 'What each mark stands for', 13, { w: 640 }));
-      const R = D.encodings.views.algebra, half = Math.ceil(R.length / 2);
-      [R.slice(0, half), R.slice(half)].forEach((l, i) => { let yy = ky + 32; const x = kx + i * (cw / 2 + 4); for (const r of l) { const q = A.wrap(r.look, "600 11.6px 'Inter Atlas'", cw / 2 - 14, 2); q.forEach((t, j) => S.push(T(x, yy + 14 * j, t, 11.6, { w: 600 }))); yy = body(r.fact, x, yy + 13.5 + 14 * (q.length - 1), cw / 2 - 14, 4, 10.4) + 8; } });
-      const src = D.meta.sources.find((q) => q.file.endsWith('dag.json'));
-      S.push(block(W - pad - 440, H - 216 - 44, { title: 'The algebra as solid objects', source: 'tools/algebra.py, exact integer arithmetic; claims from ' + src.file, sum: 'sha256 ' + src.sha256, counts: Object.keys(V).map((k) => `${X.notes[k].name.toLowerCase().replace(/^(the|all) /, '')} ${X.exhibits[k].groups.reduce((n, g) => n + g.data.length, 0)}`).join(', ') + ' parts' }));
-      const mm = 594;
-      return { svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${mm}mm" height="${f((mm * H) / W)}mm" font-family="'Inter Atlas', Inter, system-ui, 'Segoe UI', sans-serif"><title>The algebra as solid objects</title><desc>${esc(sub)}</desc><rect width="100%" height="100%" fill="#fff"/>${plain(S.join('\n'))}</svg>`, mm: [mm, f((mm * H) / W)] };
-    },
+    /* the eight objects of the algebra on two sheets, each object with what it says and what it stands on */
+    algebra: () => algebraSheet(1), 'algebra-2': () => algebraSheet(2),
     /* the trials of the join: the tetrahedron, the grid, and every trial by name with its record */
     join: () => {
       const X = D.join, W = 1760, pad = 44, S = [], cw = (W - 2 * pad) / 4, n = (o) => X.cases.filter((c) => c.out === o).length, body = (t, x, y, w, k, size, c) => { const l = A.wrap(t, `400 ${size}px 'Inter Atlas'`, w, k); l.forEach((q, i) => S.push(T(x, y + i * (size + 2.6), q, size, { c: c || 'ink-2' }))); return y + l.length * (size + 2.6); };

@@ -32,6 +32,7 @@
    "from": "the deep pass: the two primitives, the list of rounds, the reader files, and git",
    "fields": {
     "primitives": "The words of F1 and F2, each with its place",
+    "sheets": "The print sheets in `plates/`: the view, the name of the file, and whether there is an SVG beside the PDF, from `tools/views.json`",
     "tour": "The reading path: the page, the state and the words of each step, from `tools/tour.json`",
     "deep_pass_commit": "The newest commit that touches the files the atlas reads",
     "deep_pass_version": "The newest numbered version of the deep pass at that commit",
@@ -166,7 +167,7 @@
   },
   "algebra.js": {
    "key": "algebra",
-   "what": "The seven objects of the algebra, as geometry.",
+   "what": "The eight objects of the algebra, as geometry.",
    "by": "`tools/algebra.py`",
    "from": "exact integer arithmetic; texts from `tools/algebra_notes.json`",
    "fields": {
@@ -177,7 +178,7 @@
   },
   "models.js": {
    "key": "models",
-   "what": "The CAD files of the seven objects.",
+   "what": "The CAD files of the eight objects.",
    "by": "`tools/models.py`",
    "from": "`data/algebra.js`",
    "fields": {
@@ -187,7 +188,8 @@
     "band": "For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes",
     "ring": "For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes",
     "charts": "For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes",
-    "lap": "For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes"
+    "lap": "For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes",
+    "apart": "For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes"
    }
   },
   "twins.js": {

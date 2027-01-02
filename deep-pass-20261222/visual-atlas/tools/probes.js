@@ -56,7 +56,7 @@ window.PROBES = {
   /* every exhibit: what is drawn, and whether what it says is what the algebra says */
   algebra() {
     const V = atlasView, E = ATLAS.algebra.exhibits, out = { stats: {}, parts: {} };
-    for (const id of ['lap', 'charts', 'ring', 'band', 'turns', 'cross', 'cover']) { V.select(id, true); V.stage.settle(); out.stats[id] = V.stage.stats(); out.parts[id] = V.made[id].count(); }
+    for (const id of ['apart', 'lap', 'charts', 'ring', 'band', 'turns', 'cross', 'cover']) { V.select(id, true); V.stage.settle(); out.stats[id] = V.stage.stats(); out.parts[id] = V.made[id].count(); }
     /* cover: every word of up to five contacts on the chain, against the shortest word to the same signed act */
     const c = V.made.cover.test, X = E.cover, ch = X.chainOf, words = [[]];
     for (let i = 0; i < words.length; i++) if (words[i].length < 5) for (const k of ch) words.push([...words[i], k]);
@@ -95,8 +95,26 @@ window.PROBES = {
     out.band = [0, 1].map((b) => [0, 6, 12].map((k) => V.made.band.test.at(b, k)[0]));
     out.charts = this.charts();
     out.lap = this.lap();
+    out.apart = this.apart();
     V.select('cover', true);
     V.stage.settle();
+    return out;
+  },
+
+  /* contacts that share no mark: every order of up to four of them, and both copies of the cube with the bars turned at random */
+  apart() {
+    const V = atlasView, out = { orders: [], parts: [], copies: [] };
+    V.select('apart', true);
+    const X = V.made.apart, t = X.test, all = (l) => (l.length < 2 ? [l] : l.flatMap((x, i) => all(l.filter((_, j) => j !== i)).map((r) => [x, ...r])));
+    for (let k = 1; k <= 4; k++) {
+      for (const w of all([0, 1, 2, 3].slice(0, k))) { t.set(k, 'orders', w); out.orders.push([k, t.state.B.slice(), t.sign(), t.swept() % 2, ...t.ends()]); }
+      V.stage.settle(); let c = X.count(); out.parts.push([c.balls, c.rods, c.coins]);
+      t.set(k, 'copies'); [...document.querySelectorAll('#console button')].find((b) => b.textContent === 'Fewest crossings').click(); V.stage.settle(); c = X.count(); out.copies.push([c.bars, c.beads, c.tracks, t.cross(), t.odd()]);
+    }
+    let s = 5, fine = true, low = 99;
+    for (let i = 0; i < 40; i++) { s = (s * 16807) % 2147483647; t.flip(s % 16); V.stage.settle(); fine = fine && t.odd() === t.squares(); low = Math.min(low, t.cross()); }
+    out.gauge = [fine, low];
+    t.set(3, 'orders', [2, 1, 0]); V.stage.settle();
     return out;
   },
 

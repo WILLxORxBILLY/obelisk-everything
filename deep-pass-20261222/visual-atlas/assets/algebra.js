@@ -1,14 +1,14 @@
 /* The algebra exhibits. Agent-written. Data: data/algebra.js, computed exactly by tools/algebra.py, which also gives the CAD files.
-   One grammar for all seven (tools/encodings.json, view 'algebra'): grey has no sign; white is +1 and black is -1 against a named reference;
+   One grammar for all eight (tools/encodings.json, view 'algebra'): grey has no sign; white is +1 and black is -1 against a named reference;
    a black rod joins two things that are other; a thin track is one contact; a coin is the sign of going round once. */
 (function () {
   'use strict';
   const A = window.Atlas, D = window.ATLAS, X = D.algebra, EX = X.exhibits, NOTE = X.notes, MOD = D.models || {}, h = A.h, K = window.Kit, T = K.THREE;
-  const q = new URLSearchParams(location.search), still = q.get('still') === '1', IDS = ['cover', 'cross', 'turns', 'band', 'ring', 'charts', 'lap'];
+  const q = new URLSearchParams(location.search), still = q.get('still') === '1', IDS = ['cover', 'cross', 'turns', 'band', 'ring', 'charts', 'lap', 'apart'];
   const TONES = ['grey', 'white', 'black', 'hair', 'supplied'], tone = (m) => TONES.indexOf(m), GREY = 0, WHITE = 1, BLACK = 2;
   const MINUS = '\u2212', DOT = '\u00b7', V = (p) => new T.Vector3(p[0], p[1], p[2]), sgn = (s) => (s > 0 ? '+1' : MINUS + '1');
   A.bar('algebra', { key: () => A.openKey(['contract:algebra', 'roles', 'evidence', 'words'], h('p', { class: 'note' }, 'Every mark here stands for one fact of the algebra. What is free in a drawing, because it carries no fact, is listed in the panel of each object.')) });
-  A.$('#sub').textContent = `Seven objects, computed exactly and built from one geometry file, in the browser and as CAD. Nothing here is derived from the primitives alone: each object stands on supplied premises. ${A.builtFrom()}.`;
+  A.$('#sub').textContent = `Eight objects, computed exactly and built from one geometry file, in the browser and as CAD. Nothing here is derived from the primitives alone: each object stands on supplied premises. ${A.builtFrom()}.`;
 
   /* ---------------------------------------------------------------- stage and parts */
   const host = A.$('#stage'), stage = new K.Stage(host, { label: 'The object in 3D. Every control below it works without the picture, and the table holds the same facts. Arrow keys turn, shift and arrow keys move, plus and minus zoom, zero shows all.', shadowSize: 2048 });
@@ -655,6 +655,92 @@
     };
   }
 
+  /* ================================================================ 8. contacts that share no mark */
+  function apart() {
+    const E = EX.apart, own = [], HF = 6.2, SIDE = V([Math.SQRT1_2, Math.SQRT1_2, 0]), TURNED = V([0, 0, 1]), S = { k: 3, mode: 'orders', B: [0, 1, 2], swept: new Map() }, turn = Array.from({ length: 16 }, () => ({ now: 0, goal: 0 }));
+    fromSpec(own, E, (g) => g.kind === 'slab');
+    const balls = crowd(own, 'ball', 2.9, 16), bars = crowd(own, 'rod', 0.8, 16), beads = crowd(own, 'ball', 2.5, 32), rods = crowd(own, 'rod', 0.8, 32), tracks = new Tubes(own, 64, 9, 8, 0.55), coins = crowd(own, 'coin', 6, 24, [0, 0, 0, 0, 0, 0, 1.2]), pa = new Tubes(own, 4, 3, 12, 1.45), DASH = 4, pb = new Tubes(own, 4 * DASH, 3, 12, 1.85), heads = crowd(own, 'cone', 3.1, 8), pick = new K.Picker(stage);
+    pick.add(balls.mesh, Array.from({ length: 16 }, (_, v) => ({ v })), 1.5); pick.add(bars.mesh, Array.from({ length: 16 }, (_, v) => ({ v })), 2.6); pick.add(beads.mesh, Array.from({ length: 32 }, (_, i) => ({ v: i >> 1 })), 1.3); pick.add(coins.mesh, Array.from({ length: 24 }, (_, f) => ({ f })));
+    const full = () => (1 << S.k) - 1, spot = (v) => V(E.at[S.k - 1][v]), squares = () => E.squares[S.k - 1], done = (v) => [0, 1, 2, 3].filter((i) => v >> i & 1).map((i) => i + 1), least = () => E.least[S.k - 1];
+    /* the sign of contact i after the set v, against the contacts in rising order. The same rule as in tools/algebra.py */
+    const sign = (v, i) => { let n = 0; for (let j = i + 1; j < 4; j++) n += v >> j & 1; return n % 2 ? -1 : 1; };
+    const edges = () => { const l = []; for (let v = 0; v <= full(); v++) for (let i = 0; i < S.k; i++) if (!(v >> i & 1)) l.push([v, i]); return l; };
+    /* a literal act e = 1 or -1 over the set v, on its bar, however far the bar has been turned */
+    const act = (v, e) => spot(v).addScaledVector(SIDE, e * HF * Math.cos(turn[v].now)).addScaledVector(TURNED, e * HF * Math.sin(turn[v].now)), upper = (v, e) => (Math.round(turn[v].goal / Math.PI) % 2 ? -e : e), cross = () => edges().filter(([v, i]) => upper(v, 1) !== upper(v | 1 << i, sign(v, i))), odd = () => { const c = new Set(cross().map(([v, i]) => v + '.' + i)); return squares().filter((q) => { const [s] = q.ring, [i, j] = q.pair.map((n) => n - 1); return [[s, i], [s | 1 << i, j], [s | 1 << j, i], [s, j]].filter(([v, n]) => c.has(v + '.' + n)).length % 2; }).length; };
+    /* B is pushed across one square at a time: two neighbours in the order change places */
+    const swapAt = (p) => { let s = 0; for (const i of S.B.slice(0, p)) s |= 1 << i; const a = S.B[p], b = S.B[p + 1], f = squares().findIndex((q) => q.ring[0] === s && q.pair[0] === Math.min(a, b) + 1 && q.pair[1] === Math.max(a, b) + 1); if (S.swept.has(f)) S.swept.delete(f); else S.swept.set(f, 1); S.B.splice(p, 2, b, a); };
+    const start = () => { S.B = Array.from({ length: S.k }, (_, i) => i); S.swept = new Map(); }, back = () => { start(); for (;;) { const p = S.B.findIndex((x, i) => i < S.k - 1 && x < S.B[i + 1]); if (p < 0) break; swapAt(p); } };
+    const swaps = () => { let n = 0; for (let i = 0; i < S.k; i++) for (let j = 0; j < i; j++) n += S.B[j] > S.B[i]; return n; }, rel = () => (swaps() % 2 ? -1 : 1), path = (w) => { const s = [0]; for (const i of w) s.push(s[s.length - 1] | 1 << i); return s; };
+    let moving = false;
+    back();
+    function place() {
+      const two = S.mode === 'copies', n = full(), L = edges(), Q = squares();
+      for (let v = 0; v < 16; v++) {
+        const on = v <= n, p = on ? spot(v) : null, bar = on && (two || v === n);
+        balls.put(v, ...(on && !bar ? [p.x, p.y, p.z, 1] : [0, 0, 0, 0]));
+        if (bar) along(bars, v, act(v, 1), act(v, -1)); else bars.put(v, 0, 0, 0, 0);
+        [1, -1].forEach((e, j) => { const q = bar ? act(v, e) : null; beads.put(2 * v + j, ...(q ? [q.x, q.y, q.z, 1] : [0, 0, 0, 0])); });
+      }
+      for (let i = 0; i < 32; i++) if (!two && i < L.length) along(rods, i, spot(L[i][0]), spot(L[i][0] | 1 << L[i][1])); else rods.put(i, 0, 0, 0, 0);
+      let t = 0;
+      if (two) for (const [v, i] of L) { const w = v | 1 << i, s = sign(v, i), d = spot(w).sub(spot(v)).normalize(), side = d.clone().cross(SIDE).normalize(); for (const e of [1, -1]) { const p = act(v, e), r = act(w, e * s), x = (p.clone().sub(spot(v)).dot(SIDE) - r.clone().sub(spot(w)).dot(SIDE)) / (2 * HF); tracks.set(t++, p, p.clone().add(r).multiplyScalar(0.5).addScaledVector(side, 4.4 * x), r); } }
+      tracks.count(t); tracks.done();
+      for (let f = 0; f < 24; f++) { if (f >= Q.length) { coins.put(f, 0, 0, 0, 0); continue; } const q = Q[f], far = q.ring.filter((v) => v & 8).length, p = V(q.c); coins.put(f, p.x, p.y, p.z, [1, 0, 0.63, 0, 0.5][far], toY(V(q.n))); }
+      let m = 0;
+      const a = path(S.B.slice().sort()), b = path(S.B), ends = (s, i, e) => (s[i] === n ? act(n, e) : spot(s[i]));
+      if (!two) [[a, pa, 1, 1], [b, pb, DASH, rel()]].forEach(([s, tube, parts, e]) => {
+        for (let i = 1; i < s.length; i++) { const p = ends(s, i - 1, e), r = ends(s, i, e), c = p.clone().add(r).multiplyScalar(0.5), d = r.clone().sub(p); for (let j = 0; j < parts; j++) tube.set((i - 1) * parts + j, p, c, r, parts > 1 ? (j + 0.2) / parts : undefined, parts > 1 ? (j + 0.8) / parts : undefined); const g = p.clone().addScaledVector(d, 0.58); heads.put(m++, g.x, g.y, g.z, 1, toY(d)); }
+        tube.count((s.length - 1) * parts); tube.done();
+      });
+      else for (const c of [pa, pb]) { c.count(0); c.done(); }
+      for (; m < 8; m++) heads.put(m, 0, 0, 0, 0);
+      lab.touch();
+    }
+    function paint() {
+      const two = S.mode === 'copies', n = full(), Q = squares(), r = rel(), a = path(S.B.slice().sort()), b = path(S.B), on = new Set([...a, ...b]);
+      for (let v = 0; v < 16; v++) { balls.fade(v, two || on.has(v) ? 1 : 0.38); [1, -1].forEach((e, j) => { beads.paint(2 * v + j, two ? (v ? GREY : e > 0 ? WHITE : BLACK) : e > 0 ? WHITE : BLACK); }); }
+      for (let i = 0; i < 32; i++) rods.fade(i, 0.45);
+      for (let f = 0; f < 24; f++) { coins.paint(f, BLACK); coins.fade(f, two || S.swept.has(f) ? 1 : 0.16); }
+      lab.clear();
+      const mid = (v, i) => spot(v).add(spot(v | 1 << i)).multiplyScalar(0.5), push = (p, k) => p.clone().multiplyScalar(k).toArray();
+      if (two) { for (let i = 0; i < S.k; i++) pill(`contact ${i + 1}`, i === 3 ? spot(0).lerp(spot(8), 0.86).toArray() : push(mid(0, i), S.k === 1 ? 1 : 1.16), { size: 12, off: i === 3 ? [46, 0] : [0, 0] }); pill('the unit: +1', act(0, upper(0, 1)).toArray(), { size: 12.5, off: [0, upper(0, 1) > 0 ? 16 : -18] }); pill(`its twin: ${MINUS}1`, act(0, -1).toArray(), { size: 12.5, off: [0, upper(0, 1) > 0 ? -18 : 16] }); }
+      else {
+        const names = new Map(); [[a, S.B.slice().sort()], [b, S.B]].forEach(([s, w]) => w.forEach((c, i) => names.set(s[i] + '.' + c, [s[i], c])));
+        for (const [v, c] of names.values()) pill(String(c + 1), push((v | 1 << c) === n ? spot(v).lerp(spot(n), 0.34) : mid(v, c), v & 8 || c === 3 ? 1.12 : 1.1), { size: 13 });
+        pill('start', spot(0).toArray(), { size: 12, off: [0, -17], token: 'ink-2' });
+        if (r > 0) pill('A and B: +1', act(n, 1).toArray(), { off: [0, 18] }); else { pill('A: +1', act(n, 1).toArray(), { off: [0, 18] }); pill(`B: ${MINUS}1`, act(n, -1).toArray(), { off: [0, -18] }); }
+      }
+      place(); stage.invalidate();
+    }
+    const word = (w) => w.map((i) => i + 1).join(' '), ORD = ['1st and 2nd', '2nd and 3rd', '3rd and 4th'];
+    const say2 = () => { const c = cross().length, e = edges().length; return [h('b', {}, `${E.size[S.k - 1][0]} literal acts over ${E.size[S.k - 1][1]} signed acts. `), S.k === 1 ? 'One contact has no square, so its two copies stay apart.' : `${c} of the ${e} steps ${c === 1 ? 'leads' : 'lead'} from one copy to the other. Every square has an odd number of them: ${odd()} of ${squares().length}. So no choice of signs keeps the copies apart. The fewest possible ${least() === 1 ? 'is' : 'are'} ${least()}.`]; };
+    function draw() {
+      const two = S.mode === 'copies', n = swaps(), r = rel(), k = S.k;
+      con.replaceChildren(
+        h('div', { class: 'ctl' },
+          row('Look at', pair([['orders', 'Two orders'], ['copies', 'The two copies']], S.mode, (v) => { S.mode = v; draw(); })),
+          row('Contacts', pair([1, 2, 3, 4].map((v) => [v, String(v)]), k, (v) => { S.k = v; back(); draw(); aimAt(); })),
+          two ? row('Bars', btn('Fewest crossings', () => { turn.forEach((t, v) => { t.goal = E.turned[k - 1].includes(v) ? Math.PI : 0; }); go(); }), btn('Rising order', () => { turn.forEach((t) => { t.goal = 0; }); go(); }))
+            : row('Swap in B', ORD.slice(0, k - 1).map((t, p) => btn(t, () => { swapAt(p); draw(); })), btn('Backwards', () => { back(); draw(); }, { disabled: k < 2 }), btn('As A', () => { start(); draw(); }, { disabled: !n }))),
+        h('div', { class: 'out' },
+          h('div', { class: 'say', id: 'apart-say' }, two ? say2() : [h('b', {}, r < 0 ? 'The same marks, and opposite signs. ' : n ? 'The same marks, and the same sign. ' : 'A and B are the same order. '), n ? `${n === 1 ? 'One swap' : n + ' swaps'} of two neighbours lead${n === 1 ? 's' : ''} from A to B. Each one pushes the path across a square, and a square costs ${MINUS}1. (${MINUS}1) to the power ${n} is ${sgn(r)}.` : 'Swap two neighbours in B, and watch the path.']),
+          two ? h('div', { class: 'note' }, 'Click a bar to turn it: its two literal acts change places. In physics this cube is called fully frustrated. B. Derrida, Y. Pomeau, G. Toulouse and J. Vannimenus found these least numbers in 1979.') : h('table', {}, h('tbody', {}, h('tr', {}, h('th', { scope: 'row' }, 'A, the whole line: the reference'), h('td', { class: 'm' }, word(S.B.slice().sort()))), h('tr', {}, h('th', { scope: 'row' }, 'B, the dashed line'), h('td', { class: 'm' }, word(S.B))))),
+          two ? null : h('div', { class: 'note' }, `In every order the marks end at the same places. All contacts backwards take ${(k * (k - 1)) / 2} swap${k === 2 ? '' : 's'}: ${sgn(((k * (k - 1)) / 2) % 2 ? -1 : 1)} for ${k} contact${k === 1 ? '' : 's'}.`)));
+      paint();
+    }
+    const go = () => { moving = true; stage.invalidate(); };
+    return {
+      id: 'apart', own, draw, show: (on) => own.forEach((c) => c.show(on)), floor: () => -58.6, pick: (x, y) => pick.at(x, y),
+      home: () => { return [new T.Box3(new T.Vector3(-56, -60, -54), new T.Vector3(56, S.k === 1 ? 40 : 66, 54)), { yaw: 0.42, pitch: 0.28, persp: 1 }]; },
+      tip: (t) => (t.f != null ? { h: `Contacts ${squares()[t.f].pair.join(' and ')}`, m: 'They share no mark. Once round: all marks are home', c: `The sign is ${MINUS}1` } : { h: t.v ? `Done: ${done(t.v).length > 1 ? 'contacts' : 'contact'} ${list(done(t.v))}` : 'Nothing done yet', m: 'One signed act', c: S.mode === 'copies' ? 'Click to turn the bar' : '' }),
+      click: (t) => { if (!t || t.v == null || S.mode !== 'copies') return; turn[t.v].goal += Math.PI; go(); },
+      tick: (dt) => { if (!moving) return false; let m = false; for (const t of turn) if (t.now !== t.goal && tick(t, 'now', t.goal, dt, 7)) m = true; place(); moving = m; if (!m) { paint(); const g = A.$('#apart-say'); if (g && S.mode === 'copies') g.replaceChildren(...say2()); } return m; },
+      table: () => ({ cap: 'Contacts that share no mark, by their number. The fewest crossings up to four contacts are found here by search, and up to six by the squares argument.', head: ['Contacts', 'Signed acts', 'Literal acts', 'Squares, each \u22121', 'Steps', 'Fewest crossings', 'Least size of matrices'], rows: E.bound.map((b, i) => { const k = i + 1; return [k, 2 ** k, 2 ** (k + 1), k * (k - 1) * 2 ** (k - 3), k * 2 ** (k - 1), b, 2 ** Math.floor(k / 2)]; }) }),
+      count: () => { const m = new T.Matrix4(), n = (c) => c.goal.reduce((s, _, i) => { c.mesh.getMatrixAt(i, m); return s + (m.getMaxScaleOnAxis() > 0.01 ? 1 : 0); }, 0); return { balls: n(balls), bars: n(bars), beads: n(beads), rods: n(rods), coins: n(coins), lit: coins.goal.reduce((s, a, i) => s + (a === 1 && i < squares().length ? 1 : 0), 0), tracks: tracks.used }; },
+      test: { state: S, set: (k, mode, B) => { S.k = k; S.mode = mode; start(); if (B) for (;;) { const at = S.B.map((i) => B.indexOf(i)), p = at.findIndex((x, i) => i < k - 1 && x > at[i + 1]); if (p < 0) break; swapAt(p); } draw(); }, flip: (v) => { turn[v].goal += Math.PI; go(); }, cross: () => cross().length, odd, sign: rel, swept: () => S.swept.size, squares: () => squares().length, act: (v, e) => act(v, e).toArray(), ends: () => [S.B.slice().sort(), S.B].map((w, j) => { const s = path(w); return [s[s.length - 1], j ? rel() : 1]; }) }
+    };
+  }
+
   /* ---------------------------------------------------------------- the panel: what it shows, on what terms, from which records */
   const drawer = A.drawer(A.$('#drawer'), () => A.$('#info').setAttribute('aria-pressed', 'false'));
   const MB = (b) => (b > 1e6 ? (b / 1e6).toFixed(1) + ' MB' : Math.round(b / 1e3) + ' kB');
@@ -677,7 +763,7 @@
   }
 
   /* ---------------------------------------------------------------- choosing an exhibit */
-  const MAKE = { cover, cross, turns, band, ring, charts, lap }, made = {}, twin = A.$('#twin');
+  const MAKE = { cover, cross, turns, band, ring, charts, lap, apart }, made = {}, twin = A.$('#twin');
   let cur = null;
   const ground = () => { const [b] = cur.home(), c = b.getCenter(new T.Vector3()), r = b.getSize(new T.Vector3()).length() / 2; floor.position.set(c.x, cur.floor(), c.z); floor.scale.set(r * 12, 1, r * 12); stage.radius = r * 7; stage.aim(new T.Vector3(-0.55, 1.35, 0.75), r * 1.25, c); };
   const aimAt = (now) => { const [b, v] = cur.home(); stage.rig.go(stage.rig.frame(b, v, 1.02), now); ground(); };

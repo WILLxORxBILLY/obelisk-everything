@@ -2,6 +2,13 @@
 
 Agent-written. Newest first.
 
+## 25. The marks forget the order, and the sign does not
+- **A new object on the algebra page: [No shared mark](algebra.html#e=apart).** Contacts that share no mark do not get in each other’s way: the marks end at the same places in every order. But each swap of two neighbours costs −1. So the sets of contacts form a cube, and every square of it carries −1. Choose two orders, and see the squares between them.
+- **Two copies that cannot be kept apart.** Two literal acts stand over each signed act, so the cube has two copies. At least 1, 3 and 8 steps must lead from one copy to the other for 2, 3 and 4 contacts. Turn the bars and try.
+- **Known before, and we say so.** In statistical physics this cube is called fully frustrated, and B. Derrida, Y. Pomeau, G. Toulouse and J. Vannimenus found the least numbers in 1979. The same signs stand in the theory of fermions on a lattice, and in H. Huang’s proof of the sensitivity conjecture of 2019.
+- The object is in the CAD files and in the path-traced picture. The print plate of the algebra has two sheets now.
+- **The print sheets can be found.** The home page lists all of them, and the key of each view leads to its own. Until now they stood in a folder and no page named them.
+
 ## 24. The note on fermions after its ninth reading
 - **One sentence in [GAUSSIAN.md](GAUSSIAN.md) was false, and is corrected.** It was about insulators: the link between the three products of correlations and the Chern number holds for an infinite sheet. In a finite sample the edge cancels the whole of it, and one must look only at a large disk far from the edge. Found by the fifteenth AI referee, who read the newest proofs and found all of them right. Nine smaller points are repaired too, and [REVIEW.md](REVIEW.md) lists them (G81 to G92).
 - **A better number in the upper bound: 0.2701, before 0.2729.** No number below 0.26602 is possible. So the largest error that is left is 1.5 percent. The proof by the same referee is shorter than the old one. We derived it again and wrote its two halves as one identity, which the test checks in exact numbers. With it the number in Theorem 8 (b) is 0.406.

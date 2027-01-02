@@ -94,6 +94,20 @@
    "check": ["Reported, and not rechecked by the deep pass", "Several lanes say that the lap is not the free chart. They had read each other, so this is not independent support. That 7, 39, 103 and 71 add up to zero is plain arithmetic."],
    "recomputed": "The fifteen meanings as products of Pauli matrices: two of them anticommute exactly if the table of the roster calls them other. That the two acts are the same two mirrors in all five cases. What one lap leaves, for all 16 choices of the four signs in each case. That turning both parents of 32 at its second act turns the sign of the lap, and no mark.",
    "cites": ["R25-06", "R25-07", "R25-25", "R26-15", "R36-29", "R21-07", "R23-12", "R23-53", "R20-36", "R22-11"]
+  },
+  "apart": {
+   "name": "No shared mark",
+   "title": "The marks forget the order, and the sign does not",
+   "lead": "Take some contacts, no two with a common mark. They do not get in each other’s way, so the marks end at the same places in every order. But it costs −1 to swap two neighbours in the order. So the sets of contacts form a cube, with one direction for each contact and −1 on every square. Two orders of the same contacts are two paths, and they differ by the squares between them.",
+   "read": [["Bead", "One signed act: a set of contacts that were done."], ["Direction", "Contact 1 leads to the right, contact 2 up, contact 3 to the front, and contact 4 from the outer cube to the inner one."], ["Black coin on a square", "The two contacts of this square, done in both orders, differ by −1."], ["Whole line and dashed line", "Two orders of the same contacts, A and B. The bright coins are the squares between them."], ["White and black bead at the end", "The two literal acts over the same signed act. A ends at the white one."], ["Two copies", "Each bar holds the two literal acts of one signed act, one in each copy of the cube. Where a track leads to the other copy, the sign changes."]],
+   "free": ["Which contact has which direction is free.", "The size of the inner cube is free, and so is the direction of the bars.", "Which of its two literal acts a bar holds in which copy is free. Click a bar to turn it."],
+   "conditions": [["S-acc", "The chart is supplied: even rank, and every pair of marks anticommutes."], ["S-lift", "That contact lifts are legal acts is supplied. One fixed lift for each contact."], ["S-ref", "Reading the sign needs a supplied reference that does the same act."], [null, "No two of the contacts share a mark."]],
+   "claims": ["P2-graded", "P2-dim"],
+   "limits": [],
+   "formulas": ["U_i^2=1,\\qquad U_iU_j=-U_jU_i\\quad(i\\ne j)", "u^x\\,u^y=(-1)^{\\sum_{i>j}x_iy_j}\\,u^{x+y}", "2^{k+1}\\ \\text{literal acts over}\\ 2^k\\ \\text{signed acts}", "\\text{crossings}\\ \\ge\\ 2^{k-2}\\,(k-\\sqrt k)", "\\text{size of matrices}\\ \\ge\\ 2^{\\lfloor k/2\\rfloor}"],
+   "check": ["Rechecked by the deep pass in part", "coherent_contact_check.py (5) checks the law for 2, 3 and 4 contacts with random local signs. The least size of matrices is reported and not rechecked. That at least 0, 1, 3, 8, 24 and 60 steps must cross for 1 to 6 contacts is known in statistical physics, where the cube is called fully frustrated: B. Derrida, Y. Pomeau, G. Toulouse and J. Vannimenus, Journal de Physique 40 (1979) 617, as reported by E. Marinari, G. Parisi and F. Ritort, Journal of Physics A 28 (1995) 327. They name the same signs in the theory of fermions on a lattice. The matrix of H. Huang, Annals of Mathematics 190 (2019) 949, has them too."],
+   "recomputed": "That the lifts square to one and anticommute, for all 16 choices of the local signs on eight marks. The law for all 256 pairs of sets. The sign of every square. The fewest crossings: by search up to four contacts, and from the sum of the squares up to six.",
+   "cites": ["M-80", "R26-62", "R53-45", "R39-25", "R23-63"]
   }
  }
 }

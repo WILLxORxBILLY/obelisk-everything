@@ -13,6 +13,7 @@ What the atlas was built from.
 | Field | Shape | Meaning |
 |---|---|---|
 | `primitives` | list, 4 entries | The words of F1 and F2, each with its place |
+| `sheets` | list, 16 entries | The print sheets in `plates/`: the view, the name of the file, and whether there is an SVG beside the PDF, from `tools/views.json` |
 | `tour` | list, 10 entries | The reading path: the page, the state and the words of each step, from `tools/tour.json` |
 | `deep_pass_commit` | text | The newest commit that touches the files the atlas reads |
 | `deep_pass_version` | whole number | The newest numbered version of the deep pass at that commit |
@@ -47,7 +48,7 @@ The claim graph of the joint audit, with its records, its history and the audits
 | `releases` | list, 15 entries | The releases of other lanes that the audit took in |
 | `replies` | list, 115 entries | The replies of other lanes, each with its quote |
 | `history` | map, 4 entries | Every committed edition of dag.json, and what changed from one to the next |
-| `records` | map, 375 entries | The reader records that claims and other views cite, in full, each with the places where the atlas shows it |
+| `records` | map, 377 entries | The reader records that claims and other views cite, in full, each with the places where the atlas shows it |
 | `findings` | map, 13 entries | The audit findings that touch a claim |
 | `unresolved` | list, 0 entries | Sources of dag.json that no record answers to. It must be empty |
 
@@ -211,7 +212,7 @@ Every document of the deep pass through all its editions, passage by passage, an
 
 ## `data/algebra.js`
 
-The seven objects of the algebra, as geometry.
+The eight objects of the algebra, as geometry.
 
 - **Made by:** `tools/algebra.py`
 - **From:** exact integer arithmetic; texts from `tools/algebra_notes.json`
@@ -219,13 +220,13 @@ The seven objects of the algebra, as geometry.
 
 | Field | Shape | Meaning |
 |---|---|---|
-| `exhibits` | map, 7 entries | Each object: its parts with their places and sizes, and the algebra behind them |
+| `exhibits` | map, 8 entries | Each object: its parts with their places and sizes, and the algebra behind them |
 | `materials` | map, 5 entries | Colour, roughness and edge of each material |
-| `notes` | map, 7 entries | The words for each object: what it shows, what it stands on, which claims it belongs to |
+| `notes` | map, 8 entries | The words for each object: what it shows, what it stands on, which claims it belongs to |
 
 ## `data/models.js`
 
-The CAD files of the seven objects.
+The CAD files of the eight objects.
 
 - **Made by:** `tools/models.py`
 - **From:** `data/algebra.js`
@@ -240,6 +241,7 @@ The CAD files of the seven objects.
 | `ring` | map, 5 entries | For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes |
 | `charts` | map, 5 entries | For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes |
 | `lap` | map, 5 entries | For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes |
+| `apart` | map, 5 entries | For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes |
 
 ## `data/twins.js`
 

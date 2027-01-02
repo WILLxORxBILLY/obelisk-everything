@@ -98,6 +98,24 @@
     return `<g data-grid="${E.points.length}">${S.join('')}</g>`;
   };
 
+  /* three contacts that share no mark: from one order to its reverse, one swap after the other. Each swap pushes the path across one square */
+  A.apartSteps = function (x, y, w, col) {
+    const E = X.exhibits.apart, at = E.at[2], Q = E.squares[2], c = Math.cos(0.22), s = Math.sin(0.22), cp = Math.cos(0.3), sp = Math.sin(0.3), k = w / 4 / 138, S = [], over = [];
+    const orders = [[0, 1, 2], [1, 0, 2], [1, 2, 0], [2, 1, 0]], path = (o) => o.reduce((l, i) => [...l, l[l.length - 1] | 1 << i], [0]);
+    orders.forEach((o, n) => {
+      const cx = x + (w / 4) * (n + 0.5), cy = y + 78, P = (v) => [cx + (at[v][0] * c - at[v][2] * s) * k, cy - (at[v][1] * cp - (at[v][0] * s + at[v][2] * c) * sp) * k], line = (l) => 'M' + l.map((v) => P(v).map(f).join(' ')).join('L');
+      if (n) { const a = path(orders[n - 1]), b = path(o), i = a.findIndex((v, j) => v !== b[j]), ring = new Set([a[i - 1], a[i], b[i], a[i + 1]]); over.push(Q.find((q) => q.ring.every((v) => ring.has(v)))); }
+      for (const q of over) S.push(`<path d="${line(q.ring)}Z" fill="#dedede"/>`);
+      for (let v = 0; v < 8; v++) for (let i = 0; i < 3; i++) if (!(v >> i & 1)) S.push(`<path d="${line([v, v | 1 << i])}" stroke="${col('ink-3')}" stroke-width="0.8" fill="none"/>`);
+      for (const q of over) { const m = q.ring.map(P), g = [0, 1].map((i) => (m[0][i] + m[2][i]) / 2); S.push(`<circle cx="${f(g[0])}" cy="${f(g[1])}" r="4.2" fill="#000"/>`); }
+      S.push(`<path d="${line(path(o))}" stroke="${col('ink')}" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>`);
+      path(o).forEach((v, i) => { const [a, b] = P(v); S.push(`<circle cx="${f(a)}" cy="${f(b)}" r="${i === 0 || i === 3 ? 4.6 : 3.4}" fill="#a6a6a6" stroke="${col('ink')}" stroke-width="0.8"/>`); });
+      const g = n % 2 ? -1 : 1, ty = y + 176;
+      S.push(`<text x="${f(cx)}" y="${f(ty)}" font-size="13" font-weight="640" text-anchor="middle" fill="${col('ink')}">${o.map((i) => i + 1).join(' ')}</text><rect x="${f(cx - 23)}" y="${f(ty + 8)}" width="17" height="17" rx="4.5" fill="#808080"/><circle cx="${f(cx - 14.5)}" cy="${f(ty + 16.5)}" r="5" fill="${g > 0 ? '#ffffff' : '#000000'}"/><text x="${f(cx)}" y="${f(ty + 21)}" font-size="12" font-weight="600" fill="${col('ink')}">${g > 0 ? '+1' : MINUS + '1'}</text>`);
+    });
+    return `<g data-steps="${over.length}">${S.join('')}</g>`;
+  };
+
   /* what to write beside the parts of each drawing */
   A.objectLabels = function (id) {
     const E = X.exhibits[id];
@@ -107,6 +125,7 @@
     if (id === 'band') return [0, 1].flatMap((b) => [[E.bands[b].at[0], 'start: +1', 12, 5, { a: 'start' }], ...(E.bands[b].lap < 0 ? [[[E.bands[b].at[6][0], E.bands[b].at[6][1], E.bands[b].at[6][2]], `after one lap: ${MINUS}1`, 0, 20]] : []), [[E.centres[b][0], -15, 44], b ? 'opposite shared signs' : 'equal shared signs', 0, 26]]);
     if (id === 'charts') return [...E.marks.map((p, i) => [p, String(i + 1), 0, p[1] > 0 ? -16 : 24, { size: 13 }]), ...E.axes.flatMap((pr, a) => pr.map((e, j) => { const p = [0, 0, 0]; p[a] = (j ? 1 : -1) * E.half * 1.02; return [p, e.join(''), a === 0 ? (j ? 13 : -13) : a === 2 ? (j ? -6 : 8) : 0, a === 1 ? (j ? -5 : 15) : 4, { size: 11.5 }]; }))];
     if (id === 'lap') return [...E.points.map((p) => { const d = sub(p.at, E.centre), l = len(d); return [p.at, String(p.v), l < 1 ? 15 : p.sum.length === 3 ? 0 : d[0] * 0.42, l < 1 ? 14 : d[1] > 1 ? -12 : d[1] < -1 ? 21 : 17, { size: p.sum.length > 2 ? 10 : 12 }]; }), ...E.groups.find((g) => g.name === 'a mark of the free chart').data.map((p, i) => [p, String(i + 1), 0, p[1] > 0 ? -13 : 21, { size: 12 }])];
+    if (id === 'apart') return E.at[3].map((p, v) => [p, v ? [0, 1, 2, 3].filter((i) => v >> i & 1).map((i) => i + 1).join('') : 'none', v & 8 ? 0 : p[0] * 0.3, (v & 8 ? 1 : 1.25) * (p[1] > 0 ? -12 : 19), { size: v & 8 ? 9.5 : 12 }]);
     return [...E.sizes['5'].map((p, i) => [p.map((v) => v * 1.17), String(i + 1), 0, 4]), [[0, 0, 0], 'the thing', 14, -10, { a: 'start' }]];
   };
 })();
