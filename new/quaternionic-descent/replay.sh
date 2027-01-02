@@ -22,8 +22,8 @@ expected = dict(rows=rows,layers=layers,parents=parents,tests=len(seen),actors=a
 assert receipt == json.loads(json.dumps(expected))
 assert __debug__
 PY
-for file in SignedDescent.lean CycleGauge.lean; do lean "$file"; done
-for file in subgroup.py anomaly.py memory.py descent.py calibration.py archive.py archive_relative.py; do
+for file in SignedDescent.lean CycleGauge.lean PairPivot.lean FlatWalsh.lean FlatArithmetic.lean higher.lean enact.lean; do lean "$file"; done
+for file in subgroup.py anomaly.py memory.py descent.py calibration.py archive.py archive_relative.py flat.py; do
     python3 "$file"
 done
 g++ -O3 -std=c++17 verify_frames.cpp -o "$work/verify_frames"
@@ -36,4 +36,16 @@ fi
 python3 native.py "$exe" --out "$work/generated" > "$work/native.json"
 cmp native-replay.json "$work/native.json"
 python3 cycle.py "$exe"
-echo 'PASS · pinned reports, Lean certificates, finite proofs, phase tables and native programs'
+cmp acquisition.json "$work/generated/receipts.json"
+python3 robust.py "$exe"
+python3 bypass.py "$exe"
+python3 higher.py "$exe"
+python3 enact.py "$exe" > "$work/enact.log"
+cmp enact.log "$work/enact.log"
+cat "$work/enact.log"
+g++ -O3 -std=c++17 erasure.cpp -o "$work/erasure"
+python3 erasure.py > "$work/lines"
+"$work/erasure" < "$work/lines" > "$work/erasure.log"
+cmp erasure.log "$work/erasure.log"
+cat "$work/erasure.log"
+echo 'PASS · pinned reports, seven Lean files, finite proofs, native programs, controller and erasures'
