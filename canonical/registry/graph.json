@@ -16188,6 +16188,435 @@
         "commit": "f73afd08c68dc799c9b65cd78fc2fbc365b74a4e",
         "path": "new/discovery-six/evidence/Exclusion.lean"
       }
+    },
+    {
+      "id": "A63",
+      "aliases": [
+        "overlap-converse"
+      ],
+      "uses": [
+        "A61",
+        "A62"
+      ],
+      "status": "conditional",
+      "source": "A63",
+      "locator": "Theorem A and §§2–5",
+      "hypotheses": "LATE shared sweeps, variable legal stages and full declared supports, or fixed simultaneous sweeps with the prescribed narrow rule and resets.",
+      "statement": "Legal F18 histories force leading observation coefficient 17/2 even on the latter public displacement span. The unrestricted lower bound remains 3k+1.",
+      "evidence": {
+        "blob": "6b4dbdddb6925a5dd07eb6658d24b79752f339b0",
+        "commit": "71646f35af2f4ab58b4026ca16f1eca6cb14b3db",
+        "path": "new/field-acquisition/OVERLAP.md"
+      }
+    },
+    {
+      "id": "A64",
+      "aliases": [
+        "affine-grid"
+      ],
+      "uses": [
+        "A63"
+      ],
+      "status": "conditional",
+      "source": "A64",
+      "locator": "Theorem B",
+      "hypotheses": "L by J grid with X linear and B affine in d hidden bits. Every nonzero input requires a row of agreement and a column of ones in B.",
+      "statement": "The maximum possible d is max(L,J). Nonlinear corrections fall outside this obstruction.",
+      "evidence": {
+        "blob": "6b4dbdddb6925a5dd07eb6658d24b79752f339b0",
+        "commit": "71646f35af2f4ab58b4026ca16f1eca6cb14b3db",
+        "path": "new/field-acquisition/OVERLAP.md"
+      }
+    },
+    {
+      "id": "A65",
+      "aliases": [
+        "overlap-proof"
+      ],
+      "uses": [
+        "A64",
+        "A62"
+      ],
+      "status": "lean-replay",
+      "source": "A65",
+      "locator": "obstruction, horizontal, vertical, tariff and supports",
+      "hypotheses": "Supply the small-list kernel property for the two index sets and the stated schedule inequalities.",
+      "statement": "The kernel alternatives obstruct a passing grid. The two directional examples and the cost inequalities replay separately from reachability of the adversary.",
+      "evidence": {
+        "blob": "8ea29020094979b53626e8e624d026a0158424b8",
+        "commit": "71646f35af2f4ab58b4026ca16f1eca6cb14b3db",
+        "path": "new/field-acquisition/Overlap.lean"
+      }
+    },
+    {
+      "id": "X62",
+      "aliases": [
+        "six-start-closure"
+      ],
+      "uses": [
+        "X54",
+        "X55",
+        "X60"
+      ],
+      "status": "reported",
+      "source": "X62",
+      "locator": "All-absence path and free suffix recursion",
+      "hypotheses": "Warm six-turn starts under 24 operations. Allow all ten observations for the exclusion step and demand a legal exit.",
+      "statement": "Five of 89 orbits fail even with free suffix reads. The first paid policy witnesses 3888 of 4104 surviving starts. Its mean is an upper bound distinct from the optimized endpoint.",
+      "evidence": {
+        "blob": "881fad379e96e5097936a62def8a52de028a9b97",
+        "commit": "ecf9a2dcb227b076df89e4867cedb3a8dcc53cce",
+        "path": "new/discovery-six/BOUNDARY.md"
+      }
+    },
+    {
+      "id": "X63",
+      "aliases": [
+        "six-resource-split"
+      ],
+      "uses": [
+        "X56",
+        "X58",
+        "X62"
+      ],
+      "status": "reported",
+      "source": "X63",
+      "locator": "Offline and online",
+      "hypotheses": "Measured endpoint jobs and the supplied signed reader distribution. Dispatcher trials use prerecorded responses.",
+      "statement": "216.574315 CPU seconds for ten successful jobs excludes previous and failed work. Packed image 1747984 bytes with 12 live carry bytes. Dropping sign correction fails 16453187 trials. No demonstrated dispatcher speedup.",
+      "evidence": {
+        "blob": "6e8bfff25c45bc96c0111fe45c885e21fa845167",
+        "commit": "ecf9a2dcb227b076df89e4867cedb3a8dcc53cce",
+        "path": "new/discovery-six/COST.md"
+      }
+    },
+    {
+      "id": "M88",
+      "aliases": [
+        "paired-defect"
+      ],
+      "uses": [
+        "M36",
+        "M51"
+      ],
+      "status": "reported",
+      "source": "M88",
+      "locator": "38.1 repaired minimum",
+      "hypotheses": "Closed two-write problem, repaired two-reading test with penalty 28 and all copy orders k at least two.",
+      "statement": "Q at most 32 iff every repaired minimum is nonpositive. Extra full input unitary invariance forces rejection at 1163 for penalties 8 through 28 and cannot be imposed without loss.",
+      "evidence": {
+        "blob": "dde980b8a8430d16e9a8848a6ce5685f3d79c71a",
+        "commit": "0cbb65e980c5359078af2025af7209c22b709f36",
+        "path": "new/integration/report-38/01-test.md"
+      }
+    },
+    {
+      "id": "M89",
+      "aliases": [
+        "pauli-price"
+      ],
+      "uses": [
+        "M88"
+      ],
+      "status": "conditional",
+      "source": "M89",
+      "locator": "38.2 attaining both",
+      "hypotheses": "Square sender, nondegenerate six-dimensional Pauli factors. Allow independent complex input changes on the two slots.",
+      "statement": "The lexicographic minimum of the scaled complementary defects (2048c,8192c′) is (3,135). Convex containment of price pairs supplies no random-flag channel.",
+      "evidence": {
+        "blob": "baaba672a804c78683487f205c019eab07d9bda3",
+        "commit": "0cbb65e980c5359078af2025af7209c22b709f36",
+        "path": "new/integration/report-38/02-frame.md"
+      }
+    },
+    {
+      "id": "M90",
+      "aliases": [
+        "copy-obstruction"
+      ],
+      "uses": [
+        "M88",
+        "M89"
+      ],
+      "status": "reported",
+      "source": "M90",
+      "locator": "38.3 trial endpoints",
+      "hypotheses": "Unreduced proof-copy test with dimension 256 and q=32.",
+      "statement": "Strictly negative scores persist through 6149 copies at penalty 28, through 6116 at 8 and through 6067 with fixed full two-copy input marginal in the square space. This certifies neither a service nor sharpness over all trials.",
+      "evidence": {
+        "blob": "f47b81bfcd8903f25da8af2b7ee9babcac146834",
+        "commit": "0cbb65e980c5359078af2025af7209c22b709f36",
+        "path": "new/integration/report-38/03-obstruction.md"
+      }
+    },
+    {
+      "id": "M91",
+      "aliases": [
+        "live-wire-odds"
+      ],
+      "uses": [
+        "M17",
+        "U50"
+      ],
+      "status": "physical-model",
+      "source": "M91",
+      "locator": "§§1–4",
+      "hypotheses": "Finite prescribed crossings, identical installed path, private fresh live mask never returned, guarded ingress, first rejection stops. Each slot uses seven private decision signs.",
+      "statement": "For whole-run acceptance p the nonidentity live remainder has joint mass at most min(p,(1−p)/112), sharply at most 1/113. A bound independent of p on the conditional error does not follow.",
+      "evidence": {
+        "blob": "42cb2043f75b034eb2c74610794033cfb7431fd4",
+        "commit": "86771b8c2b36faaea780d6869000e4306d4154dd",
+        "path": "new/master-unification/matching/WIRE.md"
+      }
+    },
+    {
+      "id": "M92",
+      "aliases": [
+        "wire-arithmetic"
+      ],
+      "uses": [
+        "M91"
+      ],
+      "status": "lean-replay",
+      "source": "M92",
+      "locator": "firstFailure, odds, allotment and rounds",
+      "hypotheses": "Rational first-fault charges and rejection inequality, fixed menu and stated scalar recurrence.",
+      "statement": "The finite sum bound, nine frame allocation and 1/113 recurrence replay. These checks assume the reduction from the physical channel.",
+      "evidence": {
+        "blob": "ef28e5415d3ae4db4b92b958611fba9abd1ceb58",
+        "commit": "86771b8c2b36faaea780d6869000e4306d4154dd",
+        "path": "new/master-unification/matching/Wire.lean"
+      }
+    },
+    {
+      "id": "M93",
+      "aliases": [
+        "return-depth"
+      ],
+      "uses": [
+        "M91"
+      ],
+      "status": "conditional",
+      "source": "M93",
+      "locator": "§§1–2",
+      "hypotheses": "Time-homogeneous classical receiving path with at most n states, repeatable reset, complete joint returns, active inputs before copying and exact laws.",
+      "statement": "Agreement with the prescribed fresh product law on all length n words extends to causal use. Depth n can be necessary. A three-state path passes pairs yet leaks on the third call. Finite samples require separate transfer bounds.",
+      "evidence": {
+        "blob": "f145eb5db3017a4c6f3eae4a994e27aa9461a3a8",
+        "commit": "86771b8c2b36faaea780d6869000e4306d4154dd",
+        "path": "new/master-unification/matching/boundary/README.md"
+      }
+    },
+    {
+      "id": "M94",
+      "aliases": [
+        "return-horizon"
+      ],
+      "uses": [
+        "M93"
+      ],
+      "status": "lean-replay",
+      "source": "M94",
+      "locator": "horizon, rare and prefixContrast",
+      "hypotheses": "A discrepant path in a finite stock, and the specific four-bit discrepancy and noisy XOR formulas.",
+      "statement": "Deleting loops gives a discrepant sublist of length at most the stock size. Four inputs out of sixteen trigger discrepancy and the two-step contrast is one quarter. The full stochastic extension uses the row-span proof.",
+      "evidence": {
+        "blob": "d72c3ca3d40740a2b7c0b2c89f3cfe37ec20af61",
+        "commit": "86771b8c2b36faaea780d6869000e4306d4154dd",
+        "path": "new/master-unification/matching/boundary/Cut.lean"
+      }
+    },
+    {
+      "id": "J47",
+      "aliases": [
+        "ray-exclusion"
+      ],
+      "uses": [
+        "J39",
+        "J40"
+      ],
+      "status": "reported",
+      "source": "J47",
+      "locator": "§§1–3",
+      "hypotheses": "Stationary hidden qubit at twelve contacts. Retain all measurement equations and impose the common direction condition at saturated leaves.",
+      "statement": "The 82-node relaxation escapes the translation test. The ray obstruction removes 14 of 15 leaves. Report 1948 admits terminal identities and a stabilizer assignment without establishing causal realization. The unrestricted interval remains 12–38.",
+      "evidence": {
+        "blob": "db1786ceeac43a4bd43cb6113447555a28941459",
+        "commit": "43b082f52fae33cacccc3e087dab3e273e6c017d",
+        "path": "new/phase-orbits/README.md"
+      }
+    },
+    {
+      "id": "J48",
+      "aliases": [
+        "orbit-identities"
+      ],
+      "uses": [
+        "J47"
+      ],
+      "status": "lean-replay",
+      "source": "J48",
+      "locator": "first, second and orbit",
+      "hypotheses": "The specified signed products in the two-dimensional matrix model.",
+      "statement": "Two polynomial identities combine across an arbitrary middle matrix. The replay stops at algebraic equality and does not construct a controller.",
+      "evidence": {
+        "blob": "1c5e74179932f0eb1f6e7c03ad18ac8a07bef614",
+        "commit": "43b082f52fae33cacccc3e087dab3e273e6c017d",
+        "path": "new/phase-orbits/Orbit.lean"
+      }
+    },
+    {
+      "id": "C101",
+      "aliases": [
+        "Core-CI",
+        "scalar-orientations"
+      ],
+      "uses": [
+        "C100"
+      ],
+      "status": "conditional",
+      "source": "C101",
+      "locator": "Classification",
+      "hypotheses": "Nonsingular binary Q with alternating B. Linear T satisfies order-three polynomial and B(x,Tx)=Q(x).",
+      "statement": "Compatible maps exist exactly for the anisotropic-plane sum type. Hermitian basis transport yields one conjugacy class with 4480 J8 maps and 2240 unoriented line partitions.",
+      "evidence": {
+        "blob": "423f58f77723ddd7849d0e55f054d76bba20ff2c",
+        "commit": "6ee0ffb2b0e22fe5c065871d8602a9191c000854",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/CORE-CI-FOUR-SCALAR-GEOMETRY.md"
+      }
+    },
+    {
+      "id": "G30",
+      "aliases": [
+        "scalar-charged-turn-length"
+      ],
+      "uses": [
+        "C101"
+      ],
+      "status": "conditional",
+      "source": "G30",
+      "locator": "Sharp native realization",
+      "hypotheses": "All charged actors available on the same binary bank.",
+      "statement": "Two charged turns per Hermitian unit line realize T. Its full displacement rank gives lower bound 2m. The fixed installed J8 port permutations realize a 38-map subset.",
+      "evidence": {
+        "blob": "423f58f77723ddd7849d0e55f054d76bba20ff2c",
+        "commit": "6ee0ffb2b0e22fe5c065871d8602a9191c000854",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/CORE-CI-FOUR-SCALAR-GEOMETRY.md"
+      }
+    },
+    {
+      "id": "G31",
+      "aliases": [
+        "scalar-complete-action-queries"
+      ],
+      "uses": [
+        "C101"
+      ],
+      "status": "conditional",
+      "source": "G31",
+      "locator": "Silent coisotropic cut",
+      "hypotheses": "Queries to a fixed compatible T return Tx exactly. Binary dimension 2m.",
+      "statement": "The optimal full-action count is m−1 when m≥2, and one at m=1. A singular T-line yields uniqueness once T is known on its perpendicular.",
+      "evidence": {
+        "blob": "423f58f77723ddd7849d0e55f054d76bba20ff2c",
+        "commit": "6ee0ffb2b0e22fe5c065871d8602a9191c000854",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/CORE-CI-FOUR-SCALAR-GEOMETRY.md"
+      }
+    },
+    {
+      "id": "G32",
+      "aliases": [
+        "scalar-j8-binary-optimum"
+      ],
+      "uses": [
+        "G31"
+      ],
+      "status": "finite-acquisition",
+      "source": "G32",
+      "locator": "7+3+3 decision tree",
+      "hypotheses": "J8, complete compatible class, reproducible fixed map, ordinary binary comparisons at selected action inputs.",
+      "statement": "The independent source replay confirms 4480 leaves and 1146880 state checks. Three inputs with seven, three and three binary reads attain the information bound of thirteen.",
+      "evidence": {
+        "blob": "423f58f77723ddd7849d0e55f054d76bba20ff2c",
+        "commit": "6ee0ffb2b0e22fe5c065871d8602a9191c000854",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/CORE-CI-FOUR-SCALAR-GEOMETRY.md"
+      }
+    },
+    {
+      "id": "G33",
+      "aliases": [
+        "scalar-relative-commuting"
+      ],
+      "uses": [
+        "C101"
+      ],
+      "status": "conditional",
+      "source": "G33",
+      "locator": "Commuting sector",
+      "hypotheses": "Fix T and conjugate under its unitary centralizer.",
+      "statement": "A commuting S is T on a nonsingular Hermitian summand and T inverse on its complement. The ranks classify the commuting sector, totaling 322 choices in J8.",
+      "evidence": {
+        "blob": "a5ec1af13b7aa93d0c894783ee4cfebd2fc6c009",
+        "commit": "6ee0ffb2b0e22fe5c065871d8602a9191c000854",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/core-ci-relative/CORE-CI-RELATIVE-QUATERNIONIC.md"
+      }
+    },
+    {
+      "id": "G34",
+      "aliases": [
+        "scalar-relative-orbits"
+      ],
+      "uses": [
+        "G33"
+      ],
+      "status": "finite-acquisition",
+      "source": "G34",
+      "locator": "Relative orbit table",
+      "hypotheses": "Fixed original J8 direct orientation T. Exhaustive conjugation by its complete unitary centralizer.",
+      "statement": "The 77760-element centralizer partitions all 4480 orientations into twelve orbits. The one with order-four TS has 270 members.",
+      "evidence": {
+        "blob": "a5ec1af13b7aa93d0c894783ee4cfebd2fc6c009",
+        "commit": "6ee0ffb2b0e22fe5c065871d8602a9191c000854",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/core-ci-relative/CORE-CI-RELATIVE-QUATERNIONIC.md"
+      }
+    },
+    {
+      "id": "G35",
+      "aliases": [
+        "scalar-native-quaternion-group"
+      ],
+      "uses": [
+        "G34"
+      ],
+      "status": "conditional",
+      "source": "G35",
+      "locator": "Quaternion subgroup",
+      "hypotheses": "The order-four TS orbit on unchanged J8 B,Q, including the supplied explicit matrix S.",
+      "statement": "G=TS and its T conjugate H generate faithful Q8. Conjugation by T produces an order-24 binary tetrahedral group. The nonidentity central involution fixes six dimensions and has displacement rank two.",
+      "evidence": {
+        "blob": "a5ec1af13b7aa93d0c894783ee4cfebd2fc6c009",
+        "commit": "6ee0ffb2b0e22fe5c065871d8602a9191c000854",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/core-ci-relative/CORE-CI-RELATIVE-QUATERNIONIC.md"
+      }
+    },
+    {
+      "id": "G36",
+      "aliases": [
+        "scalar-quaternion-scope"
+      ],
+      "uses": [
+        "G35"
+      ],
+      "status": "conditional",
+      "source": "G36",
+      "locator": "Replay scope and prior art",
+      "hypotheses": "Binary grade maps and composition. No extra physical quaternionic reference.",
+      "statement": "The central involution is a distinguishable grade action. Binary scalar negation acts trivially. These group relations supply no characteristic-zero quaternion algebra, physical amplitude phase or source occurrence.",
+      "evidence": {
+        "blob": "a5ec1af13b7aa93d0c894783ee4cfebd2fc6c009",
+        "commit": "6ee0ffb2b0e22fe5c065871d8602a9191c000854",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/core-ci-relative/CORE-CI-RELATIVE-QUATERNIONIC.md"
+      }
     }
   ],
   "discovery": {
@@ -16217,7 +16646,7 @@
     "mathlib_replay": "batch.json",
     "advances": "advances.json",
     "supplementary_native": "advance-native.json",
-    "supplement_cutoff": "2027-01-02T19:09:13Z",
+    "supplement_cutoff": "2027-01-02T19:16:06Z",
     "further": "further.json"
   }
 }

@@ -490,6 +490,22 @@
       "'Stable.Cover.transition' depends on axioms: [propext, Classical.choice, Quot.sound]"
     ]
   },
+  "Cut41": {
+    "commit": "86771b8c2b36faaea780d6869000e4306d4154dd",
+    "path": "new/master-unification/matching/boundary/Cut.lean",
+    "blob": "d72c3ca3d40740a2b7c0b2c89f3cfe37ec20af61",
+    "imports": [
+      "Std"
+    ],
+    "axiom_lines": [
+      "'ReturnCut.count' depends on axioms: [propext]",
+      "'ReturnCut.suffix' depends on axioms: [propext]",
+      "'ReturnCut.erase' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'ReturnCut.horizon' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'ReturnCut.rare' does not depend on any axioms",
+      "'ReturnCut.prefixContrast' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
   "Cyclic": {
     "commit": "2090d5b058641a41251f651edb1fea259a3269c9",
     "path": "new/nonabelian-fusion/Cyclic.lean",
@@ -1148,6 +1164,19 @@
       "'Radial.testMenu' depends on axioms: [propext, Classical.choice, Quot.sound]"
     ]
   },
+  "Orbit41": {
+    "commit": "43b082f52fae33cacccc3e087dab3e273e6c017d",
+    "path": "new/phase-orbits/Orbit.lean",
+    "blob": "1c5e74179932f0eb1f6e7c03ad18ac8a07bef614",
+    "imports": [
+      "Std"
+    ],
+    "axiom_lines": [
+      "'Orbit.first' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Orbit.second' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Orbit.orbit' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
   "Origin39": {
     "commit": "dccd2fb30376ee21b05f002982cbeb58cbe42268",
     "path": "new/unpointed-history/Origin.lean",
@@ -1175,6 +1204,27 @@
       "'Outside.nineInsufficient' depends on axioms: [propext, Classical.choice, Quot.sound]",
       "'Outside.binarySlot' depends on axioms: [propext, Classical.choice, Quot.sound]",
       "'Outside.badClass' depends on axioms: [propext, Quot.sound]"
+    ]
+  },
+  "Overlap41": {
+    "commit": "71646f35af2f4ab58b4026ca16f1eca6cb14b3db",
+    "path": "new/field-acquisition/Overlap.lean",
+    "blob": "8ea29020094979b53626e8e624d026a0158424b8",
+    "imports": [
+      "Std"
+    ],
+    "axiom_lines": [
+      "'Overlap.rowBlock' depends on axioms: [propext]",
+      "'Overlap.diagBlock' does not depend on any axioms",
+      "'Overlap.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Overlap.horizontal' does not depend on any axioms",
+      "'Overlap.vertical' depends on axioms: [propext]",
+      "'Overlap.selected' depends on axioms: [propext]",
+      "'Overlap.column' depends on axioms: [propext]",
+      "'Overlap.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Overlap.allInner' depends on axioms: [propext, Quot.sound]",
+      "'Overlap.tariff' depends on axioms: [propext, Quot.sound]",
+      "'Overlap.supports' depends on axioms: [propext, Quot.sound]"
     ]
   },
   "PairChart": {
@@ -1893,6 +1943,25 @@
       "'Weyl.distance' depends on axioms: [propext, Classical.choice, Quot.sound]",
       "'Weyl.spectator' depends on axioms: [propext, Classical.choice, Quot.sound]",
       "'Weyl.brackets' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  "Wire41": {
+    "commit": "86771b8c2b36faaea780d6869000e4306d4154dd",
+    "path": "new/master-unification/matching/Wire.lean",
+    "blob": "ef28e5415d3ae4db4b92b958611fba9abd1ceb58",
+    "imports": [
+      "Std"
+    ],
+    "axiom_lines": [
+      "'Wire.firstFailure' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Wire.odds' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Wire.selection' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Wire.average' depends on axioms: [propext, Quot.sound]",
+      "'Wire.allotment' does not depend on any axioms",
+      "'Wire.rounds' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Wire.six' depends on axioms: [propext, Quot.sound]",
+      "'Wire.frames' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Wire.cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]"
     ]
   },
   "Worlds39": {

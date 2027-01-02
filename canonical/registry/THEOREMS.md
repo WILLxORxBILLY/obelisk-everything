@@ -8171,3 +8171,223 @@ Original eight comparison masks, five excluded starts and explicit witness suppo
 The unchanged file regenerates covering words and verifies a losing three-turn suffix for each. Four-move controls pass. The finite computations use the recorded native_decide trust boundary wherever reported.
 
 Depends on [X54](#x54).
+
+## A63
+
+**overlap-converse** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/71646f35af2f4ab58b4026ca16f1eca6cb14b3db/new/field-acquisition/OVERLAP.md) · Theorem A and §§2–5
+
+LATE shared sweeps, variable legal stages and full declared supports, or fixed simultaneous sweeps with the prescribed narrow rule and resets.
+
+Legal F18 histories force leading observation coefficient 17/2 even on the latter public displacement span. The unrestricted lower bound remains 3k+1.
+
+Depends on [A61](#a61), [A62](#a62).
+
+## A64
+
+**affine-grid** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/71646f35af2f4ab58b4026ca16f1eca6cb14b3db/new/field-acquisition/OVERLAP.md) · Theorem B
+
+L by J grid with X linear and B affine in d hidden bits. Every nonzero input requires a row of agreement and a column of ones in B.
+
+The maximum possible d is max(L,J). Nonlinear corrections fall outside this obstruction.
+
+Depends on [A63](#a63).
+
+## A65
+
+**overlap-proof** · lean-replay · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/71646f35af2f4ab58b4026ca16f1eca6cb14b3db/new/field-acquisition/Overlap.lean) · obstruction, horizontal, vertical, tariff and supports
+
+Supply the small-list kernel property for the two index sets and the stated schedule inequalities.
+
+The kernel alternatives obstruct a passing grid. The two directional examples and the cost inequalities replay separately from reachability of the adversary.
+
+Depends on [A64](#a64), [A62](#a62).
+
+## X62
+
+**six-start-closure** · reported · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/ecf9a2dcb227b076df89e4867cedb3a8dcc53cce/new/discovery-six/BOUNDARY.md) · All-absence path and free suffix recursion
+
+Warm six-turn starts under 24 operations. Allow all ten observations for the exclusion step and demand a legal exit.
+
+Five of 89 orbits fail even with free suffix reads. The first paid policy witnesses 3888 of 4104 surviving starts. Its mean is an upper bound distinct from the optimized endpoint.
+
+Depends on [X54](#x54), [X55](#x55), [X60](#x60).
+
+## X63
+
+**six-resource-split** · reported · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/ecf9a2dcb227b076df89e4867cedb3a8dcc53cce/new/discovery-six/COST.md) · Offline and online
+
+Measured endpoint jobs and the supplied signed reader distribution. Dispatcher trials use prerecorded responses.
+
+216.574315 CPU seconds for ten successful jobs excludes previous and failed work. Packed image 1747984 bytes with 12 live carry bytes. Dropping sign correction fails 16453187 trials. No demonstrated dispatcher speedup.
+
+Depends on [X56](#x56), [X58](#x58), [X62](#x62).
+
+## M88
+
+**paired-defect** · reported · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/0cbb65e980c5359078af2025af7209c22b709f36/new/integration/report-38/01-test.md) · 38.1 repaired minimum
+
+Closed two-write problem, repaired two-reading test with penalty 28 and all copy orders k at least two.
+
+Q at most 32 iff every repaired minimum is nonpositive. Extra full input unitary invariance forces rejection at 1163 for penalties 8 through 28 and cannot be imposed without loss.
+
+Depends on [M36](#m36), [M51](#m51).
+
+## M89
+
+**pauli-price** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/0cbb65e980c5359078af2025af7209c22b709f36/new/integration/report-38/02-frame.md) · 38.2 attaining both
+
+Square sender, nondegenerate six-dimensional Pauli factors. Allow independent complex input changes on the two slots.
+
+The lexicographic minimum of the scaled complementary defects (2048c,8192c′) is (3,135). Convex containment of price pairs supplies no random-flag channel.
+
+Depends on [M88](#m88).
+
+## M90
+
+**copy-obstruction** · reported · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/0cbb65e980c5359078af2025af7209c22b709f36/new/integration/report-38/03-obstruction.md) · 38.3 trial endpoints
+
+Unreduced proof-copy test with dimension 256 and q=32.
+
+Strictly negative scores persist through 6149 copies at penalty 28, through 6116 at 8 and through 6067 with fixed full two-copy input marginal in the square space. This certifies neither a service nor sharpness over all trials.
+
+Depends on [M88](#m88), [M89](#m89).
+
+## M91
+
+**live-wire-odds** · physical-model · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/86771b8c2b36faaea780d6869000e4306d4154dd/new/master-unification/matching/WIRE.md) · §§1–4
+
+Finite prescribed crossings, identical installed path, private fresh live mask never returned, guarded ingress, first rejection stops. Each slot uses seven private decision signs.
+
+For whole-run acceptance p the nonidentity live remainder has joint mass at most min(p,(1−p)/112), sharply at most 1/113. A bound independent of p on the conditional error does not follow.
+
+Depends on [M17](#m17), [U50](#u50).
+
+## M92
+
+**wire-arithmetic** · lean-replay · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/86771b8c2b36faaea780d6869000e4306d4154dd/new/master-unification/matching/Wire.lean) · firstFailure, odds, allotment and rounds
+
+Rational first-fault charges and rejection inequality, fixed menu and stated scalar recurrence.
+
+The finite sum bound, nine frame allocation and 1/113 recurrence replay. These checks assume the reduction from the physical channel.
+
+Depends on [M91](#m91).
+
+## M93
+
+**return-depth** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/86771b8c2b36faaea780d6869000e4306d4154dd/new/master-unification/matching/boundary/README.md) · §§1–2
+
+Time-homogeneous classical receiving path with at most n states, repeatable reset, complete joint returns, active inputs before copying and exact laws.
+
+Agreement with the prescribed fresh product law on all length n words extends to causal use. Depth n can be necessary. A three-state path passes pairs yet leaks on the third call. Finite samples require separate transfer bounds.
+
+Depends on [M91](#m91).
+
+## M94
+
+**return-horizon** · lean-replay · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/86771b8c2b36faaea780d6869000e4306d4154dd/new/master-unification/matching/boundary/Cut.lean) · horizon, rare and prefixContrast
+
+A discrepant path in a finite stock, and the specific four-bit discrepancy and noisy XOR formulas.
+
+Deleting loops gives a discrepant sublist of length at most the stock size. Four inputs out of sixteen trigger discrepancy and the two-step contrast is one quarter. The full stochastic extension uses the row-span proof.
+
+Depends on [M93](#m93).
+
+## J47
+
+**ray-exclusion** · reported · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/43b082f52fae33cacccc3e087dab3e273e6c017d/new/phase-orbits/README.md) · §§1–3
+
+Stationary hidden qubit at twelve contacts. Retain all measurement equations and impose the common direction condition at saturated leaves.
+
+The 82-node relaxation escapes the translation test. The ray obstruction removes 14 of 15 leaves. Report 1948 admits terminal identities and a stabilizer assignment without establishing causal realization. The unrestricted interval remains 12–38.
+
+Depends on [J39](#j39), [J40](#j40).
+
+## J48
+
+**orbit-identities** · lean-replay · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/43b082f52fae33cacccc3e087dab3e273e6c017d/new/phase-orbits/Orbit.lean) · first, second and orbit
+
+The specified signed products in the two-dimensional matrix model.
+
+Two polynomial identities combine across an arbitrary middle matrix. The replay stops at algebraic equality and does not construct a controller.
+
+Depends on [J47](#j47).
+
+## C101
+
+**Core-CI, scalar-orientations** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/6ee0ffb2b0e22fe5c065871d8602a9191c000854/new/joint-acquisition-frontier/core-concordance-v1/CORE-CI-FOUR-SCALAR-GEOMETRY.md) · Classification
+
+Nonsingular binary Q with alternating B. Linear T satisfies order-three polynomial and B(x,Tx)=Q(x).
+
+Compatible maps exist exactly for the anisotropic-plane sum type. Hermitian basis transport yields one conjugacy class with 4480 J8 maps and 2240 unoriented line partitions.
+
+Depends on [C100](#c100).
+
+## G30
+
+**scalar-charged-turn-length** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/6ee0ffb2b0e22fe5c065871d8602a9191c000854/new/joint-acquisition-frontier/core-concordance-v1/CORE-CI-FOUR-SCALAR-GEOMETRY.md) · Sharp native realization
+
+All charged actors available on the same binary bank.
+
+Two charged turns per Hermitian unit line realize T. Its full displacement rank gives lower bound 2m. The fixed installed J8 port permutations realize a 38-map subset.
+
+Depends on [C101](#c101).
+
+## G31
+
+**scalar-complete-action-queries** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/6ee0ffb2b0e22fe5c065871d8602a9191c000854/new/joint-acquisition-frontier/core-concordance-v1/CORE-CI-FOUR-SCALAR-GEOMETRY.md) · Silent coisotropic cut
+
+Queries to a fixed compatible T return Tx exactly. Binary dimension 2m.
+
+The optimal full-action count is m−1 when m≥2, and one at m=1. A singular T-line yields uniqueness once T is known on its perpendicular.
+
+Depends on [C101](#c101).
+
+## G32
+
+**scalar-j8-binary-optimum** · finite-acquisition · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/6ee0ffb2b0e22fe5c065871d8602a9191c000854/new/joint-acquisition-frontier/core-concordance-v1/CORE-CI-FOUR-SCALAR-GEOMETRY.md) · 7+3+3 decision tree
+
+J8, complete compatible class, reproducible fixed map, ordinary binary comparisons at selected action inputs.
+
+The independent source replay confirms 4480 leaves and 1146880 state checks. Three inputs with seven, three and three binary reads attain the information bound of thirteen.
+
+Depends on [G31](#g31).
+
+## G33
+
+**scalar-relative-commuting** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/6ee0ffb2b0e22fe5c065871d8602a9191c000854/new/joint-acquisition-frontier/core-concordance-v1/core-ci-relative/CORE-CI-RELATIVE-QUATERNIONIC.md) · Commuting sector
+
+Fix T and conjugate under its unitary centralizer.
+
+A commuting S is T on a nonsingular Hermitian summand and T inverse on its complement. The ranks classify the commuting sector, totaling 322 choices in J8.
+
+Depends on [C101](#c101).
+
+## G34
+
+**scalar-relative-orbits** · finite-acquisition · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/6ee0ffb2b0e22fe5c065871d8602a9191c000854/new/joint-acquisition-frontier/core-concordance-v1/core-ci-relative/CORE-CI-RELATIVE-QUATERNIONIC.md) · Relative orbit table
+
+Fixed original J8 direct orientation T. Exhaustive conjugation by its complete unitary centralizer.
+
+The 77760-element centralizer partitions all 4480 orientations into twelve orbits. The one with order-four TS has 270 members.
+
+Depends on [G33](#g33).
+
+## G35
+
+**scalar-native-quaternion-group** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/6ee0ffb2b0e22fe5c065871d8602a9191c000854/new/joint-acquisition-frontier/core-concordance-v1/core-ci-relative/CORE-CI-RELATIVE-QUATERNIONIC.md) · Quaternion subgroup
+
+The order-four TS orbit on unchanged J8 B,Q, including the supplied explicit matrix S.
+
+G=TS and its T conjugate H generate faithful Q8. Conjugation by T produces an order-24 binary tetrahedral group. The nonidentity central involution fixes six dimensions and has displacement rank two.
+
+Depends on [G34](#g34).
+
+## G36
+
+**scalar-quaternion-scope** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/6ee0ffb2b0e22fe5c065871d8602a9191c000854/new/joint-acquisition-frontier/core-concordance-v1/core-ci-relative/CORE-CI-RELATIVE-QUATERNIONIC.md) · Replay scope and prior art
+
+Binary grade maps and composition. No extra physical quaternionic reference.
+
+The central involution is a distinguishable grade action. Binary scalar negation acts trivially. These group relations supply no characteristic-zero quaternion algebra, physical amplitude phase or source occurrence.
+
+Depends on [G35](#g35).

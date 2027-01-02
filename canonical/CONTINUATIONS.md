@@ -101,3 +101,7 @@ For the [dimension-twelve result](registry/THEOREMS.md#k30), the 143 allowance r
 [Core C](CANDIDATES.md) starts with a candidate. Its filter stays fixed across settings and rejects misses. A grouped answer of width log₂ n plus a constant suffices under that contract. [Core XCIX](GROUPED.md) recovers the whole frame at width 2 log₂ n plus a constant. The verifier depends on the proposed column. Using it for discovery would also require a way to supply candidates within the stated resource bound. Run `python3 -I canonical/tools/candidates.py` to check the small-frame control.
 
 The two versions of Indicial.lean illustrate a related proof issue. The historical Weyl calculation imports the original revision, while the later Indices proof uses the expanded one with the residual image theorem. The continuation checker builds the later pair under its own module directory and keeps Pivot shared. Replacing the old dependency would change what was actually verified.
+
+## Which scalar geometry did a sweep choose?
+
+[Core CI and its relative supplement](SCALAR.md) connect the [sweep equation](registry/THEOREMS.md#n61) to [the conjugacy classification](registry/THEOREMS.md#c101). An order-three sweep selects one orientation. Forgetting its direction pairs it with its inverse. With one orientation fixed, the relative position of another can still vary. The quaternionic actions are on binary grades. An implementation on a physical memory would need additional evidence about the state and the receiving path.
