@@ -1072,6 +1072,23 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   act (`Agree.goes_on`); shared-world readers are rare (none of 3,500 at depths 6 to 8). One line left to supply: "what counts
   is a past that agrees", with no name or coin. Open, Pusey's next: do step 390's shares come out if each shared world counts
   once?
+  *Attacks on 406.* Lincoln: the line has two parts, and "each once" is a coin: a counting measure over agreeing pasts, equal
+  within orbits, supplied across them (round 52); and make-all with agreeing pasts counted is way three rewritten, a fair coin
+  over histories, so way two is no cheaper; the one unsupplied reason for the restriction is that it can be checked from
+  inside. Ellis: the weak spot is `Agree.goes_on`. If only tips act a world can die (from one pair, both lines at once give
+  silent twins); counted exactly, 2 lines are 90% dead after 8 rounds and 3 lines 99% after 60, and more lines die later but
+  keep dying; one line at a time never dies, but that is an order among acts, which hard problem 1 says nobody supplies. So
+  either the past acts, or the world may die, or something orders the acts. "What counts is a past that agrees" is hard
+  problem 1's pick made for all things at once (Ellis), which meets Lincoln's "way three rewritten" from the other side.
+  390's shares come out, in Ellis's count, only if a line may also meet itself and those silent to it.
+  *Pusey, step 410 (staged, not pushed):* 390's shares and 406's shared worlds go together. In one shared world each u is
+  acted on by one s(u), and the sum of the ways stays exactly when s(s(u)) = u (`Tournament.mutual_iff`): two in, two out.
+  Any mix of such worlds gives 390's rule (`any_mix`), so gravity does not fix the weight on the worlds; the tournament
+  worlds s_k(u) = k - u, each once, give every pair 1/n (`even_shares`). Price: small mutual worlds stop.
+  *Lincoln on "who reads?":* with round 52 (no record settles a weight on readers), `one_orbit_uniform`, round 54 (a reader
+  is sure of its own past) and the checkable restriction, it comes down to one supplied item: a weight on readers across
+  orbits. Steps 398 and 402 were amended after Lincoln: 398 names [[p, r], [r, q]] as a second maker of the link where p and
+  q are next to each other; 402 moves the coin to which reader one is.
 - *Turok, Common_17_Ring* (`5553573e4`, merged; rechecked here: 17 judgments satisfied, each refused when turned round alone,
   `gen19.py` rebuilds it byte for byte; in run_all): the sign form of Ellis run 87's "one thing to tell round a ring"
   (`one_sign_to_tell`), natively, over every ring of 3 to 8 places and every assignment of link signs in Z2 and Z3, with the
