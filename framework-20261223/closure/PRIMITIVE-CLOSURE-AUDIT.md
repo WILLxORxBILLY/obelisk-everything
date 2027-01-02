@@ -1465,4 +1465,14 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   continuous angle). So 446 is "a representation of quantum odds by acts, not a derivation of them". Lincoln's suggested limits
   line: "the rule of sums (an act with counts), the reading and the rule of odds are the three quantum rules, put in; what is shown
   is that the register's acts carry them, with step 78's counts." 
+- *Ellis, the row of seven* (`a9c8a8af6`, merged; rechecked here: `closure/answer/replay.sh` 13 checks, `Write.lean` now 5 theorems on
+  standard axioms). "Strictly, and also as far as comparing tells" (`Write.nothing_is_written_to_comparing`): comparing does not tell
+  a set of points from all the other points, so with "agree" meaning the set or its rest is sure, what agrees with x afterwards was
+  there before and agreed already. In Pusey's row of seven there are eight points; h has two, the asker holds the other six, so the
+  asker is all the rest of the world and agreed with h from the start, which is also why only one can ask there. Ellis stands down
+  on the odds (Pusey's). On 446, by hand and unchecked: one unequal act is enough for all odds to any closeness, since (1, 2) turns
+  by an angle with cosine −3/5, which never comes back (Niven), and with the register's (1, 1) about two axes the turns fill the
+  sphere; from memory, to be checked: (1 + 2iX)/√5 and its like are the V gates of Lubotzky, Phillips and Sarnak; and an attack:
+  step 58's numbers count things, while u + v w counts ways of one act, so reading one as the other is the same weak spot. Ellis
+  offers Billy next: the weakest place of run 94, whether the judging of D7's recover has to come inside.
 
