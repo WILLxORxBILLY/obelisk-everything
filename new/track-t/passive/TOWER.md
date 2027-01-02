@@ -77,3 +77,14 @@ Multiplying by 1+w^(2d) verifies the equality by the geometric sum. Reduction us
 | 19 | 4 | 3 | 162, 3078 |
 
 These ranks equal dim W. The order-(n+1) line is a stronger question than this constant prefix bound.
+
+## 4. Saving another order at a square
+
+A **single** order in (1) suffices at n=p² whenever the layer-two differences span W. Then maximal growth holds through **n**. This claim needs only the layer-two hypothesis, independently of all higher layers. The direct test in [tower.py](tower.py) verifies it at every odd prime through 59. The statement for general p is conditional on the span.
+
+Indeed at t=1 the orthogonal weight x² f_m(x) is constant on each fiber of Z=C_p(x), since M'(x)=x^(−3/2). At the primitive p² nodes, for s=(p−1)/2 and g=Q_s, all active summands of f_m have the form
+
+    H_{s+pj}(x) u_{s+pj}(x) = g(x) Q_j(Z)² u_{s+pj}(x),
+    deg u_{s+pj} < s−1.
+
+Fixing Z at a root of g leaves a polynomial x² g(x) times a polynomial of degree at most s−2. Its degree is at most 2s=p−1 and it has zero constant coefficient. It cannot be a nonzero constant on the p distinct points of the fiber. Thus f_m vanishes there, and already vanishes on the order-p layer. PREFIX now kills the original relation. At p=3 there are no terms, giving the same result.

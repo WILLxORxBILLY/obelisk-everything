@@ -6,6 +6,10 @@ sys.path.insert(0,str(here.parent))
 from arena import exact,H,s
 from repair import params
 from prefix import prefix as proven
+known={r['n'] for r in json.loads((here/'carry.json').read_text())}
+transfer=json.loads((here/'transfer.json').read_text())
+eta={r['n']:r['defect'] for r in transfer['odd']}
+eta.update({int(p)**2:v for p,v in transfer['prime_squares'].items()})
 def data(n):
     K=n-1
     b=n//(n&-n)
@@ -18,11 +22,24 @@ def data(n):
     prime=n%2==1 and not d
     terminal=1+d//2 if n%2 else n+deficit-1
     if n%2:prefix=max(prefix,proven(n))
-    if prime or n==9:prefix=n+1;terminal=1
+    if n in eta:terminal=min(terminal,1+eta[n])
+    if b==1 and n>=4:
+        q=next(s for s in range(n.bit_length()+5) if 2*s+(s+1)//2>=n.bit_length()+4)
+        prefix=max(prefix,n-1)
+        deficit=min(deficit,q-1)
+        terminal=min(terminal,n//2+q)
+    if n%2:
+        for p in (3,5,7,11,13,17,19):
+            v=n
+            while v%p==0:v//=p
+            if v==1:prefix=max(prefix,n-1)
+    fixed=prime or n in known or eta.get(n)==0
+    if fixed:prefix=n+1;terminal=1
+    if prefix>=n:deficit=0
     a=(n&-n).bit_length()-1
     linear=2*n+2+((n+1)//8 if n!=7 else 0) if n%2 else 2*K+(b//2)*((a+5)//3)+(a+4)//2+3*n//2-1
     assert linear<=4*n
-    return dict(n=n,prime=prime,fast=w["fast"],linear=linear,terminal=terminal,odd=b,overlaps=overlaps,d=d,binary=binary,deficit=deficit,prefix=prefix,
+    return dict(n=n,fixed=fixed,prime=prime,fast=w["fast"],linear=linear,terminal=terminal,odd=b,overlaps=overlaps,d=d,binary=binary,deficit=deficit,prefix=prefix,
                 latest=min(w["short"],linear,n+1+terminal,n*n-(n//2)*(n-2)),N=n*(n+1))
 def test(n):
     h=H.Cone3D(n);A,R=exact(h)

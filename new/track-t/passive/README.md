@@ -1,6 +1,6 @@
 # The passive odd-ring theorem
 
-[Joint proof](JOINT.md) · [Staircase](STAIRS.md) · [Path inverse](LIFT.md) · [Interactive atlas](atlas.html) · [Print plate](passive.pdf) · [Source ledger](../LEDGER.md) · [Sibling handoff](../HANDOFF.md)
+[Joint proof](JOINT.md) · [Staircase](STAIRS.md) · [Path inverse](LIFT.md) · [Interactive atlas](atlas.html) · [Print plate](passive.pdf) · [Composite plate](composites.pdf) · [Source ledger](../LEDGER.md) · [Sibling handoff](../HANDOFF.md)
 
 **For the actual Cone3D(n), every n≥2, g fixed at zero, the fine pooled time record determines the entire initial state.** The result concerns the exact mathematical model. It allows coincident sheet eigenvalues. It uses the odd-ring and average-face arithmetic in the original host. No extra readings, exchange changes or resets enter the proof.
 
@@ -41,7 +41,7 @@ The [irregular ascending counterexamples](../COUNTEREXAMPLE.md) survive. The arg
 
 ## The last two orders
 
-The [new bound](PREFIX.md) is 1+D/2 at order n+1 for every odd n. [The earlier period proof](PERIOD.md) bounds the rational order-(n+1) kernel by 1+D+e(n) at every odd n. D is the noncentral binary overlap count and e(n) is floor((n+1)/8) except e(7)=0. The proof uses a repeating subgroup state, with a 32-ring induction step. The [higher precision quotient](quotient.py) gives full staircase certificates at 41, 43, 97 and 257. The atlas shows the general bounds and highlights the separate n=9 certificate.
+The [new bound](PREFIX.md) is 1+D/2 at order n+1 for every odd n. [The earlier period proof](PERIOD.md) bounds the rational order-(n+1) kernel by 1+D+e(n) at every odd n. D is the noncentral binary overlap count and e(n) is floor((n+1)/8) except e(7)=0. The proof uses a repeating subgroup state, with a 32-ring induction step. The [higher precision quotient](quotient.py) gives full staircase certificates at 41, 43, 97 and 257. The atlas combines general bounds with separate finite certificates. Panels 09 and 10 show the digit lifts and the eight preparations at 25.
 
 ## What the staircase still needs
 

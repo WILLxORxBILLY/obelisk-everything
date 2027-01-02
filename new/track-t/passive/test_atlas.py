@@ -10,7 +10,7 @@ with sync_playwright() as pw:
     assert 'Rank 89 of 90' in p.inner_text('#rank')
     assert 'exactly 2' in p.inner_text('#binary')
     p.click('[data-n="15"]')
-    assert 'order 15' in p.inner_text('#scope') and 'order 13' in p.inner_text('#scope')
+    assert 'order 16' in p.inner_text('#scope') and 'order 13' in p.inner_text('#scope')
     assert '10 required' in p.inner_text('#contradiction')
     p.select_option('#divisor','5')
     assert '12 required' in p.inner_text('#contradiction')
@@ -53,6 +53,18 @@ with sync_playwright() as pw:
         seen.add(p.text_content('#digits'))
         p.press('#prep','ArrowRight')
     assert len(seen)==64
+    for n in p.locator('#carryN option').all_text_contents():
+        p.select_option('#carryN',n)
+        p.press('#bits','End')
+        assert '1 independent direction left' in p.inner_text('#left')
+        assert str(int(n)*(int(n)+1)-1) in p.inner_text('#path')
+    for m in ['256','512']:
+        p.select_option('#mod25',m)
+        p.press('#until25','Home')
+        for j,expected in enumerate([1,2,8]):
+            assert str(expected if m=='512' else 1)+' distinct' in p.inner_text('#count25')
+            p.press('#until25','ArrowRight')
+    assert 'NaN' not in p.inner_html('main')
     for w in [360,768,1280]:
         p.set_viewport_size({'width':w,'height':900})
         assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')

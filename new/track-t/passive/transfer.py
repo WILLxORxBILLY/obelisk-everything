@@ -56,7 +56,7 @@ def defect(n,r=0,info=False):
     if info:return idx,solve(cols)
     return len(solve(cols))
 
-def square(p):
+def square(p,columns=False):
     """Half-size map for the prime square, only degree O(p) polynomials needed."""
     def trace(a):
         x,y=0,2
@@ -74,6 +74,7 @@ def square(p):
                 z=div(mul(x,mul(l,l)),g)
                 v|=rem(z,g)<<(k*s)
             cols.append(v)
+    if columns:return cols
     return len(solve([v^(1<<i) for i,v in enumerate(cols)]))
 
 if __name__=='__main__':

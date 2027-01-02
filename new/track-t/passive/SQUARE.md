@@ -42,3 +42,5 @@ Finally, for any polynomial W the coefficient of X⁻¹ in H_λ W/g² equals the
     Σ_{g(x)=0} x³ (H_λ W)'(x),
 
 because g'(x)²=x⁻³. By cancellation of H_λ the same coefficient equals [W/g]₊(λ). Apply this with W=L_kj² R_j. Its differentiated square contributes zero. This gives (1) exactly. The verifier compares the two transfer calculations at p=3,5,7,11.
+
+As an additional check, [layers.py](layers.py) evaluates the two maps in [LAYERS](LAYERS.md) in the opposite order, keeping the original polynomial M of degree (p²−1)/2. This computes each column of (1) independently of the differentiated trace. All columns agree at every odd prime through 37, including the 324 columns at 37².

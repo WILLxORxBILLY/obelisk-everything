@@ -48,6 +48,10 @@ def residue_rank(p,a):
 
 
 def verify():
+    for p in range(3,60,2):
+        if all(p%d for d in range(2,p)):
+            assert residue_rank(p,2)==(p-1)**2//2
+    print("Layer-two square test passed at odd primes through 59")
     for p,A in [(3,2),(5,3),(7,3),(11,4),(13,4),(17,4),(19,4)]:
         assert pow(2,p-1,p*p)!=1
         witness=isolate(p,A)

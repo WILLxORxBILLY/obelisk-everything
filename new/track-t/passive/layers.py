@@ -36,6 +36,25 @@ def center(n):
             cols[j]^=apply(F,rem(div(W<<j,M),g))
     return cols
 
+def compare_square(p):
+    # Reverse the order of the two maps in LAYERS (1). Work modulo the
+    # original M of degree (p*p-1)/2 without taking the fiber trace.
+    s=p//2
+    M=path(p*p//2)
+    g=path(s)
+    idx=range(s,p*p//2,p)
+    W=[mul(path(i),path(i)) for i in idx]
+    cols=[]
+    for i in idx:
+        B=div(path(i),g)
+        D=mul(path(i-1),path(i+1))
+        E=times(B<<1,inverse(D,M),M)^div(M,g)
+        for j in range(s):
+            F=times(E,rem(path(s-1)<<(j+1),g),M)
+            cols.append(sum(rem(div(mul(F,v),M),g)<<(s*k)
+                            for k,v in enumerate(W)))
+    assert cols==square(p,columns=True)
+
 def test(p,a):
     C=[0]*(p//2)
     M=path(p//2)
@@ -59,4 +78,6 @@ def test(p,a):
         C,M,prev=D,path(n//2),eta
 
 if __name__=='__main__':
+    for p in (3,5,7,11,13,17,19,23,29,31,37):compare_square(p)
+    print('Every prime-square column agrees through 37²')
     for p,a in [(3,5),(5,3),(7,3),(11,2),(13,2)]:test(p,a)
