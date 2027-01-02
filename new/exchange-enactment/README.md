@@ -1,5 +1,13 @@
 # From a possible exchange to an issued act
 
+**A possible exchange never forces its own issue in the stripped model.** The original cube still specifies its neighbour response by one question at a time. A stronger result holds in every dimension. All uniform profile laws expressible by other, produce and turn have turn-free expressions. The single missing fact is whether any expression is evaluated at all. Even granting activity, every directed exchange in a component can recur without any first occurrence.
+
+[Occurrence and fair histories](FIRST.md) · [All-arity theorem](UNIVERSAL.md) · [Optimal binary costs](NORMAL.md) · [One exchange](SINGLE.md) · [Symmetry and choice](SELECTION.md) · [Verification and sources](HANDOFF.md)
+
+Download [Lab.html](Lab.html) and open locally. Each panel uses exact finite evidence. The directed walks move one edge per user request.
+
+![Offline lab showing the original cube, the comparison gate and a beginningless legal path](Preview.png)
+
 ## Strip the batch operation and the clock
 
 No round, update schedule, composition of increments, actual event observation, initial charge, persistent record or time axis is assumed. Each expression is a separate question about a value. Depth below means the nesting of an expression, never elapsed time. Other is used to name a profile. The only constructor in the actor search is **produce** on two available terms. Positive inputs with grades u and v return u+v. All other inputs return zero. F18 turn supplies the counterfactual response of a target. The eight original ports give a test case, without any assertion that this was an initial configuration.
