@@ -2983,6 +2983,24 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   made, and 27 are not; c is silent to the 15 links of the six and other to the 20 made acts that hold the point that stays. My reading,
   not checked further: a point with no link of its own is a point whose links weigh 0, so "stays put" is one orbit of acts where "each way
   counts once" does not hold, Lincoln's pattern, and Finster's slow heavy thing is a small weight in that orbit.]
+- *Step 566 (Pusey, `042c966ff`; rechecked here: `SeesBoth.lean` (4 theorems) compiles on Mathlib v4.15.0 with axioms as logged and no
+  `sorryAx`; `SeesBothScan.py` reruns to its log; no `.obl`), why nobody sees both.* A thing at two places tells the charges near it, each
+  by where it is (562), and for each charge o says how much it is still the same in the two ways (1 told nothing, 0 told all); to see that
+  the thing is at both is to compare the two ways (454), so who leaves out a charge that was told all sees nothing of it (`misses_one`), and
+  who leaves out many, each with at most r, sees at most r to the power of how many (`misses_some`). Counted: ten charges after 400 rounds,
+  1 for who reaches all ten, 0.0107 at most for who leaves out one, 0.0000 for two or more; a charge at each place of a box of 19 places
+  each way, 34, 434 and 2,164 with more than half lost after 10, 100 and 1,000 rounds, leaving 1 part in 10^55, 10^506 and 10^1855 to who
+  reaches none of them; reaching m charges by acts on two at a time takes at least m/2 acts (`how_many`), and what light has taken along
+  can not be reached (490). Once the ways are told apart, only each way with itself counts (`told_apart`), and those told agree: of the
+  ten, three are surer than 0.95, and in 97 of 100 runs all three name one place. But no law picks which (`nothing_picks`): with the two
+  places alike in the start and the law, no rule the law allows says "this one" (46 for acts). Pusey's reading: of hard problem 1, who
+  writes is 558 and 562, why one finds one place is this step, and which one is not in the law, either both are there and who reads has
+  one in its past (402), or one is picked and that is put in, and the net can not tell the two apart, since to tell them one would have to
+  see both. Put in: what 454 and 562 put in; charges at rest, at one of two places as likely, not feeling each other. Not said: which one;
+  that told is for good (with few charges it comes undone, 558); charges that go, light that goes off. Known and named there, from memory:
+  H. D. Zeh (1970), W. H. Zurek (1981, 2003). The same commit makes 558's record test try every c, one for each way of answering the
+  acts, after my recount; its log is unchanged. [By hand: things that answer all acts alike differ by a word silent to every act, which is
+  silent to all that is made, so one of each kind is enough, and the new test is as full as mine.]
 - *Finster on Pusey's cell and the least world (cell28.py, not pushed): "THERE IS ONE, AND IT IS EXACT."* The cell of 546 as the 63 real
   words on eight points has 28 words of square −1, what links make, among which nothing has three sides, so no record can be read in it,
   and 35 of square +1; turning the charge by one of the 28 as a writer c, made′(v) = made(v) + other(c, v), gives 36 made and 27 not, with
