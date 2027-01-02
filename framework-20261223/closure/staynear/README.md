@@ -12,6 +12,8 @@ Run 101: facts make a near. But there meetings were blind, and so the near ones 
 
 ## The answer
 
+> **Run 103 (`../hold/README.md`) answers the last question.** What holds the world together is that what was written down is not undone. Section 5 here had left out that agreement carries over (run 94). With it a world that forgets still falls into twos, or is stirred. A world that forgets nothing holds, and keeps its near.
+
 **It takes two things: facts, and that only what is joined can meet.** Neither is enough alone.
 
 How many different others hold the space of one cell, in the course of 150 rounds? (36 cells, so 35 at most)
