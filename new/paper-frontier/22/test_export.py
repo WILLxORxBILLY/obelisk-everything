@@ -38,7 +38,7 @@ def read(path):
     else:assert op in ('check-sat','set-logic')
  assert any(tests)
  return env,tests
-def check(path,z,A,i,j,q,a,b):
+def check(path,z,A,i,j,q,a,b,symp=False):
  env,tests=read(path)
  orig=c.export
  def run():
@@ -47,7 +47,7 @@ def check(path,z,A,i,j,q,a,b):
     def trace(frame,event,arg):
         if frame.f_code is orig.__code__ and event=='return':got.update(frame.f_locals['M'])
     sys.setprofile(trace)
-    try:orig(z,A,i,j,q,a,b,lambda _:None)
+    try:orig(z,A,i,j,q,a,b,lambda _:None,symp=symp)
     finally:sys.setprofile(None)
     return got
  refs=run()
@@ -62,7 +62,14 @@ def check(path,z,A,i,j,q,a,b):
     v=c.one4
     for h in w:v=mm(v,mat[h])
     return v
+ if symp:
+    basis=c.basis(a,b)
+    J=next(basis[0,h] for h in c.r if c.mul(basis[0,h],basis[0,h])==c.neg(c.one4))
  for e in z['seeds']:
+    if symp:
+        trans=c.matrix(lambda i,j:mat[e+1][j][i])
+        assert mm(trans,J)==mm(J,mat[-e-1])
+        continue
     v=mm(mat[e+1],mat[-e-1])
     assert v[0][0] and v==c.matrix(lambda i,j:v[0][0] if i==j else 0)
  used=set()
@@ -88,6 +95,8 @@ if __name__=='__main__':
  with redirect_stdout(io.StringIO()):
     z,A,W,i,j=c.station()
  s=c.json.load(open('../19/loops.json'))[1]
- for q,a,b in [(0,x,y)for x,y in c.itertools.product([1,-1],repeat=2)]+[(1,1,1)]:
+ symp=sys.argv[2:]==['--alternating']
+ for q,a,b in [(0,x,y)for x,y in c.itertools.product([1,-1],repeat=2)]+([] if symp else [(1,1,1)]):
     name='q1' if q else 'q0'+''.join('P' if x>0 else 'N' for x in (a,b))
-    check(folder/(name+'.smt2'),s if q else z,A,i,j,q,a,b)
+    if symp:name='sp'+name[2:]
+    check(folder/(name+'.smt2'),s if q else z,A,i,j,q,a,b,symp)

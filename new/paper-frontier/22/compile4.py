@@ -51,7 +51,7 @@ def det(m,rows=tuple(r),cols=tuple(r)):
  if len(rows)==1:return m[rows[0]][cols[0]]
  return add(times(m[rows[0]][j],times((-1)**k,det(m,rows[1:],cols[:k]+cols[k+1:])))for k,j in enumerate(cols))
 def omit(i):return tuple(h for h in r if h!=i)
-def export(z,A,ix,iy,q,a,b,emit):
+def export(z,A,ix,iy,q,a,b,emit,symp=False):
  count=collections.Counter()
  emit('(set-logic QF_NRA)')
  def var():
@@ -73,6 +73,9 @@ def export(z,A,ix,iy,q,a,b,emit):
  def equal(x,y):
     for i,j in itertools.product(r,r):test(x[i][j],y[i][j])
  B0=basis(a,b)
+ if symp:
+    assert not q
+    J=next(B0[0,h] for h in r if mul(B0[0,h],B0[0,h])==neg(one4))
  def first(k):
     if q:return matrix(lambda i,j:var())
     if k in (ix,iy):return B0[1 if k==ix else 2,0]
@@ -85,7 +88,11 @@ def export(z,A,ix,iy,q,a,b,emit):
  for i in z['tree']:M[i+1]=M[-1-i]=one4
  for k,e in enumerate(z['seeds']):
     u=first(k);d=bind(det(u));test(times(d,d),1)
-    v=matrix(lambda i,j:bind(times(d,times((-1)**(i+j),det(u,omit(j),omit(i))))))
+    if symp:
+        v=minus(product(product(J,matrix(lambda i,j:u[j][i])),J))
+        equal(product(u,v),one4)
+    else:
+        v=matrix(lambda i,j:bind(times(d,times((-1)**(i+j),det(u,omit(j),omit(i))))))
     M[e+1]=u;M[-1-e]=v
     if not q and k<61:
         test(add(v[i][i]for i in r),0)
