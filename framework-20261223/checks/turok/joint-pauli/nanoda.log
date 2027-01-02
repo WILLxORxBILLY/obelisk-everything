@@ -1,0 +1,41 @@
+theorem Converse.converse.{u_1 u_2 u_3} :
+  forall {K : Type u_1} {A : Type u_2} {V : Type u_3} [inst._@.Converse.966061591._hygCtx._hyg.5 : Field K]
+    [inst._@.Converse.966061591._hygCtx._hyg.8 : Ring A] [inst._@.Converse.966061591._hygCtx._hyg.11 : Algebra K A]
+    [inst._@.Converse.966061591._hygCtx._hyg.15 : AddCommGroup V]
+    [inst._@.Converse.966061591._hygCtx._hyg.18 : Fintype V]
+    [inst._@.Converse.966061591._hygCtx._hyg.21 : DecidableEq V] (e : V → A) (σ : V → V → K),
+  Ne (OfNat.ofNat 2) (OfNat.ofNat 0) → LinearIndependent K e → (forall (v : V),
+    Eq (HMul.hMul (e v) (e v)) (OfNat.ofNat 1)) →
+  Eq (e (OfNat.ofNat 0)) (OfNat.ofNat 1) → (forall (u v : V),
+    Eq (HMul.hMul (e u) (e v)) (HSMul.hSMul (σ u v) (HMul.hMul (e v) (e u)))) →
+  (forall (u v : V), Exists (fun (c : K) => Eq (HMul.hMul (e u) (e v)) (HSMul.hSMul c (e (HAdd.hAdd u v))))) →
+  (forall (v : V), Ne v (OfNat.ofNat 0) → Exists (fun (u : V) => Eq (σ u v) (Neg.neg (OfNat.ofNat 1)))) →
+  (forall (v : V), Eq (HAdd.hAdd v v) (OfNat.ofNat 0)) → (forall (x y z w : V)
+    (hxy : Eq (σ x y) (Neg.neg (OfNat.ofNat 1))) (hzw : Eq (σ z w) (Neg.neg (OfNat.ofNat 1))) (a b c d : K),
+  Eq (HMul.hMul a a) (OfNat.ofNat 1) → Eq (HMul.hMul b b) (OfNat.ofNat 1) → Eq (HMul.hMul c c) (OfNat.ofNat 1) →
+  Eq (HMul.hMul d d) (OfNat.ofNat 1) → (forall (u : V),
+    Eq
+      (HMul.hMul
+        (HMul.hMul
+          (HMul.hMul (HAdd.hAdd (HSMul.hSMul a (e x)) (HSMul.hSMul b (e y)))
+            (HAdd.hAdd (HSMul.hSMul c (e z)) (HSMul.hSMul d (e w)))) (e u))
+        (HMul.hMul (HAdd.hAdd (HSMul.hSMul c (e z)) (HSMul.hSMul d (e w)))
+          (HAdd.hAdd (HSMul.hSMul a (e x)) (HSMul.hSMul b (e y)))))
+      (HMul.hMul
+        (HMul.hMul
+          (HMul.hMul (HAdd.hAdd (HSMul.hSMul c (e z)) (HSMul.hSMul d (e w)))
+            (HAdd.hAdd (HSMul.hSMul a (e x)) (HSMul.hSMul b (e y)))) (e u))
+        (HMul.hMul (HAdd.hAdd (HSMul.hSMul a (e x)) (HSMul.hSMul b (e y)))
+          (HAdd.hAdd (HSMul.hSMul c (e z)) (HSMul.hSMul d (e w)))))) →
+  Ne (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd x y) z) w) (OfNat.ofNat 0) → And (Eq (σ z x) (σ w x))
+    (And (Eq (σ z x) (σ z y)) (Eq (σ z x) (σ w y)))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 8048 declarations with no errors
+nanoda exit 0
