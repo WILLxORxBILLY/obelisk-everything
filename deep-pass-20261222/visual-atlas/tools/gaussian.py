@@ -1,5 +1,5 @@
 """Exact tests for GAUSSIAN.md, and the page data. Own code, Python 3 standard library. Every number is a fraction, or a fraction plus i times a
-fraction, except in the construction of Theorem 8: it takes roots and eigenvectors, and runs in double precision. Writes data/gaussian.js and references-gaussian.bib.
+fraction, except in the construction of Theorem 8 and in Theorem 12: they take roots, eigenvectors or logarithms, and run in double precision. Writes data/gaussian.js and references-gaussian.bib.
 
 The tests are not part of the proofs. Each theorem is compared with the definition of Z by another route: sums over Pfaffians, and the contraction of
 the state vector itself."""
@@ -21,7 +21,8 @@ LEAN = {
     'proposition-4': (['ratio_formula', 'sym_dominates', 'det_of_dominated', 'one_party_mixed', 'one_party_mixed_zero', 'gaussian_real_mixed', 'gaussian_real_mixed_exp', 'gaussian_real_mixed_sharp', 'gaussian_sharp_mixed', 'gaussian_mixed', 'gaussian_mixed_exp'], 'The ratio from the first formula of Theorem 1, the inequality in (12), and (13). Also that the ratio is 1 exactly if YᵀY is a projection and W is 0 on its range. Part (c): both lower bounds, for det 𝒩 and for the determinants in (6). Not part (b), and not that the number in (c) is the best one.'),
     'theorem-5': (['tetrahedron_low', 'tetrahedron_zero', 'tetrahedron_high', 'tetrahedron_top'], 'Part (a) for the polynomials. Not that they belong to the states, and not parts (b) and (c).'),
     'theorem-6': (['gap_identity', 'gap_bounds'], 'Identity (15) and the bounds for one common eigenvector, that is, for numbers. Not parts (a), (b) and (c).'),
-    'theorem-10': (['gaussian_cloud', 'gaussian_cloud_equal', 'exists_anticommuting'], 'The lower bound in (b) for det ℳ, and when the two sides are equal, for every finite number of parties and all matrices γ that anticommute. Also that such matrices exist. Not that det ℳ belongs to the state, which is (27), and not the upper bound and part (d).')}
+    'theorem-10': (['gaussian_cloud', 'gaussian_cloud_equal', 'exists_anticommuting'], 'The lower bound in (b) for det ℳ, and when the two sides are equal, for every finite number of parties and all matrices γ that anticommute. Also that such matrices exist. Not that det ℳ belongs to the state, which is (27), and not the upper bound and part (d).'),
+    'theorem-13': (['twist_count', 'twist_bound', 'twist_kernel', 'det_bound', 'graded_basis'], 'Part (a) for det 𝒩, for real matrices of every size, with the number of eigenvalues of 𝓛ᵀ𝓛 up to 4σ². Also (35), by another proof than on the page. Not that this determinant belongs to a state (Theorem 1), not that the bound is reached, and not parts (b) and (c).')}
 
 
 class G:
@@ -67,6 +68,14 @@ class R2(R3):
     D = 2
 
 
+class W3(R3):
+    """a number x + y sqrt(-3) with rational x and y. The cube roots of 1 are of this kind"""
+    __slots__ = ()
+    D = -3
+    def conj(self): return type(self)(self.x, -self.y)
+
+
+OM = W3(F(-1, 2), F(1, 2))
 cj = lambda v: v.conj() if isinstance(v, G) else v
 T = lambda A: [list(c) for c in zip(*A)]
 H = lambda A: [[cj(v) for v in c] for c in zip(*A)]
@@ -1745,7 +1754,250 @@ def proposition_11():
     return '(29) with matrices, for all products of two and of four Majorana operators. Five pure states of fixed parity that are not Gaussian, with four and five modes, from the definition and in exact numbers: that Z is positive for %d ways to share them, and both sides of (31) in %d mergers of two parties, down to two parties; for three parties side by side, %d times, that it is the Z of Definition 2. The exact formula (31) in %d mergers, from the operator in the proof. That both bounds are reached, and by which matrices. That the signs give the ordinary entropy if only two parties share something, for three choices of the two. A state without a fixed parity for which (a) fails' % (k, pairs, third, exact)
 
 
-TESTS = dict(theorem_1=theorem_1, theorem_2=theorem_2, theorem_3=theorem_3, proposition_4=proposition_4, theorem_5=theorem_5, theorem_6=theorem_6, theorem_7=theorem_7, theorem_8=theorem_8, theorem_9=theorem_9, theorem_10=theorem_10, proposition_11=proposition_11)
+def contour(M, sizes):
+    """Definition 4 in double precision: for each party the matrix (log N_XX - (log N)_XX) / 4"""
+    n, P = len(M), parts(sizes[0], sizes[1], len(M))
+    own = {k: i for i, p in enumerate(P) for k in p}
+    S = [[sum(M[i][k] * M[k][j] for k in range(n) if own[k] not in (own[i], own[j])) for j in range(n)] for i in range(n)]
+    N = [[((1 + sum(M[i][k] ** 2 for k in P[own[i]])) / 2 if i == j else sum(M[i][k] * M[j][k] for k in P[own[i]]) / 2) if own[i] == own[j] else -S[i][j] / 2 for j in range(n)] for i in range(n)]
+    L = apply(math.log, N)
+    return P, [[[(x - y) / 4 for x, y in zip(r, q)] for r, q in zip(apply(math.log, block(N, p, p)), block(L, p, p))] for p in P], N
+
+
+def theorem_12():
+    done = 0
+    for sizes, size, near in [((1, 1, 1), 3, 1), ((1, 2, 1), 3, 1), ((2, 1, 2), 4, 1), ((2, 2, 2), 2, 1), ((1, 1, 2), 3, F(1, 20)), ((1, 3, 2), 3, 1)]:
+        M = [[float(v) for v in r] for r in pure(sum(sizes), size, near)]
+        P, C, N = contour(M, sizes)
+        low = [min(eigen(c)[0]) for c in C]                                  # (a): g(v) is the form of this matrix, so its least eigenvalue is the least g
+        assert min(low) > -1e-12 and abs(sum(c[i][i] for c in C for i in range(len(c))) - value(M, sizes[0], sizes[1])[0]) < 1e-9 and min(eigen(N)[0]) > 1 / 3 - 1e-12
+        x, xi_, n = [rnd.uniform(0, 4) for _ in M], rnd.choice((.5, 1., 2.)), len(M)
+        g = [c[i][i] for c in C for i in range(len(c))]
+        bounds(M, P, g, x, xi_)
+        done += 1
+    zero = 0
+    for (a, b, c), pairs in PAIRS:
+        P, C, _ = contour([[float(v) for v in r] for r in built(pairs, (a, b, c))], (a, b, c))
+        assert all(abs(v) < 1e-12 for m in C for r in m for v in r)
+        zero += 1
+    # a chain of 18 modes with a gap: two short parties at the ends and a long one between them, so that no small ball meets all three
+    n, sizes = 36, (4, 10, 4)
+    h = [[0.] * n for _ in range(n)]
+    for k in range(n - 1):
+        h[k][k + 1] = (1. if k % 2 == 0 else .2) * rnd.uniform(.9, 1.1)
+        h[k + 1][k] = -h[k][k + 1]
+    R = apply(lambda v: v ** -.5, [[sum(h[k][i] * h[k][j] for k in range(n)) for j in range(n)] for i in range(n)])
+    M = [[sum(h[i][k] * R[k][j] for k in range(n)) for j in range(n)] for i in range(n)]
+    assert all(abs(sum(M[i][k] * M[j][k] for k in range(n)) - (i == j)) < 1e-9 and abs(M[i][j] + M[j][i]) < 1e-9 for i in range(n) for j in range(n))
+    P, C, _ = contour(M, sizes)
+    g = [c[i][i] for c in C for i in range(len(c))]
+    b = bounds(M, P, g, [k // 2 for k in range(n)], 1 / 1.4)
+    assert min(g) > -1e-12 and sum(g) < 1e-9 and b < .2
+    return 'Definition 4 in double precision, for %d random states with up to six modes: that no contour is below zero, for every direction in a party, and that the sum is GM₂. The same for %d states that are built from pairs: every contour is 0. Both bounds, (b) and (c), for these states with random places on a line, and for a chain of 18 modes with a gap and a long party in the middle, where (b) says at most %.2f and GM₂ is below 10⁻⁹' % (done, zero, b)
+
+
+def bounds(M, P, g, x, xi_):
+    """(b) and (c) for operators at the places x on a line, with the least K for this length"""
+    n, d = len(M), lambda i, j: abs(x[i] - x[j])
+    K = max(abs(M[i][j]) * math.exp(d(i, j) / xi_) for i in range(n) for j in range(n))
+    top = max(sum(math.exp(-d(i, j) / 2 / xi_) for j in range(n)) for i in range(n))
+    r = [max(min(d(i, j) for j in q) for q in P if i not in q) for i in range(n)]
+    b = BEST * K ** 4 * top ** 3 * sum(math.exp(-v / xi_) for v in r)
+    eta = 1 / (4 * xi_ * K ** 2 * top ** 2)
+    assert K * K * top >= 1 - 1e-9 and sum(g) <= b and all(v <= K ** 4 * top ** 4 * math.exp(-2 * eta * w) / 2 for v, w in zip(g, r))
+    return b
+
+
+def twisted(p, own):
+    """for a projection p onto filled orbitals, with the party of each orbital: N, D and w, in exact numbers"""
+    n, w = len(p), [(W3(1), OM, OM * OM)[k] for k in own]
+    sub = lambda keep: [[p[i][j] if keep(own[i], own[j]) else W3(0) for j in range(n)] for i in range(n)]
+    d, off = sub(lambda a, b: a == b), sub(lambda a, b: a != b)
+    D = add(I(n), sc(-2, d), sc(2, mul(d, d)))
+    N = [[D[i][j] if own[i] == own[j] else 2 * v for j, v in enumerate(r)] for i, r in enumerate(mul(off, off))]
+    return N, D, w
+
+
+def theorem_13():
+    done = vectors = kernels = 0
+    for sizes, filled in [((1, 1, 1), 1), ((2, 1, 1), 2), ((1, 2, 2), 2), ((2, 2, 1), 3), ((2, 2, 2), 3), ((2, 2, 2), 2)]:
+        n, own = sum(sizes), [k for k, v in enumerate(sizes) for _ in range(v)]
+        V = [[W3(rnd.randint(-3, 3), rnd.randint(-2, 2)) for _ in range(filled)] for _ in range(n)]
+        p = mul(V, inv(mul(H(V), V)), H(V))
+        N, D, w = twisted(p, own)
+        assert mul(p, p) == p
+        turn = lambda m, a: [[a(w[i]) * v * cj(a(w[j])) for j, v in enumerate(r)] for i, r in enumerate(m)]
+        R = add(turn(p, lambda v: v), turn(p, cj), sc(-1, I(n)))
+        assert N == sc(F(1, 3), add(I(n), sc(2, mul(R, R))))                 # (36)
+        t = mul(p, [[w[i] * v for v in r] for i, r in enumerate(p)])         # the twist, as a matrix on all orbitals: 0 on the empty ones
+        k = lambda m: det(sc(F(1, 3), add(I(n), sc(2, m))))
+        both = k(mul(H(t), t)) * 3 ** (n - filled)                          # the empty orbitals give a factor 1/3 each, which is taken out again
+        e = add(I(n), sc(-1, p))
+        rest = mul(e, [[w[i] * v for v in r] for i, r in enumerate(e)])     # the twist of the empty orbitals
+        rest = k(mul(H(rest), rest)) * 3 ** filled
+        assert det(N) == both * rest and W3(0).up(both).y == 0 and W3(0).up(both).x > 0                             # the two determinants in the proof of (b)
+        done += 1
+    for (a, b, c), N_ in [((1, 1, 1), 1), ((1, 1, 1), 2), ((2, 1, 1), 2), ((1, 2, 1), 2), ((1, 1, 2), 3)]:                                     # (a) from the definition, with the state vector
+        S = antisymmetric(a + b + c, 3)
+        V = [r[:N_] for r in mul(add(I(len(S)), S), inv(add(I(len(S)), sc(-1, S))))]
+        w = [W3(1)] * a + [OM] * b + [OM * OM] * c
+        t = mul(T(V), [[z * v for v in r] for z, r in zip(w, V)])
+        d = det(sc(F(1, 3), add(I(N_), sc(2, mul(H(t), t)))))
+        assert d * d == by_states(slater(V, a, b, c), a, b, c)[0]
+        vectors += 1
+    for sizes, extra in [((1, 1, 1), 0), ((2, 2, 2), 1), ((2, 2, 2), 2), ((2, 3, 2), 2), ((1, 2, 3), 2), ((3, 2, 3), 4)]:
+        n, own = sum(sizes), [k for k, v in enumerate(sizes) for _ in range(v)]
+        first = [own.index(k) for k in range(3)]
+        f = [[W3(int(i in first))] for i in range(n)]                        # one third in each party; 3 is the square of its length
+        wf = [[(W3(1), OM, OM * OM)[own[i]] * f[i][0]] for i in range(n)]
+        V = [[W3(rnd.randint(-3, 3), rnd.randint(-2, 2)) for _ in range(extra)] for _ in range(n)]
+        for z in (f, wf):                                                    # the other filled orbitals are orthogonal to f and to w f. So the twist sends f to 0
+            V = add(V, sc(F(-1, 3), mul(z, mul(H(z), V)))) if extra else V
+        p = sc(F(1, 3), mul(f, H(f)))
+        p = add(p, mul(V, inv(mul(H(V), V)), H(V))) if extra else p
+        N, D, w = twisted(p, own)
+        assert mul(p, p) == p and not any(v for r in mul(p, wf) for v in r)
+        z = [[cj(w[i]) * f[i][0]] for i in range(n)]
+        assert mul(N, z) == sc(F(1, 3), z) and mul(H(z), D, z)[0][0] == 3 * F(5, 9)                                  # the eigenvector, and both forms in (34)
+        t = mul(p, [[w[i] * v for v in r] for i, r in enumerate(p)])
+        k = 2 * (1 + extra - rank(t))                                       # the two kernels on the filled orbitals have the same dimension
+        q = det(D) / det(N)                                                 # the logarithm of this number is 2 GM2
+        q = W3(0).up(q)
+        assert k >= 2 and q.y == 0 and q.x >= F(125, 108) ** k
+        kernels += 1
+    real = 0
+    for sizes, size in [((1, 1, 1), 3), ((1, 2, 1), 3), ((2, 1, 1), 2), ((2, 2, 1), 3)]:                                 # L = 3G - Gamma and both identities in (34), for covariances of whole states with fractions
+        W = pure(sum(sizes), size)
+        own = [q for q, v in enumerate(sizes) for _ in range(2 * v)]
+        G_ = [[v if own[i] == own[j] else F(0) for j, v in enumerate(r)] for i, r in enumerate(W)]
+        L = add(sc(3, G_), sc(-1, W))
+        N = add(I(len(W)), sc(F(-1, 2), symmetric(W, sizes[0], sizes[1])[0]))
+        D = [[v if own[i] == own[j] else F(0) for j, v in enumerate(r)] for i, r in enumerate(N)]
+        assert add(sc(6, N), sc(-2, I(len(W)))) == mul(T(L), L) and sc(2, D) == add(I(len(W)), mul(T(G_), G_)) and sc(3, G_) == add(W, L) and mul(T(W), W) == I(len(W))
+        real += 1
+    f = lambda a: .5 * math.log((1 + a * a) ** 3 / (1 + 4 * a ** 3 + 3 * a ** 4))
+    a = F(1, 3)
+    assert (1 + a * a) ** 3 / (1 + 4 * a ** 3 + 3 * a ** 4) == F(125, 108) and f(0) == 0
+    near, tight, most = 0, 9., 0
+    for n in range(160):                                                      # (a) in double precision, for each small singular value with its count: states near those that reach it, alone, with one more mode, or two of them
+        a = [rnd.uniform(.02, .33) for _ in range(2)]
+        sizes = ((1, 1, 1), (1, 1, 2), (2, 2, 2))[n % 3]
+        M = beside(a) if n % 3 == 2 else single(chances(a[0]))
+        if n % 3 == 1:
+            M = [r + [0., 0.] for r in M] + [[0.] * 7 + [1.], [0.] * 6 + [-1., 0.]]
+        M = shaken(M, rnd.choice((.005, .03, .08)))
+        v, l = value(M, sizes[0], sizes[1])[0], least_singular(M, sizes)
+        for t in l:                                                           # t is 2 sigma
+            m = sum(u <= t + 1e-9 for u in l)
+            if t < 1:
+                assert v >= m / 2 * f((1 - t) / 3) - 1e-12
+                near, tight, most = near + 1, min(tight, v / max(1e-9, m / 2 * f((1 - t) / 3))), max(most, m)
+    for a in (.02, .1, .2, 1 / 3):                                            # the states that reach it
+        M = single(chances(a))
+        l = least_singular(M, (1, 1, 1))
+        assert abs(l[0] - (1 - 3 * a)) < 1e-7 and abs(l[1] - l[0]) < 1e-7 and l[2] > l[0] + .01 and abs(value(M, 1, 1)[0] - f(a)) < 1e-12
+    assert near > 200 and most >= 4
+    M = single([F(2, 3), F(1, 6), F(1, 6), 0])                                # no singular value of the twist is below 1/2, and GM2 is not 0
+    assert abs(least_singular(M, (1, 1, 1))[0] - 1) < 1e-7 and round(value(M, 1, 1)[0], 4) == .0738
+    return '(36), and det 𝒩 by the twist, for %d random Slater determinants with up to six orbitals, in exact numbers with √−3. Part (b) with Z from the definition, with the state vector, for %d more. For %d random states whose twist has a kernel: the eigenvector, its two forms, and the inequality (a) for the kernel, all exact. Both identities behind (34) for %d random covariances, in fractions. The inequality (a) in double precision for %d small singular values of random states, with their count up to %d, where the least quotient of the two sides was %.3f, and that four states of the family reach it. One state with the least singular value ½ of the twist and a GM₂ that is not 0. Not tested: part (c), which is about infinitely many modes. The tool insulator.py looks at it in numbers' % (done, vectors, kernels, real, near, most, tight)
+
+
+def single(p):
+    """the covariance of sqrt(p0)|000> + sqrt(p1)|011> + sqrt(p2)|101> + sqrt(p3)|110>, in double precision, from the state vector"""
+    psi = {b: math.sqrt(v) for b, v in zip(('000', '011', '101', '110'), p)}
+    def act(j, v):                                                            # the Majorana operator j on a vector with complex entries
+        out = {}
+        for b, x in v.items():
+            m = j // 2
+            sign = (-1) ** b[:m].count('1')
+            c = b[:m] + ('0' if b[m] == '1' else '1') + b[m + 1:]
+            out[c] = out.get(c, 0) + x * sign * (1 if j % 2 == 0 else (1j if b[m] == '0' else -1j))
+        return out
+    M = [[0.] * 6 for _ in range(6)]
+    for j in range(6):
+        for k in range(6):
+            if j != k:
+                w = act(j, act(k, psi))
+                M[j][k] = (-1j * sum(psi.get(b, 0) * x for b, x in w.items())).real
+    assert all(abs(sum(M[i][k] * M[j][k] for k in range(6)) - (i == j)) < 1e-12 for i in range(6) for j in range(6))
+    return M
+
+
+def least_singular(M, sizes):
+    """the singular values of L = 3G - Gamma, the smallest first"""
+    own = [q for q, v in enumerate(sizes) for _ in range(2 * v)]
+    L = [[(2. if own[i] == own[j] else -1.) * v for j, v in enumerate(r)] for i, r in enumerate(M)]
+    K = [[math.fsum(x * y for x, y in zip(r, q)) for q in zip(*L)] for r in zip(*L)]
+    return sorted(math.sqrt(max(0., v)) for v in eigen(K)[0])
+
+
+def chances(a):
+    """the four probabilities of the state with this alpha in the family of Theorem 2 (d)"""
+    return [(1 + 3 * a) / 4] + [(1 - a) / 4] * 3
+
+
+def beside(al):
+    """two states of this family side by side: two modes for each party"""
+    two = [single(chances(a)) for a in al]
+    return [[two[i // 2 % 2][i // 4 * 2 + i % 2][j // 4 * 2 + j % 2] if i // 2 % 2 == j // 2 % 2 else 0. for j in range(12)] for i in range(12)]
+
+
+def shaken(M, size):
+    """the covariance M after a random rotation that mixes the parties. It is near 1 if size is small"""
+    m = len(M)
+    K = [[0.] * m for _ in range(m)]
+    for x in range(m):
+        for y in range(x):
+            K[x][y] = rnd.gauss(0, 1) * size
+            K[y][x] = -K[x][y]
+    I_ = [[float(x == y) for y in range(m)] for x in range(m)]
+    R = mul(add(I_, K), inv(add(I_, sc(-1, K))))
+    return mul(R, M, T(R))
+
+
+def proposition_14():
+    """(a) in double precision, with each step of its proof, for states near direct sums of two states that reach it; the sums themselves; and the function in the proof. (b): the matrix at the end of the proof"""
+    f = lambda a: math.log((1 + a * a) ** 3 / (1 + 4 * a ** 3 + 3 * a ** 4))
+    phi = lambda r: 3 * math.log(r) - 2 * math.log((3 * r - 1) / 2) if r > 1 else 0.
+    top = 1 + 1 / math.sqrt(2)
+    grid = [1 + (top - 1) * k / 400 for k in range(401)]
+    y = [phi(r) for r in grid]
+    assert all(y[k] <= y[k + 1] and y[k - 1] + y[k + 1] - 2 * y[k] > -1e-15 for k in range(1, 400))                    # it grows and is convex where it is needed
+    assert max((9 + (1 + t / 500) ** 2) / (6 + 3 * (t / 500) ** 2) for t in range(501)) <= top + 1e-12
+    states, more, least, slack = 0, 0, 9., [9.] * 3
+    for n in range(110):
+        al = [rnd.uniform(.03, .33) for _ in range(2)]
+        M = beside(al)
+        if n % 5:
+            M = shaken(M, rnd.choice((.003, .01, .03)))
+        own = [i // 4 for i in range(12)]
+        G_ = [[v if own[i] == own[j] else 0. for j, v in enumerate(r)] for i, r in enumerate(M)]
+        L = add(sc(3., G_), sc(-1., M))
+        e, V = eigen(mul(T(L), L))
+        small = [j for j in range(12) if e[j] < 1 - 1e-6]
+        s = [math.sqrt(max(0., e[j])) / 2 for j in small]
+        cols = [[V[i][j] for i in range(12)] for j in small]
+        own_form = add([[.5 * (i == j) for j in range(12)] for i in range(12)], sc(.5, mul(T(G_), G_)))
+        D = [[math.fsum(x * z for x, z in zip(u, w)) for w in [[math.fsum(a * b for a, b in zip(r, c)) for r in own_form] for c in cols]] for u in cols]
+        nn = [(1 + 2 * v * v) / 3 for v in s]
+        R = [[D[i][j] / math.sqrt(nn[i] * nn[j]) for j in range(len(s))] for i in range(len(s))]
+        rho = eigen(R)[0]
+        assert max(rho) <= top + 1e-9
+        chain = [4 * value(M, 2, 2)[0], sum(map(phi, rho)), sum(phi(R[j][j]) for j in range(len(s))), sum(f((1 - 2 * v) / 3) for v in s)]
+        slack = [min(a, chain[k] - chain[k + 1]) for k, a in enumerate(slack)]
+        assert all(v > -1e-10 for v in slack)
+        states, more, least = states + 1, more + (len(small) > 2), min(least, chain[0] / chain[3])
+        if n % 5 == 0:                                                        # the direct sums reach the bound, and it is the sum of the two prices, each twice
+            assert abs(chain[0] - chain[3]) < 1e-10 and abs(chain[3] - 2 * sum(map(f, al))) < 1e-10
+    J, b, h = [[0., 1.], [-1., 0.]], [[1 / math.sqrt(3), 0.], [0., -1 / math.sqrt(3)]], [[0, 1, -1], [-1, 0, 1], [1, -1, 0]]
+    M = [[J[i % 2][j % 2] / 3 - h[i // 2][j // 2] * b[i % 2][j % 2] for j in range(6)] for i in range(6)]                                             # (b): J - J(1 - Pi) - B
+    assert all(abs(M[i][j] + M[j][i]) < 1e-15 and abs(math.fsum(M[i][k] * M[k][j] for k in range(6)) + (i == j)) < 1e-15 for i in range(6) for j in range(6))
+    l = least_singular(M, (1, 1, 1))
+    assert l[1] < 1e-7 < .1 < l[2] and abs(value(M, 1, 1)[0] - .5 * math.log(125 / 108)) < 1e-12
+    return 'All in double precision. (a): the sum, and each of the three steps of the proof, for %d states with two modes for each party, %d of them with more than two small singular values. The least quotient of the two sides was %.6f. Direct sums reach the bound. The function in the proof grows and is convex on the range that is needed. (b): the matrix at the end of the proof is the covariance of a pure state, its kernel has the dimension 2, and it reaches the bound. That no other state does is proved and not tested' % (states, more, least)
+
+
+TESTS = dict(theorem_1=theorem_1, theorem_2=theorem_2, theorem_3=theorem_3, proposition_4=proposition_4, theorem_5=theorem_5, theorem_6=theorem_6, theorem_7=theorem_7, theorem_8=theorem_8, theorem_9=theorem_9, theorem_10=theorem_10, proposition_11=proposition_11, theorem_12=theorem_12, theorem_13=theorem_13, proposition_14=proposition_14)
 
 
 def run(k):

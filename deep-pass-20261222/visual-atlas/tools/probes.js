@@ -364,7 +364,7 @@ window.PROBES = {
   papers() {
     const V = atlasView, A = Atlas, G = V.Grid, R = 62, rnd = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })(), out = {};
     const pts = Array.from({ length: 400 }, () => { const e = [0, 1, 2, 3].map(() => -Math.log(1 - rnd())), t = e.reduce((a, b) => a + b, 0); return e.map((v) => v / t); });
-    out.same = Math.max(...pts.map((p) => Math.abs(A.gm(p).v - V.GM(...A.gmPlace(p))))); out.cloud = this.cloud(3000); out.box = this.box(); out.four = this.four(); out.empty = V.lab.items.filter((t) => !(t.w > 0)).length;
+    out.same = Math.max(...pts.map((p) => Math.abs(A.gm(p).v - V.GM(...A.gmPlace(p))))); out.cloud = this.cloud(3000); out.box = this.box(); out.four = this.four(); out.chern = this.chern(); out.empty = V.lab.items.filter((t) => !(t.w > 0)).length;
     out.slope = Math.max(...pts.map((p) => { const v = A.gmPlace(p).map((x) => x * 0.9), g = V.SLOPE(...v), e = 1e-5; return Math.max(...[0, 1, 2].map((k) => { const a = v.slice(), b = v.slice(); a[k] += e; b[k] -= e; return Math.abs((V.GM(...a) - V.GM(...b)) / (2 * e) - g[k]); })); }));
     const levels = [0.03, 0.06, 0.086, 0.12, 0.2];
     out.off = 0; out.pieces = []; out.euler = [];
@@ -402,6 +402,22 @@ window.PROBES = {
       let last = 0; for (const q of [0.2, 0.5, 0.8, 1, 1.2, 1.45]) { const m = A.gmCloud(p, q), v = m.v / (q * q), E = A.eig3(m.C); out.fall = Math.max(out.fall, last - v); last = v; out.low = Math.min(out.low, m.v - (q * q * sum) / 16); out.thin = Math.min(out.thin, ...E.l); out.off = Math.max(out.off, Math.abs(E.l[0] * E.l[1] * E.l[2] - m.det), ...[0, 1, 2].flatMap((a) => [0, 1, 2].map((b) => Math.abs([0, 1, 2].reduce((t2, k) => t2 + E.V[a][k] * E.l[k] * E.V[b][k], 0) - m.C[a][b])))); }
     }
     return out;
+  },
+  /* the insulator cut in three: every column of every picture against its share, its place on the square, and the three cuts against the parties */
+  chern() {
+    const V = atlasView, A = Atlas, I = ATLAS.insulator, L = I.side, out = { off: 0, places: 0, none: 0, n: 0, cuts: true, words: true }, keep = [V.S.what, V.S.cut, V.S.m, V.S.id], at = (c, i) => { const m = c.mesh.instanceMatrix.array, k = i * 16; return { x: m[k + 12], y: m[k + 13], z: m[k + 14], w: m[k], h: m[k + 5] }; };
+    V.select('chern', true); const cell = Math.abs(V.spot(L).x - V.spot(0).x);
+    for (const cut of ['star', 'T']) for (const m of ['1', '1.65', '-1', '2.5']) for (const what of ['f', 'gm', 'tri']) {
+      Object.assign(V.S, { cut, m, what, pin: -1 }); V.fill(); out.n++; const M = I.maps[`${cut}|${m}`], nu = Math.abs(m) < 2;
+      for (let i = 0; i < L * L; i++) {
+        const a = at(V.ins.light, i), b = at(V.ins.dark, i), t = -1.5 * Math.PI * M.tri[i], up = (what === 'f' ? (nu ? M.f[i] : 0) : what === 'gm' ? M.gm[i] / I.unit : Math.max(0, t)) * 1e-6, dn = (what === 'f' ? (nu ? M.g[i] : 0) : what === 'gm' ? 0 : Math.max(0, -t)) * 1e-6;
+        out.off = Math.max(out.off, up * V.HIGH > 0.12 ? Math.abs(a.h / V.HIGH - up) : 0, b.w > 0.5 ? Math.abs(b.h / V.HIGH - dn) : dn * V.HIGH > 0.021 ? 9 : 0, a.h > 0.1201 && up * V.HIGH < 0.12 ? 9 : 0); if (what === 'f' && !nu && (a.h > 0.1201 || b.w > 0.5)) out.none++;
+        out.places = Math.max(out.places, Math.abs(a.x / cell - (Math.floor(i / L) - (L - 1) / 2)), Math.abs(-a.z / cell - ((i % L) - (L - 1) / 2)), b.w > 0.5 ? Math.hypot(a.x - b.x, a.z - b.z) : 0);
+      }
+      if (what === 'f' && !nu) out.words = out.words && /No such orbital|no such orbital/.test(document.querySelector('#what-say').textContent);
+    }
+    for (const kind of ['star', 'T']) { const C = A.chernCut(kind), who = (x, y) => I.cut[kind][Math.round((x * L) / 2 + (L - 1) / 2) * L + Math.round((y * L) / 2 + (L - 1) / 2)]; const sides = C.lines.map(([x, y]) => { const e = 1.6 / L / Math.hypot(x, y); return [who(x * 0.6 - y * e, y * 0.6 + x * e), who(x * 0.6 + y * e, y * 0.6 - x * e)]; }), mids = C.parties.map(([x, y]) => who(x, y)); if (sides.some(([a, b]) => a === b) || new Set(sides.map((p) => p.sort().join())).size !== 3 || mids.join('') !== '012') out.cuts = false; }
+    [V.S.what, V.S.cut, V.S.m] = keep; V.select(keep[3], true); return out;
   },
   /* one particle that four parties share: every point of the drawn surface has the chosen value, the slope used for the light is that of the value, no state is below zero, the edges are zero, and no
      state is above the even one. The values at some states, for an exact check by eight copies in Python */

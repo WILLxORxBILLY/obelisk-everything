@@ -1,4 +1,4 @@
-"""CAD files for the algebra exhibits, from the specification in data/algebra.js, for the five families of meanings, from data/worlds.js, and for the verdict, from data/verdict.js. Needs CadQuery, manifold3d and numpy (tools/requirements.txt).
+"""CAD files for the algebra exhibits, from the specification in data/algebra.js, for the five families of meanings, from data/worlds.js, for the verdict, from data/verdict.js, and for the insulator cut in three, from data/papers.js. Needs CadQuery, manifold3d and numpy (tools/requirements.txt).
 For each exhibit, in models/:
   NAME.step  an assembly of exact solids (spheres, cylinders, tori, lofts), named and coloured, in millimetres
   NAME.stl   the exact union of the object itself, closed, in millimetres; without the frame of premises and the hairline axes, which are labels
@@ -396,7 +396,7 @@ def one(spec):
 
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
-    A = {**read_js('algebra.js')['exhibits'], 'families': read_js('worlds.js')['solid'], 'verdict': read_js('verdict.js')['solid']}
+    A = {**read_js('algebra.js')['exhibits'], 'families': read_js('worlds.js')['solid'], 'verdict': read_js('verdict.js')['solid'], 'insulator': read_js('papers.js')['solid']}
     want = sys.argv[1:] or list(A)
     with ProcessPoolExecutor(4) as ex:
         res = list(ex.map(one, [A[k] for k in want]))

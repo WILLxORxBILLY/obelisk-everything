@@ -50,6 +50,7 @@ table.claims .grp th { text-align: left; padding: 20px 0 6px; font-size: 14.5px;
 table.claims summary { cursor: pointer; color: var(--ink-3); font-size: 12.4px; margin-top: 3px; }
 table.claims blockquote { margin: 7px 0 0; padding: 0 0 0 11px; border-left: 2px solid var(--line-2); color: var(--ink-2); font-size: 13px; }
 table.claims .src { display: block; font-family: 'Mono Atlas', ui-monospace, monospace; font-size: 11px; color: var(--ink-3); overflow-wrap: anywhere; }
+.dl { display: flex; flex-wrap: wrap; gap: 8px; } .dl a { border: 1px solid var(--line-2); border-radius: 8px; padding: 6px 11px; text-decoration: none; color: var(--ink); display: grid; } .dl a:hover { background: var(--surface-2); } .dl span { font-size: 12px; color: var(--ink-2); }
 .km { display: inline-block; margin-right: 8px; vertical-align: -1px; }
 @media (max-width: 1080px) { .work.split { overflow: auto; } .work.split .stage { flex: none; height: max(330px, 46vh); } .work.split .console { max-height: none; } #hint { display: none; } }
 @media (max-width: 720px) { table.claims thead { display: none; } table.claims tr { display: grid; grid-template-columns: 28px 1fr; border-bottom: 1px solid var(--line); padding: 8px 0; } table.claims td, table.claims td:nth-child(n) { width: auto; border: 0; padding: 2px 0; grid-column: 2; } table.claims td.g { grid-column: 1; grid-row: 1; } table.claims .grp th { grid-column: 1 / 3; } .page { padding: 18px 16px 60px; } }
@@ -79,6 +80,8 @@ table.claims .src { display: block; font-family: 'Mono Atlas', ui-monospace, mon
 <script src="data/meta.js"></script>
 <script src="data/claims.js"></script>
 <script src="data/papers.js"></script>
+<script src="data/insulator.js"></script>
+<script src="data/models.js"></script>
 <script src="assets/font-msdf.js"></script>
 <script src="assets/kit.js"></script>
 <script src="assets/atlas.js"></script>

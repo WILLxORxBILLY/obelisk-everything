@@ -158,6 +158,10 @@ FAULTS = [
     ('a passage seems to live one edition longer', edit('corrections.js', lambda o: next(l for D in o['docs'] for l in D['lines'] if l[1] < len(D['editions']) - 1).__setitem__(1, next(l for D in o['docs'] for l in D['lines'] if l[1] < len(D['editions']) - 1)[1] + 1)), 'every edition of every document is exactly what crosses its layer'),
     ('a serious finding is shown as a small one', edit('corrections.js', lambda o: next(f for f in o['findings'] if f['grade'] == 'high').update(grade='low')), 'findings by audit and grade'),
     ('a finding that no text names is shown as named', edit('corrections.js', lambda o: next(f for f in o['findings'] if not f['cites']).update(cites=[[0, 0]])), 'a finding counts as named exactly if a passage holds its number'),
+    ('the share of a place in the insulator is changed', edit('insulator.js', lambda o: o['maps']['star|1']['gm'].__setitem__(400, 90000)), 'whose numbers do not fit together'),
+    ('a place of the insulator is given to another party', edit('insulator.js', lambda o: o['cut'].update(T='0' + o['cut']['T'][1:])), 'the party of each place'),
+    ('the least value of the search is made smaller', edit('insulator.js', lambda o: o['least'].update(value=.0743)), 'the least value at one meeting point comes out the same'),
+    ('the insulator obeys the bound that was expected', edit('insulator.js', lambda o: o['curve']['T'][1].__setitem__(o['curve']['m'].index(1.65), .0867)), 'falls below one eighth of log 2 at four numbers'),
     ('a probability in a Bell table is changed', edit('papers.js', lambda o: o['bell']['laws']['same']['values'].__setitem__(3, [1, 9])), 'come out the same again, in exact fractions'),
     ('a claim vanishes from the print plate', text('plates/claims.svg', 'data-n="R5-any"', 'data-x="R5-any"'), 'claims.svg: claims drawn'),
 ]

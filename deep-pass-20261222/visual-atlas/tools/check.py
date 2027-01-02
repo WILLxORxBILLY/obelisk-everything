@@ -1102,11 +1102,11 @@ def algebra_checks():
     say()
     say('4d. CAD files and pictures of the exhibits')
     import hashlib
-    both = {**X, 'families': read_js('worlds.js')['solid'], 'verdict': read_js('verdict.js')['solid']}
+    both = {**X, 'families': read_js('worlds.js')['solid'], 'verdict': read_js('verdict.js')['solid'], 'insulator': read_js('papers.js')['solid']}
     spec = {i: hashlib.sha256(json.dumps(x['groups'], sort_keys=True).encode()).hexdigest() for i, x in both.items()}
     M = {r['id']: r for r in jload(os.path.join(ATLAS, 'models', 'index.json'))}
     ok('the CAD files were made from the present geometry', {i: r['spec'] for i, r in M.items()} == spec)
-    pieces = dict(cover=1 + 14, cross=17 + 2 * 9, turns=8, band=3 + 3, ring=1, charts=153 + 4, lap=1 + 1 + 4 + 1, apart=1 + 24, families=5, verdict=3 + 1 + 2 * 8 + 1)     # the lap: the free chart, the tetrahedron with the ring, four beads in the faces, the middle with its coin. apart: the cube in the cube, and 24 coins. verdict: the parts O1, O4, and O2 with O3, for a rod goes up between them; the open frame; eight corners of each of two premises; and one dash
+    pieces = dict(cover=1 + 14, cross=17 + 2 * 9, turns=8, band=3 + 3, ring=1, charts=153 + 4, lap=1 + 1 + 4 + 1, apart=1 + 24, families=5, verdict=3 + 1 + 2 * 8 + 1, insulator=1)     # the lap: the free chart, the tetrahedron with the ring, four beads in the faces, the middle with its coin. apart: the cube in the cube, and 24 coins. verdict: the parts O1, O4, and O2 with O3, for a rod goes up between them; the open frame; eight corners of each of two premises; and one dash
     for i, x in both.items():
         n, r = sum(len(q['data']) for q in x['groups']), M[i]
         b = open(os.path.join(ATLAS, 'models', i + '.glb'), 'rb').read()
@@ -1119,7 +1119,7 @@ def algebra_checks():
         ok('%s: exact solids valid, mesh closed, in the expected number of pieces' % i, r['step']['valid'] and r['stl']['closed'] and r['stl']['pieces'] == pieces[i] and tri == r['stl']['triangles'] and os.path.getsize(st) == 84 + 50 * tri and r['mesh_vs_exact'] < .07, '%d pieces, %d triangles, volume within %.1f%% of exact' % (r['stl']['pieces'], tri, 100 * r['mesh_vs_exact']))
     ren = jload(os.path.join(ATLAS, 'stills', 'renders.json'))
     eye = ren.pop('verdict-at', {})
-    ok('the path-traced pictures show the present geometry', ren == {n + '-' + t: {i: h for i, h in spec.items() if (i in X if n == 'algebra' else i == n)} for n in ('algebra', 'families', 'verdict') for t in ('light', 'dark')})
+    ok('the path-traced pictures show the present geometry', ren == {n + '-' + t: {i: h for i, h in spec.items() if (i in X if n == 'algebra' else i == n)} for n in ('algebra', 'families', 'insulator', 'verdict') for t in ('light', 'dark')})
     same('the page knows where the camera of the picture of the verdict saw each claim', read_js('meta.js')['eye'], eye)
     t = read(os.path.join(ATLAS, 'plates', 'algebra.svg')) + read(os.path.join(ATLAS, 'plates', 'algebra-2.svg'))
     m = re.search(r'data-squares="(\d+)" data-white="(\d+)"', t)
@@ -1520,7 +1520,7 @@ def gaussian_checks():
     same('works cited in the note and works in its list', sorted(cited), sorted(R))
     ok('each of its works was looked up', all(r.get('openalex') and r.get('doi') and r.get('author') and r.get('title') and r.get('year') for r in R.values()), '%d works' % len(R))
     ok('references-gaussian.bib is written from the same list', read(os.path.join(ATLAS, 'references-gaussian.bib')).split('\n', 1)[1] == rs.bibtex(R).split('\n', 1)[1])
-    ok('the note says who wrote it, that no human expert has reviewed it, and what stays open', 'AI agents. No human expert has reviewed it.' in md and len(re.findall(r'^\*\*[^*]+\.\*\*', re.search(r'^## 9\. What is open\n(.*?)^## ', md, re.S | re.M)[1], re.M)) >= 4)
+    ok('the note says who wrote it, that no human expert has reviewed it, and what stays open', 'AI agents. No human expert has reviewed it.' in md and len(re.findall(r'^\*\*[^*]+\.\*\*', re.search(r'^## \d+\. What is open\n(.*?)^## ', md, re.S | re.M)[1], re.M)) >= 5)
     pdf = subprocess.run(['pdftotext', '-layout', os.path.join(ATLAS, 'plates', 'gaussian.pdf'), '-'], capture_output=True, text=True) if shutil.which('pdftotext') else None
     if pdf:
         t = re.sub(r'\s+', ' ', pdf.stdout)
@@ -1815,11 +1815,117 @@ def papers_checks():
     ok('three claims of this atlas stand as proved because the audit X6 confirmed them: it has no finding above low on them, and the general one was open until version 121', len(ours) == 3 and all(c['holds'] == 'proved' for c in ours) and [c.get('was') for c in ours] == [['open', '121'], None, None] and {f['severity'] for f in X6} == {'confirmed', 'low'}, dict(Counter(f['severity'] for f in X6)))
     ok('each log that a verdict names is in the deep pass', all(os.path.exists(os.path.join(pp.CAND, c['log'])) for c in X['claims']))
     t = read(os.path.join(ATLAS, 'plates', 'papers.svg'))
-    same('papers.svg: figures', re.findall(r'data-figure="(\w)"', t), list('abcdefg'))
+    same('papers.svg: figures', re.findall(r'data-figure="(\w)"', t), list('abcdefghijk'))
     same('papers.svg: claims by verdict', dict(Counter(re.findall(r'data-holds="(\w+)"', t))), dict(Counter(c['holds'] for c in X['claims'])))
     same('papers.svg: edges, hidden states and states of the 24-cell', [len(re.findall('data-%s="' % k, t)) for k in ('edge', 'hidden', 'state')], [24, 8, 24])
     same('papers.svg: outcomes that occur and outcomes that a rule excludes', [len(re.findall('data-cell="', t)), len(re.findall('data-barred="', t))], [sum(sum(l['support']) for l in X['bell']['laws'].values()), 16 - sum(X['bell']['laws']['same']['support'])])
     same('papers.svg: the rungs of the ladder', re.findall(r'data-rung="([\d/]+)"', t), ['%d/%d' % tuple(l['value']) for l in X['ladder']])
+
+
+def insulator_checks():
+    """the insulator cut in three. tools/insulator.py makes its numbers with numpy; here they are tested with other code, from the standard library"""
+    say()
+    say('4j2. The insulator cut in three')
+    import cmath
+    import gaussian as gs
+    X, psi = read_js('insulator.js'), lambda x: x - math.log1p(x)
+    U, L, c = math.log(2) / 8, X['side'], (X['side'] - 1) / 2
+    n, at = L * L, [(i // L - c, i % L - c) for i in range(L * L)]
+    ok('insulator: one eighth of log 2, and one half of log(125/108)', abs(X['unit'] - U) < 1e-15 and abs(X['bound'] - math.log(125 / 108) / 2) < 1e-15 and abs(psi(-.4) + 2 * psi(.2) - 2 * X['bound']) < 1e-15)
+    want = {'star': ''.join(str(int(((math.degrees(math.atan2(y, x)) - 90 + 1e-9) % 360) // 120)) for x, y in at), 'T': ''.join('0' if y > 0 else '1' if x < 0 else '2' for x, y in at)}
+    ok('insulator: the party of each place, for both cuts', X['cut'] == want, '%d places, %s' % (n, ', '.join('%s %s' % (k, [v.count(q) for q in '012']) for k, v in want.items())))
+    O_ = read_js('papers.js')['solid']['groups']                          # the CAD object: each column stands at its place, as high as its share
+    wrong = []
+    for k, q in zip('fg', O_[1:3]):
+        got, want_ = {t[1] * L + t[2]: (t[0], d[1] + d[4] / 2, d[0], d[2]) for d, t in zip(q['data'], q['tags'])}, {i: (v, v * 312e-6, 5 * at[i][0], -5 * at[i][1]) for i, v in enumerate(X['maps']['star|1'][k]) if v >= 1000}
+        if set(got) != set(want_) or any(abs(a - b) > 2e-4 for i in got for a, b in zip(got[i], want_[i])):
+            wrong.append(q['name'])
+    ok('insulator: in the CAD object every column stands at its place and is as high as its share', not wrong and len(O_) == 4, wrong or '%d white and %d black columns' % (len(O_[1]['data']), len(O_[2]['data'])))
+    near, bad, low = [x * x + y * y <= (L / 4) ** 2 for x, y in at], [], 9.
+    for key, M in X['maps'].items():
+        kind, m = key.split('|')
+        m, Q, s, nu = float(m), M['sums'], want[kind], 0 if abs(float(m)) > 2 else (1 if float(m) > 0 else -1)
+        add = lambda v, keep=None: sum(a for i, a in enumerate(v) if keep is None or keep[i]) / 1e6
+        part = lambda v: [add(v, [k == q for k in s]) for q in '012']
+        good = all(len(M[k]) == n for k in ('gm', 'tri', 'f', 'g')) and min(M['gm']) >= 0 and abs(add(M['gm']) - Q['gm']) < 4e-4 and abs(Q['all'] - Q['gm']) < 2e-9 and abs(add(M['gm'], near) - Q['mid']) < 2e-4 and abs(add(M['tri'])) < 4e-4 and abs(add(M['tri'], near) - Q['tri']) < 2e-4
+        good = good and all(abs(add(M[k]) - 1) < 4e-4 and max(abs(a - b) for a, b in zip(part(M[k]), Q[k])) < 2e-4 for k in 'fg')
+        if nu:                                                            # one small singular value, thirds, the Chern number in the middle and its opposite on the edge, and an ideal edge
+            z = M['least'][0]
+            a = (1 - 2 * z) / 3                                               # Theorem 13 (a): for a fixed number of particles each small singular value counts four times
+            low = min(low, Q['all'] / math.log((1 + a * a) ** 3 / (1 + 4 * a ** 3 + 3 * a ** 4)))
+            good = good and z < .02 and M['least'][1] > .5 and max(abs(v - 1 / 3) for k in 'fg' for v in Q[k]) < 2e-4 and Q['fmid'] > .98 and Q['gmid'] < .02 and abs(-1.5 * math.pi * Q['tri'] - nu) < 3e-3 and abs((Q['gm'] - Q['mid']) / U - 1) < 2e-3 and Q['mid'] > X['bound']
+        else:
+            good = good and M['least'][0] > .5 and Q['all'] < .004 and abs(Q['tri']) < 1e-4
+        if not good:
+            bad.append(key)
+    same('insulator: squares whose numbers do not fit together: shares, thirds, the Chern number, the edge', [sorted(X['maps']), bad], [sorted('%s|%s' % (k, m) for k in ('star', 'T') for m in ('1', '1.65', '-1', '2.5')), []])
+    ok('insulator: every open square with a Chern number obeys Theorem 13 (a) for its small singular value', low > 1, 'least quotient %.3f' % low)
+    # a small square with periodic edges, from the two bands, with our own Fourier sum and our own elimination
+    M, m, C = X['curve']['small']['side'], X['curve']['small']['m'], X['curve']
+    F_ = {}
+    for a in range(M):
+        for b in range(M):
+            q = (math.sin(2 * math.pi * a / M), math.sin(2 * math.pi * b / M), m + math.cos(2 * math.pi * a / M) + math.cos(2 * math.pi * b / M))
+            r = math.sqrt(sum(v * v for v in q))
+            F_[a, b] = [v / r for v in q]
+    hop = {}
+    for x in range(M):
+        for y in range(M):
+            d = [sum(F_[a, b][k] * cmath.exp(2j * math.pi * (a * x + b * y) / M) for a in range(M) for b in range(M)) / M ** 2 for k in range(3)]
+            hop[x, y] = [[d[2], d[0] - 1j * d[1]], [d[0] + 1j * d[1], -d[2]]]                                          # 1 - 2p is h / |h|
+    site = [(x, y, o) for x in range(M) for y in range(M) for o in (0, 1)]
+    who = [0 if y > (M - 1) / 2 else 1 if x < (M - 1) / 2 else 2 for x, y, _ in site]
+    Q = [[hop[(x - x2) % M, (y - y2) % M][o][o2] for x2, y2, o2 in site] for x, y, o in site]
+    N_ = len(site)
+    off = [[v if who[i] != who[j] else 0 for j, v in enumerate(r)] for i, r in enumerate(Q)]
+    cols = list(zip(*off))
+    S = [[sum(map(complex.__mul__, map(complex, r), map(complex, k))) / 2 for k in cols] for r in off]
+    Nn = [[((i == j) - S[i][j]) if who[i] == who[j] else S[i][j] for j in range(N_)] for i in range(N_)]
+    total = .5 * (sum(gs.logdet([[Nn[i][j] for j in range(N_) if who[j] == k] for i in range(N_) if who[i] == k]) for k in range(3)) - gs.logdet(Nn))
+    ok('insulator: GM2 of a square with 8 places a side and periodic edges comes out the same by other code', abs(total - C['small']['all']) < 1e-9, '%.10f, difference %.1e' % (total, abs(total - C['small']['all'])))
+    T_, B = dict(zip(C['m'], C['T'][1])), C['best']['all']
+    below = [v for v in C['m'] if T_[v] < U]
+    far = [v for v, a, b in zip(C['m'], *C['T']) if abs(b / a - 1) > .01]
+    ok('insulator: up to m = 2 the curve stays above the bound that is proved, and it falls below one eighth of log 2 at four numbers m, by 0.26 percent at most', all(T_[v] > X['bound'] for v in C['m'] if v < 2) and below[:4] == [1.55, 1.6, 1.65, 1.7] and min(below[4:]) > 2 and min(T_[v] for v in C['m'] if v < 2) == T_[1.65] and abs(T_[1.65] / U - .99744) < 1e-5, '%.5f at m = 1.65' % (T_[1.65] / U))
+    ok('insulator: that value does not depend on the size of the square', [a for a, _ in B] == [16, 24, 32, 40] and abs(B[3][1] - B[2][1]) < 1e-8 and abs(B[3][1] - B[1][1]) < 2e-6 and B[3][1] < 4 * U and abs(B[2][1] / 4 - T_[1.65]) < 1e-8, ' '.join('%d: %.5f' % (a, b / U) for a, b in B))
+    ok('insulator: where the size matters, the point is near m = 0 or m = 2', all(v <= .15 or 1.9 <= v <= 2.25 for v in far), far)
+    least = min(X['markov']['gaps']) / 2
+    ok('insulator: the Markov gap of these squares stays above the number that is expected for it, by as much as the note says', 'the gap is at least %d percent larger, for seven numbers $m$' % int(100 * (least - 1)) in read(os.path.join(ATLAS, 'GAUSSIAN.md')) and len(X['markov']['m']) == 7, '%.4f times this number' % least)
+    # the least value: b and c are a, turned by thirds, so the twist is a real matrix: three times the entries of a on every third diagonal
+    Y, rows = X['least'], X['least']['rows']
+    k_ = len(rows)
+    a = [[rows[max(i, j)][min(i, j)] for j in range(k_)] for i in range(k_)]
+    chain = [[1 / 3 if i == j else -9 / (8 * math.pi) * math.sin(2 * math.pi * (i - j) / 3) / ((i - j) * ((i - j) ** 2 - 2.25)) for j in range(k_)] for i in range(k_)]
+    times = lambda A, B_: [[math.fsum(x * y for x, y in zip(r, col)) for col in zip(*B_)] for r in A]
+    def value3(a):
+        I3 = lambda M_, s, t: [[s * v + t * (i == j) for j, v in enumerate(r)] for i, r in enumerate(M_)]
+        two = times(a, a)
+        W = [[3 * v if (i - j) % 3 == 1 else 0. for j, v in enumerate(r)] for i, r in enumerate(a)]
+        return 1.5 * gs.logdet([[2 * x - 2 * y + (i == j) for j, (x, y) in enumerate(zip(r, q))] for i, (r, q) in enumerate(zip(two, a))]) - gs.logdet(I3(times(list(zip(*W)), W), 2 / 3, 1 / 3)), W
+    e = gs.eigen(a)[0]
+    ok('insulator: the matrix of the least state is positive, and with its two turns it adds up to 1', min(e) > -1e-8 and max(e) < 1 + 1e-8 and all(abs(a[i][j] - (i == j) / 3) < 1e-9 for i in range(k_) for j in range(k_) if (i - j) % 3 == 0), 'least eigenvalue %.1e' % min(e))
+    (v, W), (v0, _) = value3(a), value3(chain)
+    ok('insulator: the least value at one meeting point comes out the same by the formula of Theorem 13 (b)', abs(v - v0 / 2 - Y['value']) < 1e-6 and abs(v0 / 2 - Y['start']) < 1e-6 and X['bound'] < Y['value'] < U, '%.7f, that is %.5f of one eighth of log 2; before the search %.5f' % (v - v0 / 2, (v - v0 / 2) / U, v0 / 2 / U))
+    ends = []
+    for A, Bt in ((W, list(map(list, zip(*W)))), (list(map(list, zip(*W))), W)):
+        lam, vec = gs.eigen(times(Bt, A))
+        q = min(range(k_), key=lambda i: lam[i])
+        f = [vec[i][q] for i in range(k_)]
+        ends.append((sum(i * x * x for i, x in enumerate(f)), lam[q], sum(sum(x * y for x, y in zip(r, f)) ** 2 for r in Bt)))
+    ends.sort()
+    ok('insulator: its twist has a kernel at the changed end, and the other twist makes the vector shorter by the square root of 1/2', ends[0][1] < 1e-9 and ends[0][0] < 6 and abs(ends[0][2] - .5) < 1e-4 and abs(Y['half'] - .5) < 1e-4, 'the square of the length is %.5f, the eigenvalue %.0e, the middle at place %.1f' % (ends[0][2], ends[0][1], ends[0][0]))
+    ok('insulator: twelve random searches, all on a shorter chain, end at the same value', len(Y['tries']) == 12 and min(s for s, _ in Y['tries']) > 5 and all(abs(t - .9845) < 1e-4 for _, t in Y['tries']), 'from %.1f to %.1f at the start' % (min(Y['tries'])[0], max(Y['tries'])[0]))
+    t = read(os.path.join(ATLAS, 'plates', 'papers.svg'))
+    sheets = [(k, float(sc), [(float(a) + float(w) / 2, float(b) + float(w) / 2, float(w)) for a, b, w in re.findall(r'<rect x="([\d.-]+)" y="([\d.-]+)" width="([\d.]+)"', body)]) for k, sc, body in re.findall(r'<g data-share="(\w+)" data-scale="([\d.e+-]+)">(.*?)</g>', t, re.S)]
+    M, u = X['maps']['star|1'], (300 - 8) / L
+    far = 0.
+    for k, sc, R in sheets:
+        got = {(round((x - 4) / u - .5), L - 1 - round((y - 4) / u - .5)): w * w / sc for x, y, w in R}
+        far = max([far] + [abs(got.get((i // L, i % L), 0) - v) for i, v in enumerate(M[k])])
+    ok('papers.svg: in the squares cut in three every area is the share of its place, one scale for the orbital and its partner', [k for k, _, _ in sheets] == ['g', 'f', 'gm'] and sheets[0][1] == sheets[1][1] and far < max(M['f']) * 3e-3, 'largest difference %.0f millionths, %s squares' % (far, [len(r) for _, _, r in sheets]))
+    curves = [([float(v) for v in a.split(',')], [(float(m), float(x), float(y)) for m, x, y in re.findall(r'data-m="([\d.]+)" cx="([\d.-]+)" cy="([\d.-]+)"', body)]) for a, body in re.findall(r'<g data-points="([^"]+)">(.*?)</g>', t, re.S)]
+    same('papers.svg: points in the two charts of the insulator', [[m for m, _, _ in p] for _, p in curves], [[v for v in C['m'] if T_[v] <= .2], [v for v in C['m'] if 1.2 <= v <= 1.9]])
+    ok('papers.svg: each of these points is at its value', all(abs(x0 + m * kx - x) < .003 and abs(y0 - T_[m] / q * ky - y) < .003 for q, ((x0, y0, kx, ky), p) in zip((1, U), curves) for m, x, y in p))
 
 
 def islands_page(p):
@@ -1882,6 +1988,10 @@ def corrections_page(p):
 
 def papers_page(p):
     X, c, q = read_js('papers.js'), p['counts'], p['probe']
+    ins_ = q['chern']
+    ok('papers, insulator: every column is as high as its share, in one scale for the three pictures, both cuts and all four insulators', ins_['n'] == 24 and ins_['off'] < 1e-4 and ins_['places'] < 1e-3, 'largest difference %.1e, %d pictures' % (ins_['off'], ins_['n']))
+    ok('papers, insulator: no column of an orbital where the Chern number is 0', ins_['none'] == 0 and ins_['words'])
+    ok('papers, insulator: the cuts run where the parties change', ins_['cuts'], ins_['cuts'])
     same('papers: claims, quotes and cards on the page', [c['claims'], c['quotes'], c['cards']], [len(X['claims']), sum(len(v['quotes']) for v in X['claims']), 3])
     ok('papers: the formula in the local parities and the formula in the four probabilities agree', q['same'] < 1e-12, q['same'])
     w, b = q['cloud'], q['box']
@@ -1983,7 +2093,7 @@ def home_page(p):
     ok('home: each badge in words, with no more checking than the countermodels that carry the answer have', len(c['badges']) == 4 and all(b.startswith(w) for b, w in zip(c['badges'], want)), '; '.join(c['badges']))
     V_ = {v: re.search(r"\{ id: '%s', .*?count: ['`](.*?)['`]" % v, read(os.path.join(ATLAS, 'assets', 'atlas.js'))).group(1) for v in ('papers', 'worlds', 'join', 'ledger')}
     P_, number = read_js('papers.js'), dict(Forty=40, Eighteen=18, five=5)
-    ok('home: the numbers under the cards are those of the pages', V_['papers'] == '%d claims with their sources, five exact exhibits' % len(P_['claims']) and len(re.findall(r'<button data-id="(?!all)', read(os.path.join(ATLAS, 'papers.html')))) in (0, 5) and number[V_['join'].split()[0]] == len(read_js('join.js')['cases']) and number[V_['ledger'].split()[0]] == len(read_js('ledger.js')['results']) and 'All %d worlds' % len(read_js('worlds.js')['worlds']) in V_['worlds'], V_)
+    ok('home: the numbers under the cards are those of the pages', V_['papers'] == '%d claims with their sources, six exhibits in numbers' % len(P_['claims']) and len(re.findall(r'<button data-id="(?!all)', read(os.path.join(ATLAS, 'papers.html')))) in (0, 6) and number[V_['join'].split()[0]] == len(read_js('join.js')['cases']) and number[V_['ledger'].split()[0]] == len(read_js('ledger.js')['results']) and 'All %d worlds' % len(read_js('worlds.js')['worlds']) in V_['worlds'], V_)
     same('home: every view has its marks in the key', sorted(c['contracts']), sorted(read_js('encodings.js')['views']))
     R_ = read_js('problems.js')
     flat = lambda t: re.sub(r'\s+', ' ', t)
@@ -2079,7 +2189,7 @@ def problems_checks():
     ok('open problems: the bounds are those of the note', r['upper']['high'] == .2701 and 0 < max(f(i / 1e4) for i in range(1000, 3000)) - r['upper']['low'] < 1e-7 and '(d) $GM_2\\le0.2701' in g and abs(r['near']['low'] - 2 ** 1.25) < 1e-4 and r['near']['high'] == 22 and '\\le22\\,GM_2^{1/4}' in g and '$3.30\\,GM_2^{1/4}$' in g and r['near']['mark'] == 3.3, r)
     ok('open problems: the number of climbs', round(climbs, -3) == 28000 and 'about 28,000 climbs' in next(p for p in X if p['id'] == 'upper')['known'], climbs)
     import results as rs
-    ids = {'results.html': {b['id'] for b in rs.items(rs.parse(read(os.path.join(ATLAS, 'RESULTS.md'))))}, 'gaussian.html': {b['id'] for b in rs.items(rs.parse(g))}, 'claims.html': {'n=' + n['id'] for n in read_js('claims.js')['nodes']}, 'shares.html': {'lot'}}
+    ids = {'results.html': {b['id'] for b in rs.items(rs.parse(read(os.path.join(ATLAS, 'RESULTS.md'))))}, 'gaussian.html': {b['id'] for b in rs.items(rs.parse(g))}, 'claims.html': {'n=' + n['id'] for n in read_js('claims.js')['nodes']}, 'shares.html': {'lot'}, 'papers.html': set(re.findall(r"'(\w+)'", re.search(r'PAPER_PARTS = \[(.*?)\]', read(os.path.join(ATLAS, 'assets', 'papers2d.js'))).group(1)))}
     to = [l[0] for p in X for l in (p['link'], p.get('more')) if l]
     ok('open problems: every link leads to a page and a place that exist', all(os.path.exists(os.path.join(ATLAS, u.split('#')[0])) and ('#' not in u or u.split('#')[1] in ids[u.split('#')[0]]) for u in to), '%d links' % len(to))
     still = {n['id'] for n in read_js('claims.js')['nodes'] if n['status'] == 'open'}
@@ -2353,7 +2463,7 @@ def main():
     if os.environ.get('ATLAS_READS'):
         sys.addaudithook(watch)
     dag = part(data_checks)
-    for f in (headline_checks, encoding_checks, algebra_checks, twins_checks, shares_checks, join_checks, ledger_checks, worlds_checks, verdict_checks, problems_checks, tone_checks, places_checks, lanes_checks, results_checks, gaussian_checks, figure3_check, figure4_check, papers_checks, islands_checks,
+    for f in (headline_checks, encoding_checks, algebra_checks, twins_checks, shares_checks, join_checks, ledger_checks, worlds_checks, verdict_checks, problems_checks, tone_checks, places_checks, lanes_checks, results_checks, gaussian_checks, figure3_check, figure4_check, papers_checks, insulator_checks, islands_checks,
               corrections_checks, pictures_check, print_check, words_check):
         part(f)
     if '--quick' not in sys.argv:

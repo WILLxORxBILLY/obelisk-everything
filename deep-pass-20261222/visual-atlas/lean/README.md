@@ -49,8 +49,11 @@ The second paper, [GAUSSIAN.md](../GAUSSIAN.md). Its statements here are about r
 | Theorem 10 (b), the lower bound, and when the two sides are equal, for $\det(1-\mathcal H^2)$ and every finite number of parties | `gaussian_cloud`, `gaussian_cloud_equal` | `GaussianCloud.lean` |
 | Theorem 10: matrices $\gamma_X$ exist for every finite set of parties | `exists_anticommuting` | `GaussianCloud.lean` |
 | Theorem 10 for three parties, and how its matrix is made of copies of $\mathcal N$ | `gaussian_cloud_three`, `gaussian_copies` | `GaussianCloud.lean`, `GaussianReal.lean` |
+| Theorem 13 (a), for $\det\mathcal N$: with the number of eigenvalues of $\mathcal L^T\mathcal L$ up to $4\sigma^2$, and for given orthonormal vectors | `twist_count`, `twist_bound` | `GaussianTwist.lean` |
+| Theorem 13 (a) for a kernel, with the number $\tfrac{108}{125}$ | `twist_kernel` | `GaussianTwist.lean` |
+| (35), by another proof than on the page | `det_bound` | `GaussianTwist.lean` |
 
-Not in Lean: fermionic states, Theorem 1 (a), Theorem 2 (c) and (d), Theorem 3 (b), Proposition 4 (b), that the number in Proposition 4 (c) is the best one, Theorem 5 (b) and (c), Theorem 6 (a) to (c), Theorem 7, Theorem 8, Theorem 9, and of Theorem 10 the step from the state to the determinant, the upper bound and part (d). That each party may be the first one is on paper too. So the step from a state to the determinants is a proof on paper.
+Not in Lean: fermionic states, Theorem 1 (a), Theorem 2 (c) and (d), Theorem 3 (b), Proposition 4 (b), that the number in Proposition 4 (c) is the best one, Theorem 5 (b) and (c), Theorem 6 (a) to (c), Theorem 7, Theorem 8, Theorem 9, Theorem 12, Theorem 13 (b) and (c), that the bound of Theorem 13 (a) is reached, Proposition 14, and of Theorem 10 the step from the state to the determinant, the upper bound and part (d). That each party may be the first one is on paper too. So the step from a state to the determinants is a proof on paper.
 
 Another session, the deep pass, built the files of version 14 itself and looked at the axioms of every theorem in the files on Gaussian states. It found no gap (`candidates-20270101/audit-X6`, finding X6-09).
 

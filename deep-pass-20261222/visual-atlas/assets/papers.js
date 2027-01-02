@@ -4,15 +4,15 @@
   'use strict';
   const A = window.Atlas, D = window.ATLAS, X = D.papers, h = A.h, K = window.Kit, T = K.THREE, V = (x, y, z) => new T.Vector3(x, y, z), UP = V(0, 1, 0), css = (n) => A.css('--' + n);
   const q = new URLSearchParams(location.search), still = q.get('still') === '1', PARTS = A.PAPER_PARTS, R = 62;
-  const S = { id: 'all', h: 0.05, party: -1, p: null, name: '', L: 1, rule: 'ask', state: 2, turn: 0.35, view: 'angle', s: 1, at: 0.25, q: [0.4, 0.3, 0.2, 0.1] };
+  const S = { id: 'all', h: 0.05, party: -1, p: null, name: '', L: 1, rule: 'ask', state: 2, turn: 0.35, view: 'angle', s: 1, at: 0.25, q: [0.4, 0.3, 0.2, 0.1], what: 'f', cut: 'star', m: '1', pin: -1 };
   A.bar('papers', { key: () => A.openKey(['contract:papers', 'roles', 'evidence', 'words'], h('p', { class: 'note' }, 'GM2 is the Rényi-2 genuine multi-entropy. It measures what three parties share beyond what their pairs share. Visibility is how much of a state is left after noise: 1 is no noise, 0 is only noise.')) });
-  A.$('#sub').textContent = `Three manuscripts of 19 December answer questions from published papers. The deep pass of 1 January checked them against the sources and with its own exact code. Much was known before. One new theorem came out, and this atlas extends it. ${A.builtFrom()}.`;
+  A.$('#sub').textContent = `Three manuscripts of 19 December answer questions from published papers. The deep pass of 1 January checked them against the sources and with its own exact code. Much was known before. One new theorem came out, and this atlas extends it: to all states of free fermions, to any number of parties, and to insulators in the plane. ${A.builtFrom()}.`;
   /* 'sketch': many cases were computed, and the proof is a sketch. So its ball has a cut, as on the page Premises */
   const glyph = (k, s) => h('span', { html: k === 'sketch' ? `<svg width="${s || 18}" height="${s || 18}" viewBox="-12 -12 24 24">${A.glyph(X.holds[k].role, X.holds[k].recheck, 0, 0, 7.2)}${A.cut(0, 0, 7.2)}</svg>` : A.glyphSVG(X.holds[k].role, X.holds[k].recheck, s || 18), 'aria-hidden': 'true' }), svg = (d, label, w) => h('div', { class: 'fig', html: `<svg viewBox="0 0 ${Math.round(d.w)} ${Math.round(d.h)}" role="img" aria-label="${A.esc(label)}" style="max-width:${w || d.w}px">${d.svg}</svg>` }), num = (v, n) => v.toFixed(n == null ? 4 : n);
 
   /* ---------------------------------------------------------------- stage */
   const stage = new K.Stage(A.$('#stage'), { label: 'The chosen exhibit in 3D. The panel beside it holds the same facts as text and charts. Arrow keys turn, shift and arrow keys move, plus and minus zoom, zero shows all.', shadowSize: 2048 });
-  const TONES = ['ink', 'ink-3', 'line-2', 'surface', 'derived'], mat = K.solids.dimmable(stage, { table: TONES.map(() => [[0.5, 0.5, 0.5], 0, 0.5]) }), lab = new K.Labels(stage, D.msdf, 60), ball = (r, n) => K.solids.part(new T.SphereGeometry(r, n || 24, Math.round((n || 24) * 0.7)), 0), rod = (r) => K.solids.part(new T.CylinderGeometry(r, r, 1, 10, 1, true), 0);
+  const TONES = ['ink', 'ink-3', 'line-2', 'surface', 'derived', 'coal', 'tile'], mat = K.solids.dimmable(stage, { table: TONES.map(() => [[0.5, 0.5, 0.5], 0, 0.5]) }), lab = new K.Labels(stage, D.msdf, 60), ball = (r, n) => K.solids.part(new T.SphereGeometry(r, n || 24, Math.round((n || 24) * 0.7)), 0), rod = (r) => K.solids.part(new T.CylinderGeometry(r, r, 1, 10, 1, true), 0);
   const floor = new T.Mesh(new T.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new T.ShadowMaterial({ opacity: 0.2 }));
   floor.receiveShadow = true; floor.scale.set(3000, 1, 3000); stage.scene.add(floor); stage.radius = 700;
   const toY = (d) => new T.Quaternion().setFromUnitVectors(UP, d.clone().normalize()), along = (c, i, a, b, w) => { const d = b.clone().sub(a), l = Math.max(1e-5, d.length()), k = w || 1; c.put(i, (a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2, V(k, l, k), l > 1e-4 ? toY(d) : undefined); };
@@ -150,9 +150,29 @@
     lab.touch(); stage.invalidate();
   }
 
+  /* ---------------------------------------------------------------- an insulator on a square, cut in three. Each place has one column. All columns are equally thick, so height and volume are shares. Party A lies at the back */
+  const IN = D.insulator, NP = IN.side * IN.side, cw = (2.1 * R) / IN.side, HIGH = 290, slab = () => K.solids.part(new T.BoxGeometry(cw * 0.84, 1, cw * 0.84).translate(0, 0.5, 0), 0), ins = { light: crowd(slab(), NP), dark: crowd(slab(), NP), cuts: crowd(rod(0.55), 3, false), rim: crowd(rod(0.3), 4, false), pick: null, labels: [] };
+  const spot = (i) => V((Math.floor(i / IN.side) - (IN.side - 1) / 2) * cw, 0, ((IN.side - 1) / 2 - (i % IN.side)) * cw);
+  ins.pick = new K.Picker(stage); ins.pick.add(ins.light.mesh, Array.from({ length: NP }, (_, i) => ({ i })), 1); ins.pick.add(ins.dark.mesh, Array.from({ length: NP }, (_, i) => ({ i })), 1);
+  for (let i = 0; i < NP; i++) { ins.light.paint(i, 3); ins.dark.paint(i, 5); } for (let i = 0; i < 3; i++) ins.cuts.paint(i, 0);
+  { const e = (IN.side * cw) / 2, c = [V(-e, 0, -e), V(e, 0, -e), V(e, 0, e), V(-e, 0, e)]; for (let i = 0; i < 4; i++) { along(ins.rim, i, c[i], c[(i + 1) % 4]); ins.rim.paint(i, 1); } }
+  ins.names = [0, 1, 2].map((i) => word(`party ${'ABC'[i]}`, V(0, 0, 0), { token: 'ink', size: 13, pill: true })); ins.tag = word('this place', V(0, 0, 0), { token: 'ink', size: 13, pill: true }); ins.labels = [...ins.names];
+  /* the two parts of each column, as shares: of an orbital, of one eighth of log 2, or of one unit of the Chern number */
+  const insShares = () => { const M = IN.maps[`${S.cut}|${S.m}`], none = M.sums.gm < 0.05, k = 1e-6, n = -1.5 * Math.PI; return S.what === 'f' ? { a: none ? null : M.f.map((v) => v * k), b: none ? null : M.g.map((v) => v * k) } : S.what === 'gm' ? { a: M.gm.map((v) => (v * k) / IN.unit), b: null } : { a: M.tri.map((v) => Math.max(0, v * k * n)), b: M.tri.map((v) => Math.max(0, -v * k * n)) }; };
+  function placeIns() {
+    const { a, b } = insShares(), thin = V(1e-3, 1e-3, 1e-3), e = (IN.side * cw) / 2, C = A.chernCut(S.cut); let top = -1, best = 0;
+    for (let i = 0; i < NP; i++) { const p = spot(i), u = a ? a[i] * HIGH : 0, v = b ? b[i] * HIGH : 0; ins.light.put(i, p.x, 0, p.z, V(1, Math.max(0.12, u), 1)); ins.light.paint(i, u > 0.12 ? 3 : 6); ins.dark.put(i, p.x, u, p.z, v > 0.02 ? V(1, v, 1) : thin); if (u + v > best) { best = u + v; top = i; } }
+    C.lines.forEach(([x, y], i) => along(ins.cuts, i, V(0, 0.4, 0), V(x * e, 0.4, -y * e)));
+    C.parties.forEach(([x, y], i) => ins.names[i].at.set(x * e, 3, -y * e));
+    const i = S.pin >= 0 ? S.pin : top, v = i < 0 ? 0 : (a ? a[i] : 0) + (b ? b[i] : 0); ins.drawn = { a, b, top, best: best / HIGH };
+    insTag(i, v, a && b && b[i] > a[i]); lab.touch(); stage.invalidate();
+  }
+  function insTag(i, v, second) { const p = i < 0 ? V(0, 0, 0) : spot(i), on = S.id === 'chern' && i >= 0 && v > 0; ins.at = on ? { i, v } : null; ins.tag.at.set(p.x, v * HIGH + 7, p.z); ins.tag.alpha = on && S.pin >= 0 ? 1 : 0; const e = A.$('#place'); if (e) e.textContent = on ? `${S.pin >= 0 ? 'The place that you chose' : 'The highest column'}, in party ${'ABC'[+IN.cut[S.cut][i]]}: ${insSay(v, second)}.` : 'No column: nothing is forced here.'; }
+  const insSay = (v, second) => (S.what === 'f' ? `${(100 * v).toFixed(v < 0.001 ? 3 : 1)} % of ${second ? 'the partner' : 'the orbital'}` : S.what === 'gm' ? `${num(v * IN.unit, 5)}, or ${(100 * v).toFixed(v < 0.001 ? 3 : 1)} % of one eighth of log 2` : `${second ? '\u2212' : '+'}${num(v)} of a unit`);
+
   /* ---------------------------------------------------------------- views */
-  const VIEW = { box: { angle: { yaw: -0.52, pitch: 0.27, persp: 0.45 }, front: { yaw: 0, pitch: 0, persp: 0 }, top: { yaw: 0, pitch: Math.PI / 2, persp: 0 } }, four: { angle: { yaw: 0.42, pitch: 0.26, persp: 0.5 }, front: { yaw: 0, pitch: 0, persp: 0 }, top: { yaw: 0, pitch: Math.PI / 2, persp: 0 } }, gauss: { angle: { yaw: 0.42, pitch: 0.26, persp: 0.5 }, front: { yaw: 0, pitch: 0, persp: 0 }, top: { yaw: 0, pitch: Math.PI / 2, persp: 0 } }, cell: { angle: { yaw: -0.55, pitch: 0.32, persp: 0.6 }, front: { yaw: 0, pitch: 0, persp: 0 }, top: { yaw: 0, pitch: Math.PI / 2, persp: 0 } } };
-  const bounds = () => (S.id === 'box' ? new T.Box3(V(-R * 1.12, -R * 1.1, -R), V(R * 1.24, R * 1.08, R * 1.2)) : S.id !== 'gauss' ? new T.Box3(V(-R * 1.08, -R * 1.08, -R * 1.08), V(R * 1.08, R * 1.08, R * 1.08)) : new T.Box3(V(-R * 1.06, -R * 1.2, -R), V(R * 1.06, R * 1.2, R))), home = () => stage.rig.frame(bounds(), { yaw: stage.rig.goal.yaw, pitch: stage.rig.goal.pitch, persp: stage.rig.goal.persp }, 1.07 + 30 / Math.max(200, stage.h)); // the names have one size in pixels
+  const VIEW = { chern: { angle: { yaw: -0.46, pitch: 0.5, persp: 0.5 }, front: { yaw: 0, pitch: 0.06, persp: 0.3 }, top: { yaw: 0, pitch: Math.PI / 2, persp: 0 } }, box: { angle: { yaw: -0.52, pitch: 0.27, persp: 0.45 }, front: { yaw: 0, pitch: 0, persp: 0 }, top: { yaw: 0, pitch: Math.PI / 2, persp: 0 } }, four: { angle: { yaw: 0.42, pitch: 0.26, persp: 0.5 }, front: { yaw: 0, pitch: 0, persp: 0 }, top: { yaw: 0, pitch: Math.PI / 2, persp: 0 } }, gauss: { angle: { yaw: 0.42, pitch: 0.26, persp: 0.5 }, front: { yaw: 0, pitch: 0, persp: 0 }, top: { yaw: 0, pitch: Math.PI / 2, persp: 0 } }, cell: { angle: { yaw: -0.55, pitch: 0.32, persp: 0.6 }, front: { yaw: 0, pitch: 0, persp: 0 }, top: { yaw: 0, pitch: Math.PI / 2, persp: 0 } } };
+  const bounds = () => (S.id === 'chern' ? new T.Box3(V(-R * 1.1, -2, -R * 1.1), V(R * 1.1, R * 1.1, R * 1.1)) : S.id === 'box' ? new T.Box3(V(-R * 1.12, -R * 1.1, -R), V(R * 1.24, R * 1.08, R * 1.2)) : S.id !== 'gauss' ? new T.Box3(V(-R * 1.08, -R * 1.08, -R * 1.08), V(R * 1.08, R * 1.08, R * 1.08)) : new T.Box3(V(-R * 1.06, -R * 1.2, -R), V(R * 1.06, R * 1.2, R))), home = () => stage.rig.frame(bounds(), { yaw: stage.rig.goal.yaw, pitch: stage.rig.goal.pitch, persp: stage.rig.goal.persp }, 1.07 + 30 / Math.max(200, stage.h)); // the names have one size in pixels
   const press = (sel, fn) => document.querySelectorAll(sel + ' button').forEach((b) => b.setAttribute('aria-pressed', String(fn(b))));
   function look(v, now) { const o = (VIEW[S.id] || {})[v]; if (!o) return; S.view = v; Object.assign(stage.rig.goal, o); stage.rig.go({ ...home(), ...o }, now); press('#cam', (b) => b.dataset.v === v); }
   /* turn so that the cut faces the reader */
@@ -160,24 +180,25 @@
   function face(now) { if (S.party < 0) return look('angle', now); const o = { ...FACE[S.party], persp: 0.5 }; S.view = ''; press('#cam', () => false); Object.assign(stage.rig.goal, o); stage.rig.go({ ...home(), ...o }, now); }
   function select(id, now) {
     S.id = id; if (id === 'box' && !S.p) choose(NAMED.w.p.slice(), NAMED.w.t);
-    const g = id === 'gauss', c = id === 'cell', b = id === 'box', f4 = id === 'four', solidView = g || c || b || f4;
+    const g = id === 'gauss', c = id === 'cell', b = id === 'box', f4 = id === 'four', n3 = id === 'chern', solidView = g || c || b || f4 || n3;
     for (const k of ['frame', 'dots', 'rings', 'cross', 'here']) gauss[k].show(g);
     gauss.body.visible = g; gauss.cap.visible = g && S.party >= 0; gauss.labels.forEach((t) => { t.alpha = g ? 1 : 0; }); gauss.tag.alpha = g && S.p ? 1 : 0;
     for (const k of ['rods', 'big', 'hollow', 'small']) cell[k].show(c);
     showBox(b); showFour(f4); lab.mat.depthTest = !f4; gauss.here.show(g || f4); gauss.frame.show(g || f4); gauss.dots.show(g || f4); gauss.dots.fade(4, f4 ? 0 : 1); if (f4) { placeFour(); for (let i = 0; i < 12; i++) along(gauss.frame, i, ...gauss.halves[i], 1); }
     cell.labels.forEach((t) => { t.alpha = 0; }); cell.tag.alpha = c ? 1 : 0;
-    floor.position.y = g ? -R * 1.34 : b ? -R * 1.16 : -R * 1.3; floor.visible = solidView;
+    for (const k of ['light', 'dark', 'cuts', 'rim']) ins[k].show(n3); ins.labels.forEach((t) => { t.alpha = n3 ? 1 : 0; }); ins.tag.alpha = 0;
+    floor.position.y = g ? -R * 1.34 : b ? -R * 1.16 : n3 ? -0.1 : -R * 1.3; floor.visible = solidView;
     A.$('#stage').hidden = !solidView; A.$('#flat').hidden = solidView; A.$('.work').classList.toggle('split', solidView && !still); A.$('#cam').hidden = !solidView; A.$('#console').hidden = !solidView || still;
     if (g) { body(); square(); } else { gauss.sheet.visible = false; gauss.edge.show(false); gauss.lines.show(false); }
-    if (c) place(); if (b) placeBox();
+    if (c) place(); if (b) placeBox(); if (n3) placeIns();
     press('#ex', (b) => b.dataset.id === id);
-    A.$('#hint').textContent = g || f4 ? 'Drag to turn, scroll to zoom. Click the solid to read a state' : b ? 'Drag to turn, scroll to zoom. Front and From above show two parties at a time' : 'Drag to turn, scroll to zoom. Click a small ball to choose a state';
+    A.$('#hint').textContent = n3 ? 'Drag to turn, scroll to zoom. Click a column to read its share' : g || f4 ? 'Drag to turn, scroll to zoom. Click the solid to read a state' : b ? 'Drag to turn, scroll to zoom. Front and From above show two parties at a time' : 'Drag to turn, scroll to zoom. Click a small ball to choose a state';
     fill();
     if (g) choose(S.p, S.name);
     if (solidView) { setTimeout(() => stage.resize(), 30); stage.resize(); if (g && S.party >= 0) face(now); else look('angle', now); }
     theme();
     if (!still) { try { history.replaceState(null, '', location.pathname + location.search + (id === 'all' ? '' : '#' + id)); } catch (e) { /* file pages may refuse */ } }
-    A.say({ all: 'Three papers and their claims.', gauss: 'The tetrahedron of all states of three single modes.', box: 'A ball and an ellipsoid in one box.', four: 'One particle that four parties share.', cell: 'The 24 states and eight hidden states.', bell: 'Two Bell tables.' }[id]);
+    A.say({ all: 'Three papers and their claims.', gauss: 'The tetrahedron of all states of three single modes.', box: 'A ball and an ellipsoid in one box.', four: 'One particle that four parties share.', chern: 'An insulator on a square, cut in three.', cell: 'The 24 states and eight hidden states.', bell: 'Two Bell tables.' }[id]);
   }
 
   /* ---------------------------------------------------------------- the panel beside the solid */
@@ -242,6 +263,24 @@
         h('div', {}, h('h3', {}, 'One state'), h('div', { class: 'opt', id: 'named4' }, [['Two share it', [0.5, 0.5, 0, 0]], ['Three share it', [1 / 3, 1 / 3, 1 / 3, 0]], ['All four share it', [0.25, 0.25, 0.25, 0.25]], ['Mostly in A', [0.7, 0.1, 0.1, 0.1]]].map(([t, q]) => h('button', { class: 'btn', onclick: () => pick(q) }, t))), st, h('div', { class: 'even' }, [0, 1, 2, 3].map((i) => range('q' + i, lbl[i], 0, 1, 0.01, S.q[i], (v) => { S.q[i] = v; upd(); }, (v) => num(v, 2)))), note('Four weights. The page divides them by their sum.')),
         h('div', {}, h('h3', {}, 'Shared evenly by more and more parties'), many, note('Up: the multi-entropy minus one half of the sum of the entropies. Two parties: zero.')));
       upd();
+    } else if (id === 'chern') {
+      const big = h('div', { class: 'bigs' }), place3 = h('p', { class: 'note', id: 'place' }), what = h('p', { class: 'note', id: 'what-say' }), c1 = h('div', { class: 'fig', id: 'chern1' }), c2 = h('div', { class: 'fig', id: 'chern2' }), third = (v) => num(v, 4);
+      const upd = () => {
+        const M = IN.maps[`${S.cut}|${S.m}`], Q = M.sums, nu = A.chernNumber(+S.m), sg = (v) => String(v).replace('-', '\u2212');
+        what.textContent = S.what === 'f' ? (nu ? '{Pale}: the filled orbital at the meeting point. {Black}: its partner, which runs along the edge. The height of a column is the share of this place. The parties cannot sort the orbital out: each holds one third of it, and if they turn their thirds against each other by one third of a turn, it leaves the filled orbitals completely.' : 'No columns. With the Chern number 0 no such orbital is forced. The least singular value of the twist is far from 0.') : S.what === 'gm' ? 'The height is the contour of this place: its part of GM2. It is never below zero. It sits at the meeting point and, if there is an edge mode, where the cuts run into the edge.' : 'The trace of three products of correlations, spread over the places. {Pale}: plus. {Black}: minus. Around the meeting point it adds up to the Chern number, and the edge holds the opposite.';
+        what.textContent = A.toned(what.textContent);
+        big.replaceChildren(...[['Chern number', sg(nu)], ['Least singular value of the twist', M.least[0] < 1e-3 ? M.least[0].toFixed(5) : num(M.least[0], 3)], ['The next one', num(M.least[1], 3)], ...(nu ? [['Shares of A, B and C in the orbital', Q.f.map(third).join(', ')]] : []), ['GM2 near the centre', num(Q.mid, 4)], ['GM2 of the rest, mostly the edge', num(Q.gm - Q.mid, 4)], ['Proved for one meeting point', nu ? `at least ${num(IN.bound, 4)}` : 'at least 0']].map(([k, v]) => h('div', {}, h('span', {}, k), h('b', {}, v))));
+        for (const [el, z] of [[c1, 0], [c2, 1]]) { const d = A.chernCurve(440, 236, css, { zoom: z, now: +S.m }); el.innerHTML = `<svg viewBox="0 0 440 236" role="img" aria-label="${z ? 'The same curve near its lowest point. At m = 1.55, 1.6, 1.65 and 1.7 it lies below the expected least value, by up to 0.26 percent' : 'GM2 at one meeting point for 59 numbers m from 0.05 to 3. It falls from 0.19 to 0.086, rises near m = 2 and then falls towards zero. Up to m = 2 it stays above the proved bound 0.0731'}">${d.svg}</svg>`; }
+        placeIns();
+      };
+      con.replaceChildren(
+        h('div', {}, fact('here', 'A Chern number costs entanglement of three parties.', 'Take an insulator of free fermions in the plane, and cut the plane into three parts that meet in one point. If the Chern number is \u03bd, then GM2 is at least one half of |\u03bd| times log(125/108), whatever the insulator and the angles are. ', h('a', { href: 'gaussian.html#theorem-13' }, 'Statement and proof'), '. Most of GM2 sits near the point. ', h('a', { href: 'gaussian.html#theorem-12' }, 'Statement and proof')),
+          seg('ins-what', 'What the columns show', [['f', 'The shared orbital'], ['gm', 'Where GM2 sits'], ['tri', 'Where the Chern number sits']], S.what, (k) => { S.what = k; S.pin = -1; upd(); }), what, place3),
+        h('div', {}, h('h3', {}, 'The cut'), seg('ins-cut', 'The cut', [['star', 'Three equal parts'], ['T', 'One half, two quarters']], S.cut, (k) => { S.cut = k; S.pin = -1; upd(); })),
+        h('div', {}, h('h3', {}, 'The insulator'), seg('ins-m', 'The number m of the insulator', [['1', 'm = 1'], ['1.65', 'm = 1.65'], ['-1', 'm = \u22121'], ['2.5', 'm = 2.5']], S.m, (k) => { S.m = k; S.pin = -1; upd(); }), big, note('An open square with 28 places a side. Near the centre: within a quarter of the side.')),
+        h('div', {}, h('h3', {}, 'One meeting point, for every insulator of this kind'), c1, note('A square without edges, cut into one half and two quarters. There are four equal meeting points; this is one quarter of GM2. Line: what is proved. Dashed: one eighth of log 2, the value for an ideal edge, which was expected to be the least one. Hollow points: the size of the square still matters.'), c2, note('Near m = 1.65 the value falls below the dashed line, as the published numbers do. Dotted: the least value that a search found, also away from this family of insulators.')),
+        D.models && D.models.insulator ? h('div', {}, h('h3', {}, 'The shared orbital as a solid object'), ['light', 'dark'].map((t) => h('img', { class: t === 'light' ? 'lt' : 'dk', src: `stills/insulator-${t}.webp`, width: 1680, height: 945, alt: t === 'light' ? 'A grey plate with three thin lines from its centre. In the centre stand four tall columns with a few low ones around them. Small blocks run along the whole edge, with a tower where each line ends' : '', loading: 'lazy', style: 'width:100%;height:auto;border-radius:8px;margin:0 0 9px' })), h('div', { class: 'dl' }, [['glb', 'GLB', 'for viewers'], ['step', 'STEP', 'exact solids, for CAD'], ['stl', 'STL', 'mesh, for print']].map(([e, t, w]) => h('a', { href: `models/insulator.${e}`, download: '' }, h('b', {}, t), h('span', {}, w, `, ${(D.models.insulator[e].bytes / 1e6).toFixed(1)} MB`)))), note('For m = 1 and three equal parts, path traced from the CAD file. In the centre stands the orbital, and along the edge its partner. 1 percent of an orbital is 3.1 mm high.')) : '');
+      upd();
     } else if (id === 'cell') {
       const say = h('p', { id: 'cs' }, cellSay()), ld = h('div', { class: 'fig' }), rungs = () => { const d = A.ladder({ w: 430, col: css, now: S.L }); ld.innerHTML = `<svg viewBox="0 0 430 ${d.h}" role="img" aria-label="Four fragments and the largest visibility up to which hidden states can explain them: 1, three quarters, two thirds, one half">${d.svg}</svg>`; }, upd = () => { place(); say.textContent = cellSay(); rungs(); };
       con.replaceChildren(
@@ -272,6 +311,7 @@
   const ray = (x, y) => { const n = [(x / stage.w) * 2 - 1, 1 - (y / stage.h) * 2], a = V(n[0], n[1], -1).unproject(stage.rig.cam), b = V(n[0], n[1], 1).unproject(stage.rig.cam), r = new T.Raycaster(a, b.sub(a).normalize()); return r; };
   stage.onclick = (x, y) => {
     if (S.id === 'box') return;
+    if (S.id === 'chern') { const t = ins.pick.at(x, y); S.pin = t ? t.i : -1; placeIns(); return; }
     if (S.id === 'cell') { const t = cell.pick.at(x, y); if (t) { S.state = t.i; place(); const e = A.$('#cs'); if (e) e.textContent = cellSay(); } return; }
     const f4 = S.id === 'four', hit = ray(x, y).intersectObject(f4 ? four.body : gauss.body)[0];
     if (hit) { const p = A.gmState(hit.point.x / R, hit.point.z / R, hit.point.y / R).map((v) => Math.max(0, v)), s = p.reduce((a, b) => a + b, 0), q = p.map((v) => v / s); if (f4) four.pick(q); else choose(q); } else if (!f4) choose(null);
@@ -279,34 +319,35 @@
   stage.canvas.addEventListener('pointermove', (e) => { if (S.id !== 'cell' || stage.rig.dragging) return; const b = stage.canvas.getBoundingClientRect(); stage.canvas.style.cursor = cell.pick.at(e.clientX - b.left, e.clientY - b.top) ? 'pointer' : ''; });
   stage.rig.home = home; stage.onresize = () => { stage.rig.go(home(), true); };
   const turn0 = stage.rig.turn.bind(stage.rig); stage.rig.turn = (a, b) => { turn0(a, b); S.view = ''; press('#cam', () => false); };
-  A.$('#ex').append(...[['all', 'All three'], ['gauss', 'Three parties'], ['box', 'Ball in a box'], ['four', 'Four parties'], ['cell', '24-cell'], ['bell', 'Bell tables']].map(([k, t]) => h('button', { 'data-id': k, onclick: () => select(k) }, t)));
+  A.$('#ex').append(...[['all', 'All three'], ['gauss', 'Three parties'], ['box', 'Ball in a box'], ['four', 'Four parties'], ['chern', 'Insulator'], ['cell', '24-cell'], ['bell', 'Bell tables']].map(([k, t]) => h('button', { 'data-id': k, onclick: () => select(k) }, t)));
   A.$('#cam').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) look(b.dataset.v); });
   addEventListener('keydown', (e) => { if (e.target.closest && e.target.closest('input,select,dialog')) return; const i = +e.key; if (i >= 1 && i <= PARTS.length) select(PARTS[i - 1]); const v = { a: 'angle', f: 'front', t: 'top' }[e.key]; if (v) look(v); });
   addEventListener('atlas-layout', () => { setTimeout(() => stage.resize(), 30); setTimeout(() => stage.resize(), 240); });
   function theme() {
     const dark = A.theme() === 'dark', P = mat.userData.u.tC.value;
     stage.theme(dark, dark ? '#131313' : '#f4f4f4');
-    TONES.forEach((t, i) => P[i].set(t === 'surface' ? (dark ? '#8f8f8f' : '#d9d9d9') : css(t)));
+    TONES.forEach((t, i) => P[i].set(t === 'surface' ? (dark ? '#8f8f8f' : '#d9d9d9') : t === 'coal' ? (dark ? '#f2f2f2' : '#3d3d3d') : t === 'tile' ? (dark ? '#333333' : '#ffffff') : css(t))); // coal is ink with room for shadows, for the columns of the insulator
     gauss.body.material.color.set(dark ? '#7d7d7d' : '#9c9c9c'); gauss.body.material.emissive.set(dark ? '#1d1d1d' : '#000000'); gauss.cap.material.color.set(dark ? '#8f8f8f' : '#c4c4c4'); gauss.sheet.material.color.set(dark ? '#2e2e2e' : '#ffffff'); four.body.material.color.set(dark ? '#7d7d7d' : '#9c9c9c'); four.body.material.emissive.set(dark ? '#1d1d1d' : '#000000'); box.solid.material.color.set(dark ? '#8a8a8a' : '#a4a4a4'); box.solid.material.emissive.set(dark ? '#1a1a1a' : '#000000'); box.glass.material.color.set(dark ? '#bdbdbd' : '#6a6a6a');
     floor.material.opacity = dark ? 0.42 : 0.17;
     for (const t of lab.items) t.color.set(css(t.token === 'ink' ? 'ink' : 'ink-2'));
     stage.aim(V(-0.45, 1.3, 0.75), 190, V(0, 0, 0)); lab.touch(); stage.invalidate();
   }
   addEventListener('atlas-theme', () => { theme(); fill(); });
-  /* the picture for the home page: both solids, side by side */
+  /* the picture for the home page: three solids, side by side */
   function pair() {
-    const move = (o, x) => Object.values(o).forEach((c) => { for (const m of c && c.mesh ? [c.mesh, c.ghost] : c && c.isMesh ? [c] : []) if (m) m.position.x = x; }), d = 108;
+    const move = (o, x) => Object.values(o).forEach((c) => { for (const m of c && c.mesh ? [c.mesh, c.ghost] : c && c.isMesh ? [c] : []) if (m) m.position.x = x; }), d = 150;
     S.L = 1; S.rule = 'both'; select('gauss', true); move(gauss, -d); move(cell, d); for (const k of ['rods', 'big', 'hollow', 'small']) cell[k].show(true);
-    S.L = 0.5; place(); lab.items.forEach((t) => { t.alpha = 0; }); gauss.here.show(false); floor.position.y = -R * 1.34;
-    const o = { yaw: 0.16, pitch: 0.2, persp: 0.6 }, b = new T.Box3(V(-d - R, -R * 1.22, -R), V(d + R, R * 1.16, R));
+    S.L = 0.5; place(); placeIns(); for (const k of ['light', 'dark', 'cuts', 'rim']) { ins[k].show(true); for (const m of [ins[k].mesh, ins[k].ghost]) if (m) m.position.y = -R * 1.33; } lab.items.forEach((t) => { t.alpha = 0; }); gauss.here.show(false); floor.position.y = -R * 1.34;
+    const o = { yaw: 0.16, pitch: 0.24, persp: 0.6 }, b = new T.Box3(V(-d - R, -R * 1.5, -R), V(d + R, R * 1.16, R));
     stage.onresize = null; stage.resize(); stage.rig.go(stage.rig.frame(b, o, 1.02), true); stage.aim(V(-0.35, 1.3, 0.75), 260, V(0, 0, 0));
   }
   if (still) A.$('#hint').hidden = true;
   const first = (/^#([a-z]+)/.exec(location.hash) || [])[1];
+  if (q.get('what')) S.what = q.get('what'); if (q.get('cut')) S.cut = q.get('cut'); if (q.get('m')) S.m = q.get('m');
   if (q.get('level')) S.h = +q.get('level');
   if (still) pair(); else select(PARTS.includes(first) ? first : 'all', true);
   if (!still) choose(null); else gauss.tag.alpha = 0;
   window.atlasCounts = () => ({ claims: document.querySelectorAll('[data-claim]').length, quotes: document.querySelectorAll('table.claims blockquote').length, cards: document.querySelectorAll('[data-go]').length });
-  window.atlasView = { S, select, look, choose, solid, place, body, square, gauss, cell, box, placeBox, four, placeFour, Less, LESS, stage, lab, GM, SLOPE, Grid, NAMED, home, fill, T3: () => ({ stage }) };
+  window.atlasView = { ins, placeIns, insShares, spot, HIGH, S, select, look, choose, solid, place, body, square, gauss, cell, box, placeBox, four, placeFour, Less, LESS, stage, lab, GM, SLOPE, Grid, NAMED, home, fill, T3: () => ({ stage }) };
   window.atlasReady = document.fonts.ready.then(() => true);
 })();

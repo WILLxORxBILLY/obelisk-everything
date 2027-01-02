@@ -22,6 +22,7 @@
   "join.js",
   "lots.tsv",
   "papers.js",
+  "insulator.js",
   "gaussian.js",
   "results.js",
   "problems.js",
@@ -210,9 +211,9 @@
   },
   "models.js": {
    "key": "models",
-   "what": "The CAD files of the eight objects, of the five families of meanings, and of the verdict.",
+   "what": "The CAD files of the eight objects, of the five families of meanings, of the insulator cut in three, and of the verdict.",
    "by": "`tools/models.py`",
-   "from": "`data/algebra.js`, `data/worlds.js` and `data/verdict.js`",
+   "from": "`data/algebra.js`, `data/worlds.js`, `data/papers.js` and `data/verdict.js`",
    "fields": {
     "cover": "For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes",
     "cross": "For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes",
@@ -223,6 +224,7 @@
     "lap": "For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes",
     "apart": "For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes",
     "families": "The five families of meanings. For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes",
+    "insulator": "The insulator cut in three. For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes",
     "verdict": "The verdict as one object. For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes"
    }
   },
@@ -310,7 +312,24 @@
     "gauss": "The top value and the special points of the tetrahedron",
     "ring": "The critical Majorana ring in three equal parts: modes in one part, the sum of the three squares, and GM2",
     "bell": "The two Bell tables, as fractions, and the rules that hold",
+    "solid": "The insulator cut in three as a list of exact solids for the CAD files, in millimetres",
     "folder": "Where the sources are"
+   }
+  },
+  "insulator.js": {
+   "key": "insulator",
+   "what": "An insulator of free fermions on a square, cut into three parties: where its multi-entropy and its Chern number sit, the orbital at the meeting point, and how the value depends on the insulator.",
+   "by": "`tools/insulator.py`, run by hand because it needs numpy",
+   "from": "the formulas of `GAUSSIAN.md`; no other source. Double precision",
+   "fields": {
+    "unit": "One eighth of log 2, the value of an ideal edge",
+    "bound": "One half of log(125/108), the lower bound of Theorem 13 for the Chern number 1",
+    "side": "Places on a side of the open square",
+    "cut": "The party of each place, 0, 1 or 2, for the two ways to cut. Places go up each column of the square first, from left to right",
+    "maps": "For each cut and each number m: the three least singular values of the twist; for each place, in millionths, its contour, its part of the trace of the three products times 16, its share in the orbital and in the partner; and the sums, also near the centre (a quarter of the side)",
+    "curve": "GM2 divided by the four meeting points of a square with periodic edges, for 59 numbers m and two sizes; the whole value at m = 1.65 for four sizes; and for a small square, which the check script computes again",
+    "markov": "The Markov gap of each pair of parties on the same square, in units of one third of log 2",
+    "least": "The least value that a search found at one meeting point: the size of the chain, how many orbitals were changed, the value, the value before, the square of the length of the image of the kernel vector under the other twist, the start and the end of twelve random searches, and the lower half of the matrix a"
    }
   },
   "gaussian.js": {

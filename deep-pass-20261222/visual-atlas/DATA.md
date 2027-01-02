@@ -152,8 +152,8 @@ Who read whom, before writing.
 | Field | Shape | Meaning |
 |---|---|---|
 | `lanes` | list, 51 entries | Each lane: branch, writer, number of commits, its pinned commits, its place in the order of reading |
-| `of` | list, 3,643 entries | For each commit, its lane |
-| `ranks` | list, 3,643 entries | For each commit, the most hand-overs from lane to lane before it |
+| `of` | list, 3,648 entries | For each commit, its lane |
+| `ranks` | list, 3,648 entries | For each commit, the most hand-overs from lane to lane before it |
 | `pairs` | list, 1,100 entries | For each two pinned lanes, what the later had of the earlier, and by which place |
 | `via` | list, 770 entries | For each pair, the chain of hand-overs that shows it |
 | `agree` | list, 33 entries | For each relation of the kind "agrees": which side had the other before it wrote |
@@ -243,9 +243,9 @@ Every document of the deep pass through all its editions, passage by passage, an
 | Field | Shape | Meaning |
 |---|---|---|
 | `head` | text | The commit of the deep pass up to which the history was read |
-| `commits` | list, 76 entries | The commits that changed a document: the first twelve digits, and the title |
+| `commits` | list, 77 entries | The commits that changed a document: the first twelve digits, and the title |
 | `docs` | list, 37 entries | The documents with at least one change. `editions`: the commits that changed the document, as places in `commits`. `lines`: one line for each passage in the order of the text: its first and last edition, and its versions as pairs of an edition and a place in `words` |
-| `words` | list, 6,175 entries | Every different passage, word for word as it stood in git |
+| `words` | list, 6,177 entries | Every different passage, word for word as it stood in git |
 | `audits` | list, 53 entries | The names of the audits, in the order in which their files were committed |
 | `findings` | list, 1,380 entries | Every finding: id, audit, grade, file, what the text said, what was wrong, what to do, the line of the file that holds it, and the passages that named it in some edition, as pairs of a document and a line |
 
@@ -278,10 +278,10 @@ The verdict as one solid object: a slab in four parts, and the claims that carry
 
 ## `data/models.js`
 
-The CAD files of the eight objects, of the five families of meanings, and of the verdict.
+The CAD files of the eight objects, of the five families of meanings, of the insulator cut in three, and of the verdict.
 
 - **Made by:** `tools/models.py`
-- **From:** `data/algebra.js`, `data/worlds.js` and `data/verdict.js`
+- **From:** `data/algebra.js`, `data/worlds.js`, `data/papers.js` and `data/verdict.js`
 - **On a page:** `window.ATLAS.models`
 
 | Field | Shape | Meaning |
@@ -295,6 +295,7 @@ The CAD files of the eight objects, of the five families of meanings, and of the
 | `lap` | map, 5 entries | For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes |
 | `apart` | map, 5 entries | For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes |
 | `families` | map, 5 entries | The five families of meanings. For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes |
+| `insulator` | map, 5 entries | The insulator cut in three. For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes |
 | `verdict` | map, 5 entries | The verdict as one object. For GLB: nodes. For STL: triangles, volume, size, and whether the surface is closed. For STEP: parts, solids, and whether the kernel calls them valid. For each: bytes |
 
 ## `data/twins.js`
@@ -396,7 +397,27 @@ Three manuscripts of December, each claim with two verdicts, and the exact numbe
 | `gauss` | map, 3 entries | The top value and the special points of the tetrahedron |
 | `ring` | list, 7 entries | The critical Majorana ring in three equal parts: modes in one part, the sum of the three squares, and GM2 |
 | `bell` | map, 3 entries | The two Bell tables, as fractions, and the rules that hold |
+| `solid` | map, 4 entries | The insulator cut in three as a list of exact solids for the CAD files, in millimetres |
 | `folder` | text | Where the sources are |
+
+## `data/insulator.js`
+
+An insulator of free fermions on a square, cut into three parties: where its multi-entropy and its Chern number sit, the orbital at the meeting point, and how the value depends on the insulator.
+
+- **Made by:** `tools/insulator.py`, run by hand because it needs numpy
+- **From:** the formulas of `GAUSSIAN.md`; no other source. Double precision
+- **On a page:** `window.ATLAS.insulator`
+
+| Field | Shape | Meaning |
+|---|---|---|
+| `unit` | number | One eighth of log 2, the value of an ideal edge |
+| `bound` | number | One half of log(125/108), the lower bound of Theorem 13 for the Chern number 1 |
+| `side` | whole number | Places on a side of the open square |
+| `cut` | map, 2 entries | The party of each place, 0, 1 or 2, for the two ways to cut. Places go up each column of the square first, from left to right |
+| `maps` | map, 8 entries | For each cut and each number m: the three least singular values of the twist; for each place, in millionths, its contour, its part of the trace of the three products times 16, its share in the orbital and in the partner; and the sums, also near the centre (a quarter of the side) |
+| `curve` | map, 5 entries | GM2 divided by the four meeting points of a square with periodic edges, for 59 numbers m and two sizes; the whole value at m = 1.65 for four sizes; and for a small square, which the check script computes again |
+| `markov` | map, 3 entries | The Markov gap of each pair of parties on the same square, in units of one third of log 2 |
+| `least` | map, 7 entries | The least value that a search found at one meeting point: the size of the chain, how many orbitals were changed, the value, the value before, the square of the length of the image of the kernel vector under the other twist, the start and the end of twelve random searches, and the lower half of the matrix a |
 
 ## `data/gaussian.js`
 
@@ -408,11 +429,11 @@ GAUSSIAN.md as data.
 
 | Field | Shape | Meaning |
 |---|---|---|
-| `doc` | list, 13 entries | The text, by section and statement |
-| `tested` | map, 11 entries | For each statement, what its exact test covered |
+| `doc` | list, 14 entries | The text, by section and statement |
+| `tested` | map, 14 entries | For each statement, what its exact test covered |
 | `claim` | map, 0 entries | Empty: no statement is tied to the claim graph |
-| `lean` | map, 7 entries | For each statement, the Lean theorems behind it and what they do not cover |
-| `refs` | map, 29 entries | The works cited |
+| `lean` | map, 8 entries | For each statement, the Lean theorems behind it and what they do not cover |
+| `refs` | map, 39 entries | The works cited |
 | `chart` | list, 81 entries | The expansion behind the upper bound of Theorem 4: exponents and coefficient |
 | `picture` | list, 3 entries | The three states of Figure 1 in exact fractions: the four probabilities, the square of the quotient of the two volumes, and the three purities |
 
@@ -439,7 +460,7 @@ The open problems on the home page.
 - **Made by:** `tools/problems.py`
 - **From:** `RESULTS.md`, `GAUSSIAN.md` and the joint audit; texts from `tools/problems_notes.json`; the numbers of the trials from `data/join.js`
 - **On a page:** `window.ATLAS.problems`
-- **Shape:** list, 8 entries
+- **Shape:** list, 9 entries
 
 | Field | Shape | Meaning |
 |---|---|---|

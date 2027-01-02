@@ -2,6 +2,18 @@
 
 Agent-written. Newest first.
 
+## 35. What a Chern number costs
+Cut an insulator of free fermions in the plane into three parts that meet in one point. How much do all three parties share there? [GAUSSIAN.md](GAUSSIAN.md) now has an answer with a proof, and there is a new exhibit.
+
+- **Theorem 13.** With the Chern number ν the multi-entropy GM₂ at the meeting point is at least ½ |ν| log(125/108), or 0.073 |ν|. This holds for every gapped insulator of free fermions and for all angles of the cut. The reason is one operator, the twist. It turns the three parts of each orbital against each other by thirds of a turn. A paper of December 2026 used it for another measure. Its least singular value bounds GM₂ of every state from below, and for each singular value this bound is the best one. Lean checks this bound for real matrices of every size (`lean/Obelisk/GaussianTwist.lean`).
+- **Proposition 14.** All small singular values count: each pair has its own price, and the prices add up. And we know exactly which states reach the bound. Both proofs are by the AI referee who read Theorem 13.
+- **The referee's points.** An AI referee read Theorems 12 and 13 before they came here. It found no hole in the proofs. It found that we had missed the source of the twist, and that two sentences on our search said too much. All points are in [REVIEW.md](REVIEW.md).
+- **A conjectured bound does not hold.** Field theory gives ⅛ log 2 = 0.0866 for an ideal edge, and a paper of 2024 conjectured that no gapped state has less. Its own numbers lie slightly below, at 3.990 where the bound is 4. We get 3.98977, the same for squares with 32 and 40 places a side. A search that changes one model with the Chern number 1 ended at 0.0853, from thirteen starts. What the least value is, is open, and it is the ninth open problem on the home page.
+- **Theorem 12.** Each place has a part of GM₂, and no part is below zero. Away from the places where all three parties are near, the parts fall off exponentially. This is the junction law, which was known from numbers and from an argument; here it has a proof and explicit constants.
+- **[An insulator, cut in three](papers.html#chern).** 784 places, one column for each. Three pictures in one scale: the orbital at the meeting point with its partner on the edge, where GM₂ sits, and where the Chern number sits. Two ways to cut, four insulators, two charts. With the Chern number 0 the square is empty. The first picture is also a solid object: `models/insulator.glb`, `.step` and `.stl`, one closed piece with 142 exact parts, and a path-traced picture.
+- The numbers are from `tools/insulator.py`, in double precision. The check script computes a small square and the least state again with its own code. Parts (a) to (c) of Theorem 13 have tests too, (a) and (c) in exact numbers with √−3.
+- Takes in version 123 of the deep pass. It changes notes on the collection only: all claims and relations of the graph are the same.
+
 ## 34. Which signs are a choice, and which are not
 Each contact is lifted with a sign that somebody chose. A referee had asked what happens if one chooses the other one (B11 in [REVIEW.md](REVIEW.md)). Now one can try it.
 

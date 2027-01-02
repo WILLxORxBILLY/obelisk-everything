@@ -4,6 +4,7 @@ collection. Writes data/papers.js.
   cell   the 24 states and the eight hidden states, with whole numbers; the two models; the bound, checked at every corner of the polar body
   gauss  the amount GM2 on the tetrahedron at its special points. The page computes the rest from the formula, and the checks compare
   bell   the 16 outcomes of a Bell measurement on two copies of one state, under both definitions, and every quadratic rule that they obey
+  solid  the insulator cut in three as one specification for tools/models.py, from the shares in data/insulator.js
   claims each verdict with the words of the deep pass that it rests on, and the line"""
 import itertools, os, sys
 from fractions import Fraction as F
@@ -50,6 +51,31 @@ def cell():
     assert len(P) == 24 and all(abs(dot(p, v)) <= 2 for p in P for v in V) and {F(sum(abs(dot(n, p)) for n in N), 2) for p in P} == {6}
     assert all(sum(dot(p, v) == 2 for p in P) == 6 for v in V) and all(sum(dot(p, v) == 2 for v in V) == 6 for p in P)
     return dict(states=[list(v) for v in V], frame=[frame(v) for v in V], hidden=[list(w) for w in W], edges=edges, side=side, polar=[list(p) for p in P])
+
+
+# ------------------------------------------------------------------------------------------------ the insulator as one object
+def solid():
+    """in millimetres: a plate with 28 times 28 places, 5 mm apart, the three cuts as low walls, and a column for each share of more than one thousandth. White: the filled orbital with the least singular
+    value of the twist, for m = 1 and three equal parts. Black: its partner. All columns are equally thick, and 1 percent of an orbital is 3.12 mm high"""
+    I = read_js('insulator.js')
+    L, M, STEP, UNIT, H = I['side'], I['maps']['star|1'], 5.0, 312.0, 4.0
+    at = lambda i: [round((i // L - (L - 1) / 2) * STEP, 4), round(((L - 1) / 2 - i % L) * STEP, 4)]
+    def columns(v):
+        out = []
+        for i, k in enumerate(v):
+            if k >= 1000:
+                x, z = at(i)
+                h = round(k * 1e-6 * UNIT, 4)
+                out.append([[x, round(h / 2 - .5, 4), z, 4.2, round(h + 1, 4), 4.2], [k, i // L, i % L]])         # each column begins 1 mm deep in the plate, so that all is one piece
+        return out
+    f, g = columns(M['f']), columns(M['g'])
+    e = L * STEP / 2
+    rod = lambda s: [0., 0., 0., round(s * e, 4), 0., round(e / 3 ** .5, 4)]
+    return dict(id='insulator', title='An insulator cut in three: one orbital at the meeting point, and its partner on the edge', source='deep-pass-20261222/visual-atlas/tools/papers.py', groups=[
+        dict(kind='slab', mat='grey', name='the square, with 28 times 28 places', r=2.0, data=[[0., round(-H / 2, 4), 0., 2 * e + 2, H, 2 * e + 2]], tags=[None]),
+        dict(kind='slab', mat='white', name='the orbital at the meeting point (millionths of it, then the place):', r=.3, data=[c[0] for c in f], tags=[c[1] for c in f]),
+        dict(kind='slab', mat='black', name='its partner on the edge (millionths of it, then the place):', r=.3, data=[c[0] for c in g], tags=[c[1] for c in g]),
+        dict(kind='rod', mat='black', name='where one party ends and the next one begins', r=.6, data=[[0., 0., 0., 0., 0., -e], rod(-1), rod(1)], tags=[None] * 3)])
 
 
 # ------------------------------------------------------------------------------------------------ the tetrahedron
@@ -123,7 +149,7 @@ def main():
     ladder = [{**l, 'quote': [l['quote'][0], find(*l['quote']), l['quote'][1]]} for l in N['ladder']]
     pin = lambda q: [q[0], find(*q), q[1]]
     B = bell()
-    write_js('papers.js', 'papers', dict(holds=N['holds'], known=N['known'], papers=N['papers'], claims=claims, ladder=ladder, lower=pin(N['lower']), critical=pin(N['critical']), cell=cell(), gauss=gauss(), ring=gs.critical(), bell=B, folder=os.path.relpath(CAND, REPO) if 'REPO' in globals() else 'deep-pass-20261222/candidates-20270101'),
+    write_js('papers.js', 'papers', dict(holds=N['holds'], known=N['known'], papers=N['papers'], claims=claims, ladder=ladder, lower=pin(N['lower']), critical=pin(N['critical']), cell=cell(), gauss=gauss(), ring=gs.critical(), bell=B, solid=solid(), folder=os.path.relpath(CAND, REPO) if 'REPO' in globals() else 'deep-pass-20261222/candidates-20270101'),
              'The three Dec 19 papers and the new result: exact numbers from tools/papers.py, and each verdict with the words of the deep pass and their line.')
     print('papers: %d claims with %d quotes; 24 states as the middles of 24 edges; %d rules for two equal copies, %d for the copies that the paper defines' % (len(claims), sum(len(c['quotes']) for c in claims), len(B['laws']['same']['rules']), len(B['laws']['conjugate']['rules'])))
 

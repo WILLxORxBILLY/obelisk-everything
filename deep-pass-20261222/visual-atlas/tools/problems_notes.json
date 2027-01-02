@@ -96,6 +96,42 @@
    ]
   },
   {
+   "id": "chern",
+   "title": "The cost of a Chern number",
+   "ask": "Cut an insulator of free fermions in the plane into three parts that meet in one point. Let its Chern number be 1. What is the least GM₂ that it can have?",
+   "known": "More than ½ log(125/108) = 0.0731. A search that changes one model ended at 0.0853, from thirteen starts. One eighth of log 2, or 0.0866 (the dot), was conjectured to be the least value; in double precision it is not.",
+   "settle": "A formula for the least value, with a proof.",
+   "link": [
+    "gaussian.html#theorem-13",
+    "Theorem 13"
+   ],
+   "more": [
+    "papers.html#chern",
+    "The insulator in 3D"
+   ],
+   "range": {
+    "low": 0.0730913,
+    "high": 0.0852943,
+    "mark": 0.0866434,
+    "from": 0.07,
+    "to": 0.09,
+    "text": [
+     "0.0731",
+     "0.0853"
+    ],
+    "words": [
+     "impossible",
+     "reached"
+    ]
+   },
+   "quotes": [
+    {
+     "in": "GAUSSIAN.md",
+     "words": "What is the best number in Theorem 13 (c)? For $|c_-|=1$ it is more than $0.0731$, and our search suggests about $0.0853$."
+    }
+   ]
+  },
+  {
    "id": "near",
    "title": "Small value, near a simple state",
    "ask": "If GM₂ is small, the state is near one that is built from pairs: their covariances differ by at most 22 · GM₂^¼. Which is the least number in place of 22?",
