@@ -172,3 +172,5 @@ Fifteen of nineteen masks now forbid a uniform period. Uniform bounds for 36789,
 **Report 30** · [Evidence](30/LEDGER.md) · [Thirteen through fifty](30/SHORT.md) · [Instrument](30/CARRIER.md) · [Stationary optimum](30/WEYL.md) · [Seven-qubit obstruction](30/UNTAGGED.md) · [Handoff](30/HANDOFF.md)
 
 **Report 31** · [Ledger](31/LEDGER.md) · [Conditional channel](31/POSITIVE.md) · [Forced score](31/BOUNDS.md) · [Completion test](31/RELEASE.md) · [Handoff](31/HANDOFF.md)
+
+**Report 32** · [Ledger](32/LEDGER.md) · [Hidden differences](32/BALANCE.md) · [Complex deletion and phase obstruction](32/COMPLEX.md) · [Handoff](32/HANDOFF.md)

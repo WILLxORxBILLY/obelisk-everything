@@ -1,0 +1,237 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can one level be removed? · Obelisk 32</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#112f42;background:#f5f4ec;font:15px/1.5 system-ui,sans-serif;--sea:#00695d;--ink:#102f42;--rust:#ae4021;--line:#cbd8d5;--mono:ui-monospace,'DejaVu Sans Mono',monospace}
+main{max-width:1480px;margin:auto;padding:18px 3vw}
+header,nav,.row,.top,.rail,.command,footer{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+header,.top,footer{justify-content:space-between}
+header,.tag,output,footer{font:600 12px/1.5 var(--mono);letter-spacing:.07em;color:var(--sea);text-transform:uppercase}
+header{border-bottom:1px solid var(--line);padding-bottom:13px}
+h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,serif;letter-spacing:-.035em;font-weight:400;line-height:1.08}h1{font-size:clamp(34px,4.7vw,76px);margin:18px 0 6px}h2{font-size:clamp(25px,2.1vw,36px);margin:8px 0 14px}h3{font-size:17px}
+p{color:#425d68;max-width:84ch}b{font-weight:650}
+button,select,input{accent-color:#00746b;color:inherit;cursor:pointer;font:600 14px system-ui;border-radius:6px;min-width:0}
+button,select{padding:8px 13px;background:#fff;border:1px solid #b5c8c8}
+button:hover,select:hover{border-color:#249384;color:var(--sea)}button.on{color:white;background:var(--ink);border-color:var(--ink)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d46922}
+nav{border-bottom:1px solid var(--line);gap:2px;margin:18px 0}
+nav button{border:0;background:none;border-bottom:3px solid transparent;padding:10px 14px;border-radius:0}
+nav button.on{color:var(--sea);background:#e2ede8;border-bottom-color:var(--sea)}
+.rail,.command{padding:11px 14px;background:#e2eae6;border-radius:9px;margin:12px 0}
+.rail input{flex:1}.rail button{min-width:50px}.rail output{min-width:84px;text-align:center}
+.split{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(350px,1fr);gap:16px}
+article,aside{padding:clamp(14px,1.6vw,26px);background:#fffefa;border:1px solid var(--line);border-radius:13px;min-width:0}
+aside{display:flex;flex-direction:column;justify-content:space-between;gap:13px}
+.dark{background:#0c2637;color:#fbfaf3}.dark .tag,.dark p{color:#a2d7d0}.dark button{background:#173a4b;border-color:#567481;color:white}
+.call{border-left:3px solid var(--sea);background:#e8f3eb;padding:12px 14px;color:#164e44;margin-top:10px}.warn{border-color:var(--rust);background:#faece0;color:#833327}
+svg{display:block;width:100%;height:auto;overflow:visible}svg text{font:14px var(--mono)}
+#orb{touch-action:none;cursor:grab}#orb:active{cursor:grabbing}
+.num{font:500 clamp(22px,2.4vw,36px)/1.36 var(--mono);letter-spacing:-.04em;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td{border-bottom:1px solid var(--line);padding:7px 0}td:last-child{text-align:right;font-family:var(--mono)}
+#tape{overflow:auto;padding:3px 2px 8px;display:flex;gap:3px}#tape button,.bit{flex:0 0 auto;border-radius:4px;background:#dcece6;color:#075d54;font:600 14px var(--mono);padding:7px 8px;border:1px solid transparent}
+#tape .b,.bit.b{background:#f6dfce;color:#993612}#tape .past{box-shadow:inset 0 -3px #4c7579}#tape .here{background:#17374e;color:white}#tape button:hover{border-color:#127870}
+details{margin:14px 0 0}summary{cursor:pointer;font-weight:600;color:var(--sea)}details p{margin:6px 0}
+code{font-family:var(--mono);overflow-wrap:anywhere}
+.legend{font-size:13px;color:#4b6270;display:flex;gap:12px;flex-wrap:wrap;margin:8px 0}
+.stack{display:grid;gap:7px}.stage{display:grid;grid-template-columns:48px auto;align-items:center;gap:10px;padding:12px;background:#edf2ee;border-radius:8px}.stage .num{color:var(--sea)}.stage.hot{background:#fbebd9}
+footer{border-top:1px solid var(--line);margin-top:20px;padding:14px 0;font-size:11px}
+#legacy{width:100%;height:86vh;border:0}label{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media(max-width:880px){.split{grid-template-columns:1fr}main{padding:11px 3vw}nav button,button,select{padding:8px 10px;font-size:13px}.rail input{order:5;flex-basis:100%}.rail output{margin-left:auto}.rail,.command{padding:9px}#orb{margin:15px 0}svg text{font-size:17px}.scroll{overflow-x:auto}.scroll svg{min-width:500px}td{font-size:13px}}
+h2{font-size:clamp(26px,3vw,42px);margin:8px 0}article h3{margin:7px 0}
+#canvas{margin-top:10px}#canvas svg{max-height:570px}.dark svg{max-height:485px}
+.hot{color:#ad411e}td{padding:6px 3px}input[type=range]{width:100%;max-width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:4px;margin:8px 0}
+.grid button{font:14px var(--mono)}button.sel{background:#f1cb8b;color:#0d2d3a}.muted{color:#567775}
+.bar{display:block;background:#cfe6df;height:9px;border-radius:3px;margin:3px 0}.stat{display:flex;gap:26px;flex-wrap:wrap}
+</style>
+<main>
+<header><span>OBELISK &nbsp; / &nbsp; HIDDEN RETURN &nbsp; 32</span><button onclick="save()">Save data ↓</button></header>
+<h1>Can one level be removed?</h1>
+<p>Follow a 49-level memory from a correct first turn to a forced failure. Two addressed requests, both at contrast 1/15.</p>
+<nav id="tabs" aria-label="Experiments"></nav>
+<div id="bar" class="rail"><button id="play" onclick="play()">Play</button><button onclick="step(-1)" aria-label="Back one">−</button><button onclick="step(1)" aria-label="Forward one">+</button><input aria-label="Cut" id="cut" type="range" min="0" max="6" value="6" oninput="seek(+value)"><output id="clock"></output></div>
+<div id="out"></div><iframe title="Previous study" hidden id="legacy"></iframe>
+<footer><span>Exact binary arithmetic · display probabilities rounded</span><span>Offline study &nbsp; / &nbsp; no external requests</span></footer>
+</main>
+<script>
+'use strict'
+const data=/*DATA*/, {carrier:F,lift:U}=data
+const $=i=>document.getElementById(i), E=Array.from({length:8},(_,k)=>2**k)
+const B=(i,x)=>E.reduce((v,a,j)=>v^(i&a?F.comparison[j][x]:0),0)
+const turn=(a,x)=>x^(B(a,x)*a),range=n=>Array.from({length:n},(_,j)=>j)
+const ink='#112e43',sea='#007466',red='#af432d',violet='#655092',fog='#dce8e5',ice='#a2ebe0',sand='#ffbb7a',gold='#ffd580'
+const text=(x,y,s,c=ink,a='middle',sz=16)=>`<text x="${x}" y="${y}" fill="${c}" text-anchor="${a}" style="font-size:${sz}px">${s}</text>`
+const box=(x,y,w,h,c,r=4)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`
+const line=(a,b,c,w=1)=>`<path d="M${a} L${b}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`
+const svg=(w,h,t,id='')=>`<svg viewBox="0 0 ${w} ${h}" id="${id}">${t}</svg>`
+const row=xs=>`<table>${xs.map(x=>'<tr>'+x.map(y=>'<td>'+y+'</td>').join('')+'</tr>').join('')}</table>`
+const btn=(s,f,on)=>`<button class="${on?'on':''}" onclick="${f}">${s}</button>`
+const group=s=>'<div class="row">'+s+'</div>'
+const opts=(name,vals,v)=>group(vals.map((x,i)=>btn(x,`${name}=${i};draw()`,i===v)).join(''))
+const split=(l,r,dark=false)=>`<div class="split"><article class="${dark?'dark':''}">${l}</article><aside>${r}</aside></div>`
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+function seek(t){stop();n=Math.max(0,t);draw()}
+function step(k){seek(n+k)}
+function play(){if(timer)return stop();if(n===max)n=0;draw();$('play').textContent='Pause';timer=setInterval(()=>{n++;draw();if(n>=max)stop()},720)}
+function save(){let a=document.createElement('a');a.download='return-32.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+function steps(w,a=[]){return '<div id="tape">'+['in',...w].map((x,i)=>`<button class="${i===n?'here':i<n?'past':''} ${a.includes(i)?'b':''}" onclick="seek(${i})">${x}${a.includes(i)?' •':''}</button>`).join('')+'</div>'}
+const dot=(x,y)=>x.reduce((s,a,i)=>s+a*y[i],0)
+const weighted=(i,j)=>i===j?40:B(i,j)?-5:4
+const axis=(k)=>range(8).map(j=>Math.cos(Math.PI*(2*j+1)*k/16)/(k?2:Math.sqrt(8)))
+function project(v){
+ let [a,b,c]=[axis(plane),axis(plane+2),axis(plane+5)].map(p=>dot(p,v))
+ const h=a*Math.cos(yaw)-b*Math.sin(yaw),t=a*Math.sin(yaw)+b*Math.cos(yaw)
+ return [290+230*h,244+230*(Math.sin(pitch)*t-c*Math.cos(pitch)),t*Math.cos(pitch)+c*Math.sin(pitch)]
+}
+function circle(x,y,r,c){return `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`}
+function paint(){
+ let x=state(),root=U.root[1],t='',rows=[]
+ const unit=r=>r.map(v=>v/Math.sqrt(dot(r,r)))
+ for(let [k,f]of Object.entries(U.norm4))for(let r of f){
+   let p=project(unit(r)),q=project(unit(r).map(j=>-j))
+   if(+k!==x){for(let a of [p,q])t+=circle(a[0],a[1],1.05,'#80a6bf50');continue}
+   let c=dot(r,root)?sand:ice
+   rows.push([p,q,c])
+ }
+ for(let [i,[p,q,c]]of rows.entries()){
+   t+=line(p.slice(0,2),q.slice(0,2),c,1.9)+circle(...p.slice(0,2),4.4,c)+circle(...q.slice(0,2),3,c)+text(p[0]+9,p[1]-7,i+1,c,'start',12)
+ }
+ let a=project(unit(root)),b=project(unit(root).map(z=>-z))
+ t+=line(a.slice(0,2),b.slice(0,2),'#fff',3)+circle(...a.slice(0,2),6,'white')+text(24,22,'x = '+x+'   /   actor 1',ice,'start')
+ $('orb').innerHTML=t
+}
+function drag(){
+ paint();let last,z=$('orb')
+ z.onpointerdown=e=>{z.setPointerCapture(e.pointerId);last=[e.clientX,e.clientY,yaw,pitch]}
+ z.onpointermove=e=>{if(last){yaw=last[2]+(e.clientX-last[0])/135;pitch=last[3]+(e.clientY-last[1])/135;paint()}}
+ z.onlostpointercapture=()=>last=null
+}
+async function old(){if(legacy)return;let raw=Uint8Array.from(atob('/*PREV*/'),c=>c.charCodeAt(0));$('legacy').srcdoc=await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).text();legacy=true}
+let tab=0,n=1,max=6,timer=null,legacy=false,pos=data.sample[0],yaw=.7,pitch=.37,plane=0
+let w=data.sample.slice(1).concat([1,2,4,16]),ph=E.map(()=>0),axisPick=0,mode=0,dim=49,dest=0,horizon=6
+const pages=['01  Moving frame','02  Private memory','03  Two answers','04  Rank test','05  Fixed mixtures','06  Report 31']
+const state=(v=pos,h=n)=>w.slice(0,h).reduce((x,a)=>turn(a,x),v)
+const S=F.even,index=x=>S.indexOf(x),law=x=>F.first.map(z=>z[1-B(1,x)]/225),blank=[2/450,223/450,.5]
+const add=([x,y],[a,b])=>[x+a,y+b],mul=([x,y],[a,b])=>[x*a-y*b,x*b+y*a]
+const scale=(a,k)=>[a[0]*k,a[1]*k],sq=([x,y])=>x*x+y*y
+const unit=(a)=>[Math.cos(a*Math.PI/180),Math.sin(a*Math.PI/180)]
+const col=(a,i)=>S.map((_,j)=>[a[0][j][i],a[1][j][i]])
+const inner=(v,x)=>x.reduce((s,a,i)=>add(s,mul(a,[v[i][0],-v[i][1]])),[0,0])
+const Z=S.map((_,i)=>[data.Z[0][i],data.Z[1][i]])
+function gate(v,a){
+ const perm=data.per[a],y=perm.map(i=>v[i]),r=inner(Z,y)
+ const ex=perm.map((j,i)=>scale(add(Z[j],scale(Z[i],-.4)),1/Math.sqrt(.84)))
+ const q=mul(add(unit(ph[E.indexOf(a)]),[.4,0]),inner(ex,v))
+ return S.map((_,i)=>add(add(y[i],mul(scale(Z[i],-1),r)),mul(ex[i],q)))
+}
+function trajectory(){
+ let v=col(data.Q,index(pos)),arr=[]
+ for(let k=0;k<=6;k++){
+   let fresh=col(data.Q,index(state(pos,k)))
+   arr.push({v,fresh,dist:Math.sqrt(Math.max(0,1-sq(inner(v,fresh))))})
+   if(k<6)v=gate(v,w[k])
+ }
+ return arr
+}
+const calc=(v,s=0)=>{
+ const prob=S.map((x,j)=>{
+   let a=0,b=0
+   for(let i=0;i<135;i++){
+     const y=v[i],c=data.screen[0][j][i],d=data.screen[1][j][i]
+     a+=c*y[0]-d*y[1];b+=d*y[0]+c*y[1]
+   }
+   return a*a+b*b
+ })
+ const total=prob.reduce((x,y)=>x+y)
+ const mat=range(3).map(i=>range(3).map(j=>prob.reduce((sum,p,k)=>sum+p*data.tables[k][s][i][j],(1-total)*blank[i]*blank[j])))
+ return {prob,mat,total}
+}
+const label=['Return','Other','Disagree']
+const pick=(items,x,cmd,title)=>`<label>${title} <select aria-label="${title}" onchange="${cmd};draw()">${items.map(a=>`<option ${x===a?'selected':''}>${a}</option>`).join('')}</select></label>`
+function reset(){pos=66;w=[32,8,1,2,4,16];ph.fill(0);dest=0;seek(2)}
+function settings(){
+ return group(pick(S,pos,'pos=+value','Input')+btn('Witness','reset()')+btn('Reverse','w.reverse();draw()'))+
+ steps(w)+group(pick(E,w[Math.max(0,n-1)],'w[Math.max(0,n-1)]=+value','Edit turn '+Math.max(1,n))+btn('Polar','ph.fill(180);draw()',ph.every(a=>a===180))+btn('All +','ph.fill(0);draw()',ph.every(a=>!a)))+
+ group(pick(E,E[axisPick],'axisPick=E.indexOf(+value)','Gate')+`<label>Phase <input aria-label="Phase" type="range" min="0" max="360" value="${ph[axisPick]}" onchange="ph[axisPick]=+value;draw()">${ph[axisPick]}°</label>`)
+}
+function spark(A,k='dist'){
+ let s='',v=A.map(x=>x[k]),m=Math.max(.01,...v)
+ for(let j=0;j<7;j++){
+   const x=30+55*j,y=98-70*v[j]/m
+   if(j)s+=line([x-55,98-70*v[j-1]/m],[x,y],sea,2)
+   s+=circle(x,y,j===n?6:3,j===n?red:sea)+text(x,121,j,j===n?red:ink)
+ }
+ return svg(390,130,text(18,14,'peak '+m.toFixed(4),ink,'start',13)+line([22,98],[370,98],fog,1)+s)
+}
+const note=()=>`<div class="call ${n>1?'warn':''}">${n<=1?'Certified at this cut with a repeat. One motion in total is allowed in the 49-level construction.':'Outside the one-turn construction. No choice of the eight phases passes all two-turn tests.'}</div>`
+function frame(){
+ let a=trajectory(),x=state()
+ return split(`<div class="tag">E₈ root chart · drag to rotate</div><h2>Position ${x} through actor 1</h2>${svg(580,490,'','orb')}${opts('plane',['View I','View II','View III'],plane)}<p>Eight norm-four lines through the 3D projection. Mint lines are perpendicular to the detector in white. Gold lines meet it. Projection can hide angles.</p>`,
+ `${settings()}<div class="tag">Ideal motion · private history</div>${row([['Position',pos+' → '+x],['Detector sign',1-2*B(1,x)],['Distance to a new write',a[n].dist.toFixed(5)]])}${spark(a)}<p>Trace distance by turn. A private difference can coexist with the exact answers.</p>${note()}`,true)
+}
+function memory(){
+ let a=trajectory(),v=a[n].v,y=a[n].fresh,p=calc(v),q=calc(y),t=''
+ let values=S.map((x,j)=>mode===0?sq(v[j])-sq(y[j]):mode===1?p.prob[j]-q.prob[j]:sq(v[j]))
+ let m=Math.max(.00001,...values.map(Math.abs))
+ values.forEach((b,j)=>{
+  let X=j%15*37+3,Y=Math.floor(j/15)*40+21
+  t+=`<g><title>Grade ${S[j]} · ${b.toFixed(8)}</title>${box(X,Y,35,37,b<0?red:sea,3).replace(' fill=',` opacity="${.055+.945*Math.sqrt(Math.abs(b)/m)}" fill=`)}${text(X+17,Y+23,S[j],Math.abs(b)/m>.35?'white':ink,'middle',12)}</g>`
+ })
+ return split(`<div class="tag">135 chart coordinates · 49 levels</div><h2>Arrived at ${state()}</h2>${opts('mode',['Intensity change','Readout change','Intensity'])}${svg(560,400,t)}<p>${mode===2?'Squared amplitudes in the 135-coordinate frame.':'Arriving state minus fresh write. Rust indicates a loss, green a gain.'} Square-root color scale. Peak magnitude ${m.toPrecision(4)}.</p>`,
+ settings()+row([['Trace distance',a[n].dist.toFixed(6)],['41-dimensional outcome mass',p.total.toFixed(6)],['Deficit outcome',(1-p.total).toFixed(6)]])+spark(a)+btn('Inspect both answers','go(2)')+note())
+}
+function pair(){
+ let a=trajectory(),r=calc(a[n].v,dest),x=state(),y=dest?turn([1,2,4,16][dest],x):x
+ let target=law(x).map(c=>law(y).map(d=>c*d))
+ let tv=r.mat.flat().reduce((s,b,k)=>s+Math.abs(b-target.flat()[k])/2,0)
+ let t=''
+ label.forEach((l,i)=>{
+  t+=text(164+142*i,27,l)+text(84,95+102*i,l,ink,'end')
+  label.forEach((q,j)=>{
+    let v=r.mat[i][j],goal=target[i][j],d=v-goal,X=94+142*j,Y=40+102*i
+    t+=box(X,Y,138,98,Math.abs(d)>1e-9?'#f8e3ce':'#dceee9')+text(X+69,Y+29,v.toFixed(7),ink)+text(X+69,Y+55,goal.toFixed(7),sea)+text(X+69,Y+81,Math.abs(d)<1e-9?'match':d.toExponential(2),Math.abs(d)<1e-9?sea:red)
+  })
+ })
+ let bad=n+(dest?1:0)>1
+ return split(`<div class="tag">First answer in rows · second in columns</div><h2>What the reader delivers</h2>${opts('dest',['Repeat','Then 2','Then 4','Then 16'])}${svg(530,360,t)}<p>Each cell gives the calibrated law, the required law in green and the difference. Probabilities rounded. The first read comes after the selected prelude.</p>`,
+ settings()+`<div class="tag">Total variation · ${x} → ${y}</div><div class="num">${tv<1e-9?'0':tv.toFixed(7)}</div><div class="call ${bad?'warn':''}">${bad?'Extrapolation beyond one turn. A particular matching cell or tape cannot prove service on all inputs.':'All nine targets are attained exactly here by the calibrated device.'}</div>`+btn('See a two-turn failure','reset()'))
+}
+function ranks(){
+ const v=data.ranks[dim],top=dim*dim-1,limit=dim*dim-113,dx=486/v.length
+ let t=text(46,20,top+' traceless directions',sea,'start')+line([46,42],[540,42],sea)
+ const hy=360-318*limit/top
+ t+=line([46,hy],[540,hy],red,2)
+ for(let [j,a]of v.entries()){
+    let x=48+j*dx,h=318*a/top
+    t+=box(x,360-h,dx-4,h,a>limit?red:sea,2)
+    if(!j||j===v.length-1||(j+1)%3===0)t+=text(x+dx/2,386,j+1)
+ }
+ const bars=data.escape.progress.map((a,i)=>`<div title="${a}">${i===0?'Base':'Gate '+E[i-1]}<span class="bar" style="width:${a*100/2400}%;background:${a>2288?red:sea}"></span><b>${a}</b></div>`).join('')
+ return split(`<div class="tag">Dimension ${dim} · generic preparation and turns</div><h2>How quickly errors fill memory</h2>${svg(560,413,t+text(286,412,'Word blocks'))}<p>Capacity for private differences through two turns is ${limit} in a six-turn service. Generic writes and turns cross that limit in red. The result leaves specially designed devices open.</p>`,
+ pick(range(37).map(j=>j+13),dim,'dim=+value','Dimension')+`<div class="tag">Balanced deletion · always width 49</div><div class="num">2,399 / 2,400</div><div class="grid">${bars}</div><p>Certified lower ranks for all-plus displacements, adding each transported family. The final rank is exact. The three incoming labels 6, 9 and 24 force augmented rank 2,402.</p><div class="call warn">Even a single nonconstant detector law at the specified address fails on this family by two turns.</div>`)
+}
+function mix(){
+ let v=data.balance.profile[horizon],t=''
+ for(let [k,s]of data.balance.profile.entries()){
+  for(let j of [3,4]){
+    let h=s[j]*2,x=40+73*k+(j-3)*26
+    t+=box(x,330-h,24,h,j===3?violet:sea,2)+text(x+12,320-h,s[j],ink,'middle',12)
+  }
+  t+=text(64+73*k,355,k,k===horizon?red:ink)
+  if(k===horizon)t+=line([48+73*k,362],[80+73*k,362],red,3)
+ }
+ return split(`<div class="tag">Statistical tests · exact dimensions</div><h2>When a fixed mixture is forced</h2>${svg(550,402,t+text(270,394,'Admitted turns')+text(38,28,'■ Answer span',violet,'start')+text(262,28,'■ Initial-turn differences',sea,'start'))}<p>Both counts use the original signs. Six turns force a uniform invariant mixture, while five leave four extra directions.</p>`,
+ pick(range(7),horizon,'horizon=+value','Budget')+row([['Permanent positions',135],['Answer rank',v[3]],['Displacement test rank',v[4]],['Extra null directions',134-v[4]]])+`<div class="tag">Eleven-site obstruction</div><div class="row">${data.balance.odd.map(x=>btn(x,'pos='+x+';n=0;go(0)',pos===x)).join('')}</div><p>The blind column at 6 equals the sum of the ten others. Eleven equal real magnitudes cannot satisfy this identity with signs.</p><div class="call ${horizon>=5?'warn':''}">${horizon>=5?'Real deletion excluded for every choice of turns.':'The five-turn argument needs longer legal histories.'}</div>`)
+}
+function go(i){stop();tab=i;draw()}
+function draw(){
+ $('tabs').innerHTML=pages.map((s,j)=>btn(s,'go('+j+')',tab===j)).join('')
+ $('bar').hidden=tab>=3;$('out').hidden=tab===5;$('legacy').hidden=tab!==5
+ if(tab===5){stop();old();return}
+ n=Math.max(0,Math.min(max,n))
+ $('out').innerHTML=[frame,memory,pair,ranks,mix][tab]()
+ $('cut').value=n;$('clock').textContent=n+' / 6 turns'
+ if(tab===0)drag()
+}
+draw()
+</script></html>
