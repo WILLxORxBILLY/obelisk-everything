@@ -1,0 +1,47 @@
+model Matching { port [p0,p1,p2,p3] compare = [[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]] }
+g0 = other(p0,p0)
+g1 = p0
+g2 = p1
+g3 = other(p0,p1)
+g4 = p2
+g5 = other(p0,p2)
+g6 = other(p1,p2)
+g7 = other(other(p0,p1),p2)
+g8 = p3
+g9 = other(p0,p3)
+g10 = other(p1,p3)
+g11 = other(other(p0,p1),p3)
+g12 = other(p2,p3)
+g13 = other(other(p0,p2),p3)
+g14 = other(other(p1,p2),p3)
+g15 = other(other(other(p0,p1),p2),p3)
+t0 = turn(p0,g0)
+t1 = turn(p0,g1)
+t2 = turn(p0,g2)
+t3 = turn(p0,g3)
+t4 = turn(p0,g4)
+t5 = turn(p0,g5)
+t6 = turn(p0,g6)
+t7 = turn(p0,g7)
+t8 = turn(p0,g8)
+t9 = turn(p0,g9)
+t10 = turn(p0,g10)
+t11 = turn(p0,g11)
+t12 = turn(p0,g12)
+t13 = turn(p0,g13)
+t14 = turn(p0,g14)
+t15 = turn(p0,g15)
+read x0 = [compare(g2,g0),compare(g2,g1),compare(g2,g2),compare(g2,g3),compare(g2,g4),compare(g2,g5),compare(g2,g6),compare(g2,g7),compare(g2,g8),compare(g2,g9),compare(g2,g10),compare(g2,g11),compare(g2,g12),compare(g2,g13),compare(g2,g14),compare(g2,g15)]
+read y0 = [compare(g2,t0),compare(g2,t1),compare(g2,t2),compare(g2,t3),compare(g2,t4),compare(g2,t5),compare(g2,t6),compare(g2,t7),compare(g2,t8),compare(g2,t9),compare(g2,t10),compare(g2,t11),compare(g2,t12),compare(g2,t13),compare(g2,t14),compare(g2,t15)]
+read x1 = [compare(g1,g0),compare(g1,g1),compare(g1,g2),compare(g1,g3),compare(g1,g4),compare(g1,g5),compare(g1,g6),compare(g1,g7),compare(g1,g8),compare(g1,g9),compare(g1,g10),compare(g1,g11),compare(g1,g12),compare(g1,g13),compare(g1,g14),compare(g1,g15)]
+read y1 = [compare(g1,t0),compare(g1,t1),compare(g1,t2),compare(g1,t3),compare(g1,t4),compare(g1,t5),compare(g1,t6),compare(g1,t7),compare(g1,t8),compare(g1,t9),compare(g1,t10),compare(g1,t11),compare(g1,t12),compare(g1,t13),compare(g1,t14),compare(g1,t15)]
+read x2 = [compare(g8,g0),compare(g8,g1),compare(g8,g2),compare(g8,g3),compare(g8,g4),compare(g8,g5),compare(g8,g6),compare(g8,g7),compare(g8,g8),compare(g8,g9),compare(g8,g10),compare(g8,g11),compare(g8,g12),compare(g8,g13),compare(g8,g14),compare(g8,g15)]
+read y2 = [compare(g8,t0),compare(g8,t1),compare(g8,t2),compare(g8,t3),compare(g8,t4),compare(g8,t5),compare(g8,t6),compare(g8,t7),compare(g8,t8),compare(g8,t9),compare(g8,t10),compare(g8,t11),compare(g8,t12),compare(g8,t13),compare(g8,t14),compare(g8,t15)]
+read x3 = [compare(g4,g0),compare(g4,g1),compare(g4,g2),compare(g4,g3),compare(g4,g4),compare(g4,g5),compare(g4,g6),compare(g4,g7),compare(g4,g8),compare(g4,g9),compare(g4,g10),compare(g4,g11),compare(g4,g12),compare(g4,g13),compare(g4,g14),compare(g4,g15)]
+read y3 = [compare(g4,t0),compare(g4,t1),compare(g4,t2),compare(g4,t3),compare(g4,t4),compare(g4,t5),compare(g4,t6),compare(g4,t7),compare(g4,t8),compare(g4,t9),compare(g4,t10),compare(g4,t11),compare(g4,t12),compare(g4,t13),compare(g4,t14),compare(g4,t15)]
+read nonlinear = change(x0,x1)
+refute covers([x0],nonlinear)
+prove covers([x0,x1],nonlinear)
+read middle = [compare(p1,p2)]
+prove force([0],0,middle,0)
+read test = [compare(p0,p1),compare(p0,p2),compare(p0,p3),compare(p1,p2),compare(p1,p3),compare(p2,p3)]

@@ -1,0 +1,18 @@
+model Product { port [a,b] compare = [[0,1],[1,0]] }
+h = other(a,b)
+read A = [compare(a,a),compare(a,b),compare(a,h)]
+read B = [compare(b,a),compare(b,b),compare(b,h)]
+read C = change(A,B)
+read H = other(A,B)
+prove force([0,0,1],0,C,0)
+prove force([0,0,1],1,C,1)
+refute covers([A],C)
+refute covers([B],C)
+prove covers([A,B],C)
+read joint = [compare(a,h)]
+read left = change([compare(a,a)],[compare(b,a)])
+read right = change([compare(a,b)],[compare(b,b)])
+read demanded = other(left,right)
+read actual = change(joint,[compare(b,h)])
+refute covers([H],[1,0,1])
+prove force([0],0,other(actual,demanded),1)
