@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk 34 · The hidden return</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f3ed;color:#122f44;font:16px/1.52 system-ui,sans-serif}header{background:#0f2e42;color:white;padding:38px max(5%,(100% - 1050px)/2) 46px}main{width:min(90%,1050px);margin:auto}h1,h2,p{margin:0 0 12px}h1{font:normal clamp(42px,6vw,78px)/1.14 Georgia,serif;letter-spacing:-.04em}h2{font:normal clamp(28px,4vw,39px)/1.18 Georgia,serif}header p{color:#c0dbdf;font-size:18px;max-width:730px}small{display:block;letter-spacing:.16em;font-size:12px;font-weight:750;color:#007563;margin:0 0 12px}header small{color:#77ddbf}section{padding:34px 0;border-bottom:1px solid #b7c8c6}p{max-width:825px}button,select,input{font:inherit;accent-color:#007361}button,select{border-radius:5px;border:1px solid #8eafb1;color:#12344a;background:white;padding:8px 12px;cursor:pointer}button:hover,button[aria-pressed=true]{background:#0c6158;color:white}.flex,.cards{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:19px 0}.cards>div{flex:1 1 145px;background:#fff;border-top:3px solid #84999e;padding:12px 15px;color:#4c6577;font-size:14px}strong{display:block;font:600 29px/1.3 ui-monospace,monospace;color:#0c6158}#hint,#rule{font-weight:600}.frame{overflow-x:auto;background:white;border-radius:8px}svg{display:block;width:100%}.frame svg{min-width:620px}summary{cursor:pointer;color:#076658;font-weight:600;padding:10px 0}.thin{font-size:14px;color:#51697b}label{display:flex;align-items:center;gap:7px}#edges{display:grid;grid-template-columns:repeat(4,1fr);max-width:570px;gap:7px}#edges button{padding:8px 3px}#edges button[aria-pressed=false]{border-style:dashed}table{font-variant-numeric:tabular-nums;border-collapse:collapse;width:100%}th,td{text-align:right;padding:7px 12px;border-bottom:1px solid #d8e2de}th{color:#4c6577;font-size:13px}tr.hot{background:#e3f5ed}code{font-size:1em}a{color:inherit}output{font-weight:bold}footer{padding:30px 0 70px}
+</style>
+<header><small>OBELISK　 /　 CORRESPONDENCES 34　 ·　 OFFLINE LAB</small><h1>The hidden return</h1><p>One hot turn changes the grade. Two more undo each other. Find what survives when the receiver can see only the endpoint.</p></header>
+<main>
+<section><small>01　/　REPLAY THE ORIGINAL E BANK</small><h2>Which event moved the bit?</h2>
+<p>Choose a calibrated frame and compare four histories. The operator sees the final grade. The intermediate steps below are available to you as the experimenter.</p>
+<div class="flex"><label>Frame <select id="f"></select></label><label>Actor <select id="p"></select></label><label>History <select id="path"><option>One packet</option><option selected>Three packets</option><option>Five packets</option><option>One prefix + three raw</option></select></label></div>
+<div id="params" class="thin"></div><div class="cards" id="grades"></div>
+<div class="frame" id="trace"></div><p id="hint" aria-live="polite"></p>
+<p class="thin">Columns show packet endpoints and any raw bypass steps. The eight rows show the full binary grade, low axis first. Dark cells are ones. Dotted dividers separate the marker from the projection. R reads the bit by comparison.</p>
+<details><summary>Inspect every charged turn, including cold ones</summary><div class="frame"><table><thead><tr><th>Step</th><th>Role</th><th>Actor</th><th>Input</th><th>Hit</th><th>Output</th><th>Q</th></tr></thead><tbody id="steps"></tbody></table></div></details>
+<details><summary>Plate 01　/　Compare the four histories in frame 0</summary><div class="frame">@ONE@</div></details>
+</section>
+<section><small>02　/　SIZING A REVERSIBLE METER</small><h2>How much excess can disappear?</h2><p>Assume every event drives the meter and the endpoints have honest parities. The same colour alternation that hides pairs of turns can clock a counter on every other turn.</p>
+<div class="flex"><label>Excess cap S <input type="range" min="0" max="32" value="2" id="slack"><output id="s"></output></label><label>Payload states <select id="d"><option>1</option><option>2</option><option>4</option><option>8</option></select></label></div>
+<div class="cards" id="price"></div><div class="frame" id="chart"></div><p class="thin">Minimum meter states apart from payload. Green counts alternate steps. Rust uses a fixed permutation every step. The vertical line marks your cap. The next collision assumes an optimal alternate-step meter on a repeated edge.</p></section>
+<section><small>03　/　UNBOUNDED EXCESS</small><h2>Map the price of reversibility</h2>
+<p>All eight directed edges can be used. Select which must act by permutations. A shortest path climbs from s through a or b to t. Each descending step makes the prefix too long to recover.</p>
+<div class="flex"><button id="up">Climb only</button><button id="down">Return only</button><button id="cycle">Round trip</button><button id="all">All eight</button></div>
+<div id="edges"></div><div class="cards" id="sizes"></div><p id="rule" aria-live="polite"></p>
+<div class="frame">@TWO@</div>
+<p class="thin">The panels are fixed reference cases. The live result above searches all paths of up to four edges in your selection. A four-edge walk on four vertices necessarily includes a cycle.</p></section>
+<footer>Value-level simulation · No physical event source, identity test or assumed measurement hardware. Proofs and reproducible checks accompany the atlas.</footer></main>
+<script>
+const frames=@FRAMES@, $=id=>document.getElementById(id), rows=[22,41,73,134,97,146,148,104];
+const teal='#007766',ink='#13374b',rust='#b24228';
+function parity(n){let a=0;while(n){a^=1;n&=n-1}return a}
+function B(x,y){return rows.reduce((s,r,i)=>s^((x>>i&1)*parity(y&r)),0)}
+function Q(x){return rows.reduce((s,r,i)=>s^((x>>i&1)*parity(x&r&((1<<i)-1))),parity(x))}
+function cards(id,v){$(id).innerHTML=v.map(([a,b])=>'<div>'+a+'<strong>'+b+'</strong></div>').join('')}
+function svg(h,title){return '<svg viewBox="0 0 880 '+h+'" role="img" aria-label="'+title+'" font-family="system-ui" font-size="16" fill="'+ink+'">'}
+function text(x,y,t,col=ink,anchor='middle'){return '<text x="'+x+'" y="'+y+'" fill="'+col+'" text-anchor="'+anchor+'">'+t+'</text>'}
+function rect(x,y,w,h,c){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" rx="3"/>'}
+function setup(){
+ let j=Math.max(0,$('p').selectedIndex);$('p').innerHTML=frames[$('f').selectedIndex][0].map(x=>'<option>'+x+'</option>').join('');$('p').selectedIndex=j;trace()
+}
+function trace(){
+ let [F,q,A]=frames[$('f').selectedIndex],p=+$('p').value,i=$('path').selectedIndex,z=q,
+ n=[1,3,5,1][i],k=0,hits=0,t='',cuts=[['Seed',q]];
+ function step(a,role){let x=z,b=B(x,a);z^=a*b;hits+=b;t+='<tr class="'+(b?'hot':'')+'">'+[++k,role,a,x,b,z,Q(z)].map(y=>'<td>'+y+'</td>').join('')+'</tr>';if(!Q(a)||Q(z)!==Q(q))throw Error('charge')}
+ for(let j=0;j<n;j++){for(let a of A)step(a,'Marker');step(p,'Source');cuts.push(['Packet '+(j+1),z])}
+ if(i===3)for(let j=1;j<3;j++){step(p,'Bypass');cuts.push(['Raw +'+j,z])}
+ $('steps').innerHTML=t;$('params').textContent='q = '+q+'     ·     marker turns  '+A.join(' → ')+'     ·     D = 151     ·     R = 255     ·     '+hits+' hits in '+k+' issued turns';
+ let bit=B(255,z);cards('grades',[['Source turns',i===3?3:n],['Projected grade',z^(151*bit)],['Marker',bit],['Full grade',z]]);
+ $('hint').textContent=['Reference endpoint.','Detected. The projection agrees, but the marker changed.','Collision. The coupled counter returned after four extra packets.','Collision. Two extra raw turns escaped the marker.'][i]
+ let v=svg(342,'E grade at each endpoint');
+ for(let j=0;j<8;j++)v+=text(90,65+24*j,'axis '+j);
+ v+=text(90,288,'Marker',teal)+text(90,320,'Projection');
+ cuts.forEach(([name,x],j)=>{
+ let X=186+644*j/(cuts.length-1);v+=text(X,28,name);
+ for(let l=0;l<8;l++)v+=rect(X-32,49+24*l,64,21,(x>>l&1)?ink:'#e5ebed');
+ v+=text(X,288,B(255,x),teal)+text(X,320,x^(151*B(255,x)));
+ });$('trace').innerHTML=v+'<path d="M35 254 H860" stroke="#82989c" stroke-dasharray="5 6"/></svg>'
+ return [z,bit]
+}
+function price(){
+ let S=+$('slack').value,d=+$('d').value,m=1+(S>>1);$('s').value=S;
+ cards('price',[['Feedback states',m],['Fixed states',m+(1-m%2)],['Joint minimum',m*d],['First excess alias',2*m]]);
+ let v=svg(288,'Minimum reversible meter sizes by capped excess'),x=i=>52+24.8*i,y=i=>248-i*12;
+ for(let i=1;i<=17;i+=4)v+=rect(49,y(i),806,1,'#d4dedc')+text(29,y(i)+5,i)
+ for(let j=0;j<2;j++){let a='';for(let i=0;i<=32;i++){let t=1+(i>>1);a+=(i?' H'+x(i)+' V':'M'+x(i)+' ')+y(t+(j&&t%2===0?1:0));if(!j&&i%4===0)v+=text(x(i),273,i)}
+ v+='<path d="'+a+'" fill="none" stroke="'+(j?rust:teal)+'" stroke-width="3" '+(j?'stroke-dasharray="7 6"':'')+'/>'}
+ $('chart').innerHTML=v+rect(x(S)-1,19,2,230,ink)+'<circle cx="'+x(S)+'" cy="'+y(m)+'" r="6" fill="'+teal+'"/></svg>';return m
+}
+let dirs=[[0,1],[0,2],[1,3],[2,3],[1,0],[2,0],[3,1],[3,2]], names='sabt',mask=15;
+function setMask(r){
+ mask=r;let active=dirs.filter((e,i)=>r>>i&1);
+ Array.from($('edges').children).forEach((btn,i)=>btn.setAttribute('aria-pressed',!!(r>>i&1)));
+ let paths=[[0],[1],[2],[3]],best=0,w=[0];
+ for(let j=0;j<4;j++){let next=[];for(let p of paths)for(let [a,b] of active)if(a===p.at(-1)){
+ let q=p.concat(b),d=q.slice(1).filter((z,i)=>z<q[i]).length;next.push(q);if(d>best){best=d;w=q}}
+ paths=next}
+ let cycle=paths.length>0;if(cycle)w=paths[0];
+ let size=cycle?'∞':best+2;
+ cards('sizes',[['Required directions',active.length],['Max descents',cycle?'∞':best],['Minimum states',size]]);
+ $('rule').textContent=(cycle?'Repeatable cycle in ':'Maximal descent count on ')+w.map(i=>names[i]).join(' → ')+(cycle?'. No finite exact detector.':'. Reserve one good state plus the required bad states.');
+ return size
+}
+for(let i=0;i<frames.length;i++)$('f').add(new Option(i,i));
+dirs.forEach(([a,b],i)=>{let btn=document.createElement('button');btn.textContent=names[a]+' → '+names[b];btn.onclick=()=>setMask(mask^(1<<i));$('edges').append(btn)});
+$('f').onchange=setup;$('p').onchange=$('path').onchange=trace;
+$('slack').oninput=$('d').onchange=price;
+for(let [id,v] of [['up',15],['down',240],['cycle',17],['all',255]])$(id).onclick=()=>setMask(v);
+setup();price();setMask(15)
+</script></html>
