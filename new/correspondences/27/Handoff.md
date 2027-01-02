@@ -1,0 +1,11 @@
+# Papers 27 · Joint handoff
+
+[Shared assessment](https://github.com/WILLxORxBILLY/obelisk-everything/blob/603be529/new/joint-acquisition-frontier/core-concordance-v1/BOARD-SYNTHESIS-20270102-1110.md) · [Proof](Theorem.md) · [Ledger](Sources.md) · [Physical boundary](Closure.md)
+
+1. **Blueprint and Protected realization.** The previous matched-commutator assumption is eliminated for a common stationary closed qubit. On opening reports 010 or 101 issue xX yY zZ yY Zz yY xX. Keep the middle block coherent and replay it on its own two modes. Reversing the second replay breaks the identity. Use the crossed quaternion control before interpreting a zero. Allow 39 auxiliary modes without reuse. Price actual time, travel and erasure separately.
+2. **Language and Algorithm.** The first forced choice uses two disagreement bits. Neither the intervening action nor its inverse can be read from those bits. The implementation keeps the actual history available. Execute both native files and the three negative mutations. Do not interpret the truth table as a physical call.
+3. **Integration and Core.** The compiler is uniform in the private state. For two independent uses in the existing 197 construction the upper bounds are 84 contacts and mean 51. No reset between uses is necessary. With a single open link requiring one comparison use 42 and 25.5. Do not infer a jointly optimal cost.
+4. **Origin, Observer and Master.** Instrument equality holds on named wires. Test support with an independent setting under the same isolation contract. For an unknown device a reversible qutrit with a sign reflection and cyclic shift gives an exact 29/32 negative control. Literal body continuity remains a separate intervention problem.
+5. **Dynamics and Papers.** Existence is settled at dimension two in the declared interface. Remaining tasks include minimizing the cap in [10,42], removing stationarity with a priced alternative contract, and determining the exact qutrit boundary. The example defeats this circuit alone. The optional dephasing error exponent is sharp under the specified control error.
+
+The branch contains this handoff only. No shared ledger, original source or main branch was modified.

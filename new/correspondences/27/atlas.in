@@ -1,0 +1,118 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Coherent replay • Obelisk 27</title>
+<style>*{box-sizing:border-box}body{max-width:1220px;margin:auto;padding:2.2vw;background:#eeeae0;color:#132d40;font:16px/1.55 system-ui}h1{font:500 clamp(27px,4vw,48px) Georgia;margin:.4em 0}
+nav,section{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:18px 0}button,select{font:inherit;color:inherit;padding:6px 14px;border:1px solid #91a2a6;background:#fffcf5;border-radius:4px}button.on{color:white;background:#163749}input{vertical-align:middle;accent-color:#00746b}section[hidden]{display:none}svg{display:block;width:100%;height:auto}p{max-width:88ch}#paper{overflow:auto}svg text{font-family:Arial,sans-serif} @media(max-width:730px){svg{min-width:760px}}</style>
+<h1>Coherent comparison in at most 42 contacts</h1><nav></nav>
+<section id="controls0"><label>Opening reports <select id="report"></select></label><label>Inspect slot <input type="range" min="1" max="14" value="8" id="slot"></label></section>
+<section id="controls1"><label>Word <select id="fault"><option>Coherent replay</option><option>Reverse last replay</option><option>Old split word</option></select></label>
+<label>Middle bit <select id="mid"><option>0</option><option>1</option></select></label>
+<label>Axis angle <input type="range" min="0" max="180" value="90" id="angle"></label>
+<label>3D view <input type="range" min="-180" max="180" value="26" id="yaw"></label></section>
+<section id="controls2"><label>Signs <select id="signs"></select></label><button onclick="setSigns(63)">All minus</button><button onclick="setSigns(37)">Valid input</button></section>
+<section id="controls3"><label>Deadline <input type="range" min="18" max="42" value="40" id="cap"></label><button onclick="$('cap').value=42;draw()">Guarantee</button></section>
+<section id="controls4"><label>Operator drift <input type="range" min="-400" max="-100" value="-200" id="eps"></label></section>
+<div id="paper"></div><p id="note" aria-live="polite"></p>
+<details><summary>Reading the figures</summary><p>These calculations use the stationary qubit model and ideal pair operations. The opening reports are public, the occupied bits stay coherent. The second plate projects four weighted quaternion amplitudes onto their three imaginary components. Its table and residual use all four components. The plotted drift bounds require the optional sign dephasing. All probabilities are theoretical.</p></details>
+<script>
+const $=i=>document.getElementById(i), H=Array.from({length:8},(_,i)=>i), bin=i=>i.toString(2).padStart(3,'0'), parity=i=>[...bin(i)].reduce((a,b)=>a^b,0), bit=(n,j)=>n>>(2-j)&1, labels=['','z','y','yz','x','xz','xy','xyz'], ink='#102e41',mut='#456477',teal='#00766a',red='#bb4823',blue='#405bb5',grid='#d3dede';
+let page=0,s='';
+const txt=(x,y,t,f=18,c=ink,a='start',font='Arial')=>s+='<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+f+'" text-anchor="'+a+'" style="font-family:'+font+'">'+t+'</text>',
+line=(x,y,X,Y,c=grid,w=1)=>s+='<path d="M'+x+' '+y+'L'+X+' '+Y+'" stroke="'+c+'" stroke-width="'+w+'"/>',
+box=(x,y,w,h,c)=>s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="3" fill="'+c+'"/>',
+dot=(x,y,r,c)=>s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>',
+caption=(x,y,t)=>txt(x,y,t,15,mut,'start','monospace'),
+pct=x=>(100*x).toFixed(3)+'%';
+const opts=['01   Contacts','02   Cancellation','03   Sign logic','04   Deadline','05   Drift'];
+document.querySelector('nav').innerHTML=opts.map((t,i)=>'<button onclick="view('+i+')">'+t+'</button>').join('');
+function head(title,sub){
+s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 660" role="img" aria-label="'+title+'">';
+box(0,0,1120,660,'#fffdf7');caption(42,44,'OBELISK  /  CORRESPONDENCES 27                                      0'+(page+1)+'     •     THEORY');txt(40,100,title,38,ink,'start','Georgia');txt(42,136,sub,19,mut);line(42,158,1078,158)}
+function foot(a,b,n){line(42,552,1078,552);txt(42,592,a,22,ink,'start','Georgia');txt(42,627,b,17,mut);$('paper').innerHTML=s+'</svg>';$('note').textContent=n}
+const {schedules,costs,routes}=@@DATA@@,str=(n,d)=>n.toString(2).padStart(d,'0');
+for(let key of Object.keys(schedules).sort())$('report').add(new Option(key,key));$('report').value='010'
+for(let i=0;i<64;i++)$('signs').add(new Option(str(i,6),i));$('signs').value=37;
+function setSigns(i){$('signs').value=i;draw()}
+function pulses(){
+let r=$('report').value,[mode,w,keep]=schedules[r],n=w.length;$('slot').max=n;let k=+$('slot').value;
+head('Three openings suffice to find a match',r+'    /    '+mode+'    /    '+n+' contacts    /    '+w.match(/../g).join('    '))
+let dx=881/n,X=j=>162+dx*(j+.5),Y=i=>260+i*93;
+for(let j=0;j<n;j+=2){box(X(j)-dx*.41,185,dx*1.82,310,j%4?'#f5f1ea':'#e7edf3')}
+box(X(k-1)-dx*.42,184,.84*dx,316,'#f5d497')
+for(let i=0;i<r.length;i++){
+let y=Y(i);txt(43,y+5,'xyz'[i]+'   r='+r[i],19);line(130,y,1053,y,mut)
+txt(45,y+27,keep.includes(i)?'RETAIN':'SPARE',13,keep.includes(i)?teal:mut)
+}
+for(let j=0;j<n;j++){
+let i='xyz'.indexOf(w[j].toLowerCase()),x=X(j),y=Y(i),up=w[j].toUpperCase()==w[j];
+txt(x,210,j+1,16,ink,'middle');dot(x,y,21,keep.includes(i)?teal:blue);txt(x,y+6,w[j],20,'white','middle')
+if(up)txt(x,y+39,'flip',14,mut,'middle')
+}
+let a=w[k-1],i='xyz'.indexOf(a.toLowerCase())
+foot('Slot '+k+'    /    '+(a===a.toLowerCase()?'original occupations':'complement both occupations and undo')+'    /    reported parity '+r[i],
+'Retain '+keep.map(i=>'xyz'[i]).join(' and ')+'. Capital letters flip both bits. The spare remains coherent until its last use.',
+'Move through the schedule. The controller sees the opening reports only. In the gap case the blue pair recurs in the exact order of the first visit. No memory inverse is used.')}
+function choice(){
+let n=+$('signs').value, v=str(n,6),[route,out,b]=routes[n],valid=!v.match(/^(11|..11|....11)/);
+head('A surviving sign is forced by three pairs',v+'   /   '+(valid?'allowed support':'violates the support promise')+'   /   '+route+'   /   output '+out)
+for(let j=0;j<3;j++){
+let x=44+j*352,B=v.slice(2*j,2*j+2);box(x,210,322,137,B=='11'?'#f9dcd2':'#e2efea')
+caption(x+18,239,'PACKET '+(j+1)+'     '+(B=='11'?'FORBIDDEN':'ADMITTED'))
+for(let i=0;i<2;i++){let X=x+62+i*155,k=2*j+i,z='ABCDEF'[k];dot(X,293,30,v[k]=='1'?red:teal);txt(X,302,v[k]=='1'?'−':'+',27,'white','middle');txt(X+51,300,z,24,ink,'middle')}
+}
+let a=(v[0]!=v[2]),e=(v[1]!=v[4]),d=(v[0]!=v[1]);
+let T=['A ⊕ C = '+Number(a),a?'read A':'B ⊕ E = '+Number(e),a?'':e?'read B':'A ⊕ B = '+Number(d),!a&&!e&&d?'read A':''].filter(Boolean);
+T.forEach((t,i)=>{let X=44+210*i;box(X,422,180,62,'#e6ecf3');txt(X+90,460,t,20,ink,'middle');line(X+180,453,X+210,453,mut,2)})
+txt(977,464,out+' = '+(b?'−':'+'),33,b?red:teal,'middle')
+foot(b?'The chosen output is minus. This branch defeats the rule.':valid?'The chosen output is plus and has never been read.':'This particular input passes despite a broken promise.','Blue boxes give the executed steps. Each pair comparison keeps the first sign. A single read consumes it.','Change the six signs to run every path. Twenty-seven assignments satisfy the packet promise. The algebraic extension to coherent inputs uses injectivity within each recorded outcome.')}
+function mul([a,b,c,d],[e,f,g,h]){return [a*e-b*f-c*g-d*h,a*f+b*e+c*h-d*g,a*g-b*h+c*e+d*f,a*h+b*g-c*f+d*e]}
+const add=(a,b)=>a.map((v,i)=>v+b[i]),sq=a=>a.reduce((s,v)=>s+v*v,0);
+function quat(f,y,deg){
+let word=[schedules['010'][1],'xXyYzZyYZzYyxX','xXyYXx'][f],t=deg*Math.PI/180;
+let A=[1,2,0,0],B=[1,0,2,0],D=[1,0,2*Math.cos(t),2*Math.sin(t)];
+let vectors=[0,1,2,3].map(i=>{
+let h={x:i>>1,y:f==2?i&1:y,z:i&1},q=[1,0,0,0];
+for(let c of word){let v=c.toLowerCase();q=mul((h[v]^(v!=c))?(v=='y'?D:B):A,q)}
+return q.map(u=>u*(parity(i)?-1:1)/(4*5**(word.length/2)))})
+let p=[[0,0,0,0]];vectors.forEach(v=>p.push(add(p[p.length-1],v)))
+return {p,vectors,bad:sq(p[4]),word}}
+function cancel(){
+let f=$('fault').selectedIndex,deg=+$('angle').value,y=+$('mid').value,{p,vectors,bad,word}=quat(f,y,deg)
+head('Four histories close a signed sum',word+'    /    axes '+deg+'°    /    '+(f==2?'two live bits':'fixed middle occupation '+y)+'    /    forbidden mass '+pct(bad))
+let t=+$('yaw').value*Math.PI/180,c=Math.cos(t),d=Math.sin(t)
+let scale=Math.min(480,144/Math.max(...p.map(v=>Math.sqrt(sq(v))))); function project([w,x,y,z]){return [273+scale*(c*x-d*z),341-scale*(.83*y-.55*(d*x+c*z))]}
+for(let i=1;i<=3;i++){let u=[0,0,0,0];u[i]=.32;let [x,y]=project(u),[X,Y]=project(u.map(z=>-z));line(x,y,X,Y,grid,1.6);txt(x+11,y,' ijk'[i],18,mut)}
+const colors=[teal,blue,'#b5791b','#874174']
+caption(534,198,'SIGNED AMPLITUDES   /   DIVIDED BY FOUR')
+;['bits','real','i','j','k'].forEach((v,i)=>txt(568+111*i,245,v,17,mut,'middle'))
+for(let i=0;i<4;i++){let [x,y]=project(p[i]),[X,Y]=project(p[i+1]),C=colors[i],Y0=286+44*i;line(x,y,X,Y,C,4);dot(X,Y,5,C);txt((x+X)/2+10,(y+Y)/2-7,str(i,2),14,C)
+txt(567,Y0,str(i,2),18,C,'middle');vectors[i].forEach((v,j)=>txt(679+j*111,Y0,v.toFixed(4),17,ink,'middle','monospace'))}
+line(535,437,1062,437);txt(568,477,'Σ',20,ink,'middle');p[4].forEach((v,j)=>txt(679+j*111,477,Math.abs(v)<1e-10?'0':v.toFixed(4),17,ink,'middle','monospace'))
+let [x,Y]=project(p[4]);dot(273,341,7,ink);if(bad>1e-12){line(x,Y,273,341,red,2);dot(x,Y,6,red)}
+caption(46,525,'i, j, k PROJECTION   •   ROTATE WITH 3D VIEW')
+foot(bad<1e-12?'The signed amplitude vanishes on this input.':'A nonzero residual survives. This occupation history violates the exclusion.',
+'The left plot omits the real coordinate. The norm uses the complete four-dimensional sum.',
+'The matrices are unit quaternions proportional to 1+2i and 1+2j in sector zero. In sector one rotate j toward k. At 90° the old split word leaves 32.768% forbidden weight. Reverse one replay to check sensitivity.')}
+function bill(){
+let n=+$('cap').value,ok=costs.reduce((s,[t,v])=>s+(t<=n?v:0),0)
+head('A finite cap covers every report path','Three complete packets    /    selected cap '+n+'    /    coverage '+ok+' out of 64 equally weighted units')
+for(let i=0;i<=12;i+=3){let y=473-i*21;line(90,y,1065,y);txt(77,y+4,i+'/64',14,mut,'end')}
+for(let [t,v] of costs){let x=110+39*(t-18);box(x-22,473-v*21,44,v*21,t<=n?teal:red);txt(x,502,t,17,ink,'middle');txt(x,465-v*21,v,16,ink,'middle')}
+caption(93,536,'RAW CONTACTS   /   EXACT DISTRIBUTION')
+foot('Mean 25.5     •     worst case 42     •     overrun '+pct(1-ok/64),'A cap below 42 can cut off a valid path in this circuit. Ten is the general lower bound.',
+'Each packet costs 6, 8 or 14 with probabilities 1/2, 1/4 and 1/4. The tallest bars are the most probable costs. The 42-call branch is rare but cannot be dropped from a deterministic guarantee.')}
+function drift(){
+let e=10**(+$('eps').value/100),X=v=>140+(v+4)*290,Y=p=>205-Math.log10(p)*27
+head('Bounded drift gives a quadratic error law','One optional sign dephasing    /    operator error ε = '+e.toPrecision(3)+'    /    half diamond distance')
+for(let i=0;i<=10;i+=2){let y=205+i*27;line(140,y,1010,y);txt(126,y+5,i?'10^−'+i:'1',15,mut,'end')}
+for(let j=-4;j<=-1;j++){let x=X(j);line(x,205,x,475);txt(x,502,(10**j).toFixed(-j),16,mut,'middle')}
+for(let [a,c]of [[249,blue],[16/625,teal]]){
+for(let i=0;i<150;i++){let j=-4+i/50;line(X(j),Y(Math.min(1,a*10**(2*j))),X(j+.02),Y(Math.min(1,a*10**(2*j+.04))),c,3)}
+dot(X(Math.log10(e)),Y(Math.min(1,a*e*e)),7,c)}
+txt(160,222,'Universal upper bound',17,blue);txt(775,445,'One phase perturbation',17,teal);caption(140,536,'OPERATOR DRIFT ε   /   LOG SCALES')
+foot('Upper bound '+Math.min(1,249*e*e).toExponential(3)+'    •    lower witness '+(16/625*e*e).toExponential(3),
+'The witness is a lower bound for one perturbed device. The blue curve applies throughout the drift model.',
+'Both curves scale quadratically at small ε. The optional dephasing costs one fair bit. The witness changes the phase on one occupation of the very first contact only. No laboratory estimates enter these curves.')}
+function draw(){[pulses,cancel,choice,bill,drift][page]()}
+function view(i){page=i;opts.forEach((_,j)=>{$('controls'+j).hidden=j!=i;document.querySelectorAll('nav button')[j].className=i==j?'on':''});draw()}
+document.querySelectorAll('input,select').forEach(e=>e.oninput=draw)
+view(0)
+</script></html>
