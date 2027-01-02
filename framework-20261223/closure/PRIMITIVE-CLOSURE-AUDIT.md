@@ -2119,6 +2119,9 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   for 810); f leaves all ring signs alone just where it touches a border (`Region.crossings`); in a net without odd rings a region of
   one chess colour keeps the round a turn for every size (`same_colour`; 42 of 42, records in 8 of 8), so there are nets of squares
   without end that move by turns, with ring signs facts and a record; limit: one such thing per net (with two, 0 of 28).
+  *Steps 478 and 482 landed (Pusey, `b410a42d6`) and are rechecked here:* `EvenRing.lean` (3 theorems) and `Region.lean` (2) compile on
+  Mathlib v4.15.0 with axioms as logged and no `sorryAx`; `EvenRingScan.py` and `RegionScan.py` rerun to their logs; `s478_square.obl`
+  (4 judgments) and `s482_region.obl` (11) all satisfied, each refused when turned round alone.
 - *"Force the shared space" (Billy, in the Ellis session; run 100 under way, not a result).* Ellis's lead: two cells can be sure of all
   three relations of their ways, and a third then gets nothing, so full sharing is for two only, while one way can be shared by any
   number [checked here by hand: B(x + x′, y + y′) = 0, B(x′ + x″, y + y′) = 1]; so time can be copied and space cannot; each cell's
