@@ -1894,5 +1894,41 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   *Step 466 landed (Pusey, `f6e6a2fcf`) and is rechecked here:* `OneMotion.lean` (8 theorems) compiles on Mathlib v4.15.0 with axioms
   as logged and no `sorryAx`; `OneMotionScan.py` reruns to its log; `s466_who_acts_first.obl`, 8 judgments, all satisfied, each
   refused when turned round alone.
+- *"Force the time": two proposals (reported, not pushed, not rechecked here).* **Finster:** no single way can be marked by the record
+  (`Twin.twin`, every register: with h, r silent and x other to h + r, the turn by the one of h, r that is other to x gives x a twin
+  that every sure thing leaves alike; 540 cases), so the 2 + 2 is as far as it goes; but one time can come as all four ways together:
+  with the ways alike and each lightlike, the table of squares has one positive direction, their sum (`AnyLaw.one_time`, in FIFTEEN),
+  and with only the two exchanges kept the table is 1 + 3 exactly when d f > 0 and 4e² > d f (`Twin.in_squares`; 20,000 drawn tables
+  otherwise 2 + 2); put in: each way lightlike, each way with a before and an after (`AnyLaw.no_order_no_table`), and that such a
+  table is there. **Ellis** (`Corner.lean`, scratch): a full record makes just one of five each two other sure, in every world
+  (`marks_one`; 3,240 of 3,240 in E6, 4,800 of 4,800 in bigger worlds; with seven it can miss); the three pairings of the four open
+  corners are words silent to the sure corner w and each two other (`three_axes`), step 27's X, Y, Z with w as the 1, so space is the
+  three pairings and time the way to w, with an arrow from open to sure; the sign from step 27's cone and run 88. [`three_axes`
+  checked here by hand: e₁ + e₂, e₁ + e₃, e₁ + e₄ are silent to e₅ and each two other.] Ellis's weak spots: five things as a cell of
+  space and time is read in; the two grounds for the sign must speak of one length; each record has its own time, with nothing yet
+  joining them.
+- *Step 292 (Maldacena, `552aed9af`, pushed to this branch; rechecked here: `NetBlind.lean`, 6 theorems, axioms as logged and no
+  `sorryAx`; `net-blind/replay.sh --visual` all PASS, the scan as logged, `92m_net_blind.obl` 13 judgments each refused when turned
+  round alone, plate and data rebuilt byte for byte, the page checked in the browser).* An outside attack on step 462: its demand fixes
+  the rule only on lists kept as made; netted first (a way and its opposite taken out together), every one of the 81 rules passes;
+  the one rule that does not care whether a way and its opposite are taken out first is (−1, 0) (`NetBlind.blind_iff`, using no share
+  and no "never"); as made, "never" needs a count below 0 (`nonneg_never`). "One cancellation must be put in, of ways (446) or of
+  pairs (m = −1), and 'sure is sure' cannot tell which": what is put in is that the reading does not care whether a way and its
+  opposite have been taken out, one demand in place of two. 462's answer stands for lists as made; its reason moves from "never is
+  share 0" to "a way with its opposite reads as nothing".
+- *Finster on Lincoln's "J as time" (reported, not pushed):* the test holds (`KeptTime.kept_time`, any real algebra: with J² = −1
+  commuting with a_i that square to −1 and swap with a minus, (tJ + X)(tJ − X) = −(t² − Σ x_i²); in 8 × 8 matrices det(tJ + X) =
+  (t² − Σ x_i²)^4 over 600 draws), but for any n, one time and not three, and beside J alone up to five made things each two other;
+  three come from keeping two: with J kept and the record r sure, one cell is left with just three kinds each two other, 1 + 3 with
+  nothing to pick (17,280 of 17,280 in the 32 least worlds that keep records, `keptwo.py`), the cell of the thing. Finster's cautions:
+  tJ + X = J(t − JX) is step 27's cone times J; the minus comes from the determinant, not derived; real t and x mixing is put in;
+  "sure of two" is a reading, before the thing is read; not shown to be the same as the four lightlike ways, so not to be added up as
+  one result.
+- *Lincoln prices step 466 (counted there, not audited; references checked in OpenAlex):* who acts first is one name fixed once, at
+  most log₂ N bits (orders are conjugate: H. and K. Eriksson, "Conjugacy of Coxeter elements", Electron. J. Combin. 16(2), 2009);
+  "one motion" with doubling holds only when a leaf is doubled (an inner node doubled makes a ring of 4: flip classes 3 or 7 in E6);
+  "once each" is at most log₂ 3 bits per orbit, about 6.3 bits for E6; the quarter turn per act is supplied unless each way counts
+  once. Net, in Lincoln's words: 466 turns 458's "who chooses the rounds" (a program without bound) into a few bits fixed once, for
+  starts without rounds.
 - *The repository is public on purpose* (Billy, Jan 2, in answer to the question raised by the Ellis session).
 
