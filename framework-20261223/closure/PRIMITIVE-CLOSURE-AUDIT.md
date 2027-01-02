@@ -2123,7 +2123,8 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   of 28 rounds a turn), the conclusion does not; step 486 (staged) corrects it in place: one such thing is enough for any number of
   records in one net of links (`ManyRecords.in_a_block`, `side_by_side`; nine points each), at most one record per six points less a
   few for the world's kind (on paper; 13 of 13 drawn), and nets joined by single links can each have their own (`s486_two_records.obl`,
-  14 judgments).]
+  14 judgments).] *Step 486 landed (Pusey, `5222aeb6b`) and is rechecked here:* `ManyRecords.lean` (5 theorems) with axioms as logged
+  and no `sorryAx`; `ManyRecordsScan.py` reruns to its log; `s486_two_records.obl`, 14 judgments, each refused when turned round alone.
   *Steps 478 and 482 landed (Pusey, `b410a42d6`) and are rechecked here:* `EvenRing.lean` (3 theorems) and `Region.lean` (2) compile on
   Mathlib v4.15.0 with axioms as logged and no `sorryAx`; `EvenRingScan.py` and `RegionScan.py` rerun to their logs; `s478_square.obl`
   (4 judgments) and `s482_region.obl` (11) all satisfied, each refused when turned round alone.
