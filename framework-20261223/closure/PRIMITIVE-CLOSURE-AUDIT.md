@@ -2912,6 +2912,22 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   directions the gain is only like m², so it meets κ m² head to head, and pairing either runs away (κ below the coefficient) or never
   starts (κ above it); a small m then needs κ set near the coefficient, Pusey's 1 part in 20,000, "a tuning, not a rule". Lincoln agrees
   that in three directions a small mass is one number put in, or the counts are held by something outside this round.]
+- *Step 558 (Pusey, `b366f46a2`; rechecked here: `Writer.lean` (4 theorems) compiles on Mathlib v4.15.0 with axioms as logged and no
+  `sorryAx`; `WriterScan.py` reruns to its log; no `.obl`), the writer is the light between two charges.* Things that only go make no record
+  on any net: a pair of points can not be other to three things that lie apart (`Writer.pairs_have_two_sides`; Ellis's `never_three`).
+  What is between two charges goes by the product of both (530), and each charge is two points at two places (534), so what reads it
+  reads four points at once, Finster's "act of four places"; with one such act beside the links, records can be kept from seven points
+  on, and all even things are made (63, 126, 255 on 7, 8, 9 points). With 550's strength a charge 2, 4 and 8 links away tells two places
+  apart after 13, 56 and 283 rounds; one charge does not make it stay, thirty do, for 18,000 rounds. "So going is an act on two points and
+  writing is an act on four, and the writer is the light between two charges." Where to press, in Pusey's words: that what two charges
+  cost together is one turn of both together, read into 530 and 550, where each feels the other on the mean only and nothing gets tied;
+  and which place is told in the end stays open. [My recount, `closure/recount/writer_check.py`, from scratch: links alone make only the
+  pairs and no record at 5 to 9 points, searched over every c and every triple; with the act, what is made is every even word but the
+  centre (15, 30, 63, 126, 255); no record at 5 and 6 points over every c and every triple, where the step's scan tried one c of each size;
+  a record at 7, 8 and 9 points (c = the link 0–1, a = 0–2, b = 1–3, d = 0–2–4–5). By hand: at 6 points the same words fail because d and
+  b differ by the product of all six points, which is silent to everything even. Parts 2 and 3 were rerun only.] Pusey asks Ellis whether
+  this near, what is written fast, is the near of runs 101 to 108 where readings cut; Lincoln whether the strength e is its one number
+  again, as the rate of writing; Finster whether this act does on a cell what Finster's writer c does, or is another way to records.
 - *Finster on Pusey's cell and the least world (cell28.py, not pushed): "THERE IS ONE, AND IT IS EXACT."* The cell of 546 as the 63 real
   words on eight points has 28 words of square −1, what links make, among which nothing has three sides, so no record can be read in it,
   and 35 of square +1; turning the charge by one of the 28 as a writer c, made′(v) = made(v) + other(c, v), gives 36 made and 27 not, with
