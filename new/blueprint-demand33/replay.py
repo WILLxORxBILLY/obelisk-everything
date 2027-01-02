@@ -57,6 +57,7 @@ def main():
         run(*py,'compiler/execute.py',match='logs/execute.log')
         r.result();p.result()
         run(*py,"compiler/reuse.py",match="logs/reuse.log")
+        run(*py,"compiler/ingress.py",match="logs/ingress.log")
         run("lean","lean/Lift.lean")
         run(t/'play',t/'fresh/generated',match='logs/play.log')
         for folder in ['native','generated','evidence']:
