@@ -10881,3 +10881,33 @@ Resolve paths against 8de022d471f67a481a2bd96e3844c7040e960a61. The map itself l
 All 64 distinct program IDs match their historical Git blobs. The historical statuses are 23 ready, 37 needing audit closure, two broken extensions and two upper/lower gaps. The proposed current relations need proposition-level verification.
 
 Depends on [B52](#b52).
+
+## B54
+
+**historical-S1-channel** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/8de022d471f67a481a2bd96e3844c7040e960a61/20261222-repo-obelisk-research-20261220/programs/S1.md) · S1 discarded-side law
+
+Channel N on a main input with an extra discarded k-level subsystem allowed to be entangled across n uses.
+
+The worst simulation input rank drops from r_N(n,ε) to ceil(r_N(n,ε)/kⁿ). Rank r before the trace gives rank at most rkⁿ afterward. Grouping the spectral components into purifications attains the converse.
+
+Depends on [B53](#b53).
+
+## C130
+
+**Core-CXXX, nappe-resolvability** · conditional · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/5e57bb4eb81543ab3b0fe7d48686168af389859a/new/joint-acquisition-frontier/core-concordance-v1/core-cxxx-nappe-resolvability/README.md) · Exact finite-error sector theorem
+
+Trace-preserving expectation onto a direct sum of matrix blocks of size d with multiplicity m, error ε in [0,1) measured by half trace norm, independent product channel.
+
+Worst input rank at n uses is ceil((1−ε) max(d/m)^n). Hidden nappe has rank one and resolving both sectors gives ceil((1−ε)2^n). Both interfaces can transmit one qubit per use. The physical expectation is supplied.
+
+Depends on [B54](#b54), [C127](#c127), [U77](#u77).
+
+## G96
+
+**nappe-rank-controls** · finite-acquisition · [source](https://github.com/WILLxORxBILLY/obelisk-everything/blob/5e57bb4eb81543ab3b0fe7d48686168af389859a/new/joint-acquisition-frontier/core-concordance-v1/core-cxxx-nappe-resolvability/replay.py) · mass and Bell input
+
+Four finite sector families, four tolerances and the pure two-qubit Bell preparation.
+
+Exact spectral tests achieve the rank cap and reject one fewer when possible. The hidden nappe example has input rank one and output I₄/4.
+
+Depends on [C130](#c130).

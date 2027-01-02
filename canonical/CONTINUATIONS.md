@@ -134,7 +134,7 @@ Two restrictions matter for resource bounds. The [seven-call exclusion](registry
 
 Follow the [historical proofs and their continuation](PORTS-AND-FUSION.md) from shared real ports through the marked C76 triangle, dyadic condensation and the common spin annulus.
 
-## Core CXVIII through CXXIX
+## Core CXVIII through CXXX
 
 The [composed program](COMPOSITION.md) supplies the port directions for [CXVIII](registry/THEOREMS.md#c118). The signed bias determines the compression defect. It also determines a binary entropy once a preparation and a probability rule have been specified. Its zero locus forces maximal dyadic fusion. [CXIX](registry/THEOREMS.md#c119) uses a square of generated directions to exhibit equal discrete data with different thermal weights. [CXX](registry/THEOREMS.md#c120) fixes those weights and changes the running generator. Only the latter change is needed to move from zero to maximum dynamism at a nonzero contrast.
 
@@ -144,7 +144,7 @@ The [composed program](COMPOSITION.md) supplies the port directions for [CXVIII]
 
 [CXXV](registry/THEOREMS.md#c125) supplies the missing pair-switch contract. The [worked loop composition](COMPOSITION.md#the-same-turn-from-closed-port-loops) takes the product back into the native receiver. This separates the theorem about one fixed base from what changes when pair contexts can switch. [Master XIV](registry/THEOREMS.md#u85) gives another use for the same critical width. For a decoder protected under future turns the common predictive class count must divide the minority count. Its [two-slot consequence](registry/THEOREMS.md#u86) combines the alignment hypotheses of [Integration 40](registry/THEOREMS.md#m111) with full late access to the sender remainder.
 
-Run `python3 -B canonical/tools/continuations.py --tables` in a checkout with the pinned Git objects for the exact archived output comparisons, including the numerical entropy controls. Python needs the scientific dependencies described above. The [twelve new report controls](registry/THEOREMS.md#g80) start at G80 and end at G95, interleaved with other branches.
+Run `python3 -B canonical/tools/continuations.py --tables` in a checkout with the pinned Git objects for the exact archived output comparisons, including the numerical entropy controls. Python needs the scientific dependencies described above. The [thirteen new report controls](registry/THEOREMS.md#g80) start at G80 and end at G96, interleaved with other branches.
 
 [CXXVI](registry/THEOREMS.md#c126) prices the physical reading of the two CXXIV transfers. At barrier 64 and error one tenth, the exact [threshold test](registry/THEOREMS.md#g92) rejects 523 fresh coherent scattering outputs and accepts 524. Power alone cannot distinguish the models. If the observer receives copies of the center image instead, three X readings suffice. An experiment must specify which of those records actually arrives.
 
@@ -153,3 +153,11 @@ Run `python3 -B canonical/tools/continuations.py --tables` in a checkout with th
 [CXXIX](registry/THEOREMS.md#c129) turns the reset assumption into a test of a supplied Choi matrix. The [flagged example](registry/THEOREMS.md#g95) refreshes memory even when the entire output preserves the original bit. The distinction matters when a future operation can only touch the remaining memory.
 
 The [64-program map](registry/THEOREMS.md#b53) is stored on the parent research branch. Its historical paths resolve against 8de022d4. The source checker validates every version there. The historical status column and the proposed modern correspondences are separate from this registry’s proof assessments.
+
+## What changes when the nappe becomes visible
+
+The second historical portfolio program, [S1](registry/THEOREMS.md#b54), lets a simulator entangle its input with a register that the channel discards. At n uses, a discarded k-level register can multiply input rank by up to kⁿ under partial trace. Conversely, group the desired spectrum in packets of at most kⁿ components and purify each packet. This proves the ceiling division in S1.
+
+[Core CXXX](registry/THEOREMS.md#c130) applies the same argument to each accessible matrix block. For approximation in half trace norm, a rank-r input can keep at most rm eigenvectors in a block of multiplicity m. The discarded weight lower-bounds the error by the support test. Keeping the leading terms in each block and normalizing the total retained weight attains that error. Pack corresponding purifications from different blocks into the same vectors because the channel removes cross-block coherence. A uniform spectrum in the block with greatest d/m is the worst target.
+
+On the [actual signed basis](ANNULUS-JOIN.md#closed-loops-on-the-same-signed-carrier), the two terms of the Bell vector are e and WGe, with W switching sectors. The [checker](tools/compose.py) constructs that vector in arrow coordinates and takes the partial trace for one, two, four and eight uses. The [receipt](composition/receipt.json) records the checks under `loops.sector_rank`. At four uses and tolerance 1/10 a hidden nappe needs rank one. Resolving the nappe needs rank fifteen in the worst case, since fourteen out of sixteen eigenvalues retain only 7/8 of the mass. Both channels still transmit a qubit per use on the main factor. These statements require the indicated accessible algebra and conditional expectation.

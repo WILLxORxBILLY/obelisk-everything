@@ -644,6 +644,103 @@
         ]
       ],
       "scope": "D(i) uses a Gaussian port. C and W require an independent second copy."
+    },
+    "sector_rank": {
+      "unnormalized_bell": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "twice_reduced": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "uniform_targets": [
+        {
+          "uses": 1,
+          "error": "0",
+          "hidden_rank": 1,
+          "visible_rank": 2
+        },
+        {
+          "uses": 1,
+          "error": "1/10",
+          "hidden_rank": 1,
+          "visible_rank": 2
+        },
+        {
+          "uses": 1,
+          "error": "1/2",
+          "hidden_rank": 1,
+          "visible_rank": 1
+        },
+        {
+          "uses": 2,
+          "error": "0",
+          "hidden_rank": 1,
+          "visible_rank": 4
+        },
+        {
+          "uses": 2,
+          "error": "1/10",
+          "hidden_rank": 1,
+          "visible_rank": 4
+        },
+        {
+          "uses": 2,
+          "error": "1/2",
+          "hidden_rank": 1,
+          "visible_rank": 2
+        },
+        {
+          "uses": 4,
+          "error": "0",
+          "hidden_rank": 1,
+          "visible_rank": 16
+        },
+        {
+          "uses": 4,
+          "error": "1/10",
+          "hidden_rank": 1,
+          "visible_rank": 15
+        },
+        {
+          "uses": 4,
+          "error": "1/2",
+          "hidden_rank": 1,
+          "visible_rank": 8
+        },
+        {
+          "uses": 8,
+          "error": "0",
+          "hidden_rank": 1,
+          "visible_rank": 256
+        },
+        {
+          "uses": 8,
+          "error": "1/10",
+          "hidden_rank": 1,
+          "visible_rank": 231
+        },
+        {
+          "uses": 8,
+          "error": "1/2",
+          "hidden_rank": 1,
+          "visible_rank": 128
+        }
+      ],
+      "scope": "Supplied conditional expectations. Simulation input rank differs from capacity."
     }
   },
   "nappe_shifts": {

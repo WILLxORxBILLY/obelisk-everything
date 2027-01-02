@@ -299,6 +299,53 @@ def quaternion_loops(frame, loops, matrices):
                 scope='D(i) uses a Gaussian port. C and W require an independent second copy.')
 
 
+def sector_rank(quaternion):
+    """S1 and CXXX in the real coordinates of the signed intertwiner."""
+    from fractions import Fraction as Q
+    basis = tuple(quaternion['signed_basis'])
+    # e and Je are the two real unit columns in each complex sector.
+    # Their sum on opposite sides represents sqrt(2) times a Bell ket.
+    first, second = spin.basis(0), spin.basis(5)
+    state = spin.apply(basis, spin.combine(first, second))
+    m, _ = spin.annulus()
+    plus = spin.apply(basis, first)
+    minus = spin.apply(basis, second)
+    require(spin.sector(m['C'], plus) == 0 and spin.sector(m['C'], minus) == 1,
+            'Bell state sector assignment')
+    require(minus == spin.apply(m['W'], spin.apply(m['G'], plus)), 'Bell state phase')
+    restored = spin.apply(spin.inverse(basis), state)
+    # Each row is a nappe sector. These coefficients are real, so no
+    # imaginary entries survive in the represented reduced density.
+    require(not any(restored[i] for i in (2,3,6,7)), 'complex purification convention')
+    rows = (restored[:2], restored[4:6])
+    twice_reduced = geo.matrix_product(tuple(zip(*rows)), rows)
+    require(twice_reduced == geo.IDENTITY, 'hidden sector partial trace')
+    # A uniform visible-sector target of dimension 2^n is worst case.
+    # One rank below the cap must miss more than epsilon mass.
+    tests = []
+    tensor = ((1,),)
+    for n in range(1, 9):
+        tensor = tuple(tuple(a*b for a in row for b in single)
+                       for row in tensor for single in rows)
+        if n not in (1,2,4,8):
+            continue
+        size = 2**n
+        # The partial trace is the Gram of the amplitude columns. Use
+        # sparse integer products to retain the normalization exactly.
+        gram = {}
+        for row in tensor:
+            occupied = [(i,x) for i,x in enumerate(row) if x]
+            for (i,x),(j,y) in product(occupied, repeat=2):
+                gram[i,j] = gram.get((i,j),0) + x*y
+        require(gram == {(i,i):1 for i in range(size)}, 'tensor purification')
+        for eps in (Q(0),Q(1,10),Q(1,2)):
+            r = next(j for j in range(1,size+1) if Q(size-j,size) <= eps)
+            require(Q(size-r+1,size) > eps, 'visible sector lower bound')
+            tests.append(dict(uses=n, error=str(eps), hidden_rank=1, visible_rank=r))
+    return dict(unnormalized_bell=state, twice_reduced=twice_reduced, uniform_targets=tests,
+                scope='Supplied conditional expectations. Simulation input rank differs from capacity.')
+
+
 def nappe_turns():
     probes = [action[4] for action in spin.native_actions()]
     flips = {}
@@ -355,6 +402,7 @@ def compute(records):
     annulus = spin.run(records)
     loops = closed_turn(geometry['frame'])
     loops['quaternion'] = quaternion_loops(geometry['frame'], loops, spin.annulus()[0])
+    loops['sector_rank'] = sector_rank(loops['quaternion'])
     controls = spin.negative_controls(records)
     source, result, flips = compile_program(execution['embedding'])
     v = result['values']

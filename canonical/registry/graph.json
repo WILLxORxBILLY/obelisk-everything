@@ -21605,6 +21605,66 @@
         "commit": "f00311ad1cf1d9868bdbfa2e0d8a5e1f6560787f",
         "path": "new/joint-acquisition-frontier/historical-foundation-intake/PRE-CUTOFF-64-PROGRAM-CONTINUITY.tsv"
       }
+    },
+    {
+      "id": "B54",
+      "aliases": [
+        "historical-S1-channel"
+      ],
+      "uses": [
+        "B53"
+      ],
+      "status": "conditional",
+      "source": "B54",
+      "locator": "S1 discarded-side law",
+      "hypotheses": "Channel N on a main input with an extra discarded k-level subsystem allowed to be entangled across n uses.",
+      "statement": "The worst simulation input rank drops from r_N(n,ε) to ceil(r_N(n,ε)/kⁿ). Rank r before the trace gives rank at most rkⁿ afterward. Grouping the spectral components into purifications attains the converse.",
+      "evidence": {
+        "blob": "114fad1ed1fb7fdb4e08fb8da2dbdf6aeb846dc2",
+        "commit": "8de022d471f67a481a2bd96e3844c7040e960a61",
+        "path": "20261222-repo-obelisk-research-20261220/programs/S1.md"
+      }
+    },
+    {
+      "id": "C130",
+      "aliases": [
+        "Core-CXXX",
+        "nappe-resolvability"
+      ],
+      "uses": [
+        "B54",
+        "C127",
+        "U77"
+      ],
+      "status": "conditional",
+      "source": "C130",
+      "locator": "Exact finite-error sector theorem",
+      "hypotheses": "Trace-preserving expectation onto a direct sum of matrix blocks of size d with multiplicity m, error ε in [0,1) measured by half trace norm, independent product channel.",
+      "statement": "Worst input rank at n uses is ceil((1−ε) max(d/m)^n). Hidden nappe has rank one and resolving both sectors gives ceil((1−ε)2^n). Both interfaces can transmit one qubit per use. The physical expectation is supplied.",
+      "evidence": {
+        "blob": "db38e25c946c463833f449cfa7b37bcffca6dd8e",
+        "commit": "5e57bb4eb81543ab3b0fe7d48686168af389859a",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/core-cxxx-nappe-resolvability/README.md"
+      }
+    },
+    {
+      "id": "G96",
+      "aliases": [
+        "nappe-rank-controls"
+      ],
+      "uses": [
+        "C130"
+      ],
+      "status": "finite-acquisition",
+      "source": "G96",
+      "locator": "mass and Bell input",
+      "hypotheses": "Four finite sector families, four tolerances and the pure two-qubit Bell preparation.",
+      "statement": "Exact spectral tests achieve the rank cap and reject one fewer when possible. The hidden nappe example has input rank one and output I₄/4.",
+      "evidence": {
+        "blob": "ea8d73f2ede29d64c2daad53bde046cbb8b175ed",
+        "commit": "5e57bb4eb81543ab3b0fe7d48686168af389859a",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/core-cxxx-nappe-resolvability/replay.py"
+      }
     }
   ],
   "discovery": {
@@ -21634,7 +21694,7 @@
     "mathlib_replay": "batch.json",
     "advances": "advances.json",
     "supplementary_native": "advance-native.json",
-    "supplement_cutoff": "2027-01-02T21:31:31Z",
+    "supplement_cutoff": "2027-01-02T21:34:51Z",
     "further": "further.json"
   }
 }
