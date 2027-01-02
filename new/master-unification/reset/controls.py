@@ -120,3 +120,17 @@ for a in range(1,17):
                 assert (a*a+b*b)*((a*y-b*x)**2+(b*y-a*x)**2)==(a*a-b*b)**2*y*y+((a*a+b*b)*x-2*a*b*y)**2
                 count+=1
 print(count,'two-mode identities PASS')
+# Dirty reference variant, including the sharp equality model.
+for p in range(1,9):
+    beta=F(p,8)
+    for j in range(9):
+        h=F(120+j,128)
+        # Count the visible populations separately, last sector succeeds with weight j/8.
+        y=1-beta+15*beta/16+beta*F(j,8*16)
+        assert 1-(1-y)/beta==h
+        assert (y>1-beta/16)==(j>0)
+        if j:
+            g=F(j,128)*(1-F(8-j,64))**2
+            assert 16*16*(1-g)**1024<1
+            assert 0<1-beta**1024/2<1
+print('72 dirty-reference conversions, threshold and strict contraction PASS')

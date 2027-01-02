@@ -1,0 +1,72 @@
+<section><h1>One detector, eight encounters</h1>
+<p class=lead>Ask the same binary question at grade 6. Between readings issue the seven positive turns 64, 128, 16, 32, 8, 4, 1. The changing frame exposes a different distinction at every contact.</p>
+<div class=cols><div class=box><small>01 / Surviving operator grades • logarithmic height</small><div id=survive></div><div class=row><button onclick="setRead(4)">First four</button><button onclick="setRead(8)">All eight</button><button onclick="setRead(8,4)">Omit read 4</button></div></div>
+<div class=box><div class=row><label>Chart <select id=chart><option value=0>E</option><option value=1>U</option></select></label><label>Omit <select id=omit><option value=0>None</option></select></label></div>
+<hr><label>Read count <output id=count></output><input type=range min=0 max=8 id=reads value=8></label><div id=sensor></div></div></div>
+<aside>The first four comparisons commute. The eight span all grades. With all outcomes isolated, only identity survives. Omitting any one read leaves a particular nonzero grade in the kernel, even when all seven pulse periods run.</aside></section>
+<section hidden><h1>Who can see the last four bits?</h1>
+<p class=lead>After four reads every new bit is fair relative to the initial outside reference. The current ray still encodes the four latest results. Giving any of them to the next device changes the joint state.</p>
+<div class=cols><div class=box><small>02 / Possible rays conditional on exposed zero bits</small><div id=rayplot></div><div class=mini>Filled circles show rays still possible. All nonzero probabilities are equal.</div></div>
+<div class=box><label>Independent linear bits exposed <output id=bval></output><input type=range min=0 max=4 value=2 id=bits></label><div id=risk></div><hr><div class=row><button onclick="setBits(0)">Seal record</button><button onclick="setBits(4)">Expose all</button></div></div></div>
+<aside>Distance from an independent tracial state with the same classical record is 1 − 2⁻ʳ for r exposed bits. Holding the records outside the participating device is a physical requirement.</aside></section>
+<section hidden><h1>What one visible score can certify</h1>
+<p class=lead>Each forward contact couples a tracial visible input to the same hidden memory. A lower bound on the best visible return score controls even the hidden distinctions entangled with an outside reference.</p>
+<div class=cols><div class=box><small>03 / Distance to tracial replacement • d = 16</small><div id=decay></div><div class=mini><b style="color:#006f69">Green</b> Universal ceiling &nbsp; <b class=coral>Orange</b> Star example, guaranteed persistence</div></div>
+<div class=box><label>Score lower bound h &nbsp;<output id=hval></output><input type=range id=score min=120 max=128 step=1 value=126></label><label>Performed contacts k &nbsp;<output id=kval></output><input type=range id=steps min=0 max=600 step=1 value=298></label><div id=cert></div><hr><div class=row><button onclick="setH(120)">Sealed level</button><button onclick="setH(128)">Perfect score</button></div></div></div>
+<aside>Each contact uses a fresh intervention on the visible carrier. The bound presumes a fixed unitary and at most sixteen hidden levels. A perfect score still allows a positive residual at every finite time.</aside></section>
+<section hidden><h1>Calibration without a fresh specimen</h1>
+<p class=lead>Choose a pass rule before starting. Even with dependent trials, the upper tail under a conditional success ceiling is bounded by a binomial tail. The numbers below are prospective.</p>
+<div class=cols><div class=box><small>04 / False certification bound at h ≤ 63/64</small><div id=tailplot></div><p class=mini>The horizontal line marks 5%. Every trial charges two actual interaction calls, sixteen binary reads and 95 positive pulses.</p></div>
+<div class=box><label>Trials N &nbsp;<output id=nval></output><input type=range min=64 max=768 value=512 step=1 id=trials></label><label>Allowed failures &nbsp;<output id=aval></output><input type=range min=0 max=12 value=2 id=allowed></label><div id=power></div></div></div>
+<aside>Each trial first prepares a visible ray and charges the hidden device. A passing test certifies a lower bound on its best score. It does not recover the hidden state or supply an independent physical sample.</aside></section>
+<section hidden><h1>A fresh sign or a sign written in advance?</h1>
+<p class=lead>For four hidden states, two directions of prediction a and b yield the same visible history whenever their product c is fixed. The endpoint c = 0 includes both a fresh coin and a perfectly predictable hidden bit.</p>
+<div class=cols><div class=box><small>05 / Hidden transition probabilities • row to column</small><div id=matrix></div><div class=row><button onclick="tune(0,0)">Fresh coin</button><button onclick="tune(1,0)">Written ahead</button><button onclick="tune(.5,.5)">Balanced</button></div></div>
+<div class=box><label>Forward a <output id=fa></output><input type=range id=fwd min=-1 max=1 step=.05 value=1></label><label>Backward b <output id=fb></output><input type=range id=bwd min=-1 max=1 step=.05 value=0></label><div id=predict></div></div></div>
+<aside>States are ordered by hidden and emitted signs. The observable outer product uses two probes separated by an actual middle use. With balance its mean equals squared hidden prediction. Without balance even an infinite visible history can miss hidden predictability.</aside></section>
+<section hidden><h1>The last possible revealing contact</h1>
+<p class=lead>A reset can look exact until a long prefix reaches the defective state and a long suffix exposes it. In a rank-r process the sharp total length is 2r − 1, including the contact itself.</p>
+<div class=cols><div class=box><small>06 / Shortest separating word • classical r-state example</small><div id=delay></div><div class=mini>Green builds the hidden position. Gold marks the contact. Orange reveals its effect through later reports.</div></div>
+<div class=box><label>Rank r <output id=rval></output><input type=range id=rank min=2 max=16 value=8></label><div id=horizon></div><hr><p class=mini>Fixed quantum instruments on d hidden levels admit a real representation of dimension d². Strictly positive instruments can attain the resulting length 2d² − 1.</p></div></div>
+<aside>The theorem concerns exact laws. A finite trajectory alone does not determine those probabilities. In the supplied eight-state deterministic model the whole contact table can be read on one uninterrupted history in at most 99 commands from an unknown start.</aside></section>
+<section hidden><h1>Private bits and a clean return</h1>
+<p class=lead>One instrument produces a private command register and returns its own carrier independently tracial. The first four reads identify the input ray. Four at the end keep the live carrier from revealing the private bits.</p>
+<div class=cols><div class=box><small>07 / Minimum joint error • binary instrument budget</small><div id=ygraph></div><div class=row><button onclick="grant(4,-1)">One read short</button><button onclick="grant(19,0)">One-wire audit</button><button onclick="grant(14,0)">One character</button></div></div>
+<div class=box><label>Private bits m <output id=mv></output><input type=range min=0 max=40 id=gift value=19></label><label>Binary reads n <output id=nv></output><input type=range min=0 max=48 id=capacity value=26></label>
+<div id=yieldstats></div></div></div>
+<aside>Every binary outcome gives at most one Kraus path. A Bell input witnesses the lower bound. At the exact budget, a one-wire Master VII audit can take all nineteen private bits from this separate tester.</aside></section>
+<!--script-->
+;['Detector','Records','Mixing','Calibration','Hidden signs','Horizon','Private bits','Proof map'].forEach((n,i)=>{let b=document.createElement('button');b.textContent=n;b.onclick=()=>tab(i);document.querySelector('nav').appendChild(b)})
+for(let i=1;i<=8;i++)$('omit').add(new Option('Read '+i,i))
+function setRead(i,k=0){$('reads').value=i;$('omit').value=k;detector()}
+function detector(){let r=v('reads'),s=v('omit'),f=schedule.frames[v('chart')],a=0,g='',m=1;
+for(let j=0;j<=8;j++){if(j&&j<=r&&s!==j)a++;let b=j&&j<=r&&s===j,x=32+52*j,y=235-(8-a)*22;g+=line(x,48,x,241,cream,23)+line(x,y,x,241,j>r?gray:b?rust:green,23)+label(x,y-9,2**(8-a),'middle','strong')+label(x,267,j===0?'Start':b?'×':j)+label(x,296,j?f.questions[j-1]:'q','middle','strong')}
+put('survive',svg(g+label(239,16,'Number left • read number • question grade'),310));put('count',r);
+put('sensor',fact('Nonidentity grades left',2**(8-a)-1,a<8?'coral':'')+fact('Positive pulses used',7*Math.max(0,r-1))+'<hr>'+(s&&s<=r?'Undetected grade '+f.twins[s-1]+'.':a===8?'Exact tracial replacement.':a===4?'Four independent signs read.':'Incomplete coverage.'))}
+function setBits(n){$('bits').value=n;leak()}
+function leak(){let r=v('bits'),g='';for(let i=0;i<16;i++){let x=65+115*(i%4),y=37+77*Math.floor(i/4),yes=i%2**r===0;g+=dot(x,y,yes?green:cream,19)+label(x,y+38,i.toString(2).padStart(4,'0'))}
+put('rayplot',svg(g));put('bval',r);put('risk',fact('Compatible rays',2**(4-r)+' of 16')+fact('Joint distance',fmt(1-2**(-r)),'coral'))}
+function axesPlot(X,Y,xs,ys,xlabel,xf=String,yf=String){let g='';for(let a of xs)g+=line(X(a),24,X(a),264,cream)+label(X(a),286,xf(a));for(let a of ys)g+=line(65,Y(a),451,Y(a))+label(55,Y(a)+5,yf(a),'end');return g+label(260,315,xlabel)}
+function setH(h){$('score').value=h;decay()}
+function decay(){let h=v('score')/128,k=v('steps'),a=16*h-15,g=a/16*(1-(1-a)/8)**2,K=Math.sqrt(1-g),X=x=>65+386*x/600,Y=x=>264+60*Math.log10(1/Math.max(.0001,x))-240,up=t=>Math.min(1,8*K**t),low=t=>.5*(1-a/15)**t;
+let z=axesPlot(X,Y,[0,150,300,450,600],[1,.1,.01,.001,.0001],'Performed contacts',String,x=>'1e'+Math.round(Math.log10(x)));
+z+=plot(X,t=>Y(up(t)),0,600,green)+plot(X,t=>Y(low(t)),0,600,rust)+line(X(k),24,X(k),264,ink,1)+dot(X(k),Y(up(k)))+dot(X(k),Y(low(k)),rust);
+put('decay',svg(z+label(250,255,'Values below 10⁻⁴ clipped'),330));put('kval',k);put('hval',v('score')+'/128');put('cert',fact('Distance ceiling',fmt(up(k),5))+fact('Calls for 1% error',a?Math.ceil(Math.log(.01/8)/Math.log(K)):'No bound',a?'':'coral'))}
+function tail(n,f){let t=(63/64)**n,s=t;for(let i=1;i<=f;i++){t*=((n-i+1)/i)/63;s+=t}return Math.min(s,1)}
+function calibration(){let n=v('trials'),f=v('allowed'),X=x=>65+386*(x-64)/704,Y=y=>264+48*Math.log10(1/Math.max(1e-5,y))-240;
+let z=axesPlot(X,Y,[64,256,512,768],[1,.1,.01,.001,.0001,.00001],'Trial count',String,x=>'1e'+Math.round(Math.log10(x)));
+put('tailplot',svg(z+line(65,Y(.05),451,Y(.05),rust,2)+plot(X,x=>Y(tail(Math.round(x),f)),64,768,green)+dot(X(n),Y(tail(n,f)),ink,6),330));put('nval',n);put('aval',f);put('power',fact('Required successes',n-f)+fact('Upper tail',fmt(tail(n,f),8),tail(n,f)>.05?'coral':'')+fact('Interaction calls',2*n))}
+function tune(a,b){$('fwd').value=a;$('bwd').value=b;predict()}
+function predict(){let a=v('fwd'),b=v('bwd'),g='',s=[[-1,-1],[-1,1],[1,-1],[1,1]],c=['− −','− +','+ −','+ +'];
+for(let i=0;i<4;i++){g+=label(40,76+i*65,c[i])+label(117+i*96,23,c[i]);for(let j=0;j<4;j++){let x=117+j*96,y=70+i*65,p=(1+a*s[i][0]*s[j][1])*(1+b*s[i][1]*s[j][0])/4;g+=line(x-43,y,x+43,y,'rgba(16,140,117,'+(.05+.58*p)+')',57)+label(x,y+5,fmt(p,3),'middle','strong')}}
+put('matrix',svg(g));put('fa',fmt(a,2));put('fb',fmt(b,2));put('predict',fact('Outer sign mean',fmt(a*b,3))+fact('Hidden prediction squared',fmt(a*a,3),'coral')+fact('Mismatch squared',fmt((a-b)**2,3)))}
+function horizon(){let r=v('rank'),m=r-1,X=x=>34+415*x/(2*m+1),Y=y=>221-166*y/m,g=label(30,23,'Position before and after contact','start','strong');
+for(let i=0;i<=m;i++){if(i<m)g+=line(X(i),Y(i),X(i+1),Y(i+1),green,3);g+=dot(X(i),Y(i),green,4)}
+for(let f of [0,1]){let c=f?rust:gray;g+=line(X(m),Y(m),X(m+1),Y(f),'#c88f20',3);for(let j=0;j<=m;j++){let pos=(j+f)%r,x=m+1+j;if(j)g+=line(X(x-1),Y(j-1+f),X(x),Y(pos),c,3);g+=dot(X(x),Y(pos),c,4)}}
+put('delay',svg(g+label(X(0),253,'0')+label(X(m),256,'S × '+m,'end')+label(X(m+.5),282,'C')+label(X(2*m+1),253,'S × '+m,'end')+label(241,311,'Final step reports a wrap only on the faulty path'),328));put('rval',r);put('horizon',fact('Last indistinguishable length',2*r-2)+fact('First separating length',2*r-1,'coral')+fact('Steps on each side',m))}
+function grant(m,u){$('gift').value=m;$('capacity').value=m+8+u;returns()}
+function returns(){let m=v('gift'),n=v('capacity'),X=x=>65+(x-m)*38.6,Y=t=>264-240*t,F=k=>Math.max(0,1-2**(k-m-8)),z=axesPlot(X,Y,[0,2,4,6,8,10].map(x=>x+m),[0,.25,.5,.75,1],'Read count n');
+for(let j=m;j<=m+10;j++){if(j>m)z+=line(X(j-1),Y(F(j-1)),X(j),Y(F(j)),green,2);z+=dot(X(j),Y(F(j)),n===j?rust:green,n===j?7:4)}
+put('ygraph',svg(z+label(253,136,n<m?'Chosen n below window':n>m+10?'Chosen n above window':'','middle','strong'),330));put('mv',m);put('nv',n);put('yieldstats',fact('Best joint error',fmt(F(n),6),F(n)?'coral':'')+fact('Exact tracial return',(m+8)+' reads')+fact('Pure return with feedback',(m+4)+' reads'))}
+for(let [id,f] of Object.entries({gift:returns,capacity:returns,chart:detector,omit:detector,reads:detector,bits:leak,score:decay,steps:decay,trials:calibration,allowed:calibration,fwd:predict,bwd:predict,rank:horizon})){$(id).oninput=f;f()}
+$('query').oninput=filter;filter();focusNode('viii-gap');tab(0);

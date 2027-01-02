@@ -1,5 +1,10 @@
 # Obelisk master unification
 
+**[VIII · Reset by actual continuation](reset/README.md)** · [Interactive atlas](reset/atlas.html) · [Seven plates](reset/plates.pdf) · [632 statements and 705 links](reset/graph.json) · [63 branch tips](reset/intake/closing.tsv) · [Replay](reset/replay.sh)
+
+* [One repeated detector](reset/SENSOR.md) gives an exact visible reset and [the sharp private output cost](reset/YIELD.md). [One-score mixing](reset/MIXING.md) certifies hidden contraction from [actual contacts](reset/TRIALS.md), including an [imperfect input extension](reset/FLOOR.md).
+* [Future horizon](reset/horizon/README.md), [hidden signs](reset/sign/README.md) and [returned characters](reset/intake/CHARACTERS.md) separate future-equivalence from physical erasure. [Master VIII handoff](reset/README.md#cross-session-handoff).
+
 **[VII · Which source reached the receiver?](continuity/README.md)** · [Offline atlas](continuity/atlas.html) · [Seven plates](continuity/plates.pdf) · [565 statements and 642 links](continuity/graph.json) · [61 branch pins](continuity/intake/publication.tsv) · [Replay](continuity/replay.sh)
 
 * [Paired eight-turn test](continuity/BRIDGE.md) and [two uncertain occupations](continuity/BYPASS.md) isolate the carrier under [bounded setting leakage](continuity/EXCLUSION.md).
