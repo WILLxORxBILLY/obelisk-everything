@@ -1,6 +1,6 @@
 fc4f59e577feb1a4956671bc04ac18aaaf8cd842
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-72f9604595d82eea73dcaa507e2593a8480fc33be15b5be56e1b7c5bd0cef0f0  Section.lean
+a25dd3d07a7af038ab0ffa2b91a9a85886d09aef02cb8977be04fcd293a481fa  Section.lean
 lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Section.olean Section.lean
 'R49.gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'R49.latticeLift' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -20,5 +20,8 @@ lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o S
 'R49.exclusive' depends on axioms: [propext, Classical.choice, Quot.sound]
 'R49.blind' depends on axioms: [propext, Classical.choice, Quot.sound]
 'R49.price' depends on axioms: [propext, Classical.choice, Quot.sound]
-18 theorems in Section
+'R49.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R49.redrawTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R49.budget' depends on axioms: [propext, Quot.sound]
+21 theorems in Section
 exit 0

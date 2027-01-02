@@ -3,6 +3,7 @@ import os,json,subprocess,re,hashlib,runpy,tempfile,sys
 from pathlib import Path
 assert __debug__
 for name,n,old,new in [
+    ('Spread',8,'c0 = compare(p0,person)','c0 = compare(p1,person)'),
     ('Closure',17,'s0 = compare(p0,fused)','s0 = compare(p1,fused)'),
     ('Receiver',8,'delta = compare(g255,actor)','delta = compare(g1,actor)'),
     ('Guard',8,'[h1,h2,h3,h4,h5]','[h1,h2,h3,h4,h4]')]:

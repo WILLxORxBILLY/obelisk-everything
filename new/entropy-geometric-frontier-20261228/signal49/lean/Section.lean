@@ -94,3 +94,29 @@ end R49
 #print axioms R49.exclusive
 #print axioms R49.blind
 #print axioms R49.price
+
+namespace R49
+-- The same argument works on any charge graph, independent of the atlas.
+theorem separate {X Y I : Type} (tag : X → Y) (T : I → X → X)
+ (B : I → X → Prop) (safe : ∀ i x, B i x → tag (T i x) ≠ tag x)
+ (miss : ∀ i x, ¬B i x → T i x = x)
+ (ident : ∀ x y, (∀ i, B i x ↔ B i y) → x=y)
+ (x y : X) (old : tag x = tag y)
+ (next : ∀ i, tag (T i x) = tag (T i y)) : x=y := by
+ apply ident
+ intro i
+ constructor
+ · intro hx
+   by_contra hy
+   exact safe i x hx ((next i).trans ((congrArg tag (miss i y hy)).trans old.symm))
+ · intro hy
+   by_contra hx
+   exact safe i y hy ((next i).symm.trans ((congrArg tag (miss i x hx)).trans old))
+theorem redrawTail :
+ (3:ℚ)/5+16/500 < 13/20 ∧
+ ((16:ℚ)/500^2)/(3/5-(13/20)^2) < 9/5000 := by norm_num
+theorem budget (m : ℕ) (h : 100 ≤ 12*m) : 9 ≤ m := by omega
+end R49
+#print axioms R49.separate
+#print axioms R49.redrawTail
+#print axioms R49.budget
