@@ -1,0 +1,7 @@
+# Review Codex Sessions · interim result from 81ff6da8
+
+One admissible turn splits a single real slot. See [Split](native/Split.obl). On grades 4, 1, 2, 32, 8 the first two bits of 26 and last three of its image 51 under 2 give the answer of 242. Both real cuts lack this answer everywhere. The full ten-case row path, neighboring witnesses and guard calculations are in [the generated certificates](evidence/bank.json).
+
+For each of the seven target words and each static case realizing it, every rank-four affine observation has a matching non-target case. The accepted fibres have size at most four. On any affine four-flat the number of singular points including zero is even, and their XOR vanishes by degree. At least four such points exist through a singular point. A sole nonzero target fibre cannot supply them even with zero included. Each four-element target fibre sums to 144. Including zero with three equal nonzero projections also contradicts vanishing XOR. The positive paths in the certificates reach all alternatives from a common starting chart while avoiding the word on every slot. Thus even adaptive repetitions fail with unobserved lawful movement between calls.
+
+Run python3 verify.py, python3 native.py with B set to the parent interpreter, and lean Encounter.lean. The judgement about historical co-occurrence is external to a static model. No self-authentication of physical occurrence is asserted.

@@ -1,0 +1,31 @@
+model Basis { port [a0,a1,a2,a3,a4,a5,a6,a7] compare = [[0, 1, 1, 0, 1, 0, 0, 0], [1, 0, 0, 1, 0, 1, 0, 0], [1, 0, 0, 1, 0, 0, 1, 0], [0, 1, 1, 0, 0, 0, 0, 1], [1, 0, 0, 0, 0, 1, 1, 0], [0, 1, 0, 0, 1, 0, 0, 1], [0, 0, 1, 0, 1, 0, 0, 1], [0, 0, 0, 1, 0, 1, 1, 0]] }
+actor = a0
+r0 = other(other(other(other(other(a0,a1),a2),a5),a6),a7)
+y0 = turn(actor,r0)
+r1 = other(a1,a4)
+y1 = turn(actor,r1)
+r2 = other(other(other(other(a0,a1),a4),a5),a6)
+y2 = turn(actor,r2)
+r3 = other(a1,a2)
+y3 = turn(actor,r3)
+r4 = other(a0,a5)
+y4 = turn(actor,r4)
+r5 = other(a0,a3)
+y5 = turn(actor,r5)
+r6 = other(other(other(other(a0,a1),a2),a3),a7)
+y6 = turn(actor,r6)
+r7 = other(other(a0,a2),a5)
+y7 = turn(actor,r7)
+r8 = other(a2,a5)
+y8 = turn(actor,r8)
+r9 = other(other(a1,a2),a5)
+y9 = turn(actor,r9)
+read v0 = [compare(a2,y0),compare(a2,y1),compare(a2,y2),compare(a2,y3),compare(a2,y4),compare(a2,y5),compare(a2,y6),compare(a2,y7),compare(a2,y8),compare(a2,y9)]
+read v1 = [compare(a0,r0),compare(a0,r1),compare(a0,r2),compare(a0,r3),compare(a0,r4),compare(a0,r5),compare(a0,r6),compare(a0,r7),compare(a0,r8),compare(a0,r9)]
+read v2 = [compare(a1,r0),compare(a1,r1),compare(a1,r2),compare(a1,r3),compare(a1,r4),compare(a1,r5),compare(a1,r6),compare(a1,r7),compare(a1,r8),compare(a1,r9)]
+read v3 = [compare(a5,r0),compare(a5,r1),compare(a5,r2),compare(a5,r3),compare(a5,r4),compare(a5,r5),compare(a5,r6),compare(a5,r7),compare(a5,r8),compare(a5,r9)]
+read v4 = [compare(a3,r0),compare(a3,r1),compare(a3,r2),compare(a3,r3),compare(a3,r4),compare(a3,r5),compare(a3,r6),compare(a3,r7),compare(a3,r8),compare(a3,r9)]
+read check0 = change(other(other(other(other(v0,v1),v2),v3),v4),other(v0,v4))
+read check1 = change(other(other(v1,v3),v4),other(v1,v4))
+refute cancel([check0],[0,1,2,3,4,5,6,7,8,9])
+prove cancel([check1],[0,1,2,3,4,5,6,7,8,9])

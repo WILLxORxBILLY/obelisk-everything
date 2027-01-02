@@ -1,0 +1,44 @@
+model Split { port [a0,a1,a2,a3,a4,a5,a6,a7] compare = [[0, 1, 1, 0, 1, 0, 0, 0], [1, 0, 0, 1, 0, 1, 0, 0], [1, 0, 0, 1, 0, 0, 1, 0], [0, 1, 1, 0, 0, 0, 0, 1], [1, 0, 0, 0, 0, 1, 1, 0], [0, 1, 0, 0, 1, 0, 0, 1], [0, 0, 1, 0, 1, 0, 0, 1], [0, 0, 0, 1, 0, 1, 1, 0]] }
+initial = other(other(other(other(a1,a2),a3),a6),a7)
+nextcase = turn(a1,initial)
+steady = other(other(a1,a2),a5)
+back = turn(a1,nextcase)
+read hit = [compare(a1,initial),compare(a1,nextcase)]
+prove force([0,0],0,hit,1)
+read first = [compare(a2,initial),compare(a0,initial),compare(a1,initial),compare(a5,initial),compare(a3,initial)]
+read last = [compare(a2,nextcase),compare(a0,nextcase),compare(a1,nextcase),compare(a5,nextcase),compare(a3,nextcase)]
+read torn = [compare(a2,initial),compare(a0,initial),compare(a1,nextcase),compare(a5,nextcase),compare(a3,nextcase)]
+read fixed = [compare(a2,steady),compare(a0,steady),compare(a1,steady),compare(a5,steady),compare(a3,steady)]
+prove force([0, 0, 0, 0, 0],0,other(torn,fixed),0)
+refute force([0,0,0,0,0],0,other(torn,first),0)
+refute force([0,0,0,0,0],0,other(torn,last),0)
+prove force([0, 0, 0, 0, 0, 0, 0, 0],0,other([compare(a0,initial),compare(a1,initial),compare(a2,initial),compare(a3,initial),compare(a4,initial),compare(a5,initial),compare(a6,initial),compare(a7,initial)],[compare(a0,back),compare(a1,back),compare(a2,back),compare(a3,back),compare(a4,back),compare(a5,back),compare(a6,back),compare(a7,back)]),0)
+read va = [compare(a2,initial),compare(a2,nextcase),compare(a2,initial),compare(a2,steady)]
+read vb = [compare(a0,initial),compare(a0,nextcase),compare(a0,initial),compare(a0,steady)]
+read vc = [compare(a1,initial),compare(a1,nextcase),compare(a1,nextcase),compare(a1,steady)]
+read vd = [compare(a5,initial),compare(a5,nextcase),compare(a5,nextcase),compare(a5,steady)]
+read ve = [compare(a3,initial),compare(a3,nextcase),compare(a3,nextcase),compare(a3,steady)]
+read nil = other(va,va)
+read g = change(va,vb)
+read h = change(vc,other(vb,vd))
+read leftarg = other(g,other(va,ve))
+read rightarg = other(h,other(other(vb,vc),other(vd,ve)))
+read bad = other(change(leftarg,rightarg),other(vb,ve))
+read s = other(vb,vd)
+read j = change(va,s)
+read k = change(vc,vd)
+read q = other(other(vb,vc),other(j,k))
+read l = other(other(va,s),j)
+read r = other(other(vc,vd),k)
+read u = other(other(l,r),change(l,r))
+read alarm = other(q,change(other(vb,ve),other(q,u)))
+prove force([0, 0, 0, 0],0,other(bad,[1,1,0,0]),0)
+prove force([0, 0, 0, 0],0,other(alarm,[1,1,0,0]),0)
+read reply0 = [compare(a2,steady),compare(a2,initial)]
+read reply1 = [compare(a0,steady),compare(a0,initial)]
+read reply2 = [compare(a1,steady),compare(a1,nextcase)]
+read reply3 = [compare(a5,steady),compare(a5,nextcase)]
+read reply4 = [compare(a3,steady),compare(a3,nextcase)]
+read realized = [1,0]
+refute covers([reply0,reply1,reply2,reply3,reply4],realized)
+prove force(other(reply0,reply0),0,realized,"free")

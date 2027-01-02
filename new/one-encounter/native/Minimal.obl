@@ -1,0 +1,11 @@
+model Minimal { port [a,b] compare = [[0,1],[1,0]] }
+c = other(a,b)
+after = turn(c,b)
+read leftcut = [compare(a,b),compare(b,b)]
+read rightcut = [compare(a,after),compare(b,after)]
+read mixed = [compare(a,b),compare(b,after)]
+read stable = [compare(a,c),compare(b,c)]
+prove force([0, 0],0,other(mixed,stable),0)
+prove force([0,0],0,mixed,1)
+refute force([0,0],0,other(mixed,leftcut),0)
+refute force([0,0],0,other(mixed,rightcut),0)

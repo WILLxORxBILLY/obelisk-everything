@@ -1,0 +1,73 @@
+model Columns { port [a0,a1,a2,a3,a4,a5,a6,a7] compare = [[0, 1, 1, 0, 1, 0, 0, 0], [1, 0, 0, 1, 0, 1, 0, 0], [1, 0, 0, 1, 0, 0, 1, 0], [0, 1, 1, 0, 0, 0, 0, 1], [1, 0, 0, 0, 0, 1, 1, 0], [0, 1, 0, 0, 1, 0, 0, 1], [0, 0, 1, 0, 1, 0, 0, 1], [0, 0, 0, 1, 0, 1, 1, 0]] }
+r0 = other(other(other(other(other(a0,a1),a2),a5),a6),a7)
+x0 = turn(a3,r0)
+y0 = turn(a4,x0)
+z0 = turn(a3,y0)
+r1 = other(a1,a4)
+x1 = turn(a3,r1)
+y1 = turn(a4,x1)
+z1 = turn(a3,y1)
+r2 = other(other(other(other(a0,a1),a4),a5),a6)
+x2 = turn(a3,r2)
+y2 = turn(a4,x2)
+z2 = turn(a3,y2)
+r3 = other(a1,a2)
+x3 = turn(a3,r3)
+y3 = turn(a4,x3)
+z3 = turn(a3,y3)
+r4 = other(a0,a5)
+x4 = turn(a3,r4)
+y4 = turn(a4,x4)
+z4 = turn(a3,y4)
+r5 = other(a0,a3)
+x5 = turn(a3,r5)
+y5 = turn(a4,x5)
+z5 = turn(a3,y5)
+r6 = other(other(other(other(a0,a1),a2),a3),a7)
+x6 = turn(a3,r6)
+y6 = turn(a4,x6)
+z6 = turn(a3,y6)
+r7 = other(other(a0,a2),a5)
+x7 = turn(a3,r7)
+y7 = turn(a4,x7)
+z7 = turn(a3,y7)
+r8 = other(a2,a5)
+x8 = turn(a3,r8)
+y8 = turn(a4,x8)
+z8 = turn(a3,y8)
+r9 = other(other(a1,a2),a5)
+x9 = turn(a3,r9)
+y9 = turn(a4,x9)
+z9 = turn(a3,y9)
+read raw0 = [compare(a0,x0),compare(a0,x1),compare(a0,x2),compare(a0,x3),compare(a0,x4),compare(a0,x5),compare(a0,x6),compare(a0,x7),compare(a0,x8),compare(a0,x9)]
+prove force([0, 0, 0, 0, 0, 0, 0, 0, 0, 0],0,other(raw0,[compare(a0,r0),compare(a0,r1),compare(a0,r2),compare(a0,r3),compare(a0,r4),compare(a0,r5),compare(a0,r6),compare(a0,r7),compare(a0,r8),compare(a0,r9)]),0)
+read raw1 = [compare(a1,z0),compare(a1,z1),compare(a1,z2),compare(a1,z3),compare(a1,z4),compare(a1,z5),compare(a1,z6),compare(a1,z7),compare(a1,z8),compare(a1,z9)]
+prove force([0, 0, 0, 0, 0, 0, 0, 0, 0, 0],0,other(raw1,[compare(a1,r0),compare(a1,r1),compare(a1,r2),compare(a1,r3),compare(a1,r4),compare(a1,r5),compare(a1,r6),compare(a1,r7),compare(a1,r8),compare(a1,r9)]),0)
+read raw2 = [compare(a2,z0),compare(a2,z1),compare(a2,z2),compare(a2,z3),compare(a2,z4),compare(a2,z5),compare(a2,z6),compare(a2,z7),compare(a2,z8),compare(a2,z9)]
+prove force([0, 0, 0, 0, 0, 0, 0, 0, 0, 0],0,other(raw2,[compare(a2,r0),compare(a2,r1),compare(a2,r2),compare(a2,r3),compare(a2,r4),compare(a2,r5),compare(a2,r6),compare(a2,r7),compare(a2,r8),compare(a2,r9)]),0)
+read raw3 = [compare(a3,x0),compare(a3,x1),compare(a3,x2),compare(a3,x3),compare(a3,x4),compare(a3,x5),compare(a3,x6),compare(a3,x7),compare(a3,x8),compare(a3,x9)]
+prove force([0, 0, 0, 0, 0, 0, 0, 0, 0, 0],0,other(raw3,[compare(a3,r0),compare(a3,r1),compare(a3,r2),compare(a3,r3),compare(a3,r4),compare(a3,r5),compare(a3,r6),compare(a3,r7),compare(a3,r8),compare(a3,r9)]),0)
+read raw4 = [compare(a4,x0),compare(a4,x1),compare(a4,x2),compare(a4,x3),compare(a4,x4),compare(a4,x5),compare(a4,x6),compare(a4,x7),compare(a4,x8),compare(a4,x9)]
+prove force([0, 0, 0, 0, 0, 0, 0, 0, 0, 0],0,other(raw4,[compare(a4,r0),compare(a4,r1),compare(a4,r2),compare(a4,r3),compare(a4,r4),compare(a4,r5),compare(a4,r6),compare(a4,r7),compare(a4,r8),compare(a4,r9)]),0)
+read raw5 = [compare(a5,x0),compare(a5,x1),compare(a5,x2),compare(a5,x3),compare(a5,x4),compare(a5,x5),compare(a5,x6),compare(a5,x7),compare(a5,x8),compare(a5,x9)]
+prove force([0, 0, 0, 0, 0, 0, 0, 0, 0, 0],0,other(raw5,[compare(a5,r0),compare(a5,r1),compare(a5,r2),compare(a5,r3),compare(a5,r4),compare(a5,r5),compare(a5,r6),compare(a5,r7),compare(a5,r8),compare(a5,r9)]),0)
+read raw6 = [compare(a6,x0),compare(a6,x1),compare(a6,x2),compare(a6,x3),compare(a6,x4),compare(a6,x5),compare(a6,x6),compare(a6,x7),compare(a6,x8),compare(a6,x9)]
+prove force([0, 0, 0, 0, 0, 0, 0, 0, 0, 0],0,other(raw6,[compare(a6,r0),compare(a6,r1),compare(a6,r2),compare(a6,r3),compare(a6,r4),compare(a6,r5),compare(a6,r6),compare(a6,r7),compare(a6,r8),compare(a6,r9)]),0)
+read raw7 = [compare(a7,z0),compare(a7,z1),compare(a7,z2),compare(a7,z3),compare(a7,z4),compare(a7,z5),compare(a7,z6),compare(a7,z7),compare(a7,z8),compare(a7,z9)]
+prove force([0, 0, 0, 0, 0, 0, 0, 0, 0, 0],0,other(raw7,[compare(a7,r0),compare(a7,r1),compare(a7,r2),compare(a7,r3),compare(a7,r4),compare(a7,r5),compare(a7,r6),compare(a7,r7),compare(a7,r8),compare(a7,r9)]),0)
+refute force([0, 0, 0, 0, 0, 0, 0, 0],0,other([compare(a0,x0),compare(a1,x0),compare(a2,x0),compare(a3,x0),compare(a4,x0),compare(a5,x0),compare(a6,x0),compare(a7,x0)],[compare(a0,r0),compare(a1,r0),compare(a2,r0),compare(a3,r0),compare(a4,r0),compare(a5,r0),compare(a6,r0),compare(a7,r0)]),0)
+refute force([0, 0, 0, 0, 0, 0, 0, 0],0,other([compare(a0,y0),compare(a1,y0),compare(a2,y0),compare(a3,y0),compare(a4,y0),compare(a5,y0),compare(a6,y0),compare(a7,y0)],[compare(a0,r0),compare(a1,r0),compare(a2,r0),compare(a3,r0),compare(a4,r0),compare(a5,r0),compare(a6,r0),compare(a7,r0)]),0)
+refute force([0, 0, 0, 0, 0, 0, 0, 0],0,other([compare(a0,z0),compare(a1,z0),compare(a2,z0),compare(a3,z0),compare(a4,z0),compare(a5,z0),compare(a6,z0),compare(a7,z0)],[compare(a0,r0),compare(a1,r0),compare(a2,r0),compare(a3,r0),compare(a4,r0),compare(a5,r0),compare(a6,r0),compare(a7,r0)]),0)
+read v0 = raw2
+read v1 = raw0
+read v2 = raw1
+read v3 = raw5
+read v4 = raw3
+read check0 = change(other(other(other(v1,v2),v3),v4),other(other(v0,v1),v4))
+read check1 = change(other(other(other(v0,v1),v3),v4),other(other(v0,v2),v4))
+read check2 = change(other(other(v0,v3),v4),other(other(v1,v2),v4))
+read check3 = change(other(other(v2,v3),v4),other(other(other(v0,v1),v2),v4))
+prove cancel([check0],[0,1,2,3,4,5,6,7,8,9])
+prove cancel([check1],[0,1,2,3,4,5,6,7,8,9])
+prove cancel([check2],[0,1,2,3,4,5,6,7,8,9])
+refute cancel([check3],[0,1,2,3,4,5,6,7,8,9])
