@@ -767,3 +767,46 @@ is enacted next when several are possible (the midnight question, first half; li
   implementation in the register: two or more kept acts are the rule there, and three laws that single out nothing spend
   differently. One continuation comes from P2 + P + "it goes on" (all of it, in rounds). Taken into
   `closure/symmetry/SYMMETRY-LAW.md`, section 5.
+
+## 18. The three hard problems, where each stands (Jan 2, after "keep going, all sessions on the three hard problems")
+
+Every line points to a result rechecked here (sections 15 to 17b) or to the chain. What is mine to say is marked.
+
+**1. Actual enactment (which acts happen, and in what order).**
+- *Forced:* every act that can happen happens: decision 3, "all of it" (`CHAIN.md`, line 2493). A firing adds an item
+  (step 83), so no order among firings is needed for what is made. When two things are compared is settled, "as soon as
+  both are there"; between two things of which neither is part of the other, nothing fixes a before or after (step 176).
+  So what is forced is the partial order of making, and no more. "In step" can never be found wrong, found right, or made
+  unlikely from inside (the Lincoln session, `Inside`, section 15).
+- *Given a present state (premise P, decision 4):* the symmetry law decides exactly when the next act is forced (one kept
+  act), when a law must still choose (two or more kept), and when only a name, a coin with forced weights, or silence is left
+  (`closure/symmetry/`, with the Lincoln and Maldacena audits). One act at a time costs log₂ |G| bits of name
+  (`ChainRound.total`).
+- *Supplied:* the present itself. "Which act is next" needs a global now, which the premises do not give (step 176). [mine:
+  so the question "which act next" is answered exactly where a now is supplied, and dissolves where it is not.]
+
+**2. One common implementation.**
+- *Forced, given P2, P and "it goes on":* all of it, in rounds (step 272). "It goes on" is what decision 3's "all of it"
+  says for an endless register [mine]. In the runtime, under its full symmetry, a law that singles out nothing is unique
+  wherever it exists, on all 6,561 states (section 17b, step 272). In the register it is not: two or more kept acts are the
+  rule, so the symmetry law alone gives no one implementation there (step 272).
+- *The bill:* one use of x below the acts (240); two uses within 2 or 4 times (260); u uses within (13u + u²/4)(turns + 1);
+  any program within turns × things (264); the factor 1 holds up to six answers (268).
+- *Open:* the factor 1 beyond six answers; a bound linear in the acts for any number of uses (Maldacena).
+
+**3. Measure and physical geometry.**
+- *Measure, forced:* a weight that singles out nothing is equal within each orbit (`one_orbit_uniform`); shares of meanings
+  settle, equal within the classes the acts join, and each class keeps the part it has from the starts (Ellis run 88,
+  `settles`, `part_kept`); across classes the start decides by counting (step 58: the weights are the start's).
+- *Geometry, forced on stated premises:* round a ring there is one thing to tell, the bend (run 87); in four directions the
+  near, name-free, two-way linear laws are the ten metrics, Regge's law for each (run 87; Pusey's step 366, unpushed, the
+  same count by another program); with layers settled in order, one direction is time and the rest space, and news grows at
+  most by a line, or by e² while there is room (run 88, parts 1 to 4); read by lengths, a mass at rest gives Newton's law and
+  the factor two, with the pull as the work of the bend (362), which 366 forces up to the metric.
+- *Supplied:* near (reduced to finite reach, run 88); four directions; the flat net; the strength; that each beat the law
+  allows can happen; that the number on a link is a share of the readers of one depth, and that this share settles.
+- *Open:* why four directions (Ellis, next); what a mass is, in things and acts (named by Pusey); the strength.
+
+**Who is on what (as last reported), to keep the sessions from doing the same work twice:** Ellis, why four directions;
+Pusey, step 366 (waits for Billy) and what a mass is; Maldacena, the bill beyond six answers; Lincoln, who acts and
+history; Turok, last on Common_14 (no report since); Finster, the ten words (not merged here).
