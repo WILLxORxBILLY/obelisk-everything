@@ -28,7 +28,7 @@ Run 89 squeezed the number of directions to four, if the start is made of links.
 
 ## 1. Two kinds, and no third
 
-**To join three sides** means: a thing is other to three things that are silent to each other and told apart.
+**To join three sides** means: a thing is other to three things that are silent to each other and told apart. Told apart **by a comparison**, that is by what they mean: something that is made is other to the one and silent to the other. Which start things went in does not count. That would tell apart two links between the same two points too, and no comparison does. (Pinned down by the Lincoln session. The proofs here use comparisons only.)
 
 **A link can not do it.** It has two ends. What is other to it shares one of them. Of three such things two share the same end, so they are other to each other, or they are the same link. [Lean: `two_sides`] And what is made of links is a link again, by any acts, for ever. [Lean: `always_links`] The same holds for each start that only *compares* like links. [Lean: `like_links`, `never_three`]
 
@@ -42,6 +42,8 @@ Run 89 squeezed the number of directions to four, if the start is made of links.
 | 8 (each kind at least once) | 108,331 | 7,262 | 101,069 | 0 | 0 |
 
 [Program: `kinds.log`. The 80 and 32 were found by run 32 in another way.] For any number of items it is known. [Standard: Brown and Humphries 1986, not read; see run 32]
+
+**A second route, by another session.** The Lincoln session looks for one pattern of six things, E6, and finds it in every square net of places and in no start of links. [Reported to me, not opened] It picks the same nets as the test here. And it adds a point that I had not: that a start is made of links can be found wrong by what is made, and never shown right by a finite past.
 
 ## 2. A start that treats all pairs alike is made of links
 
