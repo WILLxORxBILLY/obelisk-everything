@@ -1,0 +1,40 @@
+model Actors { port [p0,p1,p2,p3,p4,p5,p6,p7] compare = [22,41,73,134,97,146,148,104] }
+case basis = [p0,p1,p2,p3,p4,p5,p6,p7]
+read zero = [0,0,0,0,0,0,0,0]
+read nil = [0]
+q1 = p0
+q2 = p1
+q4 = p2
+q8 = p3
+q16 = p4
+q32 = p5
+q64 = p6
+q128 = p7
+prove force(zero,0,compare(produce(q1,q2),basis),0)
+prove force(zero,0,compare(produce(q1,q4),basis),0)
+prove force(zero,0,compare(produce(q1,q8),basis),0)
+prove force(zero,0,compare(produce(q1,q16),basis),0)
+prove force(zero,0,compare(produce(q1,q32),basis),0)
+prove force(zero,0,compare(produce(q1,q64),basis),0)
+prove force(zero,0,compare(produce(q1,q128),basis),0)
+prove force(zero,0,compare(produce(q2,q4),basis),0)
+prove force(zero,0,compare(produce(q2,q8),basis),0)
+prove force(zero,0,compare(produce(q2,q16),basis),0)
+prove force(zero,0,compare(produce(q2,q32),basis),0)
+prove force(zero,0,compare(produce(q2,q64),basis),0)
+prove force(zero,0,compare(produce(q2,q128),basis),0)
+prove force(zero,0,compare(produce(q4,q8),basis),0)
+prove force(zero,0,compare(produce(q4,q16),basis),0)
+prove force(zero,0,compare(produce(q4,q32),basis),0)
+prove force(zero,0,compare(produce(q4,q64),basis),0)
+prove force(zero,0,compare(produce(q4,q128),basis),0)
+prove force(zero,0,compare(produce(q8,q16),basis),0)
+prove force(zero,0,compare(produce(q8,q32),basis),0)
+prove force(zero,0,compare(produce(q8,q64),basis),0)
+prove force(zero,0,compare(produce(q8,q128),basis),0)
+prove force(zero,0,compare(produce(q16,q32),basis),0)
+prove force(zero,0,compare(produce(q16,q64),basis),0)
+prove force(zero,0,compare(produce(q16,q128),basis),0)
+prove force(zero,0,compare(produce(q32,q64),basis),0)
+prove force(zero,0,compare(produce(q32,q128),basis),0)
+prove force(zero,0,compare(produce(q64,q128),basis),0)

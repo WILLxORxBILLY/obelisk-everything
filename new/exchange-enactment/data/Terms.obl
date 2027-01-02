@@ -1,0 +1,484 @@
+model Actors { port [p0,p1,p2,p3,p4,p5,p6,p7] compare = [22,41,73,134,97,146,148,104] }
+case basis = [p0,p1,p2,p3,p4,p5,p6,p7]
+read zero = [0,0,0,0,0,0,0,0]
+read nil = [0]
+a3 = produce(p0,p1)
+case b0 = [p1]
+a5 = produce(p0,p2)
+case b1 = [p2]
+a17 = produce(p0,p4)
+case b2 = [p4]
+a10 = produce(p1,p3)
+case b3 = [p3]
+a34 = produce(p1,p5)
+case b4 = [p5]
+a12 = produce(p2,p3)
+case b5 = [p3]
+a68 = produce(p2,p6)
+case b6 = [p6]
+a136 = produce(p3,p7)
+case b7 = [p7]
+a48 = produce(p4,p5)
+case b8 = [p5]
+a80 = produce(p4,p6)
+case b9 = [p6]
+a160 = produce(p5,p7)
+case b10 = [p7]
+a192 = produce(p6,p7)
+case b11 = [p7]
+a2 = produce(p0,a3)
+case b12 = [a3]
+a4 = produce(p0,a5)
+case b13 = [a5]
+a11 = produce(p0,a10)
+case b14 = [a10]
+a13 = produce(p0,a12)
+case b15 = [a12]
+a16 = produce(p0,a17)
+case b16 = [a17]
+a35 = produce(p0,a34)
+case b17 = [a34]
+a49 = produce(p0,a48)
+case b18 = [a48]
+a69 = produce(p0,a68)
+case b19 = [a68]
+a81 = produce(p0,a80)
+case b20 = [a80]
+a1 = produce(p1,a3)
+case b21 = [a3]
+a7 = produce(p1,a5)
+case b22 = [a5]
+a8 = produce(p1,a10)
+case b23 = [a10]
+a14 = produce(p1,a12)
+case b24 = [a12]
+a19 = produce(p1,a17)
+case b25 = [a17]
+a32 = produce(p1,a34)
+case b26 = [a34]
+a50 = produce(p1,a48)
+case b27 = [a48]
+a138 = produce(p1,a136)
+case b28 = [a136]
+a162 = produce(p1,a160)
+case b29 = [a160]
+a71 = produce(a3,a68)
+case b30 = [a68]
+a83 = produce(a3,a80)
+case b31 = [a80]
+a139 = produce(a3,a136)
+case b32 = [a136]
+a163 = produce(a3,a160)
+case b33 = [a160]
+a21 = produce(p2,a17)
+case b34 = [a17]
+a64 = produce(p2,a68)
+case b35 = [a68]
+a84 = produce(p2,a80)
+case b36 = [a80]
+a140 = produce(p2,a136)
+case b37 = [a136]
+a196 = produce(p2,a192)
+case b38 = [a192]
+a39 = produce(a5,a34)
+case b39 = [a34]
+a53 = produce(a5,a48)
+case b40 = [a48]
+a141 = produce(a5,a136)
+case b41 = [a136]
+a197 = produce(a5,a192)
+case b42 = [a192]
+a42 = produce(p3,a34)
+case b43 = [a34]
+a76 = produce(p3,a68)
+case b44 = [a68]
+a128 = produce(p3,a136)
+case b45 = [a136]
+a168 = produce(p3,a160)
+case b46 = [a160]
+a200 = produce(p3,a192)
+case b47 = [a192]
+a27 = produce(a10,a17)
+case b48 = [a17]
+a58 = produce(a10,a48)
+case b49 = [a48]
+a78 = produce(a10,a68)
+case b50 = [a68]
+a202 = produce(a10,a192)
+case b51 = [a192]
+a29 = produce(a12,a17)
+case b52 = [a17]
+a46 = produce(a12,a34)
+case b53 = [a34]
+a92 = produce(a12,a80)
+case b54 = [a80]
+a172 = produce(a12,a160)
+case b55 = [a160]
+a176 = produce(p4,a160)
+case b56 = [a160]
+a208 = produce(p4,a192)
+case b57 = [a192]
+a177 = produce(a17,a160)
+case b58 = [a160]
+a209 = produce(a17,a192)
+case b59 = [a192]
+a112 = produce(p5,a80)
+case b60 = [a80]
+a224 = produce(p5,a192)
+case b61 = [a192]
+a114 = produce(a34,a80)
+case b62 = [a80]
+a226 = produce(a34,a192)
+case b63 = [a192]
+a116 = produce(a48,a68)
+case b64 = [a68]
+a184 = produce(a48,a136)
+case b65 = [a136]
+a228 = produce(a68,a160)
+case b66 = [a160]
+a216 = produce(a80,a136)
+case b67 = [a136]
+a43 = produce(p0,a42)
+case b68 = [a42]
+a77 = produce(p0,a76)
+case b69 = [a76]
+a113 = produce(p0,a112)
+case b70 = [a112]
+a173 = produce(p0,a172)
+case b71 = [a172]
+a185 = produce(p0,a184)
+case b72 = [a184]
+a203 = produce(p0,a202)
+case b73 = [a202]
+a217 = produce(p0,a216)
+case b74 = [a216]
+a227 = produce(p0,a226)
+case b75 = [a226]
+a229 = produce(p0,a228)
+case b76 = [a228]
+a23 = produce(p1,a21)
+case b77 = [a21]
+a94 = produce(p1,a92)
+case b78 = [a92]
+a118 = produce(p1,a116)
+case b79 = [a116]
+a142 = produce(p1,a140)
+case b80 = [a140]
+a178 = produce(p1,a176)
+case b81 = [a176]
+a199 = produce(p1,a197)
+case b82 = [a197]
+a211 = produce(p1,a209)
+case b83 = [a209]
+a218 = produce(p1,a216)
+case b84 = [a216]
+a230 = produce(p1,a228)
+case b85 = [a228]
+a22 = produce(a3,a21)
+case b86 = [a21]
+a41 = produce(a3,a42)
+case b87 = [a42]
+a95 = produce(a3,a92)
+case b88 = [a92]
+a119 = produce(a3,a116)
+case b89 = [a116]
+a175 = produce(a3,a172)
+case b90 = [a172]
+a187 = produce(a3,a184)
+case b91 = [a184]
+a62 = produce(p2,a58)
+case b92 = [a58]
+a167 = produce(p2,a163)
+case b93 = [a163]
+a181 = produce(p2,a177)
+case b94 = [a177]
+a188 = produce(p2,a184)
+case b95 = [a184]
+a212 = produce(p2,a208)
+case b96 = [a208]
+a63 = produce(a5,a58)
+case b97 = [a58]
+a73 = produce(a5,a76)
+case b98 = [a76]
+a207 = produce(a5,a202)
+case b99 = [a202]
+a221 = produce(a5,a216)
+case b100 = [a216]
+a61 = produce(a7,a58)
+case b101 = [a58]
+a91 = produce(a7,a92)
+case b102 = [a92]
+a122 = produce(p3,a114)
+case b103 = [a114]
+a124 = produce(p3,a116)
+case b104 = [a116]
+a232 = produce(p3,a224)
+case b105 = [a224]
+a134 = produce(a10,a140)
+case b106 = [a140]
+a238 = produce(a10,a228)
+case b107 = [a228]
+a155 = produce(p4,a139)
+case b108 = [a139]
+a157 = produce(p4,a141)
+case b109 = [a141]
+a97 = produce(a17,a112)
+case b110 = [a112]
+a243 = produce(a17,a226)
+case b111 = [a226]
+a245 = produce(a17,a228)
+case b112 = [a228]
+a103 = produce(a19,a116)
+case b113 = [a116]
+a110 = produce(p5,a78)
+case b114 = [a78]
+a146 = produce(a34,a176)
+case b115 = [a176]
+a250 = produce(a34,a216)
+case b116 = [a216]
+a252 = produce(a68,a184)
+case b117 = [a184]
+a148 = produce(a68,a208)
+case b118 = [a208]
+a104 = produce(a136,a224)
+case b119 = [a224]
+prove force(nil,0,compare(p0,b0),1)
+prove force(zero,0,other(compare(a3,basis),compare(other(p0,p1),basis)),0)
+prove force(nil,0,compare(p0,b1),1)
+prove force(zero,0,other(compare(a5,basis),compare(other(p0,p2),basis)),0)
+prove force(nil,0,compare(p0,b2),1)
+prove force(zero,0,other(compare(a17,basis),compare(other(p0,p4),basis)),0)
+prove force(nil,0,compare(p1,b3),1)
+prove force(zero,0,other(compare(a10,basis),compare(other(p1,p3),basis)),0)
+prove force(nil,0,compare(p1,b4),1)
+prove force(zero,0,other(compare(a34,basis),compare(other(p1,p5),basis)),0)
+prove force(nil,0,compare(p2,b5),1)
+prove force(zero,0,other(compare(a12,basis),compare(other(p2,p3),basis)),0)
+prove force(nil,0,compare(p2,b6),1)
+prove force(zero,0,other(compare(a68,basis),compare(other(p2,p6),basis)),0)
+prove force(nil,0,compare(p3,b7),1)
+prove force(zero,0,other(compare(a136,basis),compare(other(p3,p7),basis)),0)
+prove force(nil,0,compare(p4,b8),1)
+prove force(zero,0,other(compare(a48,basis),compare(other(p4,p5),basis)),0)
+prove force(nil,0,compare(p4,b9),1)
+prove force(zero,0,other(compare(a80,basis),compare(other(p4,p6),basis)),0)
+prove force(nil,0,compare(p5,b10),1)
+prove force(zero,0,other(compare(a160,basis),compare(other(p5,p7),basis)),0)
+prove force(nil,0,compare(p6,b11),1)
+prove force(zero,0,other(compare(a192,basis),compare(other(p6,p7),basis)),0)
+prove force(nil,0,compare(p0,b12),1)
+prove force(zero,0,other(compare(a2,basis),compare(p1,basis)),0)
+prove force(nil,0,compare(p0,b13),1)
+prove force(zero,0,other(compare(a4,basis),compare(p2,basis)),0)
+prove force(nil,0,compare(p0,b14),1)
+prove force(zero,0,other(compare(a11,basis),compare(other(other(p0,p1),p3),basis)),0)
+prove force(nil,0,compare(p0,b15),1)
+prove force(zero,0,other(compare(a13,basis),compare(other(other(p0,p2),p3),basis)),0)
+prove force(nil,0,compare(p0,b16),1)
+prove force(zero,0,other(compare(a16,basis),compare(p4,basis)),0)
+prove force(nil,0,compare(p0,b17),1)
+prove force(zero,0,other(compare(a35,basis),compare(other(other(p0,p1),p5),basis)),0)
+prove force(nil,0,compare(p0,b18),1)
+prove force(zero,0,other(compare(a49,basis),compare(other(other(p0,p4),p5),basis)),0)
+prove force(nil,0,compare(p0,b19),1)
+prove force(zero,0,other(compare(a69,basis),compare(other(other(p0,p2),p6),basis)),0)
+prove force(nil,0,compare(p0,b20),1)
+prove force(zero,0,other(compare(a81,basis),compare(other(other(p0,p4),p6),basis)),0)
+prove force(nil,0,compare(p1,b21),1)
+prove force(zero,0,other(compare(a1,basis),compare(p0,basis)),0)
+prove force(nil,0,compare(p1,b22),1)
+prove force(zero,0,other(compare(a7,basis),compare(other(other(p0,p1),p2),basis)),0)
+prove force(nil,0,compare(p1,b23),1)
+prove force(zero,0,other(compare(a8,basis),compare(p3,basis)),0)
+prove force(nil,0,compare(p1,b24),1)
+prove force(zero,0,other(compare(a14,basis),compare(other(other(p1,p2),p3),basis)),0)
+prove force(nil,0,compare(p1,b25),1)
+prove force(zero,0,other(compare(a19,basis),compare(other(other(p0,p1),p4),basis)),0)
+prove force(nil,0,compare(p1,b26),1)
+prove force(zero,0,other(compare(a32,basis),compare(p5,basis)),0)
+prove force(nil,0,compare(p1,b27),1)
+prove force(zero,0,other(compare(a50,basis),compare(other(other(p1,p4),p5),basis)),0)
+prove force(nil,0,compare(p1,b28),1)
+prove force(zero,0,other(compare(a138,basis),compare(other(other(p1,p3),p7),basis)),0)
+prove force(nil,0,compare(p1,b29),1)
+prove force(zero,0,other(compare(a162,basis),compare(other(other(p1,p5),p7),basis)),0)
+prove force(nil,0,compare(a3,b30),1)
+prove force(zero,0,other(compare(a71,basis),compare(other(other(other(p0,p1),p2),p6),basis)),0)
+prove force(nil,0,compare(a3,b31),1)
+prove force(zero,0,other(compare(a83,basis),compare(other(other(other(p0,p1),p4),p6),basis)),0)
+prove force(nil,0,compare(a3,b32),1)
+prove force(zero,0,other(compare(a139,basis),compare(other(other(other(p0,p1),p3),p7),basis)),0)
+prove force(nil,0,compare(a3,b33),1)
+prove force(zero,0,other(compare(a163,basis),compare(other(other(other(p0,p1),p5),p7),basis)),0)
+prove force(nil,0,compare(p2,b34),1)
+prove force(zero,0,other(compare(a21,basis),compare(other(other(p0,p2),p4),basis)),0)
+prove force(nil,0,compare(p2,b35),1)
+prove force(zero,0,other(compare(a64,basis),compare(p6,basis)),0)
+prove force(nil,0,compare(p2,b36),1)
+prove force(zero,0,other(compare(a84,basis),compare(other(other(p2,p4),p6),basis)),0)
+prove force(nil,0,compare(p2,b37),1)
+prove force(zero,0,other(compare(a140,basis),compare(other(other(p2,p3),p7),basis)),0)
+prove force(nil,0,compare(p2,b38),1)
+prove force(zero,0,other(compare(a196,basis),compare(other(other(p2,p6),p7),basis)),0)
+prove force(nil,0,compare(a5,b39),1)
+prove force(zero,0,other(compare(a39,basis),compare(other(other(other(p0,p1),p2),p5),basis)),0)
+prove force(nil,0,compare(a5,b40),1)
+prove force(zero,0,other(compare(a53,basis),compare(other(other(other(p0,p2),p4),p5),basis)),0)
+prove force(nil,0,compare(a5,b41),1)
+prove force(zero,0,other(compare(a141,basis),compare(other(other(other(p0,p2),p3),p7),basis)),0)
+prove force(nil,0,compare(a5,b42),1)
+prove force(zero,0,other(compare(a197,basis),compare(other(other(other(p0,p2),p6),p7),basis)),0)
+prove force(nil,0,compare(p3,b43),1)
+prove force(zero,0,other(compare(a42,basis),compare(other(other(p1,p3),p5),basis)),0)
+prove force(nil,0,compare(p3,b44),1)
+prove force(zero,0,other(compare(a76,basis),compare(other(other(p2,p3),p6),basis)),0)
+prove force(nil,0,compare(p3,b45),1)
+prove force(zero,0,other(compare(a128,basis),compare(p7,basis)),0)
+prove force(nil,0,compare(p3,b46),1)
+prove force(zero,0,other(compare(a168,basis),compare(other(other(p3,p5),p7),basis)),0)
+prove force(nil,0,compare(p3,b47),1)
+prove force(zero,0,other(compare(a200,basis),compare(other(other(p3,p6),p7),basis)),0)
+prove force(nil,0,compare(a10,b48),1)
+prove force(zero,0,other(compare(a27,basis),compare(other(other(other(p0,p1),p3),p4),basis)),0)
+prove force(nil,0,compare(a10,b49),1)
+prove force(zero,0,other(compare(a58,basis),compare(other(other(other(p1,p3),p4),p5),basis)),0)
+prove force(nil,0,compare(a10,b50),1)
+prove force(zero,0,other(compare(a78,basis),compare(other(other(other(p1,p2),p3),p6),basis)),0)
+prove force(nil,0,compare(a10,b51),1)
+prove force(zero,0,other(compare(a202,basis),compare(other(other(other(p1,p3),p6),p7),basis)),0)
+prove force(nil,0,compare(a12,b52),1)
+prove force(zero,0,other(compare(a29,basis),compare(other(other(other(p0,p2),p3),p4),basis)),0)
+prove force(nil,0,compare(a12,b53),1)
+prove force(zero,0,other(compare(a46,basis),compare(other(other(other(p1,p2),p3),p5),basis)),0)
+prove force(nil,0,compare(a12,b54),1)
+prove force(zero,0,other(compare(a92,basis),compare(other(other(other(p2,p3),p4),p6),basis)),0)
+prove force(nil,0,compare(a12,b55),1)
+prove force(zero,0,other(compare(a172,basis),compare(other(other(other(p2,p3),p5),p7),basis)),0)
+prove force(nil,0,compare(p4,b56),1)
+prove force(zero,0,other(compare(a176,basis),compare(other(other(p4,p5),p7),basis)),0)
+prove force(nil,0,compare(p4,b57),1)
+prove force(zero,0,other(compare(a208,basis),compare(other(other(p4,p6),p7),basis)),0)
+prove force(nil,0,compare(a17,b58),1)
+prove force(zero,0,other(compare(a177,basis),compare(other(other(other(p0,p4),p5),p7),basis)),0)
+prove force(nil,0,compare(a17,b59),1)
+prove force(zero,0,other(compare(a209,basis),compare(other(other(other(p0,p4),p6),p7),basis)),0)
+prove force(nil,0,compare(p5,b60),1)
+prove force(zero,0,other(compare(a112,basis),compare(other(other(p4,p5),p6),basis)),0)
+prove force(nil,0,compare(p5,b61),1)
+prove force(zero,0,other(compare(a224,basis),compare(other(other(p5,p6),p7),basis)),0)
+prove force(nil,0,compare(a34,b62),1)
+prove force(zero,0,other(compare(a114,basis),compare(other(other(other(p1,p4),p5),p6),basis)),0)
+prove force(nil,0,compare(a34,b63),1)
+prove force(zero,0,other(compare(a226,basis),compare(other(other(other(p1,p5),p6),p7),basis)),0)
+prove force(nil,0,compare(a48,b64),1)
+prove force(zero,0,other(compare(a116,basis),compare(other(other(other(p2,p4),p5),p6),basis)),0)
+prove force(nil,0,compare(a48,b65),1)
+prove force(zero,0,other(compare(a184,basis),compare(other(other(other(p3,p4),p5),p7),basis)),0)
+prove force(nil,0,compare(a68,b66),1)
+prove force(zero,0,other(compare(a228,basis),compare(other(other(other(p2,p5),p6),p7),basis)),0)
+prove force(nil,0,compare(a80,b67),1)
+prove force(zero,0,other(compare(a216,basis),compare(other(other(other(p3,p4),p6),p7),basis)),0)
+prove force(nil,0,compare(p0,b68),1)
+prove force(zero,0,other(compare(a43,basis),compare(other(other(other(p0,p1),p3),p5),basis)),0)
+prove force(nil,0,compare(p0,b69),1)
+prove force(zero,0,other(compare(a77,basis),compare(other(other(other(p0,p2),p3),p6),basis)),0)
+prove force(nil,0,compare(p0,b70),1)
+prove force(zero,0,other(compare(a113,basis),compare(other(other(other(p0,p4),p5),p6),basis)),0)
+prove force(nil,0,compare(p0,b71),1)
+prove force(zero,0,other(compare(a173,basis),compare(other(other(other(other(p0,p2),p3),p5),p7),basis)),0)
+prove force(nil,0,compare(p0,b72),1)
+prove force(zero,0,other(compare(a185,basis),compare(other(other(other(other(p0,p3),p4),p5),p7),basis)),0)
+prove force(nil,0,compare(p0,b73),1)
+prove force(zero,0,other(compare(a203,basis),compare(other(other(other(other(p0,p1),p3),p6),p7),basis)),0)
+prove force(nil,0,compare(p0,b74),1)
+prove force(zero,0,other(compare(a217,basis),compare(other(other(other(other(p0,p3),p4),p6),p7),basis)),0)
+prove force(nil,0,compare(p0,b75),1)
+prove force(zero,0,other(compare(a227,basis),compare(other(other(other(other(p0,p1),p5),p6),p7),basis)),0)
+prove force(nil,0,compare(p0,b76),1)
+prove force(zero,0,other(compare(a229,basis),compare(other(other(other(other(p0,p2),p5),p6),p7),basis)),0)
+prove force(nil,0,compare(p1,b77),1)
+prove force(zero,0,other(compare(a23,basis),compare(other(other(other(p0,p1),p2),p4),basis)),0)
+prove force(nil,0,compare(p1,b78),1)
+prove force(zero,0,other(compare(a94,basis),compare(other(other(other(other(p1,p2),p3),p4),p6),basis)),0)
+prove force(nil,0,compare(p1,b79),1)
+prove force(zero,0,other(compare(a118,basis),compare(other(other(other(other(p1,p2),p4),p5),p6),basis)),0)
+prove force(nil,0,compare(p1,b80),1)
+prove force(zero,0,other(compare(a142,basis),compare(other(other(other(p1,p2),p3),p7),basis)),0)
+prove force(nil,0,compare(p1,b81),1)
+prove force(zero,0,other(compare(a178,basis),compare(other(other(other(p1,p4),p5),p7),basis)),0)
+prove force(nil,0,compare(p1,b82),1)
+prove force(zero,0,other(compare(a199,basis),compare(other(other(other(other(p0,p1),p2),p6),p7),basis)),0)
+prove force(nil,0,compare(p1,b83),1)
+prove force(zero,0,other(compare(a211,basis),compare(other(other(other(other(p0,p1),p4),p6),p7),basis)),0)
+prove force(nil,0,compare(p1,b84),1)
+prove force(zero,0,other(compare(a218,basis),compare(other(other(other(other(p1,p3),p4),p6),p7),basis)),0)
+prove force(nil,0,compare(p1,b85),1)
+prove force(zero,0,other(compare(a230,basis),compare(other(other(other(other(p1,p2),p5),p6),p7),basis)),0)
+prove force(nil,0,compare(a3,b86),1)
+prove force(zero,0,other(compare(a22,basis),compare(other(other(p1,p2),p4),basis)),0)
+prove force(nil,0,compare(a3,b87),1)
+prove force(zero,0,other(compare(a41,basis),compare(other(other(p0,p3),p5),basis)),0)
+prove force(nil,0,compare(a3,b88),1)
+prove force(zero,0,other(compare(a95,basis),compare(other(other(other(other(other(p0,p1),p2),p3),p4),p6),basis)),0)
+prove force(nil,0,compare(a3,b89),1)
+prove force(zero,0,other(compare(a119,basis),compare(other(other(other(other(other(p0,p1),p2),p4),p5),p6),basis)),0)
+prove force(nil,0,compare(a3,b90),1)
+prove force(zero,0,other(compare(a175,basis),compare(other(other(other(other(other(p0,p1),p2),p3),p5),p7),basis)),0)
+prove force(nil,0,compare(a3,b91),1)
+prove force(zero,0,other(compare(a187,basis),compare(other(other(other(other(other(p0,p1),p3),p4),p5),p7),basis)),0)
+prove force(nil,0,compare(p2,b92),1)
+prove force(zero,0,other(compare(a62,basis),compare(other(other(other(other(p1,p2),p3),p4),p5),basis)),0)
+prove force(nil,0,compare(p2,b93),1)
+prove force(zero,0,other(compare(a167,basis),compare(other(other(other(other(p0,p1),p2),p5),p7),basis)),0)
+prove force(nil,0,compare(p2,b94),1)
+prove force(zero,0,other(compare(a181,basis),compare(other(other(other(other(p0,p2),p4),p5),p7),basis)),0)
+prove force(nil,0,compare(p2,b95),1)
+prove force(zero,0,other(compare(a188,basis),compare(other(other(other(other(p2,p3),p4),p5),p7),basis)),0)
+prove force(nil,0,compare(p2,b96),1)
+prove force(zero,0,other(compare(a212,basis),compare(other(other(other(p2,p4),p6),p7),basis)),0)
+prove force(nil,0,compare(a5,b97),1)
+prove force(zero,0,other(compare(a63,basis),compare(other(other(other(other(other(p0,p1),p2),p3),p4),p5),basis)),0)
+prove force(nil,0,compare(a5,b98),1)
+prove force(zero,0,other(compare(a73,basis),compare(other(other(p0,p3),p6),basis)),0)
+prove force(nil,0,compare(a5,b99),1)
+prove force(zero,0,other(compare(a207,basis),compare(other(other(other(other(other(p0,p1),p2),p3),p6),p7),basis)),0)
+prove force(nil,0,compare(a5,b100),1)
+prove force(zero,0,other(compare(a221,basis),compare(other(other(other(other(other(p0,p2),p3),p4),p6),p7),basis)),0)
+prove force(nil,0,compare(a7,b101),1)
+prove force(zero,0,other(compare(a61,basis),compare(other(other(other(other(p0,p2),p3),p4),p5),basis)),0)
+prove force(nil,0,compare(a7,b102),1)
+prove force(zero,0,other(compare(a91,basis),compare(other(other(other(other(p0,p1),p3),p4),p6),basis)),0)
+prove force(nil,0,compare(p3,b103),1)
+prove force(zero,0,other(compare(a122,basis),compare(other(other(other(other(p1,p3),p4),p5),p6),basis)),0)
+prove force(nil,0,compare(p3,b104),1)
+prove force(zero,0,other(compare(a124,basis),compare(other(other(other(other(p2,p3),p4),p5),p6),basis)),0)
+prove force(nil,0,compare(p3,b105),1)
+prove force(zero,0,other(compare(a232,basis),compare(other(other(other(p3,p5),p6),p7),basis)),0)
+prove force(nil,0,compare(a10,b106),1)
+prove force(zero,0,other(compare(a134,basis),compare(other(other(p1,p2),p7),basis)),0)
+prove force(nil,0,compare(a10,b107),1)
+prove force(zero,0,other(compare(a238,basis),compare(other(other(other(other(other(p1,p2),p3),p5),p6),p7),basis)),0)
+prove force(nil,0,compare(p4,b108),1)
+prove force(zero,0,other(compare(a155,basis),compare(other(other(other(other(p0,p1),p3),p4),p7),basis)),0)
+prove force(nil,0,compare(p4,b109),1)
+prove force(zero,0,other(compare(a157,basis),compare(other(other(other(other(p0,p2),p3),p4),p7),basis)),0)
+prove force(nil,0,compare(a17,b110),1)
+prove force(zero,0,other(compare(a97,basis),compare(other(other(p0,p5),p6),basis)),0)
+prove force(nil,0,compare(a17,b111),1)
+prove force(zero,0,other(compare(a243,basis),compare(other(other(other(other(other(p0,p1),p4),p5),p6),p7),basis)),0)
+prove force(nil,0,compare(a17,b112),1)
+prove force(zero,0,other(compare(a245,basis),compare(other(other(other(other(other(p0,p2),p4),p5),p6),p7),basis)),0)
+prove force(nil,0,compare(a19,b113),1)
+prove force(zero,0,other(compare(a103,basis),compare(other(other(other(other(p0,p1),p2),p5),p6),basis)),0)
+prove force(nil,0,compare(p5,b114),1)
+prove force(zero,0,other(compare(a110,basis),compare(other(other(other(other(p1,p2),p3),p5),p6),basis)),0)
+prove force(nil,0,compare(a34,b115),1)
+prove force(zero,0,other(compare(a146,basis),compare(other(other(p1,p4),p7),basis)),0)
+prove force(nil,0,compare(a34,b116),1)
+prove force(zero,0,other(compare(a250,basis),compare(other(other(other(other(other(p1,p3),p4),p5),p6),p7),basis)),0)
+prove force(nil,0,compare(a68,b117),1)
+prove force(zero,0,other(compare(a252,basis),compare(other(other(other(other(other(p2,p3),p4),p5),p6),p7),basis)),0)
+prove force(nil,0,compare(a68,b118),1)
+prove force(zero,0,other(compare(a148,basis),compare(other(other(p2,p4),p7),basis)),0)
+prove force(nil,0,compare(a136,b119),1)
+prove force(zero,0,other(compare(a104,basis),compare(other(other(p3,p5),p6),basis)),0)
