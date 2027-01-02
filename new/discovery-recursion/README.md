@@ -6,6 +6,8 @@ Session **reducibility** · research/force-discovery-d92abba · [Prior result](.
 
 **19 in the worst case, 11.5 on average under uniform weights.** On the [4,320 signed states](STATE.md), one policy simultaneously reaches both lower bounds with exact coefficient access. A fixed panel needs [37 or 38 readings](FIXED.md). The proof charges each missing distinction to a unique neighbor and each unknown sign to an independent hit. The [executable search](identify.py) recovers four balanced scans directly from the native columns. It uses a supplied disjoint-cover strategy and breaks ties by depth and then axis number. The three-turn limit applies to each location. The bank must stay stable through the reads.
 
+In the rank-r extension with all locations available, any fixed panel needs at least r(2^(r−1)+1) readings, while the adaptive upper bound is 10·2^(r−3)+3−r for r ≥ 4. Thus the advantage grows without bound even with the same individual observations. This is a decision-tree result. It does not price a physical source or a noisy experiment.
+
 ![Exact adaptive acquisition](states.png)
 
 ## Recursive compression
@@ -30,7 +32,7 @@ The working rule keeps only unresolved cross-arm pairs in the proof. When two ea
 
 ## Verification
 
-The [detached replay](repeat/README.md) records the independent checkout, measurements and limits. [Ledger](ledger/) contains child-process timings. [Benchmark](price.py) compares 64 independent lanes of encoding only. It is a different workload from the prior sequential 77-bit reply timings.
+Both lower-product encoders lost their paired CPU comparisons. The [detached replay](repeat/README.md) records the independent checkout, measurements and limits. [Ledger](ledger/) contains child-process timings. [Benchmark](price.py) compares 64 independent lanes of encoding only. It is a different workload from the prior sequential 77-bit reply timings.
 
 To reproduce use an existing research checkout with history and the [pinned engine build](../force-discovery/build.sh). Run from the repository root on Linux x86-64 with CPython 3.12.14, Lean 4.15.0, GCC and g++ 14.2, Cargo, Swift, NumPy 2.3.5, Matplotlib 3.10.8, DejaVu Sans, GNU nm and taskset. Enable assertions. The build needs the historical Git objects. The research run uses a prepared build.
 
@@ -43,4 +45,4 @@ bash verify.sh "$build"
 python3 -B bill.py | diff -u bill.json -
 ```
 
-[Replay](verify.sh) prints the scratch path, regenerates demand from source, checks Lean axiom logs, native and Swift outputs, all three large enumerations, deterministic chart search, failed controls, generated C and plotting hashes. The separately measured samples remain in scratch. [Charge](Charge.log) is axiom-free, [ChainFlag](ChainFlag.log) reports propext. No sorry. The degree proof and circuit correspondence are written mathematics. The finite exhaustion and benchmark are executable evidence. Neither a general complexity-class separation nor physical actuation is established.
+[Replay](verify.sh) prints the scratch path, regenerates demand from source, checks Lean axiom logs, native and Swift outputs, all three large enumerations, deterministic chart search, failed controls, generated C and plotting hashes. The separately measured samples remain in scratch. [Charge](Charge.log) is axiom-free, [ChainFlag](ChainFlag.log) reports propext. [Reading cost](ReadCost.lean) verifies the injection and arithmetic components using propext and Quot.sound. No sorry. The degree proof and circuit correspondence are written mathematics. The finite exhaustion and benchmark are executable evidence. Neither a general complexity-class separation nor physical actuation is established.
