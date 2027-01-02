@@ -1,0 +1,31 @@
+# Core concordance IV — exact quaternionic continuum and entropy-fibre stratification
+
+This is the direct continuum completion of Core Concordance III, not a new stipulated model. The existing ten-case cancellation source yields two M₂(H) factors; the following representation is forced up to equivalence by their commuting simple joint algebra M₁₆(R). It does not assert that arbitrary real scalar operations, preparation, or physical observation are already native turn operations.
+
+## Theorem (common source, equal radius, exact residual geometry)
+
+Represent the irreducible real joint module by A∈M₂(H), where the first factor acts by left multiplication and the second by right multiplication (opposite algebra; identified using conjugate transpose). Indeed the map M₂(H)⊗M₂(H)^op→End_R(M₂(H)) is a nonzero homomorphism of simple real algebras of dimension 256 and hence an isomorphism. The involution is realized by adjunction with respect to Re tr(A*B). This inner product is selected by the canonical trace and involution; it is not a premise about physical space.
+
+Fix the normalized pure joint state, a real ray represented by A with Re tr(A*A)=1. Its two quaternionic local states are exactly L=AA* and R=A*A. This follows for left multiplication X from Re tr(A*XA)=Re tr(XAA*), and analogously for right multiplication. Both are positive with quaternionic matrix trace one. Their two eigenvalues are identical: the usual quaternionic singular-value decomposition can be proved here directly by diagonalizing the positive selfadjoint 2×2 matrices (whose spectral form followed in III); the polar map sends each positive eigenline of A*A to its corresponding eigenline of AA*. Even at rank one the zero multiplicities match.
+
+Consequently both local five-ball radii are IDENTICAL, r∈[0,1], and each local spectral entropy equals h₂((1+r)/2). All r are attained by diagonal A=diag(sqrt((1+r)/2),sqrt((1-r)/2)). Independent local quaternionic unitaries orient the two density matrices without changing the radius. Thus the image of **all real pure rays** under marginal observation is exactly the set of pairs of five-ball points with equal radius. The radii are not additional variables.
+
+For fixed equal-radius L,R, choose quaternionic eigenbases U,V aligning their ordered eigenvalue lists. X=U*AV satisfies XX*=X*X=diag(λ₁,λ₂); hence X commutes with that diagonal (multiply on the appropriate side). This yields the entire fibre, with only global real sign identified:
+
+| Local radius | Local entropy | Exact pure joint fibre | Fibre dimension | Image stratum dimension |
+| --- | --- | --- | ---: | ---: |
+| r=0 | 1 | Sp(2)/{±I} | 10 | 0 |
+| 0<r<1 | 0<H<1 | (Sp(1)×Sp(1))/diagonal {±1} | 6 | 9 |
+| r=1 | 0 | Sp(1)/{±1}, equivalently RP³ | 3 | 8 |
+
+At 0, X=U_quat/√2 and every quaternionic unitary U_quat is possible. At intermediate radius, X=diag(sqrt(λ₁)q₁,sqrt(λ₂)q₂), q₁,q₂ unit quaternions; global minus flips both. At 1 the zero eigenslot disappears and the remaining unit quaternion is retained modulo real sign. Dimension of Sp(2)=10 by skew-Hermitian quaternionic 2×2 tangent space (3+3+4), Sp(1)=3. The generic stratum 9+6=15 is precisely the dimension of RP¹⁵; the maximal-entropy stratum has 10 hidden dimensions; the both-local-pure stratum has 8+3=11. Unlike a tensor product of ordinary complex Hilbert factors, pure local marginals do **not** determine the global real ray. They leave a genuine relative quaternionic orientation.
+
+This is not a claim that local spectral entropy is a count of continuous memory bits. Continuous fibres have infinitely many distinct points; finite binary memory cannot identify them exactly. The rank, algebraic state space, spectral entropy, exact distinguishability, and physical read costs are separate. The old Dec21 counted cone is also a distinct construction: it must be related to this equal-radius manifold by actual comparison/weight rules, not assumed equal.
+
+## Exact realization check (not merely a formal analogy)
+
+The algorithm-generated 4,320 projectors were each realized as an actual real rank-one matrix on M₂(H). Starting from the five case-derived singular words in each block, use the first four independent ones as a basis and generate all 256 signed grade matrices by exact ordered word multiplication. An explicit coordinate choice for the five Hermitian quaternionic gamma matrices is diag(1,-1) and the four off-diagonal matrices [[0,q],[q*,0]] for q=1,i,j,k. The fifth is fixed by the ordered case word relation. For the second factor use right multiplication. Each basis matrix acts as a signed permutation of the 16 real quaternion coordinates; all 65,536 word products agree with the original ordered-case cocycle. No separately assigned commutation table.
+
+Then expand each signed projector, extract a nonzero column, and check all 256 entries satisfy the exact outer-product rank-one identity. All 4,320 distinct primitive integer real rays passed (1,105,920 exact rank-one checks); squared primitive norms 1:16, 2:240, 4:1120, 8:1920, 16:1024. Direct quaternionic multiplication AA*, A*A independently recovers the local classes: 1,920 both center, 2,400 both pure, 100 pure pairs each with 24 joint rays. Thus the previously discrete cancellation/turn/memory theorem is the exact finite sample of these continuous fibres, not an unrelated quaternionic analogy.
+
+This is where the historical emphasis on quaternionic structure becomes load-bearing. The same signed case algebra creates the actual five-dimensional local geometry and forces equal local radii, while the *relative* information rises from a 3-dimensional pure-pair ambiguity to the 10-dimensional maximally mixed fibre. The algorithm then measures that ambiguity exactly in the finite 4,320-state bank, where native continuation recovers it at depth three. To advance: derive the count/continuation link to the historical cone under explicit count transport, preserve the actual 32-word semantics, and test the scalar completion with genuine .obl execution/control, without stipulating a universal physical law. Quaternionic SVD and Sp(n) are established mathematics; the project-specific result is the exact composition with the ten-case native atlas, state compiler and repair law.
