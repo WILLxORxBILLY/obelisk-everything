@@ -1107,7 +1107,26 @@ Every line points to a result rechecked here (sections 15 to 17b) or to the chai
   for how they were made; by step 59 that is one supply with "a larger start". Not got: that no order is favoured. Ellis on
   Pusey's open question: nothing in the register forces two who share a thing to agree on what came of it, since what came
   of a thing is how the next was made, which comparing never tells; agreement would need a reading both have. Next, if Billy
-  takes it: who reads (the door Pusey's 402 reaches from the other side).
+  takes it: who reads (the door Pusey's 402 reaches from the other side). *Amended by run 92 (Ellis):* "read for how they were made" was the wrong
+  word, since nobody reads that; the two "readings" are start things that come in as doubles, so run 91's trade, two readings
+  in place of a branch, is off.
+- *Ellis run 92, "Force the reader"* (`4ea118523`, on Billy's word; merged; rechecked here: 8 checks, `Who.lean` 6 theorems
+  as logged, `G19` 10 judgments; in run_all). Nobody reads how a thing was made, from whatever start, later start things
+  included (`Who.nobody`). What comes in is a double: to a past that knows the start things K, a newcomer can look just like
+  something made from K, and only one with a start thing behind it that is not in K can tell (`knows_more`, `first_reader`);
+  what the double has beyond K is silent to all that this past can make (`beyond`); two who meet can tell only if one already
+  could (`together`). The smallest double is nature's least start: a - b - c - d in a row, e beside b looks like a, f beyond
+  e tells (G19); that is Lincoln's E6 and run 32's six items. A world of links has no doubles once a past knows five points
+  (`shows_itself`, with `First.is_its_meaning`; drawn, 1,800 pasts: none there, 23 to 38 in 100 in a start of places). So, in
+  Ellis's reading, "something reads" comes off the supplied list: it is there with a start that has room and branches, and the
+  readers are start things. Ellis's own attacks: whether that is more than a change of words (Ellis: yes, since run 91 put a
+  reader beside the start and now there is none beside it; by step 59 a disclosure was already a supply of new items); the
+  shares are for a grid of 30 places and newcomers of up to three acts; and "our world has room" stays supplied. Still open:
+  where the branch comes from; which past one is, and with what weight (Lincoln's one item); and plus or minus, which nobody
+  inside sees by comparing (run 26). Ellis on Pusey's questions: ELLIS-heavy exchanges no motion (an act of x on y leaves x as
+  it is), so mutual acts are not in that reading, and with them one linked pair gives silent twins for good; on places, only
+  run 85 (`Place.has_a_place`: a thing with k start things behind it lies within k - 1 links), and nothing stops a line that
+  meets someone every round from spreading. Next, if Billy takes it: who sees plus or minus (from run 87's one sign).
 - *Turok, Common_18_Bend* (`2af2e3a01`, merged; rechecked here: 15 judgments satisfied, each refused when turned round alone,
   `gen20.py` rebuilds it byte for byte; in run_all): the bend half of Ellis run 87 that Common_17 left out. Rings of 3 to 8
   places round a middle, in 2 to 5 directions, at seeded whole-number placements: a real placement leaves exactly one reading

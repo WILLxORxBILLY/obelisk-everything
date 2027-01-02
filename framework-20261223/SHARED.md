@@ -726,6 +726,7 @@ Full text: `closure/first/README.md`; page `closure/first/atlas.html`; plate 22;
 - **Next:** who reads?
 - **Run 91 rechecked here** (`6b9771959`; `closure/first/replay.sh` 11 checks, 0 not ok: `orders.log` as logged, `G18.obl` rebuilt byte for byte and 13 judgments each refused when turned round alone, `First.lean` as logged with 7 theorems on standard axioms and no `sorryAx`, page checked in the browser). The notes in `closure/start/` and `closure/four/` changed with it; both replays still pass (17 and 12 checks). Runs 89, 90 and 91 are now in `tools/run_all.sh`.
 - **Step 280 rechecked here** (Maldacena, `30d424b2c`: `BoundBody.lean` 3 theorems as logged on standard axioms; `MassAttackScan.py` as logged; `89m_mass_is_not_m2`, 5 judgments, each refused when reversed alone; `mass-attack/replay.sh` all PASS; now in `tools/run_all.sh`). Step 374's link is right and for bound bodies exact: the law sees a bound body's two sums as one vector (von Laue on the net). But M² alone is not what the law sees, and "falling alike" is shown at rest only.
+- **Run 92 rechecked here** (`4ea118523`; `closure/who/replay.sh` 8 checks, 0 not ok: `alike.log` as logged, `G19.obl` rebuilt byte for byte and 10 judgments each refused when turned round alone, `Who.lean` as logged with 6 theorems on standard axioms and no `sorryAx`, page checked in the browser; run 91's replay still passes with its new note; now in `tools/run_all.sh`).
 
 ## Who reads? Anyone who knows more of the start than you do (Jan 2, Ellis session, run 92; hard problems 3 and 1)
 
