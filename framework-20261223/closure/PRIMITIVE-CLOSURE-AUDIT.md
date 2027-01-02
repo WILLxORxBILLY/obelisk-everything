@@ -1560,5 +1560,11 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   put in: each closed round counts once and all are added; the rule "only ways of one kind" leaves out closed rounds and breaks no
   name, so there the measured 2.42 does the work. A lead for "one thing is followed": an asking has a thing asked and a record in a
   separate part (run 94), and asking all there is leaves nothing to be the record (the row of seven), so following one thing may
-  be what an asking is, coming in with run 94's "something can be written down".
+  be what an asking is, coming in with run 94's "something can be written down". *Pusey took all four, with Ellis's name (staged):*
+  `EachWithEach.any_names` (names drop out one start thing at a time, for every change of names that keeps the minus sign); run 93
+  cited only for the closing test, "to ask is to go out and back" listed as put in, with "each closed round counts once"; and the
+  lead made a proof in one form (`Asking.two_parts`, `Asking.nothing_written`, every start): if each start thing lies in what is
+  asked or in a record part silent to it, everything ever made lies in one or the other, and nothing of what is asked ever reaches
+  the record part, so one can not ask all there is, and what is followed is what is asked. Not given: that what is asked is followed
+  along its line. Open: the case where the two parts are not silent to each other.
 
