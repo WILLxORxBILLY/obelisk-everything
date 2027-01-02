@@ -19,3 +19,7 @@ This is the second N3 pass on branch `research/vacuum-continuum-d92abba-6b38`, f
 5. [Bisognano–Wichmann](https://doi.org/10.1063/1.522605) concerns a relativistic field wedge. The interval proof is independent of that theorem. It does not demonstrate the corresponding continuum operator-algebra axioms.
 
 The spectral, inverse and thermodynamic arguments in this directory are hand proofs. The numerical comparisons serve as falsification tests. No external review or worldwide priority is asserted.
+
+## Second increment
+
+[CURRENT.md](CURRENT.md) uses the corrected seam convention and tests the small-interval prediction in the original [firstlaw2.py](https://github.com/WILLxORxBILLY/obelisk-v6/blob/5ef91bb9c3c6b99046c3fd0d788605ac82b76e89/engine/seam/firstlaw2.py) and [NOTES.md](https://github.com/WILLxORxBILLY/obelisk-v6/blob/5ef91bb9c3c6b99046c3fd0d788605ac82b76e89/engine/seam/NOTES.md). The original uses finite temperature quadrature. Here we differentiate the actual lattice functional at fixed lengths and invert its outer entry. The numerical slope is not the finite temperature ratio. Neither calculation establishes a joint limit. [Window.lean](Window.lean) proves the F2 readout, third-difference identity, propagation and one-anchor uniqueness in integer arithmetic. No Lean proof of spectral asymptotics or physical response is claimed.
