@@ -1,0 +1,107 @@
+  pass an undamaged copy: passes
+  caught a claim is missing: FAIL claims in claims.js and nodes in dag.json: page or data has 92, source has 93
+  caught a relation changes its kind: FAIL every dag.json edge is kept: source, target, kind, in order
+  caught a supplied premise is shown as derived: FAIL every field of every dag.json node is kept word for word
+  caught a reported claim is shown as rechecked: FAIL a claim counts as rechecked only where dag.json names a check: {'none': 81, 'part': 8, 'full': 4}
+  caught a partial recheck is shown as full: FAIL a check that dag.json calls partial is shown as partial
+  caught an old wording is dropped from the history: FAIL every change to a claim is shown with its exact old and new text: 87 changes to 45 claims
+  caught a removed relation is hidden: FAIL every relation that was redrawn or removed is shown: 17 redrawn, 9 removed
+  caught a quote is altered: FAIL every record is kept word for word (quote, source, status, premises, view): 4494 records, all ids differe
+  caught a record is dropped: FAIL records per reader: page or data has {'M': 109, 'R1': 120, 'R2': 90, 'R3': 91, 'R4': 209, 'R5': 177, 'R6'
+  caught a cited quote is altered: FAIL the records a claim cites are the same text as in the reader files: 377 cited records
+  caught the atlas is older than its source: FAIL the source files still have the checksums the atlas was built from: 12 files
+  caught a card covers another card: FAIL screen layout: no two cards overlap: [('S-lift', 'S-acc')]
+  caught a wire ends at the wrong claim: FAIL screen layout: every wire starts on its source and ends on its target: ['S-lift>P1-cover']
+  caught a claim stands in the wrong column: FAIL screen layout: every wire starts on its source and ends on its target: ['O1-happen>Q', 'R5-any>Q', 'D-sto
+  caught a claim stands above its support level: FAIL screen layout: every wire starts on its source and ends on its target: ['S-ref>P1-read', 'P1-blind>P1-rea
+  caught two claims in a box change places: FAIL screen layout: every wire starts on its source and ends on its target: ['S-lift>P1-cover', 'S-acc>P1-cove
+  caught a decorative colour slips into the style sheet: FAIL no colour in any style, script, page or plate that is not a role or a pure grey: #ffe8d0 in atlas.css
+  caught a named colour slips into a page: FAIL no colour in any style, script, page or plate that is not a role or a pure grey: color: teal in index.htm
+  caught a role loses its computed colour: FAIL palette light: the style sheet holds exactly the colours of the contract: {'price': ('#2e5a90', '#542954'
+  caught the key tells another story than the contract: FAIL the key on the pages is the contract, word for word
+  caught a face of the cover changes its sign: FAIL cover: once round each of the 14 faces is -1, and the faces close up (24 - 36 + 14 = 2)
+  caught one contact of the cover leads to the wrong act: FAIL cover: contact steps that agree with the matrices: page or data has 2228, source has 2304
+  caught a hidden sign is claimed at rank two: FAIL meetings: a hidden sign exactly at rank one (R23-51): nine cases
+  caught one sign chart gets the wrong group: FAIL sign charts: all, those that hide a sign, those that do not, and the log of coherent_contact_check.py: pa
+  caught one way to hold the acts of the real lap gets a sign that it does not have: FAIL the real lap: what it leaves in each of the five cases, for all 16 choices of the signs: page or data has
+  caught a bead of the real lap stands at another place: FAIL the real lap: each meaning stands in the middle of its parents, and the parents at the corners of a regul
+  caught a square of the cube of contacts costs nothing: FAIL no shared mark: squares of the cube for 1 to 4 contacts, each once, each at -1: page or data has {1: (0, 
+  caught fewer crossings are claimed than are possible: FAIL no shared mark: fewest crossings. The bars of the page reach them, and the spectrum allows no fewer: page
+  caught a CAD file is older than the geometry: FAIL the CAD files were made from the present geometry
+  caught a condition is dropped from an exhibit: FAIL every exhibit names its conditions, what is free in it, and says that the recomputation raises no role
+  caught a record card forgets a place: FAIL records: cards whose places differ from what the reviewed texts cite: page or data has ['R44-21'], source
+  caught a trial that does not fit is shown as one that does: FAIL join: the trials, the analogies and the general facts are those of tools/join_notes.json: 40, 17, 4
+  caught a trial stands at other obligations without a reason: FAIL join: the trials, the analogies and the general facts are those of tools/join_notes.json: 40, 17, 4
+  caught the lower bound of an open problem is given too high: FAIL open problems: the bounds are those of the note: {'upper': {'low': 0.2661, 'high': 0.2701, 'from': 0.262,
+  caught a claim without support says nothing about it: FAIL every claim without support in the graph, and no other, names what it assumes in the words of its label, 
+  caught a dark colour puts what is not shown in front: FAIL colours: in light mode and in dark mode a mark that stands out more has more shown: {'light': {'derived':
+  caught a small world is left out: FAIL ledger: the numbers that this atlas counted again: page or data has {'only': [5, 202], 'fixed': [63, 202,
+  caught a thing of a small world is put at another place: FAIL worlds: the places of the things have the comparisons of the table, and only what is other to nothing is 
+  caught a world whose shares swing is said to even out: FAIL worlds: what the shares do, from the exact numbers of rounds nine and thirteen: page or data has [0], sou
+  caught a world is said to even out if all pairs act in every round, and it swings: FAIL worlds: what they do if all pairs act in every round, from the same rounds: page or data has [2], source 
+  caught a world is missing on the poster: FAIL worlds.svg: every world once, in the order of its number, with its things and pairs: page or data has [['
+  caught a choice of signs takes the minus from a face with four sides: FAIL cover: for each choice of the signs of the lifts, the faces that cost -1: page or data has [[0, 1, 2, 3, 
+  caught one crossing fewer is said to be possible: FAIL cover: the fewest crossings for each choice, by a search: page or data has [6, 6, 6, 6, 6, 6, 6, 7], sour
+  caught two contacts without a common mark are said to lose the half twist: FAIL half twist: the sign of a lap for all four choices of the signs of the two lifts: page or data has [[[-1,
+  caught a result that was computed for a list of cases is shown as proved for all: FAIL ledger.svg: a cut through the ball of each result that was computed for a list of cases, on its tower and
+  caught the picture of the verdict hides that the record names no support: FAIL the CAD files were made from the present geometry
+  caught a name on the picture of the verdict stands at another ball: FAIL the page knows where the camera of the picture of the verdict saw each claim: page or data has {'C09-blin
+  caught a premise is taken from under a result: FAIL ledger: results whose sentences name other premises than the tower has: page or data has [['step', ['P2']
+  caught a premise is given other words than the ledger has: FAIL ledger: the premises with a sign, their words and their status, as the two tables of PREMISE-LEDGER.md ha
+  caught a premise that is withdrawn is shown as one that is only not needed: FAIL ledger: which premises are used, not needed here, or withdrawn: page or data has {'W': 'used', 'I': 'used
+  caught a cage is missing on the print sheet of the ledger: FAIL ledger.svg: cages in the towers, cages in the grid, results, stones, entries below, and how many results 
+  caught a sentence of the deep pass is changed in the join: FAIL join: the trials, the analogies and the general facts are those of tools/join_notes.json: 40, 17, 4
+  caught the face of a twin world tells something else: FAIL the CAD files were made from the present geometry
+  caught an addition is shown as derived: FAIL every addition is supplied or a price, never forced, and says what is known about a smaller one: 12 addit
+  caught a pile is taller than its share: FAIL the CAD files were made from the present geometry
+  caught the audit is misquoted: FAIL what the audit says about sharpness is quoted word for word
+  caught a run ends at other shares: FAIL rounds: every run follows the round law, and the page holds the computed shares: 65 runs
+  caught a rule looks better than it is: FAIL 34 of the 36 heights agree with the log of the framework lane; the two that differ are the two that the p
+  caught a walk takes acts that are not free: FAIL level by level: every walk uses only the free acts of its level, and every level is completed: [('knot', 
+  caught an order is shown with a stronger role: FAIL the role of each order is the role of its claim, and a simulation has none: page or data has {'rounds': '
+  caught a lane's past is cut short: FAIL the past of every pinned commit: the set, the count for each lane, the highest rank and how direct it is:
+  caught a reading is dropped from the table: FAIL ranks shown are the ranks of the tables: highest 154
+  caught an agreement is shown as independent: FAIL no agreement is shown as more independent than its most dependent comparison: {'had': 31, 'none': 1, 'sam
+  caught one comparison hides that a lane had the other: FAIL every comparison of an agreement says what the sets say, and its chain leads to the other side: [('D-leas
+  caught a named file counts although nobody read the place: FAIL each place where a lane names a file, but no commit, was read by hand: 44 places, and 7 left out with a r
+  caught a badge says more than the verdict of the audit: FAIL the badge of each question is what the verdict says about its check: page or data has {'O1': 'full', 'O2'
+  caught the verdict is turned round: FAIL the verdict is the line of AUDIT.md that it names, word for word: deep-pass-20261222/joint-audit-20270101
+  caught a label says the opposite of its claim: FAIL no short label, full claim or role has changed since the three were last read together: R5-any
+  caught a primitive is misquoted: FAIL F1 and F2 are quoted word for word, each from the line that it names: F1:3, F2:7, F2:8, F2:9
+  caught another picture stands on the home page: FAIL stills: each file is the one that the render script wrote: shares-light.webp
+  caught a proof is taken out of RESULTS.md: FAIL the page holds RESULTS.md as it stands
+  caught a work is cited that nobody looked up: FAIL the page holds RESULTS.md as it stands
+  caught a Lean file is changed after the log was written: FAIL Lean: the log was written for the present files: 20 files
+  caught a Lean proof has a gap: FAIL Lean: the log was written for the present files: 20 files
+  caught a simulated run is changed: FAIL by lot: every run has all its things counted at each mark, and the page holds the counts of the file
+  caught a home path slips in: FAIL no e-mail address, home path, scratch path, machine name or key in any text file: home path in index.html
+  caught a proof is taken out of GAUSSIAN.md: FAIL the page holds GAUSSIAN.md as it stands
+  caught the second paper hides that no human expert has read it: FAIL the page holds GAUSSIAN.md as it stands
+  caught the second paper hides what is open: FAIL the page holds GAUSSIAN.md as it stands
+  caught a state of Figure 1 gets other weights: FAIL Figure 1: the three states come out the same again in exact fractions: the first has the value 0, and the
+  caught a coefficient of the upper bound turns negative: FAIL Theorem 5: both sides of the identity are the same polynomial, and the expansion for the upper bound has 
+  caught Lean is said to cover a theorem that it does not: FAIL the note names what is not in Lean
+  caught a bar of Figure 4 gets another value: FAIL Figure 4: one bar for each number of parties from 2 to 12, as high as its value, and two parties have non
+  caught a claim whose proof is a sketch is shown as proved: FAIL the page holds the verdicts of the notes as they stand
+  caught a known result is shown as new: FAIL the page holds the verdicts of the notes as they stand
+  caught the words behind a verdict are altered: FAIL every verdict quotes its source word for word, from the line that it names: ['This is new in every respec
+  caught two quotes of the landscape change places: FAIL islands: the height of a column is the likeness to the most alike of all other quotes, counted again by o
+  caught the ground between two groups is raised: FAIL islands: at each of 89 levels the land falls into the same groups as the quotes: [15, 16, 17, 18, 19, 20,
+  caught one lane is said to have had another one that it never read: FAIL islands: who had whom agrees with the order of reading, and no two commits stand without common earlier t
+  caught one word in an old passage is changed: FAIL corrections: every edition of every document is exactly what crosses its layer, and the newest one in the
+  caught a passage seems to live one edition longer: FAIL corrections: every edition of every document is exactly what crosses its layer, and the newest one in the
+  caught a serious finding is shown as a small one: FAIL corrections: findings by audit and grade: page or data has {('A', 'low'): 7, ('A', 'high'): 6, ('A', 'med
+  caught a finding that no text names is shown as named: FAIL corrections: a finding counts as named exactly if a passage holds its number: 551 of 1380
+  caught the share of a place in the insulator is changed: FAIL insulator: squares whose numbers do not fit together: shares, thirds, the Chern number, the edge: page or
+  caught a place of the insulator is given to another party: FAIL insulator: the party of each place, for both cuts: 784 places, star [252, 280, 252], T [392, 196, 196]
+  caught the least value of the search is made smaller: FAIL insulator: the least value at one meeting point comes out the same by the formula of Theorem 13 (b): 0.08
+  caught the insulator obeys the bound that was expected: FAIL insulator: up to m = 2 the curve stays above the bound that is proved, and it falls below one eighth of l
+  caught a state in the chart of prices pays less than it must: FAIL the chart of prices: every state of three single modes in steps of 1/48, up to the order of its probabili
+  caught both backs of a pair of twin boxes say the same: FAIL the CAD files were made from the present geometry
+  caught a probability in a Bell table is changed: FAIL the 24 states, the special points of the tetrahedron and the Bell tables come out the same again, in exac
+  caught a claim vanishes from the print plate: FAIL claims.svg: claims drawn: page or data has 92, source has 93
+PASS self-test: 101 planted faults, 101 caught
+
+real	0m58.751s
+user	3m1.990s
+sys	0m19.375s

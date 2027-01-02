@@ -1,0 +1,504 @@
+Obelisk visual atlas: checks. Agent-written log of tools/check.py.
+Built from deep pass v123, commit 7ce8128ed9075e90a5eb84f982f62a480a0a9fab. Run at 2027-01-02 16:17 UTC (when the check ran; not part of the theory).
+
+1. Data modules against their sources
+  pass the source files still have the checksums the atlas was built from: 12 files
+  pass claims in claims.js and nodes in dag.json: 93
+  pass relations in claims.js and edges in dag.json: 89
+  pass every field of every dag.json node is kept word for word
+  pass every dag.json edge is kept: source, target, kind, in order
+  pass claims per obligation and role: {'O1 countermodel': 7, 'O1 derived': 1, 'O1 price': 1, 'O1 supplied': 8, 'O2 countermodel': 9, 'O2 derived': 1, 'O2 price': 2, 'O2 supplied': 3, 'O3 control': 1, 'O3 countermodel': 10, 'O3 derived': 14, 'O3 price': 3, 'O3 supplied': 10, 'O4 countermodel': 4, 'O4 derived': 2, 'O4 open': 2, 'O4 price': 4, 'O4 supplied': 3, 'all countermodel': 4, 'all open': 1, 'all price': 3}
+  pass relations per kind: {'agrees': 33, 'analogy': 3, 'refines': 20, 'restricts': 4, 'rests': 29}
+  pass releases kept word for word: 15
+  pass every lane reply kept word for word: 115 in 8 groups
+  pass records per reader: {'M': 110, 'R1': 120, 'R2': 90, 'R3': 91, 'R4': 209, 'R5': 177, 'R6': 147, 'R7': 66, 'R8': 95, 'R9': 98, 'R10': 87, 'R11': 108, 'R12': 43, 'R13': 45, 'R14': 37, 'R15': 33, 'R16': 70, 'R17': 47, 'R18': 52, 'R19': 41, 'R20': 56, 'R21': 48, 'R22': 41, 'R23': 81, 'R24': 55, 'R25': 54, 'R26': 100, 'R27': 40, 'R28': 41, 'R29': 50, 'R30': 50, 'R31': 46, 'R32': 40, 'R33': 31, 'R34': 28, 'R35': 34, 'R36': 42, 'R37': 39, 'R38': 26, 'R39': 37, 'R40': 35, 'R41': 36, 'R42': 34, 'R43': 42, 'R44': 37, 'R45': 33, 'R46': 40, 'R47': 34, 'R48': 35, 'R49': 31, 'R50': 49, 'R51': 39, 'R52': 40, 'R53': 79, 'R54': 39, 'R55': 72, 'R56': 50, 'R57': 61, 'R58': 58, 'R59': 45, 'R60': 58, 'R61': 107, 'R62': 79, 'R63': 40, 'R64': 42, 'R65': 60, 'R66': 50, 'R67': 49, 'R68': 58, 'R69': 77, 'R70': 59, 'R71': 37, 'R72': 121, 'R73': 63}
+  pass every record is kept word for word (quote, source, status, premises, view): 4494 records, all ids different
+  pass the records a claim cites are the same text as in the reader files: 377 cited records
+  pass every record id named by a claim, a release, a reply or AUDIT.md is found: none missing
+  pass pinned branches per round: {'backfill': 23, 'evening': 16, 'night': 19, 'dawn': 20, 'morning': 14, 'midday': 12, 'afternoon': 13, 'evening1': 22, 'late1': 19, 'night1': 25, 'jan2': 25}
+  pass readers in rounds: ['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8', 'R9', 'R10', 'R11', 'R12', 'R13', 'R14', 'R15', 'R16', 'R17', 'R18', 'R19', 'R20', 'R21', 'R22', 'R23', 'R24', 'R25', 'R26', 'R27', 'R28', 'R29', 'R30', 'R31', 'R32', 'R33', 'R34', 'R35', 'R36', 'R37', 'R38', 'R39', 'R40', 'R41', 'R42', 'R43', 'R44', 'R45', 'R46', 'R47', 'R48', 'R49', 'R50', 'R51', 'R52', 'R53', 'R54', 'R55', 'R56', 'R57', 'R58', 'R59', 'R60', 'R61', 'R62', 'R63', 'R64', 'R65', 'R66', 'R67', 'R68', 'R69', 'R70', 'R71', 'R72', 'R73']
+  pass records of each round and the number its own section of BACKFILL-20261231.md states: {('R10', 'R13'): 283, ('R20', 'R26'): 435, ('R27', 'R31'): 227, ('R32', 'R35'): 133, ('R36', 'R39'): 144, ('R40', 'R45'): 217, ('R46', 'R51'): 228, ('R52', 'R61'): 609, ('R62', 'R62'): 79, ('R63', 'R71', 'R73'): 535, ('R72', 'R72'): 121}
+  pass every reader of a round that has a section is in one of these numbers: the section of R14 to R19 states no number
+  pass at least six rounds state their number of records: 11
+  pass every row of the literature comparison (AUDIT.md section 8) is kept word for word: 10 rows
+
+1b. Edit history: old text is kept beside the new
+  pass editions of dag.json shown and commits that wrote it: ['5ae7eb8a078fb260161eb87eec54e998066a280e', '4590720a042550ca92b8d0c681773f83b27c9363', '8ce5c630152191c2853791adb9983afb7e2295f6', '89351b53cc048332db6efd90c9013683c604e6ba', 'ab6506d9183cf8c514e4c0546bcda9767ae18253', '1522167eb3f826caa103eabae82a0d0a9a5b99ea', '4feba4350270f1c7d0e210a1f2ef5352ff31e7c2', 'f08494e921b27fbfdc6f61c9ce4d447b696a0d2e', '6f47143a19ae29c1f74690306cce0bbbc0b07978', '63f9c0972cc804374ee9bcf7693baddc9cdf9379', 'd9a948c250ed86734a4d6fea64d254f41573d450', '8ab481bad190442dde86dab7b41b52fd03a6e39f', 'a379a88362af749f27504863ac757160bf33048b', '11c2c0fbe16b87607d59e6f5d243e3225afd608f']
+  pass every change to a claim is shown with its exact old and new text: 87 changes to 45 claims
+  pass every relation that was redrawn or removed is shown: 17 redrawn, 9 removed
+  pass claims with a revision triangle: 45
+
+2. Evidence roles are never raised
+  pass every claim without support in the graph, and no other, names what it assumes in the words of its label, or says that its label names nothing: 54 claims, 39 of them name something
+  pass every claim has a reviewed short label: 93 labels
+  pass no note is left over from a claim that is gone: none
+  pass a claim counts as rechecked only where dag.json names a check: {'none': 82, 'part': 8, 'full': 3}
+  pass each recheck says what was covered
+  pass a check that dag.json calls partial is shown as partial
+  pass every derived claim is labelled as standing on its premises
+
+3. The plate
+  pass screen layout: one place per claim: 93
+  pass screen layout: no two cards overlap
+  pass screen layout: every wire starts on its source and ends on its target: 89 wires
+  pass screen layout: every claim sits above what it rests on
+  pass screen layout: every claim stands in the column of its obligation: 85 claims
+  pass screen layout: a claim about all four runs across all four columns: D-indep, D-clash, L-nocomp, AF-keptrec, EV-adds, EV-clash
+  pass screen layout: higher means a higher storey, then a higher support level, and nothing else: levels [(0, 0), (0, 1), (0, 2), (0, 3), (1, 1)]
+  pass screen layout: the levels shown are the levels of the graph
+  pass screen layout: in each box, reading order is role, then round, then name
+  pass screen layout: one width of card, and one height in each row
+  pass screen layout: no wire runs through a card
+  pass screen layout: no wire ends at a beam or a bar that it only passes behind
+  pass print layout: one place per claim: 93
+  pass print layout: no two cards overlap
+  pass print layout: every wire starts on its source and ends on its target: 89 wires
+  pass print layout: every claim sits above what it rests on
+  pass print layout: every claim stands in the column of its obligation: 85 claims
+  pass print layout: a claim about all four runs across all four columns: D-indep, D-clash, L-nocomp, AF-keptrec, EV-adds, EV-clash
+  pass print layout: higher means a higher storey, then a higher support level, and nothing else: levels [(0, 0), (0, 1), (0, 2), (0, 3), (1, 1)]
+  pass print layout: the levels shown are the levels of the graph
+  pass print layout: in each box, reading order is role, then round, then name
+  pass print layout: one width of card, and one height in each row
+  pass print layout: no wire runs through a card
+  pass print layout: no wire ends at a beam or a bar that it only passes behind
+  pass claims.svg: claims drawn: 93
+  pass claims.svg: relations drawn: 89
+  pass claims.svg: the full claim of dag.json stands on every card, word for word: 91 cards and bars
+  pass claims.svg: revision triangles: 45
+  pass claims.svg names the checksum of its source
+  pass claims.pdf holds every claim as real text
+
+4. Colours
+  pass colour: no two roles share a point of the logic plane: {'derived': [1, 0], 'supplied': [-1, 0], 'countermodel': [0, 1], 'open': [0, -1], 'price': [1, 1], 'control': [0, 0]}
+  pass palette light: the style sheet holds exactly the colours of the contract: 17 colours
+  pass palette light: opposite roles have opposite colours, and price is derived plus countermodel: largest error 0.0012 in OKLab, from rounding to 8 bits
+  pass palette light: every colour that is not a role is a pure grey: surface
+  pass palette light, normal vision: worst of all 15 pairs: 15.1 (countermodel and price), floor 15
+  pass palette light, protan: worst of all 15 pairs: 13.1 (countermodel and price), floor 8
+  pass palette light, deutan: worst of all 15 pairs: 11.6 (countermodel and control), floor 8
+  pass palette light, tritan: worst of all 15 pairs: 12.4 (derived and control), floor 8
+  pass palette light: contrast of every role colour with the surface: 3.05 to 1 at worst (open)
+  pass palette light: contrast of text: 4.54 to 1 at worst (ink-3 on page)
+  pass palette dark: the style sheet holds exactly the colours of the contract: 17 colours
+  pass palette dark: opposite roles have opposite colours, and price is derived plus countermodel: largest error 0.0018 in OKLab, from rounding to 8 bits
+  pass palette dark: every colour that is not a role is a pure grey: ink
+  pass palette dark, normal vision: worst of all 15 pairs: 15.4 (open and control), floor 15
+  pass palette dark, protan: worst of all 15 pairs: 9.2 (countermodel and control), floor 8
+  pass palette dark, deutan: worst of all 15 pairs: 14.1 (open and control), floor 8
+  pass palette dark, tritan: worst of all 15 pairs: 14.1 (supplied and control), floor 8
+  pass palette dark: contrast of every role colour with the surface: 3.69 to 1 at worst (supplied)
+  pass palette dark: contrast of text: 5.43 to 1 at worst (ink-3 on surface)
+
+2b. Headlines, badges and labels
+  pass the verdict is the line of AUDIT.md that it names, word for word: deep-pass-20261222/joint-audit-20270101/AUDIT.md:20
+  pass the short verdict says what that line says
+  pass the badge of each question is what the verdict says about its check: {'O1': 'full', 'O2': 'none', 'O3': 'part', 'O4': 'none'}
+  pass F1 and F2 are quoted word for word, each from the line that it names: F1:3, F2:7, F2:8, F2:9
+  pass no short label, full claim or role has changed since the three were last read together: 93 claims
+  pass no label of a countermodel, an open question or a supply says that something is forced: the one label with "must" (L-covar) names a supplied demand
+
+4b. The encoding contract (tools/encodings.json): every colour and every mark stands for one fact
+  pass no colour in any style, script, page or plate that is not a role or a pure grey: 41027 colours read in 64 files
+  pass colour tokens in the style sheet and in the contract: ['control', 'countermodel', 'derived', 'ink', 'ink-2', 'ink-3', 'line', 'line-2', 'open', 'page', 'price', 'stage-bottom', 'stage-top', 'supplied', 'surface', 'surface-2', 'surface-3']
+  pass the key on the pages is the contract, word for word
+  pass relation kinds: five different shares of a line, from whole to none: {'rests': 4, 'refines': 3, 'restricts': 2, 'agrees': 1, 'analogy': 0}
+  pass every view that is built has its marks in the contract: home 11, results 10, papers 38, worlds 15, claims 17, ledger 18, algebra 30, lanes 15, join 15, twins 15, shares 18, islands 11, corrections 14
+  pass nothing invented: layouts unchanged when the rows of dag.json are shuffled: 20 of 20
+
+4c. The algebra exhibits
+  pass cover: literal, signed, places, and the log of coherent_contact_check.py: [384, 192, 24]
+  pass cover: four 8 x 8 integer matrices square to one and anticommute
+  pass cover: contact steps that agree with the matrices: 2304
+  pass cover: the two literal acts on a bar differ by exactly -1
+  pass cover: where the marks go and which turn negative, by conjugation with the matrices: 128
+  pass cover: once round each of the 14 faces is -1, and the faces close up (24 - 36 + 14 = 2)
+  pass cover: for each choice of the signs of the lifts, the faces that cost -1: [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], [4, 5, 6, 7, 8, 9], [4, 5, 6, 7, 8, 9, 10, 11, 12, 13], [4, 5, 6, 7, 8, 9, 10, 11, 12, 13], [4, 5, 6, 7, 8, 9], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]]
+  pass cover: the eight choices, each once: [(-1, -1, -1), (-1, -1, 1), (-1, 1, -1), (-1, 1, 1), (1, -1, -1), (1, -1, 1), (1, 1, -1), (1, 1, 1)]
+  pass cover: no choice of signs takes the minus from a face with four sides, and some choice takes it from all eight with six sides: [14, 10, 6, 10, 10, 6, 10, 14]
+  pass cover: the fewest crossings for each choice, by a search: [7, 6, 6, 6, 6, 6, 6, 7]
+  pass cover: the way to hold the bars that has so few crossings: [7, 6, 6, 6, 6, 6, 6, 7]
+  pass cover: eight shells of 48: [48, 48, 48, 48, 48, 48, 48, 48]
+  pass meetings: one swap costs a pure sign only for: [0, 15]
+  pass meetings: central inside the four parents, and the log: [0, 6, 9, 15]
+  pass meetings: central but not a number, and the log: [6, 9]
+  pass meetings: a hidden sign exactly at rank one (R23-51): nine cases
+  pass meetings: four first hide a sign at four contacts and four at six, as R24-46 says
+  pass turns: rules, with one quarter turn, with three, and the log of record_group_check.py: [8, 6, 2]
+  pass half twist: contacts of one lap, and its sign, by the matrices: [[6, -1], [6, 1], [4, -1]]
+  pass half twist: the sign of a lap for all four choices of the signs of the two lifts: [[[-1, 1], [1, -1]], [[1, -1], [-1, 1]], [[-1, -1], [-1, -1]]]
+  pass half twist: a sign of a lift makes each of the first two strips the other one, and never changes the third: two contacts on three marks, and two on four
+  pass sign charts: all, those that hide a sign, those that do not, and the log of coherent_contact_check.py: [15625, 15472, 153]
+  pass sign charts: both totals of the source, and the log: [4132273, 2066545]
+  pass sign charts: 15,625 places, 15,625 different charts, and one step along an axis is one change
+  pass sign charts: places where the rule of the source gives another answer than the groups: 0
+  pass sign charts: what is left after each step: [15625, 5625, 2025, 729, 153]
+  pass sign charts: 153 is 1 + 24 + 96 + 32: [1, 24, 96, 32]
+  pass sign charts: 1 + 4 n(n-1)/2 + 32 n(n-1)(n-2)/6 for 2 to 7 marks, as found by search
+  pass sign charts: the table by kinds adds up: [64, 15625, 153]
+  pass sign charts: one whole group of each size again with matrices, and whether it holds -1: 7
+  pass the real lap: fifteen meanings, each the sum of its parents, and who is other to whom: {3: ([3], [4, 7, 32, 35, 68, 71, 96, 99]), 35: ([35], [3, 4, 32, 39, 67, 68, 96, 103]), 32: ([3, 35], [3, 7, 35, 39, 67, 71, 99, 103]), 4: ([4], [3, 7, 35, 39, 64, 68, 96, 100]), 7: ([3, 4], [3, 4, 32, 39, 64, 71, 99, 100]), 39: ([4, 35], [4, 7, 32, 35, 64, 67, 100, 103]), 36: ([3, 4, 35], [64, 67, 68, 71, 96, 99, 100, 103]), 68: ([68], [3, 4, 35, 36, 64, 71, 96, 103]), 71: ([3, 68], [3, 7, 32, 36, 64, 68, 99, 103]), 103: ([35, 68], [32, 35, 36, 39, 64, 67, 68, 71]), 100: ([3, 35, 68], [4, 7, 36, 39, 64, 67, 96, 99]), 64: ([4, 68], [4, 7, 36, 39, 68, 71, 100, 103]), 67: ([3, 4, 68], [32, 35, 36, 39, 96, 99, 100, 103]), 99: ([4, 35, 68], [3, 7, 32, 36, 67, 71, 96, 100]), 96: ([3, 4, 35, 68], [3, 4, 35, 36, 67, 68, 99, 100])}
+  pass the real lap: the table of the roster gives the same comparisons
+  pass the real lap: 32, 64, 32, 64 lead 7 to 39, 103, 71 and home; the four add up to zero; neighbours are other, opposite ones silent
+  pass the real lap: what it leaves in each of the five cases, for all 16 choices of the signs: [[[1, 1, 1, 1], 0, -1], [[0, 0, 1, 1], 32, 0], [[1, 0, 0, 1], 96, 0], [[0, 0, 0, 0], 0, 1], [[1, 1, 1, 1], 0, -1]]
+  pass the real lap: the cases are -1, a word, a word, +1, -1: [(0, -1), (32, 0), (96, 0), (0, 1), (0, -1)]
+  pass the real lap: meanings that an act takes elsewhere when other parents hold it: 0
+  pass the real lap: kept as words, with equal and with opposite squares: [{0: 1}, {0: -1}]
+  pass the real lap: each meaning stands in the middle of its parents, and the parents at the corners of a regular tetrahedron
+  pass the real lap: three beads on a straight line add up to zero: 25 lines drawn straight, of 35
+  pass the real lap: the act is the mirror image in space, for all fifteen and both acts
+  pass the real lap is a flat square and the free chart a regular tetrahedron
+  pass the real lap: the words of record R36-29 on the page and on the plate are in the record
+  pass the real lap: the five ways to hold the acts, as the source has them, line by line: ['| 3,35 | 4,68 | 1111 | Unique positive-closure star |', '| 3,35 | 39,103 | 0011 | Independent mixed, using the actual next endpoints if committed |', '| 7,39 | 39,103 | 1001 | Shared grade, four-independent test inapplicable |', '| 3,35 | 36,100 | 0000 | True silence, requires going beyond positive closure |', '| 67,99 | 36,100 | 1111 | Competing star after changing the supplied witness |']
+  pass the real lap: the table of the roster stands in the file that record R23-12 names
+  pass no shared mark: two such contacts square to one and anticommute, as integer matrices
+  pass no shared mark: squares of the cube for 1 to 4 contacts, each once, each at -1: {1: (0, 0, True), 2: (1, 1, True), 3: (6, 6, True), 4: (24, 24, True)}
+  pass no shared mark: fewest crossings. The bars of the page reach them, and the spectrum allows no fewer: [(0, 0, 0, 0), (1, 1, 1, 1), (3, 3, 3, 3), (8, 8, 8, 8)]
+  pass no shared mark: 24 and 60 for five and six contacts, from the squares: [0, 1, 3, 8, 24, 60]
+  pass no shared mark: signed and literal acts, and the least size of matrices: [[[4, 2], [8, 4], [16, 8], [32, 16], [64, 32], [128, 64]], [1, 2, 2, 4, 4, 8]]
+  pass no shared mark: the log of the deep pass has the same law
+  pass ring: the start condition holds on all 680 starts and no even ring has opposite orders (R35-31): {'starts': 680, 'fit': 336, 'failures': 0, 'even_rings_with_opposite_orders': 0}
+  pass every claim and record that an exhibit cites exists
+  pass claims: the solid objects that the panel of a claim leads to, and what the exhibits say they show, stand on and are limited by: [('D-charge', 'turns', 'limited'), ('D-fixture', 'cross', 'limited'), ('D-fixture', 'lap', 'shows'), ('D-oddring', 'ring', 'shows'), ('D-rank1', 'cross', 'shows'), ('H-disc', 'cross', 'shows'), ('L-batteryK', 'cover', 'limited'), ('L-batteryK', 'lap', 'limited'), ('P1-blind', 'cover', 'shows'), ('P1-cover', 'band', 'shows'), ('P1-cover', 'cover', 'shows'), ('P1-read', 'cover', 'shows'), ('P2-dim', 'apart', 'shows'), ('P2-graded', 'apart', 'shows'), ('P2-kernel', 'band', 'shows'), ('P2-kernel', 'charts', 'shows'), ('S-acc', 'apart', 'stands'), ('S-acc', 'band', 'stands'), ('S-acc', 'charts', 'stands'), ('S-acc', 'cover', 'stands'), ('S-amb', 'cross', 'stands'), ('S-lift', 'apart', 'stands'), ('S-lift', 'band', 'stands'), ('S-lift', 'charts', 'stands'), ('S-lift', 'cover', 'stands'), ('S-lift', 'lap', 'stands'), ('S-ref', 'apart', 'stands'), ('S-ref', 'cover', 'stands'), ('S-ref', 'lap', 'stands'), ('S-ref', 'ring', 'limited'), ('silent', 'cross', 'shows')]
+  pass every exhibit names its conditions, what is free in it, and says that the recomputation raises no role
+  pass materials: pure greys, and the one colour of a supplied premise
+
+4d. CAD files and pictures of the exhibits
+  pass the CAD files were made from the present geometry
+  pass cover: parts in the geometry, in the GLB and in the STEP assembly: 202
+  pass cover: the USDZ file was made from this GLB, and has its parts and triangles: 202 parts, 48824 triangles, 46 kB
+  pass cover: exact solids valid, mesh closed, in the expected number of pieces: 15 pieces, 43136 triangles, volume within 4.6% of exact
+  pass cross: parts in the geometry, in the GLB and in the STEP assembly: 246
+  pass cross: the USDZ file was made from this GLB, and has its parts and triangles: 246 parts, 66624 triangles, 43 kB
+  pass cross: exact solids valid, mesh closed, in the expected number of pieces: 35 pieces, 57052 triangles, volume within 6.5% of exact
+  pass turns: parts in the geometry, in the GLB and in the STEP assembly: 156
+  pass turns: the USDZ file was made from this GLB, and has its parts and triangles: 156 parts, 74448 triangles, 56 kB
+  pass turns: exact solids valid, mesh closed, in the expected number of pieces: 8 pieces, 68160 triangles, volume within 6.5% of exact
+  pass band: parts in the geometry, in the GLB and in the STEP assembly: 126
+  pass band: the USDZ file was made from this GLB, and has its parts and triangles: 126 parts, 31260 triangles, 105 kB
+  pass band: exact solids valid, mesh closed, in the expected number of pieces: 6 pieces, 21984 triangles, volume within 2.4% of exact
+  pass ring: parts in the geometry, in the GLB and in the STEP assembly: 53
+  pass ring: the USDZ file was made from this GLB, and has its parts and triangles: 53 parts, 8880 triangles, 26 kB
+  pass ring: exact solids valid, mesh closed, in the expected number of pieces: 1 pieces, 5028 triangles, volume within 2.5% of exact
+  pass charts: parts in the geometry, in the GLB and in the STEP assembly: 218
+  pass charts: the USDZ file was made from this GLB, and has its parts and triangles: 218 parts, 23688 triangles, 36 kB
+  pass charts: exact solids valid, mesh closed, in the expected number of pieces: 157 pieces, 18048 triangles, volume within 4.5% of exact
+  pass lap: parts in the geometry, in the GLB and in the STEP assembly: 113
+  pass lap: the USDZ file was made from this GLB, and has its parts and triangles: 113 parts, 24868 triangles, 71 kB
+  pass lap: exact solids valid, mesh closed, in the expected number of pieces: 7 pieces, 17816 triangles, volume within 6.5% of exact
+  pass apart: parts in the geometry, in the GLB and in the STEP assembly: 124
+  pass apart: the USDZ file was made from this GLB, and has its parts and triangles: 124 parts, 26768 triangles, 50 kB
+  pass apart: exact solids valid, mesh closed, in the expected number of pieces: 25 pieces, 19712 triangles, volume within 3.3% of exact
+  pass families: parts in the geometry, in the GLB and in the STEP assembly: 203
+  pass families: the USDZ file was made from this GLB, and has its parts and triangles: 203 parts, 94872 triangles, 36 kB
+  pass families: exact solids valid, mesh closed, in the expected number of pieces: 5 pieces, 105078 triangles, volume within 4.2% of exact
+  pass verdict: parts in the geometry, in the GLB and in the STEP assembly: 332
+  pass verdict: the USDZ file was made from this GLB, and has its parts and triangles: 332 parts, 83944 triangles, 152 kB
+  pass verdict: exact solids valid, mesh closed, in the expected number of pieces: 21 pieces, 63162 triangles, volume within 6.2% of exact
+  pass insulator: parts in the geometry, in the GLB and in the STEP assembly: 142
+  pass insulator: the USDZ file was made from this GLB, and has its parts and triangles: 142 parts, 13560 triangles, 101 kB
+  pass insulator: exact solids valid, mesh closed, in the expected number of pieces: 1 pieces, 13780 triangles, volume within 4.5% of exact
+  pass twin-o1: parts in the geometry, in the GLB and in the STEP assembly: 149
+  pass twin-o1: the USDZ file was made from this GLB, and has its parts and triangles: 149 parts, 58291 triangles, 560 kB
+  pass twin-o1: exact solids valid, mesh closed, in the expected number of pieces: 7 pieces, 63018 triangles, volume within 4.9% of exact
+  pass twin-o2: parts in the geometry, in the GLB and in the STEP assembly: 270
+  pass twin-o2: the USDZ file was made from this GLB, and has its parts and triangles: 270 parts, 97130 triangles, 644 kB
+  pass twin-o2: exact solids valid, mesh closed, in the expected number of pieces: 10 pieces, 94714 triangles, volume within 4.9% of exact
+  pass twin-o3: parts in the geometry, in the GLB and in the STEP assembly: 128
+  pass twin-o3: the USDZ file was made from this GLB, and has its parts and triangles: 128 parts, 54942 triangles, 486 kB
+  pass twin-o3: exact solids valid, mesh closed, in the expected number of pieces: 6 pieces, 57480 triangles, volume within 4.9% of exact
+  pass twin-o4: parts in the geometry, in the GLB and in the STEP assembly: 176
+  pass twin-o4: the USDZ file was made from this GLB, and has its parts and triangles: 176 parts, 50998 triangles, 849 kB
+  pass twin-o4: exact solids valid, mesh closed, in the expected number of pieces: 22 pieces, 53346 triangles, volume within 6.5% of exact
+  pass twin boxes as solid objects: both fronts are the same, word for word, with the words of the page, and the backs name the fact that differs: 67 lines on four fronts
+  pass twin boxes as solid objects: the words stand in the columns of the page: 4
+  pass the path-traced pictures show the present geometry
+  pass the page knows where the camera of the picture of the verdict saw each claim: {'C09-blind': [0.6624, 0.5181], 'O1': [0.1688, 0.3776], 'O1-happen': [0.1194, 0.5181], 'O2': [0.3896, 0.3776], 'O3': [0.6104, 0.3776], 'O4': [0.8312, 0.3776], 'P1-blind': [0.5558, 0.5181], 'P1-cover': [0.5556, 0.687], 'Q-join': [0.5, 0.1371], 'R1-adv': [0.226, 0.5181], 'R1-tenth': [0.2269, 0.687], 'R11-id': [0.4619, 0.5181], 'R2-repl': [0.3198, 0.5181], 'R4-subst': [0.3909, 0.5181], 'R5-any': [0.774, 0.5181], 'R6-hist': [0.8806, 0.5181], 'S-acc': [0.5856, 0.8886], 'S-lift': [0.5252, 0.8886]}
+  pass algebra.svg: the flat map of the charts in which every two contacts share a mark, all and white: [729, 153]
+  pass algebra.svg: the five ways to hold the two acts of the real lap, and the fifteen operators: [[15, 12, 9, 0, 15], 15]
+  pass algebra-2.svg: the squares between an order and its reverse: 3
+  pass algebra.svg and algebra-2.svg: parts drawn of each object: {'cover': 202, 'cross': 246, 'turns': 156, 'band': 126, 'ring': 53, 'charts': 218, 'lap': 113, 'apart': 124}
+
+4f. The twin worlds
+  pass each pair: the faces computed from the two worlds are equal, and they are the face on the page: 4 pairs
+  pass O4: the face is counted. In four worlds that break a rule on purpose the face says so: a pair acts twice; a silent pair acts; two acts for one meaning change places; an old pair is left out
+  pass each pair: the fact holds in the first world and not in the second
+  pass O1: each act of the record joins two that are there and are other, once, the less deep first
+  pass O1: pairs that stand ready when the record ends: Ready to act next: 4 pairs
+  pass O1: acts after the record in the two worlds: [4, 0]
+  pass O2: of all programs that give the asked readings, some keep the bearers and some exchange them, and the parity of the turns decides (R45-03): 30 programs: 18 exchange, 12 do not
+  pass O2: each row follows from the one before: p, q becomes p + q, p: [['a', 'b'], ['c', 'a'], ['b', 'c'], ['a', 'b']]
+  pass O3: by matrices, the two acts are opposite and move every mark alike, as on the face
+  pass O4: every act of both schedules is allowed, uses a new pair, and serves the oldest waiting pair with that output: 184,220 acts played back
+  pass O4: the shares lie within one hundredth of a tenth in the first world, and one meaning has more than four tenths in the second: largest 0.101 and 0.410
+  pass O4: the numbers written in the boxes are the shares: 0% 25% 50% now 41%, in the limit 50%
+  pass O4: both drawn worlds break the rule "less deep partners first" in most of their acts, as the text says: 76,863 of 92,110, 81,913 of 92,110
+  pass each pair names what is added first and what its face leaves out
+  pass O4: the height of each pile is its share, on one scale
+  pass every addition is supplied or a price, never forced, and says what is known about a smaller one: 12 additions
+  pass every claim and every record that a pair cites exists
+  pass every pair shows a countermodel of its own obligation from the claim graph
+  pass what the audit says about sharpness is quoted word for word
+  pass the texts on the page are the reviewed texts
+  pass twins.svg: worlds drawn, and the parts of each: {'O1-0': '39', 'O1-1': '24', 'O2-0': '14', 'O2-1': '170', 'O3-0': '24', 'O3-1': '24', 'O4-0': '55', 'O4-1': '55'}
+
+4g. The shares
+  pass the start with five things: things after rounds 0 to 4, built one by one: ['5', '13', '85', '3653', '6982501']
+  pass the numbers in the text are those numbers: ['13', '85', '3,653', '6,982,501']
+  pass the four shares after three rounds, counted on the things themselves: {1: 952, 2: 873, 0: 680, 3: 1148}
+  pass rounds: every run follows the round law, and the page holds the computed shares: 65 runs
+  pass rounds: after twelve rounds most starts are within one hundredth of even, and each start is closer than it was at first: median 0.0049, last 0.20
+  pass with three meanings the shares go back and forth between two points: [0.4514, 0.233, 0.4514]
+  pass one at a time: at every stage a pair waits for each request, and all fifteen runs end within half a percent of their targets: 15 targets
+  pass level by level: every walk uses only the free acts of its level, and every level is completed: 4 sets, 990 states
+  pass the last walk through everything comes close to every point of its grid: 220 points, farthest 0.0222 in any one share
+  pass each level comes closer to the corners than the level before: ['0.16', '0.008', '8e-06', '8e-12']
+  pass no closer walk of the same kind fits in the free acts: levels 7 and 10, one step finer
+  pass digits of the last number of things, as the text says: 421
+  pass the largest group that a rule cannot tell apart, from explicit shapes, rounds 1 to 4: 67 groups
+  pass 34 of the 36 heights agree with the log of the framework lane; the two that differ are the two that the page names: {(3, 5): (0.2568, 0.2168), (4, 6): (0.0944, 0.0617)}
+  pass the page says so
+  pass the heights for a look-back of zero to three steps, from classes of equal views, rounds 1 to 5: with the corrected 0.2568
+  pass the lower bounds for rounds 7 and 8: acts whose makers, for as many steps, are all as deep as they can be: 10 bars
+  pass ranked otherwise: each state lies between two complete rounds, and the least share is below half of even in every round that is drawn: 9 rounds
+  pass the log itself, looked up again in git: [[0.6154, 0.8471, 0.9767, 0.9995, 1.0, 1.0], [0.6154, 0.6588, 0.6658, 0.9514, 0.9989, 1.0], [0.6154, 0.6588, 0.3854, 0.4294, 0.9048, 0.9979], [0.6154, 0.6588, 0.3854, 0.2722, 0.2168, 0.8186], [0.6154, 0.6588, 0.3854, 0.2722, 0.0802, 0.0617], [0.6154, 0.6588, 0.3854, 0.2722, 0.0802, 0.0125]]
+  pass by a rule: no thing is lost, and the last row ends with all things of six rounds: 2280 states
+  pass by lot: each run has 30,000 acts, and every pair is counted once: drawn or waiting: three simulated runs
+  pass by lot: twelve of the 1,000 seeds, chosen by the commit of the deep pass, run again with the same counts: [794, 311, 938, 282, 135, 920, 572, 321, 166, 417, 842, 482]
+  pass by lot: every run has all its things counted at each mark, and the page holds the counts of the file
+  pass by lot: a run is drawn without a role, for a simulation proves nothing
+  pass the role of each order is the role of its claim, and a simulation has none: {'rounds': 'derived', 'single': 'countermodel', 'levels': 'countermodel', 'rule': 'price', 'lot': 'simulated'}
+  pass an order without a place in the claim graph takes the role of its record
+  pass each order says what decides it, on which terms, and with which records: 5 orders
+  pass no order is called forced, and each page text says that the order is supplied
+  pass the texts on the page are the reviewed texts
+  pass the links from the claim graph go to the order that shows the claim: {'S-proc': 'rounds', 'R5-conv': 'rounds', 'R5-any': 'single', 'MD-memory': 'rule'}
+  pass the four corners are equally far apart, so no answer is favoured by the drawing
+  pass shares.svg: orders and sets drawn, and the runs of each: {'rounds': '64', 'single': '15', 'levels': '10', 'rule': '2', 'lot': '3', 'levels/knot': '10', 'levels/edges': '10', 'levels/point': '10'}
+  pass shares.svg: bars, exact and at least: [36, 10]
+
+4d2. The join: which supplies were tried together
+  pass join: the trials, the analogies and the general facts are those of tools/join_notes.json: 40, 17, 4
+  pass join: entries whose sentence does not stand word for word in the line of the deep pass that is named, beside its record: []
+  pass join: entries whose role, obligations or lane are not those of the record: []
+  pass join: a trial stands at the obligations that its record names, or the panel says why not, in words that are in the sources: 9 of 40 stand elsewhere, each with its reason
+  pass join: records that the deep pass names in its paragraphs on the join and that the view does not hold: [True, []]
+  pass join: the fifteen ways to take some of four, the trials of each, and the records that name just these: [[['O1'], [], 196], [['O2'], ['contract', 'optima', 'refusal'], 231], [['O3'], ['interface', 'onevalue', 'orderbit', 'onelift', 'register256', 'undo', 'clean', 'singleton', 'factors', 'exposed', 'label'], 597], [['O4'], ['balances', 'repair', 'supports'], 284], [['O1', 'O2'], ['excursion', 'threecalls'], 97], [['O1', 'O3'], ['faults', 'downhill', 'meter', 'register', 'hitmiss'], 45], [['O1', 'O4'], ['oneclock'], 52], [['O2', 'O3'], ['ninesites', 'readprice', 'twobits', 'threeanswers', 'trit', 'lifts', 'guard', 'eightcalls', 'hitlog', 'everyhit'], 124], [['O2', 'O4'], ['onecompare', 'whichprep', 'editflag'], 15], [['O3', 'O4'], ['heights'], 37], [['O1', 'O2', 'O3'], ['armwitness'], 40], [['O1', 'O2', 'O4'], [], 13], [['O1', 'O3', 'O4'], [], 10], [['O2', 'O3', 'O4'], [], 1], [['O1', 'O2', 'O3', 'O4'], [], 37]]
+  pass join: in each place first what fits, then what does not, then the kept records, each by the number of the record
+  pass join: no trial of all four, and none of three with the measure
+  pass join: sixty-one records name all four, or three with the measure, as the panel says: 61
+  pass join.svg: trials in space, in the grid and by name: [40, 40, ['armwitness', 'balances', 'clean', 'contract', 'downhill', 'editflag', 'eightcalls', 'everyhit', 'excursion', 'exposed', 'factors', 'faults', 'guard', 'heights', 'hitlog', 'hitmiss', 'interface', 'label', 'lifts', 'meter', 'ninesites', 'oneclock', 'onecompare', 'onelift', 'onevalue', 'optima', 'orderbit', 'readprice', 'refusal', 'register', 'register256', 'repair', 'singleton', 'supports', 'threeanswers', 'threecalls', 'trit', 'twobits', 'undo', 'whichprep']]
+  pass join: the claims that lead to this view exist, and each leads to a trial that exists: {'Q-join': '', 'D-clash': 'armwitness', 'L-nocomp': 'lifts', 'AF-keptrec': 'editflag', 'EV-adds': 'twobits', 'EV-clash': 'optima', 'LT-pinned': 'balances', 'NT-trit': 'trit', 'R10-comp': 'supports'}
+
+4d3. The ledger: what each result costs, and who supplied it
+  pass ledger: the premises with a sign, their words and their status, as the two tables of PREMISE-LEDGER.md have them: [['W', "F2's positivity is witnessed: a comparison with outcome 1 is performed", 'A reading, not forced. .obl\'s "There Is Only State" and invariant 2 are typing rules for line values: a line needs two distinct ends, and NoIdleState is the collapse p = q. They do not say an act happens. The register\'s D6 amendment: "Neither is a consequence of static comparison alone."'], ['I', 'A performed act leaves a new item, a derivation with an old meaning, compared through its profile, and that item may act later ("enlistment")', 'A reading, not forced. F13 forces only that a new derivation is not silently rewritten; it permits "separate, explicit transformations that report themselves". Enlistment is supplied: "A roster supplied by the compiler is not a derivation of enlistment." (write-up Q360: `CROSSINGS-CONTINUITY-AND-ADMISSION.md` on the Drive, l.48)'], ['P1', 'Selection reads only the profiles of the present state', 'A premise wherever a result uses it. F22 defines the state as the histories with the same futures, so "selection reads the present state" alone restricts nothing'], ['P2', 'No priority in the bare frame', 'A premise sessions use, not Billy\'s decision. His words were conditional: "As long as it\'s grounded in obelisk framework and .obl. Like follow the math and logic". The condition was not met (audit, Dec 25), and his later "Idk, just follow the math..." is not an adoption. D7 line 39 asks any admitted selection to have "a fixed, specified tie-break", which is in tension with P2. (moved from the B table, corrected Dec 28, audit L3-24)'], ['S0', 'There is a process at all: an execution law (A1) and selection (A2) for the bare frame', 'Not register: A1 and A2 are open and belong to a formulation (F12, F18, F20). Built by sessions; readings W and I, with premises P1 and P2, constrain it. With nothing adopted, execution is Free: the register\'s D6 amendment says "Neither is a consequence of static comparison alone." (corrected Dec 28, audits L3-25, M3-24)'], ['S1', 'The process runs in rounds: each round performs every positive pair not yet performed, all at once', "Not register: traces are ordered sequences of enacted interactions (F20, F13). For `produce` a round's acts commute, so the grouping meets the Blueprint's interchange condition, and F13 allows a DAG with several orders. For rewriting turns order matters (F19). What S1 adds beyond the register is an obligation to progress and performing the whole set. (corrected Dec 28, audit L3-02)"], ['S2', 'Weights are counts of items per meaning', 'A session\'s choice (earlier "my reading of Q316"). The register gives no measure.'], ['S3', 'One trace per performed pair (not two)', "A session's choice. It changes the one-qubit swing, not the equal-weight limits. In the machine, two items per performed pair give the produced meaning on one qubit the shares 0.5000, 0.4000, 0.3538, 0.3400 over the first acts, tending to 1/3, not exactly 1/3 (corrected Dec 28, audit M2-23)."], ['S4', 'Each pair of items is performed once', "A session's choice; the register's free monoid of actions (F20) permits repetition syntactically, and no reading rules it out. (corrected Dec 28, audits L3-08, M3-24)"], ['S5', 'A finite start', 'The register lists it as an open assumption (F4 OF.2 "Finite U"; F12); no reading fixes it (corrected Dec 28, audit M3-24).'], ['S6', 'Shares follow the "newest items" map in the limit', "A session-supplied approximation: heuristic, checked against the exact process on only two 4-item starts, not proved (audit ADH-22). The weight limits, the contraction ratios and the reading law all run on it. (Dec 31: convergence from every census start whose reach hangs together and has more than 3 meanings is proved without it, `open-questions/CONVERGENCE.md` §6.) (Dec 31, night: derived in the connected regime with more than 3 meanings by Report 37, A.3, written; `EveryRound.any_beat` (Lean) covers it once the processes' relative error is shown summable, which A.3 does in writing; `BACKFILL-20261231.md` §8.) (corrected Dec 28, audit L3-26)"], ['S7', 'Items read as Pauli operators; families as Lie algebras', 'Interpretation only: the register proposes it, the Core builds it, and the .obl dictionary has signed words as a reserved word (`word`, i^p X^x Z^z) and says `braid` generates Q8 (corrected Dec 28, audit L3-15). Not adopted by Billy. As a proof tool it always exists (`lens_check.py`), so the bare-process theorems do not depend on it. Physics words (qubit, Casimir, free fermions) are names from outside mathematics, not Obelisk premises.'], ['S8', '"Order of steps = order of what each step needs"', 'A session\'s reading added to Billy\'s "no clock"; the note\'s "how to apply" turns it into a rule he did not state.'], ['S9', '"Records sit beside the comparison space"', 'A finding from a search of the sources, with a session-written "how to apply" rule. Not Billy\'s rule.'], ['S10', 'The record of a comparison composes with `other` (bilinearly)', 'Withdrawn after audit K.'], ['S11', 'Bare-process weight limits are asked from a "full start" or "every start"', "The question is a session's; the register does not say weights should be asked about."], ['S12', 'An accepted obligation to progress', 'The Blueprint (collection guidance) forces a choice only with "An accepted obligation"; it calls creating one "a design decision" (l.348). Nothing in R or in the readings supplies it (corrected Dec 28, audit M3-24). The Settlement (l.113): "Execution requires a law of enactment and a relevant progress obligation." (added Dec 28, audit L3-27)'], ['S13', 'A viable act is any positive comparison of two items', 'A session choice. In the Blueprint a viable act lies in "the successful menus" for an obligation (l.352). (added Dec 28, audit L3-27)'], ['S14', 'One act is one pairwise comparison, not a block', 'A session choice; F20 does not say what one action is. It changes the counts: a block "perform every positive pair" is fixed by every symmetry. (added Dec 28, audit L3-27)'], ['S15', "The act's form: `produce` on an unordered pair, or a directed turn", 'Open in the register; both were run. Among the 16 rules that output 0, x, y or x + y depending on the comparison, `produce` is the only nonzero rule that meets Jacobi, an added law ("Cyclic cancellation is an added law."); F18\'s laws give the turn alone. Nothing forces one form over the other (corrected Dec 28, audit M3-32). (added Dec 28, audit L3-27)'], ['S16', 'The fixed-act rule: forced when exactly one viable act is fixed by every symmetry, even among several viable acts', 'A session reading of the Blueprint, not the passage, which says "Several viable acts leave a set". Symmetries act on meanings with multiplicities (a reading of P1; corrected Dec 28, audit M3-24); using only linear symmetries gives the same counts. (added Dec 28, audit L3-01, L3-27)'], ['S17', 'Shares are counted over all runs, each run counted once, repeats allowed', "A counting convention, a session's choice. Other conventions give other shares. On one qubit (F2's minimal pair): each run once, repeats allowed, exactly 1/3; each pair once, the produced meaning's share is 1/4, 4/15, 13/45 over the first acts; without enlistment, 0, 0, 1 in the limit. On the star of 4 after 20 acts: 0.3406 counting runs, 0.3443 with a uniform choice at each state, 0.3889 counting meaning pairs. (added Dec 28, audits M3-29, M3-30)"], ['S18', 'The object is the machine: every run of `produce` on positive pairs, repeats admitted, derived items enlisted', 'A framing, not a consequence: it uses the act form (S15) and readings W and I. It also uses S2, S3 and S5. (added Dec 28, audits M3-10, M3-29, M2-23)']]
+  pass ledger: how many readings, premises of sessions, and premises without a number: [3, 20, 6]
+  pass ledger: the stones are the rows of its table on the register: [['U is the collection of available items', 'F1'], ['otherness is a symmetric yes/no table, nothing other to itself, some pair other', 'F2'], ['`other` is XOR; queries are trees of `other`', 'D2, D3'], ['four distinctions from a positive pair', 'F5'], ['meanings are the items\' rows, a space of even rank; finite rank "must be assumed" unless U is finite', 'F7'], ['comparison extended bilinearly, alternating, nondegenerate', 'F8'], ['profile is meaning, derivation is trace', 'F13'], ['the turn T_a(x) = x + B(a,x)a', 'F18'], ['the execution law (A1) and selection (A2), all of them, belong to a formulation', 'F12 ("home of A1 (execution law) and A2 (selection)"); not only history-reading ones, as an earlier session note put it'], ['the Pauli table', 'F8 and F4 OF.3 only *propose* it ("background knowledge, not yet source-checked")']]
+  pass ledger: entries whose words do not stand word for word in the line that is named: []
+  pass ledger: results whose sentences name other premises than the tower has: []
+  pass ledger: a premise that a sentence names only to set it aside is under no such result
+  pass ledger: fewest premises first, and no result twice: 0 0 0 1 2 4 4 5 5 5 7 7 8 9 9 10 10 10
+  pass ledger: which premises are used, not needed here, or withdrawn: {'W': 'used', 'I': 'used', 'P1': 'used', 'P2': 'used', 'S0': 'used', 'S1': 'used', 'S2': 'used', 'S3': 'used', 'S4': 'used', 'S5': 'used', 'S6': 'used', 'S7': 'idle', 'S8': 'idle', 'S9': 'idle', 'S10': 'withdrawn', 'S11': 'idle', 'S12': 'used', 'S13': 'used', 'S14': 'used', 'S15': 'used', 'S16': 'used', 'S17': 'used', 'S18': 'used', 'T': 'used', 'D': 'used', 'B': 'used', 'C': 'used', 'L': 'used', 'M': 'used'}
+  pass ledger: each row of the chain in STATE.md is there, as a result or as the premise that it names: 10 rows
+  pass ledger.svg: a cut through the ball of each result that was computed for a list of cases, on its tower and in its text: 10
+  pass ledger: the last line of every log of the deep pass is the one shown, and says PASS: 24 logs
+  pass ledger: each link to a small world names a world, a law and a question that exist: 7 links
+  pass ledger: the numbers that this atlas counted again: {'only': [5, 202], 'repeat': [126], 'equal': [202], 'fixed': [63, 202, 73, 66, 66]}
+  pass ledger: the numbers of worlds that these links name are right
+  pass ledger: the role of a result is countermodel for the one that says what is not forced, and derived for the others
+  pass ledger.svg: cages in the towers, cages in the grid, results, stones, entries below, and how many results each premise carries: [['all/P1', 'all/P2', 'all/S0', 'all/S1', 'all/W', 'enlist/I', 'enlist/P1', 'enlist/P2', 'enlist/W', 'equal/I', 'equal/P2', 'equal/S0', 'equal/S1', 'equal/S2', 'equal/S3', 'equal/S4', 'equal/S5', 'equal/W', 'fixed/I', 'fixed/P1', 'fixed/P2', 'fixed/S13', 'fixed/S14', 'fixed/S16', 'fixed/W', 'loop/C', 'loop/I', 'loop/P1', 'loop/P2', 'loop/S0', 'loop/S1', 'loop/S2', 'loop/S4', 'loop/S5', 'loop/W', 'machine/I', 'machine/S0', 'machine/S15', 'machine/S18', 'machine/S2', 'machine/S3', 'machine/S5', 'machine/W', 'never/I', 'never/L', 'never/P2', 'never/S0', 'never/S1', 'never/S2', 'never/S3', 'never/S4', 'never/S5', 'never/W', 'only/I', 'only/P1', 'only/P2', 'only/S12', 'only/W', 'reads/S0', 'reads/S1', 'repeat/B', 'repeat/D', 'repeat/P1', 'repeat/S0', 'repeat/S12', 'repeat/S2', 'repeat/W', 'rigid/M', 'speed/I', 'speed/P2', 'speed/S0', 'speed/S1', 'speed/S2', 'speed/S3', 'speed/S4', 'speed/S5', 'speed/S6', 'speed/W', 'step/I', 'step/P1', 'step/P2', 'step/S0', 'step/W', 'third/I', 'third/S0', 'third/S15', 'third/S17', 'third/S18', 'third/S2', 'third/S3', 'third/S5', 'third/W', 'tie/I', 'tie/S12', 'tie/T', 'tie/W'], ['all/P1', 'all/P2', 'all/S0', 'all/S1', 'all/W', 'enlist/I', 'enlist/P1', 'enlist/P2', 'enlist/W', 'equal/I', 'equal/P2', 'equal/S0', 'equal/S1', 'equal/S2', 'equal/S3', 'equal/S4', 'equal/S5', 'equal/W', 'fixed/I', 'fixed/P1', 'fixed/P2', 'fixed/S13', 'fixed/S14', 'fixed/S16', 'fixed/W', 'loop/C', 'loop/I', 'loop/P1', 'loop/P2', 'loop/S0', 'loop/S1', 'loop/S2', 'loop/S4', 'loop/S5', 'loop/W', 'machine/I', 'machine/S0', 'machine/S15', 'machine/S18', 'machine/S2', 'machine/S3', 'machine/S5', 'machine/W', 'never/I', 'never/L', 'never/P2', 'never/S0', 'never/S1', 'never/S2', 'never/S3', 'never/S4', 'never/S5', 'never/W', 'only/I', 'only/P1', 'only/P2', 'only/S12', 'only/W', 'reads/S0', 'reads/S1', 'repeat/B', 'repeat/D', 'repeat/P1', 'repeat/S0', 'repeat/S12', 'repeat/S2', 'repeat/W', 'rigid/M', 'speed/I', 'speed/P2', 'speed/S0', 'speed/S1', 'speed/S2', 'speed/S3', 'speed/S4', 'speed/S5', 'speed/S6', 'speed/W', 'step/I', 'step/P1', 'step/P2', 'step/S0', 'step/W', 'third/I', 'third/S0', 'third/S15', 'third/S17', 'third/S18', 'third/S2', 'third/S3', 'third/S5', 'third/W', 'tie/I', 'tie/S12', 'tie/T', 'tie/W'], ['static', 'space', 'algebra', 'rigid', 'reads', 'enlist', 'tie', 'all', 'step', 'only', 'fixed', 'repeat', 'machine', 'third', 'equal', 'loop', 'never', 'speed'], 10, ['static', 'space', 'algebra', 'rigid', 'reads', 'enlist', 'tie', 'all', 'step', 'only', 'fixed', 'repeat', 'machine', 'third', 'equal', 'loop', 'never', 'speed'], ['W/13', 'I/11', 'P1/7', 'P2/9', 'S0/10', 'S1/6', 'S2/7', 'S3/5', 'S4/4', 'S5/6', 'S6/1', 'S12/3', 'S13/1', 'S14/1', 'S15/2', 'S16/1', 'S17/1', 'S18/2', 'T/1', 'D/1', 'B/1', 'C/1', 'L/1', 'M/1']]
+
+4d4. Every world with up to six things
+  pass worlds: how many there are with two, three, four, five and six things, by the formula of Burnside: [1, 3, 10, 33, 155]
+  pass worlds: renamings that change nothing: [2, 2, 2, 6, 4, 2, 6, 6, 8, 4, 12, 4, 6, 12, 24, 8, 4, 12, 12, 8, 48, 12, 12, 36, 24, 16, 120, 8, 12, 12, 8, 48, 48, 72, 12, 48, 2, 2, 24, 2, 2, 2, 4, 2, 10, 2, 24, 2, 2, 2, 4, 4, 12, 4, 4, 2, 4, 8, 6, 2, 10, 12, 2, 48, 2, 4, 2, 4, 6, 4, 4, 4, 2, 4, 6, 4, 4, 4, 2, 8, 8, 12, 2, 2, 8, 2, 4, 2, 12, 8, 2, 8, 2, 4, 12, 2, 4, 4, 4, 36, 16, 2, 2, 2, 8, 6, 120, 2, 2, 2, 2, 2, 4, 8, 4, 2, 12, 6, 4, 2, 2, 4, 2, 2, 12, 2, 1, 4, 4, 4, 2, 4, 2, 4, 6, 4, 120, 2, 16, 12, 12, 48, 2, 6, 1, 2, 2, 8, 4, 6, 12, 24, 720, 2, 2, 2, 2, 8, 4, 1, 1, 1, 4, 2, 2, 1, 1, 4, 2, 2, 4, 2, 2, 2, 1, 6, 10, 2, 2, 2, 2, 8, 16, 4, 12, 8, 8, 4, 12, 16, 4, 12, 12, 8, 16, 12, 8, 72, 48, 4, 4, 48]
+  pass worlds: with these numbers the worlds cover every table exactly once: [1, 7, 63, 1023, 32767]
+  pass worlds: no two are the same up to names: 202
+  pass worlds: the places of the things have the comparisons of the table, and only what is other to nothing is silent: []
+  pass worlds: what each can reach is the set of places of its group: []
+  pass worlds: the census of the deep pass (whole_fibre_check.log): hangs together, meanings, how the gap shrinks, worlds, and how many end equal: [[True, 3, '1.0', 36, 5], [True, 10, '0.6667', 65, 65], [True, 15, '0.5', 41, 41], [True, 21, '0.6', 11, 11], [True, 36, '0.4', 32, 32], [False, 6, '-', 13, 1], [False, 9, '-', 1, 0], [False, 13, '-', 3, 0]]
+  pass worlds: pairs that every symmetry leaves in place: [1, 1, 0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 1, 2, 0, 1, 2, 2, 1, 1, 0, 2, 0, 2, 2, 1, 1, 2, 0, 1, 2, 2, 1, 1, 2, 1, 0, 1, 2, 0, 2, 0, 2, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 4, 0, 1, 0, 3, 5, 1, 3, 1, 1, 0, 2, 4, 0, 2, 0, 1, 3, 1, 1, 2, 0, 1, 0, 1, 3, 0, 1, 0, 0, 1, 3, 3, 4, 2, 0, 0, 2, 0, 1, 1, 3, 3, 1, 3, 1, 0, 2, 8, 2, 2, 2, 0, 0, 3, 3, 0, 2, 0, 6, 0, 0, 1, 0, 1, 0, 6, 4, 5, 1, 2, 2, 1, 1, 0, 1, 4, 2, 2, 1, 1, 7, 7, 7, 1, 2, 4, 8, 8, 2, 2, 5, 3, 1, 5, 1, 9, 1, 0, 4, 2, 2, 5, 1, 1, 2, 1, 0, 0, 1, 1, 0, 1, 1, 1, 0, 1, 0, 2, 0, 0, 2, 3, 1]
+  pass worlds: the log on single acts (sequential_forcing_check.log): one act only, symmetry leaves none, exactly one, several: [5, 63, 66, 73]
+  pass worlds: the numbers of things after three rounds (two if all pairs act in every round), against a count of single things, for the four laws (all worlds with up to five things): []
+  pass worlds: each pair of meanings once: it ends with the number that the deep pass gives (contract_check.log), and what comes is even in each part: [True, 47, 47]
+  pass worlds: what the shares do, from the exact numbers of rounds nine and thirteen: []
+  pass worlds: what they do if all pairs act in every round, from the same rounds: []
+  pass worlds: if both orders of a pair act, each world has the same fate: ['all/swing', 'all/swing', 'all/swing', 'all/equal', 'all/swing', 'all/swing', 'all/swing', 'all/equal', 'all/swing', 'all/swing', 'all/swing', 'all/swing', 'all/swing', 'all/equal', 'all/swing', 'all/swing', 'all/swing', 'all/swing', 'all/swing', 'all/swing', 'all/swing', 'all/swing', 'all/swing', 'all/equal', 'all/swing', 'all/swing', 'all/swing', 'all/swing', 'all/swing', 'all/swing', 'all/swing', 'all/swing', 'all/swing', 'all/swing', 'all/swing', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'all/equal', 'tie/swing', 'tie/swing', 'one/swing', 'one/equal', 'tie/swing', 'one/swing', 'one/swing', 'one/equal', 'tie/swing', 'one/swing', 'one/equal', 'one/swing', 'tie/equal', 'tie/swing', 'one/equal', 'one/equal', 'one/equal']
+  pass worlds: five things in a line after some rounds, one act for a pair and two acts for a pair, as the two pages say: [[5, 9, 25, 169, 7513], [5, 13, 85, 3653, 6982501]]
+  pass worlds: the same, for the worlds that hang together at the start, against the log on repeat rounds (enlistment_check.log): [6, 10, 126, 142]
+  pass worlds: how many of each group do what if all pairs act in every round: [{'all/equal': 16, 'all/swing': 20}, {'all/equal': 65}, {'all/equal': 41}, {'all/equal': 11}, {'all/equal': 32}, {'one/equal': 4, 'one/swing': 4, 'tie/equal': 4, 'tie/swing': 1}, {'tie/equal': 1}, {'one/equal': 3}]
+  pass worlds: how many of each group do what: [{'all/equal': 5, 'all/swing': 31}, {'all/equal': 65}, {'all/equal': 41}, {'all/equal': 11}, {'all/equal': 32}, {'one/equal': 3, 'one/swing': 5, 'tie/equal': 1, 'tie/swing': 4}, {'tie/swing': 1}, {'one/equal': 3}]
+  pass worlds: the numbers beside the questions: {'one': 5, 'alone': 66, 'equal': 155, 'swing': 41, 'parts': 17}
+  pass worlds: the numbers of the regular graph of each part: [[[3, [2], [1], []]], [[10, [6], [3], [4]]], [[15, [8], [4], [4]]], [[21, [10], [5], [4]]], [[36, [20], [10], [12]]], [[3, [2], [1], []], [3, [2], [1], []]], [[3, [2], [1], []], [3, [2], [1], []], [3, [2], [1], []]], [[3, [2], [1], []], [10, [6], [3], [4]]]]
+  pass worlds: every work that the page names has a DOI: 6
+  pass worlds.svg: every world once, in the order of its number, with its things and pairs: [['2-1', 2, 1], ['3-1', 3, 1], ['3-3', 3, 2], ['3-7', 3, 3], ['4-1', 4, 1], ['4-5', 4, 2], ['4-7', 4, 3], ['4-11', 4, 3], ['4-45', 4, 4], ['4-47', 4, 5], ['5-1', 5, 1], ['5-9', 5, 2], ['5-11', 5, 3], ['5-19', 5, 3], ['5-15', 5, 4], ['5-149', 5, 4], ['5-151', 5, 5], ['5-413', 5, 6], ['5-415', 5, 7], ['5-735', 5, 8], ['6-1', 6, 1], ['6-17', 6, 2], ['6-19', 6, 3], ['6-35', 6, 3], ['6-27', 6, 4], ['6-549', 6, 4], ['6-31', 6, 5], ['6-551', 6, 5], ['6-4683', 6, 6], ['6-1583', 6, 7], ['6-5739', 6, 8], ['6-12891', 6, 8], ['6-12895', 6, 9], ['6-23221', 6, 9], ['6-23231', 6, 11], ['6-30587', 6, 12], ['4-13', 4, 3], ['4-15', 4, 4], ['4-63', 4, 6], ['5-25', 5, 3], ['5-27', 5, 4], ['5-29', 5, 4], ['5-31', 5, 5], ['5-157', 5, 5], ['5-665', 5, 5], ['5-159', 5, 6], ['5-183', 5, 6], ['5-189', 5, 6], ['5-667', 5, 6], ['5-671', 5, 7], ['5-699', 5, 7], ['5-703', 5, 8], ['5-767', 5, 9], ['6-49', 6, 3], ['6-51', 6, 4], ['6-57', 6, 4], ['6-59', 6, 5], ['6-121', 6, 5], ['6-539', 6, 5], ['6-565', 6, 5], ['6-4649', 6, 5], ['6-63', 6, 6], ['6-567', 6, 6], ['6-615', 6, 6], ['6-629', 6, 6], ['6-4635', 6, 6], ['6-4651', 6, 6], ['6-575', 6, 7], ['6-4699', 6, 7], ['6-4715', 6, 7], ['6-5241', 6, 7], ['6-5659', 6, 7], ['6-5675', 6, 7], ['6-12857', 6, 7], ['6-1599', 6, 8], ['6-4719', 6, 8], ['6-4853', 6, 8], ['6-6715', 6, 8], ['6-12859', 6, 8], ['6-21173', 6, 8], ['6-4799', 6, 9], ['6-5743', 6, 9], ['6-5755', 6, 9], ['6-7739', 6, 9], ['6-12923', 6, 9], ['6-21175', 6, 9], ['6-21181', 6, 9], ['6-21307', 6, 9], ['6-22325', 6, 9], ['6-12927', 6, 10], ['6-21183', 6, 10], ['6-21245', 6, 10], ['6-22139', 6, 10], ['6-22199', 6, 10], ['6-23223', 6, 10], ['6-21375', 6, 11], ['6-22207', 6, 11], ['6-22395', 6, 11], ['6-22399', 6, 12], ['6-24255', 6, 12], ['6-30591', 6, 13], ['5-153', 5, 4], ['5-155', 5, 5], ['5-185', 5, 5], ['5-249', 5, 6], ['5-191', 5, 7], ['5-1023', 5, 10], ['6-561', 6, 4], ['6-563', 6, 5], ['6-569', 6, 5], ['6-625', 6, 5], ['6-571', 6, 6], ['6-633', 6, 6], ['6-881', 6, 6], ['6-1593', 6, 6], ['6-4785', 6, 6], ['6-21041', 6, 6], ['6-631', 6, 7], ['6-1595', 6, 7], ['6-4793', 6, 7], ['6-4849', 6, 7], ['6-5041', 6, 7], ['6-5809', 6, 7], ['6-21043', 6, 7], ['6-639', 6, 8], ['6-4795', 6, 8], ['6-4857', 6, 8], ['6-5105', 6, 8], ['6-5753', 6, 8], ['6-6065', 6, 8], ['6-21051', 6, 8], ['6-21113', 6, 8], ['6-5819', 6, 9], ['6-21111', 6, 9], ['6-22075', 6, 9], ['6-5759', 6, 10], ['6-5871', 6, 10], ['6-21119', 6, 10], ['6-22393', 6, 10], ['6-22263', 6, 11], ['6-22271', 6, 12], ['6-30719', 6, 14], ['6-4657', 6, 5], ['6-4213', 6, 6], ['6-4659', 6, 6], ['6-4913', 6, 6], ['6-4977', 6, 7], ['6-5937', 6, 7], ['6-4727', 6, 8], ['6-5873', 6, 8], ['6-6129', 6, 9], ['6-5887', 6, 11], ['6-32767', 6, 15], ['6-4153', 6, 5], ['6-4155', 6, 6], ['6-4217', 6, 6], ['6-4665', 6, 6], ['6-1009', 6, 7], ['6-1721', 6, 7], ['6-4663', 6, 7], ['6-4667', 6, 7], ['6-4729', 6, 7], ['6-21045', 6, 7], ['6-4671', 6, 8], ['6-4731', 6, 8], ['6-5691', 6, 8], ['6-21047', 6, 8], ['6-21107', 6, 8], ['6-21171', 6, 8], ['6-4735', 6, 9], ['6-5881', 6, 9], ['6-21055', 6, 9], ['6-21115', 6, 9], ['6-21117', 6, 9], ['6-21179', 6, 9], ['6-5883', 6, 10], ['6-21311', 6, 10], ['6-21367', 6, 10], ['6-21371', 6, 10], ['6-22079', 6, 10], ['6-22143', 6, 11], ['6-22391', 6, 11], ['6-22521', 6, 11], ['6-22523', 6, 12], ['6-22527', 6, 13], ['4-12', 4, 2], ['5-24', 5, 2], ['5-137', 5, 3], ['5-184', 5, 4], ['6-48', 6, 2], ['6-529', 6, 3], ['6-537', 6, 4], ['6-624', 6, 4], ['6-4625', 6, 4], ['6-4784', 6, 5], ['6-4881', 6, 5], ['6-4848', 6, 6], ['6-5905', 6, 6], ['6-4144', 6, 3], ['6-4145', 6, 4], ['6-4147', 6, 5], ['6-5872', 6, 7]]
+  pass worlds.svg: the places of each group: [['m3', [1, 2, 3]], ['m10', [1, 2, 3, 5, 6, 7, 9, 10, 11, 12]], ['m15', [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]], ['m21', [1, 4, 9, 13, 16, 18, 19, 26, 27, 30, 31, 36, 38, 39, 41, 45, 52, 54, 55, 57, 61]], ['m36', [1, 2, 3, 4, 8, 12, 16, 21, 22, 23, 25, 26, 27, 29, 30, 31, 32, 37, 38, 39, 41, 42, 43, 45, 46, 47, 48, 53, 54, 55, 57, 58, 59, 61, 62, 63]], ['m3+3', [1, 2, 3, 4, 8, 12]], ['m3+3+3', [1, 2, 3, 4, 8, 12, 16, 32, 48]], ['m3+10', [1, 2, 3, 4, 8, 12, 20, 24, 28, 36, 40, 44, 48]]]
+  pass worlds.svg: the balls of the worlds that run: [['6-4153', 'once', [1, 2, 4, 21, 26, 38]], ['6-4153', 'once', [1, 2, 3, 4, 12, 21, 22, 23, 25, 26, 27, 29, 30, 31, 37, 38, 39, 48, 57, 61]], ['6-4153', 'once', [1, 2, 3, 4, 8, 12, 21, 22, 23, 25, 26, 27, 29, 30, 31, 32, 37, 38, 39, 41, 42, 43, 45, 46, 47, 48, 53, 57, 58, 59, 61, 62, 63]], ['6-4153', 'once', [1, 2, 3, 4, 8, 12, 16, 21, 22, 23, 25, 26, 27, 29, 30, 31, 32, 37, 38, 39, 41, 42, 43, 45, 46, 47, 48, 53, 54, 55, 57, 58, 59, 61, 62, 63]], ['6-4153', 'once', [1, 2, 3, 4, 8, 12, 16, 21, 22, 23, 25, 26, 27, 29, 30, 31, 32, 37, 38, 39, 41, 42, 43, 45, 46, 47, 48, 53, 54, 55, 57, 58, 59, 61, 62, 63]], ['6-4153', 'once', [1, 2, 3, 4, 8, 12, 16, 21, 22, 23, 25, 26, 27, 29, 30, 31, 32, 37, 38, 39, 41, 42, 43, 45, 46, 47, 48, 53, 54, 55, 57, 58, 59, 61, 62, 63]], ['6-4153', 'meanings', [1, 2, 4, 21, 26, 38]], ['6-4153', 'meanings', [1, 2, 3, 4, 21, 23, 26, 27, 30, 38, 39]], ['6-4153', 'meanings', [1, 2, 3, 4, 12, 21, 22, 23, 25, 26, 27, 29, 30, 31, 37, 38, 39, 48, 57, 61]], ['6-4153', 'meanings', [1, 2, 3, 4, 8, 12, 21, 22, 23, 25, 26, 27, 29, 30, 31, 32, 37, 38, 39, 41, 42, 43, 45, 46, 47, 48, 53, 57, 58, 59, 61, 62, 63]], ['6-4153', 'meanings', [1, 2, 3, 4, 8, 12, 16, 21, 22, 23, 25, 26, 27, 29, 30, 31, 32, 37, 38, 39, 41, 42, 43, 45, 46, 47, 48, 53, 54, 55, 57, 58, 59, 61, 62, 63]], ['6-4153', 'meanings', [1, 2, 3, 4, 8, 12, 16, 21, 22, 23, 25, 26, 27, 29, 30, 31, 32, 37, 38, 39, 41, 42, 43, 45, 46, 47, 48, 53, 54, 55, 57, 58, 59, 61, 62, 63]], ['2-1', 'once', [1, 2]], ['2-1', 'once', [1, 2, 3]], ['2-1', 'once', [1, 2, 3]], ['2-1', 'once', [1, 2, 3]], ['2-1', 'once', [1, 2, 3]], ['2-1', 'once', [1, 2, 3]], ['2-1', 'again', [1, 2]], ['2-1', 'again', [1, 2, 3]], ['2-1', 'again', [1, 2, 3]], ['2-1', 'again', [1, 2, 3]], ['2-1', 'again', [1, 2, 3]], ['2-1', 'again', [1, 2, 3]]]
+
+4d8. The verdict as one object
+  pass verdict: below the slab stand exactly the claims that carry it, and what they rest on: ['C09-blind', 'O1-happen', 'P1-blind', 'P1-cover', 'R1-adv', 'R1-tenth', 'R11-id', 'R2-repl', 'R4-subst', 'R5-any', 'R6-hist', 'S-acc', 'S-lift']
+  pass verdict: one half ball for each countermodel, one ball for each derived claim, eight corners for each premise: [Counter({'O1-happen': 1, 'R4-subst': 1, 'R1-adv': 1, 'C09-blind': 1, 'R6-hist': 1, 'R5-any': 1, 'R1-tenth': 1, 'P1-blind': 1, 'R11-id': 1, 'R2-repl': 1}), Counter({'P1-cover': 1}), Counter({'S-lift': 8, 'S-acc': 8})]
+  pass verdict: a break line under exactly the claims for which the graph draws no support: {'O1-happen', 'R4-subst', 'C09-blind', 'R6-hist', 'R5-any', 'R1-tenth', 'R11-id', 'R2-repl'}
+  pass verdict: a whole ring and half a ring: [{'O1-happen'}, {'P1-cover'}]
+  pass verdict: four equal parts, and each countermodel hangs from the part of its own question: [(-129.0, 84.0), (-43.0, 84.0), (43.0, 84.0), (129.0, 84.0)]
+  pass verdict: the frame of the open question has its two long upper edges broken: Counter({'Q-join': 14})
+  pass verdict: one camera saw all the claims where the names and the links stand: at most 0.01% of the picture off, 13 claims, 4 of them used to find the camera
+  pass verdict: the four parts stand in one line at equal distances in the picture too, and the open question above them: [[0.1688, 0.3776], [0.3896, 0.3776], [0.6104, 0.3776], [0.8312, 0.3776]]
+
+4d5. The open problems on the home page
+  pass open problems: sentences that do not stand where the page says: []
+  pass open problems: the numbers of the trials: There are 40 trials on record. In 17 the supplies fit, in 22 they do not as they stand. No
+  pass open problems: the bounds are those of the note: {'upper': {'low': 0.2660206, 'high': 0.2701, 'from': 0.262, 'to': 0.274, 'text': ['0.26602', '0.2701']}, 'chern': {'low': 0.0730913, 'high': 0.0852943, 'mark': 0.0866434, 'from': 0.07, 'to': 0.09, 'text': ['0.0731', '0.0853'], 'words': ['impossible', 'reached']}, 'near': {'low': 2.3784, 'high': 22, 'from': 1.5, 'to': 34, 'log': True, 'mark': 3.3, 'text': ['2.38', '22']}}
+  pass open problems: the number of climbs: 28272
+  pass open problems: every link leads to a page and a place that exist: 13 links
+  pass open problems: every claim of the audit that is open is among them: {'L-nooccur', 'D-exp', 'Q-join'}
+
+4d6. Words for tones
+  pass key: a word for a tone that turns round in dark mode stands in braces, so that each mode shows its own word: 167 rows
+  pass pages: the same for every sentence in the scripts of the pages whose tones turn: 10 scripts
+  pass colours: in light mode and in dark mode a mark that stands out more has more shown: {'light': {'derived': 7.4, 'supplied': 3.2, 'countermodel': 7.7, 'open': 3.0, 'price': 11.5, 'control': 4.7}, 'dark': {'derived': 9.5, 'supplied': 3.7, 'countermodel': 9.2, 'open': 3.9, 'price': 13.8, 'control': 6.1}}
+
+4d3. Where the atlas shows a record
+  pass records: cards whose places differ from what the reviewed texts cite: []
+  pass records: every place on a card exists: 383 places on 377 cards
+  pass records: cards that lead to the results page, and records that RESULTS.md cites: ['M-69', 'M-72', 'M-73', 'M-75', 'M-77', 'M-78', 'R14-21', 'R16-12', 'R17-01', 'R17-05', 'R17-06', 'R18-01', 'R18-33', 'R20-33', 'R24-33', 'R24-49', 'R26-99', 'R29-22', 'R32-05', 'R32-08', 'R35-31', 'R36-10', 'R36-22', 'R45-02', 'R45-03', 'R46-06']
+
+4e. Who read whom
+  pass commits that stand in one order of reading, with no circle: 3648
+  pass pinned commits shown, and the lines of PINNED-COMMITS.tsv: 208
+  pass every pinned commit was written by the lane whose branch is pinned, or is the place where that lane starts: 209 pins
+  pass ranks shown are the ranks of the tables: highest 154
+  pass the past of every pinned commit: the set, the count for each lane, the highest rank and how direct it is: 209 pasts, 10659 counts
+  pass lanes stand in the order of the rank of their last pinned commit, then by name
+  pass the sentence "each pair of lanes shares a past" is true: 1275 pairs
+  pass agreements judged, and relations of the kind "agrees" in dag.json: [('D-least', 'Q-join'), ('D-charge', 'Q'), ('D-shift', 'Q'), ('D-excl', 'Q'), ('D-stop', 'O1-happen'), ('D-stop', 'Q'), ('D-exp', 'Q'), ('D-indep', 'Q-join'), ('D-clash', 'Q-join'), ('L-signevent', 'Q'), ('L-issue', 'Q'), ('L-nooccur', 'Q'), ('L-nocomp', 'Q-join'), ('MD-waiting', 'Q'), ('MD-choice', 'O1-happen'), ('MD-transcript', 'R4-subst'), ('AF-hall', 'O1-happen'), ('AF-keptrec', 'Q-join'), ('AF-kept15', 'P1-read'), ('EV-progress', 'O1-happen'), ('EV-continuity', 'R4-subst'), ('EV-balance', 'Q'), ('EV-adds', 'Q-join'), ('EV-clash', 'Q-join'), ('LT-occupant', 'R4-subst'), ('NT-caught', 'O1-happen'), ('NT-midnight', 'O1-happen'), ('NT-passage', 'R4-subst'), ('J2-select', 'O1-happen'), ('J2-forced', 'NT-midnight'), ('J2-attach', 'R4-subst'), ('J2-descent', 'L-batteryK'), ('J2-demand', 'LT-pinned')]
+  pass every comparison of an agreement says what the sets say, and its chain leads to the other side: 216 comparisons
+  pass no agreement is shown as more independent than its most dependent comparison: {'had': 32, 'same': 1}
+  pass each place where a lane names a file, but no commit, was read by hand: 44 places, and 7 left out with a reason
+  pass nothing invented: the same view when the rows of both tables are shuffled
+  pass every named commit stands in the file and the line that the table gives, looked up again in git: 10685 places
+  pass every start and every merge is a parent in git: 185 places
+  pass lanes.svg: rows, filled cells, bare lists: [51, 1852, 260]
+  pass lanes.svg: agreements listed: 33
+
+4h. The results page
+  pass the page holds RESULTS.md as it stands
+  pass each statement on the four facts names what is added, its models, what is observed, the fact, a proof, its source and what would refute it: 5 statements
+  pass every statement has a proof on the page: 16 statements
+  pass every statement has a test, and every test has a statement
+  pass works cited in the text and works in the list: ['AA70', 'ABS64', 'AS73', 'AS85', 'AW15', 'BEN99', 'BLA52', 'BRS07', 'BVM22', 'CAR25', 'CF69', 'DR95', 'GMR11', 'HAR53', 'HH92', 'KN74', 'LAM77', 'LEAN21', 'LOS19', 'LYU92', 'MATH20', 'MCL69', 'MG64', 'NC10', 'PEM07', 'SCH11', 'WWW52', 'ZAS82']
+  pass each work has an author, a title, a year and a place, and was looked up: 28 works, 27 with a DOI
+  pass references.bib is written from the same list
+  pass every record that it cites exists: 26 records
+  pass every claim that a statement is tied to is in the graph: 10 ties
+  pass every link of the text leads to something
+  pass Lean: the log was written for the present files: 20 files
+  pass Lean: the log passes, with standard axioms only: Lean 4.15.0, Mathlib v4.15.0, 73 theorems
+  pass Lean: no gap, no axiom of its own and no native computation in any file
+  pass Lean: the root file, which imports all others, compiles
+  pass Lean: theorems named on the two pages and theorems in the log: ['alike_iff_scalar', 'at_most_two', 'det_bound', 'det_of_dominated', 'disjoint_contacts', 'every_run_can_go_on', 'exists_anticommuting', 'fischer_above', 'fischer_parties', 'gap_bounds', 'gap_identity', 'gaussian_above', 'gaussian_above_pure', 'gaussian_cloud', 'gaussian_cloud_equal', 'gaussian_cloud_three', 'gaussian_copies', 'gaussian_link', 'gaussian_link_copies', 'gaussian_mixed', 'gaussian_mixed_exp', 'gaussian_real', 'gaussian_real_det', 'gaussian_real_equal', 'gaussian_real_mixed', 'gaussian_real_mixed_exp', 'gaussian_real_mixed_sharp', 'gaussian_sharp', 'gaussian_sharp_again', 'gaussian_sharp_best', 'gaussian_sharp_mixed', 'gaussian_sharp_pure', 'gaussian_sign', 'gaussian_sign_pure', 'gaussian_sign_zero', 'gaussian_top', 'graded_basis', 'half_twist', 'lemma_one', 'lemma_two', 'nonzero_become_equal', 'nonzero_mixing', 'one_bit_open', 'one_or_three', 'one_party_mixed', 'one_party_mixed_zero', 'opposite_act_alike', 'opposite_values', 'order_exists', 'pairs_iff_products', 'ratio_formula', 'reverse_lawful', 'ring_sign', 'rounds_become_equal', 'same_meaning', 'same_product', 'same_values_other_bearers', 'scalar_exchange', 'sector_top', 'start_must_fit', 'sym_dominates', 'tetrahedron_high', 'tetrahedron_low', 'tetrahedron_top', 'tetrahedron_zero', 'third_square', 'three_meanings_swing', 'told_apart_become_equal', 'told_apart_mixing', 'twist_bound', 'twist_count', 'twist_kernel', 'wielandt']
+  pass Lean: each name stands in the file that the page names
+  pass the page names what is not in Lean: theorem-4, theorem-6, theorem-7, proposition-9
+  pass the page says that no human expert has reviewed it
+  pass the PDF holds every statement and says that no human expert has reviewed it: 22 statements and definitions
+
+4i. The note on fermionic Gaussian states
+  pass the page holds GAUSSIAN.md as it stands
+  pass every theorem has a proof on the page, and a line that says what would refute it: 14 theorems
+  pass every theorem has a test
+  pass Theorem 5: both sides of the identity are the same polynomial, and the expansion for the upper bound has as many terms as the text says, all positive: 50 and 81 terms
+  pass the note names what is not in Lean
+  pass Figure 1: the three states come out the same again in exact fractions: the first has the value 0, and the last the largest one: -0.0000, 0.1039, 0.2169
+  pass works cited in the note and works in its list: ['AMS26', 'ASS94', 'BBR13', 'BC20', 'BDF77', 'BG26', 'BP23', 'BRA05', 'CIN26', 'CN26', 'CP77', 'CV14', 'DF21', 'DRU13', 'ERI26', 'GAB26', 'GJK24', 'GKS22', 'GL26', 'HH73', 'HTT24', 'IIZ26', 'IM26', 'IN25', 'JAN26', 'JUN26', 'KIT06', 'LS14', 'LSK22', 'LZO24', 'PS16', 'PWW22', 'SRRC19', 'SSR17', 'SZS22', 'TAS26', 'WAT60', 'WIK26', 'ZSS21']
+  pass each of its works was looked up: 39 works
+  pass references-gaussian.bib is written from the same list
+  pass the note says who wrote it, that no human expert has reviewed it, and what stays open
+  pass the PDF of the note holds every statement and says that no human expert has reviewed it
+  pass Figure 3: every state of the grid stands at its sum and its amount, and none is outside the lines: 478 states, largest distance 0.005
+  pass Figure 3: the squares stand at the critical ring, and the small rings are right by another formula: 7 rings; difference 3e-15; (log 2)/8 = 0.08664 and the squares end at 0.08564
+  pass Figure 3: the straight lines are the two bounds of Theorem 2 and the largest quotient that was found: {'low': 0.06249871983750334, 'high': 0.2701015598625117, 'seen': 0.266016100796526}
+  pass the largest quotient in the family in the proof of Theorem 2 (c)
+  pass Figure 4: one bar for each number of parties from 2 to 12, as high as its value, and two parties have none: 132.50 units for 1
+  pass Figure 4: the light lines stand at log q - 1
+  pass Figure 4: every point of the three curves is at its value, and the centre is the largest: 363 points, largest distance 0.0008
+
+4j. The papers
+  pass the 24 states, the special points of the tetrahedron and the Bell tables come out the same again, in exact fractions
+  pass every verdict quotes its source word for word, from the line that it names: 45 quotes
+  pass the page holds the verdicts of the notes as they stand
+  pass no claim looks newer or more certain than its source says: 24 claims
+  pass one claim is still listed as open by the deep pass, the sharp number; its role here is a proof of this atlas that the deep pass has not rechecked; and the collection had three of the new ones
+  pass three claims of this atlas stand as proved because the audit X6 confirmed them: it has no finding above low on them, and the general one was open until version 121: {'confirmed': 12, 'low': 3}
+  pass each log that a verdict names is in the deep pass
+  pass papers.svg: figures: ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k']
+  pass papers.svg: claims by verdict: {'proved': 16, 'false': 2, 'part': 4, 'here': 1, 'sketch': 1}
+  pass papers.svg: edges, hidden states and states of the 24-cell: [24, 8, 24]
+  pass papers.svg: outcomes that occur and outcomes that a rule excludes: [25, 7]
+  pass papers.svg: the rungs of the ladder: ['1/1', '3/4', '2/3', '1/2']
+
+4j2. The insulator cut in three
+  pass insulator: one eighth of log 2, and one half of log(125/108)
+  pass insulator: the party of each place, for both cuts: 784 places, star [252, 280, 252], T [392, 196, 196]
+  pass the chart of prices: every state of three single modes in steps of 1/48, up to the order of its probabilities, with its GM2 and the least singular value of its twist by other formulas: 1033 states
+  pass the chart of prices: no state lies below the bound, and none above the line for one particle with two equal shares: least distance -4.3e-07 and -3.6e-07
+  pass insulator: in the CAD object every column stands at its place and is as high as its share: 20 white and 118 black columns
+  pass insulator: squares whose numbers do not fit together: shares, thirds, the Chern number, the edge: [['T|-1', 'T|1', 'T|1.65', 'T|2.5', 'star|-1', 'star|1', 'star|1.65', 'star|2.5'], []]
+  pass insulator: every open square with a Chern number obeys Theorem 13 (a) for its small singular value: least quotient 1.205
+  pass insulator: GM2 of a square with 8 places a side and periodic edges comes out the same by other code: 0.3443867666, difference 8.9e-16
+  pass insulator: up to m = 2 the curve stays above the bound that is proved, and it falls below one eighth of log 2 at four numbers m, by 0.26 percent at most: 0.99744 at m = 1.65
+  pass insulator: that value does not depend on the size of the square: 16: 3.98913 24: 3.98975 32: 3.98977 40: 3.98977
+  pass insulator: where the size matters, the point is near m = 0 or m = 2: [0.05, 0.1, 0.15, 1.9, 1.95, 2.05, 2.1, 2.15, 2.2]
+  pass insulator: the Markov gap of these squares stays above the number that is expected for it, by as much as the note says: 1.1322 times this number
+  pass insulator: the matrix of the least state is positive, and with its two turns it adds up to 1: least eigenvalue -8.7e-10
+  pass insulator: the least value at one meeting point comes out the same by the formula of Theorem 13 (b): 0.0852943, that is 0.98443 of one eighth of log 2; before the search 1.05896
+  pass insulator: its twist has a kernel at the changed end, and the other twist makes the vector shorter by the square root of 1/2: the square of the length is 0.50000, the eigenvalue 9e-11, the middle at place 3.3
+  pass insulator: twelve random searches, all on a shorter chain, end at the same value: from 5.2 to 8.6 at the start
+  pass papers.svg: in the squares cut in three every area is the share of its place, one scale for the orbital and its partner: largest difference 37 millionths, [132, 36, 158] squares
+  pass papers.svg: points in the two charts of the insulator: [[0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1.0, 1.05, 1.1, 1.15, 1.2, 1.25, 1.3, 1.35, 1.4, 1.45, 1.5, 1.55, 1.6, 1.65, 1.7, 1.75, 1.8, 1.85, 1.9, 1.95, 2.05, 2.1, 2.15, 2.2, 2.25, 2.3, 2.35, 2.4, 2.45, 2.5, 2.55, 2.6, 2.65, 2.7, 2.75, 2.8, 2.85, 2.9, 2.95, 3.0], [1.2, 1.25, 1.3, 1.35, 1.4, 1.45, 1.5, 1.55, 1.6, 1.65, 1.7, 1.75, 1.8, 1.85, 1.9]]
+  pass papers.svg: each of these points is at its value
+
+4m. The landscape of all quotes
+  pass islands: one column for each record of a reader: 4494 columns
+  pass islands: record, lane and role stand beside the right column: {-1: 2332, 0: 667, 1: 388, 2: 367, -2: 42, 4: 466, 3: 232}
+  pass islands: the height of a column is the likeness to the most alike of all other quotes, counted again by other code: 240 columns against all quotes, largest difference 5.0e-05
+  pass islands: at each of 89 levels the land falls into the same groups as the quotes: from 0.12 to 1.00
+  pass islands: the curves are the counts
+  pass islands: who had whom agrees with the order of reading, and no two commits stand without common earlier text: 200 commits
+  pass islands: the quotes on the plate are the words of the records: 22 groups
+  pass islands.svg: lanes in each listed group, pairs in which one had the other, pairs from different lanes, pairs that the record cannot settle: ['6 38 41 90', '0 0 0 135', '3 32 35 25', '2 10 10 0', '1 0 0 0', '1 0 0 45', '3 4 15 0', '7 24 27 0', '1 0 0 23', '6 20 20 7', '1 0 0 0', '4 8 9 11', '4 9 17 0', '2 2 10 0', '0 0 0 11', '1 0 0 5', '1 0 0 0', '2 1 1 14', '2 5 5 0', '6 15 15 0', '2 0 5 0', '3 5 9 0']
+  pass islands.svg: hexagons, dots and listed groups: [4494, 2120, 22]
+
+4n. What was corrected
+  pass corrections: findings by audit and grade: {('L2', 'high'): 5, ('L2', 'medium'): 21, ('L2', 'low'): 19, ('K', 'high'): 3, ('K', 'medium'): 12, ('K', 'low'): 5, ('G', 'high'): 1, ('G', 'medium'): 4, ('G', 'low'): 9, ('L4', 'medium'): 24, ('L4', 'low'): 13, ('L4', 'high'): 16, ('L1', 'medium'): 18, ('L1', 'low'): 24, ('L1', 'high'): 12, ('ADH', 'medium'): 22, ('ADH', 'high'): 8, ('ADH', 'low'): 18, ('H', 'high'): 9, ('H', 'medium'): 13, ('H', 'low'): 10, ('I', 'medium'): 7, ('I', 'low'): 10, ('J', 'high'): 4, ('J', 'medium'): 12, ('J', 'low'): 9, ('F', 'high'): 5, ('F', 'medium'): 9, ('F', 'low'): 11, ('L3', 'high'): 5, ('L3', 'medium'): 16, ('L3', 'low'): 10, ('L5', 'medium'): 3, ('L5', 'low'): 15, ('X3', 'medium'): 3, ('X3', 'low'): 5, ('X3', 'confirmed'): 6, ('X2', 'medium'): 2, ('X2', 'low'): 7, ('X2', 'confirmed'): 7, ('X5', 'confirmed'): 13, ('X5', 'low'): 9, ('X5', 'medium'): 4, ('X1', 'high'): 3, ('X1', 'medium'): 6, ('X1', 'low'): 13, ('X1', 'confirmed'): 11, ('X7', 'high'): 4, ('X7', 'medium'): 1, ('X7', 'low'): 5, ('X7', 'confirmed'): 6, ('X4', 'medium'): 2, ('X4', 'low'): 8, ('X4', 'confirmed'): 7, ('X6', 'confirmed'): 12, ('X6', 'low'): 3, ('C', 'high'): 4, ('C', 'medium'): 9, ('C', 'low'): 11, ('B', 'high'): 13, ('B', 'medium'): 11, ('B', 'low'): 3, ('A', 'high'): 7, ('A', 'medium'): 13, ('A', 'low'): 6, ('N9', 'high'): 1, ('N9', 'medium'): 5, ('N9', 'low'): 13, ('M3', 'low'): 21, ('M3', 'high'): 18, ('M3', 'medium'): 18, ('M5', 'medium'): 5, ('M5', 'high'): 1, ('M5', 'low'): 16, ('N1', 'high'): 7, ('N1', 'medium'): 12, ('N1', 'low'): 7, ('N23', 'medium'): 6, ('N23', 'low'): 20, ('M4a', 'high'): 3, ('M4a', 'medium'): 12, ('M4a', 'low'): 22, ('N13', 'high'): 2, ('N13', 'medium'): 7, ('N13', 'low'): 13, ('N8', 'high'): 3, ('N8', 'medium'): 8, ('N8', 'low'): 7, ('N4', 'high'): 3, ('N4', 'medium'): 8, ('N4', 'low'): 9, ('N17', 'high'): 2, ('N17', 'medium'): 11, ('N17', 'low'): 15, ('N22', 'medium'): 6, ('N22', 'low'): 15, ('N12', 'high'): 1, ('N12', 'medium'): 8, ('N12', 'low'): 15, ('N20', 'high'): 1, ('N20', 'medium'): 6, ('N20', 'low'): 13, ('M2', 'high'): 9, ('M2', 'medium'): 14, ('M2', 'low'): 7, ('N14', 'high'): 2, ('N14', 'medium'): 9, ('N14', 'low'): 20, ('N6', 'high'): 1, ('N6', 'medium'): 4, ('N6', 'low'): 14, ('N19', 'high'): 1, ('N19', 'medium'): 10, ('N19', 'low'): 24, ('M4b', 'high'): 2, ('M4b', 'medium'): 11, ('M4b', 'low'): 13, ('N3', 'high'): 8, ('N3', 'medium'): 8, ('N3', 'low'): 7, ('N16', 'high'): 4, ('N16', 'medium'): 10, ('N16', 'low'): 12, ('N15', 'high'): 1, ('N15', 'medium'): 8, ('N15', 'low'): 22, ('N21', 'high'): 2, ('N21', 'medium'): 8, ('N21', 'low'): 12, ('M1', 'high'): 10, ('M1', 'medium'): 16, ('M1', 'low'): 5, ('N10', 'high'): 1, ('N10', 'medium'): 4, ('N10', 'low'): 12, ('N18', 'high'): 1, ('N18', 'medium'): 6, ('N18', 'low'): 15, ('N2', 'high'): 12, ('N2', 'medium'): 9, ('N2', 'low'): 7, ('N7', 'high'): 4, ('N7', 'medium'): 5, ('N7', 'low'): 6, ('N11', 'medium'): 3, ('N11', 'low'): 13, ('N5', 'high'): 8, ('N5', 'medium'): 7, ('N5', 'low'): 3, ('E', 'high'): 3, ('E', 'medium'): 12, ('E', 'low'): 9, ('D', 'high'): 5, ('D', 'medium'): 15, ('D', 'low'): 10}
+  pass corrections: every finding is its source word for word, and its line holds it: 1380 findings
+  pass corrections: every edition of every document is exactly what crosses its layer, and the newest one in the order of the text: 312 editions of 37 documents
+  pass corrections: a finding counts as named exactly if a passage holds its number: 551 of 1380
+  pass corrections: what is private in an old edition is left out, and the place is marked: 38 places
+  pass corrections: at every change at least half of the words stay, and some word changes: 1507 changes
+  pass corrections.svg: findings by grade and by being named: {('high', '0'): 111, ('high', '1'): 104, ('medium', '0'): 271, ('medium', '1'): 212, ('low', '0'): 412, ('low', '1'): 208, ('confirmed', '1'): 27, ('confirmed', '0'): 35}
+  pass corrections.svg: strokes and ticks: [{'old': 163, 'now': 132, 'out': 18}, {'named': 51, 'num': 29, 'other': 83}]
+  pass corrections.svg: faults are counted apart from what was found right: (1318, 62)
+  pass corrections.svg: withdrawn entries: 16
+
+4k. Pictures: made from the present data
+  pass stills: each file is the one that the render script wrote: 20 files
+  pass stills: none is older than its page or its data: all made from the present files
+  pass plates: each file is the one that the render script wrote: 34 files
+  pass plates: no text is cut: {'figure-1.svg': 0, 'figure-2.svg': 0, 'figure-3.svg': 0, 'figure-4.svg': 0, 'papers.svg': 0, 'worlds.svg': 0, 'claims.svg': 0, 'ledger.svg': 0, 'twins.svg': 0, 'shares.svg': 0, 'join.svg': 0, 'lanes.svg': 0, 'islands.svg': 0, 'corrections.svg': 0, 'algebra.svg': 0, 'algebra-2.svg': 0}
+  pass plates: none is older than its page or its data: all made from the present files
+  pass print: no PDF holds a Type 3 font: 18 files
+  pass print: no word leaves its sheet: 77344 words
+  pass print: no word covers another one, on any plate or figure: []
+  pass words: the first words of the pages have a meaning and a source that exists: 14 words
+  pass words: what Obelisk is stands in its register, word for word: 01-foundation.preamble.md
+  pass words: each statement that a first word names exists: all
+  pass words: each special word of the list stands in a claim: 33 words
+  pass words: each meaning names a source that exists: 24 sources
+  pass words: no claim uses one of the hard words without an explanation: all explained
+
+6. Privacy and scope
+  pass no e-mail address, home path, scratch path, machine name or key in any text file: 194 files
+  pass no record quotes the protected lines of founder-message-locators.jsonl
+  pass nothing outside visual-atlas is changed
+  pass no file over 50 MB: atlas total 89.7 MB in 331 files
+
+PASS 446 checks, 0 failed
