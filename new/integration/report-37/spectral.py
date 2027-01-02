@@ -40,6 +40,23 @@ def mul(n,i,j):
     if i<h:return mul(h,v,u)
     if j<h:return (-1 if v else 1)*mul(h,u,v)
     return (1 if v else -1)*mul(h,v,u)
+def determinant():
+    # Independent traces on the actual 256 by 256 pairs, via tensor factors.
+    D=256
+    def test(j):
+        n=D*j; f=F(j-D,n-1)
+        T=38*(f-F(1,D))
+        for sign in (-1,1):
+            dim=D*(D+sign)//2
+            b=F(18495,2*dim)
+            c=F(D*(8+sign*32),2*dim)
+            T+=(1+sign*f)*b*c/2
+        return max(2,n-D+1)*T
+    z=[test(j) for j in range(1,4380)]
+    assert max(z[:-1])==z[-2]==-F(1461421236659,208922923648)<-5
+    assert z[-1]>-5
+    print("determinant",4378,4378*D,"last interval",z[-2],"next",z[-1])
+    return dict(through=4378*D,orders=4378,last=str(z[-2]),next=str(z[-1]))
 def run():
     Y=np.zeros((16,16,1,32),dtype=np.int64)
     for i,j in product(range(16),repeat=2):
@@ -53,7 +70,7 @@ def run():
         S[i,j]=2*int(((M+M.T)**2).sum())-int(i==j)
     cost=F(int(S.sum()),64*256)
     assert cost==F(35,2048)
-    write('spectrum',dict(eigen256=spec,slack=slack,d=8192*28,s256=18495*28+38*65535,
+    write('spectrum',dict(determinant=determinant(),eigen256=spec,slack=slack,d=8192*28,s256=18495*28+38*65535,
          productOnly=check(Y),isometryOnly=[str(cost),'0']))
     print('pair spectrum',spec,slack)
 if __name__=='__main__':run()
