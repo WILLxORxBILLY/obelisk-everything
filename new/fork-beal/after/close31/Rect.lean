@@ -8,7 +8,6 @@ theorem r_side (u v e : Bool) (h : (!(u ^^ v)) = e) :
 theorem later (mask b g g' : Bool) :
     (b ^^ (mask && g)) = ((b ^^ (mask && (g ^^ g'))) ^^ (mask && g')) := by
   cases mask <;> cases b <;> cases g <;> cases g' <;> decide
-theorem forced (x a : Bool) (h : ∀ z : Bool, z = x → a = z) : a = x := h x rfl
 theorem obstruction (a : Bool)
     (h : ∀ t : Bool, ∃ u : Bool, (u = true → t = a) ∧ ((!u) = true → t = a)) :
     False := by
@@ -23,3 +22,5 @@ theorem terminal (u v a b : Bool) :
       ((a && i) ^^ (b && j))) := by
   cases a <;> cases b <;> cases u <;> cases v <;> decide
 end FirstUse
+#print axioms FirstUse.obstruction
+#print axioms FirstUse.terminal
