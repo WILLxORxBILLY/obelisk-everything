@@ -1,0 +1,89 @@
+# Restrict to the first positive pair, a=e0 and b=e1.
+# c is a geometric test port. Its silent row does not add a grade.
+model PlaneRepair {
+  port [a = [1, 0], b = [0, 1], c = [1, 1]]
+  compare([[a, b]])
+}
+zero = other(a, a)
+ab = produce(a, b)
+u = turn(a, b)
+pair = braid(a, b)
+case plane = [zero, a, b, ab]
+read cross = compare(a, plane)
+read low = compare(b, plane)
+read delta = change(cross, low)
+read select_delta = branch(cross, low, other(low, low))
+read observed = [cross, low]
+# Collision at b vs ab. Repair with the lower-row functional.
+refute covers(cross, delta)
+prove covers(observed, delta)
+prove covers(delta, select_delta)
+prove force(cross, 0, delta, 0)
+refute force(cross, 1, delta)
+prove force(cross, 2, delta, "infeasible")
+refute perp([cross])
+prove perp([cross, low])
+refute derive([cross], delta)
+prove derive([cross, low], delta)
+prove cancel([cross, low], [0, 1, 2, 3])
+refute cancel([cross, low, delta], [0, 1, 2, 3])
+refute build([cross, low], [delta], 0)
+prove build([cross, low], [delta], 1)
+refute encode([cross, low], delta, 1, 0)
+prove encode([cross, low], delta, 1, 1)
+prove encode([cross, low], delta, 2, 0)
+# Require both controls high. Add the condition that the second is low.
+refute switch(2, [[1,1,1], [2,2,2]])
+prove switch(2, [[1,1,1], [2,2,2], [-2,-2,-2]])
+# The unrefined turn quotient cannot be reused. Produce is dissipative.
+turns = compile(plane, delta, [turn(a)])
+lossy = compile(plane, low, [produce(a)])
+refute reuse(plane, delta, [turn(a)])
+prove reuse(plane, turns, [turn(a)])
+prove reversible(plane, turns, delta, [turn(a)])
+refute reversible(plane, lossy, low, [produce(a)])
+# J_a and J_b represented on two binary slots in the left regular action.
+word ja = word("XI", "ZI")
+word jb = word("IX", "ZZ")
+word prev = enact(jb, ja)
+word next = enact(ja, jb)
+word aa = enact(ja, ja)
+word bb = enact(jb, jb)
+# The line test checks a possible shared junction independently.
+line lac = line(a, c)
+line lcb = line(c, b)
+line lca = line(c, a)
+line lba = line(b, a)
+line lab = compose(lac, lcb)
+prove compose(lac, lcb)
+refute compose(lac, lca)
+prove witness(lca, lac, lcb)
+refute witness(lba, lac, lcb)
+# Even parity of a binary stream of sign increments, including 0010 and 11.
+parity_rules = [[0,0,1,2], [1,1,1,2], [1,2,2,2], [2,1,2,2], [2,2,1,2]]
+prove decide(3, [0,1,0], parity_rules, [2,1], [["",1], ["0010",0], ["11",1]])
+prove perp_inf(3, [0,1,0], parity_rules, [2,1], [["1","0"],["01","10"]], 1)
+literal = bit(0)
+
+# Anonymous positions. No hidden trigger is part of a reading.
+case stored = [zero, a, b, ab, zero, a, b, ab, zero, a, b, ab, zero, a, b, ab, a, zero, ab, b, a, zero, ab, b, a, zero, ab, b, a, zero, ab, b, b, ab, zero, a, b, ab, zero, a, b, ab, zero, a, b, ab, zero, a, ab, b, a, zero, ab, b, a, zero, ab, b, a, zero, ab, b, a, zero]
+case current = [zero, a, b, ab, a, zero, ab, b, b, ab, zero, a, ab, b, a, zero, zero, a, b, ab, a, zero, ab, b, b, ab, zero, a, ab, b, a, zero, zero, a, b, ab, a, zero, ab, b, b, ab, zero, a, ab, b, a, zero, zero, a, b, ab, a, zero, ab, b, b, ab, zero, a, ab, b, a, zero]
+read equal = [1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1]
+read olda = compare(a, stored)
+read newa = compare(a, current)
+read xora = other(olda, newa)
+read copya = other(newa, newa)
+read oldb = compare(b, stored)
+read newb = compare(b, current)
+read xorb = other(oldb, newb)
+read copyb = other(newb, newb)
+read mismatch = other(other(xora, xorb), change(xora, xorb))
+refute covers([newa, newb], equal)
+refute covers([copya, copyb, newa, newb], equal)
+refute covers([newa, newb, olda], equal)
+refute covers([newa, newb, oldb], equal)
+prove covers([xora, xorb], equal)
+prove covers(mismatch, equal)
+prove force(mismatch, 0, equal, 1)
+prove force(mismatch, 1, equal, 0)
+refute force(copya, 0, equal)
