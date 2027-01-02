@@ -2179,6 +2179,25 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   P(n) = e⁻ⁿ nⁿ⁻¹/n!, which meets n^(−3/2)/√(2π) (ratio 0.92 at n = 1, 0.992 at 10, 0.9999 at 1,000), and the mean size up to a largest
   size K grows as √(2K/π) (7.3, 79, 797 at K = 10², 10⁴, 10⁶). My reading: at exactly r = 2 "near" is a typical size, not a mean, and
   a few groups reach across the world.]
+  **Finster (readings.py, not pushed): "Your effect is real ... the edge is lower than your 2, and the argument for 2 has a gap."** One
+  qubit per cell, meetings of two cells drawn blindly with one of the 720 shuffles drawn blindly, r readings of a random way per meeting,
+  24 meetings per cell. The group of a typical cell (its block in the finest split of S) at N = 32, 64, 128, 256 grows with the world
+  for r ≤ 1.1 (r = 1.0: 3.2, 4.3, 7.8, 17) and does not for r ≥ 1.5 (r = 2: 1.4, 1.4, 1.5, 1.5); without readings it is the whole
+  world. So there is a near, with the edge between 1.1 and 1.5 readings per meeting. The gap: two cells can share through a common past
+  (back along one leg, forward along another), so 3 legs go on at each meeting and the clean bound is 3 × 2/(2 + r) < 1, r > 4; below
+  that it is a count, not a proof. Attacks: r is put in ("a near because there are ENOUGH facts", a number from outside); the price, at
+  least r/(2 + r) of cells have a sure way and so no held space (Holders), so near and space pull against each other and only a band near
+  the edge has both; with blind partners the near is new each round, and Finster's lead is to "let who meets depend on who shares".
+  [Rechecked here with my own program, written from that description alone (`closure/recount/readings_check.py` and `.log`; Sp(4,2)
+  enumerated, 720 elements; blocks are the matroid components of the tableau in reduced row form, x and z of a cell joined): mean block
+  size at N = 32, 64, 128, 256 is r = 1.0: 2.3, 4.8, 9.0, 15.4; r = 1.2: 1.7, 2.9, 4.7, 5.1; r = 1.5: 1.7, 1.8, 1.9, 2.3; r = 2: 1.3,
+  1.5, 1.4, 1.4; r = 0: the whole world. This agrees within the spread of 16 runs. Added: the median block is 1 almost everywhere, so the
+  typical cell stands alone and the mean comes from a few large blocks (at r = 1.0 one block of about a quarter of the world). The r > 4
+  bound is known exactly: A. Nahum, S. Roy, B. Skinner and J. Ruhman, PRX Quantum 2, 010352 (2021), arXiv 2009.11311, §III.1 (passages
+  read here): a leg is cut with chance p = r/(2 − r) (Eq. 16), the branching is 3(1 − p), so p_c = 2/3 and r_c = 4/5 (Eq. 17), which is
+  4 measurements per unitary; and "The true 'quantum' transition in general occurs at a smaller value of r than the classical
+  transition." Their quantum transitions concern information carried from the first time to the last, not the finest split of the final
+  state, so this edge is its own number.]
 - *Lincoln: the next act fixes which of the three is time (by hand, not audited).* The turns keeping a record line act on its three
   points as all six permutations, so for a meaning-reading law which is time is a name of log₂ 3 bits per record; but every act is
   other to none or exactly two of h, r, h + r (ω(v, h) + ω(v, r) + ω(v, h + r) is even) [checked here by hand], so the first act that
