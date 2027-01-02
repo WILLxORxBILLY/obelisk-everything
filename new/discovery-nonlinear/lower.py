@@ -1,0 +1,121 @@
+"""Lower the coarsest reply partition. No GF(2) feature basis or dispatch input."""
+from relation import *
+from itertools import combinations
+from collections import Counter
+def pack(x,m):
+    return sum(((x>>j)&1)<<k for k,j in enumerate(j for j in range(10) if m>>j&1))
+def derive(Y):
+    D,s,b=extract(Y)
+    # Reserve 0 for all-zero residual, one label per remaining reply tuple.
+    rows=[(0,)*len(D[0])]
+    ids={rows[0]:0}
+    for r in D:
+        if r not in ids:ids[r]=len(rows);rows.append(r)
+    A=[x for x,r in enumerate(D) if any(r)]
+    cuts=[]
+    for J in combinations(range(10),5):
+        m=sum(1<<j for j in J)
+        banks=[0]*32
+        for x in A:banks[pack(x,1023^m)]|=1<<pack(x,m)
+        if all(not u&(u+1) for u in banks):cuts.append((m,banks))
+    # Base ordering. Identify duplicates at adjacent boundaries, if possible.
+    m,banks=cuts[0]
+    size=[v.bit_count() for v in banks]
+    offset=[sum(size[:i])+1 for i in range(32)]
+    order=sorted(A,key=lambda x:(pack(x,1023^m),pack(x,m)))
+    assert all(i==offset[pack(x,m^1023)]+pack(x,m) for i,x in enumerate(order,1))
+    R=[rows[0]]+[D[x] for x in order]
+    assert len(R)<=256
+    idx=[R.index(r) for r in D]
+    base=[r[b] for r in R]
+    diff=[[r[j]^v for r,v in zip(R,base)] for j in range(len(R[0]))]
+    alphabet=sorted(set(sum(diff,[])))
+    varying=[j for j,u in enumerate(diff) if any(u)]
+    assert len(alphabet)<=256
+    plan=dict(shift=s,idle=b,classes=len(rows),request_changes=varying,alphabet=len(alphabet),
+              pins=m,cuts=[x for x,_ in cuts],size=size,offset=offset,order=order,aliases=[(i,R.index(r)) for i,r in enumerate(R) if R.index(r)!=i])
+    assert all(base[idx[x]]^diff[j][idx[x]]^(x<<s)==Y[8*x+j] for x in range(1024) for j in range(8))
+    return plan,idx,R,base,diff,alphabet
+def arr(z):return '{'+','.join(hex(x)+'ULL' for x in z)+'}'
+def wrap(name,lines):
+    return '__attribute__((noinline,noclone)) static uint64_t '+name+'(unsigned x,unsigned a,unsigned *q){\n'+'\n'.join(lines)+'\n}'
+class Memory:
+    mode='symbol'
+    def compile(self,name,Y):
+        p,idx,R,B,diff,abc=derive(Y)
+        lines=[]
+        def array(k,z,w=8):
+            lines.append(f'static const uint{8*w}_t {k}[]='+arr(z)+';')
+            p['bytes']=p.get('bytes',0)+w*len(z)
+        if self.mode=='raw':
+            array('table',Y)
+            lines.append('return table[x*8+a];')
+        else:
+            U=list(dict.fromkeys(R))
+            ids=[U.index(R[i]) for i in idx]
+            array('label',ids,1)
+            lines.append('unsigned i=label[x];')
+            if self.mode=='dense':
+                array('table',[y for row in U for y in row])
+                tail='table[i*8+a]'
+            else:
+                b=p['idle']
+                array('base',[r[b] for r in U])
+                if self.mode=='symbol':
+                    array('symbol',[abc.index(y^r[b]) for r in U for y in r],1)
+                    array('outcome',abc)
+                    tail='base[i]^outcome[symbol[i*8+a]]'
+                if self.mode=='split':
+                    k=min((v&-v).bit_length()-1 for v in abc if v)
+                    w=next(w for w in [1,2,4,8] if max(abc)>>k<1<<(8*w))
+                    array('motion',[(y^r[b])>>k for r in U for y in r],w)
+                    tail=f'base[i]^((uint64_t)motion[i*8+a]<<{k})'
+            lines.append(f'return ((uint64_t)x<<{p["shift"]})^{tail};')
+        return wrap(name,lines),p
+class Dense(Memory):mode='dense'
+class Split(Memory):mode='split'
+class Raw(Memory):mode='raw'
+
+class Registers:
+    mode='byte'
+    def compile(self,name,Y):
+        p,idx,R,B,diff,abc=derive(Y)
+        L=[];counts=Counter();vectors=set()
+        def op(kind,e):
+            v='v'+str(len(L));L.append('V '+v+'='+e+';');counts[kind]+=1
+            return v
+        def vec(z):
+            data=bytes(z)
+            assert len(data)<=64
+            v=struct.unpack('<8Q',data.ljust(64,b'\0'))
+            vectors.add(v)
+            return '_mm512_set_epi64('+arr(v[::-1])[1:-1]+')'
+        def lookup(z,i,high):
+            assert len(z)<=256
+            u=[vec(z[j:j+64]) for j in range(0,256,64)]
+            t=[op('pair',f'_mm512_permutex2var_epi8({u[j]},{i},{u[j+1]})') for j in (0,2)]
+            return op('join',f'_mm512_mask_blend_epi32({high},{t[0]},{t[1]})')
+        def combine(terms):
+            while len(terms)>1:
+                terms=[(m|n,op('move',f'_mm512_mask_blend_epi64({n},{x},{y})')) for (m,x),(n,y) in zip(terms[::2],terms[1::2])]+(terms[-1:] if len(terms)%2 else [])
+            return terms[0][1]
+        def unpack(z,i,high):
+            return [(1<<j,lookup([(x>>(8*j))&255 for x in z],i,high)) for j in range(8) if any(x>>(j*8)&255 for x in z)]
+        m=p['pins']
+        t,u=[op('pins',f'_mm512_set1_epi8(_pext_u32(x,{j}))') for j in (m,1023^m)]
+        size,off=[op('prefix',f'_mm512_permutexvar_epi8({u},{vec(p[k])})') for k in ['size','offset']]
+        i=op('index',f'_mm512_add_epi8({t},{off})')
+        L.append(f'__mmask16 high=_mm512_movepi32_mask({i}), active=_mm512_cmplt_epu32_mask({t},{size});')
+        stat=unpack(B,i,'high')
+        base=combine(stat+[(255^sum(m for m,_ in stat),'_mm512_setzero_si512()')])
+        a=op('cmd','_mm512_set1_epi64(a)')
+        symbols=[(1<<j,lookup([abc.index(v) for v in diff[j]],i,'high')) for j in p['request_changes']]
+        s=combine(symbols+[(255^sum(m for m,_ in symbols),'_mm512_setzero_si512()')])
+        c=op('take',f'_mm512_permutexvar_epi64({a},{s})')
+        L.append(f'__mmask16 h=_mm512_movepi32_mask({c});')
+        parts=unpack(abc,c,'h')
+        delta=combine(parts+[(255^sum(m for m,_ in parts),'_mm512_setzero_si512()')])
+        r=op('gate',f'_mm512_maskz_xor_epi32(active,{base},{delta})')
+        L.append(f'return ((uint64_t)x<<{p["shift"]})^(uint64_t)_mm_cvtsi128_si64(_mm512_cvtepi64_epi8({r}));')
+        p.update(ops=counts,vectors=len(vectors))
+        return wrap(name,L),p
