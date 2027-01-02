@@ -8,10 +8,11 @@
 
 ## Composite theorem guide
 
+* [SEMIPRIME](SEMIPRIME.md) proves optimal final order n+2 on every odd semiprime by comparing the matched pair after interpolation. [Residual plate](residual.pdf) and [interactive atlas](atlas.html) show what the next digit tests.
 * [RESIDUAL](RESIDUAL.md) derives the first digit at every odd n≥9 and computes the remaining matrix to higher precision. [IMPULSE](IMPULSE.md) proves the optimal final recovery order even on all the persistent odd prime-power towers. The number of directions arriving at that order is still open in general.
 * [Residual.lean](Residual.lean) checks the finite jets of TRIPLE by kernel reduction and the resulting arithmetic counts under the stated rank premises. [Axioms](residual-lean.txt). Run the optional larger test with `python3 passive/deep.py` for 243 rings. Allow several minutes and several GB of RAM.
 
-* [TRIPLE](TRIPLE.md) proves maximal growth through n at every n=3p, p prime ≥5. For n=3p^a, a≥1, saturation occurs by n+3.
+* [TRIPLE](TRIPLE.md) proves maximal growth through n at every n=3p, p prime ≥5. For n=3p^a, a≥1, IMPULSE sharpens its endpoint to n+2.
 
 * [LAYERS](LAYERS.md) proves that η cannot decrease on any odd prime-power tower. A fixed-point failure at one level rules out the unit test forever above it.
 

@@ -74,3 +74,7 @@ if __name__=='__main__':
     for n in (15,21,33,39,51,57,75,147):
         assert not defect(n,1)
     print('Two neighbor tests, paired identities and longer windows passed')
+    for n in (35,55,65,77,85,91,119,143):
+        assert not defect(n,1)
+    assert not defect(55)
+    print('Semiprime windows passed')

@@ -2,6 +2,8 @@
 
 ## Passive g=0 update
 
+* **All odd semiprimes reach the sharp final order n+2.** [SEMIPRIME](passive/SEMIPRIME.md) derives η₁=0 by square-root interpolation and the single mixed pair. The center term from a cancelled double pole is essential. This settles the endpoint and leaves the multiplicity at n+1 open. No controls.
+
 * **Final recovery time closed on all odd prime powers and 3p^a.** [IMPULSE](passive/IMPULSE.md) excludes the last slow direction from the shifted fast image at n+2. This supersedes the earlier n+3 bounds. For the remaining n+1 line use [RESIDUAL](passive/RESIDUAL.md). At 27 the final slow column supplies the first pivot, at 25 it is the fast correction, and at 33 neither first digit suffices. At 243 four fast corrections are independent. The new native pulse at 27 uses ideal modular comparisons under the original clock. No physical identification with entropy or Finster follows.
 
 * **Mixed sizes.** [TRIPLE](passive/TRIPLE.md) closes the order n rank for 3p by the paired wall comparison and two neighbors. It also proves η₁=0 at 3p^a for all a≥1, p prime ≥5. The order n+1 question persists.

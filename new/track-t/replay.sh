@@ -28,6 +28,7 @@ python3 passive/tower.py
 python3 passive/transfer.py "$@"
 python3 passive/layers.py
 python3 passive/triple.py
+python3 passive/pair.py
 python3 passive/impulse.py
 python3 passive/residual.py
 python3 passive/check_residual.py

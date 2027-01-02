@@ -2,6 +2,8 @@
 
 ## Passive odd-ring update
 
+**Odd semiprimes.** [SEMIPRIME](passive/SEMIPRIME.md) §§1–4 give a hand proof in the REPAIR and TRANSFER coordinates, with [polynomial checks](passive/pair.py) and [unreduced transfer checks](passive/triple.py). The final order in §5 also uses IMPULSE and the finite transfer at 55. These claims concern exact arithmetic. The atlas uses the full block capacity n−1 when propagating saturation bounds backwards, correcting the previous lower envelope.
+
 **Prime proof refresh.** Pinned v6 5ef91bb9, joint frontier fed7b980, entropy 5120e44a, Finster b698f8da. [PRIMES](passive/PRIMES.md) combines STAIRS §3, the integral split of SHARP, the endpoint recurrence of PERIOD and the last-step implication of JOINT. [slowbasis.py](passive/slowbasis.py) checks the finite obligations, including the two exact carried subgroups and independent host coordinates. [Prime.lean](passive/Prime.lean) checks arithmetic implications only. REPAIR and EVEN are needed for the shorter composite horizons. The prime proof is independent of both. This supersedes earlier prime timing limits.
 
 The [passive ledger](passive/README.md) identifies the direct all-size proof, exact arithmetic prefix, unresolved late ranks, nine additional Lean components and fourth Rust receipt. It supersedes the open joint-observability status of the earlier notes on the standard grid only. At refresh the pinned v6 commit remained 5ef91bb9 and the joint frontier head was 7624feb6. The passive proof uses the original v6 model and the earlier single-sheet and stationary results with explicit odd-ring arithmetic. No primitive metric or physical identification is inferred.
