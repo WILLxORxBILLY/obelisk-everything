@@ -1,3 +1,9 @@
+# Report 49 · The comparison is the write
+
+[Theorem](../REPORT-49.md) · [Proof edition](Obelisk-49.pdf) · [Lab](../elementary/index.html) · [Replayed ZIP](obelisk-elementary-fd652921.zip) · [Receipt](Receipt-fd652921.md)
+
+Run **bash REPLAY.sh** in the unzipped root, preserving hidden files. See the [resource ledger](../elementary/ATLAS.md) and [clean replay transcript](offline-fd652921.log).
+
 # Report 48 · When an encounter supplies its own reference
 
 [Theorem](../REPORT-48.md) · [Proof edition](Obelisk-48.pdf) · [Acquisition lab](../attachment/index.html) · [Graph-only lab](../attachment/anonymous/index.html) · [Replayed ZIP](obelisk-attached-5c32ef6c.zip) · [Receipt](Receipt-5c32ef6c.md)
