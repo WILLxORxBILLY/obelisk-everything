@@ -1756,4 +1756,12 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   of a plane joined to two others is charged and silent to every member, so it serves as step 62's J". Outside (checked here):
   Aleksandrova, Borish and Wootters, "Real-Vector-Space Quantum Theory with a Universal Quantum Bit" (arXiv 1210.4535, Physical
   Review A), recover standard quantum theory from the real theory by adding one universal bit and imposing Stueckelberg's rule.
+- *Steps 426 to 454 landed (Pusey, `0f924d074`, pushed on Billy's word, with set-right notes in steps 82, 390, 402, 406 and 422) and
+  are rechecked here:* all ten scans rerun to their logs (`AgreeBushScan`, `AskingScan`, `AskingSides`, `AskingStarts`, `BetweenScan`,
+  `BushScan`, `EachWithEachScan`, `PortAskingScan`, `TakeInScan`, `TwoAlikeScan`); the six Lean files (`Asking`, 20 theorems;
+  `Between`, 8; `EachWithEach`, 19; `PortAsking`, 9; `TakeIn`, 5; `TwoAlike`, 8) compile on Mathlib v4.15.0 with axioms exactly as
+  logged and no `sorryAx`; `s438_an_asking.obl` (9 judgments), `s438_least_start.obl` (12) and `s450_two_alike.obl` (6) are all
+  satisfied, and each judgment turned round alone gives exactly one refusal. The new files are in `tools/run_all.sh`. Step 402's
+  set-right note agrees with section 19's corrected weight result, and the quote of step 402 there and in `closure/weight/WEIGHT.md`
+  now cites line 2730.
 
