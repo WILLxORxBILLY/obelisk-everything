@@ -1,0 +1,13 @@
+model Lines { case 36 }
+read u = [0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read v = [0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0]
+read t = [0,1,1,0,0,0,0,1,1,0,0,0,0,1,1,0,0,0,0,1,1,0,0,0,0,1,1,0,0,0,0,1,1,0,0,0]
+read axis = [1,1,1,1,1,1,1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0]
+read expected = [0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read zero = other(u,u)
+read leak = change(change(u,v),t)
+prove force(zero,0,other(expected,leak),0)
+prove force(axis,1,leak,0)
+prove force(axis,0,leak,"free")
+refute covers(axis,leak)
+prove derive([u,v,t],leak)
