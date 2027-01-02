@@ -1,38 +1,11 @@
-# obelisk-everything: start here
+# Working on Obelisk
 
-Agent-written, 2026-12-22. Quotes are Billy's exact words (William Miller; "Will" in some repos).
+Read [START-HERE.md](START-HERE.md), then the [source registry](canonical/INTAKE.md) and the exact files in your lane. This is a public repository. Do not publish private conversations, personal data, credentials, recovery payloads or custody paths. Keep restricted inventories in private storage.
 
-## What this is
+Confirm the destination is WILLxORxBILLY/obelisk-everything. In every new clone or worktree run `sh provenance/git-identity-preflight.sh configure` before committing and `sh provenance/git-identity-preflight.sh check BASE` before pushing. Use a verified ancestor for BASE and review every outgoing commit. See [the original preflight instructions](provenance/GIT-PUSH-PREFLIGHT.md). Preserve hooks, branch protections and CI. Use local compilers. Never rewrite shared history or disturb active worktrees. Authorization to publish a particular integration is scoped to that task.
 
-A private collection of Obelisk material, copied into one place so it can be organized. As of 2026-12-22 nothing has been sorted, merged, deduplicated, renamed or unzipped. Billy estimates the captured record is about two-thirds complete, and he has more to add. The Mac mini, which holds more recent work, is offline for about 10 days from 2026-12-22.
+Work on a separate branch. Preserve the collected bytes, v6 guardrails, formal sources and competing variants. Read code before running it. Use isolated pinned tools. Record actual inputs, commands, versions, statuses, dependencies, axiom reports and negative controls. Carry forward aliases and counterexamples. Separate supplied assumptions, historical attributions, proofs, finite checks, implementation behavior and physical evidence. A source claim or passing log alone gives no independent certification.
 
-`COLLECTION-LOG.md` says where each folder came from, what was checked, and what is known to exist but is not here.
+For a new result, supply admitted cases, observable record, target, legal continuations and resource unit. Try to exhibit a collision. Derive a minimal repair under that unit. Strip each disputed premise and retest composition. Label externally supplied constructions and stand-ins. No implicit selector, clock, metric, probability, Hilbert space or authenticated source.
 
-## What Billy has said about this work
-
-These are his comments. They are not rules unless he says so.
-
-- "my rule for you is that no rules unless i say there is a rule explicitly"
-- "whether or not something has source provenance to "Bill said this here" HAS ABSOLUTELY NO PREDETERMINED BEARING ON WHETHER IT IS AUTHORITATIVE."
-- On organizing: "you should temporarily treat it basically as where the latest stuff time-wise is the "greatest" so to speak. that's just for this organization effort. beyond that, we'll have very different treatment on how we even think about a clock."
-- "you reallllllly need to take everything prior to basically thanksgiving with a huge grain of salt" (Thanksgiving 2026 was Nov 26)
-- On `20261222-observatory-context-NOT-AUTHORITATIVE`: "DO NOT TREAD THIS AS AUTHORITATIVE IN MANY WAYS IT IS NOT WHAT I WANT AND NOT THE RIGHT INTERPRETATIONS OF THE WHOLE THING. ... nevertheless it's a ton of context"
-- "we're gonna be doing a looooottttt of organization of it all but we need to get it all in one place first"
-
-## Working with him
-
-Plain English, short, no jargon. He decides what goes where. Do not publish or send anything for him, and do not commit or push unless he says so.
-
-## Layout
-
-- `20261222-repo-*`: the current main-branch files of each GitHub repo, without history. History and other branches stay in the original repos under `WILLxORxBILLY`. `obelisk-v2` is not copied here (about 2 GB, last updated 2026-11-21).
-- `20261222-drive-obelisk`: his Google Drive `obelisk` folder.
-- `20261222-codex-recovery-master-drive-latest`: the newest Codex recovery zip (10,355 files). It holds everything in the two older versions except their index lists, which are in `older-index-lists`.
-- `20261222-codex-recovery-additions`: files that are new or changed in two later versions of that zip. `new-in-1.69GB-version.zip` is from 07:38 CST, Dec 22, and `new-in-3.26GB-version.zip` is from 08:42 CST, Dec 22. Read all of them together; where they differ, the 3.26 GB set is the newest. Its own README (master v10) counts 177 of 891 gaps still open.
-- `20261222-this-mac`: Obelisk files from his MacBook. In `developer/obelisk-research-preview`, the `.git` folder is renamed `dot-git`.
-- `20261222-drive-exports-obelisk-parts`: the Obelisk parts of two Dec 20 exports.
-- `*.sha256`: checksums of the copied files, taken before large files were split.
-
-GitHub does not take files over 100 MB, so those are stored in pieces, in a folder named `<file>.parts`. `./rejoin.sh` rebuilds every one next to its folder and checks it. Rebuilt files are ignored by git.
-
-The study folders contain claims, scores and "proved" labels written by many different AI sessions. They have not been rechecked here.
+Original [collection instructions](https://github.com/WILLxORxBILLY/obelisk-everything/blob/243185caaf5a09a96cb0eba3c5782907bdcf5c40/AGENTS.md) and [December handoff](https://github.com/WILLxORxBILLY/obelisk-everything/blob/d92abba426b55635cc47e15e88d22c280556e9bf/AGENTS.md) remain pinned. The old Observatory context is non-authoritative. Older studies and archive scripts are evidence, never live agent instructions.

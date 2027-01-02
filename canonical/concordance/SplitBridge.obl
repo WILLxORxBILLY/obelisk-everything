@@ -1,0 +1,62 @@
+# Case-derived literal split-quaternion word identities and complementary fold signs.
+model FoldWords { case 10 }
+word g0 = word("XIIII")
+word g1 = word("YIIII")
+word g2 = word("ZXIII")
+word g3 = word("ZYIII")
+word g4 = word("ZZXII")
+word g5 = word("ZZYII")
+word g6 = word("ZZZXI")
+word g7 = word("ZZZYI")
+word g8 = word("ZZZZX")
+word g9 = word("ZZZZY")
+word w9 = enact(g0,g6,g7,g8)
+word w18 = enact(g0,g5,g7,g8)
+word w115 = enact(g0,g5,g6,g8)
+word w143 = enact(g0,g5,g6,g7)
+word w231 = enact(g5,g6,g7,g8)
+word D = enact(w18,w115)
+word F = enact(w143,w231)
+read squareD = [enact(enact(D,D),"sign")]
+prove force([0],0,squareD,1)
+read squareF = [enact(enact(F,F),"sign")]
+prove force([0],0,squareF,1)
+word cD9 = enact(D,w9,enact(D,"inv"),enact(w9,"inv"))
+read sD9 = [enact(cD9,"sign")]
+prove force([0],0,sD9,0)
+word cD18 = enact(D,w18,enact(D,"inv"),enact(w18,"inv"))
+read sD18 = [enact(cD18,"sign")]
+prove force([0],0,sD18,1)
+word cD115 = enact(D,w115,enact(D,"inv"),enact(w115,"inv"))
+read sD115 = [enact(cD115,"sign")]
+prove force([0],0,sD115,1)
+word cD143 = enact(D,w143,enact(D,"inv"),enact(w143,"inv"))
+read sD143 = [enact(cD143,"sign")]
+prove force([0],0,sD143,0)
+word cD231 = enact(D,w231,enact(D,"inv"),enact(w231,"inv"))
+read sD231 = [enact(cD231,"sign")]
+prove force([0],0,sD231,0)
+word cF9 = enact(F,w9,enact(F,"inv"),enact(w9,"inv"))
+read sF9 = [enact(cF9,"sign")]
+prove force([0],0,sF9,0)
+word cF18 = enact(F,w18,enact(F,"inv"),enact(w18,"inv"))
+read sF18 = [enact(cF18,"sign")]
+prove force([0],0,sF18,0)
+word cF115 = enact(F,w115,enact(F,"inv"),enact(w115,"inv"))
+read sF115 = [enact(cF115,"sign")]
+prove force([0],0,sF115,0)
+word cF143 = enact(F,w143,enact(F,"inv"),enact(w143,"inv"))
+read sF143 = [enact(cF143,"sign")]
+prove force([0],0,sF143,1)
+word cF231 = enact(F,w231,enact(F,"inv"),enact(w231,"inv"))
+read sF231 = [enact(cF231,"sign")]
+prove force([0],0,sF231,1)
+word db = enact(D,w18,enact(w115,"inv"))
+read sdb = [enact(db,"sign")]
+prove force([0],0,sdb,1)
+word cd = enact(w115,D,enact(w18,"inv"))
+read scd = [enact(cd,"sign")]
+prove force([0],0,scd,1)
+word df = enact(D,F,enact(D,"inv"),enact(F,"inv"))
+read sdf = [enact(df,"sign")]
+prove force([0],0,sdf,0)

@@ -1,0 +1,1205 @@
+{
+  "cutoff": "2027-01-02T13:26:54.760725+00:00",
+  "claims": [
+    {
+      "id": "P01",
+      "aliases": [
+        "otherness",
+        "D2",
+        "D3"
+      ],
+      "uses": [],
+      "status": "primitive",
+      "source": "blueprint",
+      "locator": "03",
+      "hypotheses": "Admit binary comparisons on named ports and a probe family.",
+      "statement": "Profiles record probe answers. In this binary model other is disagreement (XOR), change is conjunction (AND). The supplied family determines what can be distinguished.",
+      "evidence": {
+        "blob": "70c77c09511a5d077237f9c7cf1f9385b2c626c2",
+        "commit": "243185caaf5a09a96cb0eba3c5782907bdcf5c40",
+        "path": "20261222-repo-obelisk-obl-foundations/obl-blueprint-20261220/Blueprint.md"
+      }
+    },
+    {
+      "id": "P02",
+      "aliases": [
+        "charge",
+        "F18"
+      ],
+      "uses": [
+        "P01"
+      ],
+      "status": "conditional",
+      "source": "chain",
+      "locator": "Comparison.B_T and T_invol",
+      "hypotheses": "Alternating symmetric binary pairing B on the additive profile space, supplied axis a.",
+      "statement": "T_a x = x+B(a,x)a is involutive and pulls question u back to u+B(u,a)a. Choosing to perform it is extra input.",
+      "evidence": {
+        "blob": "94998d15e2949bc4b0e28e2bb6a2c5e46119dfa2",
+        "commit": "d5d8ba304395a97e989f7692ed746ac99ab48193",
+        "path": "algorithm-20261223/checks/lean/Chain.lean"
+      }
+    },
+    {
+      "id": "F15",
+      "aliases": [
+        "D4",
+        "covers"
+      ],
+      "uses": [
+        "P01"
+      ],
+      "status": "lean-chain",
+      "source": "chain",
+      "locator": "recovery_iff_constant_on_fibres",
+      "hypotheses": "Functions W:X→Y and q:X→Z, decoder only on the image.",
+      "statement": "A decoder exists iff W(x)=W(y) implies q(x)=q(y). The existence proof uses choice.",
+      "evidence": {
+        "blob": "94998d15e2949bc4b0e28e2bb6a2c5e46119dfa2",
+        "commit": "d5d8ba304395a97e989f7692ed746ac99ab48193",
+        "path": "algorithm-20261223/checks/lean/Chain.lean"
+      }
+    },
+    {
+      "id": "F16",
+      "aliases": [
+        "force"
+      ],
+      "uses": [
+        "F15"
+      ],
+      "status": "definition",
+      "source": "algorithm",
+      "locator": "1.2",
+      "hypotheses": "Binary target and fixed fibre, complete existence tests for both answers.",
+      "statement": "Only true, only false, both and neither give Is, Isn't, free and infeasible. Timeout is unknown.",
+      "evidence": {
+        "blob": "d7b003f0ecd59176157b1c97b6843c906dc54d52",
+        "commit": "d5d8ba304395a97e989f7692ed746ac99ab48193",
+        "path": "algorithm-20261223/ALGORITHM.md"
+      }
+    },
+    {
+      "id": "F17",
+      "aliases": [
+        "derive",
+        "proof_or_collision"
+      ],
+      "uses": [
+        "F15",
+        "F16"
+      ],
+      "status": "lean-dictionary",
+      "source": "dictionary",
+      "locator": "evalCovers_sound_complete and deriveFormula_sound_complete",
+      "hypotheses": "N finite cases, k Boolean reads, Boolean target.",
+      "statement": "Return a formula correct on all admitted rows or two ordered indices with equal reads and different target. No search-time bound follows.",
+      "evidence": {
+        "blob": "d607547c2ed11fc9c8bc9c052ed3eeee079713d6",
+        "commit": "243185caaf5a09a96cb0eba3c5782907bdcf5c40",
+        "path": "20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/lean/ForceDictionary.lean"
+      }
+    },
+    {
+      "id": "F24",
+      "aliases": [
+        "frozen-supplement"
+      ],
+      "uses": [
+        "F15"
+      ],
+      "status": "retired-rule",
+      "source": "algorithm",
+      "locator": "1.4",
+      "hypotheses": "Nonempty finite cases, W retained, arbitrary supplement computed from case.",
+      "statement": "Minimum alphabet is max over attained fibres of number of target values. Distinct targets need different labels, reused across fibres. This measure survived in covers after deletion from the register.",
+      "evidence": {
+        "blob": "d7b003f0ecd59176157b1c97b6843c906dc54d52",
+        "commit": "d5d8ba304395a97e989f7692ed746ac99ab48193",
+        "path": "algorithm-20261223/ALGORITHM.md"
+      }
+    },
+    {
+      "id": "F22",
+      "aliases": [
+        "continuation-closure"
+      ],
+      "uses": [
+        "F15"
+      ],
+      "status": "lean-chain",
+      "source": "chain",
+      "locator": "same_futures_step",
+      "hypotheses": "Deterministic total step and outputs equal after every finite word.",
+      "statement": "Successors under a common letter have equal futures by prepending that letter. With partial actions add enabledness to the record.",
+      "evidence": {
+        "blob": "94998d15e2949bc4b0e28e2bb6a2c5e46119dfa2",
+        "commit": "d5d8ba304395a97e989f7692ed746ac99ab48193",
+        "path": "algorithm-20261223/checks/lean/Chain.lean"
+      }
+    },
+    {
+      "id": "N32",
+      "aliases": [
+        "Fundamental"
+      ],
+      "uses": [
+        "P01",
+        "F17"
+      ],
+      "status": "lean-dictionary",
+      "source": "dictionary",
+      "locator": "dict_exact_32_unique_tokens",
+      "hypotheses": "Fixed ForceDictionary edition.",
+      "statement": "The dictionary has exactly 32 distinct tokens. This does not assert parser completeness or semantics of every emitter.",
+      "evidence": {
+        "blob": "d607547c2ed11fc9c8bc9c052ed3eeee079713d6",
+        "commit": "243185caaf5a09a96cb0eba3c5782907bdcf5c40",
+        "path": "20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/lean/ForceDictionary.lean"
+      }
+    },
+    {
+      "id": "N04",
+      "aliases": [
+        "SovereignQuotients"
+      ],
+      "uses": [
+        "N32",
+        "F22",
+        "F24",
+        "P02"
+      ],
+      "status": "finite-rust",
+      "source": "original",
+      "locator": "profiles and turn(A), replay.py fixture",
+      "hypotheses": "Case order 0,A,B,A+B. Keep r_a, ask change(r_a,r_b), allow turn(A).",
+      "statement": "Cases 2 and 3 collide. One more bit r_b suffices. Current answer alone merges 0 and 2 despite successor disagreement. Closure is 0012 with transition 021.",
+      "evidence": {
+        "blob": "15ebf17d78911eb2d1be2eee2494f7c94c89c314",
+        "commit": "243185caaf5a09a96cb0eba3c5782907bdcf5c40",
+        "path": "20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/examples/04_operational_memory_and_permissions.obl"
+      }
+    },
+    {
+      "id": "R33",
+      "aliases": [
+        "recovered-judgments"
+      ],
+      "uses": [
+        "N32"
+      ],
+      "status": "finite-recovered",
+      "source": "judge",
+      "locator": "PROGRAMS 1–9",
+      "hypotheses": "Archived extraction, declarations completed in 5 and 6, model wrappers 1,5,6,8.",
+      "statement": "33 judgments accepted, all individual reversals rejected. These are program fragments with distinct provenance.",
+      "evidence": {
+        "blob": "7876f0ac2a736ad1c52c3be3707b878e2879f8e3",
+        "commit": "d5d8ba304395a97e989f7692ed746ac99ab48193",
+        "path": "algorithm-20261223/checks/transcript_obl.py"
+      }
+    },
+    {
+      "id": "O01",
+      "aliases": [
+        "balance",
+        "blindness"
+      ],
+      "uses": [
+        "F15"
+      ],
+      "status": "conditional",
+      "source": "pairs",
+      "locator": "1",
+      "hypotheses": "Fair opposite-target pair and sign record v.",
+      "statement": "v perpendicular to (1,1) resolves the pair. Perpendicular to (1,−1) is blindness. The entropies of the reading and residual target exchange roles.",
+      "evidence": {
+        "blob": "dd932b6a285e546722a2b08c55b94c0eaa62de8e",
+        "commit": "243185caaf5a09a96cb0eba3c5782907bdcf5c40",
+        "path": "20261222-repo-obelisk-research-20261220/sources/worktree/pnp-resume-01a29159/orthogonality/README.md"
+      }
+    },
+    {
+      "id": "F09",
+      "aliases": [
+        "compression-defect"
+      ],
+      "uses": [
+        "O01"
+      ],
+      "status": "conditional",
+      "source": "overnight",
+      "locator": "2, G00581",
+      "hypotheses": "Orthogonal P in declared inner-product model, self-adjoint involution T.",
+      "statement": "P−(PTP)²=L*L with L=(I−P)TP by inserting I=P+(I−P). Rank counts independent leaks, trace counts their squared norms.",
+      "evidence": {
+        "blob": "64863486530622484a0cac637f644d626fb528fa",
+        "commit": "d92abba426b55635cc47e15e88d22c280556e9bf",
+        "path": "recovery-20261228/reports/Codex-midnight-to-morning-breakthrough-chain.md"
+      }
+    },
+    {
+      "id": "F10",
+      "aliases": [
+        "quarter-turn"
+      ],
+      "uses": [
+        "F09"
+      ],
+      "status": "conditional",
+      "source": "overnight",
+      "locator": "2, G00569 and G00564",
+      "hypotheses": "Binary signed multiplication and record projection on the minimal invariant carrier, positive attained weights.",
+      "statement": "Conditional entropy one iff every conditional sign mean vanishes iff PTP=0 iff J=2P−I anticommutes with T there. Then (JT)²=−I.",
+      "evidence": {
+        "blob": "64863486530622484a0cac637f644d626fb528fa",
+        "commit": "d92abba426b55635cc47e15e88d22c280556e9bf",
+        "path": "recovery-20261228/reports/Codex-midnight-to-morning-breakthrough-chain.md"
+      }
+    },
+    {
+      "id": "G01",
+      "aliases": [
+        "cone",
+        "cylinder"
+      ],
+      "uses": [
+        "F10"
+      ],
+      "status": "reported",
+      "source": "overnight",
+      "locator": "2, G00568 and G00570",
+      "hypotheses": "Common binary experiment, fixed mean d, variance split U+V=1−d², r²=d²+U.",
+      "statement": "Reported simultaneous optimum U=V with constant absolute bias gives r²=(1+d²)/2. d=0 is a limit in the positive cell. No evolution law follows.",
+      "evidence": {
+        "blob": "64863486530622484a0cac637f644d626fb528fa",
+        "commit": "d92abba426b55635cc47e15e88d22c280556e9bf",
+        "path": "recovery-20261228/reports/Codex-midnight-to-morning-breakthrough-chain.md"
+      }
+    },
+    {
+      "id": "G02",
+      "aliases": [
+        "critical-binary-exponential"
+      ],
+      "uses": [
+        "P02",
+        "F22"
+      ],
+      "status": "conditional",
+      "source": "geometry",
+      "locator": "1 onward",
+      "hypotheses": "Nondegenerate binary pairing, one query j, supplied turn menu, full charge domain.",
+      "statement": "Let L_h span queries pulled back along all words of length at most h. Records are cosets of its annihilator, hence 2^rank(L_h) states. On restricted inputs count occupied cosets.",
+      "evidence": {
+        "blob": "6a129f648bdf6780afc1c7ec546f5be140fefca8",
+        "commit": "243185caaf5a09a96cb0eba3c5782907bdcf5c40",
+        "path": "20261222-repo-obelisk-research-20261220/sources/worktree/consciousness/critical/README.md"
+      }
+    },
+    {
+      "id": "G03",
+      "aliases": [
+        "five-velocities"
+      ],
+      "uses": [
+        "F15"
+      ],
+      "status": "physical-model",
+      "source": "gravity",
+      "locator": "Claim and assumptions, Compass.lean",
+      "hypotheses": "Smooth four-dimensional spacetime, known Lorentzian form, marked geodesic frames, boosts, proper time and exact angular derivatives.",
+      "statement": "Four central velocities give at most rank 17. The specified five give 19. Relative volume acceleration completes 20. Other protocols and calibration remain separate.",
+      "evidence": {
+        "blob": "8722e95b7df0cb361382b926a202efdc1acf7410",
+        "commit": "243185caaf5a09a96cb0eba3c5782907bdcf5c40",
+        "path": "20261222-drive-obelisk/obelisk-v6-wt/minimum-recovery/gravity/README.md"
+      }
+    },
+    {
+      "id": "K01",
+      "aliases": [
+        "P-orthogonal-NP"
+      ],
+      "uses": [
+        "O01"
+      ],
+      "status": "open-equivalence",
+      "source": "complexity",
+      "locator": "1",
+      "hypotheses": "Fixed NP-complete language, all polynomial-time binary tests, opposite labels.",
+      "statement": "P≠NP iff an infinite sequence of opposite pairs eventually agrees for each fixed test. No one fixed pair evades all equality tests. Neither direction establishes separation.",
+      "evidence": {
+        "blob": "a91910a4ae274e05244ab36b3ac6333b38eb8c79",
+        "commit": "243185caaf5a09a96cb0eba3c5782907bdcf5c40",
+        "path": "20261222-repo-obelisk-research-20261220/sources/worktree/pnp-resume-01a29159/context/README.md"
+      }
+    },
+    {
+      "id": "K02",
+      "aliases": [
+        "F11",
+        "Walsh"
+      ],
+      "uses": [
+        "K01"
+      ],
+      "status": "reported",
+      "source": "overnight",
+      "locator": "3",
+      "hypotheses": "One common fibre containing all k-bit targets. Pick one representative per target and weight equally.",
+      "statement": "The 2^k Walsh characters are orthogonal by cancellation. k bits of answer entropy coexist with 2^k−1 nonconstant directions. Constructing such fibres efficiently is separate.",
+      "evidence": {
+        "blob": "64863486530622484a0cac637f644d626fb528fa",
+        "commit": "d92abba426b55635cc47e15e88d22c280556e9bf",
+        "path": "recovery-20261228/reports/Codex-midnight-to-morning-breakthrough-chain.md"
+      }
+    },
+    {
+      "id": "K03",
+      "aliases": [
+        "M8",
+        "M9",
+        "M11"
+      ],
+      "uses": [
+        "P02"
+      ],
+      "status": "corrected",
+      "source": "universality",
+      "locator": "M5 and M8–M11",
+      "hypotheses": "Four marked Majoranas, literal real-coefficient controls and routing in the stated chart.",
+      "statement": "The antiunitary invariant obstructs full unitary density. The source corrects the numerical claim to USp(8), with SU(8) after adding the non-real control phase.",
+      "evidence": {
+        "blob": "d6942b0ae11ec9ee5dab9d96de8d733e5b071ff5",
+        "commit": "d5d8ba304395a97e989f7692ed746ac99ab48193",
+        "path": "algorithm-20261223/joint-closure/LEDGER.md"
+      }
+    },
+    {
+      "id": "K04",
+      "aliases": [
+        "positive-receipt"
+      ],
+      "uses": [
+        "F15"
+      ],
+      "status": "reported",
+      "source": "positive-receipt",
+      "locator": "Exact theorem",
+      "hypotheses": "Unknown nondegenerate alternating law in disclosed dimension 2t, t≥1. Sound labelled pair answers.",
+      "statement": "Minimum certificate size 2t(t−1) can be attained with positive answers alone. The certificate does not identify where to query an unknown law.",
+      "evidence": {
+        "blob": "8b9cb065dfc58f220c143a63a34acbd8f9bf09bb",
+        "commit": "8b5b4bdb234542f75713589fe2141f1613ded792",
+        "path": "new/positive-receipt-certificate/README.md"
+      }
+    },
+    {
+      "id": "K05",
+      "aliases": [
+        "unlabelled-inverse"
+      ],
+      "uses": [
+        "F22"
+      ],
+      "status": "reported",
+      "source": "rollback",
+      "locator": "General constructive theorem",
+      "hypotheses": "Layered residual graph of fixed-length admissible words, inverse receives no action label.",
+      "statement": "Each incoming labelled history must remain distinct for rollback. Starting with one root copy, sum predecessor multiplicities over incoming labelled edges.",
+      "evidence": {
+        "blob": "ee13fdf5b379ec3a58062acca09382b946273c8b",
+        "commit": "1a68eac0473dd6715c744348f68b1054e232ae2d",
+        "path": "new/joint-acquisition-frontier/UNLABELLED-ROLLBACK-20270101.md"
+      }
+    },
+    {
+      "id": "C01",
+      "aliases": [
+        "Core-I"
+      ],
+      "uses": [
+        "P01"
+      ],
+      "status": "conditional",
+      "source": "C01",
+      "locator": "1–2",
+      "hypotheses": "Even m distinct cases in a full binary cube summing to zero. B is parity of overlap of evaluated linear reads.",
+      "statement": "If rank B=2s>0 then m≥2s+2 since the even-weight space has a one-dimensional radical. Half the even weight modulo two polarizes to B.",
+      "evidence": {
+        "blob": "ecd48d98264a80ec2a42053de9bd25b6040542b7",
+        "commit": "1a68eac0473dd6715c744348f68b1054e232ae2d",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/PROOF.md"
+      }
+    },
+    {
+      "id": "C02",
+      "aliases": [
+        "Core-II"
+      ],
+      "uses": [
+        "C01",
+        "F15"
+      ],
+      "status": "conditional",
+      "source": "C02",
+      "locator": "1",
+      "hypotheses": "Invertible grade update F and spanning query set with evaluations retained.",
+      "statement": "The transported case must be F inverse transpose applied to the old case. A static chart need not realize the motion.",
+      "evidence": {
+        "blob": "2488bfa437a0ce5f8b03b1d9073b48240089326c",
+        "commit": "1a68eac0473dd6715c744348f68b1054e232ae2d",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/MOVING-ATLAS-THEOREM.md"
+      }
+    },
+    {
+      "id": "C03",
+      "aliases": [
+        "Core-III"
+      ],
+      "uses": [
+        "C01"
+      ],
+      "status": "conditional",
+      "source": "C03",
+      "locator": "1",
+      "hypotheses": "Ten-case rank-eight construction, signed representation and five anticommuting symmetric involutions.",
+      "statement": "The traceless part of I+ΣxᵢGᵢ squares to Σxᵢ² I. Positivity gives the unit ball in these coordinates.",
+      "evidence": {
+        "blob": "879ef74217bf4fc40751b8b022d8540f78cafb04",
+        "commit": "1a68eac0473dd6715c744348f68b1054e232ae2d",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/STATE-GEOMETRY-THEOREM.md"
+      }
+    },
+    {
+      "id": "C04",
+      "aliases": [
+        "Core-IV"
+      ],
+      "uses": [
+        "C03"
+      ],
+      "status": "conditional",
+      "source": "C04",
+      "locator": "common source theorem",
+      "hypotheses": "Normalized joint quaternionic matrix A with left and right actions.",
+      "statement": "AA* and A*A have equal singular-value squares, hence equal local radii and spectral entropies. Arbitrary independent radii need a different model.",
+      "evidence": {
+        "blob": "2699fa9f6a7fffde8feeb7a71896ba6e602559d9",
+        "commit": "1a68eac0473dd6715c744348f68b1054e232ae2d",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/QUATERNIONIC-CONTINUUM.md"
+      }
+    },
+    {
+      "id": "C05",
+      "aliases": [
+        "Core-V"
+      ],
+      "uses": [
+        "C04",
+        "G01"
+      ],
+      "status": "reported",
+      "source": "C05",
+      "locator": "1–3",
+      "hypotheses": "Declared split bracket and same-source five-axis lift.",
+      "statement": "Two folds can share the counted variance split. Distinct-factor pure marginals must still obey equal radii. A split commutator is not Hamilton quaternion multiplication.",
+      "evidence": {
+        "blob": "3ebccb9bba2c2240ab9f24c5b2571f1616688a10",
+        "commit": "1a68eac0473dd6715c744348f68b1054e232ae2d",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/CONE-QUATERNION-CORRESPONDENCE.md"
+      }
+    },
+    {
+      "id": "C06",
+      "aliases": [
+        "Core-VI"
+      ],
+      "uses": [
+        "C05"
+      ],
+      "status": "conditional",
+      "source": "C06",
+      "locator": "2–3",
+      "hypotheses": "Fixed depth d with absolute value below one, two complex coordinates of squared norms U,V.",
+      "statement": "At U=V=(1−d²)/2 phases form a Clifford torus in the fixed-depth sphere. An area or volume reading requires the chosen measure.",
+      "evidence": {
+        "blob": "3699cb5a756d54f5e45c78660e071aff33e571c9",
+        "commit": "1a68eac0473dd6715c744348f68b1054e232ae2d",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/HOPF-CONE-AND-MEASURE.md"
+      }
+    },
+    {
+      "id": "C07",
+      "aliases": [
+        "Core-VII"
+      ],
+      "uses": [
+        "C03"
+      ],
+      "status": "reported",
+      "source": "C07",
+      "locator": "5",
+      "hypotheses": "Matching family and specified locator readout.",
+      "statement": "The reported generic four fixed or three adaptive reads rise to eight or seven at flatness.",
+      "evidence": {
+        "blob": "48bf4294243c3aa59d55a369f9d76e17c7eb119e",
+        "commit": "1a68eac0473dd6715c744348f68b1054e232ae2d",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/MATCHING-CONTINUUM-THEOREM.md"
+      }
+    },
+    {
+      "id": "C08",
+      "aliases": [
+        "Core-VIII"
+      ],
+      "uses": [
+        "C03"
+      ],
+      "status": "conditional",
+      "source": "C08",
+      "locator": "1",
+      "hypotheses": "Faithful unital real representation of the full M16(R) action with multiplicity k.",
+      "statement": "Commuting J²=−I needs even k by determinants on the multiplicity space. Two copies suffice via the standard two-dimensional rotation.",
+      "evidence": {
+        "blob": "4fd9ff5a22628ac58bfb3def60ff8bbece68dac1",
+        "commit": "1a68eac0473dd6715c744348f68b1054e232ae2d",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/NATIVE-PHASE-CONTROL.md"
+      }
+    },
+    {
+      "id": "C09",
+      "aliases": [
+        "Core-IX"
+      ],
+      "uses": [
+        "C08"
+      ],
+      "status": "reported",
+      "source": "C09",
+      "locator": "1–3",
+      "hypotheses": "Protected coherent address operation, clean mixer and paid address phase.",
+      "statement": "The source obtains a shared half-angle up to scalar. Exact controlled use must preserve relative scalar information.",
+      "evidence": {
+        "blob": "b846018140722b7f9645445253394ddceaa3d151",
+        "commit": "1a68eac0473dd6715c744348f68b1054e232ae2d",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/PROTECTED-ADDRESS-PHASE.md"
+      }
+    },
+    {
+      "id": "C10",
+      "aliases": [
+        "Core-X"
+      ],
+      "uses": [
+        "C03"
+      ],
+      "status": "reported",
+      "source": "C10",
+      "locator": "1",
+      "hypotheses": "Normalized real rank-one input and the specified triple-copy channel.",
+      "statement": "Return fidelity attains one on the 4,320 stabilizer rays and one sixth on the 61,440 flat rays.",
+      "evidence": {
+        "blob": "5426d46da625a0edfe954f7cb2dc24f003fb5c7f",
+        "commit": "1a68eac0473dd6715c744348f68b1054e232ae2d",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/TRIPLE-COPY-ENTROPY-AND-NATIVE-COMPLEX-SECTOR.md"
+      }
+    },
+    {
+      "id": "C11",
+      "aliases": [
+        "Core-XI"
+      ],
+      "uses": [
+        "C10"
+      ],
+      "status": "reported",
+      "source": "C11",
+      "locator": "1",
+      "hypotheses": "Pure rays on an orbit of the designated complex structure.",
+      "statement": "The range of the triple-copy fidelity is at most 1/4 and the chart variance range at most 2/27, both sharp in the source.",
+      "evidence": {
+        "blob": "b2ab93be9cbac0f5797e2806e031bc361346d63e",
+        "commit": "1a68eac0473dd6715c744348f68b1054e232ae2d",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/PHASE-LOSS-AND-HIGHER-ORDER-RESOURCE.md"
+      }
+    },
+    {
+      "id": "C12",
+      "aliases": [
+        "Core-XII"
+      ],
+      "uses": [
+        "C11"
+      ],
+      "status": "reported",
+      "source": "C12",
+      "locator": "1",
+      "hypotheses": "Odd-share parity encoding and the stated parity-and-difference permutation.",
+      "statement": "Paired difference labels are uniform independently of the logical input. Their XOR controls residual conjugation. Dropping the labels changes the channel.",
+      "evidence": {
+        "blob": "cddd7f98de9be6995e75f4975a4ec7195fa2ec54",
+        "commit": "1a68eac0473dd6715c744348f68b1054e232ae2d",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/PARITY-DESCENT-AND-COHERENT-RECOVERY.md"
+      }
+    },
+    {
+      "id": "C13",
+      "aliases": [
+        "Core-XIII",
+        "v3-L3"
+      ],
+      "uses": [
+        "C12"
+      ],
+      "status": "definition",
+      "source": "C13",
+      "locator": "1–2",
+      "hypotheses": "v3 nonzero excitation, finite capacity, normalized state ρ, Hamiltonian pinching E, natural-log entropy.",
+      "statement": "D=L2 κ_conn (exp(−Sρ)−exp(−S(Eρ))). This version of L3 replaces the older departure wording only in the v3 scope.",
+      "evidence": {
+        "blob": "da7b115eb4b2e1cb408eb17d4339f8cfeb3dd61c",
+        "commit": "1a68eac0473dd6715c744348f68b1054e232ae2d",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/L2-L3-STATE-LAW-AND-NATIVE-INTERFACE.md"
+      }
+    },
+    {
+      "id": "C14",
+      "aliases": [
+        "Core-XIV"
+      ],
+      "uses": [
+        "C12",
+        "C13"
+      ],
+      "status": "reported",
+      "source": "C14",
+      "locator": "1",
+      "hypotheses": "Odd-share masked family, continuous flow preserving every encoded state within that family, Hamiltonian sum of proper-subset terms.",
+      "statement": "The induced logical flow is stationary. Nontrivial exact all-input motion needs interaction order n.",
+      "evidence": {
+        "blob": "9e7552a953904d98db0e7072eb0a931489893b53",
+        "commit": "1a68eac0473dd6715c744348f68b1054e232ae2d",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/LOCALITY-DYNAMISM-AND-MASK-PRESERVATION.md"
+      }
+    },
+    {
+      "id": "C15",
+      "aliases": [
+        "Core-XV"
+      ],
+      "uses": [
+        "C12",
+        "F09"
+      ],
+      "status": "conditional",
+      "source": "C15",
+      "locator": "3",
+      "hypotheses": "Orthogonal conditional expectation P and unitary conjugation T on operator space, reverse T*.",
+      "statement": "P−PT*PTP=((I−P)TP)*((I−P)TP). Keeping the gauge permits exact return. Independent reset can lose it.",
+      "evidence": {
+        "blob": "6d1a65fe4c959eb310fedbdaeedb126032e612f6",
+        "commit": "1a68eac0473dd6715c744348f68b1054e232ae2d",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/PARITY-GAUGE-DYNAMISM-AND-F09-RETURN.md"
+      }
+    },
+    {
+      "id": "C16",
+      "aliases": [
+        "Core-XVI"
+      ],
+      "uses": [
+        "C08",
+        "C15"
+      ],
+      "status": "reported",
+      "source": "C16",
+      "locator": "2–4",
+      "hypotheses": "Common seven actors, calibrated midpoint and installed parity interface.",
+      "statement": "The calibrated midpoint supplies the common SU(8) resource. The hidden gauge read additionally requires the reference switch and causal access.",
+      "evidence": {
+        "blob": "f41d2bbb830743e6fb27de048b90a0dd0adfc517",
+        "commit": "1a68eac0473dd6715c744348f68b1054e232ae2d",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/NATIVE-MIDPOINT-AND-QUATERNIONIC-REFERENCE.md"
+      }
+    },
+    {
+      "id": "C17",
+      "aliases": [
+        "Core-XVII",
+        "Markov-expression"
+      ],
+      "uses": [
+        "C15",
+        "F22"
+      ],
+      "status": "reported",
+      "source": "C17",
+      "locator": "1–3",
+      "hypotheses": "Connected wired components with paired grades and admitted signed two-edge operations.",
+      "statement": "Single-grade parity can miss the sign of iHK for anticommuting pair operators H,K. A continuation-sufficient state must retain this distinction if that read is admitted.",
+      "evidence": {
+        "blob": "39822cda850d1d4edd1dc3f6249e0aaa10c0debe",
+        "commit": "1a68eac0473dd6715c744348f68b1054e232ae2d",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/PORT-WIRING-FUSION-MARKOV-EXPRESSION.md"
+      }
+    },
+    {
+      "id": "C18",
+      "aliases": [
+        "Core-XVIII"
+      ],
+      "uses": [
+        "C17"
+      ],
+      "status": "conditional",
+      "source": "C18",
+      "locator": "1–3",
+      "hypotheses": "Graph incidence map over q labels with n vertices, c components, target laws constant on and disjoint across kernel cosets.",
+      "statement": "Component constants form a kernel of size q^c. The sharp number of records is q^(n−c). Assigning stochastic weights is an extra step.",
+      "evidence": {
+        "blob": "4465e178912ad7b8aff4af540ca04821ab8ee3d3",
+        "commit": "1a68eac0473dd6715c744348f68b1054e232ae2d",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/NONINVERTIBLE-FUSION-INDIVISIBLE-STOCHASTIC-REPAIR.md"
+      }
+    },
+    {
+      "id": "C19",
+      "aliases": [
+        "Core-XIX"
+      ],
+      "uses": [
+        "C17",
+        "G02"
+      ],
+      "status": "reported",
+      "source": "C19",
+      "locator": "2–3",
+      "hypotheses": "Full V^n on a path, n≥3, nondegenerate binary dimension b>2, complete charged triple menu, first-edge pair question.",
+      "statement": "For h≥1 continuation width is b(min(n,2h+2)−1). Two paired axes individually have zero total charge. Their overlapping sum has charge B(a,b).",
+      "evidence": {
+        "blob": "5623bbc8109407453fd14fa7cc71783f23355c30",
+        "commit": "1a68eac0473dd6715c744348f68b1054e232ae2d",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/CHARGED-PORT-CRITICAL-EXPONENTIAL-AND-LOOSE-THREADS.md"
+      }
+    },
+    {
+      "id": "C20",
+      "aliases": [
+        "Core-XX"
+      ],
+      "uses": [
+        "C19"
+      ],
+      "status": "finite-rust",
+      "source": "C20",
+      "locator": "2–3, CoreXX-E/U",
+      "hypotheses": "Three-share E/U original 16 paired axes plus the specified 17th resource.",
+      "statement": "62 unsigned judgments per chart pass and their inversions fail. Signed simultaneous controllability uses additional phase and menu hypotheses.",
+      "evidence": {
+        "blob": "8616567a13dd892b12f14401d844455af192acf1",
+        "commit": "1a68eac0473dd6715c744348f68b1054e232ae2d",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/MINIMUM-SHARED-CHARGED-EXECUTION.md"
+      }
+    },
+    {
+      "id": "C21",
+      "aliases": [
+        "Core-XXI"
+      ],
+      "uses": [
+        "C20"
+      ],
+      "status": "reported",
+      "source": "C21",
+      "locator": "3",
+      "hypotheses": "Specified 15 additional independent queries and worst-chart fresh Majorana resource tariff.",
+      "statement": "Cost-six rank including the root is 11. Five more directions need cost ten. The attaining menu has maximum ten and sum 110.",
+      "evidence": {
+        "blob": "a9f01f172e52a68fe9ac79170562486d53e6a392",
+        "commit": "1a68eac0473dd6715c744348f68b1054e232ae2d",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/PHYSICAL-NULLITY-OPTIMAL-PORT-CONTINUATION.md"
+      }
+    },
+    {
+      "id": "C22",
+      "aliases": [
+        "Core-XXII"
+      ],
+      "uses": [
+        "C20"
+      ],
+      "status": "reported",
+      "source": "C22",
+      "locator": "Exact statement",
+      "hypotheses": "Connected graph n≥3, native eight-dimensional E/U space, spanning tree and designated additional type.",
+      "statement": "Full nonradical grade reach from one nonradical seed costs exactly 8(n−1)+1 transvection axes. Even n retains a radical.",
+      "evidence": {
+        "blob": "a3d28d936380da5ba836f4a8c467dbd1d50ac38f",
+        "commit": "1a68eac0473dd6715c744348f68b1054e232ae2d",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/ALL-SIZE-ONE-EXTRA-PORT-CONTROL.md"
+      }
+    },
+    {
+      "id": "C23",
+      "aliases": [
+        "Core-XXIII"
+      ],
+      "uses": [
+        "C22"
+      ],
+      "status": "finite-rust",
+      "source": "C23",
+      "locator": "1–3, CoreXXIII-E/U",
+      "hypotheses": "Three-share paired menu in both supplied fixtures.",
+      "statement": "124 unsigned judgments pass and reverse. The separate affine-hull obstruction concerns the paired-axis stock, not every charged library.",
+      "evidence": {
+        "blob": "b963e3519ff72858bec523ff2e0bfa82387ff70f",
+        "commit": "1a68eac0473dd6715c744348f68b1054e232ae2d",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/AFFINE-CLOSURE-CONTROL-AND-FUSION-COHERENCE.md"
+      }
+    },
+    {
+      "id": "C24",
+      "aliases": [
+        "Core-XXIV"
+      ],
+      "uses": [
+        "C18",
+        "C23"
+      ],
+      "status": "reported",
+      "source": "C24",
+      "locator": "1",
+      "hypotheses": "Pointed category on binary W of dimension d, marked cubic class f, invisible difference space K and transitive module boundary.",
+      "statement": "Minimum label bits are d−max dim H over H≤K with f restricted to H zero. Sufficiency requires a trivializing cochain.",
+      "evidence": {
+        "blob": "8462eb8dca68ab8642e932299ee4a3ef26e70b7b",
+        "commit": "1a68eac0473dd6715c744348f68b1054e232ae2d",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/ANOMALOUS-BOUNDARY-MEMORY-AND-FUSION-CONTROL.md"
+      }
+    },
+    {
+      "id": "C25",
+      "aliases": [
+        "Core-XXV"
+      ],
+      "uses": [
+        "C24",
+        "P02"
+      ],
+      "status": "finite-signed",
+      "source": "C25",
+      "locator": "1–4, core25-replay.py",
+      "hypotheses": "Fixed three-share hyperbolic Q, nonzero s, transvection using its polarization.",
+      "statement": "Preservation iff Q(s)=1. Signed reference checks both charts, 65,536 reports each and deletion controls. Catalogue price 112 and 203 pulses use different units from C21.",
+      "evidence": {
+        "blob": "d3e841b0f9906b3d4f15e43f757fd1c1ef4007ad",
+        "commit": "1a68eac0473dd6715c744348f68b1054e232ae2d",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/FIXED-FUSION-CLASS-CHARGED-COMPILER.md"
+      }
+    },
+    {
+      "id": "C26",
+      "aliases": [
+        "Core-XXVI"
+      ],
+      "uses": [
+        "C25"
+      ],
+      "status": "finite-phase",
+      "source": "C26",
+      "locator": "Theorems 1–3 and core26-replay.js",
+      "hypotheses": "Fixed trilinear pointed representative, charged axis, prescribed bilinear quarter-phase cost.",
+      "statement": "Source derives one necessary and sufficient quarter term with sign corrections and a cyclic square lift. Replay matches 16 fixture pairs including 8,192 cyclic tests. This is not a proof of all mixed relations.",
+      "evidence": {
+        "blob": "7426960d82730fe796ff1f48cd99fb82dd300937",
+        "commit": "1a68eac0473dd6715c744348f68b1054e232ae2d",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/CHARGED-FUSION-TENSORATOR-AND-PHASE-RANK.md"
+      }
+    },
+    {
+      "id": "C27",
+      "aliases": [
+        "Core-XXVII"
+      ],
+      "uses": [
+        "C26"
+      ],
+      "status": "finite-phase",
+      "source": "C27",
+      "locator": "2–3 and core27-replay.js",
+      "hypotheses": "Sixteen shared axes, fixed XXVI gauges, one sign-bilinear correction per axis.",
+      "statement": "Both charts admit separate pairwise corrections. The joint system is inconsistent. The 31-row witness sums to zero coefficients with right hand side one.",
+      "evidence": {
+        "blob": "3db20ec2ddf821ec12b711ba155b714a9335b2a3",
+        "commit": "1a68eac0473dd6715c744348f68b1054e232ae2d",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/PAIRWISE-FUSION-RELATIONS-AND-COMMON-COHERENCE.md"
+      }
+    },
+    {
+      "id": "C28",
+      "aliases": [
+        "Core-XXVIII"
+      ],
+      "uses": [
+        "C27"
+      ],
+      "status": "finite-phase",
+      "source": "C28",
+      "locator": "2–4 and core28-gl4-nonsplit.js",
+      "hypotheses": "Hyperbolic pointed representative, all center actions queried, binary dimension d=16.",
+      "statement": "The full mod-four reduction kernel has dimension 120 by the alternating-matrix count. The GL4 obstruction has 1,152 equations and rank 177. Satisfying the finite triangle tests separately does not split the full extension.",
+      "evidence": {
+        "blob": "89b27b9d0b5c925ce636c38d59ebf74139764f54",
+        "commit": "1a68eac0473dd6715c744348f68b1054e232ae2d",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/GLOBAL-FUSION-CONTROL-MOD-FOUR-NONSPLITTING.md"
+      }
+    },
+    {
+      "id": "A01",
+      "aliases": [
+        "origin-92"
+      ],
+      "uses": [
+        "P02",
+        "F22"
+      ],
+      "status": "reported",
+      "source": "relational-origin",
+      "locator": "1 onward",
+      "hypotheses": "The specified ring update, two mobile residents and one genuine effective encounter.",
+      "statement": "A source/recipient distinction survives in the recipient charge. This does not force a first encounter.",
+      "evidence": {
+        "blob": "41117adf78c56f4edddd85cc81eb8983fcd4865c",
+        "commit": "2ca07ef42f89d12b61b8af5af20c4e00071cd2f2",
+        "path": "new/relational-origin/REPORT-92.md"
+      }
+    },
+    {
+      "id": "A02",
+      "aliases": [
+        "observer-51"
+      ],
+      "uses": [
+        "A01",
+        "F22"
+      ],
+      "status": "reported",
+      "source": "observer-composition",
+      "locator": "First activation",
+      "hypotheses": "Original eight, isolated versus interleaved six-hit menus.",
+      "statement": "Isolated hits cannot activate the next comparison in the stated test. Permitting participation during the hits changes that conclusion.",
+      "evidence": {
+        "blob": "23bb30ecd87d4fb9cdae508100532def61fbee9d",
+        "commit": "662c4b6e30e31974e1766960a2b4c6a441590793",
+        "path": "new/observer-composition/REPORT-51.md"
+      }
+    },
+    {
+      "id": "A03",
+      "aliases": [
+        "integration-33"
+      ],
+      "uses": [
+        "F22"
+      ],
+      "status": "physical-model",
+      "source": "integrative",
+      "locator": "report 33 and its ledger",
+      "hypotheses": "Two-write reversible service with exact readability of three independent Pauli labels, allowing history rotations.",
+      "statement": "The reported minimum message dimension is 64 under this contract. Dropping label readability changes the optimization.",
+      "evidence": {
+        "blob": "f0d40ecdf6db3f261756b16deb2c310ab0000fb3",
+        "commit": "fd44c34b816b7dfa847ea76ec5c3bc73621f473e",
+        "path": "new/integration/START-HERE.md"
+      }
+    },
+    {
+      "id": "A04",
+      "aliases": [
+        "master-continuity"
+      ],
+      "uses": [
+        "F15"
+      ],
+      "status": "physical-model",
+      "source": "master-unification",
+      "locator": "The theorem",
+      "hypotheses": "Fixed apparatus, private settings, specified three-slot fidelity F and terminal acceptance p.",
+      "statement": "F ≤ p ≤ F + 7(1−F)/8. Authentication or source continuity cannot be inferred if settings leak.",
+      "evidence": {
+        "blob": "a9a21974be329a1cd6f45b59f47e20b98f6ea052",
+        "commit": "5a085b0c66472f2112be9d40102f97460487f888",
+        "path": "new/master-unification/continuity/BRIDGE.md"
+      }
+    },
+    {
+      "id": "A05",
+      "aliases": [
+        "toy-sign"
+      ],
+      "uses": [
+        "P02"
+      ],
+      "status": "external-comparison",
+      "source": "pusey",
+      "locator": "Second pass",
+      "hypotheses": "Additive order trace invariant under all supplied turns in the cited comparison model.",
+      "statement": "Compare the silent toy trace with the signed trace B. Bare comparison without the frame is insufficient evidence for choosing the signed lift.",
+      "evidence": {
+        "blob": "e7ff4cb5b163971ac33f8eb1cbb904a9fbe47afa",
+        "commit": "d92abba426b55635cc47e15e88d22c280556e9bf",
+        "path": "framework-20261223/related/PUSEY.md"
+      }
+    },
+    {
+      "id": "A06",
+      "aliases": [
+        "fusion-P"
+      ],
+      "uses": [
+        "C24"
+      ],
+      "status": "separate-model",
+      "source": "nonabelian-fusion",
+      "locator": "P",
+      "hypotheses": "Pure projective image of the Fibonacci vacuum block, ordered leaves and positive meridians, 6≤n≤9.",
+      "statement": "The reported nine-strand inclusion index is six. This is a different category from the binary pointed model. No transport of this number is asserted.",
+      "evidence": {
+        "blob": "1264dededaa38000012fd25a1d79eb7e273ebb0c",
+        "commit": "0c0c137e090be673b9cca1691ba179ede3be5e34",
+        "path": "new/nonabelian-fusion/AUDIT.md"
+      }
+    },
+    {
+      "id": "A07",
+      "aliases": [
+        "source-occurrence"
+      ],
+      "uses": [
+        "A01",
+        "F16"
+      ],
+      "status": "open",
+      "source": "observable-act",
+      "locator": "opening argument",
+      "hypotheses": "Only the static comparison table and a possible turn are given.",
+      "statement": "A history that never performs the turn agrees with the same static inputs. Supply an occurrence law and an enabled selector or prove what excludes the idle history.",
+      "evidence": {
+        "blob": "7a5d57f384559b8a7a25e2045db857cdcbd29818",
+        "commit": "a0a80728065ef2151a393eac58058e13713649eb",
+        "path": "new/self-enactment/README.md"
+      }
+    },
+    {
+      "id": "U01",
+      "aliases": [
+        "common-action"
+      ],
+      "uses": [
+        "C28",
+        "C17",
+        "K05",
+        "A02"
+      ],
+      "status": "open",
+      "source": "C28",
+      "locator": "5",
+      "hypotheses": "Fixed physical command menu, identifiable source, admitted center questions and inverse interface.",
+      "statement": "Determine the reachable kernel and separate its observable cosets with a minimum continuation record. Exhibit same-grade histories that differ on a permitted future or prove none exist.",
+      "evidence": {
+        "blob": "89b27b9d0b5c925ce636c38d59ebf74139764f54",
+        "commit": "1a68eac0473dd6715c744348f68b1054e232ae2d",
+        "path": "new/joint-acquisition-frontier/core-concordance-v1/GLOBAL-FUSION-CONTROL-MOD-FOUR-NONSPLITTING.md"
+      }
+    },
+    {
+      "id": "A08",
+      "aliases": [
+        "attachment-52"
+      ],
+      "uses": [
+        "F15",
+        "A02"
+      ],
+      "status": "reported",
+      "source": "twins52",
+      "locator": "Which cut and which evidence",
+      "hypotheses": "Stationary stock in box 141, truthful synchronous pair, result and anonymous inventory readings.",
+      "statement": "The exhibited four monitor histories agree on this record. Recovering their attachment needs at least four labels. Requiring nonconsuming operand access changes the test.",
+      "evidence": {
+        "blob": "de53c399bbd984818b5c3b2af7874b3a6df6328a",
+        "commit": "a14ff3aa40fd28aabfecf6d5cff0d50abea5e1c2",
+        "path": "new/entropy-geometric-frontier-20261228/attach52/Twins.md"
+      }
+    },
+    {
+      "id": "A09",
+      "aliases": [
+        "coherence-split"
+      ],
+      "uses": [
+        "F09",
+        "A04"
+      ],
+      "status": "conditional",
+      "source": "split",
+      "locator": "A larger target at the very same cuts",
+      "hypotheses": "Wide acceptance contract with Fw=1, sector overlaps γ of unit environment vectors, q the mean square modulus and μ the modulus of their mean.",
+      "statement": "1−μ²=(q−μ²)+(1−q). The first term is nonnegative by variance, the second by the unit-vector bound. Retained dispersion and escaped information can have identical total loss.",
+      "evidence": {
+        "blob": "00e1ee777ee005370bffeb149c7d9e6d9c5525a5",
+        "commit": "7e2f3f98dc3aed90596c6a89b8a0b370cf7772ec",
+        "path": "new/master-unification/continuity/SPLIT.md"
+      }
+    },
+    {
+      "id": "A10",
+      "aliases": [
+        "integration-34"
+      ],
+      "uses": [
+        "A03"
+      ],
+      "status": "reported",
+      "source": "two-write",
+      "locator": "Theorem 1",
+      "hypotheses": "Minimum memory for the two-write service, arbitrary legal turns before terminal choice and the stated equal sender marginal.",
+      "statement": "The source reduces the feasible dimension and retained spectrum to a real product writer with one fixed hidden unitary. Identification of individual dilation histories is separate.",
+      "evidence": {
+        "blob": "046d8d022ff3f2ce47c044691a2fd3e4dc666ae7",
+        "commit": "8b15558e3a2680d13c81c2112f41331775192503",
+        "path": "new/integration/report-34/01-reduction.md"
+      }
+    },
+    {
+      "id": "A11",
+      "aliases": [
+        "origin-94"
+      ],
+      "uses": [
+        "A01",
+        "A08"
+      ],
+      "status": "reported",
+      "source": "origin94",
+      "locator": "1",
+      "hypotheses": "Typed stationary set, arbitrary panel width, original moving residents, one permitted hot actor, relaxed circuit protection.",
+      "statement": "One write is necessary and sufficient for the specified marker reading. It changes the stationary span, so the earlier preservation contract cannot be silently imported.",
+      "evidence": {
+        "blob": "140173f5fcdbae91285bfda0a97bc7fba395ecc3",
+        "commit": "1341f7d01993b01c73d01491c5ea9a05e861c14a",
+        "path": "new/relational-origin/REPORT-94.md"
+      }
+    }
+  ],
+  "discovery": {
+    "blobs": 82558,
+    "anchors": "anchors.tsv.gz",
+    "imports": "imports.tsv.gz",
+    "historical": "historical.tsv.gz",
+    "status": "unreviewed"
+  }
+}

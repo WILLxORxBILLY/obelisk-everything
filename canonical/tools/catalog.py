@@ -1,0 +1,86 @@
+"""Compile or check the reviewed map and the independent, unreviewed source queue."""
+from pathlib import Path
+import argparse, csv, gzip, hashlib, json, re, subprocess as sp
+from intake import ROOT, PINS, git, ORIGIN
+
+def require(ok,why):
+    if not ok:
+        raise SystemExit(why)
+
+def load(path):
+    return json.loads(path.read_text())
+
+def build(directory, check):
+    def emit(name, value):
+        path=directory/name
+        if check:
+            require(path.read_text()==value, f'Stale {path}')
+        else:
+            path.write_text(value)
+    snap=load(directory/'manifest.json')
+    census=load(directory/'census.json')
+    require(snap['cutoff_utc']==census['snapshot'],'Stale census')
+    require(snap['repository']==ORIGIN,'Repository mismatch')
+    hist=load(directory/'historical.json')
+    for name,digest in {**snap['sha256'],**census['sha256'],'historical.tsv.gz':hist['sha256']}.items():
+        require(hashlib.sha256((directory/name).read_bytes()).hexdigest()==digest,name)
+    with gzip.open(directory/'history.tsv.gz','rt') as rows:
+        commits={line.split('\t')[0] for line in rows}
+    require(len(commits)==snap['commits'],'Commit count mismatch')
+    pins=load(directory/'sources.json')
+    lanes=load(directory/'lanes.json')
+    def verify(s):
+        c,p,b=s['commit'],s['path'],s['blob']
+        require(re.fullmatch('[0-9a-f]{40}',c) and re.fullmatch('[A-Za-z0-9_./-]+',p),p)
+        require(git('rev-parse','--verify',c+':'+p).decode().strip()==b,p)
+        return f'{ORIGIN}/blob/{c}/{p}'
+    for s in [*pins['anchors'].values(),*lanes.values(),*hist['sources']]:
+        verify(s)
+    for local,s in pins['imports'].items():
+        verify(s)
+        require(git('hash-object',local).decode().strip()==s['blob'],local)
+    ids=set()
+    aliases=set()
+    nodes=[]
+    md=['# Reviewed claims and source reports','',
+        'Each entry gives the hypothesis before the conclusion. The source link fixes the commit. See [replay instructions](../REPLAY.md) for status meanings and the exact test scope. Dependencies include mathematical context and comparisons, so a link alone never transfers proof status.','']
+    with (directory/'claims.psv').open() as f:
+        for row in csv.DictReader(f,delimiter='|'):
+            key=row['id']
+            require(None not in row and row['statement'] and key not in ids,key)
+            ids.add(key)
+            row['aliases']=row['aliases'].split(',')
+            for a in row['aliases']:
+                require(a not in aliases,a)
+                aliases.add(a)
+            row['uses']=row['uses'].split()
+            require(all(k in ids-{key} for k in row['uses']),f'Unresolved or cyclic dependency {key}')
+            src=pins['anchors'][row['source']]
+            row['evidence']=src
+            nodes.append(row)
+            links=', '.join(f'[{k}](#{k.lower()})' for k in row['uses']) or 'input'
+            md.extend(['## '+key,'',f"**{', '.join(row['aliases'])}** · {row['status']} · [source]({verify(src)}) · {row['locator']}",'',
+                       row['hypotheses'],'',row['statement'],'','Depends on '+links+'.',''])
+    require(not ids&aliases,'Ambiguous alias')
+    emit('THEOREMS.md','\n'.join(md))
+    routes=['# Branch directory','',f"Snapshot {snap['cutoff_utc']}. Each tip opens its immutable tree. The last column opens one reading selected for this lane, which may predate that tip. See [the manifest](manifest.json) for root trees, common bases and counts.",'',
+            'Branch | Tip | Ahead of snapshot main | Selected reading','---|---|---:|---']
+    for name,d in snap['refs'].items():
+        c=d['peeled']
+        if d['kind']=='commit':
+            require(c in commits and git('rev-parse',c+'^{tree}').decode().strip()==d['tree'],name)
+        s=lanes.get(name)
+        item=f"[{Path(s['path']).stem}]({verify(s)})" if s else 'preservation' if name.startswith('heads/archive/') or name=='heads/main' else 'pending review'
+        routes.append(f"{name.removeprefix('heads/')} | [{c[:9]}]({ORIGIN}/tree/{c}) | {d['ahead_main']} | {item}")
+    emit('LANES.md','\n'.join(routes)+'\n')
+    emit('graph.json',json.dumps(dict(cutoff=snap['cutoff_utc'],claims=nodes,
+         discovery=dict(blobs=snap['distinct_tip_blobs'],anchors='anchors.tsv.gz',imports='imports.tsv.gz',
+                        historical='historical.tsv.gz',status='unreviewed')),ensure_ascii=False,indent=2)+'\n')
+    print(len(nodes),'claims',len(lanes),'lane readings',len(pins['imports']),'byte-identical imports')
+
+if __name__=='__main__':
+    ap=argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('directory',type=Path,nargs='?',default=PINS)
+    ap.add_argument('--check',action='store_true')
+    args=ap.parse_args()
+    build(args.directory,args.check)
