@@ -1,4 +1,6 @@
 # Which act survives removal of the selector?
+[Nine sources force 255 into the source set. Ten let it come last.](LAST.md)
+
 [Unique invisible update and its charge barrier](TURN.md)
 [All-route collapse and the remaining bit](COLLAPSE.md)
 [Beginningless histories without a selector](INFINITE.md) · [The last unnamed plane](PLANE.md)

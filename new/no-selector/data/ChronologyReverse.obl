@@ -1,0 +1,6 @@
+model Histories { case 2 }
+read cube = [0,0]
+read source = [1,0]
+prove covers([cube],source)
+prove force(cube,0,source,1)
+prove force(cube,0,source,0)

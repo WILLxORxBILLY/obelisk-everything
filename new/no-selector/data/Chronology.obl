@@ -1,0 +1,6 @@
+model Histories { case 2 }
+read cube = [0,0]
+read source = [1,0]
+refute covers([cube],source)
+refute force(cube,0,source,1)
+refute force(cube,0,source,0)
