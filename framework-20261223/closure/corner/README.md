@@ -27,7 +27,7 @@ Run 97: each record brings a place of its own, with five things each two other. 
 
 **So with nothing sure there is no time.** (A first version said "no record, no time". That was too strong: one sure thing is enough to mark a corner in two of the six fives.)
 
-**One limit, up here and not only in section 7.** "Just one" holds once a set of five is chosen. A record's place has six such sets. In two the sure one is the thing, in two the record, and in two "they agree". So one record offers three times. (Counted by the Finster session for all 90 records.) Two things bring it back to one. As long as nobody has read the answer, only "they agree" is sure (run 99). And if thing and record may change places, only "they agree" stays (Finster).
+**One limit, up here and not only in section 7.** "Just one" holds once a set of five is chosen. A record's place has six such sets. In two the sure one is the thing, in two the record, and in two "they agree". So one record offers three times. (Counted by the Finster session for all 90 records.) Two things bring it back to one. As long as nobody has read the answer, only "they agree" is sure (run 99). And two acts make thing and record change places, in any world. Only "they agree" stays (Finster; Lean: `Shared.change_places`, run 99).
 
 ---
 
@@ -116,7 +116,6 @@ All give one against three. I have **not** shown that they speak of the same len
 
 - **That the times of two records agree.** Each record has its own. Nothing here joins them.
 - **How the cells fill a world.** The known theory of this kind has the same cell: a tetrahedron at one moment, and all its corners joined to one point at another. It needs a second sort as well, three corners against two. [Known: Ambjørn, Jurkiewicz and Loll] Here "only the thing is sure" splits the five into two and three. That looks like the second sort. I show no more than that.
-- **That thing and record may change places.** One of them was written first.
 - **Which five.** A record's place has six sets of five. Each has just one sure corner. In two of the six it is "they agree", in two the thing, in two the record.
 - **That the cone of step 27 and the cell of four ways have the same numbers** (section 3).
 - How long a moment is. The numbers p, s and t are free.

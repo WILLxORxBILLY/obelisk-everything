@@ -42,6 +42,8 @@ Nobody can be sure of two things that are other. So one reader has at most one t
 
 This also settles which of three is the time. Finster found that one record offers three: the thing, the record, and "they agree". As long as nobody has read the answer, only "they agree" is sure. [Mine]
 
+**And nothing tells the thing from its record.** Take any made thing v that is other to both, a way across. Let v act, and then h + r + v. Now the thing is where its record was, and the record where the thing was. What is kept stays, "they agree" stays, and so does all that is silent to v and to h + r. This holds in any world. [Lean: `change_places`; Program: 3,240 of 3,240 in the least world] Such a v lies in the record's own three cells, so nothing outside them is touched. [Mine, by run 97] Of the three only "they agree" stays where it is. So of the three times it is the one that needs no name. (Found by the Finster session, asked as a test by the Lincoln session.) Which of the two was written first is a fact of how they were made, and nobody reads that. (Run 92)
+
 ## 2. Two readers
 
 They share a time if both can be sure together of what each one keeps. That is so just when the two kept things are silent. [Lean: `share_iff`] If they are drawn blindly:
@@ -106,7 +108,7 @@ But look at how the ways of two cells stand to each other. Who has read an answe
 ## 9. Whose is what
 
 - **Known:** if each body has a time of its own, the laws fit only if their rules of change are silent to each other: P. A. M. Dirac 1932; S. Petrat and R. Tumulka, [arXiv:1308.1065](https://arxiv.org/abs/1308.1065). That is our "silent". That with two times nothing could be foretold: M. Tegmark, [arXiv:gr-qc/9702052](https://arxiv.org/abs/gr-qc/9702052). The friend in the box is E. P. Wigner's. I have seen search excerpts only.
-- **The Finster session:** the attack in section 1, `one_ray` and `leads_out`; three times for one record.
+- **The Finster session:** the attack in section 1, `one_ray` and `leads_out`; three times for one record, and that exchange picks one.
 - **The Lincoln session:** axis and direction; that "sure for the world" means a public fact.
 - **The Pusey session:** readers must hang together; no ring of readers turns the signs.
 - **Run 97** (two who keep are in step) and **run 94** (copies, and who can tell).
@@ -122,7 +124,7 @@ One time for all comes from one fact for all. Space does not come with it. But s
 
 ## 12. How it was checked
 
-- `Shared.lean`: 9 theorems, Lean 4.15.0 with Mathlib v4.15.0, exit 0, only the standard axioms. It stands alone.
+- `Shared.lean`: 10 theorems, Lean 4.15.0 with Mathlib v4.15.0, exit 0, only the standard axioms. It stands alone.
 - `G27.obl`: 25 judgments, all satisfied, and each one turned round alone is refused.
 - `shared.mjs`: no chance for the readers of one fact. Blind pairs of records with a fixed seed.
 - My first form of this said that thing, record and "they agree" are one time since all are sure. Finster's attack showed that this takes a way of space with it. Section 1 is the mended form.
