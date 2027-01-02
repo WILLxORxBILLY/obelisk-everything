@@ -1,0 +1,16 @@
+Bend     holds  prove force(real, 1, tell1, 1)                             Is
+Bend     holds  prove force(real, 1, rmax, 1)                              Is
+Bend     holds  prove force(real, 1, open0, 1)                             Is
+Bend     holds  prove force(real, 1, allnz, 1)                             Is
+Bend     holds  prove force(same, 1, real, 0)                              Isn't
+Bend     holds  prove force(flat, 1, real, 0)                              Isn't
+Bend     holds  prove force(flat, 1, tell1, 0)                             Isn't
+Bend     holds  prove force(same, 1, tell1, 1)                             Is
+Bend     holds  prove force(same, 1, allnz, 0)                             Isn't
+Bend     holds  prove force(same, 1, open0, 0)                             Isn't
+Bend     holds  prove covers([real], open0)                                determined
+Bend     holds  prove covers([real], allnz)                                determined
+Bend     holds  refute covers([real], tell1)                               collision (d2n3t8, d2n3t10)
+Bend     holds  prove force(real, 0, open0, 0)                             Isn't
+Bend     holds  refute covers([d0, d1], open0)                             collision (d2n3t0, d2n3t8)
+all hold: True 15
