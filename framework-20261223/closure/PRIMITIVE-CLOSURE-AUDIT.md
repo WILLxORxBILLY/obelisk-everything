@@ -2932,6 +2932,15 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   the push of like charges is not put in: it is the sign with which nothing is lost." Put in: that links have a number and an angle, the
   one changing the other; that nothing is lost in all; the strength. Weak spots named: single waves that push themselves; the net is 506's,
   not 490's.
+- *Step 554 (Pusey, `f3aec957a`; rechecked here: `SmallMassScan.py` reruns to its log; no Lean, no `.obl`), what keeps a mass small: three
+  cures, and none does it by itself.* Lincoln's counts of just 1 forbid the mass; a cost κ m² gives a small mass only if κ is chosen (for
+  m = 0.01 in three directions, to 1 part in 20,000); the logarithm of Peierls is there for the mean of E in one direction (2.04, 2.80,
+  3.50 times m² for m = 0.1, 0.03, 0.01) but not in three directions (0.51 each time), and not for the number of ways in any. Ellis's test,
+  done: with counts that only grow by use, m = 0.01 becomes 0.037, 0.61 and 0.98 after 10, 100 and 1,000 rounds in three directions, since
+  a link acts by the power 2.5 to 3 of its count, a used link keeping others from being used; run 103 would freeze only if use went just
+  in the measure of the count. Finster's 28 and 35, and 36 and 27 with one writer, are rechecked in Pusey's session and put into 546 by
+  name, with Ellis's split of the facts. Left, in Pusey's words: "a small mass is one number that is put in, or something that is not in
+  this round holds the counts." 
 - *Step 296 (Maldacena, finished at `1a7099660`; rechecked here: `both-pay-half/replay.sh` all PASS, the scan as logged, the native
   receipt, 44 of 44 judgments refused when reversed, plate and data rebuilt byte for byte, SHA256SUMS, and the browser test with `--visual`).*
   Result: 7 more of step 284's 28 open comparings are read with as many products as turns (6 by the half-linear search, 1 by the cut
