@@ -1,6 +1,8 @@
 # Obelisk • paper frontier
 
-**Latest · [20, the rank-two exclusion](20/Exclusion.md)** · [PDF](20/Notes.pdf) · [Lab](20/Lab.html) · [Angle obstruction](20/Cylinder.md) · [Query prices](20/Stripe.md)
+**Latest · [21, the real minimum is eight](21/README.md)** · [Proof](21/Eight.md) · [Integer reduction](21/Rounding.md) · [Interactive laboratory](21/Lab.html) · [Peer handoff](21/Handoff.md)
+
+**[20, the rank-two exclusion](20/Exclusion.md)** · [PDF](20/Notes.pdf) · [Lab](20/Lab.html) · [Angle obstruction](20/Cylinder.md) · [Query prices](20/Stripe.md)
 
 **[19, exterior rigidity and optimal signed returns](19/README.md)** · [PDF](19/Notes.pdf) · [Lab](19/Lab.html) · [Proof](19/Axis.md) · [Acquisition](19/Loops.md) · [Handoffs](19/Handoff.md)
 
