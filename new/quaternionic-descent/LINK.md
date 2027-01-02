@@ -9,7 +9,7 @@ Let S be the full positive-ray circle and A the real and imaginary axes in it (f
 The abelianization sends F to order two and C to order four. With an independent circle the degree-three group becomes C₂ ⊕ C₄ ⊕ D by the split cochain complex of the circle. In particular an ambient full-link calculation cannot use the finite order-64 answer without specifying what is being retained or quotiented out.
 
 **Forgetting the arcs.** S minus A consists of one orbit of open arcs with pointwise stabilizer K=⟨F²,C²⟩ ≅ C₂² for positive rays, or K=⟨F,C²⟩ ≅ C₄ × C₂ for projective lines. On the representative arc b vanishes. By excision the arc pair has Hⁱ(S,A;D_b)=Hⁱ⁻¹(BK;D). In the triple A⊂S⊂D², the connecting map
-     
+
     D = H¹(S,A) → H²(D²,S) = D
 
 is multiplication up to overall orientation by four or two respectively. Restrict to an ordinary fiber, which evaluates a Thom class on its disk with degree one. Sum the arc integrals around that boundary. Reversing an arc by a group element reverses the coefficient as well, giving the same contribution from each translate. This map is surjective, so restriction from the full relative disk to the two-axis pair is **zero** in degree two.

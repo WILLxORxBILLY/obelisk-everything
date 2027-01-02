@@ -49,3 +49,5 @@ There is a second incompatibility at the 256-label minimum. The kernel K of sign
 ## Reproduce
 
 From this directory compile with `g++ -O3 -std=c++17 verify_frames.cpp -o /tmp/verify_frames`, then run `python3 frames.py /tmp/verify_frames`. The formulas are mathematical controls adjacent to the native machine. Neither the scalar phase gate nor a G-action on prepared physical references is a new .obl instruction.
+
+**Convention control.** The real price is genuinely section-sensitive. For the *same* q choose hyperbolic coordinates and the cohomologous U(1) representative Σ xᵢ²yᵢ/2. On the five-space consisting of the first hyperbolic pair and the other three x-directions it restricts to x₁²y₁/2. The binary product x₁y₁ vanishes in the lifted group because it is the restricted extension class. Thus a real sign primitive exists on that stabilizer. The same transversal telescope extends it to eight frames. The order-eight lower bound is unchanged. The move from the pinned formula to this one is allowed in the U(1) equivalence, but not as a global binary rephasing, as witnessed by the different minima.

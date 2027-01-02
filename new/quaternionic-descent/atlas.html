@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk • Quaternionic reference lab</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f2ed;color:#172d36;margin:0;font:16px/1.5 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:32px 4%}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #b7c5c7;padding-bottom:14px}
+small,.mono,button,select,output{font:600 14px/1.4 ui-monospace,monospace}small{letter-spacing:.12em;font-size:12px}
+h1,h2{font:normal clamp(32px,5vw,59px)/1.08 Georgia,serif;letter-spacing:-.04em;margin:.55em 0 .3em}h2{font-size:30px;letter-spacing:-.02em}
+p{max-width:68ch;margin:10px 0 18px;color:#39515b}button,select{background:transparent;border:1px solid #acbcbe;border-radius:6px;color:inherit;cursor:pointer;padding:9px 12px}
+button:hover,select:hover{border-color:#172d36}button:focus-visible,select:focus-visible{outline:3px solid #db781a;outline-offset:2px}button[aria-pressed=true]{background:#173742;color:white;border-color:#173742}
+nav,.chips{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0}nav{margin-bottom:28px}
+.sheet{display:grid;grid-template-columns:1.23fr 1fr;gap:36px;background:white;border-radius:14px;padding:28px;box-shadow:0 3px 15px #10202a08}
+.map{display:grid;grid-template-columns:repeat(11,1fr);gap:3px;align-items:center;text-align:center;font:12px monospace;min-width:0}
+.map button{aspect-ratio:1;padding:0;border:0;border-radius:4px;width:100%;font:600 16px monospace}
+.pos{background:#bce7db;color:#104c42}.neg{background:#ffd5b4;color:#782c11}.empty{background:#e8edf0;color:#79919c}.map .sel{outline:2px solid #132e39;outline-offset:0}
+.track{background:#e5ebee;height:8px;margin:16px 0;display:flex;border-radius:12px;overflow:hidden}.track i{background:#117867}
+output{display:block;color:#0b6059;padding:10px 0}.count{font:42px/1.15 Georgia,serif;color:#075f54}.line{border-top:1px solid #d9e2e1;margin-top:22px;padding-top:14px}
+.chips button{min-width:52px}.legend{font-size:13px;display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}.legend span{padding:3px 7px;border-radius:5px}
+.bars{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}.bars div{border-radius:8px;text-align:center;padding:14px 0}.bars strong{display:block;font:34px Georgia}
+.frames{display:grid;gap:3px;margin:15px 0}.frames div{aspect-ratio:1;display:grid;place-items:center;font:13px monospace;background:#dce5e7;border-radius:3px}.frames .active{background:#0c665c;color:white}
+footer{font-size:13px;margin-top:26px;color:#465f67}label{display:block;margin:12px 0}section[hidden]{display:none}
+@media(max-width:760px){.sheet{grid-template-columns:1fr;gap:14px;padding:15px}main{padding:18px 3%}.map{font-size:10px;gap:2px}.map button{font-size:13px}small{letter-spacing:.04em;font-size:10px}nav button{font-size:12px;padding:9px}nav{gap:4px}.frames div{font-size:10px}}
+</style>
+<main>
+<header><small>OBELISK &nbsp; / &nbsp; ORIGINAL EIGHT</small><small>QUATERNIONIC SERIES &nbsp; 01</small></header>
+<h1>The cost of a common sign</h1>
+<p>Follow the same eight comparison rows from two quaternionic cells to a moving reference and a nine-reading test of the associator.</p>
+<nav id="tabs"></nav>
+<section class="sheet" id="acq">
+<div><small>A × C &nbsp; / &nbsp; HIDDEN JOINT GRADES</small><p>Pick a square to inspect the signed local readout. Rows and columns are charged masks of the two cells.</p>
+<div class="map" id="map"></div>
+<div class="legend"><span class="pos">+ positive</span><span class="neg">− negative</span><span class="empty">· missing</span></div>
+</div>
+<div><small>ACQUISITION &nbsp; / &nbsp; EXACT EXPECTATIONS</small><h2>One turn per setting</h2><div class="count" id="coverage"></div><div class="track"><i id="meter"></i></div>
+<p>Toggle any of the ten actors. The grid uses the first enabled witness for each square.</p>
+<div class="chips" id="actors"></div>
+<button onclick="toggleAll(true)">All ten</button> <button onclick="toggleAll(false)">Clear</button>
+<div class="line" id="inspect" aria-live="polite"></div>
+</div></section>
+<section class="sheet" id="ref" hidden>
+<div><small>CLASSICAL REGISTER &nbsp; / &nbsp; COSET LABELS</small><h2 id="cost"></h2>
+<div class="frames" id="grid"></div><output id="displacement"></output></div>
+<div><small>JUNCTION PHASE CONTRACT</small>
+<label>Allowed reference<select id="contract" style="display:block;width:100%"><option value="3">Quarter phases · 8 labels</option><option value="4">Real signs · 16 labels</option><option value="8">Covariant labels · 256</option></select></label>
+<p id="explain"></p><p>Append a signed group generator Jₐ. The frame advances by its projected grade. These are multiplications, not the tomography rotations Rₐ.</p>
+<div class="chips" id="commands"></div><button id="undo">Undo</button> <button id="clear">Reset</button>
+<div class="line">Accumulated group element<output id="total"></output></div>
+<p>Try the same generator twice. Every frame returns, yet the central sign changes.</p>
+</div></section>
+<section class="sheet" id="barsPanel" hidden>
+<div><small>NORMALIZED CYCLE &nbsp; / &nbsp; NINE TRIPLES</small><div class="bars" id="bars"></div>
+<label>Ordered generators <select id="pair"></select></label><output id="answer"></output>
+<p>Each tile gives the sign of one triple. The prefix is its integral orientation. Digits encode iˣ jʸ zˢ by x + 2y + 4s.</p></div>
+<div><small>PAIR GAUGE &nbsp; / &nbsp; EIGHT FREE FLIPS</small><h2>Which sign survives?</h2>
+<p>Change a pair convention. This changes individual readings in an even pattern, so their product stays fixed.</p>
+<div id="pivots" class="chips"></div>
+<label><input type="checkbox" id="bypass"> Reverse the common bypass</label>
+<label><input type="checkbox" id="trivial"> Use the trivial associator</label>
+<button id="resetGauge">Restore calibration</button>
+<p class="line">Reversing the bypass flips all nine readings. Without a trusted bypass the two opposite answers can describe the same active-path channel.</p>
+</div></section>
+<footer>Offline calculation · ordered triangular section · all values recomputed locally. The lab models stipulated phase access. It does not observe a physical source.</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), V=Array.from({length:256},(_,i)=>i);
+const rows=[22,41,73,134,97,146,148,104],S=[167,136,13,184,53,138,128,42,113,229];
+function parity(x){x^=x>>4;x^=x>>2;x^=x>>1;return x&1}
+function eta(a,b){let s=0;rows.forEach((r,i)=>{if(a>>i&1)s^=parity(b&((r&((1<<i)-1))|(1<<i)))});return s}
+const B=(a,b)=>eta(a,b)^eta(b,a),q=a=>eta(a,a);
+function span(xs){let v=[0];for(let a of xs)v=v.concat(v.map(b=>a^b));return v.sort((a,b)=>a-b)}
+function button(el,title,fn,on){let b=document.createElement('button');b.textContent=title;b.onclick=fn;if(on!==undefined)b.setAttribute('aria-pressed',on);$(el).append(b);return b}
+const sections=['acq','ref','barsPanel'];
+['01  Acquisition','02  Reference','03  Cycle'].forEach((s,i)=>button('tabs',s,()=>sections.forEach((id,j)=>{$(id).hidden=i!==j;$('tabs').children[j].setAttribute('aria-pressed',i===j)}),i===0));
+const A=span([1,2,6,33]),C=span([9,18,97,134]),r=A.filter(q),c=C.filter(q),local=new Set(A.filter(x=>!q(x)).flatMap(x=>C.filter(y=>!q(y)).map(y=>x^y)));
+let enabled=new Set(S),picked=25;
+const witnesses={};
+for(let u of r)for(let v of c){
+ let x=u^v;witnesses[x]=[];
+ for(let a of S){let y=x^(B(a,x)?a:0);if(local.has(y))witnesses[x].push([a,y,B(a,x)*eta(a,x)])}
+}
+function toggleAll(on){enabled=new Set(on?S:[]);draw()}
+S.forEach(a=>button('actors',a,()=>{if(enabled.has(a))enabled.delete(a);else enabled.add(a);draw()}));
+function draw(){
+ S.forEach((a,i)=>$('actors').children[i].setAttribute('aria-pressed',enabled.has(a)));
+ let count=0,selected;
+ $('map').replaceChildren();
+ const label=v=>{let d=document.createElement('div');d.textContent=v;$('map').append(d)};
+ label('A/C');c.forEach(label);
+ for(let u of r){label(u);for(let v of c){
+  let x=u^v,w=witnesses[x].find(t=>enabled.has(t[0]));
+  if(w)count++;
+  let b=button('map',w?(w[2]?'−':'+'):'·',()=>{picked=x;draw();$('cell'+x).focus({preventScroll:true})});
+  b.id='cell'+x;b.className=(w?(w[2]?'neg':'pos'):'empty')+(picked===x?' sel':'');
+  b.setAttribute('aria-label','Hidden grade '+x+' '+(w?'actor '+w[0]:'missing'));if(x===picked)selected=[u,v]
+ }}
+ $('coverage').textContent=count+' / 100';$('meter').style.width=count+'%';
+ $('inspect').innerHTML='<b>Grade '+picked+' = '+selected.join(' ⊕ ')+'</b>'+witnesses[picked].map(([a,y,s])=>'<output>'+a+' → '+(s?'−':'+')+'J<sub>'+y+'</sub> · '+(enabled.has(a)?'enabled':'off')+'</output>').join('')+'The sign multiplies the measured expectation to recover the hidden coordinate.';
+}
+draw();
+let word=[];
+S.forEach(a=>button('commands',a,()=>{word.push(a);drawFrames()}));
+$('undo').onclick=()=>{word.pop();drawFrames()};$('clear').onclick=()=>{word=[];drawFrames()};$('contract').onchange=drawFrames;
+function drawFrames(){
+ let m=+$('contract').value,t=0,s=0;
+ for(let a of word){s^=eta(t,a);t^=a}
+ let W=span(m===3?[6,9,96,144,145]:m===4?[6,9,96,144]:[]),D=span(m===3?[2,16,32]:m===4?[1,2,16,32]:rows.map((_,i)=>1<<i)),d=D.find(x=>W.includes(x^t));
+ $('grid').replaceChildren();$('grid').style.gridTemplateColumns='repeat('+(m===8?16:4)+',1fr)';
+ for(let a of D){let e=document.createElement('div');e.textContent=a;if(a===d)e.className='active';$('grid').append(e)}
+ $('cost').textContent=m+' bits · '+D.length+' labels';
+ $('displacement').textContent='Representative '+d+(d?' · away':' · home');
+ $('total').textContent=(s?'−':'+')+'J('+t+') · '+word.length+' factors';
+ $('explain').textContent=({3:'A quarter phase cancels the mixed term on a five-dimensional stabilizer.',4:'The ordered real cocycle requires a smaller stabilizer. Four singular axes suffice.',8:'Permuting labels covariantly under all ten turns forces the full grade register. This does not resolve the lift history.'})[m];
+}
+drawFrames();
+const bars=[[-1,1,1,2],[1,1,2,1],[-1,1,2,2],[-1,1,3,2],[-1,1,4,2],[-1,1,5,2],[-1,1,6,2],[1,2,1,2],[1,2,3,1]];
+const pairs=[];for(let a of V.filter(q))for(let b of V.filter(q))if(B(a,b))pairs.push([a,b]);
+const pivots=[[1,1],[1,2],[1,3],[1,4],[1,5],[1,6],[1,7],[2,1]],flips=new Set();
+const mul=(g,h)=>g^h^(((g&h&1)^((g&h)>>1&1)^((g>>1)&h&1))<<2);
+for(let [i,p] of pairs.entries())$('pair').add(new Option(p.join(' × '),i));
+pivots.forEach(([a,b],i)=>button('pivots',a+' · '+b,()=>{if(flips.has(i))flips.delete(i);else flips.add(i);cycle()}));
+for(let id of ['pair','bypass','trivial'])$(id).onchange=cycle;
+$('resetGauge').onclick=()=>{flips.clear();$('bypass').checked=$('trivial').checked=false;cycle()};
+function cycle(){
+ let [a,b]=pairs[+$('pair').value],v=g=>((g&1)?a:0)^((g&2)?b:0),sign=0;
+ $('bars').replaceChildren();
+ pivots.forEach((p,i)=>$('pivots').children[i].setAttribute('aria-pressed',flips.has(i)));
+ for(let [n,g,h,k] of bars){
+  let f=($('trivial').checked?0:eta(v(k),v(g)&v(h)))^Number($('bypass').checked);
+  for(let [x,y] of [[h,k],[mul(g,h),k],[g,mul(h,k)],[g,h]])for(let j of flips)if(x===pivots[j][0]&&y===pivots[j][1])f^=1;
+  sign^=f;let tile=document.createElement('div');tile.className=f?'neg':'pos';
+  tile.innerHTML='<small>'+(n===1?'+':'−')+g+h+k+'</small><strong>'+(f?'−':'+')+'</strong>';$('bars').append(tile)
+ }
+ $('answer').textContent='Oriented product '+(sign?'−1':'+1')+' · '+flips.size+' pair flips';
+}
+cycle();
+</script></html>

@@ -1,0 +1,39 @@
+#!/bin/sh
+# Run from this directory. Only the scratch directory is used for generated output.
+set -eu
+export PYTHONDONTWRITEBYTECODE=1
+work=${1:?give a new absolute scratch directory}
+case "$work" in /*) ;; *) echo 'Use an absolute scratch directory.' >&2; exit 2;; esac
+mkdir "$work"
+python3 --version
+node --version
+lean --version
+g++ --version | head -1
+for f in ../joint-acquisition-frontier/quaternionic-global-anomaly-check.js \
+         ../joint-acquisition-frontier/quaternionic-native-census.js \
+         ../joint-acquisition-frontier/quaternionic-native-tomography-check.js
+do node "$f"; done > "$work/pinned.log"
+cmp pinned.log "$work/pinned.log"
+echo 'Pinned JavaScript replays match.'
+python3 - <<'PY'
+from bank import *
+receipt = json.loads((here/'bank.json').read_text())
+expected = dict(rows=rows,layers=layers,parents=parents,tests=len(seen),actors=actors,settings=settings)
+assert receipt == json.loads(json.dumps(expected))
+assert __debug__
+PY
+for file in SignedDescent.lean CycleGauge.lean; do lean "$file"; done
+for file in anomaly.py memory.py descent.py calibration.py archive.py archive_relative.py; do
+    python3 "$file"
+done
+g++ -O3 -std=c++17 verify_frames.cpp -o "$work/verify_frames"
+python3 -u frames.py "$work/verify_frames"
+exe=${OBELISK_LANG:-}
+if [ -z "$exe" ]; then
+    rustc --version
+    exe=$(sh native-build.sh "$work/build")
+fi
+python3 native.py "$exe" --out "$work/generated" > "$work/native.json"
+cmp native-replay.json "$work/native.json"
+python3 cycle.py "$exe"
+echo 'PASS · pinned reports, Lean certificates, finite proofs, phase tables and native programs'
