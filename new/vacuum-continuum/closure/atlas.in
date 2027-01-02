@@ -1,0 +1,99 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk · The missing edge</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4ef;color:#15394d;font:16px/1.52 system-ui,sans-serif}
+main{max-width:1230px;margin:auto;padding:2rem}header{border-top:5px solid #15394d;padding-top:1.2em}
+h1{font:clamp(2.65rem,6vw,4.6rem)/1.05 Georgia,serif;margin:.2em 0;letter-spacing:-.035em}
+p{color:#425d6c;max-width:76ch;margin:.55em 0}small{letter-spacing:.12em;color:#007468;text-transform:uppercase;font-weight:bold;font-size:.74rem}
+article{display:grid;grid-template-columns:1fr 1fr;gap:1.05rem;margin:1.4em 0}section{padding:1.4em;background:white;border-radius:10px;border:1px solid #d1dedf;min-width:0}
+h2{font-size:1.28em;margin:0 0 .5em}nav,label{display:flex;flex-wrap:wrap;gap:.55em;align-items:center}nav{min-height:45px}
+button,select{font:inherit;color:inherit;background:white;cursor:pointer;padding:.48em .8em;border-radius:6px;border:1px solid #9eb4bd}button:hover,button[aria-pressed=true]{background:#00796f;color:white}
+input{accent-color:#00796f;max-width:100%}input[type=range]{width:116px}
+output{display:block;background:#edf6f2;border-left:3px solid #00796f;padding:.7em;min-height:4.35em;font:600 .92rem/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
+svg{width:100%;display:block;margin:.6em 0}svg text{font:14px system-ui;fill:#23445a}
+a{color:#007065}footer{font-size:.93em;color:#405c6b}
+@media(max-width:870px){main,section{padding:1rem}article{grid-template-columns:1fr}svg text{font-size:16px}}
+</style><main><header><small>Obelisk &nbsp; / &nbsp; Vacuum, Thermodynamics and Continuum &nbsp; · &nbsp; Atlas 04</small>
+<h1>The missing edge</h1>
+<p>Compare two histories, learn a path from order responses, then decide how much information a single later question requires. All controls run offline.</p>
+<nav><button id="play" aria-pressed="false">Play appends</button><button id="rotate" aria-pressed="false">Move cut</button><button id="reset">Reset</button></nav></header>
+<article>
+<section><small>01 / Two terminal disputes</small><h2>Can one bit retain the difference?</h2>
+<nav><select id="task" aria-label="Candidate pair"><option value="0">Pair 12 / 21</option><option value="1">Pair 34 / 43</option></select><label><input id="erase" type="checkbox">Erase on 1</label><label>Step <input id="step" type="range" min="0" max="8"></label></nav>
+<svg id="orders" viewBox="0 0 460 207" role="img" aria-label="Candidate lists and prefix tags"></svg>
+<output id="tag"></output><p>The faulty recorder forgets its old bit when appending address 1. It passes the first dispute. The second catches it. Prefixes here use direct appends in the displayed order.</p></section>
+<section><small>02 / Even and odd queries</small><h2>Which of eight edges is missing?</h2>
+<nav><label>Cut <input id="cut" type="range" min="0" max="7"></label><label><input type="checkbox" id="flip">Complement</label><label><input id="reveal" type="checkbox">Ask odd batches</label></nav>
+<svg id="cycle" viewBox="0 0 460 207" role="img" aria-label="Possible cyclic paths and four calibration readings"></svg>
+<output id="bits"></output><p>The red gap is the actual cut shown to the simulator. All even append replies agree. Four odd batches identify one of 16 raw tag functions, including the complementary singleton choices.</p></section>
+<section><small>03 / Single deferred comparison</small><h2>How many distinct replies survive?</h2>
+<nav><label>Hits <input id="depth" type="range" min="2" max="18" step="2"></label><label>Wires <select id="wires"><option>3</option><option>2</option><option>1</option><option>0</option></select></label><label><input type="checkbox" id="idle">Allow stay</label></nav>
+<svg id="price" viewBox="0 0 460 207" role="img" aria-label="Record bits by word length for full and reduced probe menus"></svg>
+<output id="count"></output><p>Returns to the alternating eight-site subset. A later request can name a wire and a cut. The curve is log₂ of the exact label count. Whole bits are rounded up in the readout.</p></section>
+<section><small>04 / Conditional sea</small><h2>One detector, opposite cuts</h2>
+<nav><label>Sites <select id="n"><option>8</option><option>16</option><option>24</option><option>32</option><option>48</option><option>64</option></select></label><label>Threshold <input type="range" id="threshold" min="0" max="15"></label></nav>
+<svg id="law" viewBox="0 0 460 207" role="img" aria-label="Weighted occupation distributions and selected central threshold"></svg>
+<output id="err"></output><p>Teal is the first cut. Orange is the opposite one. Pick the first when the centered score lies inside the shaded band. Errors are conditional on the respective seas. This finite detector does not need a phase measurement.</p></section>
+</article><footer>Actual J8 turn data drive the price experiment. The last panel uses the selected open-chain state and the detector in the proof. <a href="TWO.md">Two questions</a> · <a href="PRICE.md">Record price</a> · <a href="CUT.md">Cut theorem</a> · <a href="CALIBRATION.md">Calibration</a></footer></main>
+<script>
+const data=REPORT_DATA,$=s=>document.getElementById(s),num=s=>Number($(s).value),yes=s=>$(s).checked,
+teal='#00796f',red='#b74526',ink='#173b52',grey='#e0e9eb',muted='#75909b',
+dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>',
+word=(x,y,t,c=ink)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" style="fill:'+c+'">'+t+'</text>',
+line=(x,y,a,b,c=grey,w=1)=>'<path d="M'+x+' '+y+'L'+a+' '+b+'" stroke="'+c+'" stroke-width="'+w+'"/>',
+rect=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="3" fill="'+c+'"/>',
+path=(a,c)=>'<polyline stroke="'+c+'" fill="none" stroke-width="2.6" points="'+a.join(' ')+'"/>';
+function orders(){
+ let k=num('step'),r=num('task'),v=r?[3,4,1,2,5,6,7,8]:[1,2,3,4,5,6,7,8],s='',tags=[];
+ for(let j=0;j<=1;j++){
+ let w=j?[v[1],v[0],...v.slice(2)]:v,p=0,y=42+j*90;
+ s+=word(18,y+6,j?'B':'A');
+ w.forEach((a,i)=>{let x=57+45*i;
+ if(i<k){if(yes('erase')&&a===1)p=0;p^=w.slice(0,i).filter(b=>b>a).length%2}
+ s+=rect(x-19,y-21,38,42,i>=k?grey:yes('erase')&&a===1?red:ink)+word(x,y+6,a,i<k?'white':muted);
+ if(i<k)s+=word(x,y+42,p,p?teal:muted)
+ });
+ tags.push(p);s+=dot(429,y,20,p?teal:grey)+word(429,y+6,p,p?'white':ink)}
+ $('orders').innerHTML=s;
+ $('tag').textContent='Step '+k+' · A = '+tags[0]+' · B = '+tags[1]+' · '+(k===8?(tags[0]===tags[1]?'collision':'separated'):'prefix tags')
+}
+function cycle(){
+ let j=num('cut'),c=+yes('flip'),s='',d=((1<<j)-1)^(c?255:0),point=i=>[108+82*Math.sin(i*Math.PI/4),102-82*Math.cos(i*Math.PI/4)];
+ for(let i=0;i<8;i++)s+=line(...point((i+7)%8),...point(i),i===j?'#f3ded7':teal,i===j?2:5);
+ for(let i=0;i<8;i++){let [x,y]=point(i);s+=dot(x,y,17,i===j||i===(j+7)%8?red:ink)+word(x,y+6,i+1,'white')}
+ let bits=[127,42,8,128].map(v=>((v&d).toString(2).split('1').length-1)%2);
+ s+=word(337,22,'Odd query · answer');
+ ['1 2 3 4 5 6 7','2 4 6','4','8'].forEach((a,i)=>{let y=55+39*i;s+=word(300,y+5,a)+dot(416,y,16,yes('reveal')?teal:grey)+word(416,y+6,yes('reveal')?bits[i]:'?',yes('reveal')?'white':ink)});
+ $('cycle').innerHTML=s;$('bits').textContent='Cut '+(j||8)+'–'+(j+1)+' · '+(yes('reveal')?'reply '+bits.join('')+' · 1 possible path':'even replies unchanged · 8 paths')
+}
+function price(){
+ let k=num('depth'),f=num('wires'),a=data.prices[+yes('idle')],s='',p=(w,x)=>[49+(x-2)*24,170-3.7*Math.log2(a[w][x])];
+ for(let i=0;i<=40;i+=10)s+=line(49,170-i*3.7,434,170-i*3.7)+word(24,175-i*3.7,i);
+ for(let i=2;i<=18;i+=4)s+=word(p(3,i)[0],196,i);
+ for(let w of [0,1,2,3])s+=path(Array.from({length:9},(_,i)=>p(w,2+2*i)),w===f?teal:grey);
+ s+=dot(...p(f,k),6,red);
+ $('price').innerHTML=s;$('count').textContent=k+' intervals · '+a[f][k].toLocaleString('en-US')+' labels · '+Math.ceil(Math.log2(a[f][k]))+' bits'
+}
+function law(){
+ let n=num('n'),m=n/8,[,,,a,b]=data.cuts.find(r=>r[0]===n),t=num('threshold')/10,ctr=(a.length-1)/2,
+ scale=Math.max(1,Math.min(2,ctr/m)),max=Math.max(...a,...b),s='',x=i=>230+194*(i-ctr)/(m*scale),y=u=>163-137*u/max;
+ s+=rect(230-194*Math.min(1,t/scale),16,388*Math.min(1,t/scale),148,'#e6f2ee')+line(36,164,424,164);
+ for(let j=-Math.floor(scale);j<=Math.floor(scale);j++)s+=word(x(ctr+j*m),188,j);
+ let err=[0,0];
+ for(let [d,c] of [[a,teal],[b,red]]){let ps=[];
+ d.forEach((v,i)=>{if(Math.abs(i-ctr)<=scale*m)ps.push([x(i),y(v)]);
+ let inband=Math.abs(i-ctr)<=t*m+1e-8;if(inband===(d===b))err[+(d===b)]+=v});
+ s+=path(ps,c)+ps.map(p=>dot(...p,3,c)).join('')}
+ $('law').innerHTML=s;$('err').textContent='|X| ≤ '+t.toFixed(1)+' · first error '+(100*err[0]).toFixed(1)+'% · opposite error '+(100*err[1]).toFixed(1)+'% · plot ±'+scale
+}
+let timer,playing;
+function refresh(){orders();cycle();price();law()}
+function stop(){clearInterval(timer);if(playing)$(playing).setAttribute('aria-pressed','false');playing=null}
+function play(id,key){let old=playing;stop();if(old===id)return;playing=id;$(id).setAttribute('aria-pressed','true');
+timer=setInterval(()=>{$(key).value=(num(key)+1)%(Number($(key).max)+1);refresh()},730)}
+$('play').onclick=()=>play('play','step');$('rotate').onclick=()=>play('rotate','cut');
+document.querySelectorAll('input,select').forEach(e=>e.oninput=()=>{stop();refresh()});
+$('reset').onclick=()=>{stop();for(let [k,v] of Object.entries({task:1,step:8,cut:3,depth:18,wires:3,n:64,threshold:4}))$(k).value=v;
+for(let k of ['flip','idle'])$(k).checked=false;for(let k of ['reveal','erase'])$(k).checked=true;refresh()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});$('reset').click()
+</script></html>

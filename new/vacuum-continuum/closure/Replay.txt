@@ -1,0 +1,49 @@
+Python 3.12.14
+rustc 1.85.1 (4eb161250 2025-03-15)
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Original 5 judgments, rejected []
+Terminal 8 judgments, rejected []
+Prices 5 judgments, rejected []
+Fork 7 judgments, rejected []
+Dropped 7 judgments, rejected [3]
+Transitions 7 judgments, rejected []
+J8 column labels [0, 1, 3, 0, 4, 1, 7, 0] probe subsets [102, 68, 80] all 256 successor tests passed. Collision at 85, stay vs edge 4.
+'Record.hitLaw' does not depend on any axioms
+'Record.admission' does not depend on any axioms
+'Record.spectator' does not depend on any axioms
+'Record.appendMemory' does not depend on any axioms
+'Record.suffix' does not depend on any axioms
+'Record.singletonSwitch' does not depend on any axioms
+'Record.oneGate' does not depend on any axioms
+'Record.noFreeSwap' does not depend on any axioms
+'Record.noTriangle' does not depend on any axioms
+'Record.cutDifference' does not depend on any axioms
+'Record.recover' depends on axioms: [propext]
+z3 4.13.4
+one dispute admits a collapsed exchange sat
+one dispute and nonpath active graph unsat
+one dispute and violation of singleton switching unsat
+arbitrary permission on empty pair sat
+all common-address questions yet collision sat
+triangular questions and hidden variation unsat
+two disputes feasible sat
+history-dependent tag on any list unsat
+unpriced guard differs on a nonempty addressed pair unsat
+any deviation from normal form unsat
+exact active graphs 12
+reset countercontroller n, terminal transpositions tested, orderings with both reachable tags 4 6 3
+reset countercontroller n, terminal transpositions tested, orderings with both reachable tags 6 15 200
+reset countercontroller n, terminal transpositions tested, orderings with both reachable tags 8 28 15204
+even data, empty fixed n, tables, raw functions/table 4 48 8
+even data, empty fixed n, tables, raw functions/table 6 3840 12
+J8 optimal odd subset masks, replies [127, 42, 8, 128] 16
+clock, missing fork rate upper, full rate 0 4.750278402 4.758770483
+clock, missing fork rate upper, full rate 1 5.75173262 5.758770483
+HIT raw length, Z 2 896
+HIT raw length, Z 8 1733504
+HIT raw length, Z 26 1071547610574532064
+n=1024 variances 0.128211 0.4683047
+clock, depth, prices for 0..3 wires 0 18 [1, 131072, 3882372750, 207251920759]
+clock, depth, prices for 0..3 wires 1 18 [1, 131072, 8590065664, 3335427915776]
+PASS
+PASS including expected native exit 2, Lean components, independent controls and regenerated atlas

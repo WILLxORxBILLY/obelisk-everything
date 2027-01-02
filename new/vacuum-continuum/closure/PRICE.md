@@ -51,7 +51,7 @@ This proof uses the half-filled collision. For arbitrary nonlinear colors the we
 
 ## 2. What is supplied
 
-No bare algorithm forces an audit of the past. The mechanical and temporal interfaces are explicit. A time interval with at most one hit supplies one no-motion class. F20's empty trace is a concatenation identity and carries no clock ticks by itself. The [clock-free-of-idles calibration](CALIBRATION.md) needs only the number of accepted changes. The selection of the actual next action is not inferred from a table of possible continuations. Unavailable routes may reduce the price.
+No bare algorithm forces an audit of the past. The mechanical and temporal interfaces are explicit. A time interval with at most one hit supplies one no-motion class. F20's empty trace is a concatenation identity and carries no clock ticks by itself. The [hit-only calibration](CALIBRATION.md) needs only the number of accepted changes. The selection of the actual next action is not inferred from a table of possible continuations. Unavailable routes may reduce the price.
 
 ## 3. Minimum repair and countermodels
 

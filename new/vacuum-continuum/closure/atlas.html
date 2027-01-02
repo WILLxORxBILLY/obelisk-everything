@@ -1,0 +1,99 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk · The missing edge</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4ef;color:#15394d;font:16px/1.52 system-ui,sans-serif}
+main{max-width:1230px;margin:auto;padding:2rem}header{border-top:5px solid #15394d;padding-top:1.2em}
+h1{font:clamp(2.65rem,6vw,4.6rem)/1.05 Georgia,serif;margin:.2em 0;letter-spacing:-.035em}
+p{color:#425d6c;max-width:76ch;margin:.55em 0}small{letter-spacing:.12em;color:#007468;text-transform:uppercase;font-weight:bold;font-size:.74rem}
+article{display:grid;grid-template-columns:1fr 1fr;gap:1.05rem;margin:1.4em 0}section{padding:1.4em;background:white;border-radius:10px;border:1px solid #d1dedf;min-width:0}
+h2{font-size:1.28em;margin:0 0 .5em}nav,label{display:flex;flex-wrap:wrap;gap:.55em;align-items:center}nav{min-height:45px}
+button,select{font:inherit;color:inherit;background:white;cursor:pointer;padding:.48em .8em;border-radius:6px;border:1px solid #9eb4bd}button:hover,button[aria-pressed=true]{background:#00796f;color:white}
+input{accent-color:#00796f;max-width:100%}input[type=range]{width:116px}
+output{display:block;background:#edf6f2;border-left:3px solid #00796f;padding:.7em;min-height:4.35em;font:600 .92rem/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
+svg{width:100%;display:block;margin:.6em 0}svg text{font:14px system-ui;fill:#23445a}
+a{color:#007065}footer{font-size:.93em;color:#405c6b}
+@media(max-width:870px){main,section{padding:1rem}article{grid-template-columns:1fr}svg text{font-size:16px}}
+</style><main><header><small>Obelisk &nbsp; / &nbsp; Vacuum, Thermodynamics and Continuum &nbsp; · &nbsp; Atlas 04</small>
+<h1>The missing edge</h1>
+<p>Compare two histories, learn a path from order responses, then decide how much information a single later question requires. All controls run offline.</p>
+<nav><button id="play" aria-pressed="false">Play appends</button><button id="rotate" aria-pressed="false">Move cut</button><button id="reset">Reset</button></nav></header>
+<article>
+<section><small>01 / Two terminal disputes</small><h2>Can one bit retain the difference?</h2>
+<nav><select id="task" aria-label="Candidate pair"><option value="0">Pair 12 / 21</option><option value="1">Pair 34 / 43</option></select><label><input id="erase" type="checkbox">Erase on 1</label><label>Step <input id="step" type="range" min="0" max="8"></label></nav>
+<svg id="orders" viewBox="0 0 460 207" role="img" aria-label="Candidate lists and prefix tags"></svg>
+<output id="tag"></output><p>The faulty recorder forgets its old bit when appending address 1. It passes the first dispute. The second catches it. Prefixes here use direct appends in the displayed order.</p></section>
+<section><small>02 / Even and odd queries</small><h2>Which of eight edges is missing?</h2>
+<nav><label>Cut <input id="cut" type="range" min="0" max="7"></label><label><input type="checkbox" id="flip">Complement</label><label><input id="reveal" type="checkbox">Ask odd batches</label></nav>
+<svg id="cycle" viewBox="0 0 460 207" role="img" aria-label="Possible cyclic paths and four calibration readings"></svg>
+<output id="bits"></output><p>The red gap is the actual cut shown to the simulator. All even append replies agree. Four odd batches identify one of 16 raw tag functions, including the complementary singleton choices.</p></section>
+<section><small>03 / Single deferred comparison</small><h2>How many distinct replies survive?</h2>
+<nav><label>Hits <input id="depth" type="range" min="2" max="18" step="2"></label><label>Wires <select id="wires"><option>3</option><option>2</option><option>1</option><option>0</option></select></label><label><input type="checkbox" id="idle">Allow stay</label></nav>
+<svg id="price" viewBox="0 0 460 207" role="img" aria-label="Record bits by word length for full and reduced probe menus"></svg>
+<output id="count"></output><p>Returns to the alternating eight-site subset. A later request can name a wire and a cut. The curve is log₂ of the exact label count. Whole bits are rounded up in the readout.</p></section>
+<section><small>04 / Conditional sea</small><h2>One detector, opposite cuts</h2>
+<nav><label>Sites <select id="n"><option>8</option><option>16</option><option>24</option><option>32</option><option>48</option><option>64</option></select></label><label>Threshold <input type="range" id="threshold" min="0" max="15"></label></nav>
+<svg id="law" viewBox="0 0 460 207" role="img" aria-label="Weighted occupation distributions and selected central threshold"></svg>
+<output id="err"></output><p>Teal is the first cut. Orange is the opposite one. Pick the first when the centered score lies inside the shaded band. Errors are conditional on the respective seas. This finite detector does not need a phase measurement.</p></section>
+</article><footer>Actual J8 turn data drive the price experiment. The last panel uses the selected open-chain state and the detector in the proof. <a href="TWO.md">Two questions</a> · <a href="PRICE.md">Record price</a> · <a href="CUT.md">Cut theorem</a> · <a href="CALIBRATION.md">Calibration</a></footer></main>
+<script>
+const data={"cuts":[[8,0.25,0.25,[0.5,0.5],[0.5,0.5]],[16,0.13524571375,0.23684199576,[0.0022121344,0.06610931054,0.43167855506,0.43167855506,0.06610931054,0.0022121344],[0.02296144107,0.10545767254,0.37158088639,0.37158088639,0.10545767254,0.02296144107]],[24,0.1435487739,0.26253051182,[3.3e-08,1.896017e-05,0.00029357577,0.00630918673,0.08508563603,0.2436718531,0.3292415104,0.2436718531,0.08508563603,0.00630918673,0.00029357577,1.896017e-05,3.3e-08],[6.107924e-05,0.00206069322,0.00976565103,0.03439988722,0.11207057477,0.21353941956,0.25620538993,0.21353941956,0.11207057477,0.03439988722,0.00976565103,0.00206069322,6.107924e-05]],[32,0.13089376725,0.27652035861,[0,2e-11,6.3e-10,4.607e-08,1.16503e-06,6.617703e-05,0.00075444816,0.00625961085,0.03113163665,0.10684880502,0.21811274952,0.27365072205,0.21811274952,0.10684880502,0.03113163665,0.00625961085,0.00075444816,6.617703e-05,1.16503e-06,4.607e-08,6.3e-10,2e-11,0],[1.215e-08,1.03316e-06,1.05754e-05,9.527071e-05,0.00064905707,0.00430217348,0.01448980193,0.03194999537,0.05899059733,0.10955045076,0.17585995613,0.20820215304,0.17585995613,0.10955045076,0.05899059733,0.03194999537,0.01448980193,0.00430217348,0.00064905707,9.527071e-05,1.05754e-05,1.03316e-06,1.215e-08]],[48,0.12964733769,0.30066217247,[0,0,0,0,0,0,0,0,0,0,0,3e-11,5.6e-10,8.71e-09,1.0434e-07,1.26194e-06,1.244672e-05,8.746584e-05,0.00046839417,0.00203602093,0.00721526139,0.02090454598,0.04954440231,0.09488137938,0.14548373061,0.1793649771,0.1793649771,0.14548373061,0.09488137938,0.04954440231,0.02090454598,0.00721526139,0.00203602093,0.00046839417,8.746584e-05,1.244672e-05,1.26194e-06,1.0434e-07,8.71e-09,5.6e-10,3e-11,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,4e-11,3.5e-10,2.84e-09,1.971e-08,1.3495e-07,8.073e-07,3.83433e-06,1.543039e-05,5.855613e-05,0.00021226375,0.00072072855,0.00218109932,0.00549548139,0.01122710599,0.01910679372,0.02877430109,0.04128424878,0.0595924232,0.08539332888,0.11353715388,0.13239628539,0.13239628539,0.11353715388,0.08539332888,0.0595924232,0.04128424878,0.02877430109,0.01910679372,0.01122710599,0.00549548139,0.00218109932,0.00072072855,0.00021226375,5.855613e-05,1.543039e-05,3.83433e-06,8.073e-07,1.3495e-07,1.971e-08,2.84e-09,3.5e-10,4e-11,0,0,0,0,0]],[64,0.12911803747,0.31761114651,[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5e-11,4.2e-10,3.32e-09,2.394e-08,1.5866e-07,9.5869e-07,5.13374e-06,2.384582e-05,9.587156e-05,0.00033711061,0.00104820142,0.00289830949,0.00713583705,0.01564092104,0.03048760009,0.05272378947,0.08067579199,0.10910099351,0.13055140213,0.13854809401,0.13055140213,0.10910099351,0.08067579199,0.05272378947,0.03048760009,0.01564092104,0.00713583705,0.00289830949,0.00104820142,0.00033711061,9.587156e-05,2.384582e-05,5.13374e-06,9.5869e-07,1.5866e-07,2.394e-08,3.32e-09,4.2e-10,5e-11,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1e-11,3e-11,1.9e-10,9.6e-10,4.41e-09,1.866e-08,7.298e-08,2.6393e-07,8.7413e-07,2.62986e-06,7.2438e-06,1.876485e-05,4.726607e-05,0.00011790765,0.00028942302,0.00068373393,0.00151464068,0.00307457443,0.00563138135,0.00926604757,0.01380324969,0.01897470381,0.02476816625,0.03172993201,0.04090830875,0.05318376388,0.06814304788,0.08334222977,0.09488632078,0.09921085729,0.09488632078,0.08334222977,0.06814304788,0.05318376388,0.04090830875,0.03172993201,0.02476816625,0.01897470381,0.01380324969,0.00926604757,0.00563138135,0.00307457443,0.00151464068,0.00068373393,0.00028942302,0.00011790765,4.726607e-05,1.876485e-05,7.2438e-06,2.62986e-06,8.7413e-07,2.6393e-07,7.298e-08,1.866e-08,4.41e-09,9.6e-10,1.9e-10,3e-11,1e-11,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],[128,0.12849951802,0.35727955982],[256,0.12829742004,0.39532577265],[512,0.1282323224,0.43218865581],[1024,0.12821095684,0.46830470015]],"prices":[[[1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1],[1,0,2,0,8,0,32,0,128,0,512,0,2048,0,8192,0,32768,0,131072],[1,0,4,0,40,0,544,0,7600,0,105792,0,1466848,0,20298890,0,280724464,0,3882372750],[1,0,7,0,109,0,2083,0,42649,0,901567,0,19423237,0,423919195,0,9340224049,0,207251920759]],[[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],[1,1,2,4,8,16,32,64,128,256,512,1024,2048,4096,8192,16384,32768,65536,131072],[1,1,4,10,40,136,544,2080,8320,32896,131584,524800,2099200,8390656,33562624,134225920,536903680,2147516416,8590065664],[1,1,8,22,152,616,3824,18544,108800,572800,3281408,17953024,102017024,568892416,3228342272,18188787712,103346339840,585836363776,3335427915776]]],"ratio":{"8":[[0.015625,4.99589089382],[0.015625,4.99589089382],[0.03125,3.23667417968],[0.046875,2.17840890987],[0.046875,2.17840890987],[0.0625,1.52439490528],[0.0625,1.52439490528],[0.078125,1.11358165503],[0.09375,0.8488700373],[0.09375,0.8488700373],[0.109375,0.67153427735],[0.125,0.54699455249],[0.125,0.54699455249],[0.140625,0.4552070461],[0.15625,0.38453537287],[0.15625,0.38453537287],[0.171875,0.32812061682],[0.1875,0.2818171582],[0.1875,0.2818171582],[0.203125,0.24303554797],[0.203125,0.24303554797],[0.21875,0.21009312349],[0.234375,0.18184632134],[0.234375,0.18184632134],[0.25,0.15747993784],[0.265625,0.13638472487],[0.265625,0.13638472487],[0.28125,0.11808530095],[0.296875,0.10219705187],[0.296875,0.10219705187],[0.3125,0.08839990023],[0.3125,0.08839990023],[0.328125,0.07642197073],[0.34375,0.06602910077],[0.34375,0.06602910077]],"12":[[0.00694444444,14.15140964794],[0.02083333333,7.81626018694],[0.02777777778,5.97041215876],[0.04166666667,3.63249147999],[0.04861111111,2.89865242204],[0.0625,1.93854566115],[0.06944444444,1.62374553952],[0.08333333333,1.1889565623],[0.09027777778,1.03655245071],[0.09722222222,0.91330829023],[0.11111111111,0.72823140552],[0.11805555556,0.65752659432],[0.13194444444,0.54544433701],[0.13888888889,0.50031904353],[0.15277777778,0.42555855452],[0.15972222222,0.39419114065],[0.16666666667,0.36597736625],[0.18055555556,0.31719125912],[0.1875,0.29592501564],[0.20138888889,0.25837134563],[0.20833333333,0.2417053189],[0.22222222222,0.21187424597],[0.22916666667,0.19848679417],[0.24305555556,0.17432805082],[0.25,0.16341532282],[0.25694444444,0.15320047353],[0.27083333333,0.13466443273],[0.27777777778,0.12625602786],[0.29166666667,0.1109706714],[0.29861111111,0.10402829123],[0.3125,0.09139971878],[0.31944444444,0.08566213391],[0.33333333333,0.07522504993],[0.34027777778,0.07048396006],[0.34722222222,0.06603564349]],"16":[[0.01171875,17.80002564979],[0.01953125,11.75620827041],[0.03125,6.67564056711],[0.0390625,4.75829275827],[0.05078125,3.0514445865],[0.05859375,2.36410474646],[0.0703125,1.69994911711],[0.078125,1.40524610065],[0.08984375,1.09399507048],[0.1015625,0.88080811702],[0.109375,0.77372780814],[0.12109375,0.64849182008],[0.12890625,0.58214607304],[0.140625,0.50095197295],[0.1484375,0.456099485],[0.16015625,0.39920551204],[0.171875,0.3518550302],[0.1796875,0.32441616319],[0.19140625,0.28819622433],[0.19921875,0.26679658153],[0.2109375,0.23810734501],[0.21875,0.22093596663],[0.23046875,0.19768241498],[0.23828125,0.18365007791],[0.25,0.16452970146],[0.26171875,0.14745383237],[0.26953125,0.13708010184],[0.28125,0.12287647942],[0.2890625,0.1142321067],[0.30078125,0.10238237735],[0.30859375,0.0951650007],[0.3203125,0.08526740791],[0.328125,0.07923803821],[0.33984375,0.07096999777],[0.3515625,0.06354940038]]}},$=s=>document.getElementById(s),num=s=>Number($(s).value),yes=s=>$(s).checked,
+teal='#00796f',red='#b74526',ink='#173b52',grey='#e0e9eb',muted='#75909b',
+dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>',
+word=(x,y,t,c=ink)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" style="fill:'+c+'">'+t+'</text>',
+line=(x,y,a,b,c=grey,w=1)=>'<path d="M'+x+' '+y+'L'+a+' '+b+'" stroke="'+c+'" stroke-width="'+w+'"/>',
+rect=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="3" fill="'+c+'"/>',
+path=(a,c)=>'<polyline stroke="'+c+'" fill="none" stroke-width="2.6" points="'+a.join(' ')+'"/>';
+function orders(){
+ let k=num('step'),r=num('task'),v=r?[3,4,1,2,5,6,7,8]:[1,2,3,4,5,6,7,8],s='',tags=[];
+ for(let j=0;j<=1;j++){
+ let w=j?[v[1],v[0],...v.slice(2)]:v,p=0,y=42+j*90;
+ s+=word(18,y+6,j?'B':'A');
+ w.forEach((a,i)=>{let x=57+45*i;
+ if(i<k){if(yes('erase')&&a===1)p=0;p^=w.slice(0,i).filter(b=>b>a).length%2}
+ s+=rect(x-19,y-21,38,42,i>=k?grey:yes('erase')&&a===1?red:ink)+word(x,y+6,a,i<k?'white':muted);
+ if(i<k)s+=word(x,y+42,p,p?teal:muted)
+ });
+ tags.push(p);s+=dot(429,y,20,p?teal:grey)+word(429,y+6,p,p?'white':ink)}
+ $('orders').innerHTML=s;
+ $('tag').textContent='Step '+k+' · A = '+tags[0]+' · B = '+tags[1]+' · '+(k===8?(tags[0]===tags[1]?'collision':'separated'):'prefix tags')
+}
+function cycle(){
+ let j=num('cut'),c=+yes('flip'),s='',d=((1<<j)-1)^(c?255:0),point=i=>[108+82*Math.sin(i*Math.PI/4),102-82*Math.cos(i*Math.PI/4)];
+ for(let i=0;i<8;i++)s+=line(...point((i+7)%8),...point(i),i===j?'#f3ded7':teal,i===j?2:5);
+ for(let i=0;i<8;i++){let [x,y]=point(i);s+=dot(x,y,17,i===j||i===(j+7)%8?red:ink)+word(x,y+6,i+1,'white')}
+ let bits=[127,42,8,128].map(v=>((v&d).toString(2).split('1').length-1)%2);
+ s+=word(337,22,'Odd query · answer');
+ ['1 2 3 4 5 6 7','2 4 6','4','8'].forEach((a,i)=>{let y=55+39*i;s+=word(300,y+5,a)+dot(416,y,16,yes('reveal')?teal:grey)+word(416,y+6,yes('reveal')?bits[i]:'?',yes('reveal')?'white':ink)});
+ $('cycle').innerHTML=s;$('bits').textContent='Cut '+(j||8)+'–'+(j+1)+' · '+(yes('reveal')?'reply '+bits.join('')+' · 1 possible path':'even replies unchanged · 8 paths')
+}
+function price(){
+ let k=num('depth'),f=num('wires'),a=data.prices[+yes('idle')],s='',p=(w,x)=>[49+(x-2)*24,170-3.7*Math.log2(a[w][x])];
+ for(let i=0;i<=40;i+=10)s+=line(49,170-i*3.7,434,170-i*3.7)+word(24,175-i*3.7,i);
+ for(let i=2;i<=18;i+=4)s+=word(p(3,i)[0],196,i);
+ for(let w of [0,1,2,3])s+=path(Array.from({length:9},(_,i)=>p(w,2+2*i)),w===f?teal:grey);
+ s+=dot(...p(f,k),6,red);
+ $('price').innerHTML=s;$('count').textContent=k+' intervals · '+a[f][k].toLocaleString('en-US')+' labels · '+Math.ceil(Math.log2(a[f][k]))+' bits'
+}
+function law(){
+ let n=num('n'),m=n/8,[,,,a,b]=data.cuts.find(r=>r[0]===n),t=num('threshold')/10,ctr=(a.length-1)/2,
+ scale=Math.max(1,Math.min(2,ctr/m)),max=Math.max(...a,...b),s='',x=i=>230+194*(i-ctr)/(m*scale),y=u=>163-137*u/max;
+ s+=rect(230-194*Math.min(1,t/scale),16,388*Math.min(1,t/scale),148,'#e6f2ee')+line(36,164,424,164);
+ for(let j=-Math.floor(scale);j<=Math.floor(scale);j++)s+=word(x(ctr+j*m),188,j);
+ let err=[0,0];
+ for(let [d,c] of [[a,teal],[b,red]]){let ps=[];
+ d.forEach((v,i)=>{if(Math.abs(i-ctr)<=scale*m)ps.push([x(i),y(v)]);
+ let inband=Math.abs(i-ctr)<=t*m+1e-8;if(inband===(d===b))err[+(d===b)]+=v});
+ s+=path(ps,c)+ps.map(p=>dot(...p,3,c)).join('')}
+ $('law').innerHTML=s;$('err').textContent='|X| ≤ '+t.toFixed(1)+' · first error '+(100*err[0]).toFixed(1)+'% · opposite error '+(100*err[1]).toFixed(1)+'% · plot ±'+scale
+}
+let timer,playing;
+function refresh(){orders();cycle();price();law()}
+function stop(){clearInterval(timer);if(playing)$(playing).setAttribute('aria-pressed','false');playing=null}
+function play(id,key){let old=playing;stop();if(old===id)return;playing=id;$(id).setAttribute('aria-pressed','true');
+timer=setInterval(()=>{$(key).value=(num(key)+1)%(Number($(key).max)+1);refresh()},730)}
+$('play').onclick=()=>play('play','step');$('rotate').onclick=()=>play('rotate','cut');
+document.querySelectorAll('input,select').forEach(e=>e.oninput=()=>{stop();refresh()});
+$('reset').onclick=()=>{stop();for(let [k,v] of Object.entries({task:1,step:8,cut:3,depth:18,wires:3,n:64,threshold:4}))$(k).value=v;
+for(let k of ['flip','idle'])$(k).checked=false;for(let k of ['reveal','erase'])$(k).checked=true;refresh()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});$('reset').click()
+</script></html>
