@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vacuum, Thermodynamics and Continuum · Mirror atlas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:#152f3a;font:15px/1.45 system-ui,sans-serif}
+main,header>div{max-width:1200px;margin:auto;padding:22px 30px}header{background:#102e39;color:#f8f6eb}header>div{padding-block:28px}
+h1,h2,p{margin:0}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.1}h1{font-size:clamp(30px,4vw,56px);letter-spacing:-1.5px;margin:9px 0}h2{font-size:25px;margin-bottom:6px}
+small,b,output,button,select{font:600 13px/1.4 ui-monospace,monospace}small{letter-spacing:1.8px;color:#17695e;font-size:11px}header small{color:#9fdacc}header p{color:#c0d4d5}
+.controls,.row,.stats,.buttons{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.controls{justify-content:space-between;margin-bottom:18px}.buttons{gap:6px}
+label{font-size:13px;font-weight:600}input,select,button{accent-color:#12685b;vertical-align:middle;cursor:pointer}select,button{border:1px solid #96a8a4;color:inherit;background:#fffdf5;border-radius:5px;padding:8px}
+button:hover,button[aria-pressed=true]{color:white;background:#106559}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #cb683e}
+output{font-variant-numeric:tabular-nums}#pos{width:min(35vw,295px)}.grid{display:grid;grid-template-columns:1fr 1.25fr;gap:14px}article{min-width:0;background:#fffefa;border:1px solid #d9ddd6;padding:18px 20px;border-radius:8px}
+svg{width:100%;display:block}svg text{font:12px ui-monospace,monospace;fill:#385260}.stats{margin:10px 0;gap:8px}.stats span{flex:1 1 auto;border-top:1px solid #d3dcd8;padding:7px 0;color:#466; font-size:12px}
+b{display:block;color:#113743;font-size:17px}p{font-size:14px;color:#455962}.row{margin:10px 0}.key{display:inline-block;border-radius:2px;width:10px;height:10px;margin-right:4px}
+#sweep svg{max-height:295px}.tag{color:#ae4821;font-weight:600}.hint{padding:13px 0;font-size:13px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}main,header>div{padding:15px}article{padding:14px}#pos{width:50vw}.controls{gap:8px}svg text{font-size:14px}}
+</style></head>
+<body><header><div><small>OBELISK &nbsp; / &nbsp; N3 &nbsp; • &nbsp; INTERACTIVE PLATE 01</small>
+<h1>Vacuum, Thermodynamics and Continuum</h1>
+<p>Move a cut across mirror pairs. Follow a single missed passage from the register to a curvature estimate.</p>
+</div></header>
+<main>
+<div class="controls">
+<div class="buttons"><button id="play" aria-pressed="false">▶ Sweep</button><button id="refine" aria-pressed="false">Refine</button><button id="reset">Reset</button></div>
+<label>Bins n <select id="bins"><option>16</option><option>24</option><option>32</option><option>48</option><option>64</option><option>96</option></select></label>
+<label>Cut <input id="pos" type="range" min="0" max="1000" value="500"><output id="xp"></output></label>
+<label>Box width <select id="width"><option value="1">1 bin</option><option value="2">2 bins</option><option value="3">3 bins</option></select></label>
+<label><input type="checkbox" id="miss"> Miss one pair</label>
+</div>
+<div class="grid">
+<article><small>01 &nbsp; / &nbsp; INCIDENCE</small><h2>The mirror cut</h2><p>Each square is a pair (i, j) with j &lt; i. The scan advances both thresholds together.</p>
+<div id="sweep"></div>
+<p><i class="key" style="background:#127769"></i>Split &nbsp; <i class="key" style="background:#b1c6cc"></i>Returned &nbsp; <i class="key" style="background:#dee6e6"></i>Waiting &nbsp; <i class="key" style="background:#c85526"></i>Missed</p>
+<div class="stats" id="counts"></div><p id="jump"></p></article>
+<article><small>02 &nbsp; / &nbsp; TWO DERIVATIVES</small><h2>What survives refinement?</h2>
+<p>Gray steps are the normalized log. Green shows three local averages. Dashes show the intact limit. Curvature is plotted below.</p>
+<div id="profile"></div><div class="stats" id="rates"></div>
+<p id="error"></p></article>
+<article><small>03 &nbsp; / &nbsp; FIXED SUPPORT</small><h2>A state is an extra input</h2>
+<label>Unit-gap state <select id="state"><option value="0">Flat</option><option value="1">β = 1</option><option value="bw" selected>β = 2π</option><option value="pure">Pure + leakage</option></select></label>
+<div class="row"><label>Step t <input id="step" type="range" min="-7" max="-1" value="-3" step=".1"> <output id="tv"></output></label></div>
+<div id="entropy"></div><p id="law"></p>
+</article>
+<article><small>04 &nbsp; / &nbsp; CALIBRATION</small><h2>Can the measured power fit?</h2>
+<div class="row"><label>Host <select id="host"><option>Cone3D</option><option>FlatMeridian</option><option>Exchange off</option></select></label>
+<label>Strength g <input type="range" min="0" max="2" step=".05" id="gain" value="1"><output id="gv"></output></label></div>
+<p>Central cut only. Test the BW hypothesis independently of panel 03. Illustrative units set the ideal cone at g = 1 to the required power.</p>
+<div id="bars"></div><p id="res"></p><div id="price" class="stats"></div><p>Planned serial service per complete scan. Two rail references and 59 startup attempts. Preparation, drive, waiting, readout and reset need separate metering.</p>
+</article></div>
+<p class="hint">Horizontal position is a bin coordinate. Animation speed has no physical units. Curves stop where the aperture would need exterior samples. The meter uses a separate, intact transport channel. Read CROSSINGS.md and PHYSICS.md for hypotheses and units.</p>
+</main><script>
+"use strict";
+const $=id=>document.getElementById(id), fmt=(v,d=4)=>Number(v).toFixed(d), teal="#127769",rust="#c85526",ink="#163846";
+const txt=(x,y,t,anchor="start")=>`<text x="${x}" y="${y}" text-anchor="${anchor}">${t}</text>`;
+const line=(x,y,u,v,c="#cdd8d8",extra="")=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" '+extra+'/>';
+function chart(id,w,h,s,desc){$(id).innerHTML='<svg role="img" aria-label="'+desc+'" viewBox="0 0 '+w+' '+h+'">'+s+'</svg>'}
+function stats(id,items){$(id).innerHTML=items.map(([k,v])=>'<span>'+k+'<b>'+v+'</b></span>').join('')}
+function sample(v,n,x,r=1){
+ // Shifted cubic weights implement three equal whole-bin apertures.
+ let ans=[0,0,0];
+ for(let [offset,mult] of shifts[r]){
+  let u=n*x+offset,m=Math.floor(u),t=u-m;
+  let [a,b,c,d]=[-1,0,1,2].map(j=>v[Math.max(0,Math.min(n,m+j))]);
+  let s=c-a, k=a-2*b+c, l=d-3*c+3*b-a;
+  ans[0]+=mult*((a+4*b+c)/6+t*(s/2+t*(k/2+t*l/6)))/n**2;
+  ans[1]+=mult*(s/2+t*(k+t*l/2))/n;
+  ans[2]+=mult*(k+t*l)
+ }
+ return ans.map(y=>y/r**3)
+}
+const shifts={};for(let r=1;r<=3;r++){let s=new Map([[0,1]]);for(let p=0;p<3;p++){let u=new Map();for(let [k,v] of s)for(let j=0;j<r;j++){let z=k+j-(r-1)/2;u.set(z,(u.get(z)||0)+v)}s=u}shifts[r]=[...s]}
+let saved="",base="";
+function render(){
+ let n=+$("bins").value,r=+$("width").value,x=+$("pos").value/1000,m=Math.round(n*x),bad=$("miss").checked,
+ lo=(3*r+1)/(2*n),inside=x>=lo&&x<=1-lo,g=+$("gain").value,host=$("host").selectedIndex;
+ let k=Array.from({length:n+1},(_,i)=>i*(n-i)-Number(bad&&i===n/2)), key=[n,r,bad].join();
+ $("xp").value=fmt(x,3);$("gv").value=fmt(g,2);
+ let X=x=>46+488*x,Y=v=>151-v*485,Z=v=>218-25*v;
+ if(saved!==key){
+  saved=key;
+  base=txt(8,18,"K/n²")+txt(8,156,"0")+txt(7,33,".25")+txt(6,202,"d²")+txt(9,222,"0")+txt(6,272,"−2");
+  for(let y of [Y(0),Y(.25),Z(0),Z(-2)])base+=line(46,y,534,y);
+  for(let j=0;j<=4;j++)base+=txt(X(j/4),314,j/4,"middle")+line(X(j/4),24,X(j/4),293,"#e6ece9");
+  let steps='M46 151',p="",z="",q="";
+  for(let j=0;j<=n;j++)steps+=' V'+Y(k[j]/n**2)+' H'+X(Math.min(1,(j+.5)/n));
+  for(let j=0;j<=400;j++){
+   let v=j/400,u=lo+v*(1-2*lo),[f,,dd]=sample(k,n,u,r),op=j?' L':'M';
+   q+=op+X(v)+' '+Y(v*(1-v));p+=op+X(u)+' '+Y(f);z+=op+X(u)+' '+Z(dd)
+  }
+  base+='<path fill="none" stroke="#839da5" d="'+steps+'"/><path fill="none" stroke="'+ink+'" stroke-dasharray="4 5" d="'+q+' M46 268 H534"/><path fill="none" stroke="'+teal+'" stroke-width="2.5" d="'+p+'"/><path fill="none" stroke="'+rust+'" stroke-width="2.5" d="'+z+'"/>';
+ }
+ let a=272/n,w=m*a;
+ if($("sweep").dataset.key!==key+m){
+  let s="";
+  for(let i=1;i<n;i++){
+   let color=i<m?'#b1c6cc':'#dee6e6';
+   for(let j=0;j<i;j++){
+    let c=bad&&i===n/2&&j===i-1?rust:(j<m&&i>=m?teal:color);
+    s+='<rect x="'+(42+j*a)+'" y="'+(14+i*a)+'" width="'+(a*.93)+'" height="'+(a*.93)+'" fill="'+c+'"/>';
+   }
+  }
+  s+=line(42+w,14,42+w,286,ink)+line(42,14+w,314,14+w,ink)+txt(326,22+w,"m="+m)+txt(42,306,"j →")+txt(15,31,"i ↓");
+  chart("sweep",390,315,s,"Pair incidence at bin "+m);$("sweep").dataset.key=key+m
+ }
+ let [f,u,v]=sample(k,n,x,r);
+ chart("profile",550,324,base+line(X(x),18,X(x),294,"#928777",'stroke-dasharray="2 3"')+(inside?'<circle r="4" fill="'+ink+'" cx="'+X(x)+'" cy="'+Y(f)+'"/><circle r="4" fill="'+rust+'" cx="'+X(x)+'" cy="'+Z(v)+'"/>':''),"Count density and cut curvature");
+ stats("counts",[["Count K",k[m]],["Intact K",m*(n-m)],["K / n²",fmt(k[m]/n**2)]]);
+ $("jump").textContent=m===n?"Scan closed. All pairs returned.":"Next intact step opens "+(n-1-m)+" and returns "+m+". Logged change "+(k[m+1]-k[m])+".";
+ stats("rates",[["Density",inside?fmt(f):"—"],["Slope",inside?fmt(u):"—"],["Curvature",inside?fmt(v):"—"]]);
+ $("error").textContent=!inside?"Outside the reported interior. Move the cut toward the center.":bad?"Central miss. At one bin it erases the entire central curvature. Widen the boxes to attenuate it.":"Exact derivatives. Constant density bias −"+fmt((3*r*r+1)/12/n**2,6)+".";
+ let st=$("state").value,beta=st==="bw"?2*Math.PI:+st,t=10**(+$("step").value),e=st==="pure"?0:1/(1+Math.exp(beta));
+ $("tv").value=t.toExponential(1);
+ const H=p=>p===0?0:-p*Math.log(p)-(1-p)*Math.log1p(-p),sec=t=>(H(e+t)-H(e))/t;
+ let path="",tx=v=>45+(v+7)*48,ty=v=>151-7.25*v;
+ for(let j=0;j<=180;j++){let y=-7+j/30;path+=(j?' L':'M')+tx(y)+' '+ty(sec(10**y))}
+ chart("entropy",380,188,line(45,151,333,151)+line(45,13,45,151)+txt(12,20,"18")+txt(17,155,"0")+txt(45,172,"10⁻⁷")+txt(175,172,"step t")+txt(303,172,"10⁻¹")+txt(140,24,"Δs / t   (nats)")+(e?line(45,ty(beta),333,ty(beta),ink,'stroke-dasharray="5 4"'):"")+'<path stroke="'+teal+'" stroke-width="2.5" fill="none" d="'+path+'"/><circle r="4" fill="'+rust+'" cx="'+tx(+$("step").value)+'" cy="'+ty(sec(t))+'"/>',"Entropy difference quotient on logarithmic steps");
+ $("law").textContent="Excited weight "+fmt(e,6)+" → "+fmt(e+t,6)+". Slope "+fmt(sec(t))+(e?". Fixed-support limit "+fmt(beta)+" (dashed).":". Support opens. The right slope diverges.");
+ let j=Array.from({length:n+1},(_,i)=>g*i*(n-i)*[.25+i/(2*n),1,0][host]),power=sample(j,n,.5)[0]*8,need=-sample(k,n,.5,r)[2]/2;
+ let marks=line(170,12,170,104,ink,"stroke-dasharray='3 3'")+txt(170,120,"1","middle");
+ for(let [i,name,z,c] of [[0,"Curvature",need,teal],[1,"Meter",power,rust]])marks+=txt(2,36+50*i,name)+'<rect x="100" y="'+(20+i*50)+'" width="'+(70*z)+'" height="20" fill="'+c+'"/>'+txt(107+70*z,35+50*i,fmt(z,3));
+ chart("bars",450,128,marks,"Central power estimates in units of intact required power");
+ $("res").textContent="Finite mismatch "+fmt(need-power,5)+" in intact power units. The meter uses one-bin boxes. Its cone bias vanishes with refinement.";
+ let M=3*n*(n-1)/2;stats("price",[["Passages",M],["Transaction cap",59+447*M]])
+}
+let timer;
+function stop(){clearInterval(timer);timer=undefined;for(let id of ["play","refine"])$(id).setAttribute("aria-pressed","false")}
+function toggle(id,fn,dt){let on=$(id).getAttribute("aria-pressed")==="true";stop();if(!on){$(id).setAttribute("aria-pressed","true");timer=setInterval(()=>{fn();render()},dt)}}
+$("play").onclick=()=>toggle("play",()=>{$("pos").value=(+$("pos").value+5)%1005},65);
+$("refine").onclick=()=>toggle("refine",()=>{$("bins").selectedIndex=($("bins").selectedIndex+1)%6},1100);
+$("reset").onclick=()=>{stop();for(let id of ["bins","width","host"])$(id).selectedIndex=0;$("state").value="bw";$("step").value=-3;$("gain").value=1;$("miss").checked=false;$("pos").value=500;render()};
+document.querySelectorAll("input,select").forEach(el=>el.oninput=()=>{if(el.id==="pos")stop();render()});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});render()
+</script></body></html>

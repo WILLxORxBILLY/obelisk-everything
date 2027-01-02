@@ -1,7 +1,7 @@
 """Independent truncated-power integration and finite adversaries."""
 from fractions import Fraction as F
 from math import comb, factorial, pi, exp, log, sin
-import json
+from itertools import product
 def weight(y,r,d):
     # Centred hold convolved with three r-bin boxes. Inclusion-exclusion.
     return sum((-1)**j*comb(3,j)*(
@@ -42,6 +42,19 @@ def audit():
         vals=[m*(n-m) for m in range(n+1)]
         assert len(set(zip(vals,[2*m>n for m in range(n+1)])))==n+1
         assert len(set(zip(vals,vals[1:]+[0])))==n+1
+    for s in [4,8,16,32]:
+        n=16
+        k=lambda i:i*(n-i)
+        # Cubic aperture from integer offset triples. Half-bin ties round up.
+        for u in (5,8,11):
+            raw=sum(k(u+(2*(i+j+l)+3-2*s)//(2*s)) for i,j,l in product(range(s),repeat=3))
+            assert abs(F(raw,n*n*s**3)-F(3*k(u)-1,3*n*n))<=F(3,2*s)
+    for a in product(range(4),repeat=4):
+        if not sum(a):continue
+        for p in product((1,2),repeat=4):
+            chain=all(a[i]*p[i+1]==p[i]*a[i+1] for i in range(3))
+            assert chain==(len({F(x,y) for x,y in zip(a,p)})==1)
+    print('12 finite triple scans, 4080 connected dwell tests')
     # Exact attenuation and fixed resource illustrations, separate temporal charge
     a=F(9999,10000)**447
     assert F(995,1000)*a>F(95,100) and a/8>F(119,1000)

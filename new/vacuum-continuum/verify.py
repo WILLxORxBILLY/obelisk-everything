@@ -2,8 +2,6 @@
 import hashlib, json, subprocess, sys
 from fractions import Fraction as F
 from pathlib import Path
-from itertools import product
-from math import comb, log, pi, exp
 assert __debug__
 root, exe, out = map(Path, sys.argv[1:])
 sys.path.insert(0,str(root.resolve()))
@@ -46,6 +44,19 @@ def native(n=4):
     read("fall",[int(K[(m+1)%(n+1)]<k) for m,k in enumerate(K)])
     code+=['refute covers([w0,w1,w2],rise)','prove covers([w0,w1,w2,side],rise)',
            'prove covers([w0,w1,w2,side],fall)','prove force(w2,0,rise,"free")']
+    # Three-bit population count of the six native first-slot comparisons.
+    acc=['zero']*3
+    for i in range(len(arms)):
+        carry=f'x{i}'
+        for j in range(3):
+            old=acc[j]
+            acc[j]=f's{i}b{j}'
+            code.append(f'read {acc[j]} = other({old},{carry})')
+            if j<2:
+                code.append(f'read c{i}b{j} = change({old},{carry})')
+                carry=f'c{i}b{j}'
+    for j,val in enumerate(acc):
+        code.append(f'prove force(one,1,other({val},w{j}),0)')
     def replay(label,lines,bad):
         path=out/(label+'.obl')
         path.write_text('\n'.join(lines)+'\n')
@@ -58,13 +69,13 @@ def native(n=4):
         obj=json.loads(raw)['payload']
         assert obj['input']['source_sha256']==hashlib.sha256(path.read_bytes()).hexdigest()
         js=obj['result']['judgments']
-        assert len(js)==16
+        assert len(js)==19
         assert [j['index'] for j in js if not j['satisfied']]==bad
         assert js[12]['evidence']['collision']==[0,4]
         (out/(label+'.json')).write_bytes(raw)
         print(label,len(js),'judgments, rejected',bad,'collision',js[12]['evidence']['collision'])
     replay('Sweep',code,[])
-    replay('Broken',[s.replace('braid(u0,[0,0])','braid(u0,[0])') for s in code],[0,1])
+    replay('Broken',[s.replace('braid(u0,[0,0])','braid(u0,[0])') for s in code],[0,1,16,17,18])
 
 def graph():
     for n in range(2,11):
@@ -103,5 +114,9 @@ def graph():
     print('42 stabilizer cuts checked by GF(2) elimination.')
 
 if __name__=='__main__':
+    words="model port line case word bit read compare other change branch turn braid produce witness compose compile enact covers force switch perp cancel derive reuse reversible build encode decide perp_inf prove refute".split()
+    dictionary=json.loads(subprocess.check_output([exe,'dict']))['payload']['result']
+    assert words==[word['token'] for word in dictionary['entries']]
+    print('32 native tokens in recorded order')
     native()
     graph()
