@@ -14,6 +14,6 @@ def texts(path,n):
     pages=PdfReader(path).pages
     assert len(pages)==n
     return [''.join(page.extract_text().split()) for page in pages]
-assert texts(sys.argv[1]+'/plates.pdf',7)==texts('evidence/plates.pdf',7)
+assert texts(sys.argv[1]+'/plates.pdf',8)==texts('evidence/plates.pdf',8)
 print('Stored and rebuilt plate text verified. Observer 51 replay passed.')
 PY

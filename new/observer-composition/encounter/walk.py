@@ -119,8 +119,8 @@ def code(v):
     a,b,c=v
     return (a<<11)|(b<<1)|c
 
-def smallest():
-    ys,ns=samples()
+def smallest(data=None):
+    ys,ns=samples() if data is None else data
     diffs={code(x)^code(y)for x in ys for y in ns}
     assert max(diffs)<(1<<21) and min(diffs)>0
     required={d.bit_length()-1 for d in diffs if d.bit_count()==1}

@@ -44,18 +44,21 @@ class Term:
                 q.append(self.add(a,y))
             bits.append(q[0]if q else self.zero)
         return bits
-    def build(self,sel,mask):
+    def build(self,sel,mask,policy=S):
         M=[[self.zero]*8 for _ in R]
         for i,j in combinations(R,2):
             M[i][j]=M[j][i]=Native.carry(self,i,j,0)
         f=[[self.one]for _ in R]
         for d in range(1,5):
-            f=[self.plus([[self.gate(M[i][j],bit) for bit in f[j]]for j in R if i!=j],min(3*d,9))
+            f=[self.plus([[self.gate(M[i][j],bit) for bit in f[j]]for j in R if i!=j],min(3*d,9 if policy is S else 10))
                for i in (R if d<4 else range(2))]
-        c=self.sum(self.gate(M[0][j],M[1][j])for j in R)
-        fields=[c]+f[1]+[self.zero]+f[0]
+        if policy is S:
+            c=self.sum(self.gate(M[0][j],M[1][j])for j in R)
+            fields=[c]+f[1]+[self.zero]+f[0]
+        else:
+            fields=[self.zero]+f[1]+f[0]
         # Two half-words. Sum mutually exclusive positive comparisons.
-        words=sorted({code(x)&mask for x in S})
+        words=sorted({code(x)&mask for x in policy})
         def eq(w,ix):
             return reduce(self.gate,[fields[k] if w>>k&1 else self.add(self.one,fields[k]) for k in ix])
         accept=self.sum(self.gate(eq(w,sel[:7]),eq(w,sel[7:]))for w in words)
@@ -69,16 +72,16 @@ class Term:
         for op,x,y in self.ops:
             wires.append(c.turn(wires[x],wires[y]) if op=='turn' else c.add(wires[x],wires[y]))
         return wires[out]
-    def check(self,out):
+    def check(self,out,paths=W,policy=legal):
         tests=[]
-        for n,w in W.items():
+        for n,w in paths.items():
             g=opening(n)
             for a in [None,*w]:
                 if a:g=step(g,*a)
                 if n=='V' and a is None:continue
                 for i,j in OFFERS:
                     v=[g[k]for k in (i,j,*[k for k in R if k not in (i,j)])]
-                    tests.append((v,T(g[i],g[j]) if (i,j)in legal(gram(g)) else g[j]))
+                    tests.append((v,T(g[i],g[j]) if (i,j)in policy(gram(g)) else g[j]))
         def pack(vals):
             return tuple(sum(((x>>k)&1)<<i for i,x in enumerate(vals)) for k in R)
         wires=[pack([v[i]for v,y in tests])for i in R]

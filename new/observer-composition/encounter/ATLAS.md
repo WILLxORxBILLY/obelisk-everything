@@ -1,6 +1,6 @@
 # Evidence and physical cost
 
-[Main theorem](../REPORT-51.md) · [Live experiment](index.html) · [Plates](evidence/plates.pdf) · [Research snapshot](heads.tsv) · [Pinned checksums](pins.tsv)
+[First activation](First.md) · [Main theorem](../REPORT-51.md) · [Live experiment](index.html) · [Plates](evidence/plates.pdf) · [Research snapshot](heads.tsv) · [Pinned checksums](pins.tsv)
 
 ## Two distinct lower bounds on opening access
 

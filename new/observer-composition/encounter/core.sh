@@ -15,6 +15,7 @@ check(){ local src=$1;shift; "$@"|cmp - "$src"; echo "$src verified"; }
 (cd formal; check verify.log bash verify.sh)
 (cd blind; check checks.log python3 -B verify.py)
 (cd taps; check checks.log python3 -B check.py)
-for a in check lower aperture certificates;do check "evidence/$a.log" python3 -B "$a.py";done
+for a in check lower aperture certificates edge edge_lower matched;do check "evidence/$a.log" python3 -B "$a.py";done
 check evidence/native.log python3 -B emit.py
-echo 'All structured data and 27 native programs verified.'
+check evidence/edge_native.log python3 -B edge_native.py
+echo 'All structured data and 45 native programs verified.'

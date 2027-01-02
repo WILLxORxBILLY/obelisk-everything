@@ -1,3 +1,7 @@
+# When a return changes the next encounter
+
+[51 · Collective access theorem](REPORT-51.md) · [First activation and unique undo](encounter/First.md) · [Live experiment](encounter/index.html) · [Eight plates](encounter/evidence/plates.pdf) · [Checks and costs](encounter/ATLAS.md) · [Releases](releases/README.md)
+
 # The sign of an encounter
 
 [50 · Universal return](REPORT-50.md) · [Joint frame and trit compiler](compulsion/Frames.md) · [Interactive lab](compulsion/index.html) · [Seven plates](compulsion/evidence/plates.pdf) · [Evidence atlas](compulsion/ATLAS.md) · [Releases](releases/README.md)

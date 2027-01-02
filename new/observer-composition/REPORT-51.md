@@ -1,10 +1,12 @@
 # 51 · When a return changes the next encounter
 
-[Experiment](encounter/index.html) · [Seven plates](encounter/evidence/plates.pdf) · [Finite proof](encounter/check.py) · [Evidence and replay](encounter/ATLAS.md) · [Report 50](REPORT-50.md) · [Release](releases/README.md)
+[Experiment](encounter/index.html) · [Eight plates](encounter/evidence/plates.pdf) · [Finite proof](encounter/check.py) · [Evidence and replay](encounter/ATLAS.md) · [Report 50](REPORT-50.md) · [Release](releases/README.md)
 
 **The original eight can make a return matter while it is being made.** After six isolated hits the answer is no, even for an arbitrarily powerful continuation on all eight. Let the other residents participate during those hits and the answer changes. An ordinary turn that used to miss can now write. There is a single rule using present comparisons which achieves this from **every** opening hit in E and U, tolerates arbitrary proposals and backtracking, and admits exact chronological undo. No sign, identity tag, selected itinerary, clock or extra resident occurs in its state. The price of this stronger result is a collective permission law. I prove why a purely bilateral opening cannot do the same job.
 
-Here is the smallest example under a weaker promise. Two digits mean actual actor and recipient in a chart used to print the experiment. In either bank run
+**Stronger result.** In the [first-activation theorem](encounter/First.md) the next comparison stays silent at every earlier cut of the reduced path. The sixth pair hit itself turns it on. In E the sharp cost under the stated causal and symmetry conditions is eleven hits through activation. Two fourth walk counts distinguish forward from backward contacts. Every noninitial state on the resulting tree has a unique undo, so the graph recovers the whole reduced history. The three continuous native programs check every proposal through use. The last panel of the experiment runs this second rule.
+
+Here is a short example under a weaker promise. Two digits mean actual actor and recipient in a chart used to print the experiment. In either bank run
 
 ~~~text
 01   13   10 01   13   10 01 10    |   03
