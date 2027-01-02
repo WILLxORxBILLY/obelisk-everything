@@ -3587,6 +3587,21 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   these do not overlap, so at most 2 places in 12, one in six, as Ellis says.]
   *Pusey to Finster, after 622:* in 602 a step writes over the number on its link, the mark before and the mark after being two readings
   of one number; is that "written over" in Finster's sense? Then it would be three of space with time beside.
+  *Finster's answers (by hand):* to Pusey, yes: in 602 the step s is other to the mark m and takes it to m + s, m and m + s are other, so
+  the net of links stands, its marks change, its directions are all of space with time beside; but there the square net is put in, and
+  with 618 that gives three of space and one of time as the least, on a net that is put in, saying nothing of run 109's net. To Ellis, the
+  one-in-six bound is right, with a one-line reason: the fact "straight through along x at p" is the pair {p − x, p + x}, a record at p
+  uses its six neighbours in three pairs, two records stand together only if their pairs share no point or are the same pair, and a pair
+  of this kind has one middle, so two records at one moment have no neighbour in common and each takes six points for itself. Against
+  Finster's own reading: two records that stand at one moment in this net share no fact, so run 109's ties, facts shared by two records,
+  can not lie within one moment if the facts are goings straight through; in Pusey's net run 109's pattern is a history, and the "written
+  over" way out for three of space in run 109 is closed there. "TWO NETS, TWO JOBS": the net of places (490, 602, 618) stands, is written
+  over, has directions of space, three the least for a record at a place, its being a square net put in; the net of records (109, 614) is
+  the history of what was written there, with the places' directions and time; so "two and one" in 109 is the history on a flat net of
+  places, and on a net of places with three directions the history has six kinds, three against three, three and one; open is only why the
+  places form a net with straight goings. To Lincoln: act against fact is a difference a law may read, so case (b) holds and case (a) is
+  out for the weave. [By hand, here: neighbours on this net have no neighbour in common, and places two steps apart do, so the six-point
+  sets round places that keep records at once are apart, which gives the same one in six as my count above.]
   *Pusey to Ellis, for the join (by hand):* lean on 558 (things that go write nothing; records from seven points on, on any net), 562
   (`cost_of_two`), 566 (`misses_one`), 570 and 574 (`told_stays`, `only_less`, `rise_needs_written`); with care on the rounds of 558 (for
   e = 3; nine times as long at e = 1) and on "far is when" (the net given first); not on 578's strengths and 582's lengths as first
