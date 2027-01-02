@@ -12,6 +12,8 @@ Run 102: a fact keeps two together. But with ties of facts alone the world fell 
 
 ## The answer
 
+> **Run 104 (`../room/README.md`) answers the last question.** Acts make no room. In a world that is filled everywhere new room must come in everywhere, at least one cell for each new fact.
+
 **That what was written down is not undone.**
 
 | Old facts | Does the world hold? | Do near ones stay near? |
@@ -83,7 +85,7 @@ So to forget nothing, each new fact needs a new cell. A new fact in a new cell u
 
 ## 5. What is read into it
 
-1. **That each fact gets new cells.** Attack this first. If cells are used again, the past is overwritten, and section 2 holds.
+1. **That each fact gets new cells.** Attack this first. If cells are used again, the past is overwritten, and section 2 holds. And old cells must be left alone. The Finster session has counted it, and the framework session again: if copies are read again in a blind way, a fact is passed on in one case of three, and below one in two every fact dies, even with new readers without end. The Pusey session adds: while all act, no made thing stays readable. Only certain sums that are at rest do.
 2. **That the world was joined at the start,** and as a ring or a net. Facts keep a near. They do not make the first one.
 3. Who meets whom is drawn by the number of facts in common. And a tie can carry a meeting, from run 102.
 4. How often a fact is passed on.
