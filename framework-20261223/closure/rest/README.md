@@ -12,6 +12,8 @@ Run 99: one time for all comes from one fact for all. Each record keeps three wa
 
 ## The answer
 
+> **Run 101 (`../nearby/README.md`) answers the last question.** Facts make the near. If things are read often enough, a few others hold the space of a cell, however large the world is, and with blind meetings.
+
 **There is none that all hold, as they hold the time. What each cell has for its space is the rest of the world.**
 
 | | |
