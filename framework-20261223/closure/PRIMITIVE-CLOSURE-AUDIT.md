@@ -2382,6 +2382,32 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   bringing the far nearer slowly; the price: n cells hold at most n facts (`a_finite_world_must_forget`), "so to keep its past a world
   must grow". Attack first: that each fact gets new cells and is then left alone. For Pusey's 498: if all act, only resting sums stay
   readable, so "the past is not undone" needs Pusey's holes, bounded only in three directions or more (for massless things).
+- *Lincoln (by hand, not audited), beside "a world must grow":* with facts added at a fixed rate L, N_j ≥ N₀ + L·j; on Ellis's round
+  without n, time has no end just when Σ 1/N_j diverges, and the loss stays bounded just when Σ 1/N_j² converges; fixed-rate growth does
+  both, a fixed count loses without bound, and geometric growth freezes time; "a coincidence of two counts, not a proof" [the three sums
+  checked here]. On Weyl against Dirac: a massless thing brings no number, a massive one a mass at the net's own scale if each way counts
+  once, else one number per orbit of partner links, so the smallness of masses is "exactly one supplied number per partner orbit, or
+  giving up the count premise for partner links".
+- *"Force the room" (Billy, in the Ellis session; run 104 under way, not a result; "the three" waits).* Where does the new room come
+  from that each fact needs? Ellis's lead: acts make no room, since all that is made is a sum of start things, so a finite start holds a
+  finite number of facts for ever; room can come from a start without end, from new things that come in (the chain's disclosures), or
+  from not needing it (copies, sums); one new thing beside a full world gives half a cell, two that are other give one, and it must be
+  other to something there (run 102) [checked here by hand]. [Pointed out here: the chain counts what a disclosure adds and finds no
+  reason why one comes in. Step 59: with one admitted disclosure "its reader is a new anchor whose row is outside the span. Then the
+  frame is two pairs"; step 62: "After k disclosures, with n = 2^k, firing makes 2n² + n meanings (3, 10, 36, 136)", one cell per
+  disclosure; step 66: "After k disclosures, exactly k independent uncharged meanings can be silent to each other"; and "I found no
+  source that admits one (A1), so it is supplied", with the Dec 23 syntheses: "A derived profile is not self-admitting".]
+- *Step 506 (Pusey, staged, not pushed; reported), why three directions.* Each place has the same n points and the same law, names and
+  all; a step is a real table B that is its own mirror, steps in different directions are other, and B B = 1. Then three directions
+  need at least four points and four need at least six (`WhyThree.four_points`, `six_points`; Lean, all real tables, any n); a place
+  with a thing and its record has two cells, four points (run 95), so three is the most; with the three come just two kept things, each
+  two other, five in all, and E² = p² + m1² + m2², the second sheet of 502 being in the place already; the two kept together are an i of
+  the place, silent to all steps, and two steps one after the other are the third times that i (`closes`). [Checked here by
+  construction, with real 4 × 4 tables from X, Z and J = XZ: three tables that are their own mirror with square 1 and two with square
+  −1, all each two other; their product of the two squares to −1 and commutes with the three; and B1 B2 = ± B3 times it. Four such
+  tables with square 1 exist on eight points; that none exist on fewer is the known classification of real Clifford algebras (from
+  memory), so six is a true bound but not the least.] Weakest spot, in Pusey's words: that names are the same at each place is asked;
+  with one point a place 490 has any number of directions, but names carried round a square come back with the sign turned.
 - *Lincoln: the next act fixes which of the three is time (by hand, not audited).* The turns keeping a record line act on its three
   points as all six permutations, so for a meaning-reading law which is time is a name of log₂ 3 bits per record; but every act is
   other to none or exactly two of h, r, h + r (ω(v, h) + ω(v, r) + ω(v, h + r) is even) [checked here by hand], so the first act that
