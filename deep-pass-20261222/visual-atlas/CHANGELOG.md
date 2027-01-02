@@ -2,6 +2,18 @@
 
 Agent-written. Newest first.
 
+## 32. Every page, as a hostile reader sees it
+An AI agent read all pages as a newcomer and as a hostile expert. It found 44 faults, and 14 were severe. We tried each severe one ourselves, and all of them were real. They are repaired here. [REVIEW.md](REVIEW.md) lists all 44 with their state (H1 to H44).
+
+- **A claim from close by.** The page Claims has a new view: one claim, what it rests on step by step, and what uses it, at a size that can be read on a phone too. For the verdict it shows four columns with their countermodels. The reading path opens it at step 4, where the letters had been 4 pixels high.
+- **Gaps in the record can be seen.** Under 54 of the 69 claims that are no premises the graph draws nothing that they rest on. They now carry a break line, as in engineering drawings, and each shows the words of its own label that name what it assumes. Whoever withdraws a premise reads what the answer does not cover.
+- **After complete rounds, not in rounds.** Five pages said that in rounds the shares tend to equal. That is true at the end of each round only. Inside a round they can go anywhere, and the page Shares now shows both facts for the same rounds. Whoever picks acts by hand on Worlds no longer reads that the shares even out.
+- **No more checking than there was.** Each of the four answers has the ring of its weakest countermodel. On Quotes the colour is called what it is: the label of one AI reader, which nobody checked. Each quote shows the claims that it backs, with their own roles.
+- **Dark mode turned round.** What is black on paper is white on a dark ground, and the words now turn with it. The dark colours are computed anew, so that in both modes a mark that stands out more has more shown.
+- **One act or two for a pair.** Worlds counts a pair once, Shares counts both orders. Both pages and Theorem 5 say so now. All 202 small worlds have the same fate in both ways, and the check runs them again.
+- **What is open.** The home page lists eight open problems, each with what is known and what would settle it. For the numbers that lie between two bounds a line shows where they can still be.
+- Also: the two worlds of O4 are cut at the same number of acts. One claim of the papers was open and proved at once. The sum 71 ⊕ 64 = 7 has its sign. Join and Proposition 13 name each other.
+
 ## 31. The note on fermions after its tenth reading
 - **The two newest proofs had had no third reader. Now they have one.** A sixteenth AI referee was asked to break them: the number 0.2701 in Theorem 2 (d), and both bounds for merging two parties in Proposition 11. It wrote its own programs, and tried 97,262 random states, 16,993 climbs and 19,805 states that are not Gaussian. Its verdict for both: correct as stated.
 - **It found four points beside the steps of the proofs** that were not right or not complete. The most serious one: the note did not say which partial trace it means, and with the ordinary one the formulas are false. All points are repaired, and [REVIEW.md](REVIEW.md) lists them (G93 to G104).

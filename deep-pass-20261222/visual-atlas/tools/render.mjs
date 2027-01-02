@@ -136,6 +136,7 @@ try {
       }
       o.log = log;
       o.overflow = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+      o.raw = await p.evaluate(() => (document.body.innerText.match(/.{0,30}\{(?:black|dark|pale)\}.{0,20}/gi) || []));
       o.unnamed = await p.evaluate(() => [...document.querySelectorAll('button,a[href],input,select,canvas,img')].filter((e) => !(e.getAttribute('aria-label') || e.getAttribute('title') || (e.textContent || '').trim() || e.getAttribute('alt') != null || (e.labels && e.labels.length))).length);
       await ctx.close();
       /* the same page on a phone: how much wider than the screen, names of buttons that are cut, the height of the 3D picture, and the current tab in the bar */

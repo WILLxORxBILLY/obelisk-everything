@@ -73,7 +73,7 @@ Let $\mathcal C$ be a class of models, $R$ an *observation* and $q$ a *fact*, bo
 
 **In the words of the source.** F15 is the definition of *determines*. F12 says what a well-posed question needs: cases, queries, outcomes, permitted constructions, and resources. Here the cases are the models, the queries are $R$, the outcome is $q$, and the permitted constructions are the moves of the models. The resources are not limited: no amount of work on the observation helps.
 
-## 2. Four facts that stay open
+## 2. Four facts that are not fixed
 
 ### Theorem 1 (a next act is not forced)
 
@@ -176,7 +176,7 @@ The left side minus the right side is at least $m_0(2m_0-\kappa)+2m_0k(k-1)+\tfr
 *Fairness.* Every meaning is asked for infinitely often, and only finitely many pairs were ready before a given one. So each ready pair acts.
 *The same beginning.* For any $n$ the warm-up can be so long that the runs for all $\pi$ agree on the first $n$ acts.
 
-**Known before.** Without makers this is classical: a sequence in which each term occurs infinitely often can be rearranged to have any frequencies. See [KN74] for uniform distribution and [LOS19] for averages. The referee names Niederreiter, *Rearrangement theorems for sequences* (1975), as the source. We did not see that text. For densities in free magmas see [CAR25]. Here the order must respect the makers, and each act creates new ones.
+**Known before.** Without makers this is classical: a sequence in which each term occurs infinitely often can be rearranged to have any frequencies. See [KN74] for uniform distribution and [LOS19] for averages. An AI referee names Niederreiter, *Rearrangement theorems for sequences* (1975), as the source. We did not see that text. For densities in free magmas see [CAR25]. Here the order must respect the makers, and each act creates new ones.
 
 **In the collection.** Entropy Report 37, appendix B.3 (R17-05). The construction is the one of that report, written out for every closed family.
 
@@ -218,7 +218,7 @@ Together $x_{e+z}=K^2x_{e+z}$, and $K=1$.
 
 **In the collection.** The condition of R17-01 is "connected, comparison-separated, more than three meanings". By (a) it implies *mixing*. There are mixing families with twins, so *mixing* is the wider condition.
 
-### Theorem 5 (in rounds the shares become equal, exactly for mixing families)
+### Theorem 5 (after complete rounds the shares become equal, exactly for mixing families)
 
 Let the start, with counts $b$, generate a closed family $M$. In each round let every ready pair act, in any order. Then the counts after round $t$ are $x_0=b$, $x_{t+1}=b+Q(x_t)$. If $M$ is mixing, the shares after round $t$ converge to $\mathbf u$ for $t\to\infty$, from every start that generates $M$. If $M$ is not mixing, then for some start that generates $M$ the shares after round $t$ do not converge.
 
@@ -240,7 +240,9 @@ So $K(x_t)$ is bounded, and it converges to some $L\ge1$. The graph of $M$ is co
 
 **Would be refuted by.** One start that generates a mixing family, whose shares stay away from equal.
 
-**Picture.** [In rounds](shares.html#rounds)
+**If each two things act only once.** Here $[s,t]$ and $[t,s]$ are two acts. One can also let each two things act once, in one order only. Then $x_{t+1}=b+\tfrac12Q(x_t)$. For a mixing family the statement and its proof stay the same: $K$ does not see a common factor, and each meaning is made by at least two pairs, so the counts still grow faster than any exponential. The page [Worlds](worlds.html) counts in this way, so its numbers of things are smaller. We ran all its 202 starts in both ways, and each one has the same fate in both.
+
+**Picture.** [After complete rounds](shares.html#rounds), [all small starts](worlds.html)
 
 ### Theorem 6 (level by level: every closed connected set through the equal point)
 
@@ -251,13 +253,13 @@ Let the start generate a mixing family $M$. Complete all things of depth $d$ bef
 *Following a path.* If $n$ things have shares $p$, then $j$ more acts with outputs in the proportions $q$ give the shares $(np+jq)/(n+j)$, a point of the segment from $p$ to $q$. To move from $p$ to $p'$ inside the simplex choose $q$ on the boundary, beyond $p'$. This multiplies the number of things by $|q-p|/|q-p'|$. So a polygon $\gamma$ in the open simplex costs a fixed factor $\theta(\gamma)$, up to rounding that vanishes as $n$ grows. If the walk begins at $\mathbf u+o(1)$ and not at $\mathbf u$, it moves by $o(1)$.
 *The run.* For $j=1,2,\dots$ choose a closed polygon $\gamma_j$ in the open simplex that begins and ends at $\mathbf u$, stays within $1/j$ of $C$ and comes within $1/j$ of each point of $C$. It exists, because $C$ is compact and connected: join the points of a fine finite net, and shrink the polygon slightly towards $\mathbf u$. Follow $\gamma_j$ in a level that is so late that $\theta(\gamma_j)T\le\min_wf_w/j$. Then finish the level in turn. In all other levels use an even order. The shares come within $o(1)$ of each point of $C$ again and again, and they stay within $o(1)$ of $C$. So the set of limit points is $C$.
 
-**Known before.** That the limit points form a connected set when the steps vanish is classical [AA70]. For sequences without makers, the referee names van der Corput, *Verteilungsfunktionen* (1935 to 1936), for the converse. We did not see that text; the theory is in [KN74].
+**Known before.** That the limit points form a connected set when the steps vanish is classical [AA70]. For sequences without makers, an AI referee names van der Corput, *Verteilungsfunktionen* (1935 to 1936), for the converse. We did not see that text; the theory is in [KN74].
 
 **In the collection.** The entropy lane proves it for its start of 512 readings and sixteen answers (R29-22); see also R17-06. The proof here follows the same plan, for every mixing family.
 
 **Would be refuted by.** A level whose free acts do not suffice for a polygon, however late the level is.
 
-**Picture.** [Level by level](shares.html#levels/knot). The pictures show the image of the shares under a linear map to four answers. A linear map takes the set of limit points to the set of limit points.
+**Picture.** [Inside the rounds](shares.html#levels/knot). A completed level is a completed round of Theorem 5. The pictures show the image of the shares under a linear map to four answers. A linear map takes the set of limit points to the set of limit points.
 
 ### Theorem 7 (a rule that looks back a fixed number of steps fails)
 
@@ -344,7 +346,7 @@ Let the residents $r_1,\dots,r_n$, $n\ge3$, and a thing $x$ be elements $\pm g_a
 
 Theorems 1 to 4 use three different settings. The next statement puts the four questions into one.
 
-### Proposition 13 (one setting, four open facts, and two additions that settle them)
+### Proposition 13 (one setting, four facts that are not fixed, and two additions that settle them)
 
 **Added first.** Definition 4, a signed value for each start thing, and *answers*.
 
@@ -358,7 +360,7 @@ Theorems 1 to 4 use three different settings. The next statement puts the four q
 
 **Proof.** (a) O1 is Theorem 1. For O2, let $s,t$ be other. Then $[[s,t],t]$ has the meaning $\mu(s)+\mu(t)+\mu(t)=\mu(s)$, and it is not $s$. In one model $s$ gives both answers. In the other $s$ gives the first, and $[[s,t],t]$ the last. For O3, take a run in rounds whose $n$-th act makes $[p,q]$. Then $[q,p]$ is made in the same round. Exchange the two. They have the same meaning, so the meanings keep their places. They have opposite values, because $p,q$ are other. So the $n$-th value changes its sign. O4 is Theorem 4: two fair runs can agree on the first $n$ acts and have different limits.
 (b) Two answers come from the same thing exactly when their trees are equal. The signed value is computed from the tree. Under the rule a next act always follows. After complete rounds the shares tend to $\mathbf u$ by Theorem 5. So if the shares converge, $\mathbf u$ is their limit.
-(c) With the past alone O1 and O4 stay open: the models of Theorems 1 and 4 agree on the trees of the first $n$ acts. With the rounds alone O2 and O3 stay open: all things named in (a) are made in rounds, and inside a round the order is free.
+(c) The past alone does not fix O1 and O4: the models of Theorems 1 and 4 agree on the trees of the first $n$ acts. The rounds alone do not fix O2 and O3: all things named in (a) are made in rounds, and inside a round the order is free.
 
 **What it does not say.** It does not answer the open question of the audit (section 7). There a source must be told without reading its whole past, a sign must be read by a control that can be carried out, and the supplies must be the least ones. Here the past and the signed values are supplied, and we do not show that they are least.
 
@@ -373,7 +375,7 @@ Theorems 1 to 4 use three different settings. The next statement puts the four q
 
 ## 7. Open
 
-**The join.** For each of the four facts some addition decides it. Is there one contract, a finite list of additions to the primitives, that decides all four, and what is the least one? The audit finds single models in which supplies add and single models in which they do not. It finds no general rule. This is the open question of the joint audit. Proposition 13 gives one contract in one abstract class of models, without a claim that it is least.
+**The join.** For each of the four facts some addition decides it. Is there one contract, a finite list of additions to the primitives, that decides all four, and what is the least one? The audit finds single models in which supplies add and single models in which they do not. It finds no general rule. This is the open question of the joint audit. Proposition 13 gives one contract in one abstract class of models, without a claim that it is least. The page [The join](join.html) shows every trial on record to supply more than one thing at once.
 
 ## 8. Tests, formal proofs, limits and disclosure
 

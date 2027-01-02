@@ -1,11 +1,11 @@
 {
  "_note": "Texts of the view 'Shares'. Agent-written. Each case names what decides the order of the acts. That is supplied in every case. Claims, roles and quotes come from the claim graph and from the reader records. 'result' is the statement in RESULTS.md that says it exactly, with a proof.",
  "rounds": {
-  "nav": "In rounds",
+  "nav": "After rounds",
   "short": "equal",
-  "title": "In rounds the shares tend to equal",
-  "order": "Every pair that is ready acts. Then the next round begins.",
-  "lead": "Each line is one start. Each ball is a completed round. From every start the lines tend to one point, where each meaning is as frequent as any other.",
+  "title": "After complete rounds the shares tend to equal",
+  "order": "Every pair that is ready acts. Then the next round begins. Inside a round the order is free.",
+  "lead": "Each ball is a completed round, and a grey line only joins the rounds of one start. From every start the balls tend to one point, where each meaning is as frequent as any other. Between two balls nothing is fixed: the third picture shows how far the shares can go there.",
   "claim": "R5-conv",
   "premises": [
    "S-proc"
@@ -22,7 +22,7 @@
     "R17-01"
    ]
   },
-  "recomputed": "Twelve rounds from each of 64 starts, with exact integers. The start with five things gives 13, 85, 3,653 and 6,982,501 things, as the framework lane reports. Some starts are slow: one that holds a meaning many times needs more rounds.",
+  "recomputed": "Twelve rounds from each of 64 starts, with exact integers. The start with five things gives 13, 85, 3,653 and 6,982,501 things, as the framework lane reports. Some starts are slow: one that holds a meaning many times needs more rounds. Here x with y and y with x are two acts, as on the page Results. The page Worlds lets each two things act once, so its numbers are smaller, and the long run is the same.",
   "cites": [
    "R17-01",
    "R17-04"
@@ -49,11 +49,11 @@
   "result": "theorem-4"
  },
  "levels": {
-  "nav": "Level by level",
-  "short": "anywhere in between",
-  "title": "At completed levels the shares tend to equal. In between they can go anywhere",
-  "order": "A level is completed before the next one begins, and pairs of unequal depth go first. Inside a level the order is free.",
-  "lead": "From one completed level to the next the shares come closer to equal. In between, the free acts can lead them anywhere. Each level walks through the chosen set again, and more closely. So the shares never settle. The set is what they come back to, again and again.",
+  "nav": "Inside rounds",
+  "short": "anywhere",
+  "title": "Inside a round the shares can go anywhere",
+  "order": "The same rounds as in the first picture. Inside a round pairs of unequal depth go first, and after that the order is free.",
+  "lead": "A blue ball is a completed round. There the shares come closer and closer to equal. Between two balls the free acts can lead them anywhere. Each round walks through the chosen set again, and more closely. So the shares never settle, and the set is what they come back to, again and again.",
   "claim": null,
   "role": "countermodel",
   "premises": [],
@@ -69,18 +69,18 @@
    },
    "knot": {
     "name": "A knot",
-    "text": "The shares run along a knot, once in each level. A spoke joins it to the point of equal shares, for the set must hold that point."
+    "text": "The shares run along a knot, once in each round. A spoke joins it to the point of equal shares, for the set must hold that point."
    },
    "edges": {
     "name": "All edges",
-    "text": "The shares run along all six edges. In each level the frame that they follow is closer to the full one."
+    "text": "The shares run along all six edges. In each round the frame that they follow is closer to the full one."
    },
    "all": {
     "name": "Everything",
-    "text": "The shares visit a grid that fills the whole tetrahedron. In each level the grid is finer. So no shares at all are left out in the end."
+    "text": "The shares visit a grid that fills the whole tetrahedron. In each round the grid is finer. So no shares at all are left out in the end."
    }
   },
-  "recomputed": "Each stop is reached with exact integers, and the acts that it uses are free in that level. Each walk drawn is the closest of its kind that the free acts allow. The last level ends with a number of things that has 421 digits.",
+  "recomputed": "Each stop is reached with exact integers, and the acts that it uses are free in that round. Each walk drawn is the closest of its kind that the free acts allow. The last round ends with a number of things that has 421 digits.",
   "cites": [
    "R29-22",
    "R17-06"
@@ -90,16 +90,16 @@
  "rule": {
   "nav": "By a rule",
   "short": "close to equal",
-  "title": "A fixed rule keeps the shares close to equal only if it looks back to the start",
+  "title": "A rule that ranks acts by their pasts must look back to the start",
   "order": "A rule ranks the acts by the pasts of their makers. Thick line: by the shapes of the two pasts. Acts with pasts of one shape form a group, and inside a group the order is free. Thin line: things stand in a line, and each in turn meets all before it.",
-  "lead": "With these two rules the shares come close to equal and stay there, whatever happens inside a group. The price is memory. If a rule looks back a fixed number of steps, one group becomes nearly everything in the end, and then the order inside it can lead the shares away.",
+  "lead": "With these two rules the shares come close to equal and stay there, whatever happens inside a group. The price is memory. If such a rule looks back a fixed number of steps, one group becomes nearly everything in the end, and then the order inside it can lead the shares away. Another kind of rule reads no past: it asks for the fifteen meanings in turn. That keeps the shares close to equal as well, and it needs a list of all pairs that wait.",
   "claim": "MD-memory",
   "premises": [],
   "conditions": [
    "The rule is supplied. The one by shapes names no start item. The one by a line needs an order of the start.",
    "It is about the growing register of the framework lane, where the makers stay.",
    "For five starts a script of that lane shows that the shares stay close to even from round 9 or 10 on. Nothing is claimed for earlier moments.",
-   "The price is about rules that rank acts by pasts. Another way is to ask for the fifteen meanings in turn. That keeps the shares close to even as well. It reads no past, and it needs a list of all pairs that wait."
+   "The price is about rules that rank acts by pasts. It says nothing about other rules."
   ],
   "look": {
    "title": "How far back must a rule look?",
@@ -184,24 +184,26 @@
  },
  "lot": {
   "nav": "By lot",
-  "short": "equal, but slowly",
-  "title": "By lot the shares even out too, but it can take very long",
+  "short": "near equal in most runs",
+  "title": "By lot most runs come near to equal, and some stay far off",
   "order": "Each act is drawn from all pairs that wait. Each of them has the same chance.",
-  "lead": "Each grey ball is one of 1,000 simulated runs, at the number of things that the slider says. They start at one point, spread into a cloud, and then gather along narrow curves that lead to equal shares, slowly. Three of them are drawn as lines. A kind that is rare at first stays rare for long.",
-  "claim": "MD-memory",
+  "lead": "Each grey ball is one of 1,000 simulated runs, at the number of things that the slider says. They start at one point, spread into a cloud, and then gather along narrow curves that lead to equal shares. Three of them are drawn as lines. A kind that is rare at first stays rare for long.",
+  "claim": null,
   "premises": [],
   "conditions": [
    "That chance picks at all, and one act at a time, is supplied.",
    "Kinds even out, single acts do not. Of the pairs that wait, nearly all are never drawn. That goes against \"each pair gets its turn\".",
    "The argument with chance is on paper in the framework lane. Its algebra is in Lean. Nothing here proves it."
   ],
-  "recomputed": "A pseudo-random generator with the seeds 1 to 1,000 draws 30,000 acts for each run. Grey, because a simulation has no evidence role: it shows, and it proves nothing.",
+  "recomputed": "A pseudo-random generator with the seeds 1 to 1,000 draws 30,000 acts for each run. Grey, because a simulation has no evidence role: it shows, and it proves nothing. The runs end at 30,005 things. The rounds in the first picture go on to numbers with thousands of digits, so compare the two only at equal numbers of things.",
   "cites": [
    "R14-21",
    "R14-32",
    "R32-08"
   ],
-  "result": null
+  "result": null,
+  "role": "simulated",
+  "print": "Each grey ball is one of 1,000 simulated runs, when it has 30,005 things. They start at one point, spread into a cloud, and then gather along narrow curves that lead to equal shares. Three of them are drawn as lines. A kind that is rare at first stays rare for long."
  },
  "free": [
   "How the tetrahedron stands, and which answer has which corner.",

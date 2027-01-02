@@ -84,7 +84,7 @@
       r.world.length ? h('p', { class: 'note' }, h('a', { href: 'worlds.html#' + r.world[0] }, 'See it in a small world'), `. ${r.world[1]}.`) : null,
       cost(r) ? A.section('What was supplied for it', h('ul', { class: 'needs' }, r.needs.map((i) => needBtn(i, r.half[i])))) : A.section('What was supplied for it', h('p', { class: 'note' }, 'Nothing. It stands on the register, and on standard mathematics.')),
       A.section('In the words of the deep pass', r.quotes.map((c) => quote(c.words, c.at))),
-      A.section('Checked by the deep pass', h('p', { class: 'note' }, 'By its own programs, which another agent wrote. This atlas did not run them again. ', r.second ? h('b', { style: 'color:var(--ink);font-weight:600' }, r.second, ' (tools/worlds.py) ') : '', 'The last line of each log:'), r.check.map(([c, l]) => [h('p', { class: 'note' }, l), src(`deep-pass-20261222/tools/${c}.log`)])),
+      A.section('Checked by the deep pass', h('p', { class: 'note' }, 'By its own programs, which another agent wrote. This atlas did not run them again. ', r.second ? h('b', { style: 'color:var(--ink);font-weight:600' }, r.second, ' (tools/worlds.py) ') : '', 'The last line of each log:', r.check.some(([, l]) => /\bforce/i.test(l)) ? [' ', h('b', { style: 'color:var(--ink);font-weight:600' }, '\u201cForced\u201d in a log means: forced once the premises above are granted.')] : ''), r.check.map(([c, l]) => [h('p', { class: 'note' }, l), src(`deep-pass-20261222/tools/${c}.log`)])),
       A.section('What it does not say', h('p', { class: 'note' }, 'That its premises are true, or that the register asks for them. It says what follows if they are granted.'))]);
   }
   function premise(id) {

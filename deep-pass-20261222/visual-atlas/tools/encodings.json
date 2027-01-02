@@ -73,11 +73,11 @@
    "step": 0.1
   },
   "dark": {
-   "origin": 0.73,
-   "chroma": 0.145,
-   "step": 0.095
+   "origin": 0.67,
+   "chroma": 0.095,
+   "step": -0.122
   },
-  "lightness": "Each plus answer also makes the colour one step darker, each minus answer one step lighter. So a darker mark has more shown, in light mode and in dark mode.",
+  "lightness": "Each plus answer also moves the colour one step away from the ground, and each minus answer one step towards it: darker on light paper, lighter on a dark ground. So in both modes a mark that stands out more has more shown.",
   "sign": {
    "+1": "white",
    "0": "grey",
@@ -153,8 +153,8 @@
  "views": {
   "results": [
    {
-    "look": "Dark line beside a block",
-    "fact": "A statement with a proof. A pale line: a definition",
+    "look": "{Dark} line beside a block",
+    "fact": "A statement with a proof. A {pale} line: a definition",
     "map": "proved or defined"
    },
    {
@@ -210,7 +210,7 @@
     "map": "the same glyph as in the claim graph"
    },
    {
-    "look": "Place of the dark dot among four",
+    "look": "Place of the {dark} dot among four",
     "fact": "Was it known? From the left: published before, known, known kind, new as far as checked",
     "map": "an order of four steps, so a place and no colour"
    },
@@ -225,7 +225,7 @@
     "map": "the inside of a level surface, computed from the formula; its grey says nothing"
    },
    {
-    "look": "Dark edges and dark ball in the centre",
+    "look": "{Dark} edges and {dark} ball in the centre",
     "fact": "The states where the amount is exactly zero",
     "map": "zero, drawn solid"
    },
@@ -250,7 +250,7 @@
     "map": "the set of all x with <x, C⁻¹ x> at most 1, where C holds the correlations; each side of the box has the distance 1 from the centre"
    },
    {
-    "look": "Pale ball in the box, with three thin circles",
+    "look": "{Pale} ball in the box, with three thin circles",
     "fact": "The same cloud for a state that is built from pairs: the three numbers are independent",
     "map": "the largest ellipsoid in the box; GM2 is the logarithm of the quotient of the two volumes"
    },
@@ -280,7 +280,7 @@
     "map": "the inside of a level surface, computed from the formula of Theorem 10 (d); its grey says nothing"
    },
    {
-    "look": "The six dark edges of that tetrahedron",
+    "look": "The six {dark} edges of that tetrahedron",
     "fact": "The states that at most two parties share. There the value is exactly zero",
     "map": "zero, drawn solid"
    },
@@ -300,7 +300,7 @@
     "map": "a choice has no role, so no colour"
    },
    {
-    "look": "Black ball of the 24-cell",
+    "look": "{Black} ball of the 24-cell",
     "fact": "One of the eight hidden states. Its volume is its weight in the chosen state",
     "map": "volume for weight, so twice the weight is twice the volume"
    },
@@ -310,12 +310,12 @@
     "map": "not a ball, for no such weight exists"
    },
    {
-    "look": "Small pale ball",
+    "look": "Small {pale} ball",
     "fact": "One of the 24 states",
     "map": "its distance from the centre is the visibility"
    },
    {
-    "look": "Line between two black balls",
+    "look": "Line between two {black} balls",
     "fact": "An edge of the 16-cell. The state in its middle is an even mixture of its two ends",
     "map": "the map from four dimensions to three is linear, so the middle stays in the middle"
    },
@@ -325,7 +325,7 @@
     "map": "from 0 to 1, and blue because each value is proved"
    },
    {
-    "look": "Area of a dark square in the Bell table",
+    "look": "Area of a {dark} square in the Bell table",
     "fact": "The probability of the outcome",
     "map": "area for probability, so four times the area is four times the chance"
    },
@@ -430,7 +430,7 @@
    },
    {
     "look": "Ring around the glyph: whole, half, none",
-    "fact": "How much of it was rechecked here: all, part, none",
+    "fact": "How much of it was rechecked here: all, part, none. An answer to one of the four questions has the ring of the weakest countermodel that carries it",
     "map": "three states, three looks: a half ring means a part, and not which part"
    },
    {
@@ -474,6 +474,11 @@
     "map": "one state, one outline"
    },
    {
+    "look": "Break line at the foot of a claim",
+    "fact": "The graph draws nothing that the claim rests on. That is a gap in the record, and no fact about the claim",
+    "map": "there or not there"
+   },
+   {
     "look": "Depth, in 3D",
     "fact": "Reading round: when the batch was collected. Not time in the theory.",
     "map": "one round, one sheet, in order"
@@ -495,7 +500,7 @@
    },
    {
     "look": "Crossed out",
-    "fact": "Thick and black: the premise that you withdrew. Thin and grey: a claim that loses its support without it",
+    "fact": "Thick and {black}: the premise that you withdrew. Thin and grey: a claim that loses its support without it",
     "map": "lost or not; it is a state of your question, so it has no role colour"
    },
    {
@@ -572,7 +577,7 @@
    },
    {
     "look": "Crossed out",
-    "fact": "Thick and black: a premise that you refused. Thin and grey: a result that falls with it",
+    "fact": "Thick and {black}: a premise that you refused. Thin and grey: a result that falls with it",
     "map": "granted or refused. It is a state of your question, so it has no role colour"
    },
    {
@@ -747,7 +752,7 @@
    {
     "look": "Strength of the fill",
     "fact": "How direct the record is: it starts from that lane or merged it; it names a commit or a file of it in its own text; only through other lanes",
-    "map": "three steps of ink, most direct darkest"
+    "map": "three steps of ink, the most direct is the strongest"
    },
    {
     "look": "Line at the foot of a cell",
@@ -872,9 +877,9 @@
     "map": "one trial, one short strand"
    },
    {
-    "look": "Pale grey strand",
+    "look": "{Pale} grey strand",
     "fact": "Not chosen. Its colour comes back with it",
-    "map": "pale or not"
+    "map": "{pale} or not"
    },
    {
     "look": "Light and shadow",
@@ -976,14 +981,15 @@
     "map": "one run, one line; the next act, the next place"
    },
    {
-    "look": "Thin line with balls",
-    "fact": "A run in rounds. A ball is a completed round, and between two balls there are no shares",
-    "map": "one round, one ball"
+    "look": "Balls on a thin grey line",
+    "fact": "Complete rounds from one start. A ball is a completed round. The line only joins the balls in their order: between two balls nothing is fixed",
+    "map": "one round, one ball; the line has no role and no colour"
    },
    {
     "look": "Bead",
     "fact": "The shares at the number of things that the slider says",
-    "map": "one run, one bead"
+    "map": "one run, one bead",
+    "paper": ""
    },
    {
     "look": "Colour of a line",
@@ -993,7 +999,8 @@
    {
     "look": "Small grey ball",
     "fact": "One of 1,000 simulated runs, at the last counted moment before the number of things that the slider says",
-    "map": "one run, one ball"
+    "map": "one run, one ball",
+    "paper": "One of 1,000 simulated runs, when it has 30,005 things"
    },
    {
     "look": "Dashed amber corners round a point",
@@ -1001,14 +1008,20 @@
     "map": "the target's shares are its place"
    },
    {
-    "look": "Pale",
+    "look": "{Pale}",
     "fact": "Acts that come after the chosen number of things, or a run that is not followed now",
-    "map": "pale or not; what is pale casts no shadow"
+    "map": "{pale} or not; what is {pale} casts no shadow",
+    "paper": ""
    },
    {
     "look": "Thick line, thin line",
-    "fact": "Level by level: a level whose free acts walk through the chosen set; a level with an even order. By a rule: the rule by shapes; the rule by a line",
+    "fact": "Inside rounds: a round whose free acts walk through the chosen set; a round with an even order. By a rule: the rule by shapes; the rule by a line",
     "map": "thick or thin"
+   },
+   {
+    "look": "Ball on a walk",
+    "fact": "Inside rounds: the end of a round. There the result for complete rounds holds, so the ball has the colour of that result",
+    "map": "one round, one ball"
    },
    {
     "look": "Chart: across and up",
@@ -1016,14 +1029,21 @@
     "map": "twice as many digits, one equal step to the right; height is the share"
    },
    {
-    "look": "Chart: dark level line, dark upright line",
-    "fact": "The equal share; the number of things that the slider says",
-    "map": "their place is the number"
+    "look": "Chart: {dark} level line",
+    "fact": "The equal share",
+    "map": "its height is the number"
    },
    {
-    "look": "Chart: dark band, pale band, line between",
+    "look": "Chart: {dark} upright line",
+    "fact": "The number of things that the slider says",
+    "map": "its place is the number",
+    "paper": ""
+   },
+   {
+    "look": "Chart: {dark} band, {pale} band, line between",
     "fact": "Of the 1,000 simulated runs: the middle half, the middle nine tenths, the middle one",
-    "map": "the edges are the 5th, 25th, 50th, 75th and 95th of each hundred runs"
+    "map": "the edges are the 5th, 25th, 50th, 75th and 95th of each hundred runs",
+    "paper": ""
    },
    {
     "look": "Bar, filled or outlined",
@@ -1048,7 +1068,7 @@
     "map": "linear, from 0 to 1: the cosine of the two word counts"
    },
    {
-    "look": "Pale ground between columns",
+    "look": "{Pale} ground between columns",
     "fact": "No quote. It keeps two groups apart. Its height is the likeness at which the two groups beside it join",
     "map": "the same scale as the columns"
    },
@@ -1059,16 +1079,16 @@
    },
    {
     "look": "Colour of a column",
-    "fact": "The role that the reader gave, if it is exactly one",
+    "fact": "The role that one AI reader gave to the quote, if it is exactly one. It is a label: neither the deep pass nor this atlas checked it",
     "map": "the same colours as in the claim graph; grey: no role, or more than one"
    },
    {
-    "look": "Pale column",
+    "look": "{Pale} column",
     "fact": "It is not in the lane, role or question that you chose, or not in the group of the quote that you opened",
     "map": "in or out"
    },
    {
-    "look": "Black column with a pin",
+    "look": "{Black} column with a pin",
     "fact": "The quote that you opened",
     "map": "one at a time"
    },
@@ -1083,7 +1103,7 @@
     "map": "the grid is filled from the highest level down"
    },
    {
-    "look": "Dark line on the curve",
+    "look": "{Dark} line on the curve",
     "fact": "The number of groups, or of quotes in groups, at each level",
     "map": "counted at 89 levels"
    },
@@ -1125,8 +1145,8 @@
     "map": "strongest: they do. Grey: they do not"
    },
    {
-    "look": "Clear brick, dark solid brick",
-    "fact": "Clear: the passage is in the newest edition, or went on with new words. Dark and solid: it was taken out after its last layer",
+    "look": "Clear brick, {dark} solid brick",
+    "fact": "Clear: the passage is in the newest edition, or went on with new words. {Dark} and solid: it was taken out after its last layer",
     "map": "yes or no"
    },
    {
@@ -1142,7 +1162,7 @@
    {
     "look": "Tone of a dot, and the short bar",
     "fact": "How serious the audit called it. Bar: the audit checked a claim and found it right",
-    "map": "black: high. Grey: medium. Pale: low"
+    "map": "{black}: high. Grey: medium. {Pale}: low"
    },
    {
     "look": "Full dot and ring",

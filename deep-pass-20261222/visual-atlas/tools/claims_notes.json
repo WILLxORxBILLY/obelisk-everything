@@ -1,5 +1,5 @@
 {
- "_note": "Agent-written reading aids for the claim graph, one entry per node of dag.json. 'short' is a plain label for the 3D view; the full label of dag.json, with its conditions, is always in the tooltip and the record panel. 'tex' is the formula or a list of formulas, one click away. 'recheck' is how far the claim was rechecked here: full, part or none. Any node with a non-empty 'checked_here' field in dag.json must have an entry with 'recheck' and 'why'; tools/check.py fails otherwise. Nothing here raises a role.",
+ "_note": "Agent-written reading aids for the claim graph, one entry per node of dag.json. 'short' is a plain label for the 3D view; the full label of dag.json, with its conditions, is always in the tooltip and the record panel. 'tex' is the formula or a list of formulas, one click away. 'recheck' is how far the claim was rechecked here: full, part or none. Any node with a non-empty 'checked_here' field in dag.json must have an entry with 'recheck' and 'why'; tools/check.py fails otherwise. 'terms' stands at each claim under which dag.json draws nothing that it rests on: the words of its own label that name what it assumes, or nothing if the label names nothing. Nothing here raises a role.",
  "nodes": {
   "S-lift": {
    "short": "Contact lifts count as legal acts",
@@ -98,36 +98,45 @@
    "why": "Only the readout algebra (five local lemmas of Wall.lean) was compiled here. The cohomology and categorical steps are not in Lean."
   },
   "C09-blind": {
-   "short": "An observer of grades alone can miss a twist for ever"
+   "short": "An observer of grades alone can miss a twist for ever",
+   "terms": ""
   },
   "R9-pair": {
-   "short": "Every pair can fit when all three do not"
+   "short": "Every pair can fit when all three do not",
+   "terms": "In one supplied transport model"
   },
   "R6-sign": {
-   "short": "Sign and label kept, history lost"
+   "short": "Sign and label kept, history lost",
+   "terms": ""
   },
   "R3-force": {
-   "short": "When a partial record forces an answer"
+   "short": "When a partial record forces an answer",
+   "terms": ""
   },
   "O1-happen": {
    "short": "No evidence forces a next act",
    "recheck": "full",
-   "why": "Happen.no_evidence_forces_a_next compiled here with Lean 4.15.0, standard axioms."
+   "why": "Happen.no_evidence_forces_a_next compiled here with Lean 4.15.0, standard axioms.",
+   "terms": ""
   },
   "R1-adv": {
    "short": "Who acts can be chosen; that it acts cannot"
   },
   "R1-tenth": {
-   "short": "No tenth act in both rank-eight worlds"
+   "short": "No tenth act in both rank-eight worlds",
+   "terms": "in both rank-eight worlds"
   },
   "R2-repl": {
-   "short": "A perfect replacement passes every inside test"
+   "short": "A perfect replacement passes every inside test",
+   "terms": ""
   },
   "R4-subst": {
-   "short": "Values alone cannot name the source"
+   "short": "Values alone cannot name the source",
+   "terms": "under substitution"
   },
   "R11-id": {
-   "short": "Native .obl cannot certify width and endpoint"
+   "short": "Native .obl cannot certify width and endpoint",
+   "terms": ""
   },
   "R5-conv": {
    "short": "Shares even out, given the process",
@@ -135,10 +144,12 @@
    "why": "The ratio steps of Settle.lean compiled here, and the ratio check ran on the deep pass's own process code. The limit itself is a written proof, with Lean in EveryRound.lean that was not run here."
   },
   "R5-any": {
-   "short": "Single acts allow any limit shares"
+   "short": "Single acts allow any limit shares",
+   "terms": "without lower-partner checks"
   },
   "R6-hist": {
-   "short": "Unlimited history needs unlimited memory"
+   "short": "Unlimited history needs unlimited memory",
+   "terms": "at finite capacity"
   },
   "prices": {
    "short": "Exact prices inside supplied models",
@@ -162,80 +173,104 @@
   },
   "D-fixture": {
    "short": "The real rank-eight cycle is not the free chart",
-   "tex": "7\\oplus39\\oplus103\\oplus71=0"
+   "tex": "7\\oplus39\\oplus103\\oplus71=0",
+   "terms": "with a supplied witness"
   },
   "D-order": {
-   "short": "The phase is fixed; the order is the missing fact"
+   "short": "The phase is fixed; the order is the missing fact",
+   "terms": "given the cross matrix"
   },
   "D-oddring": {
-   "short": "Opposite signs need an odd ring and a fit start"
+   "short": "Opposite signs need an odd ring and a fit start",
+   "terms": "in a supplied signed lift"
   },
   "D-rank1": {
    "short": "At any word length, the sign hides at rank one",
-   "tex": "\\operatorname{rank}_{\\mathbb F_2}M=1"
+   "tex": "\\operatorname{rank}_{\\mathbb F_2}M=1",
+   "terms": "signed-lift hypotheses"
   },
   "D-least": {
-   "short": "Least additions, each in its own model"
+   "short": "Least additions, each in its own model",
+   "terms": "in their models"
   },
   "D-charge": {
-   "short": "No scalar quarter turn from positive contacts"
+   "short": "No scalar quarter turn from positive contacts",
+   "terms": "from positive contacts"
   },
   "D-shift": {
-   "short": "Ruling out shifts costs n − 4 questions"
+   "short": "Ruling out shifts costs n − 4 questions",
+   "terms": "in the local comparison model"
   },
   "D-excl": {
-   "short": "No built-in word grants exclusivity"
+   "short": "No built-in word grants exclusivity",
+   "terms": ""
   },
   "D-stop": {
-   "short": "The stopped world, restated with no axioms"
+   "short": "The stopped world, restated with no axioms",
+   "terms": ""
   },
   "D-exp": {
-   "short": "Experienced measure: not derived"
+   "short": "Experienced measure: not derived",
+   "terms": "where nothing is undone"
   },
   "D-indep": {
-   "short": "Four predicates come apart at one cut"
+   "short": "Four predicates come apart at one cut",
+   "terms": "at one cut"
   },
   "D-clash": {
-   "short": "A kept arm record can defeat the comparator"
+   "short": "A kept arm record can defeat the comparator",
+   "terms": "in one model"
   },
   "D-nobound": {
-   "short": "No fixed test length certifies the sign"
+   "short": "No fixed test length certifies the sign",
+   "terms": ""
   },
   "L-batteryK": {
-   "short": "No actual fixture meets the cover's premises as it stands"
+   "short": "No actual fixture meets the cover's premises as it stands",
+   "terms": ""
   },
   "L-signevent": {
-   "short": "On a bypassable route, a perfect sign does not prove the act"
+   "short": "On a bypassable route, a perfect sign does not prove the act",
+   "terms": "on a bypassable route"
   },
   "L-covar": {
    "short": "The child's sign must follow its parent's"
   },
   "L-tables": {
-   "short": "Two phase tables still fit"
+   "short": "Two phase tables still fit",
+   "terms": "with every signed update and a fixed reference"
   },
   "L-issue": {
-   "short": "The bare gate cannot vouch for a silent comparison"
+   "short": "The bare gate cannot vouch for a silent comparison",
+   "terms": ""
   },
   "L-nooccur": {
-   "short": "Allowed words give no occurrence law"
+   "short": "Allowed words give no occurrence law",
+   "terms": ""
   },
   "L-nocomp": {
-   "short": "Separate minima do not add up"
+   "short": "Separate minima do not add up",
+   "terms": "one model"
   },
   "MD-memory": {
-   "short": "A fixed rule keeps shares near even only by endless look-back, or chance"
+   "short": "Near-even shares by rank need endless look-back or chance",
+   "terms": "in the framework lane's growing register, a supplied order rule"
   },
   "MD-waiting": {
-   "short": "On one supplied tape, no waiting times make every cell fair"
+   "short": "On one supplied tape, no waiting times make every cell fair",
+   "terms": "on the supplied 512-phase tape"
   },
   "MD-choice": {
-   "short": "Progress and a unique choice are separate supplies"
+   "short": "Progress and a unique choice are separate supplies",
+   "terms": "on the abstract language with row order forgotten"
   },
   "MD-transcript": {
-   "short": "Same answers and same visible states give the same transcript"
+   "short": "Same answers and same visible states give the same transcript",
+   "terms": "when each request returns the same value and the same visible next state"
   },
   "MD-arity": {
-   "short": "In one family, a sign spread over t blocks needs one joint read"
+   "short": "In one family, a sign spread over t blocks needs one joint read",
+   "terms": "signed operation installed"
   },
   "MD-parity": {
    "short": "With two holds, one bit records the parity of uses"
@@ -247,46 +282,57 @@
    "short": "Something reads the sign that the record holds"
   },
   "AF-keptrec": {
-   "short": "On one packet, a kept flag of each edit blocks the measure crossing"
+   "short": "On one packet, a kept flag of each edit blocks the measure crossing",
+   "terms": "one model"
   },
   "AF-address": {
-   "short": "The actual past needs its own address"
+   "short": "The actual past needs its own address",
+   "terms": "a supplied block"
   },
   "AF-kept15": {
-   "short": "Reading the sign needs a kept recipient or a matched reference"
+   "short": "Reading the sign needs a kept recipient or a matched reference",
+   "terms": ""
   },
   "EV-progress": {
    "short": "A law of progress, or a trusted issued act"
   },
   "EV-continuity": {
-   "short": "The primitives alone cannot make a source continue"
+   "short": "The primitives alone cannot make a source continue",
+   "terms": ""
   },
   "EV-attach": {
-   "short": "Granted two lift models, unsigned tests cannot tell them apart"
+   "short": "Granted two lift models, unsigned tests cannot tell them apart",
+   "terms": "granting two lift models"
   },
   "EV-balance": {
-   "short": "Balance on every walk costs the observer information"
+   "short": "Balance on every walk costs the observer information",
+   "terms": "one model"
   },
   "EV-adds": {
-   "short": "A reading: in two models, source identity adds to the sign and to a record of acts"
+   "short": "A reading: in two models, source identity adds to the sign and to a record of acts",
+   "terms": "in two single-model cases"
   },
   "EV-clash": {
-   "short": "In single models, two price optima cannot both be met"
+   "short": "In single models, two price optima cannot both be met",
+   "terms": "single models"
   },
   "LT-progress": {
    "short": "A law of progress with exact thresholds, in one model"
   },
   "LT-occupant": {
-   "short": "In one model, the description needs no material bearer"
+   "short": "In one model, the description needs no material bearer",
+   "terms": "for the addressed unsigned turn dynamics"
   },
   "LT-budget": {
-   "short": "With a budget of eight writes, the end grades tell which version acted"
+   "short": "With a budget of eight writes, the end grades tell which version acted",
+   "terms": "given a supplied installation, menu, terminal occasion and a work budget of eight writes"
   },
   "LT-newprim": {
    "short": "The literal act, as a new primitive"
   },
   "LT-pinned": {
-   "short": "On one tape, two supplied balance demands give equal frequency"
+   "short": "On one tape, two supplied balance demands give equal frequency",
+   "terms": "given two supplied balance demands on every cycle"
   },
   "NT-caught": {
    "short": "In one model, nothing seen from inside can test progress"
@@ -295,19 +341,23 @@
    "short": "In one model, a full run has one end, but no act is forced"
   },
   "NT-fair": {
-   "short": "In one model, endless acts and gates bring every site its turn again"
+   "short": "In one model, endless acts and gates bring every site its turn again",
+   "terms": "with a supplied gate set, initial phase pattern, write constraints and one coherent local sample per act"
   },
   "NT-passage": {
-   "short": "The primitives do not force a relation to pass from one call to the next"
+   "short": "The primitives do not force a relation to pass from one call to the next",
+   "terms": ""
   },
   "NT-trit": {
-   "short": "In one model, keeping who must answer costs one trit more than the sign"
+   "short": "In one model, keeping who must answer costs one trit more than the sign",
+   "terms": "under a supplied lift, permissions and offers"
   },
   "NT-literal": {
    "short": "A reading: an act between silent things cannot be derived, only added"
   },
   "NT-balance": {
-   "short": "In one model, two preparations answer alike but differ in balance"
+   "short": "In one model, two preparations answer alike but differ in balance",
+   "terms": "given the public rank and an extra permission to see or act on the hit"
   },
   "J2-select": {
    "short": "Supplied tests or guards can single out one act, but not that it happens"
@@ -316,16 +366,20 @@
    "short": "That what can happen does happen rests on a supplied decision"
   },
   "J2-attach": {
-   "short": "In one model, two encounters fix the roles, but not the real event"
+   "short": "In one model, two encounters fix the roles, but not the real event",
+   "terms": "in a supplied delivery model"
   },
   "J2-pauli": {
-   "short": "The swap test applies to both fixture forms, given a supplied phase"
+   "short": "The swap test applies to both fixture forms, given a supplied phase",
+   "terms": "Pauli lifts with a supplied phase i"
   },
   "J2-univ": {
-   "short": "With a supplied control, contacts are universal, but only in encoded form"
+   "short": "With a supplied control, contacts are universal, but only in encoded form",
+   "terms": "with a supplied two-sector control and routing Hadamard"
   },
   "J2-descent": {
-   "short": "In supplied signed models, no choice of signs meets all demands at once"
+   "short": "In supplied signed models, no choice of signs meets all demands at once",
+   "terms": "in a supplied signed model"
   },
   "J2-demand": {
    "short": "Equal shares are best for a supplied demand, or the limit of a supplied redraw"

@@ -22,7 +22,8 @@
 .console svg text { font-family: 'Inter Atlas', Inter, system-ui, sans-serif; }
 .card { display: flex; flex-direction: column; gap: 5px; text-align: left; font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: 9px; padding: 10px 12px; cursor: pointer; font-size: 13px; line-height: 1.42; }
 .card:hover { background: var(--surface-2); border-color: var(--line-2); }
-.card b { font-weight: 620; font-size: 14px; display: flex; gap: 8px; align-items: center; }
+.card b { font-weight: 620; font-size: 14px; display: flex; flex-wrap: wrap; gap: 0 8px; align-items: center; }
+.card b small { flex: 1 1 100%; padding-left: 26px; }
 .card .by, .who { display: grid; grid-template-columns: 18px 1fr; gap: 7px; color: var(--ink-2); font-size: 12.6px; line-height: 1.42; }
 .who { margin-bottom: 8px; font-size: 13px; }
 .chart { min-width: 0; }

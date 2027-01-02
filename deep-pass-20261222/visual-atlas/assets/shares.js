@@ -5,10 +5,10 @@
   'use strict';
   const A = window.Atlas, D = window.ATLAS, X = D.shares, NOTE = X.notes, CASES = A.SHARE_CASES, SETS = A.SHARE_SETS, h = A.h, K = window.Kit, T = K.THREE, V = (x, y, z) => new T.Vector3(x, y, z), UP = V(0, 1, 0);
   const q = new URLSearchParams(location.search), still = q.get('still') === '1', by = new Map(D.claims.nodes.map((n) => [n.id, n]));
-  const S = { id: 'all', set: 'all', run: -1, at: Infinity, view: 'angle', control: false, chart: 'shares', own: [4, 3, 2, 1], ask: false }, GAP = 182, TONES = ['grey', 'derived', 'countermodel', 'price', 'supplied'], PALE = 0.15;
+  const S = { id: 'all', set: 'all', run: -1, at: Infinity, view: 'angle', control: false, chart: 'shares', own: [4, 3, 2, 1], ask: false }, GAP = 182, TONES = ['grey', 'derived', 'countermodel', 'price', 'supplied', 'join'], PALE = 0.15;
   const role = (id) => (NOTE[id].claim ? by.get(NOTE[id].claim).status : NOTE[id].role), dxOf = (id) => (still ? { rounds: -190, single: 0, levels: 190 }[id] : (CASES.indexOf(id) - 2) * GAP);
   A.bar('shares', { key: () => A.openKey(['contract:shares', 'roles', 'evidence', 'words'], h('p', { class: 'note' }, 'Two questions are put to every thing: is it other to A, is it other to B? The four shares of the answers add up to one. So they are one point in a tetrahedron. Each corner means that all things give that answer. The closer to a corner, the more things give it.')) });
-  A.$('#sub').textContent = `Every act makes a new thing. So each meaning has a share of all things. Does something fix the shares? That is O4. Here acts are done in five orders, and each order gives the shares another fate. Every order is supplied. ${A.builtFrom()}.`;
+  A.$('#sub').textContent = `Every act makes a new thing, so each meaning has a share of all things. Does something fix the shares? That is O4. The order of the acts moves them, and every order is supplied. ${A.builtFrom()}.`;
 
   /* ---------------------------------------------------------------- stage */
   const host = A.$('#stage'), stage = new K.Stage(host, { label: 'Tetrahedra with lines inside, one for each order of acts. The charts, the text and the table below hold the same facts. Arrow keys turn, shift and arrow keys move, plus and minus zoom, zero shows all.', shadowSize: 2048 });
@@ -26,7 +26,7 @@
 
   /* one tetrahedron with the runs of one case. It turns about its own upright axis, so none hides another */
   function build(key) {
-    const [id, set] = key.split('/'), runs = A.shareRuns(id, set), group = new T.Group(), pick = new K.Picker(stage), labels = [], steps = !!runs[0].steps, r0 = steps ? 0.3 : id === 'levels' ? 0.62 : 0.72;
+    const [id, set] = key.split('/'), runs = A.shareRuns(id, set), group = new T.Group(), pick = new K.Picker(stage), labels = [], steps = !!runs[0].steps, r0 = steps ? 0.2 : id === 'levels' ? 0.62 : 0.72;
     group.position.x = dxOf(id); stage.scene.add(group);
     const crowd = (g, n) => { const c = new K.solids.Crowd(stage, g, mat, Math.max(1, n)); c.mesh.castShadow = true; c.mesh.receiveShadow = false; c.mesh.customDepthMaterial = depth; group.add(c.mesh); if (c.ghost) group.add(c.ghost); return c; };
     const frame = crowd(rod(0.5), 6), dots = crowd(ball(1.5), 4), ring = crowd(K.solids.part(new T.TorusGeometry(5.6, 0.34, 10, 48), 0), 3);
@@ -36,7 +36,10 @@
     const list = id === 'single' ? [...runs, { ...A.shareAsk(S.own), own: true }] : runs, seg = [], pts = [];
     list.forEach((r, k) => r.path.forEach((p, j) => { pts.push({ k, j, p, v: at3(p) }); if (j) seg.push({ k, j, a: at3(r.path[j - 1]), b: at3(p), d0: r.path[j - 1][4], d1: p[4], w: (r.part && !r.stops) || r.thin ? 0.42 : 1 }); }));
     const rods = crowd(rod(r0), seg.length + list.length), joints = crowd(ball(steps ? 1.25 : r0, steps ? 10 : 8), pts.length), beads = crowd(ball(still ? 2.6 : 2.3, 22), list.length);
-    seg.forEach((s, i) => { along(rods, i, s.a, s.b, s.w); rods.paint(i, tone(list[s.k].role)); });
+    seg.forEach((s, i) => { along(rods, i, s.a, s.b, s.w); rods.paint(i, tone(steps ? 'join' : list[s.k].role)); });
+    /* the ends of the rounds on a walk: there the result for complete rounds holds */
+    const ends = id === 'levels' ? A.roundEnds(list) : [], stops = ends.length ? crowd(ball(still ? 2.4 : 2), ends.length) : null;
+    ends.forEach((p, i) => { const v = at3(p); stops.put(i, v.x, v.y, v.z, 1); stops.paint(i, tone(A.ROUND_ROLE)); });
     list.forEach((r, k) => { rods.put(seg.length + k, 0, 0, 0, 1e-4); rods.paint(seg.length + k, tone(r.role)); beads.paint(k, tone(r.role)); });
     pts.forEach((p, i) => { joints.put(i, p.v.x, p.v.y, p.v.z, list[p.k].steps && !steps ? 1.7 : (list[p.k].part && !list[p.k].stops) || list[p.k].thin ? 0.42 : 1); joints.paint(i, tone(list[p.k].role)); });
     /* 1,000 simulated runs: one grey ball for each, at the last counted moment before the number of things that the slider says */
@@ -51,9 +54,9 @@
     /* words: the corners, the point of equal shares, and in the overview the name of the order */
     const word = (text, v, o) => { const t = lab.add({ text, at: [0, 0, 0], size: 12.5, align: 'center', color: A.css('--' + (o.token || 'ink-2')), token: 'ink-2', ...o }); t.own = v; labels.push(t); return t; };
     const names = ['neither', 'only B', 'only A', 'both'].map((t, a) => { const w = word(t, CORNER[a].clone().multiplyScalar(1.05).add(V(0, a ? -5 : 4, 0)), {}); w.corner = a > 0; w.back = a === 3; return w; });
-    const equal = word('equal', EQ.clone().add(V(0, -12, 0)), { token: 'ink', size: 12.5, pill: true }), cap = word(`${NOTE[id].nav}: ${NOTE[id].short}`, V(0, 128, 0), { token: 'ink', size: 15, pill: false });
-    return { key, id, set, runs: list, group, pick, seg, pts, rods, joints, beads, marks, cloud, mark: -1, frame, dots, ring, labels, names, equal, cap, steps, cut: list.map(() => -1),
-      show(on) { this.on = on; for (const c of [rods, joints, beads, marks, cloud, frame, dots, ring]) if (c) c.show(on); for (const t of labels) t.alpha = on ? 1 : 0; lab.touch(); },
+    const equal = word('equal', EQ.clone().add(V(0, -12, 0)), { token: 'ink', size: 12.5, pill: true }), cap = word(null, V(0, 128, 0), { lines: [NOTE[id].nav + ':', NOTE[id].short], token: 'ink', size: 15, pill: false });
+    return { key, id, set, runs: list, group, pick, seg, pts, rods, joints, beads, stops, marks, cloud, mark: -1, frame, dots, ring, labels, names, equal, cap, steps, cut: list.map(() => -1),
+      show(on) { this.on = on; for (const c of [rods, joints, beads, stops, marks, cloud, frame, dots, ring]) if (c) c.show(on); for (const t of labels) t.alpha = on ? 1 : 0; lab.touch(); },
       /* draw each run up to the chosen number of things, and the rest pale */
       update(at, focus) {
         const on = (k) => { const r = list[k]; if (r.own && !S.ask) return 0; if (r.control && !S.control) return focus === k ? 1 : 0; if (S.control && (id === 'rounds' || id === 'rule')) return r.control ? 1 : PALE * 0.5; return focus < 0 || focus === k ? 1 : PALE * 0.55; };
@@ -66,6 +69,7 @@
           if (s.d1 <= at || a < 1) rods.fade(i, s.d1 <= at ? a : a * 0.5); else if (s.d0 >= at || steps) rods.fade(i, PALE); else { along(rods, i, s.a, here[s.k], s.w); rods.fade(i, 1); this.cut[s.k] = i; }
         });
         list.forEach((r, k) => { const i = seg.length + k, c = this.cut[k], a = on(k); if (c >= 0) along(rods, i, here[k], seg[c].b, seg[c].w); rods.fade(i, c >= 0 && a ? PALE : 0); const P = r.path, inside = !r.part || (at > P[0][4] && at <= P[P.length - 1][4]) || (at >= P[P.length - 1][4] && k === list.length - 1); beads.put(k, here[k].x, here[k].y, here[k].z, 1); beads.fade(k, inside ? a : 0); if (marks) marks.fade(k, a < 1 ? 0 : 1); });
+        ends.forEach((p, i) => stops.fade(i, p[4] > at + 1e-9 ? PALE : focus < 0 || focus === i ? 1 : PALE));
         pts.forEach((p, i) => { const a = on(p.k); joints.fade(i, !a ? 0 : p.p[4] <= at + 1e-9 ? a : a < 1 ? a * 0.5 : PALE); });
         stage.invalidate();
       },
@@ -112,7 +116,7 @@
     if (!A.$('#twin').hidden) table();
     if (!still) { try { history.replaceState(null, '', location.pathname + location.search + (id === 'all' ? '' : '#' + keyOf(id))); } catch (e) { /* file pages may refuse */ } }
     setTimeout(() => stage.resize(), 30);
-    A.say(id === 'all' ? 'Five orders of acts, side by side.' : `${NOTE[id].title}. ${NOTE[id].lead}`);
+    A.say(id === 'all' ? 'Five pictures, side by side.' : `${NOTE[id].title}. ${NOTE[id].lead}`);
   }
   const redraw = () => { for (const m of shown()) m.update(S.at, S.run); };
   function useSet(s) { S.set = s; const a = S.at; select('levels'); if (a !== Infinity) scrub(num.value); }
@@ -123,17 +127,17 @@
   function scrub(v) { num.value = v; const [a, b] = A.shareSpan(visible()); S.at = +v >= 1000 ? Infinity : 2 ** (LX(a) + ((LX(b) - LX(a)) * v) / 1000); redraw(); chart(); said(); }
   function said() {
     const r = S.run >= 0 ? cur().runs[S.run] : S.id === 'levels' ? cur().runs.find((t) => S.at <= t.path[t.path.length - 1][4]) || cur().runs[cur().runs.length - 1] : null, all = S.at === Infinity;
-    out.textContent = all ? 'all that were computed' : `about ${A.things(S.at)}${r && r.part ? ', level ' + r.level : ''}`;
+    out.textContent = all ? 'all that were computed' : `about ${A.things(S.at)}${r && r.part ? ', round ' + r.level : ''}`;
     num.setAttribute('aria-valuetext', out.textContent);
   }
   num.addEventListener('input', () => scrub(num.value));
 
   /* ---------------------------------------------------------------- the console */
-  const css = (n) => A.css('--' + n), glyph = (r, s) => h('span', { html: A.glyphSVG(r, 'none', s || 18), 'aria-hidden': 'true' });
+  const css = (n) => A.css('--' + n), glyph = (r, s) => h('span', { html: r === 'simulated' ? `<svg width="${s || 18}" height="${s || 18}" viewBox="0 0 18 18"><circle cx="9" cy="9" r="4" fill="var(--ink-3)"/></svg>` : A.glyphSVG(r, 'none', s || 18), 'aria-hidden': 'true' });
   let box2 = null;
   const lotSays = () => { const v = A.lotLevels[A.lotLevels.length - 1][0].map((x) => (100 * x).toFixed(1)); return `After ${A.fmt(X.lots.acts[X.lots.acts.length - 1])} acts the middle half of the ${A.fmt(X.lots.runs.length)} runs has between ${v[1]}% and ${v[3]}% that are other to neither, and the middle nine tenths between ${v[0]}% and ${v[4]}%. Equal is ${(100 * A.EQUAL[0]).toFixed(0)}%.`; };
   /* the scale is double-logarithmic, and the text says so */
-  const axes = () => (S.chart === 'look' ? 'Across: the round. Up: the largest group, as a part of all things. Filled: exact. Outlined: at least this large.' : 'Across: the number of things. Equal steps double the number of its digits. Up: the share of all things that give this answer.' + ({ rounds: ' Each bend is a completed round.', rule: ' Thick line: by shapes. Thin line: by a line.', lot: ' Dark band: the middle half of the runs. Pale band: the middle nine tenths. Line between: the middle run. Thin lines: three runs.' }[S.id] || ''));
+  const axes = () => (S.chart === 'look' ? 'Across: the round. Up: the largest group, as a part of all things. Filled: exact. Outlined: at least this large.' : 'Across: the number of things. Equal steps double the number of its digits. Up: the share of all things that give this answer.' + ({ rounds: ' Each dot is a completed round, and the grey lines only join them.', rule: ' Thick line: by shapes. Thin line: by a line.', lot: ' {Dark} band: the middle half of the runs. {Pale} band: the middle nine tenths. Line between: the middle run. Thin lines: three runs.' }[S.id] || ''));
   function chart() {
     if (!box2 || S.id === 'all') return;
     const w = Math.max(400, box2.clientWidth || 640), look2 = S.chart === 'look', wide = w > 900, H = wide ? 196 : look2 ? 330 : 372, runs = cur().runs.filter((r) => (!r.own || S.ask) && (!r.control || S.control)), f = S.run >= 0 ? runs.indexOf(cur().runs[S.run]) : S.ask ? runs.length - 1 : S.control ? runs.findIndex((r) => r.control) : -1;
@@ -144,10 +148,10 @@
     const id = S.id;
     con.className = 'console' + (id === 'all' ? ' all' : '');
     if (id === 'all') { box2 = null; con.replaceChildren(...CASES.map((c) => h('button', { class: 'card', onclick: () => select(c) }, h('b', {}, glyph(role(c)), NOTE[c].nav, h('small', { style: 'font-weight:400;color:var(--ink-2);font-size:12px' }, A.shareN(c))), h('span', {}, NOTE[c].title + '.'), h('span', { class: 'by' }, glyph('supplied', 16), h('span', {}, NOTE[c].order))))); return; }
-    const n = NOTE[id], opt = h('div', { class: 'opt' }), drop = () => h('button', { class: 'btn', id: 'drop', 'aria-pressed': 'false', onclick: () => { S.control = !S.control; S.run = -1; if (id === 'rule') { S.chart = S.control ? 'shares' : S.chart; press('#which', (b) => b.dataset.k === S.chart); A.$('#lk').hidden = S.chart !== 'look'; A.$('#ax').textContent = axes(); } A.$('#drop').setAttribute('aria-pressed', String(S.control)); A.$('#ct').hidden = !S.control; redraw(); chart(); A.say(S.control ? n.control.text : 'All runs.'); } }, n.control.name);
+    const n = NOTE[id], opt = h('div', { class: 'opt' }), drop = () => h('button', { class: 'btn', id: 'drop', 'aria-pressed': 'false', onclick: () => { S.control = !S.control; S.run = -1; if (id === 'rule') { S.chart = S.control ? 'shares' : S.chart; press('#which', (b) => b.dataset.k === S.chart); A.$('#lk').hidden = S.chart !== 'look'; A.$('#ax').replaceChildren(h('span', {}, axes())); } A.$('#drop').setAttribute('aria-pressed', String(S.control)); A.$('#ct').hidden = !S.control; redraw(); chart(); A.say(S.control ? n.control.text : 'All runs.'); } }, n.control.name);
     box2 = h('div', { class: 'chart' });
     if (id === 'levels') opt.append(h('span', {}, 'The set to walk through'), h('div', { class: 'seg', id: 'sets', role: 'group', 'aria-label': 'Set of limits' }, SETS.map((s) => h('button', { 'data-s': s, 'aria-pressed': String(s === S.set), onclick: () => useSet(s) }, n.sets[s].name))));
-    if (id === 'rule') opt.append(h('div', { class: 'seg', id: 'which', role: 'group', 'aria-label': 'Chart' }, [['shares', 'The shares'], ['look', n.look.title]].map(([k, t]) => h('button', { 'data-k': k, 'aria-pressed': String(S.chart === k), onclick: () => { S.chart = k; press('#which', (b) => b.dataset.k === k); A.$('#lk').hidden = k !== 'look'; A.$('#ax').textContent = axes(); chart(); } }, t))));
+    if (id === 'rule') opt.append(h('div', { class: 'seg', id: 'which', role: 'group', 'aria-label': 'Chart' }, [['shares', 'The shares'], ['look', n.look.title]].map(([k, t]) => h('button', { 'data-k': k, 'aria-pressed': String(S.chart === k), onclick: () => { S.chart = k; press('#which', (b) => b.dataset.k === k); A.$('#lk').hidden = k !== 'look'; A.$('#ax').replaceChildren(h('span', {}, axes())); chart(); } }, t))));
     if (n.control) opt.append(drop());
     if (id === 'single') {
       const ask = h('div', { class: 'ask', hidden: true, id: 'ask' }, A.ANSWERS.map((t, a) => h('label', {}, t, h('input', { type: 'range', min: 0, max: 10, step: 1, value: S.own[a], 'data-a': a, oninput: (e) => { const o = S.own.slice(); o[a] = +e.target.value; if (!o.some(Boolean)) { e.target.value = 1; o[a] = 1; } S.own = o; own(); } }))));
@@ -172,23 +176,23 @@
   function panel() {
     const id = S.id, O = D.twins && D.twins.pairs.O4.sharp;
     if (id === 'all') {
-      drawer.open([h('div', { class: 'chips' }, h('span', { class: 'chip q' }, 'O4 Measure')), h('h2', { style: 'margin-top:8px' }, 'Five orders of acts')], [
+      drawer.open([h('div', { class: 'chips' }, h('span', { class: 'chip q' }, 'O4 Measure')), h('h2', { style: 'margin-top:8px' }, 'What the order of acts does')], [
         h('p', { class: 'lead2' }, 'A thing meets a thing that is other to it, and a new thing is there. Both makers stay. So the things grow in number, and so does the number of pairs that wait. The comparison says which pairs can act. It does not say which pair acts next.'),
-        A.section('The five orders', h('ul', { class: 'links' }, CASES.map((c) => h('li', {}, h('button', { class: 'disclose', onclick: () => select(c) }, glyph(role(c), 16), ' ', NOTE[c].title))))),
-        A.section('The start', h('p', { class: 'note' }, 'Five things: two pairs that are other, and a fifth that is other to one of each pair. Their sums give 15 meanings. The framework lane uses the same start in its steps 294 to 314. In \u201cIn rounds\u201d there are 63 more starts.')),
+        A.section('The five pictures', h('ul', { class: 'links' }, CASES.map((c) => h('li', {}, h('button', { class: 'disclose', onclick: () => select(c) }, glyph(role(c), 16), ' ', NOTE[c].title))))),
+        A.section('The start', h('p', { class: 'note' }, 'Five things: two pairs that are other, and a fifth that is other to one of each pair. Their sums give 15 meanings. The framework lane uses the same start in its steps 294 to 314. The first picture has 63 more starts.')),
         O ? A.section('In the words of the audit', h('p', { class: 'full' }, A.inline(O.text)), h('p', { class: 'src mono', style: 'font-size:11px;color:var(--ink-2)' }, O.at)) : null,
         A.section('The two worlds of O4', h('a', { href: 'twins.html#O4' }, 'See them side by side')),
         A.section('Free in this drawing: it carries no fact', h('ul', { class: 'free' }, NOTE.free.map((t) => h('li', {}, t))))]);
     } else {
       const n = NOTE[id], r = role(id), L = cur().runs;
-      drawer.open([h('div', { class: 'chips' }, h('span', { class: 'chip' }, glyph(r, 16), (A.ROLE[r] || {}).name || r), h('span', { class: 'chip q' }, 'O4 Measure')), h('h2', { style: 'margin-top:8px' }, n.title)], [
+      drawer.open([h('div', { class: 'chips' }, h('span', { class: 'chip' }, glyph(r, 16), (A.ROLE[r] || { name: 'Simulated: it has no evidence role' }).name), h('span', { class: 'chip q' }, 'O4 Measure')), h('h2', { style: 'margin-top:8px' }, n.title)], [
         h('p', { class: 'lead2' }, n.lead),
         n.result ? h('p', {}, h('a', { href: 'results.html#' + n.result }, 'The exact statement, with its proof')) : null,
         A.section('Supplied: what decides the order', h('p', { class: 'full' }, n.order)),
         A.section('On these terms', h('ul', { class: 'free', style: 'color:var(--ink)' }, n.conditions.map((t) => h('li', {}, t)))),
         n.control ? A.section(n.control.name, h('p', { class: 'note' }, n.control.text)) : null,
         A.section('Follow one run', h('select', { 'aria-label': 'Follow one run', onchange: (e) => { S.run = -1; follow(+e.target.value); } }, h('option', { value: -1 }, 'all runs'), L.map((t, k) => (t.own ? null : h('option', { value: k, selected: S.run === k }, t.name))))),
-        n.claim ? A.section('The claim it shows', A.claimLinks([n.claim, ...n.premises])) : A.section('The claim it shows', h('p', { class: 'note' }, 'It has no place of its own in the claim graph. The record below carries it, as a countermodel.')),
+        n.claim ? A.section('The claim it shows', A.claimLinks([n.claim, ...n.premises])) : A.section('The claim it shows', h('p', { class: 'note' }, r === 'simulated' ? 'None. A simulation proves nothing. That all meanings end equally frequent is argued on paper in the framework lane, with its algebra in Lean; the first record below says so.' : 'It has no place of its own in the claim graph. The record below carries it, as a countermodel.')),
         n.claim ? A.changes(n.claim, 'Changed later') : null,
         A.section('Computed again for this picture', h('p', { class: 'note' }, n.recomputed + ' This checks the picture. It does not raise the evidence role of any claim.')),
         A.section('Free in this drawing: it carries no fact', h('ul', { class: 'free' }, NOTE.free.map((t) => h('li', {}, t)))),
@@ -221,7 +225,7 @@
   function theme() {
     const dark = A.theme() === 'dark', C = mat.userData.u.tC.value;
     stage.theme(dark, dark ? '#131313' : '#f4f4f4');
-    TONES.forEach((t, i) => C[i].set(t === 'grey' ? css('ink-3') : css(t)));
+    TONES.forEach((t, i) => C[i].set(t === 'grey' ? css('ink-3') : t === 'join' ? css('line-2') : css(t)));
     floor.material.opacity = dark ? 0.4 : 0.16;
     for (const t of lab.items) t.color.set(css(t.token === 'ink' ? 'ink' : 'ink-2'));
     stage.aim(V(-0.35, 1.3, 0.8), S.id === 'all' ? 620 : 240, V(S.id === 'all' ? 0 : dxOf(S.id), 0, 0));

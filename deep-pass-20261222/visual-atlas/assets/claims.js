@@ -8,12 +8,14 @@
   const layers = D.meta.rounds.map((r) => r.id).filter((r) => nodes.some((n) => n.round === r));
   for (const n of nodes) if (!layers.includes(n.round)) layers.push(n.round);
   const carriers = A.carriers(C);
+  /* claims under which the graph draws nothing that they rest on. Some name a supply in their own words */
+  const BARE = nodes.filter((n) => n.terms != null), LIKE = { 'S-lift': (n) => /\blifts?\b/.test(n.terms) };
   const S = { sel: null, hover: null, cut: null, mode: '2d', open: 1, rounds: new Set(layers), filter: 'all', lit: null, group: null };
   const q = new URLSearchParams(location.search);
-  if (q.get('panes')) S.mode = q.get('panes');
+  if (q.get('panes')) S.mode = q.get('panes'); else if (/n=Q\b(?!-)/.test(location.hash) || (/n=/.test(location.hash) && innerWidth < 900)) S.mode = 'near';
 
   A.bar('claims', { search: true, key: () => A.openKey(['colour', 'roles', 'evidence', 'changes', 'edges', 'rounds', 'words', 'terms', 'contract:claims'], h('p', { class: 'note' }, 'Everything here stands for one fact. Two beams run across all four obligations. The lower one is the verdict, and countermodels carry it. The upper one is the open question, so its outline does not close.')) });
-  A.$('#sub').textContent = `${nodes.length} claims and ${edges.length} relations from the joint audit. Countermodels carry the verdict. No claim is derived from the primitives alone. ${A.builtFrom()}.`;
+  A.$('#sub').textContent = `${nodes.length} claims and ${edges.length} relations from the joint audit. Countermodels carry the verdict. No claim is derived from the primitives alone. Of the ${nodes.filter((n) => n.status !== 'supplied').length} claims that are not premises, ${BARE.length} have no support in the graph: they carry a break line at their foot. ${A.builtFrom()}.`;
 
   /* ---------------------------------------------------------------- questions to the graph */
   const walk = (id, dir) => {
@@ -52,7 +54,7 @@
     const m = mini.querySelector('svg'), go = (e) => { const r = m.getBoundingClientRect(), [w, hh] = size2(), x = ((e.clientX - r.left) / r.width) * (P.w + 24) - 12, y = ((e.clientY - r.top) / r.height) * (P.h + 24) - 12; want2 = null; cancelAnimationFrame(anim2); V.x = x - w / V.k / 2; V.y = y - hh / V.k / 2; draw2(); };
     m.addEventListener('pointerdown', (e) => { m.setPointerCapture(e.pointerId); go(e); }); m.addEventListener('pointermove', (e) => { if (e.buttons) go(e); });
   }
-  host2.append(mini, h('div', { class: 'strip' }, h('div', { 'aria-hidden': 'true' }, Object.entries(A.ROLE).map(([k, v]) => h('span', { html: A.glyphSVG(k, 'none', 17) + A.esc(v.name) })), Object.entries(A.EDGE).map(([k, v]) => h('span', { html: `<svg width="34" height="10" viewBox="0 0 34 10"><path d="M1 5H33" stroke="var(--ink-2)" stroke-width="${k === 'analogy' ? 2.2 : 1.7}"${v.dash ? ` stroke-dasharray="${v.dash}"` : ''} stroke-linecap="${k === 'analogy' ? 'round' : 'butt'}"/></svg>` + A.esc(v.name) })))));
+  host2.append(mini, h('div', { class: 'strip' }, h('div', { 'aria-hidden': 'true' }, h('span', { html: `<svg width="28" height="12" viewBox="-14 -6 28 12"><path d="${A.breakLine(0, 0, 1)}" stroke="var(--ink-2)" stroke-width="1.5" fill="none" stroke-linejoin="round"/></svg>no support drawn` }), Object.entries(A.ROLE).map(([k, v]) => h('span', { html: A.glyphSVG(k, 'none', 17) + A.esc(v.name) })), Object.entries(A.EDGE).map(([k, v]) => h('span', { html: `<svg width="34" height="10" viewBox="0 0 34 10"><path d="M1 5H33" stroke="var(--ink-2)" stroke-width="${k === 'analogy' ? 2.2 : 1.7}"${v.dash ? ` stroke-dasharray="${v.dash}"` : ''} stroke-linecap="${k === 'analogy' ? 'round' : 'butt'}"/></svg>` + A.esc(v.name) })))));
   const frame2 = (b, pad, max) => { const [w, hh] = size2(), k = Math.min((w - 2 * pad) / b[2], (hh - 2 * pad) / b[3], max || 9); return { k, x: b[0] + b[2] / 2 - w / 2 / k, y: b[1] + b[3] / 2 - hh / 2 / k }; };
   let anim2;
   function to2(t) {
@@ -155,6 +157,12 @@
     /* revision triangles at the corner of every claim that a later edition changed */
     const revised = cards.filter((n) => n.changes), corner = (n) => { const b = L.boxes[n.id]; return [X(b[0] + b[2] - 11), Y(n.obligation === 'all' ? b[1] + b[3] / 2 : b[1] + 12.5)]; };
     crowd(revised, K.solids.GLYPH.revision(), M('revision', { roughness: 0.6 }), (n) => [...corner(n), FLAT(n) ? 0 : 1.5, 7.2 * near], false);
+
+    /* a break line at the foot of each claim under which the graph draws nothing that it rests on */
+    {
+      const Z = [[-12, 0], [-5, 0], [-2.6, 4.4], [2.6, -4.4], [5, 0], [12, 0]], t = 1, quads = Z.slice(1).map((p, i) => { const q = Z[i], l = Math.hypot(p[0] - q[0], p[1] - q[1]), nx = (-(p[1] - q[1]) / l) * t, ny = ((p[0] - q[0]) / l) * t, e = t * 0.7, ex = ((p[0] - q[0]) / l) * e, ey = ((p[1] - q[1]) / l) * e; return new T.Shape([[q[0] - ex + nx, q[1] - ey + ny], [q[0] - ex - nx, q[1] - ey - ny], [p[0] + ex - nx, p[1] + ey - ny], [p[0] + ex + nx, p[1] + ey + ny]].map((v) => new T.Vector2(...v))); });
+      crowd(cards.filter((n) => n.terms != null), K.solids.part(new T.ExtrudeGeometry(quads, { depth: 1.4, bevelEnabled: false }), 0), M('break', { roughness: 0.6 }), (n) => { const b = L.boxes[n.id]; return [center(n)[0], Y(b[1] + b[3]), 2.6, 1 + 2 * (1 - near)]; }, false);
+    }
 
     /* beams: a box whose edges are drawn in the fragment shader. The open one is only its edges, with a gap */
     const beams = [], hits = [], Qb = L.boxes['Q'], Jb = L.boxes['Q-join'];
@@ -307,7 +315,7 @@
       set(mats.card, paper); mats.card.emissiveIntensity = dark ? 0.012 : 0.16; set(mats.edge, c('line-2')); set(mats.dashed, c('supplied')); if (mats.broken) set(mats.broken, c('open')); set(mats.pad, paper); slab.color.set(c('line-2'));
       for (const k of Object.keys(A.ROLE)) if (mats[k]) set(mats[k], c(k), k === 'derived' ? c('supplied') : c(k));
       for (const k of ['full', 'part']) set(mats['ring-' + k], c('ink'));
-      set(mats.revision, c('ink-2'));
+      set(mats.revision, c('ink-2')); set(mats.break, c('ink-2'));
       for (const m of beams) { m.material.color.set(paper); m.material.userData.u.edge.value.set(m.userData.id === 'Q' ? c('countermodel') : c('open')); }
       for (const t of lab.items) t.color.set(c(t.token));
       for (const s of sheets) { s.xo.material.color.set(c('ink-3')); s.ln.material.color.set(c('line-2')); }
@@ -380,7 +388,7 @@
       const words = cards.map((n) => text[n.id]).filter((t) => t.alpha > 0.05);
       return { out, words: [words.length, words.length ? 12.2 * stage.rig.pxPerUnit : 0], size: [stage.w, stage.h] };
     };
-    return { stage, look, light3, see, pick, named, where: where3, front: cards.filter((n) => n.round === layers[layers.length - 1]).map((n) => n.id), count: () => ({ cards: [...groups.values()].reduce((s, g) => s + g.list.length, 0) + new Set(beams.map((m) => m.userData.id)).size, wires: wires.count, glyphs: glyphs.reduce((s, k) => s + k.mesh.count, 0), revised: revised.length }) };
+    return { stage, look, light3, see, pick, named, where: where3, front: cards.filter((n) => n.round === layers[layers.length - 1]).map((n) => n.id), count: () => ({ cards: [...groups.values()].reduce((s, g) => s + g.list.length, 0) + new Set(beams.map((m) => m.userData.id)).size, wires: wires.count, glyphs: glyphs.reduce((s, k) => s + k.mesh.count, 0), revised: revised.length, breaks: crowds.filter((k) => k.mesh.material === mats.break).reduce((s, k) => s + k.mesh.count, 0) }) };
   }
 
   /* ---------------------------------------------------------------- one state, both drawings */
@@ -408,11 +416,12 @@
   const setHash = (s) => { try { history.replaceState(null, '', s ? '#' + s : location.pathname + location.search); } catch (e) { /* some browsers refuse this on file pages */ } };
   function select(id) {
     S.sel = id; S.group = null;
-    if (!id) { want2 = null; if (T3) T3.want = null; drawer.close(); S.cut = null; banner(); refresh(); setHash(''); return; }
-    openNode(by.get(id));
+    if (!id) { want2 = null; if (T3) T3.want = null; drawer.close(); S.cut = null; banner(); refresh(); if (S.mode === 'near') near(); setHash(''); return; }
+    if (S.mode === 'near' && (id === 'Q' || innerWidth < 900)) { if (drawer.isOpen) { S.sel = null; drawer.close(); S.sel = id; } } else openNode(by.get(id));   // the verdict needs the whole width, and on a phone the panel would hide the close-up
     refresh();
+    if (S.mode === 'near') near();
     setHash('n=' + id);
-    A.say(describe(by.get(id)) + ' Panel opened.');
+    A.say(describe(by.get(id)) + (drawer.isOpen ? ' Panel opened.' : ''));
     setTimeout(() => {
       if (S.sel !== id) return;
       const ids = [...focusSet(id).N].filter((i) => !BEAM(i)), b = ids.map((i) => L.boxes[i]);
@@ -433,13 +442,18 @@
   const SHARES = { 'S-proc': 'rounds', 'R5-conv': 'rounds', 'R5-any': 'single', 'MD-memory': 'rule' };
   const JOIN = { 'Q-join': '', 'D-clash': 't=armwitness', 'L-nocomp': 't=lifts', 'AF-keptrec': 't=editflag', 'EV-adds': 't=twobits', 'EV-clash': 't=optima', 'LT-pinned': 't=balances', 'NT-trit': 't=trit', 'R10-comp': 't=supports' };
   const twinOf = (id) => Object.entries((window.ATLAS.twins || { notes: {} }).notes).filter(([, t]) => t.claims.includes(id) || t.adds.some((a) => a.node === id)).map(([o]) => o)[0];
+  /* what the graph does not say about a claim under which it draws nothing */
+  const gapSay = (n) => `The graph draws nothing that it rests on. That is a gap in the record. ${n.terms ? `Its own words name this: \u201c${n.terms}\u201d.` : 'Its own words name nothing either.'}`;
+  const checkSay = (o) => { const a = A.answer(C, o), e = C.evidence[o]; return `${a.checked ? `${a.checked} of these ${a.of} ${a.checked === 1 ? 'was' : 'were'} rechecked by the deep pass, an AI agent` : `None of these ${a.of} was rechecked`}. ${e.state === 'part' ? 'The audit rechecked something beside them: ' + A.plain(e.words.replace(/^my own/, 'its own')) + '.' : ''}`; };
+  /* later claims that the graph ties to the verdict. An open claim cannot agree that something is shown */
+  const laterLists = (o) => { const L = carriers[o].agrees.map((i) => by.get(i)), yes = L.filter((n) => n.status !== 'open').map((n) => n.id), open = L.filter((n) => n.status === 'open').map((n) => n.id); return [yes.length ? [h('p', { class: 'note', style: 'margin:8px 0 2px' }, `${yes.length === 1 ? 'A later claim agrees. Its lane' : 'Later claims that agree. Their lanes'} had read earlier work, so this is no independent support.`), list(yes)] : null, open.length ? [h('p', { class: 'note', style: 'margin:8px 0 2px' }, 'Open claims on the same question'), list(open)] : null]; };
   function openNode(n) {
     const e = E.get(n.id).map((k) => edges[k]), up = e.filter((x) => x.kind === 'rests' && x.target === n.id).map((x) => x.source), down = e.filter((x) => x.kind === 'rests' && x.source === n.id).map((x) => x.target), other = e.filter((x) => x.kind !== 'rests');
     const head = [h('div', { class: 'chips' }, h('span', { class: 'chip' }, h('span', { html: A.glyphSVG(n.status, 'none', 16) }), A.ROLE[n.status].name), h('span', { class: 'chip q' }, A.EVID[n.recheck].name), h('span', { class: 'chip q' }, n.obligation === 'all' ? 'All four' : n.obligation + ' ' + A.OBL[n.obligation].name)), h('h2', { style: 'margin-top:8px' }, n.short || n.label)];
     if (n.id === 'Q') {
       drawer.open(head, [h('p', { class: 'full' }, C.verdict), where('deep-pass-20261222/joint-audit-20270101/AUDIT.md, section 1'),
         changes(n),
-        ...C.status.map((s) => A.section(`${s.id} ${A.OBL[s.id].name}: ${A.OBL[s.id].ask}`, h('dl', { class: 'ob' }, h('dt', {}, 'Audit'), h('dd', {}, s.before), h('dt', {}, 'Replies'), h('dd', {}, s.added), h('dt', {}, 'Now'), h('dd', {}, h('b', {}, s.now))), window.ATLAS.twins ? h('p', { style: 'margin:8px 0 0' }, h('a', { href: 'twins.html#' + s.id }, 'See the two worlds')) : null, h('p', { class: 'note', style: 'margin:10px 0 2px' }, 'Carried by'), list(carriers[s.id].rests), carriers[s.id].agrees.length ? [h('p', { class: 'note', style: 'margin:8px 0 2px' }, 'Later claims that agree. The lanes read each other, so this is not independent support.'), list(carriers[s.id].agrees)] : null))]);
+        ...C.status.map((s) => A.section(`${s.id} ${A.OBL[s.id].name}: ${A.OBL[s.id].ask}`, h('dl', { class: 'ob' }, h('dt', {}, 'Audit'), h('dd', {}, s.before), h('dt', {}, 'Replies'), h('dd', {}, s.added), h('dt', {}, 'Now'), h('dd', {}, h('b', {}, s.now))), window.ATLAS.twins ? h('p', { style: 'margin:8px 0 0' }, h('a', { href: 'twins.html#' + s.id }, 'See the two worlds')) : null, h('p', { class: 'note', style: 'margin:10px 0 2px' }, 'Carried by'), list(carriers[s.id].rests), h('p', { class: 'note', style: 'margin:6px 0 0' }, checkSay(s.id)), ...laterLists(s.id)))]);
       return;
     }
     const fall = [...fallen(n.id)].filter((i) => !BEAM(i));
@@ -447,12 +461,12 @@
       h('p', { class: 'full' }, n.label), A.wordsIn(n.label).length ? A.wordList(A.wordsIn(n.label)) : null, A.formula(n.tex),
       n.id === 'Q-join' ? h('p', { class: 'full' }, C.open.replace(/\*\*/g, '')) : null,
       n.status === 'supplied' ? h('p', { class: 'warn', style: 'margin-top:12px' }, 'Supplied. Nothing in the existing primitives forces it, and nobody adopted it.') : null,
-      fall.length && n.status === 'supplied' ? h('div', { style: 'margin-top:12px' }, h('button', { class: 'btn', onclick: () => withdraw(n.id) }, 'Withdraw this premise and see what loses it')) : null,
+      fall.length && n.status === 'supplied' ? h('div', { style: 'margin-top:12px' }, h('button', { class: 'btn', onclick: () => withdraw(n.id) }, 'Withdraw this premise and see what loses it')) : n.status === 'supplied' ? h('p', { class: 'note', style: 'margin-top:10px' }, 'Nothing in the graph rests on it, so there is nothing to withdraw here.') : null,
       twinOf(n.id) ? h('p', { style: 'margin-top:12px' }, h('a', { class: 'btn', style: 'text-decoration:none;display:inline-flex;align-items:center', href: 'twins.html#' + twinOf(n.id) }, 'See the two worlds')) : null,
       n.id in JOIN ? h('p', { style: 'margin-top:12px' }, h('a', { class: 'btn', style: 'text-decoration:none;display:inline-flex;align-items:center', href: 'join.html' + (JOIN[n.id] && '#' + JOIN[n.id]) }, 'See which supplies were tried together')) : null,
       SHARES[n.id] ? h('p', { style: 'margin-top:8px' }, h('a', { class: 'btn', style: 'text-decoration:none;display:inline-flex;align-items:center', href: 'shares.html#' + SHARES[n.id] }, 'See what the order does to the shares')) : null,
       n.solid.length ? A.section('As a solid object', h('ul', { class: 'links' }, n.solid.map(([i, name, how]) => h('li', {}, h('a', { href: 'algebra.html#e=' + i, style: 'grid-template-columns:1fr' }, h('span', {}, name, h('span', { class: 'rel' }, { shows: 'shows this claim', limited: 'is limited by this claim', stands: 'stands on this premise' }[how]))))))) : null,
-      n.premises.length && n.status !== 'supplied' ? A.section('Stands on these supplied premises', list(n.premises)) : n.status === 'derived' ? A.section('Stands on', h('p', { class: 'note' }, 'The graph draws no premise here. The conditions are in the label above, in the records, and in the release\u2019s own premises below.')) : null,
+      n.premises.length && n.status !== 'supplied' ? A.section('Stands on these supplied premises', list(n.premises)) : n.terms != null ? A.section('Stands on', h('p', { class: 'note' }, gapSay(n), ' The records and the release\u2019s own premises below say more.')) : null,
       A.section('Who checked it', h('p', { class: 'note' }, h('b', {}, A.EVID[n.recheck].name + '. '), n.recheck === 'none' ? 'The evidence below is the source\u2019s own.' : n.recheck_why), h('dl', { class: 'ob' }, h('dt', {}, 'Evidence'), h('dd', {}, n.evidence), n.checked_here ? [h('dt', {}, 'Tool'), h('dd', {}, n.checked_here)] : null)),
       A.section('Rests on', list(up)), A.section('Used by', list(down)),
       A.section('Other relations', other.length ? h('ul', { class: 'links' }, other.map((x) => link(x.source === n.id ? x.target : x.source, x.source === n.id ? 'this claim ' + A.EDGE[x.kind].from + ' it' : 'it ' + A.EDGE[x.kind].from + ' this claim'))) : null),
@@ -492,8 +506,32 @@
     refresh();
   }
 
+  /* ---------------------------------------------------------------- one claim from close by: what it rests on, step by step, and what uses it */
+  const host4 = A.$('#near'), EVSAY = (n) => `${A.ROLE[n.status].name}. ${n.status === 'supplied' ? 'Nothing forces it.' : A.EVID[n.recheck].name + '.'}`;
+  const nc = (n, cls, extra) => h('button', { class: `nc ${n.status} ${cls || ''}`, 'data-c': n.id, onclick: () => select(n.id) }, h('span', { html: A.glyphSVG(n.status, n.recheck, 23), 'aria-hidden': 'true' }), h('span', {}, h('b', {}, n.short || n.label), h('small', {}, extra || EVSAY(n))));
+  const gap = (n) => h('div', { class: 'brkn', 'data-gap': n.id }, h('span', { html: `<svg width="30" height="12" viewBox="-15 -6 30 12"><path d="${A.breakLine(0, 0, 1)}" stroke="var(--ink-2)" stroke-width="1.5" stroke-linejoin="round" fill="none"/></svg>`, 'aria-hidden': 'true' }), h('span', {}, 'No support is drawn. ', n.terms ? `Its words name: \u201c${n.terms}\u201d.` : 'Its words name none.'));
+  const under = (id) => edges.filter((e) => e.kind === 'rests' && e.target === id).map((e) => by.get(e.source));
+  const tree = (L) => h('ul', {}, L.map((n) => h('li', {}, nc(n), n.terms != null ? gap(n) : null, under(n.id).length ? tree(under(n.id)) : null)));
+  function near() {
+    const id = S.sel && S.sel !== 'Q' ? S.sel : 'Q', w = host4.clientWidth || innerWidth;
+    host4.classList.toggle('slim', w < 980); host4.classList.toggle('thin', w < 560);
+    if (id === 'Q') {
+      host4.replaceChildren(h('h2', {}, 'None of the four is fixed by the primitives'), h('p', {}, 'Each column is one question. The cards under it are countermodels: in each of them everything that the primitives say holds, and the fact is free. A line leads down to what a card rests on. The dashed amber cards are premises that someone supplied. Choose a card to see its words and its records. ', h('button', { class: 'btn', id: 'audit', style: 'margin-left:4px', onclick: () => { S.sel = 'Q'; openNode(by.get('Q')); } }, 'The words of the audit')),
+        h('div', { class: 'cols' }, C.status.map((s) => { const a = A.answer(C, s.id); return h('div', { 'data-col': s.id }, h('div', { class: 'tree' }, h('div', { class: 'nc ans', style: 'cursor:default' }, h('span', { html: A.glyphSVG('countermodel', a.ring, 23), 'aria-hidden': 'true' }), h('span', {}, h('b', {}, `${s.id} ${A.OBL[s.id].name}: not fixed`), h('small', {}, `${a.line}, ${a.say}.`))), tree(under('Q').filter((n) => n.obligation === s.id))), h('details', {}, h('summary', {}, `${carriers[s.id].agrees.length} later claims on this question`), ...laterLists(s.id)), h('p', { class: 'note', style: 'margin:10px 0 0;display:flex;gap:6px 14px;flex-wrap:wrap' }, h('a', { href: 'twins.html#' + s.id }, 'The two models'), h('a', { href: 'results.html#theorem-' + s.id[1] }, 'Statement and proof'))); })));
+    } else {
+      const n = by.get(id), up = edges.filter((e) => e.kind === 'rests' && e.source === id).map((e) => by.get(e.target)), other = E.get(id).map((k) => edges[k]).filter((e) => e.kind !== 'rests');
+      host4.replaceChildren(h('p', { style: 'margin:0 0 8px' }, h('button', { class: 'btn', onclick: () => select('Q') }, 'The verdict')),
+        h('h3', {}, up.length ? 'What uses it' : 'Nothing in the graph rests on it'), up.length ? h('ul', { style: 'display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:0 14px;max-width:1000px' }, up.map((m) => h('li', {}, nc(m)))) : null,
+        h('h3', {}, 'The claim'), h('div', { class: 'tree', style: 'margin-top:6px;max-width:860px' }, h('div', { class: `nc big ${n.status}` }, h('span', { html: A.glyphSVG(n.status, n.recheck, 24), 'aria-hidden': 'true' }), h('span', {}, h('b', {}, n.short || n.label), h('small', {}, n.label), h('small', {}, EVSAY(n)))), n.terms != null ? gap(n) : null, under(id).length ? tree(under(id)) : null),
+        other.length ? h('h3', {}, 'Other relations') : null, other.length ? h('ul', { style: 'display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:0 14px;max-width:1000px' }, other.map((e) => { const m = by.get(e.source === id ? e.target : e.source); return h('li', {}, nc(m, '', `${e.source === id ? 'The claim ' + A.EDGE[e.kind].from + ' it' : 'It ' + A.EDGE[e.kind].from + ' the claim'}. ${EVSAY(m)}`)); })) : null);
+    }
+    host4.scrollTop = 0;
+  }
+  new ResizeObserver(() => { if (S.mode !== 'near') return; const w = host4.clientWidth; host4.classList.toggle('slim', w < 980); host4.classList.toggle('thin', w < 560); }).observe(host4);
+
   /* ---------------------------------------------------------------- withdraw a premise */
   function withdraw(id) {
+    if (S.mode === 'near') setMode('2d');
     S.sel = null; S.group = null; want2 = null;
     if (T3) T3.want = null;
     drawer.close();
@@ -507,7 +545,7 @@
     const f = fallen(S.cut), lost = [...f].filter((i) => !BEAM(i)), O = ['O1', 'O2', 'O3', 'O4'], bad = O.filter((o) => carriers[o].rests.every((i) => f.has(i))), hit = O.filter((o) => carriers[o].rests.some((i) => f.has(i)));
     const keep = hit.map((o) => `${o} keeps ${carriers[o].rests.filter((i) => !f.has(i)).map((i) => '\u201c' + by.get(i).short + '\u201d').join(', ')}`).join('; ');
     b.hidden = false;
-    b.replaceChildren(h('span', {}, `Without \u201c${by.get(S.cut).short}\u201d, ${lost.length} claim${lost.length === 1 ? ' loses' : 's lose'} a premise: ${names(lost)}. `, h('b', {}, bad.length ? `The verdict on ${bad.join(', ')} would need another countermodel.` : hit.length ? `The verdict still stands: ${keep}.` : 'The verdict does not use it.')), h('button', { class: 'btn', onclick: () => { S.cut = null; banner(); refresh(); } }, 'Put it back'));
+    b.replaceChildren(h('span', {}, `Without \u201c${by.get(S.cut).short}\u201d, ${lost.length} claim${lost.length === 1 ? ' loses' : 's lose'} a premise: ${names(lost)}. `, h('b', {}, bad.length ? `The verdict on ${bad.join(', ')} would need another countermodel.` : hit.length ? `The verdict still stands: ${keep}.` : 'The verdict does not use it.'), ` This does not cover the ${BARE.length} claims with a break line, for the graph draws no support under them.${LIKE[S.cut] ? ` ${BARE.filter(LIKE[S.cut]).length} of them name such a lift in their own words: ${names(BARE.filter(LIKE[S.cut]).map((n) => n.id))}.` : ''}`), h('button', { class: 'btn', onclick: () => { S.cut = null; banner(); refresh(); } }, 'Put it back'));
     A.say(b.textContent);
   }
 
@@ -515,11 +553,14 @@
   const press = (sel, key, v) => document.querySelectorAll(sel + ' button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset[key] === v)));
   function setMode(m) {
     S.mode = m;
-    host3.classList.toggle('off', m === '2d');
-    host2.classList.toggle('off', m === '3d');
+    host3.classList.toggle('off', m === '2d' || m === 'near');
+    host2.classList.toggle('off', m === '3d' || m === 'near');
+    host4.classList.toggle('off', m !== 'near');
+    for (const e of ['#batches', '#filter']) { const t = A.$(e); (e === '#filter' ? t.parentElement : t).style.display = m === 'near' ? 'none' : ''; }
+    if (m === 'near') { A.$('#rounds').hidden = true; A.$('#batches').setAttribute('aria-expanded', 'false'); near(); }
     press('#panes', 'm', m);
-    A.$('#cam').style.display = A.$('#open').parentElement.style.display = m === '2d' ? 'none' : '';
-    if (m !== '2d' && !T3) {
+    A.$('#cam').style.display = A.$('#open').parentElement.style.display = m === '2d' || m === 'near' ? 'none' : '';
+    if (m !== '2d' && m !== 'near' && !T3) {
       try { T3 = build3(); } catch (e) { console.error(e); host3.replaceChildren(h('p', { class: 'note', style: 'padding:30px' }, 'This browser could not start WebGL 2, so the 3D view is off. The plate has the same claims.')); }
     }
     if (T3) { T3.stage.resize(); T3.stage.invalidate(); }
@@ -529,6 +570,7 @@
   const camera = (v) => { if (!T3) return; press('#cam', 'v', v); T3.look(v); };
   A.$('#cam').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) camera(b.dataset.v); });
   A.$('#open').addEventListener('input', (e) => { S.open = e.target.value / 100; if (T3) T3.stage.invalidate(); });
+  A.$('#batches').addEventListener('click', (e) => { const r = A.$('#rounds'); r.hidden = !r.hidden; e.currentTarget.setAttribute('aria-expanded', String(!r.hidden)); });
   A.$('#rounds').append(...layers.map((r) => h('label', { title: 'A reading round is collection metadata, not time in the theory' }, h('input', { type: 'checkbox', checked: true, onchange: (e) => { e.target.checked ? S.rounds.add(r) : S.rounds.delete(r); refresh(); } }), A.roundName(r))));
   A.$('#filter').append(...[['all', 'all claims'], ...Object.entries(A.ROLE).map(([k, v]) => [k, v.short]), ['checked', 'rechecked here'], ['reported', 'reported only']].map(([v, t]) => h('option', { value: v }, t)));
   A.$('#filter').addEventListener('change', (e) => { S.filter = e.target.value; refresh(); });
@@ -565,7 +607,7 @@
   const m = /n=([\w-]+)/.exec(location.hash);
   if (m && by.has(m[1])) select(m[1]);
   /* what is really drawn, for tools/check.py */
-  window.atlasCounts = () => ({ nodes2d: svg.querySelectorAll('[data-n]').length, edges2d: svg.querySelectorAll('[data-e]').length, revisions2d: svg.querySelectorAll('.rev').length, rows: twin.querySelectorAll('tbody tr').length, ...(T3 ? { nodes3d: T3.count().cards, edges3d: T3.count().wires, glyphs3d: T3.count().glyphs, revisions3d: T3.count().revised, stats: T3.stage.stats() } : {}) });
+  window.atlasCounts = () => ({ near: [...host4.querySelectorAll('[data-c]')].map((e) => e.dataset.c), cols: [...host4.querySelectorAll('[data-col]')].map((e) => [e.dataset.col, e.querySelector('.ans small').textContent, [...e.querySelectorAll('.tree [data-c]')].map((c) => c.dataset.c), [...e.querySelectorAll('.tree [data-gap]')].map((c) => c.dataset.gap)]), breaks2d: svg.querySelectorAll('.brk').length, nodes2d: svg.querySelectorAll('[data-n]').length, edges2d: svg.querySelectorAll('[data-e]').length, revisions2d: svg.querySelectorAll('.rev').length, rows: twin.querySelectorAll('tbody tr').length, ...(T3 ? { nodes3d: T3.count().cards, edges3d: T3.count().wires, glyphs3d: T3.count().glyphs, revisions3d: T3.count().revised, breaks3d: T3.count().breaks, stats: T3.stage.stats() } : {}) });
   window.atlasReady = document.fonts.ready.then(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))).then(() => true);   /* the plate is drawn in the first frame */
-  window.atlasView = { S, select, camera, setMode, withdraw, openEdge, T3: () => T3 };
+  window.atlasView = { S, select, camera, setMode, withdraw, openEdge, near, drawer, T3: () => T3 };
 })();

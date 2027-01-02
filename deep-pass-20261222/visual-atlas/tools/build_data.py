@@ -283,8 +283,11 @@ def build_claims(recs, rnds):
     for n in dag['nodes']:
         x = notes.get(n['id'], {})
         rnd, later = node_round(n, rnds, n['id'] in first)
+        bare = n['status'] != 'supplied' and not ins[n['id']]                # the graph draws nothing that it rests on
+        if bare != ('terms' in x) or x.get('terms', '') not in n['label']:
+            raise SystemExit('claims_notes.json: %s needs the words of its label that name what it assumes, for dag.json draws %s support' % (n['id'], 'no' if bare else 'a'))
         rk = x.get('recheck') or ('none' if not n['checked_here'] else 'unreviewed')
-        nodes.append(dict(n, short=x.get('short') or '', tex=x.get('tex', ''), recheck=rk, recheck_why=x.get('why', ''), round=rnd, also=later, level=level(n['id']), changes=len({c['version'] for c in hist['nodes'].get(n['id'], [])}),
+        nodes.append(dict(n, short=x.get('short') or '', tex=x.get('tex', ''), recheck=rk, recheck_why=x.get('why', ''), terms=x.get('terms') if bare else None, round=rnd, also=later, level=level(n['id']), changes=len({c['version'] for c in hist['nodes'].get(n['id'], [])}),
                           premises=sorted(s for s in up(n['id']) if byid[s]['status'] == 'supplied'), cites=cites(n['sources'], n['evidence'], n['checked_here']),
                           releases=[r for r in OrderedDict.fromkeys(REL.findall(n['sources'])) if r in rel_ids],
                           solid=[[i, x['name'], how] for i, x in solid.items() for how, l in (('shows', x['claims']), ('limited', x['limits']), ('stands', [q for q, _ in x['conditions'] if q])) if n['id'] in l],

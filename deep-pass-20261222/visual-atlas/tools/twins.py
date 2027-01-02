@@ -196,8 +196,10 @@ def measure(blocks=60, favourite=5):
         for j, b in enumerate(E):
             if len(set(a) & set(b)) == 1:
                 plus[i, j] = E.index(tuple(sorted(set(a) ^ set(b))))
-    runs = []
-    for target in ([Fraction(1, M)] * M, [Fraction(1, 2) if m == favourite else Fraction(1, 2 * (M - 1)) for m in range(M)]):
+    targets = ([Fraction(1, M)] * M, [Fraction(1, 2) if m == favourite else Fraction(1, 2 * (M - 1)) for m in range(M)])
+
+    def run(target, least=0):
+        """all blocks, and then so many requests of the next block that there are at least 'least' things"""
         kinds = [E.index(e) for e in ((0, 1), (1, 2), (2, 3), (3, 4))]        # four edges in a row generate all ten
         used = 0                                                              # complete levels: every ready pair of what is there, until a full level would be too much
         done = 0
@@ -230,7 +232,7 @@ def measure(blocks=60, favourite=5):
                     return
                 j, p = j + 1, 0
         path = []
-        for k in range(1, blocks + 1):
+        for k in range(1, blocks + 2):
             want = [k] * M
             for m in range(M):                                                # whole numbers that follow the target law, with the rest carried on
                 wait[m] += target[m] * k * k
@@ -238,16 +240,22 @@ def measure(blocks=60, favourite=5):
                 wait[m] -= int(wait[m])
             for m in range(M):
                 for _ in range(want[m]):
+                    if k > blocks and len(kinds) >= least:
+                        break
                     serve(m)
-            path.append([len(l) for l in lists])
-        runs.append(dict(n=len(kinds), warm=warm, counts=[len(l) for l in lists], served=min(h[0] for h in head), target=[float(t) for t in target], path=path, levels=levels, log=log, kinds=kinds, full=done))
+            if k <= blocks:
+                path.append([len(l) for l in lists])
+        return dict(n=len(kinds), warm=warm, counts=[len(l) for l in lists], served=min(h[0] for h in head), target=[float(t) for t in target], path=path, levels=levels, log=log, kinds=kinds, full=done)
+    most = max(run(t)['n'] for t in targets)                                  # both worlds are cut at the same number of acts, or the number itself would tell them apart
+    runs = [run(t, most) for t in targets]
+    assert len({r['n'] for r in runs}) == 1
     first = min(r['served'] for r in runs) // 100 * 100
     acts = lambda r: r['n'] - 4
 
     def face(r):
         b = breaks(r, plus, first)
         return dict(title='Acts that break each rule', rows=[['both are there, and other', str(b['allowed'])], ['no pair acts twice', str(b['twice'])], ['oldest pair for the meaning asked', str(b['oldest'])],
-                    ['first %s things: pairs that wait' % format(first, ','), str(b['waiting'])]], foot='Over %s acts. No share is shown' % format(acts(r) // 1000 * 1000, ','))
+                    ['first %s things: pairs that wait' % format(first, ','), str(b['waiting'])]], foot='After %s acts. No share is shown' % format(acts(r), ','))
     share = lambda r: [c / r['n'] for c in r['counts']]
     fact = lambda r: max(share(r)) - min(share(r)) < .01
     out = []

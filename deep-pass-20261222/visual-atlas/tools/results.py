@@ -528,6 +528,25 @@ def named():
     return out
 
 
+def other_numbers(sets=2):
+    """all tests with other sets of random numbers, so that none of them can lean on the one that is fixed. The names of those that fail"""
+    fixed, bad = random.Random, []
+    for n in range(sets):
+        class Other(fixed):
+            def __init__(self, seed=None):
+                super().__init__('%s, set %d' % (seed, n))
+        random.Random = Other
+        try:
+            for k, test in TESTS.items():
+                try:
+                    test()
+                except AssertionError:
+                    bad.append('%s, set %d' % (k, n))
+        finally:
+            random.Random = fixed
+    return bad
+
+
 def main():
     doc = parse(read(os.path.join(ATLAS, 'RESULTS.md')))
     R = {k: v for k, v in jload(os.path.join(HERE, 'references.json')).items() if not k.startswith('_')}

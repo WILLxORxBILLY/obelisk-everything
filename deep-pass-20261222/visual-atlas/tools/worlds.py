@@ -106,7 +106,8 @@ def place(w):
 
 def rounds(codes, many, law='once'):
     """exact numbers of things for each meaning, after each round. In a round all acts that the law owes are done at once. Four laws, each of them supplied:
-    once: every pair of things that is other acts once, new things too (premises S0 to S5 of the ledger; contract K3). again: every such pair acts in every round (the repeat
+    once: every pair of things that is other acts once, new things too (premises S0 to S5 of the ledger; contract K3). both: the same, but x with y and y with x are two acts,
+    as on the page Shares and in RESULTS.md. again: every such pair acts in every round (the repeat
     rounds of ENLISTMENT.md). meanings: every pair of meanings that is other acts once (contract K4). first: only the pairs of the things of the start, once (contract K2)"""
     now = Counter(codes)
     was, seen, out = Counter(), set(), [dict(now)]
@@ -118,7 +119,7 @@ def rounds(codes, many, law='once'):
                     n = (u, v) not in seen
                     seen.add((u, v))
                 else:
-                    n = now[u] * now[v] - was[u] * was[v] if law == 'once' else now[u] * now[v] if law == 'again' or r == 0 else 0
+                    n = (now[u] * now[v] - was[u] * was[v]) * (2 if law == 'both' else 1) if law in ('once', 'both') else now[u] * now[v] if law == 'again' or r == 0 else 0
                 new[u ^ v] += int(n)
         was, now = now, Counter({c: n for c, n in new.items() if n})
         out.append(dict(now))

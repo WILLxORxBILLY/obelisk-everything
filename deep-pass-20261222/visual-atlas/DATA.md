@@ -210,6 +210,7 @@ How alike the quotes of all reader records are, the groups that follow at each l
 
 | Field | Shape | Meaning |
 |---|---|---|
+| `claims` | map, 184 entries | For each quote that backs claims of the graph: the claims, with their short words and their own roles |
 | `sum` | text | The sha256 of all record ids and quotes, in order |
 | `lanes` | list, 46 entries | The names of the lanes |
 | `lane` | list, 4,494 entries | For each record, its lane: a place in the list `lanes` |
@@ -413,6 +414,27 @@ RESULTS.md as data.
 | `claim` | map, 10 entries | For each statement, the claim of the graph that it states |
 | `lean` | map, 12 entries | For each statement, the Lean theorems behind it and what they do not cover |
 | `refs` | map, 28 entries | The works cited |
+
+## `data/problems.js`
+
+The open problems on the home page.
+
+- **Made by:** `tools/problems.py`
+- **From:** `RESULTS.md`, `GAUSSIAN.md` and the joint audit; texts from `tools/problems_notes.json`; the numbers of the trials from `data/join.js`
+- **On a page:** `window.ATLAS.problems`
+- **Shape:** list, 8 entries
+
+| Field | Shape | Meaning |
+|---|---|---|
+| `id` | text | The name of the problem in the code |
+| `title` | text | Its title |
+| `ask` | text | The question |
+| `known` | text | What is known |
+| `settle` | text | What would settle it |
+| `link` | list, 2 entries | Where to read on: the address and its words |
+| `more` | list, 2 entries | (not in every entry) A second place to read on |
+| `quotes` | list, 2 entries | The sentences that say it is open, with their places |
+| `range` |  | (not in every entry) A number that is known only between two bounds: the bounds, the ends of the scale, whether it is logarithmic, a value that was met, and the numbers in words |
 
 ## `data/encodings.js`
 

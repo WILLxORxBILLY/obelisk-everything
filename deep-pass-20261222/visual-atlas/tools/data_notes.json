@@ -23,6 +23,7 @@
   "papers.js",
   "gaussian.js",
   "results.js",
+  "problems.js",
   "encodings.js",
   "checks.js"
  ],
@@ -325,6 +326,23 @@
     "refs": "The works cited"
    }
   },
+  "problems.js": {
+   "key": "problems",
+   "what": "The open problems on the home page.",
+   "by": "`tools/problems.py`",
+   "from": "`RESULTS.md`, `GAUSSIAN.md` and the joint audit; texts from `tools/problems_notes.json`; the numbers of the trials from `data/join.js`",
+   "fields": {
+    "id": "The name of the problem in the code",
+    "title": "Its title",
+    "ask": "The question",
+    "known": "What is known",
+    "settle": "What would settle it",
+    "link": "Where to read on: the address and its words",
+    "more": "(not in every entry) A second place to read on",
+    "quotes": "The sentences that say it is open, with their places",
+    "range": "(not in every entry) A number that is known only between two bounds: the bounds, the ends of the scale, whether it is logarithmic, a value that was met, and the numbers in words"
+   }
+  },
   "encodings.js": {
    "key": "encodings",
    "what": "The encoding contract: what every colour and every mark stands for.",
@@ -360,6 +378,7 @@
    "by": "`tools/islands.py`",
    "from": "`records.js` and the two tables of the lanes",
    "fields": {
+    "claims": "For each quote that backs claims of the graph: the claims, with their short words and their own roles",
     "sum": "The sha256 of all record ids and quotes, in order",
     "lanes": "The names of the lanes",
     "lane": "For each record, its lane: a place in the list `lanes`",

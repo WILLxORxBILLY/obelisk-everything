@@ -39,12 +39,12 @@
   --line-2: #484848;
   --stage-top: #1c1c1c;
   --stage-bottom: #0d0d0d;
-  --derived: #5489e1;
-  --supplied: #f7ba47;
-  --countermodel: #d3654c;
-  --open: #00ddff;
-  --price: #915591;
-  --control: #a8a8a8;
+  --derived: #98bcf9;
+  --supplied: #8e6a27;
+  --countermodel: #f2a593;
+  --open: #077f93;
+  --price: #fed2fd;
+  --control: #959595;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 10px 34px rgba(0, 0, 0, 0.5);
 }
 * { box-sizing: border-box; }
@@ -245,3 +245,5 @@ svg .faint { fill: var(--ink-3); }
   .bar, .tools, .hud, .hint { display: none !important; }
   .view { height: auto; }
 }
+/* a word or a picture for one mode only */
+:root[data-theme='dark'] .lt, :root:not([data-theme='dark']) .dk { display: none; }

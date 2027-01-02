@@ -6,8 +6,13 @@ window.PROBES = {
     const sv = document.querySelector('#stage2 svg.plate'), px = sv.getBoundingClientRect().width / sv.viewBox.baseVal.width, opens = { mode: atlasView.S.mode, least: Math.min(...[...sv.querySelectorAll('text')].filter((t) => !t.closest('.rev')).map((t) => +t.getAttribute('font-size'))) * px, key: document.querySelectorAll('.strip span').length, cut: [...sv.querySelectorAll('text')].filter((t) => t.textContent.endsWith('\u2026')).map((t) => t.textContent) };
     /* a withdrawn premise and what falls with it are crossed out, and no role colour says so */
     atlasView.withdraw('S-lift'); const fell = [...sv.querySelectorAll('.n.fall')].map((g) => g.dataset.n).sort(), struck = [...sv.querySelectorAll('.n .xo')].filter((x) => getComputedStyle(x).display !== 'none').map((x) => x.closest('.n').dataset.n).sort(), ink = [...new Set([...sv.querySelectorAll('.n.fall .xo, .n.cut .xo')].map((x) => getComputedStyle(x).stroke))];
-    document.querySelector('#banner .btn').click(); atlasView.setMode('both');
-    const A = Atlas, C = ATLAS.claims, L = ATLAS.claimsLayout.screen, out = { quotes: null, opens, fell, struck, ink }, st3 = atlasView.T3().stage;
+    const warn = document.querySelector('#banner').textContent;
+    document.querySelector('#banner .btn').click();
+    /* from close by: the verdict in four columns, then every claim with what it rests on, what uses it, and the break lines */
+    const near = {}, ids = (s) => [...document.querySelectorAll(s)].map((e) => e.dataset.c || e.dataset.gap); atlasView.setMode('near'); atlasView.select('Q'); near.cols = atlasCounts().cols; near.panel = atlasView.drawer.isOpen; near.least = Math.min(...[...document.querySelectorAll('#near *')].filter((e) => e.childNodes.length && [...e.childNodes].some((c) => c.nodeType === 3 && c.textContent.trim())).map((e) => parseFloat(getComputedStyle(e).fontSize)));
+    near.each = ATLAS.claims.nodes.filter((n) => n.id !== 'Q').map((n) => { atlasView.select(n.id); return [n.id, ids('#near .tree [data-c]'), ids('#near .tree [data-gap]'), ids('#near [data-c]').length]; }); atlasView.select(null);
+    atlasView.setMode('both');
+    const A = Atlas, C = ATLAS.claims, L = ATLAS.claimsLayout.screen, out = { quotes: null, opens, fell, struck, ink, warn, near }, st3 = atlasView.T3().stage;
     st3.settle(); st3.draw(); out.counts = atlasCounts(); /* the 3D view starts only when it is asked for, so it is counted here */
     /* the building alone, from its four directions: the names, whether two of them touch, and how many cards show words; then the same from near */
     atlasView.setMode('3d'); out.names = {};
@@ -34,7 +39,7 @@ window.PROBES = {
     const diff = (c) => [...marks(c, L)].filter(([k, v]) => base.get(k) !== v).map(([k]) => k), roles = Object.keys(A.ROLE), kinds = Object.keys(A.EDGE), miss = [];
     let tried = 0;
     const node = (id, o) => ({ ...C, nodes: C.nodes.map((n) => (n.id === id ? { ...n, ...o } : n)) });
-    for (const n of C.nodes.filter((n) => n.id !== 'Q' && n.id !== 'Q-join')) for (const o of [{ status: roles[(roles.indexOf(n.status) + 1 + Math.floor(rnd() * 5)) % 6] }, { recheck: n.recheck === 'none' ? 'part' : 'none' }, { changes: (n.changes || 0) + 1 }]) { if (o.status === n.status) continue; tried++; const d = diff(node(n.id, o)); if (!(d.length === 1 && d[0] === 'n ' + n.id)) miss.push([n.id, JSON.stringify(o), d.length]); }
+    for (const n of C.nodes.filter((n) => n.id !== 'Q' && n.id !== 'Q-join')) for (const o of [{ status: roles[(roles.indexOf(n.status) + 1 + Math.floor(rnd() * 5)) % 6] }, { recheck: n.recheck === 'none' ? 'part' : 'none' }, { changes: (n.changes || 0) + 1 }, { terms: n.terms == null ? '' : null }]) { if (o.status === n.status) continue; tried++; const d = diff(node(n.id, o)), up = 'recheck' in o && C.edges.some((e) => e.kind === 'rests' && e.source === n.id && e.target === 'Q'), want = up ? ['n Q', 'n ' + n.id] : ['n ' + n.id]; if (d.sort().join() !== want.sort().join()) miss.push([n.id, JSON.stringify(o), d.length]); }
     C.edges.forEach((e, i) => { const k = kinds[(kinds.indexOf(e.kind) + 1 + Math.floor(rnd() * 4)) % 5]; tried++; const d = diff({ ...C, edges: C.edges.map((x, j) => (i === j ? { ...x, kind: k } : x)) }); if (!d.includes(`e ${e.source}>${e.target}`)) miss.push([e.source + '>' + e.target, k, d.length]); });
     out.changed = { tried, miss };
     /* one look per fact, by shape alone: every glyph in one ink, compared pixel by pixel */
@@ -222,6 +227,8 @@ window.PROBES = {
     V.click(1); V.click(2); out.hand.push(n()); V.click(1); V.click(2); out.hand.push(n());
     V.choose('3-1', true); V.click(1); V.click(0); out.hand.push(n()); V.undo(); V.choose('2-1', true); V.click(1); V.click(1); out.hand.push(n());
     for (const a of X.asks) { V.askFor(a.id); out.asks[a.id] = atlasCounts().lit; V.askFor(a.id); }
+    /* the long run is said for complete rounds only: after a round, after an act by hand, and after a round that follows such an act */
+    { const say = () => [q('.now').textContent, !!q('#chose'), (q('.now a') || { getAttribute: () => '' }).getAttribute('href')]; V.choose('6-4153', true); V.round(true); out.long = [say()]; { const P = [...V.S.s.cnt.keys()], p = P.flatMap((u) => P.map((v) => [u, v])).find(([u, v]) => A.worldFree(V.S.s, u, v) > 0n); V.act(...p); } out.long.push(say()); V.round(true); out.long.push(say()); V.choose('2-1', true); V.click(1); V.click(2); out.long.push(say()); }
     V.panel(); out.panel = q('#drawer').textContent; q('#info').click();
     q('#table').click(); out.rows = all('#twin tbody tr').length; q('#table').click();
     V.choose('6-4153', true);
@@ -312,6 +319,8 @@ window.PROBES = {
       for (const s of on) { if (seen.has(s)) continue; seen.add(s); const st = [s], q = []; while (st.length) { const k = st.pop(), [x, z] = at(k); if (I.cells[k].i >= 0) q.push(I.cells[k].i); for (const [a, b] of NB) { const n = place.get([x + a, z + b].join()); if (n != null && on.has(n) && !seen.has(n)) { seen.add(n); st.push(n); } } } if (q.length > 1) own.push(q.sort((a, b) => a - b).join()); }
       const say = V.S.groups.map((g) => g.q.slice().sort((a, b) => a - b).join()); out.levels.push([t, own.length, say.length, own.sort().join('|') === say.sort().join('|'), V.stage.scene.children.some((m) => m.isMesh && !m.isInstancedMesh && Math.abs(m.position.y - t * UP - 0.02) < 1e-6)]);
     }
+    /* a quote shows the claims that it backs, with the roles of the claims, and says that its own colour is a label */
+    { const R = A.isle.R || ATLAS.records, at = new Map(R.map((r, i) => [r.id, i])); out.backs = Object.keys(X.claims).filter((_, i) => i % 9 === 0).map((id) => { V.choose(at.get(id), true); return [id, [...document.querySelectorAll('#label [data-claim]')].map((e) => e.dataset.claim), /AI reader gave it/.test(document.querySelector('#label').textContent)]; }); V.choose(at.get('R24-02'), true); out.put = (document.querySelector('#put') || {}).textContent || ''; V.choose(-1, true); }
     V.level(0.35); V.stage.settle(); V.stage.draw();
     const box = V.lab.items.filter((l) => l.alpha > 0).map((l) => { const [x, y] = V.stage.project(l.at), w = (l.w * l.size) / 2 + 5, h = l.size * 0.7; return [x - w, x + w, y - h, y + h]; });
     out.names = box.length; out.covered = box.reduce((s, a, i) => s + box.slice(i + 1).filter((b) => a[0] < b[1] && b[0] < a[1] && a[2] < b[3] && b[2] < a[3]).length, 0);
@@ -417,6 +426,9 @@ window.PROBES = {
       }
       V.scrub(1000);
     }
+    /* a line between two complete rounds has no role; and on a walk inside the rounds a ball of the other role stands where each round ends */
+    V.select('rounds', true); { const m = V.cur(); out.joins = [...new Set(m.seg.filter((s) => !m.runs[s.k].control).map((s) => m.rods.tone.array[m.seg.indexOf(s)]))]; }
+    out.ends = ['point', 'knot', 'edges', 'all'].map((s) => { V.S.set = s; V.select('levels', true); const m = V.cur(), L = m.runs.map((r) => r.path[r.path.length - 1]); return [s, m.stops.mesh.count, L.length, Math.max(...L.map((p, i) => near(at(m.stops, i), A.sharePlace(p)))) < 2e-3, [...new Set(Array.from(m.stops.tone.array).slice(0, L.length))].join()]; }); V.S.set = 'all';
     /* the cloud of simulated runs at one place of the slider, and the edges of the bands by a plain count */
     V.select('lot', true); V.scrub(700); st.settle();
     { const m = V.cur(), k = A.lotMark(V.S.at), n = X.lots.start + X.lots.acts[k]; out.cloud = [m.cloud.mesh.count, X.lots.runs.filter((r, i) => { const a = r.slice(3 * k, 3 * k + 3).map((v) => v / n), p = A.sharePlace([...a, 1 - a[0] - a[1] - a[2]]); return near(at(m.cloud, i), p) < 2e-3; }).length]; }

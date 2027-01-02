@@ -1,6 +1,6 @@
 # Review log
 
-Agent-written. Five referees read this atlas on 1 January 2027, and eleven more read its papers after that. **All of them are AI agents of the same family as the author, each with a context of its own. They are not human experts.** Their reports found real faults. This page lists what they found and what was done. No human expert has reviewed anything here yet.
+Agent-written. Five referees read this atlas on 1 January 2027, eleven more read its papers after that, and another one read all its pages on 2 January. **All of them are AI agents of the same family as the author, each with a context of its own. They are not human experts.** Their reports found real faults. This page lists what they found and what was done. No human expert has reviewed anything here yet.
 
 State: *fixed*, *fixed in part*, or *open*. A fixed point names the place.
 
@@ -296,6 +296,57 @@ The referee did not check the cited works, the Lean files, the drawings, Theorem
 | D8 | Algebra: two of the sixteen cases overlap, and the numbers 2, 4, 6 are not explained on the plate | fixed: a flat map of four by four beside the picture, on the page and on the plate. The rule can be read from it |
 | D9 | No figure fits a journal page | fixed: `plates/figure-1` and `figure-2` are 183 mm wide, as SVG and PDF, with letters of about 8 points. No PDF holds a Type 3 font any more: the PDFs use fixed weights of the page font. The A4 papers are set in the same way |
 | D10 | Phone and keyboard | fixed: every page fits a screen of 390 by 844 points, and a check measures it. The keyboard was tested before on the pages with a slider, a list or a search |
+
+## H. All pages once more, as a hostile reader
+
+A seventeenth AI agent was asked to read every page of version 29 as a newcomer and as a hostile expert: all pages, all steps of the reading path, all print sheets, in light and dark, on a desktop and on a phone. It compared what the pages say with each other and with their data. It found 44 faults, 14 of them severe. We tried each severe one ourselves, and every one was real. All 14 are repaired in version 32. It also named what should stay as it is: the line that no human expert has reviewed this, the grid on Premises, the ball in the box, the grid under the join, and the gallery of the small worlds.
+
+| # | Found | Done |
+|---|---|---|
+| H1 | Worlds promised even shares for acts that the reader picks one by one. That denies Theorem 4 | fixed: the long run is said for complete rounds only. Whoever picks an act reads that the order can lead the shares anywhere |
+| H2 | "In rounds the shares tend to equal" stood on five pages. It is true after complete rounds only, and our own section 9 says so | fixed on all pages. On Shares the first and the third picture now say that they show the same rounds, at their ends and inside them. A line between two rounds has no colour any more, and on each walk a ball marks where a round ends |
+| H3 | Join said that nobody has a contract for all four. Proposition 13 gives one, in one abstract class of models | fixed: each page names the other |
+| H4 | On Quotes a hypothesis stands in the colour of a proof. The colour is the label of one AI reader, and no page said so | fixed: the page, its key and the panel say it. A quote shows the claims that it backs, with the roles of the claims, and the words in it that name something supplied |
+| H5 | "Under each claim what it rests on": for 54 of the 69 claims that are no premises the graph draws nothing, and the tool that withdraws a premise passed over them in silence | fixed: these claims have a break line at their foot, in 3D, on the plate and in the key. Each shows the words of its own label that name what it assumes. The tool says what it does not cover |
+| H6 | The four answers claimed more checking and more agreement than their countermodels have | fixed: an answer has the ring of its weakest countermodel, and says how many were rechecked. Open claims no longer count as agreeing. The audit says that it rechecked the countermodels for O3, and what it names is not one of the two that carry the answer now. That is a point for the deep pass |
+| H7 | One claim of the papers was "Open" and proved at the same time | fixed: "proved in this atlas", with a note that the deep pass still lists it as open |
+| H8 | The headline on look-back was denied by the small print beside it | fixed: it speaks of rules that rank acts by their pasts, and the other way stands beside it |
+| H9 | The same start gave 25 things on one page and 85 on another: one counts a pair once, the other in both orders | fixed: both pages and Theorem 5 say so. We ran all 202 small worlds in both ways. Each has the same fate, and the check runs them again |
+| H10 | "71 + 64 = 7" stood without the rule for the plus | fixed: the sign is ⊕, and the first lines say what the numbers are |
+| H11 | The step of the reading path that gives the answer could not be read: letters of 4 pixels | fixed: a close-up of any claim, with what it rests on and what uses it. For the answer it has four columns |
+| H12 | "Open" on the home page meant the opposite of its colour | fixed: what is shown not to be forced is "not fixed". "Open" is kept for what nobody has settled |
+| H13 | In dark mode the words "black" and "pale" named the wrong marks, and what is least shown was brightest | fixed: the colours are computed anew, so that in both modes a mark that stands out more has more shown. Words for tones turn with the mode, and two tests watch over both |
+| H14 | "By lot: equal, but slowly" is not what the runs show, and a simulation had the sign of a proof | fixed: most runs come near to equal as fast as the rounds do, and one in twenty stays far off. Each picture names its range |
+| H15 | One result has four statuses and two prices on four pages | open |
+| H16 | One colour for "proved for all" and "checked on a list" | open |
+| H17 | It is not clear how many primitives there are, and what "register" means | open |
+| H18 | The stopped world costs nothing on one page and something on three | open |
+| H19 | "Act" has three meanings | fixed in part: on Worlds and in the reading path |
+| H20 | The home page does not say what Obelisk is | open |
+| H21 | The list of words lacks the main ones | open |
+| H22 | The two faces of O4 were equal because a number was rounded | fixed: both worlds are cut at 94,899 acts, and the face shows the exact number |
+| H23 | O3: the fact that was named is not the fact that differs | fixed: the fact is which sign the act has |
+| H24 | AI sessions carry the names of scientists | open |
+| H25 | Words of peer review stand where there was none | fixed in part: "an AI referee names" |
+| H26 | The home page counts partial Lean proofs as if some were full | fixed in part: it says what Lean checks |
+| H27 | "An audit confirmed them" sounds independent | fixed on the home page: another AI session, which had read the proofs |
+| H28 | Hadamard's inequality stood without its name | fixed: on the page and in the reading path |
+| H29 | "Who read whom" says more than the record | open |
+| H30 | The first picture of Reading rises because it is sorted | open |
+| H31 | The reading rounds on Claims look like a time axis | fixed in part: their boxes open only on demand |
+| H32 | 17 of the 40 trials stay inside one question | fixed: this is said first |
+| H33 | Corrections counts praise as faults, and a version number as a correction | open |
+| H34 | Black, white, grey and the three rings have more than one meaning | open |
+| H35 | The first picture cannot be read at its size, and the home page has no button for the key | open |
+| H36 | Quotes that "say nearly the same" only share words | fixed |
+| H37 | Worlds promised meanings that the chosen law never reaches | fixed |
+| H38 | False and open claims were marked "New" | open |
+| H39 | Three counts on the home page were wrong | fixed, with a test |
+| H40 | The key of Algebra lacks three marks | open |
+| H41 | Print sheets explain marks that are not on the paper | fixed for the sheet of Shares |
+| H42 | Code marks stand in the text | open |
+| H43 | Words lie on top of each other in six states | open |
+| H44 | Page names and words in the text do not match | open |
 
 ## E. Doing it again from scratch
 

@@ -223,8 +223,9 @@
   }
   function say() {
     const a = S.one && P(S.one), b = S.two && P(S.two), e = A.$('#say');
-    e.replaceChildren(h('b', {}, b ? `${L[a.i].id} and ${L[b.i].id}. ` : `${L[a.i].id}. `), b ? R.compare(a.i, a.p, b.i, b.p).say + ' Filled: in the past of the first. Outlined: in the past of the second.' : `Strong: in its past before it wrote ${a.p.commit}, ${R.others(a.p, a.i)} of ${N - 1} other lanes. Pale: not in it. Lines: what it names or holds itself.`);
-    A.say(e.textContent);
+    const t = b ? R.compare(a.i, a.p, b.i, b.p).say + ' Filled: in the past of the first. Outlined: in the past of the second.' : `Strong: in its past before it wrote ${a.p.commit}, ${R.others(a.p, a.i)} of ${N - 1} other lanes. {Pale}: not in it. Lines: what it names or holds itself.`;
+    e.replaceChildren(h('b', {}, b ? `${L[a.i].id} and ${L[b.i].id}. ` : `${L[a.i].id}. `), h('span', {}, t));
+    A.say(L[a.i].id + '. ' + A.toned(t));
   }
   const opts = (none) => [none ? h('option', { value: '' }, none) : null, ...L.map((l, i) => h('optgroup', { label: l.id }, l.pins.map((p, k) => h('option', { value: idOf(i, k) }, `${l.id}, ${R.roundName(p.round)}`))))].filter(Boolean);
   A.$('#one').append(...opts()); A.$('#two').append(...opts('no other'));

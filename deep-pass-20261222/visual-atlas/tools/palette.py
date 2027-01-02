@@ -1,7 +1,7 @@
 """The colour map of the atlas, computed from the contract in encodings.json. Own code, Python 3 standard library.
 
 A claim's role is a point (u, v) with entries -1, 0 or 1. Its colour in OKLab is  origin + u U + v V,  where U and V have equal length:
-the same chroma and the same step in lightness, in two fixed hues. So opposite roles get opposite colours, 'price' is the sum of 'derived'
+the same chroma and the same step in lightness, away from the ground, in two fixed hues. So opposite roles get opposite colours, 'price' is the sum of 'derived'
 and 'countermodel', and 'control' is grey. Every other colour of the atlas is a pure grey.
 
   python3 tools/palette.py            check the map, and that assets/atlas.css holds exactly these colours
@@ -50,7 +50,7 @@ def hexof(lab):
 
 
 def role_lab(role, theme):
-    """the linear map itself"""
+    """the linear map itself. 'step' is how much darker a plus answer makes the colour; it is negative in dark mode, for there the ground is dark"""
     k, t = C['colour'], C['colour'][theme]
     axis = lambda a: (-t['step'], t['chroma'] * math.cos(math.radians(k['hue'][a])), t['chroma'] * math.sin(math.radians(k['hue'][a])))
     (u, v), U, V = k['roles'][role]['at'], axis('u'), axis('v')

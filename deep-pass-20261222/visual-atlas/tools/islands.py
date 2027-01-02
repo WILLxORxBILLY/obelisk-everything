@@ -211,6 +211,12 @@ def main():
     files = sorted(set(file) - {''})
     data = dict(file=[files.index(f) if f else -1 for f in file], sum=hashlib.sha256('\n'.join(r['id'] + '\t' + r['claim'] for r in R).encode('utf8')).hexdigest(), lanes=lanes, lane=[lanes.index(r['lane']) for r in R], ids=[r['id'] for r in R], typical=typical, roles=ROLES, role=role, words=W, top=[[y for w, x in t for y in (wi[w], round(100 * x))] for t in top], edges=[[round(c * 1e4), a, b] for c, a, b in E],
                 cells=[y for (q, r), (h, i) in sorted(cells.items()) for y in (q - q0, r - r0, round(h * 1e4), i)], commits=own, commit=where, before=before, past=rel, curve=curve)
+    # the claims of the graph that a quote backs, each with its own role: a quote and its claim can have different ones
+    back = {}
+    for n in read_js('claims.js')['nodes']:
+        for c in n['cites']:
+            back.setdefault(c, []).append([n['id'], n['short'], n['status']])
+    data['claims'] = {i: back[i] for i in data['ids'] if i in back}
     write_js('islands.js', 'islands', data, 'The likeness of all quotes, their tree, and the landscape. tools/islands.py says how each number is made.')
     print('islands: %d quotes, %d cells, %d of them ground without a quote; %d source commits; at 0.35: %d groups with %d quotes, %d from more than one lane' % (N, len(cells), len(cells) - N, len(own), *curve[35 - 12][1:4]))
 

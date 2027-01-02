@@ -27,17 +27,8 @@
     const e = p[p.length - 1];
     return d + `L${f(e[0])} ${f(e[1])}`;
   };
-  /* who carries the verdict for each obligation: countermodels with a solid line into Q, and later claims that agree */
-  A.carriers = function (claims) {
-    const by = new Map(claims.nodes.map((n) => [n.id, n])), out = {};
-    for (const o of ['O1', 'O2', 'O3', 'O4']) out[o] = { rests: [], agrees: [] };
-    for (const e of claims.edges) if (e.target === 'Q' && out[by.get(e.source).obligation]) (out[by.get(e.source).obligation][e.kind === 'rests' ? 'rests' : 'agrees']).push(e.source);
-    return out;
-  };
-  /* what was rechecked for the verdict, obligation by obligation: AUDIT.md section 1, the verdict line */
-  /* read off the verdict in AUDIT.md by tools/build_data.py */
-  A.VERDICT_EV = Object.fromEntries(Object.entries((window.ATLAS.claims || {}).evidence || {}).map(([o, e]) => [o, e.state]));
-  A.VERDICT_SAY = { O1: 'rechecked here in Lean', O2: 'written proofs, reported', O3: 'rechecked here in part, own exact code', O4: 'written proofs, reported' };
+  /* a break line, as in engineering drawings: here something goes on that is not drawn. It stands at the foot of a claim under which the graph draws nothing that it rests on */
+  A.breakLine = (x, y, k) => `M${f(x - 12 * k)} ${f(y)}h${f(7 * k)}l${f(2.4 * k)} ${f(-4.4 * k)}l${f(5.2 * k)} ${f(8.8 * k)}l${f(2.4 * k)} ${f(-4.4 * k)}h${f(7 * k)}`;
 
   /* the revision triangle of engineering drawings: how many later editions changed this claim */
   A.revision = (n, x, y, col, k) => `<g class="rev"><path d="M${f(x)} ${f(y - 7.4 * k)}L${f(x + 7.2 * k)} ${f(y + 5 * k)}H${f(x - 7.2 * k)}z" fill="${col('surface')}" stroke="${col('ink-2')}" stroke-width="${f(1.1 * k)}" stroke-linejoin="round"/><text x="${f(x)}" y="${f(y + 3.3 * k)}" font-size="${f(7.6 * k)}" font-weight="640" text-anchor="middle" fill="${col('ink-2')}">${n}</text></g>`;
@@ -75,19 +66,17 @@
     });
     S.push('</g><g class="cards">');
     /* the two beams */
-    const car = A.carriers(claims), gap = 5;
+    const gap = 5;
     const beam = (id, inner, label) => S.push(`<g class="n beam" data-n="${id}"${print ? '' : ` tabindex="0" role="button" aria-label="${esc(label)}"`}>${inner}</g>`);
     let s = '';
     const edges4 = ['O1', 'O2', 'O3', 'O4'].map((o) => [o, Math.max(Qb[0], bays[o][0]) + (o === 'O1' ? 0 : gap / 2), Math.min(Qb[0] + Qb[2], bays[o][1]) - (o === 'O4' ? 0 : gap / 2)]);
     for (const [o, a, b] of edges4) {
-      const y = Qb[1], hh = Qb[3], c = car[o], cy = y + hh / 2, big = print ? 15.5 : 13.5;
+      const y = Qb[1], hh = Qb[3], cy = y + hh / 2, big = print ? 15.5 : 13.5;
       s += `<rect x="${f(a)}" y="${f(y)}" width="${f(b - a)}" height="${f(hh)}" rx="8" fill="${col('surface')}" stroke="${col('countermodel')}" stroke-width="1.8"/>`;
-      s += A.glyph('countermodel', A.VERDICT_EV[o], a + 24, cy, print ? 10.5 : 9, col);
-      const long = `${c.rests.length} countermodels, ${c.agrees.length} later claims agree; ${A.VERDICT_SAY[o]}`, narrow = width(long, `400 ${print ? 12.5 : 11.5}px ${font}`) > b - a - 60;
+      const ans = A.answer(claims, o);
+      s += A.glyph('countermodel', ans.ring, a + 24, cy, print ? 10.5 : 9, col);
       s += txt(a + 47, cy - (print ? 9 : 5), `${o} ${A.OBL[o].name}: not forced`, big, { w: 640 });
-      const line = `${c.rests.length} countermodel${c.rests.length === 1 ? '' : 's'}${c.agrees.length ? `, ${c.agrees.length} later ${narrow && !print ? '' : c.agrees.length === 1 ? 'claim ' : 'claims '}agree${c.agrees.length === 1 ? 's' : ''}` : ''}`;
-      s += txt(a + 47, cy + (print ? 10 : 12.5), narrow ? line : `${line}; ${A.VERDICT_SAY[o]}`, print ? 12.5 : 11.5, { c: 'ink-2' });
-      if (print && narrow) s += txt(a + 47, cy + 26, A.VERDICT_SAY[o], 12, { c: 'ink-2' });
+      s += txt(a + 47, cy + (print ? 10 : 12.5), `${ans.line}, ${ans.say}`, print ? 12.5 : 11.5, { c: 'ink-2' });
     }
     if (by.get('Q').changes) s += A.revision(by.get('Q').changes, Qb[0] + Qb[2] - 14, Qb[1] + 14, col, 1);
     beam('Q', s, 'Verdict: ' + claims.verdict_short.charAt(0).toLowerCase() + claims.verdict_short.slice(1));
@@ -122,6 +111,7 @@
         ti.forEach((t, i) => (c += txt(tx, y0 + i * lh, t, fs, { w: 560 })));
         if (tag && ti.length < 3) c += txt(tx, y0 + ti.length * lh - 0.5, tag, 10.4, { c: 'ink-3' });
       }
+      if (n.terms != null) { const k = print ? 1 : 0.86, bx = x + w / 2, by2 = y + hh; c += `<path d="M${f(bx - 12 * k)} ${f(by2)}h${f(24 * k)}" stroke="${col('surface')}" stroke-width="3"/><path class="brk" d="${A.breakLine(bx, by2, k)}" stroke="${col('ink-2')}" stroke-width="${print ? 1.5 : 1.4}" stroke-linejoin="round" fill="none"/>`; }
       if (!print) c += `<path class="xo" d="M${f(x + 4)} ${f(y + 4)}L${f(x + w - 4)} ${f(y + hh - 4)}M${f(x + w - 4)} ${f(y + 4)}L${f(x + 4)} ${f(y + hh - 4)}"/>`; // the cross-out, shown when a premise is withdrawn
       if (n.changes) c += A.revision(n.changes, x + w - 11, bar ? y + hh / 2 : y + 11.5, col, print ? 1 : 0.92);
       S.push(`<g class="n" data-n="${esc(n.id)}" data-role="${n.status}" data-ev="${n.recheck}"${print ? '' : ` tabindex="0" role="button" aria-label="${esc(A.ROLE[n.status].name + ', ' + A.EVID[n.recheck].name + ': ' + (n.short || n.label))}"`}>${c}</g>`);

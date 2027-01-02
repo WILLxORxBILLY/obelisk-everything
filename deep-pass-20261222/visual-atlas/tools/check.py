@@ -117,6 +117,9 @@ def data_checks():
     say()
     say('2. Evidence roles are never raised')
     notes = jload(os.path.join(HERE, 'claims_notes.json'))['nodes']
+    need_ = {e['target'] for e in dag['edges'] if e['kind'] == 'rests'}
+    bare = {n['id'] for n in dag['nodes'] if n['status'] != 'supplied' and n['id'] not in need_}
+    ok('every claim without support in the graph, and no other, names what it assumes in the words of its label, or says that its label names nothing', all((n['terms'] is not None) == (n['id'] in bare) and (n['terms'] or '') in n['label'] for n in cl['nodes']), '%d claims, %d of them name something' % (len(bare), sum(bool(n['terms']) for n in cl['nodes'])))
     ok('every claim has a reviewed short label', all(n['short'] for n in cl['nodes']), ', '.join(n['id'] for n in cl['nodes'] if not n['short']) or '%d labels' % len(cl['nodes']))
     ok('no note is left over from a claim that is gone', not set(notes) - {n['id'] for n in dag['nodes']}, ', '.join(set(notes) - {n['id'] for n in dag['nodes']}) or 'none')
     ok('a claim counts as rechecked only where dag.json names a check', all((n['recheck'] == 'none') == (not n['checked_here']) for n in cl['nodes']), dict(Counter(n['recheck'] for n in cl['nodes'])))
@@ -574,7 +577,7 @@ def shares_checks():
     C, R = {n['id']: n for n in read_js('claims.js')['nodes']}, read_js('claims.js')['records']
     cases = [k for k in N if k != 'free']
     role = {k: C[N[k]['claim']]['status'] if N[k]['claim'] else N[k]['role'] for k in cases}
-    same('the role of each order is the role of its claim', role, dict(rounds='derived', single='countermodel', levels='countermodel', rule='price', lot='price'))
+    same('the role of each order is the role of its claim, and a simulation has none', role, dict(rounds='derived', single='countermodel', levels='countermodel', rule='price', lot='simulated'))
     ok('an order without a place in the claim graph takes the role of its record', R['R29-22']['role'] == N['levels']['role'] and 'R29-22' in N['levels']['cites'])
     ok('each order says what decides it, on which terms, and with which records', all(N[k]['order'] and N[k]['conditions'] and N[k]['cites'] and all(c in R for c in N[k]['cites']) for k in cases), '%d orders' % len(cases))
     ok('no order is called forced, and each page text says that the order is supplied', not any(re.search(r'\b(is|are) forced\b', N[k]['lead'] + N[k]['order']) for k in cases) and 'It is supplied.' in read(os.path.join(ATLAS, 'assets', 'shares.js')))
@@ -776,6 +779,12 @@ def worlds_checks():
         return len(seen) == w[0]
     log = re.search(r'3-meaning connected starts: (\d+) reach exactly 1/3 \(their counts become equal\), (\d+) swing; connected starts with more than 3 meanings: (\d+) reach equal weight', read(os.path.join(DEEP, 'tools', 'enlistment_check.log'))).groups()
     whole = [(w[2], w[7]) for w, q in zip(W, pairs) if one_piece(w, q)]
+    # here each two things act once, in one order. On the page Shares and in RESULTS.md x with y and y with x are two acts. The long run must not depend on that
+    import worlds as wo
+    both = [wo.fate(dict(codes=w[3]), dict(places=set(ends[w[2]]['places'])), 'both') for w in W]
+    same('worlds: if both orders of a pair act, each world has the same fate', both, [w[4] for w in W])
+    five = next(w[3] for w in W if (w[0], w[1]) == (5, 153))
+    same('worlds: five things in a line after some rounds, one act for a pair and two acts for a pair, as the two pages say', [[sum(r.values()) for r in wo.rounds(five, 4, l)] for l in ('once', 'both')], [[5, 9, 25, 169, 7513], [5, 13, 85, 3653, 6982501]])
     same('worlds: the same, for the worlds that hang together at the start, against the log on repeat rounds (enlistment_check.log)', [whole.count((0, 'all/equal')), whole.count((0, 'all/swing')), sum(e > 0 and f == 'all/equal' for e, f in whole), len(whole)], [*map(int, log), sum(map(int, log))])
     same('worlds: how many of each group do what if all pairs act in every round', [e['again'] for e in ends], [dict(sorted(Counter(w[7] for w in W if w[2] == k).items())) for k, e in enumerate(ends)])
     same('worlds: how many of each group do what', [e['fates'] for e in ends], [dict(sorted(Counter(w[4] for w in W if w[2] == k).items())) for k, e in enumerate(ends)])
@@ -1262,6 +1271,7 @@ def page_checks(dag):
         ok('%s: no error, no warning, no network request' % p['page'], not p['log'], '; '.join(p['log'])[:400] or 'ready in %.1f s with software rendering' % (p['ms'] / 1000))
         q = p['phone']
         ok('%s on a phone: no wider than the screen, no name of a button is cut, the current tab is in sight, and a 3D picture is at least 320 points high' % p['page'], q['wide'] <= 0 and not q['cut'] and q['tab'] and all(h >= 320 for h in q['stage']), q)
+        ok('%s: no word for a tone stands there with its braces' % p['page'], not p['raw'], p['raw'])
         ok('%s: nothing wider than the window, every control named' % p['page'], p['overflow'] <= 0 and p['unnamed'] == 0, 'overflow %d, unnamed %d' % (p['overflow'], p['unnamed']))
     c = P['home']['counts']
     same('home: obligations shown', c['obligations'], len(dag['obligations']))
@@ -1269,7 +1279,7 @@ def page_checks(dag):
     same('home: every view card has both of its pictures', c['images'], 2 * c['views'])
     same('home: the picture of the first screen, light and dark', c['hero'], 2)
     say_, t = {4: 'Four', 5: 'Five', 8: 'Eight', 9: 'Nine', 40: 'Forty', 41: 'Forty-one'}, read(os.path.join(ATLAS, 'assets', 'atlas.js'))
-    k = {'pairs of worlds': len(dag['obligations']), 'objects, exact': len(read_js('algebra.js')['exhibits']), 'trials, each with its record': len(read_js('join.js')['cases']), 'orders, exact': 5}
+    k = {'pairs of worlds': len(dag['obligations']), 'objects, exact': len(read_js('algebra.js')['exhibits']), 'trials, each with its record': len(read_js('join.js')['cases']), 'orders in exact whole numbers': 5}
     ok('home: the counts in words on the cards are the counts of the data', all(re.search(r"count: '%s %s" % (say_.get(n, n), w), t) for w, n in k.items()), k)
     same('home: a link to every print sheet, and to nothing else', sorted(c['sheets']), sorted('plates/' + f for f in os.listdir(os.path.join(ATLAS, 'plates')) if f.endswith(('.pdf', '.svg'))))
     for v, p in P.items():
@@ -1314,7 +1324,7 @@ def page_checks(dag):
     src = {r['id']: r['claim'] for _, p in readers() for r in jsonl(p)}
     o, B = P['claims']['probe'], {n['id']: n for n in read_js('claims.js')['nodes']}
     ok('claims: no label of a card is cut', o['opens']['cut'] == [], o['opens']['cut'][:4] or '%d cards' % len(dag['nodes']))
-    ok('claims: the page opens on the plate alone, no word is under 11 pixels, and a key is in sight', o['opens']['mode'] == '2d' and o['opens']['least'] >= 10.999 and o['opens']['key'] == len(read_js('encodings.js')['colour']['roles']) + 5, o['opens'])
+    ok('claims: the page opens on the plate alone, no word is under 11 pixels, and a key is in sight', o['opens']['mode'] == '2d' and o['opens']['least'] >= 10.999 and o['opens']['key'] == len(read_js('encodings.js')['colour']['roles']) + 6, o['opens'])
     down, todo = set(), ['S-lift']                            # what rests on the withdrawn premise, counted here from dag.json
     while todo:
         x = todo.pop()
@@ -1328,6 +1338,20 @@ def page_checks(dag):
     ok('claims: the panel shows the exact quote of each record', bool(q) and all(src[i] == t for i, t in q if i), ', '.join(i for i, _ in q if i))
     bad = [h for h in P['claims']['hover'] if h['want'] != h['got']]
     ok('claims: pointing at a mark finds that mark (GPU picking in 3D, and the plate)', not bad, bad or '%d of %d' % (len(P['claims']['hover']), len(P['claims']['hover'])))
+    # the gaps in the record: one break line for each claim that is no premise and under which dag.json draws nothing that it rests on
+    under = lambda i: [e['source'] for e in dag['edges'] if e['kind'] == 'rests' and e['target'] == i]
+    gaps = {n['id'] for n in dag['nodes'] if n['status'] != 'supplied' and not under(n['id'])}
+    same('claims: a break line under each claim without support, on the plate and in 3D', [c['breaks2d'], c['breaks3d']], [len(gaps), len(gaps)])
+    ok('claims: the answer to \u201cwhat falls\u201d says what it does not cover', 'This does not cover the %d claims with a break line' % len(gaps) in o['warn'] and all(B[i]['short'] in o['warn'] for i in gaps if re.search(r'\blifts?\b', B[i]['terms'])), o['warn'][-160:])
+    deep = lambda i: [x for s in under(i) for x in [s] + deep(s)]
+    same('claims, close-up: each claim stands on exactly what dag.json says, step by step, with its break lines', [[i, sorted(t), sorted(g)] for i, t, g, _ in o['near']['each']], [[n['id'], sorted(deep(n['id'])), sorted(x for x in [n['id']] + deep(n['id']) if x in gaps)] for n in dag['nodes'] if n['id'] != 'Q'])
+    say_ = []
+    for ob in ('O1', 'O2', 'O3', 'O4'):
+        L = [i for i in under('Q') if B[i]['obligation'] == ob]
+        k = sum(B[i]['recheck'] != 'none' for i in L)
+        say_.append([ob, '%d countermodels, %s.' % (len(L), 'rechecked here' if k == len(L) else '%d of %d rechecked here' % (k, len(L)) if k else 'reported, none rechecked here'), sorted(x for i in L for x in [i] + deep(i))])
+    same('claims, close-up: the verdict in four columns, with no more checking than its countermodels have', [[x[0], x[1], sorted(x[2])] for x in o['near']['cols']], say_)
+    ok('claims, close-up: the panel stays closed for the verdict, and no word is under 12 pixels', not o['near']['panel'] and o['near']['least'] >= 12, [o['near']['panel'], o['near']['least']])
     for k in P['claims']['keys']:
         want = {'Enter on a claim opens its panel': 'Shares even out', 'Escape closes it': 'false', 'Slash opens search and typing finds a claim': 'stopped world', 'Enter in search opens the claim': 'stopped world'}[k['name']]
         ok('claims, keyboard: ' + k['name'], want in str(k['got']), str(k['got'])[:90])
@@ -1384,6 +1408,8 @@ def results_checks():
             got = dict(zip(rs.TESTS, ex.map(run_test, rs.TESTS)))
         bad = [k for k, t in got.items() if t != X['tested'].get(k.replace('_', '-'))]
         ok('all tests pass again, and they cover what the page says', not bad, bad or '%d tests' % len(got))
+        bad = rs.other_numbers()
+        ok('the tests of RESULTS.md pass with two other sets of random numbers too', not bad, bad or '%d runs' % (2 * len(rs.TESTS)))
     cited = {k for g in re.findall(r'\[((?:[A-Z]{2,4}\d{2})(?:, [A-Z]{2,4}\d{2})*)\]', md) for k in g.split(', ')}
     same('works cited in the text and works in the list', sorted(cited), sorted(R))
     ok('each work has an author, a title, a year and a place, and was looked up', all(r.get('author') and r.get('title') and r.get('year') and r.get('openalex') and (r.get('journal') or r.get('booktitle') or r.get('publisher') or r.get('howpublished')) for r in R.values()), '%d works, %d with a DOI' % (len(R), sum('doi' in r for r in R.values())))
@@ -1445,7 +1471,7 @@ def gaussian_checks():
         bad = [k for k, t in gs.run_all().items() if t != X['tested'].get(k.replace('_', '-'))]
         ok('all tests pass again, and they cover what the page says', not bad, bad or '%d tests' % len(gs.TESTS))
         bad = gs.other_numbers()
-        ok('all tests pass with two other sets of random numbers too', not bad, bad or '%d runs' % (2 * len(gs.TESTS)))
+        ok('the tests of GAUSSIAN.md pass with two other sets of random numbers too', not bad, bad or '%d runs' % (2 * len(gs.TESTS)))
     left, right = gs.six()
     high, m = gs.charts()[1], int(re.search(r'then has (\d+) monomials', md)[1])
     ok('Theorem 5: both sides of the identity are the same polynomial, and the expansion for the upper bound has as many terms as the text says, all positive', left == right and m == len(high) and min(high.values()) > 0 and X['chart'] == sorted([*k, v] for k, v in high.items()), '%d and %d terms' % (len(left), m))
@@ -1735,8 +1761,8 @@ def papers_checks():
     soft += [c['claim'][:50] for c in X['claims'] if (c['holds'] == 'numbers') != bool(re.search(r'not a proof|numerical support only', text(c)))]
     soft += [c['claim'][:50] for c in X['claims'] if (c['holds'] == 'false') != bool(re.search(r'is false for|witness fails', text(c)))]
     ok('no claim looks newer or more certain than its source says', not soft, soft or '%d claims' % len(X['claims']))
-    left = [c for c in X['claims'] if c['holds'] == 'open']
-    ok('one claim is open in the deep pass, the sharp number, and the page names the proof of this atlas; and the collection had three of the new ones', [c['ours'] for c in left] == ['proposition-4'] and left[0]['by'].endswith('This atlas adds a proof for all') and 'Open. The sharp constant' in left[0]['quotes'][0][2] and sum(bool(c.get('inside')) for c in X['claims']) == 3)
+    left = [c for c in X['claims'] if c['holds'] in ('open', 'here')]
+    ok('one claim is still listed as open by the deep pass, the sharp number; its role here is a proof of this atlas that the deep pass has not rechecked; and the collection had three of the new ones', [c['ours'] for c in left] == ['proposition-4'] and left[0]['by'].startswith('This atlas, 2 January, for all.') and 'still lists it as open' in left[0]['by'] and 'Open. The sharp constant' in left[0]['quotes'][0][2] and sum(bool(c.get('inside')) for c in X['claims']) == 3)
     ours = [c for c in X['claims'] if 'X6' in c['log']]
     X6 = [json.loads(l) for l in read(os.path.join(pp.CAND, 'audit-X6', 'X6.jsonl')).splitlines() if l.strip()]
     ok('three claims of this atlas stand as proved because the audit X6 confirmed them: it has no finding above low on them, and the general one was open until version 121', len(ours) == 3 and all(c['holds'] == 'proved' for c in ours) and [c.get('was') for c in ours] == [['open', '121'], None, None] and {f['severity'] for f in X6} == {'confirmed', 'low'}, dict(Counter(f['severity'] for f in X6)))
@@ -1761,6 +1787,14 @@ def islands_page(p):
     want['ground'] = q['n'] - N
     same('islands: columns by colour', {k: v for k, v in sorted(q['tones'].items())}, dict(sorted(want.items())))
     ok('islands: the pieces of land that are drawn are the groups that the panel counts, and the sheet stands at the level', all(a == b and same_ and sheet for _, a, b, same_, sheet in q['levels']), [v[:2] for v in q['levels']])
+    back = {}
+    for n in read_js('claims.js')['nodes']:
+        for i in n['cites']:
+            back.setdefault(i, []).append(n['id'])
+    known = {r['id'] for r in read_js('records.js')}
+    same('islands: the claims that each quote backs', {i: sorted(x[0] for x in l) for i, l in X['claims'].items()}, {i: sorted(l) for i, l in back.items() if i in known})
+    ok('islands: a quote shows the claims that it backs, and says that its colour is the label of an AI reader', len(q['backs']) >= 15 and all(sorted(l) == sorted(back[i]) and t for i, l, t in q['backs']), '%d quotes opened' % len(q['backs']))
+    ok('islands: a quote that names a hypothesis in its own words says so beside its label', '\u201chypothesis\u201d' in q['put'], q['put'])
     ok('islands: no name covers another', q['names'] > 5 and q['covered'] == 0, '%d names' % q['names'])
     R = read_js('records.js')
     same('islands: columns in colour for each question', sorted(q['questions']), ['O%d:%d' % (k, sum('O%d' % k in (r['obligations'] or []) for r in R)) for k in (1, 2, 3, 4)])
@@ -1861,9 +1895,9 @@ def tour_check(G):
     same('reading path: the steps of tools/tour.json are on the pages', [(s['page'], s['at'], s['title'], s['text']) for s in steps], [(s['page'], s['at'], s['title'], s['text']) for s in read_js('meta.js')['tour']])
     href = lambda k: '%s?tour=%d%s' % (steps[k]['page'], k + 1, '#' + steps[k]['at'] if steps[k]['at'] else '')
     C, n = read_js('corrections.js'), lambda v: format(v, ',')
-    num = dict(claims=n(len(read_js('claims.js')['nodes'])), trials=n(len(read_js('join.js')['cases'])), results=n(len(read_js('ledger.js')['results'])), alone=n(sum(not r['needs'] for r in read_js('ledger.js')['results'])), lanes=n(len(read_js('lanes.js')['lanes'])), audits=n(len(C['audits'])), findings=n(len(C['findings'])))
+    num = dict(claims=n(len(read_js('claims.js')['nodes'])), trials=n(len(read_js('join.js')['cases'])), inside=n(sum(len(x['cases']) for x in read_js('join.js')['sets'] if len(x['of']) == 1)), across=n(sum(len(x['cases']) for x in read_js('join.js')['sets'] if len(x['of']) > 1)), results=n(len(read_js('ledger.js')['results'])), alone=n(sum(not r['needs'] for r in read_js('ledger.js')['results'])), lanes=n(len(read_js('lanes.js')['lanes'])), audits=n(len(C['audits'])), findings=n(len(C['findings'])))
     for i, (s, g) in enumerate(zip(steps, G)):
-        want = s['title'] + '. ' + re.sub(r'\{(\w+)\}', lambda m: num[m[1]], s['text'])
+        want = s['title'] + (' ' if s['title'][-1] in '?!' else '. ') + re.sub(r'\{(\w+)\}', lambda m: num[m[1]], s['text'])
         ok('reading path, step %d: %s' % (i + 1, s['title']), not g['log'] and s['want'] in g['shows'] and g['text'] == want and g['next'] == (href(i + 1) if i + 1 < len(steps) else 'index.html') and g['wide'] <= 0 and all(h >= 320 for h in g['stage']), {k: g[k] for k in ('shows', 'next', 'wide', 'high', 'stage', 'log')} if s['want'] in g['shows'] and g['text'] == want else g)
     ok('reading path: no step is longer than 330 letters', all(len(s['text']) <= 330 for s in steps), max(len(s['text']) for s in steps))
 
@@ -1874,13 +1908,69 @@ def home_page(p):
     ok('home: says at the top that agents wrote it, that no human expert has reviewed it, and that it makes no claim about physics', 'Agent-written research notes. No human expert has reviewed them. They make no claim about physics.' in t)
     ok('home: quotes F1, F2 and the verdict', all(q['text'].replace('`', '') in t for q in read_js('meta.js')['primitives']) and 'under the existing primitives, none of the four is forced.' in t)
     same('home: the same number of claims in all three places', c['claims'], [str(len(cl['nodes']))] * 3)
-    say_ = dict(none='Written proofs, reported. Not rechecked.', part='Rechecked by the deep pass, an AI agent, in part:', full='Rechecked by the deep pass, an AI agent:')
-    ok('home: each badge in words', all(b.startswith(say_[cl['evidence'][o]['state']]) for o, b in zip(('O1', 'O2', 'O3', 'O4'), c['badges'])) and len(c['badges']) == 4, '; '.join(c['badges']))
+    up, B = {e['source'] for e in cl['edges'] if e['target'] == 'Q' and e['kind'] == 'rests'}, {n['id']: n for n in cl['nodes']}
+    want = []
+    for o in ('O1', 'O2', 'O3', 'O4'):
+        L = [B[i] for i in up if B[i]['obligation'] == o]
+        k = sum(n['recheck'] != 'none' for n in L)
+        want.append('%d countermodels. ' % len(L) + ('%d of them rechecked by the deep pass, an AI agent: ' % k if k else 'Written proofs, reported. None rechecked.'))
+    ok('home: each badge in words, with no more checking than the countermodels that carry the answer have', len(c['badges']) == 4 and all(b.startswith(w) for b, w in zip(c['badges'], want)), '; '.join(c['badges']))
+    V_ = {v: re.search(r"\{ id: '%s', .*?count: ['`](.*?)['`]" % v, read(os.path.join(ATLAS, 'assets', 'atlas.js'))).group(1) for v in ('papers', 'worlds', 'join', 'ledger')}
+    P_, number = read_js('papers.js'), dict(Forty=40, Eighteen=18, five=5)
+    ok('home: the numbers under the cards are those of the pages', V_['papers'] == '%d claims with their sources, five exact exhibits' % len(P_['claims']) and len(re.findall(r'<button data-id="(?!all)', read(os.path.join(ATLAS, 'papers.html')))) in (0, 5) and number[V_['join'].split()[0]] == len(read_js('join.js')['cases']) and number[V_['ledger'].split()[0]] == len(read_js('ledger.js')['results']) and 'All %d worlds' % len(read_js('worlds.js')['worlds']) in V_['worlds'], V_)
     same('home: every view has its marks in the key', sorted(c['contracts']), sorted(read_js('encodings.js')['views']))
+    R_ = read_js('problems.js')
+    flat = lambda t: re.sub(r'\s+', ' ', t)
+    ok('home: every open problem with its question, what is known, and its links', [q[0] for q in c['problems']] == [p['id'] for p in R_] and all(flat(p['ask']) in flat(q[1]) and flat(p['known']) in flat(q[1]) and p['settle'][1:] in flat(q[1]) and q[2] == [l[0] for l in (p['link'], p.get('more')) if l] and q[3] == ('%s/%s' % (p['range']['low'], p['range']['high']) if 'range' in p else '') for p, q in zip(R_, c['problems'])), len(R_))
     S = [b for s in X['doc'] for b in s['blocks'] if 'kind' in b]
     Y = read_js('gaussian.js')
     numbers = lambda X: (lambda B: [len(B), sum(b['kind'] != 'Definition' for b in B), len(X['lean']), len(X['tested']), len(X['refs']), 0])([b for s in X['doc'] for b in s['blocks'] if 'kind' in b])
     same('home: the numbers of the cards for the two papers', c['paper'], numbers(X) + numbers(Y))
+
+
+def tone_checks():
+    """in dark mode the tones turn round: what is black on paper is white on a dark ground. So a word for a tone must turn too, or it names the wrong marks"""
+    say()
+    say('4d6. Words for tones')
+    E = read_js('encodings.js')
+    fixed = ('algebra', 'twins', 'worlds')                                       # these pages keep the same lamps and tones in both modes
+    bare = re.compile(r'(?<![{\w-])(black|dark|darker|darkest|pale|paler|palest)(?![}\w-])', re.I)
+    ok('key: a word for a tone that turns round in dark mode stands in braces, so that each mode shows its own word', not (b := ['%s: %s' % (v, r['look']) for v, rows in E['views'].items() if v not in fixed for r in rows if bare.search(r['look'] + ' ' + r['fact'] + ' ' + r['map'])]), b or '%d rows' % sum(len(r) for v, r in E['views'].items() if v not in fixed))
+    left = []
+    for f in ('corrections', 'papers', 'islands', 'lanes', 'shares', 'ledger', 'join', 'claims', 'results', 'home'):
+        t = re.sub(r'/\*.*?\*/|(?m:^\s*//.*$)', '', read(os.path.join(ATLAS, 'assets', f + '.js')), flags=re.S)
+        left += ['%s: %s' % (f, m.group(0)) for m in re.finditer(r"[A-Za-z]+[,.:]? (?:black|dark|pale|Black|Dark|Pale)[ :]+[a-z]+[^'`]{0,20}|(?<=[ '`>])(?:Black|Dark|Pale)[ :][a-z]+ ?[a-z]*", t) if 'pale rim of the strands' not in m.group(0)]
+    ok('pages: the same for every sentence in the scripts of the pages whose tones turn', not left, left[:6] or '10 scripts')
+    L = {t: {r: palette_contrast(E['hex'][t][r], E['hex'][t]['surface']) for r in E['colour']['roles']} for t in ('light', 'dark')}
+    at = {r: sum(x['at']) for r, x in E['colour']['roles'].items()}
+    ok('colours: in light mode and in dark mode a mark that stands out more has more shown', all(L[t][a] > L[t][b] for t in L for a in at for b in at if at[a] > at[b]), {t: {r: round(v, 1) for r, v in x.items()} for t, x in L.items()})
+
+
+def palette_contrast(a, b):
+    import palette
+    return palette.contrast(a, b)
+
+
+def problems_checks():
+    """the open problems: every sentence that calls something open, the counted trials, the bounds, and where the links lead"""
+    say()
+    say('4d5. The open problems on the home page')
+    X, J, g = read_js('problems.js'), read_js('join.js')['cases'], read(os.path.join(ATLAS, 'GAUSSIAN.md'))
+    lines = {f: read(os.path.join(ATLAS if f.endswith(('RESULTS.md', 'GAUSSIAN.md')) else REPO, f.replace('visual-atlas/', ''))).splitlines() for f in {q['at'].rsplit(':', 1)[0] for p in X for q in p['quotes']}}
+    same('open problems: sentences that do not stand where the page says', [q['words'][:80] for p in X for q in p['quotes'] if q['words'] not in lines[q['at'].rsplit(':', 1)[0]][int(q['at'].rsplit(':', 1)[1]) - 1]], [])
+    k = next(p for p in X if p['id'] == 'join')['known']
+    ok('open problems: the numbers of the trials', 'There are %d trials on record. In %d the supplies fit, in %d they do not' % (len(J), sum(c['out'] == 'fits' for c in J), sum(c['out'] in ('clash', 'record') for c in J)) in k and not any(len(c['sets']) == 4 for c in J), k[:90])
+    r = {p['id']: p['range'] for p in X if 'range' in p}
+    f = lambda a: .5 * math.log1p(a * a * (1 - a) ** 2 * (3 + 2 * a + a * a) / (1 + 4 * a ** 3 + 3 * a ** 4)) / (6 * a * a * (1 - a) ** 2)
+    climbs = sum(int(re.search(w, g).group(1).replace(',', '')) for w in (r'made ([\d,]+) climbs', r'ninth one made ([\d,]+) more', r'the tenth one ([\d,]+), with'))
+    ok('open problems: the bounds are those of the note', r['upper']['high'] == .2701 and 0 < max(f(i / 1e4) for i in range(1000, 3000)) - r['upper']['low'] < 1e-7 and '(d) $GM_2\\le0.2701' in g and abs(r['near']['low'] - 2 ** 1.25) < 1e-4 and r['near']['high'] == 22 and '\\le22\\,GM_2^{1/4}' in g and '$3.30\\,GM_2^{1/4}$' in g and r['near']['mark'] == 3.3, r)
+    ok('open problems: the number of climbs', round(climbs, -3) == 28000 and 'about 28,000 climbs' in next(p for p in X if p['id'] == 'upper')['known'], climbs)
+    import results as rs
+    ids = {'results.html': {b['id'] for b in rs.items(rs.parse(read(os.path.join(ATLAS, 'RESULTS.md'))))}, 'gaussian.html': {b['id'] for b in rs.items(rs.parse(g))}, 'claims.html': {'n=' + n['id'] for n in read_js('claims.js')['nodes']}, 'shares.html': {'lot'}}
+    to = [l[0] for p in X for l in (p['link'], p.get('more')) if l]
+    ok('open problems: every link leads to a page and a place that exist', all(os.path.exists(os.path.join(ATLAS, u.split('#')[0])) and ('#' not in u or u.split('#')[1] in ids[u.split('#')[0]]) for u in to), '%d links' % len(to))
+    still = {n['id'] for n in read_js('claims.js')['nodes'] if n['status'] == 'open'}
+    same('open problems: every claim of the audit that is open is among them', still, {'Q-join', 'D-exp', 'L-nooccur'})
 
 
 def stills_check():
@@ -1904,6 +1994,7 @@ def shares_page(p):
     want = {k: dict(runs=len(v), points=sum(len(r['path']) for r in v)) for k, v in [('rounds', X['rounds'] + [X['swing']]), ('single', X['single']), ('rule', X['rule'] + [X['otherwise']]), ('lot', X['lot'])] + [('levels/' + s, v) for s, v in X['levels'].items()]}
     same('shares: runs and states in 3D', {k: dict(runs=v['runs'], points=v['points']) for k, v in q['cases'].items()}, want)
     same('shares: the role of each order on the page', {k: v['role'] for k, v in q['cases'].items()}, {k: {'rounds': 'derived', 'single': 'countermodel', 'rule': 'price', 'lot': 'simulated'}.get(k, 'countermodel') for k in want})
+    ok('shares: a line between two complete rounds has no role, for nothing is fixed there; and on a walk a ball with the role of the result for complete rounds stands where each round ends', q['joins'] == [5] and all(a == b == len(X['levels'][s]) and near_ and t == '1' for s, a, b, near_, t in q['ends']) and len(q['ends']) == 4, [q['joins'], q['ends']])
     ok('shares: the levels of the bands are the levels of the 1,000 runs', q['bands'] < 1e-9, 'largest difference %.0e' % q['bands'])
     same('shares: balls of the cloud, and how many sit at the counted shares', q['cloud'], [1000, 1000])
     ok('shares, same shape: the place of a mix is the mix of the places', q['linear'] < 1e-9, 'largest difference %.0e' % q['linear'])
@@ -1927,7 +2018,7 @@ def shares_page(p):
     c = p['counts']['stats']
     ok('shares: drawing budget', c['calls'] <= 90 and c['triangles'] <= 1000000, '%d draw calls, %d triangles' % (c['calls'], c['triangles']))
     for k in p['keys']:
-        ok('shares, keyboard: ' + k['name'], {'Enter on a tab opens the order': 'In rounds', 'F shows the front': 'Front', 'A number key opens an order': 'At completed levels', 'An arrow key moves the slider': 'level 10'}[k['name']] in str(k['got']), k['got'])
+        ok('shares, keyboard: ' + k['name'], {'Enter on a tab opens the order': 'After complete rounds', 'F shows the front': 'Front', 'A number key opens an order': 'Inside a round', 'An arrow key moves the slider': 'round 10'}[k['name']] in str(k['got']), k['got'])
 
 
 def twins_page(p):
@@ -1956,7 +2047,7 @@ def join_page(p):
     same('join: a column lists its trials, and an empty one says so', q['sets'], [[len(s['cases']), not s['cases'], str(f"{s['named']:,}")] for s in X['sets']])
     pair = [s for s in X['sets'] if len(s['of']) == 2]
     say_ = '%d trials stay inside one obligation, and %d join two. %d of these put the sign beside the source, and only %d have the measure in them.' % (sum(len(s['cases']) for s in X['sets'][:4]), sum(len(s['cases']) for s in pair), len(next(s for s in pair if s['of'] == ['O2', 'O3'])['cases']), sum(len(s['cases']) for s in pair if 'O4' in s['of']))
-    ok('join: the sentences beside the grid and under the title have the right numbers', say_ in q['said'] and 'These are the %d trials on record. In %d the supplies fit, in %d they do not as they stand, and one is open' % (len(X['cases']), n['fits'], n['clash'] + n['record']) in q['sub'] and n['ask'] == 1, say_)
+    ok('join: the sentences beside the grid and under the title have the right numbers', say_ in q['said'] and 'Here are the %d trials of the lanes: %d stay inside one obligation, and %d join two or three. Of these %d, %d fit and %d do not as they stand. None joins all four.' % ((len(X['cases']),) + (lambda one, more: (len(one), len(more), len(more), sum(X['cases'][i]['out'] == 'fits' for i in more), sum(X['cases'][i]['out'] in ('clash', 'record') for i in more)))([i for s in X['sets'] if len(s['of']) == 1 for i in s['cases']], [i for s in X['sets'] if len(s['of']) > 1 for i in s['cases']])) in q['sub'] and n['ask'] == 1, q['sub'])
     same('join: rows of the table', q['rows'], len(X['cases']) + len(X['likes']) + len(X['facts']))
     for k, w in zip(p['keys'], ('No trial on record', X['cases'][0]['name'], 'false', X['outs']['record']['name'])):
         ok('join, keyboard: ' + k['name'], w in str(k['got']), k['got'])
@@ -1982,6 +2073,8 @@ def worlds_page(p):
     same('worlds: the worlds that a question lights up', q['asks'], {a['id']: a['worlds'] for a in X['asks']})
     even = sum(w[7] in ('all/equal', 'tie/equal') for w in W)
     same('worlds: under the other laws the two questions on the long run change, or are not there', q['others'], {'again': [5, 66, even, sum(w[7].endswith('swing') for w in W), 17], 'meanings': [5, 66, 17], 'first': [5, 66, 17]})
+    L = q['long']
+    ok('worlds: the long run is said for complete rounds only. Whoever picks an act reads that the order can lead the shares anywhere', 'After complete rounds the shares tend to equal. Inside a round they can go anywhere.' in L[0][0] and not L[0][1] and all(x[1] and 'You chose acts one by one' in x[0] and x[2] == 'results.html#theorem-4' and 'tend to equal' not in x[0] and 'for ever' not in x[0] for x in L[1:]), [x[1] for x in L])
     same('worlds: a law that ends says so, and its buttons rest', q['ended'], [True, True, 'The law owes nothing any more, so here it ends.'])
     ok('worlds: nothing moves before someone acts', q['still'] == [True, 'Nothing has happened. '], q['still'])
     loose = sum(not w[4].startswith('all') for w in W)
@@ -2140,7 +2233,7 @@ def main():
     if os.environ.get('ATLAS_READS'):
         sys.addaudithook(watch)
     dag = part(data_checks)
-    for f in (headline_checks, encoding_checks, algebra_checks, twins_checks, shares_checks, join_checks, ledger_checks, worlds_checks, places_checks, lanes_checks, results_checks, gaussian_checks, figure3_check, figure4_check, papers_checks, islands_checks,
+    for f in (headline_checks, encoding_checks, algebra_checks, twins_checks, shares_checks, join_checks, ledger_checks, worlds_checks, problems_checks, tone_checks, places_checks, lanes_checks, results_checks, gaussian_checks, figure3_check, figure4_check, papers_checks, islands_checks,
               corrections_checks, pictures_check, print_check, words_check):
         part(f)
     if '--quick' not in sys.argv:

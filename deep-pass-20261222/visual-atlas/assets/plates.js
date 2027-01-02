@@ -6,6 +6,8 @@
   A.setTheme('light', true);
   const HEX = D.encodings.hex.light;
   const col = (c) => HEX[c] || '#000', plain = (s) => s.replace(/var\(--([\w-]+)\)/g, (m, c) => HEX[c] || '#000');
+  /* the rows of the key for a sheet: a mark that is only on the page has the field 'paper' empty, and one that says something else on paper has it there */
+  const onPaper = (v) => D.encodings.views[v].filter((r) => r.paper !== '').map((r) => ({ look: A.toned(r.look, false), fact: A.toned(r.paper || r.fact, false), map: A.toned(r.map, false) }));
   const T = (x, y, s, size, o) => { o = o || {}; return `<text x="${f(x)}" y="${f(y)}" font-size="${size}"${o.w ? ` font-weight="${o.w}"` : ''}${o.a ? ` text-anchor="${o.a}"` : ''}${o.m ? ` font-family="'Mono Atlas', ui-monospace, monospace"` : ''} fill="${col(o.c || 'ink')}">${esc(s)}</text>`; };
   const block = (bx, by, o) => {
     const S = [], bh = 216, M = D.meta, rows = [['Drawing', o.title], ['Source', o.source], ['Checksum', o.sum], ['Counts', o.counts], ['Built from', `deep pass v${M.deep_pass_version}, commit ${M.deep_pass_commit.slice(0, 12)}`], ['Made by', 'tools/build.py, agent-written']];
@@ -72,7 +74,7 @@
       body('Stands on: ' + n.conditions.map((c) => c[1]).join(' '), x + 21, e + 11, cw - 52, 6, 10.4);
     }
     /* the key: only the marks that stand on this sheet. live: marks that only the page has, because they belong to a choice */
-    const live = /other copy|Whole line|Cone above|Pane|Black frame|Thick track|beside a step/, only1 = /meeting|Half white|Hexagon|Hairline|Bar with a bead/, only2 = /[Bb]lock|real lap|operators|resident|cube of contacts/, R = D.encodings.views.algebra.filter((r) => !live.test(r.look) && !(two ? only1 : only2).test(r.look)), cols = two ? 4 : 2, kw = two ? (2 * cw) / 4 : cw / 2 + 4, kx = two ? pad : pad + 2 * cw, ky = two ? 1866 : rowY[1] - 6, per = Math.ceil(R.length / cols);
+    const live = /other copy|Whole line|Cone above|Pane|Black frame|Thick track|beside a step/, only1 = /meeting|Half white|Hexagon|Hairline|Bar with a bead/, only2 = /[Bb]lock|real lap|operators|resident|cube of contacts/, R = onPaper('algebra').filter((r) => !live.test(r.look) && !(two ? only1 : only2).test(r.look)), cols = two ? 4 : 2, kw = two ? (2 * cw) / 4 : cw / 2 + 4, kx = two ? pad : pad + 2 * cw, ky = two ? 1866 : rowY[1] - 6, per = Math.ceil(R.length / cols);
     S.push(T(kx, ky + 12, 'What each mark stands for', 13, { w: 640 }));
     for (let c = 0; c < cols; c++) { let yy = ky + 32; const x = kx + c * kw; for (const r of R.slice(c * per, (c + 1) * per)) { const q = A.wrap(r.look, "600 11.6px 'Inter Atlas'", kw - 18, 2); q.forEach((t, j) => S.push(T(x, yy + 14 * j, t, 11.6, { w: 600 }))); yy = body(r.fact, x, yy + 13.5 + 14 * (q.length - 1), kw - 18, 5, 10.4) + 8; } }
     const src = D.meta.sources.find((q) => q.file.endsWith('dag.json')), mm = 594;
@@ -91,7 +93,7 @@
     /* the trials of the join: the tetrahedron, the grid, and every trial by name with its record */
     join: () => {
       const X = D.join, W = 1760, pad = 44, S = [], cw = (W - 2 * pad) / 4, n = (o) => X.cases.filter((c) => c.out === o).length, body = (t, x, y, w, k, size, c) => { const l = A.wrap(t, `400 ${size}px 'Inter Atlas'`, w, k); l.forEach((q, i) => S.push(T(x, y + i * (size + 2.6), q, size, { c: c || 'ink-2' }))); return y + l.length * (size + 2.6); };
-      const sub = `None of the four obligations is forced, so each must be supplied. Does one contract supply all four? That is open. Here are the ${X.cases.length} trials on record, each in one supplied model. In ${n('fits')} the supplies fit, in ${n('clash') + n('record')} they do not as they stand, and one is open. No trial joins all four, and none joins three with the measure among them.`;
+      const sub = `None of the four obligations is forced, so each must be supplied. Do the least supplies join into one contract? That is open. Here are the ${X.cases.length} trials on record, each in one supplied model: ${X.sets.filter((s) => s.of.length === 1).reduce((a, s) => a + s.cases.length, 0)} stay inside one obligation, and the others join two or three. In ${n('fits')} the supplies fit, in ${n('clash') + n('record')} they do not as they stand, and one is open. No trial joins all four. In one abstract class of models two additions settle all four (Results, Proposition 13).`;
       S.push(T(pad, 46, X.title, 30, { w: 660 }), ...A.wrap(sub, "400 15px 'Inter Atlas'", W - 2 * pad, 2).map((t, i) => T(pad, 70 + i * 19, t, 15, { c: 'ink-2' })));
       const v = { yaw: 0.3, pitch: 0.3, scale: 2.7 }, cx = pad + 262, cy = 322, at = { O1: [-4, 31, 'middle'], O2: [22, 32, 'middle'], O3: [0, 33, 'middle'], O4: [-18, 6, 'end'] };
       S.push(`<g transform="translate(${cx} ${cy})">${A.joinDrawing(v, col)}</g>`);
@@ -122,7 +124,7 @@
       S.push(T(pad + 2 * cw, a3 + 14, 'What the picture does not say', 13, { w: 640 }));
       const a4 = X.limits.reduce((q, t) => body(t, pad + 2 * cw, q, cw - 30, 4, 10.2) + 3, a3 + 30);
       S.push(T(pad + 3 * cw, low, 'What each mark stands for', 13, { w: 640 }));
-      const a5 = D.encodings.views.join.filter((r) => !/^(Light|Pale)/.test(r.look)).reduce((q, r) => { const l = A.wrap(r.look, "600 10.4px 'Inter Atlas'", 148, 3); l.forEach((t, i) => S.push(T(pad + 3 * cw, q + i * 12.6, t, 10.4, { w: 600 }))); return Math.max(q + l.length * 12.6, body(r.fact, pad + 3 * cw + 156, q, cw - 160, 5, 10.2)) + 3; }, low + 18);
+      const a5 = onPaper('join').filter((r) => !/^(Light|Pale)/.test(r.look)).reduce((q, r) => { const l = A.wrap(r.look, "600 10.4px 'Inter Atlas'", 148, 3); l.forEach((t, i) => S.push(T(pad + 3 * cw, q + i * 12.6, t, 10.4, { w: 600 }))); return Math.max(q + l.length * 12.6, body(r.fact, pad + 3 * cw + 156, q, cw - 160, 5, 10.2)) + 3; }, low + 18);
       const src = D.meta.sources.find((q) => q.file.endsWith('dag.json')), by = Math.max(a1, a2, a4, a5) + 14, H = by + 216 + 40;
       S.push(block(W - pad - 440, by, { title: X.title, source: 'the deep pass\u2019s own list, AUDIT.md and BACKFILL-20261231.md; tools/join_notes.json', sum: 'sha256 ' + src.sha256, counts: `${X.cases.length} trials from ${X.lanes.length} lanes, ${X.likes.length} by analogy, ${X.facts.length} in general` }));
       body(X.scope, pad, by + 20, 900, 4, 12);
@@ -163,7 +165,7 @@
       /* questions with their numbers, and the second count */
       S.push(T(rx, v + 4, 'How many worlds, if each pair acts once?', 13, { w: 640 })); v += 22;
       for (const a of X.asks) { S.push(T(rx + 26, v, String(a.worlds), 13, { a: 'end', w: 660 }), T(rx + 38, v, a.name, 11.4, { w: 600 })); v = body(a.say, rx + 38, v + 13.5, rw - 44, 3, 10) + 6; }
-      const end = Math.max(low, v) + 12, kw = (W - 2 * pad - 470) / 3, R = D.encodings.views.worlds.filter((r) => !/^(Light|Faded|Small ball|Stick|Number)/.test(r.look)), half = Math.ceil(R.length / 2); let kb = end;
+      const end = Math.max(low, v) + 12, kw = (W - 2 * pad - 470) / 3, R = onPaper('worlds').filter((r) => !/^(Light|Faded|Small ball|Stick|Number)/.test(r.look)), half = Math.ceil(R.length / 2); let kb = end;
       S.push(`<path d="M${pad} ${f(end - 20)}H${W - pad}" stroke="${col('line-2')}" stroke-width=".8"/>`, T(pad, end, 'What each mark stands for', 13, { w: 640 }));
       for (let c = 0; c < 2; c++) { let q = end + 20; for (const r of R.slice(c * half, (c + 1) * half)) { const x = pad + c * kw, l = A.wrap(r.look, "600 10.4px 'Inter Atlas'", 118, 3); l.forEach((t, i) => S.push(T(x, q + i * 12.6, t, 10.4, { w: 600 }))); q = Math.max(q + l.length * 12.6, body(r.fact, x + 126, q, kw - 150, 6, 10)) + 5; } kb = Math.max(kb, q); }
       S.push(T(pad + 2 * kw, end, 'In standard terms', 13, { w: 640 }));
@@ -204,7 +206,7 @@
       });
       const ky = low + 14;
       S.push(`<path d="M${pad} ${f(ky - 20)}H${W - pad}" stroke="${col('line-2')}" stroke-width=".8"/>`, T(pad, ky, 'What each mark stands for', 13, { w: 640 }));
-      const M = D.encodings.views.ledger.filter((r) => !/^(Light|Crossed|Faded)/.test(r.look)), kw = (W - 2 * pad - 470) / 3, per = Math.ceil(M.length / 3); let ke = ky;
+      const M = onPaper('ledger').filter((r) => !/^(Light|Crossed|Faded)/.test(r.look)), kw = (W - 2 * pad - 470) / 3, per = Math.ceil(M.length / 3); let ke = ky;
       for (let c = 0; c < 3; c++) { let yy = ky + 20; for (const r of M.slice(c * per, (c + 1) * per)) { const x = pad + c * kw, l = A.wrap(r.look, "600 10.6px 'Inter Atlas'", 132, 3); l.forEach((t, i) => S.push(T(x, yy + i * 12.6, t, 10.6, { w: 600 }))); yy = Math.max(yy + l.length * 12.6, body(r.fact, x + 140, yy, kw - 164, 5, 10.4)) + 5; } ke = Math.max(ke, yy); }
       S.push(T(pad, ke + 12, 'What the picture does not say', 13, { w: 640 })); let e1 = ke + 28; for (const t of X.limits) e1 = body(t, pad, e1, kw - 20, 3, 10.4) + 3;
       S.push(T(pad + kw, ke + 12, 'Named in the ledger and not drawn', 13, { w: 640 })); let e2 = ke + 28; for (const t of X.left) e2 = body(t.say, pad + kw, e2, kw - 20, 3, 10.4) + 3;
@@ -238,7 +240,7 @@
       }
       const ky = 92 + t.h + 26, H = Math.max(1408, Math.ceil(y + 216 + 30 + 12)); // the title block stands below the list
       S.push(T(pad, ky, 'What each mark stands for', 13, { w: 640 }));
-      const V = D.encodings.views.lanes.filter((r) => !/Skin|3D|Ring|Light and shadow/.test(r.look)), cw = (rx - pad - 30) / 4;
+      const V = onPaper('lanes').filter((r) => !/Skin|3D|Ring|Light and shadow/.test(r.look)), cw = (rx - pad - 30) / 4;
       let col_ = 0, yy = ky + 19;
       for (const r of V) { const need = 17 + 13 * Math.min(3, A.wrap(r.fact, "400 9.6px 'Inter Atlas'", cw - 18, 3).length); if (yy + need > H - 20) { col_++; yy = ky + 19; } S.push(T(pad + col_ * cw, yy, r.look, 10.6, { w: 600 })); yy = body(r.fact, pad + col_ * cw, yy + 12.5, cw - 18, 3, 9.6) + 7; }
       const src = D.meta.sources.find((q) => q.file.endsWith('PINNED-COMMITS.tsv'));
@@ -265,7 +267,7 @@
       });
       const by = my + M + 34, cw = 300, H = Math.max(by + 190 + 40, y + 216 + 50);
       [['groups', 'Groups of two or more, at each level'], ['quotes', 'Quotes that they hold']].forEach(([k, n], j) => { const d = A.isleCurve(cw, 150, col, t, k); S.push(T(pad + j * (cw + 30), by, n, 12, { w: 600 }), `<g transform="translate(${pad + j * (cw + 30)} ${by + 8})">${d.svg}</g>`); });
-      const V = D.encodings.views.islands.filter((r) => /^(Height|Pale ground|Colour|Place)/.test(r.look)), vx = pad + 2 * (cw + 30);
+      const V = onPaper('islands').filter((r) => /^(Height|Pale ground|Colour|Place)/.test(r.look)), vx = pad + 2 * (cw + 30);
       S.push(T(vx, by, 'What each mark stands for', 13, { w: 640 })); let yy = by + 19;
       for (const [look, fact] of [['Hexagon and its tone', 'One quote. Seven tones from 0.12 to 0.60: its likeness to the quote that it is most like'], ['Dot', 'The role that the reader gave, if it is exactly one, in the colours of the claim graph'], ['White ground', 'No quote. It keeps two groups apart'], ['Dark line', 'The edge of a group at the level ' + t], ['Place', V.find((r) => r.look.startsWith('Place')).fact]]) { S.push(T(vx, yy, look, 10.6, { w: 600 })); yy = body(fact, vx, yy + 12.5, pad + M - vx, 3, 9.6) + 6; }
       S.push(block(W - pad - 440, H - 216 - 30, { title: 'Which quotes are alike', source: 'the reader files of the deep pass, through tools/islands.py', sum: 'sha256 ' + X.sum, counts: `${A.fmt(I.N)} quotes, ${G.length} groups at the level ${t}` }));
@@ -299,19 +301,19 @@
     /* shares: five orders of the same acts as five tetrahedra, then the walks inside a level, and how far back a rule must look */
     shares: () => {
       const X = D.shares, N = X.notes, W = 1760, pad = 44, S = [], by = new Map(D.claims.nodes.map((n) => [n.id, n])), role = (c) => (N[c].claim ? by.get(N[c].claim).status : N[c].role), body = (t, x, y, w, n, size, c) => { const l = A.wrap(t, `400 ${size}px 'Inter Atlas'`, w, n); l.forEach((q, i) => S.push(T(x, y + i * (size + 3.2), q, size, { c: c || 'ink-2' }))); return y + l.length * (size + 3.2); };
-      const sub = 'Every act makes a new thing, so each meaning has a share of all things. Two questions are put to every thing: is it other to A, is it other to B? The four shares of the answers are one point in a tetrahedron, and each corner means that all things give that answer. Here acts are done in five orders. In the first four every pair acts in the end, so only the order differs. By lot most pairs never act. Every order is supplied, and nothing in the primitives picks one.';
+      const sub = 'Every act makes a new thing, so each meaning has a share of all things. Two questions are put to every thing: is it other to A, is it other to B? The four shares of the answers are one point in a tetrahedron, and each corner means that all things give that answer. Every order of acts is supplied, and nothing in the primitives picks one. The first and the third picture show the same rounds: at their ends, and inside them. By lot most pairs never act.';
       S.push(T(pad, 46, 'Shares: what the order of acts does to them', 30, { w: 660 }), ...A.wrap(sub, "400 15px 'Inter Atlas'", W - 2 * pad, 2).map((t, i) => T(pad, 70 + i * 19, t, 15, { c: 'ink-2' })));
       const cw = (W - 2 * pad) / 5, tw = cw - 26, y0 = 126, v = { spin: -0.42, pitch: 0.2, scale: 1.42 };
       let deep = 0;
       A.SHARE_CASES.forEach((c, i) => {
         const x = pad + i * cw, n = N[c], runs = A.shareRuns(c, 'all').filter((r) => !r.control);
-        S.push(A.glyph(role(c), 'none', x + 8, y0 + 9, 6.8, col), T(x + 24, y0 + 14, n.nav, 15, { w: 640 }), T(x + 24 + A.textWidth(n.nav, "640 15px 'Inter Atlas'") + 8, y0 + 14, n.short, 12.5, { c: 'ink-2' }), T(x + 24, y0 + 31, A.shareN(c), 10.6, { c: 'ink-2' }));
+        S.push(role(c) === 'simulated' ? `<circle cx="${f(x + 8)}" cy="${y0 + 9}" r="3.4" fill="${col('ink-3')}"/>` : A.glyph(role(c), 'none', x + 8, y0 + 9, 6.8, col), T(x + 24, y0 + 14, n.nav, 15, { w: 640 }), T(x + 24 + A.textWidth(n.nav, "640 15px 'Inter Atlas'") + 8, y0 + 14, n.short, 12.5, { c: 'ink-2' }), T(x + 24, y0 + 31, A.shareN(c), 10.6, { c: 'ink-2' }));
         S.push(`<g transform="translate(${f(x + tw / 2)} ${y0 + 190})">${A.simplexDrawing(runs, v, col, { id: c, width: c === 'levels' ? 0.9 : 1.3, cloud: c === 'lot' })}</g>`);
         let y = y0 + 290;
         S.push(A.glyph('supplied', 'none', x + 7, y - 3.5, 5.4, col));
         y = body(n.order, x + 20, y, tw - 20, 9, 10.6, 'ink') + 7;
         y = body(n.title + '.', x, y, tw, 4, 10.6, 'ink') + 3;
-        y = body(n.lead, x, y, tw, 10, 10.6) + 7;
+        y = body(n.print || n.lead, x, y, tw, 11, 10.6) + 7;
         y = body('On these terms: ' + n.conditions.join(' '), x, y, tw, 16, 9.4) + 3;
         y = body(n.cites.join(', ') + '.' + (n.result ? ` Exact statement and proof: ${n.result.replace('-', ' ').replace('t', 'T')}.` : ''), x, y, tw, 2, 9.4, 'ink');
         deep = Math.max(deep, y);
@@ -319,20 +321,20 @@
       /* second row */
       const y1 = deep + 26, rule = (y) => S.push(`<path d="M${pad} ${f(y)}H${W - pad}" stroke="${col('line-2')}" stroke-width=".8"/>`);
       rule(y1 - 18);
-      S.push(T(pad, y1 + 4, 'Level by level: each set of one piece that holds the equal point can come out', 13.5, { w: 640 }));
+      S.push(T(pad, y1 + 4, 'Inside rounds: each set of one piece that holds the equal point can come out', 13.5, { w: 640 }));
       ['knot', 'edges', 'point'].forEach((s, i) => { const x = pad + i * 196; S.push(T(x, y1 + 26, N.levels.sets[s].name, 11.4, { w: 600 }), `<g transform="translate(${x + 88} ${y1 + 156})">${A.simplexDrawing(A.shareRuns('levels', s), { ...v, scale: 1.02 }, col, { id: 'levels/' + s, width: 1.2, names: ['', '', '', ''] })}</g>`); body(N.levels.sets[s].text, x, y1 + 228, 176, 4, 9.6); });
       const sx = pad + 3 * 196 + 26, sw = W - pad - sx, half = (sw - 40) / 2;
       S.push(T(sx, y1 + 4, 'The shares on the walk through everything', 13.5, { w: 640 }), `<g transform="translate(${f(sx)} ${y1 + 18})">${A.shareCharts(A.shareRuns('levels', 'all'), { w: half, h: 262, col, cols: 2, size: 9.8, gap: 20 })}</g>`);
       S.push(T(sx + half + 40, y1 + 4, N.rule.look.title, 13.5, { w: 640 }), `<g transform="translate(${f(sx + half + 40)} ${y1 + 18})">${A.lookChart({ w: half, h: 232, col, cols: 3, size: 9.8 })}</g>`);
       body('Across: the number of things. Equal steps double the number of its digits. Up: the share of all things that give this answer. Dark line: the equal share.', sx, y1 + 292, half, 2, 9.6);
-      body('Across: the round. ' + N.rule.look.text + ' 34 of the 36 heights agree with the log of the framework lane (step 306); the page names the other two.', sx + half + 40, y1 + 264, half, 4, 9.6);
+      body('Across: the round. ' + N.rule.look.text + ' 34 of the 36 heights agree with the log of the framework lane (step 306). Two are larger here: 25.7% and 9.4%, where the log has 21.7% and 6.2%.', sx + half + 40, y1 + 264, half, 5, 9.3);
       /* key and block */
       const y2 = y1 + 330, H = y2 + 232, src = D.meta.sources.find((q) => q.file.endsWith('AUDIT.md'));
       rule(y2 - 14);
       S.push(T(pad, y2 + 8, 'What each mark stands for', 13, { w: 640 }));
       const kw = (W - 2 * pad - 470) / 4;
       let cc = 0, yy = y2 + 28;
-      for (const m of D.encodings.views.shares) { const need = 17 + 12.6 * Math.min(3, A.wrap(m.fact, "400 9.6px 'Inter Atlas'", kw - 18, 3).length); if (yy + need > H - 14) { cc++; yy = y2 + 28; } S.push(T(pad + cc * kw, yy, A.wrap(m.look, "600 10.4px 'Inter Atlas'", kw - 14, 1)[0], 10.4, { w: 600 })); yy = body(m.fact, pad + cc * kw, yy + 12.5, kw - 18, 3, 9.6) + 7; }
+      for (const m of onPaper('shares')) { const need = 17 + 12.6 * Math.min(3, A.wrap(m.fact, "400 9.6px 'Inter Atlas'", kw - 18, 3).length); if (yy + need > H - 14) { cc++; yy = y2 + 28; } S.push(T(pad + cc * kw, yy, A.wrap(m.look, "600 10.4px 'Inter Atlas'", kw - 14, 1)[0], 10.4, { w: 600 })); yy = body(m.fact, pad + cc * kw, yy + 12.5, kw - 18, 3, 9.6) + 7; }
       S.push(block(W - pad - 440, H - 216 - 12, { title: 'Shares', source: 'tools/shares.py, exact integer arithmetic; ' + src.file, sum: 'sha256 ' + src.sha256, counts: `5 orders, ${X.rounds.length + 1 + X.single.length + 4 + X.rule.length + X.lot.length} runs` }));
       const mm = 594;
       return { svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${f(H)}" width="${mm}mm" height="${f((mm * H) / W)}mm" font-family="'Inter Atlas', Inter, system-ui, 'Segoe UI', sans-serif"><title>Shares</title><desc>${esc(sub)}</desc><rect width="${W}" height="${f(H)}" fill="${col('surface')}"/>${plain(S.join(''))}</svg>`, mm: [mm, f((mm * H) / W)] };
@@ -365,7 +367,7 @@
           S.push(`<g data-claim="${q}" data-holds="${k.holds}" data-known="${k.known}">${A.glyph(v.role, v.recheck, x + 8, yy[c] - 4, 6.6, col)}${l.map((t, i) => T(x + 26, yy[c] + 14 * i, t, 11.2)).join('')}${o.map((t, i) => T(x + 420, yy[c] + 14 * i, t, 11.2)).join('')}${was.map((t, i) => T(x + 420, yy[c] + 14 * o.length + 12 * i, t, 9.8, { c: 'ink-2' })).join('')}${A.knownMark(k.known, x + 594, yy[c] - 4, col)}${T(x + 644, yy[c], X.known[k.known].name, 11.2)}${m.map((t, i) => T(x + 590, yy[c] + 14 + 12 * i, t, 9.8, { c: 'ink-2' })).join('')}</g>`);
           yy[c] += Math.max(14 * l.length, 14 * o.length + 12 * was.length, 14 + 12 * m.length) + 8; }
         yy[c] += 10; }
-      const y4 = Math.max(...yy) + 8, V = D.encodings.views.papers.filter((r) => !/Grey solid|Dark edges|Small ring|Grey ball|Three grey rings|Small pale|Light and shadow|Place of a point|the box|the ellipsoid|over the number|that tetrahedron|chart of the two lines/.test(r.look)), kw = (W - 2 * pad - 470) / 3, H = y4 + 262;
+      const y4 = Math.max(...yy) + 8, V = onPaper('papers').filter((r) => !/Grey solid|Dark edges|Small ring|Grey ball|Three grey rings|Small pale|Light and shadow|Place of a point|the box|the ellipsoid|over the number|that tetrahedron|chart of the two lines/.test(r.look)), kw = (W - 2 * pad - 470) / 3, H = y4 + 262;
       S.push(`<path d="M${pad} ${y4 - 20}H${W - pad}" stroke="${col('line-2')}" stroke-width=".8"/>`, T(pad, y4 + 4, 'What each mark stands for', 13, { w: 640 }));
       let cc = 0, ky = y4 + 24;
       for (const m of V) { const n = A.wrap(m.fact, "400 9.8px 'Inter Atlas'", kw - 20).length; if (ky + 17 + 13 * n > H - 14) { cc++; ky = y4 + 24; } S.push(T(pad + cc * kw, ky, m.look, 10.6, { w: 600 })); ky = body(m.fact, pad + cc * kw, ky + 13, kw - 20, 0, 9.8) + 8; }
@@ -399,7 +401,7 @@
       S.push(`<path d="M${pad} ${H - 14}H${W - pad}" stroke="${col('line-2')}" stroke-width=".8"/>`, T(pad, H + 8, 'What each mark stands for', 13, { w: 640 }));
       const cw = (W - 2 * pad - 470) / 4;
       let cc = 0, yy = H + 28;
-      for (const m of D.encodings.views.twins) { const need = 17 + 12.6 * Math.min(3, A.wrap(m.fact, "400 9.6px 'Inter Atlas'", cw - 18, 3).length); if (yy + need > H2 - 14) { cc++; yy = H + 28; } S.push(T(pad + cc * cw, yy, A.wrap(m.look, "600 10.4px 'Inter Atlas'", cw - 14, 1)[0], 10.4, { w: 600 })); yy = body(m.fact, pad + cc * cw, yy + 12.5, cw - 18, 3, 9.6) + 7; }
+      for (const m of onPaper('twins')) { const need = 17 + 12.6 * Math.min(3, A.wrap(m.fact, "400 9.6px 'Inter Atlas'", cw - 18, 3).length); if (yy + need > H2 - 14) { cc++; yy = H + 28; } S.push(T(pad + cc * cw, yy, A.wrap(m.look, "600 10.4px 'Inter Atlas'", cw - 14, 1)[0], 10.4, { w: 600 })); yy = body(m.fact, pad + cc * cw, yy + 12.5, cw - 18, 3, 9.6) + 7; }
       S.push(block(W - pad - 440, H2 - 216 - 12, { title: 'Twin worlds', source: 'tools/twins.py, exact integer arithmetic; ' + src.file, sum: 'sha256 ' + src.sha256, counts: `4 pairs of worlds, ${Object.values(X.notes).reduce((s, n) => s + n.adds.length, 0)} additions` }));
       const mm = 594;
       return { svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H2}" width="${mm}mm" height="${f((mm * H2) / W)}mm" font-family="'Inter Atlas', Inter, system-ui, 'Segoe UI', sans-serif"><title>Twin worlds</title><desc>${esc(sub)}</desc><rect width="${W}" height="${H2}" fill="${col('surface')}"/>${plain(S.join(''))}</svg>`, mm: [mm, f((mm * H2) / W)] };

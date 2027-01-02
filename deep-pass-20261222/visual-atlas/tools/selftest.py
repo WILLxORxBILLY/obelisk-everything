@@ -98,6 +98,9 @@ FAULTS = [
     ('a record card forgets a place', edit('claims.js', lambda o: o['records']['R44-21']['seen'].pop()), 'cards whose places differ'),
     ('a trial that does not fit is shown as one that does', edit('join.js', lambda o: next(c for c in o['cases'] if c['id'] == 'refusal').update(out='fits')), 'are those of tools/join_notes.json'),
     ('a trial stands at other obligations without a reason', edit('join.js', lambda o: next(c for c in o['cases'] if c['id'] == 'twobits').update(sets=['O1', 'O4'])), 'stands at the obligations that its record names'),
+    ('the lower bound of an open problem is given too high', edit('problems.js', lambda o: next(p for p in o if p['id'] == 'upper')['range'].update(low=.2661)), 'the bounds are those of the note'),
+    ('a claim without support says nothing about it', edit('claims.js', lambda o: next(n for n in o['nodes'] if n['id'] == 'D-oddring').update(terms=None)), 'names what it assumes in the words of its label'),
+    ('a dark colour puts what is not shown in front', edit('encodings.js', lambda o: o['hex']['dark'].update(open='#a8f4ff')), 'a mark that stands out more has more shown'),
     ('a small world is left out', edit('worlds.js', lambda o: o['worlds'].pop(60)), 'by the formula of Burnside'),
     ('a thing of a small world is put at another place', edit('worlds.js', lambda o: o['worlds'][100][3].__setitem__(0, o['worlds'][100][3][0] ^ 1)), 'have the comparisons of the table'),
     ('a world whose shares swing is said to even out', edit('worlds.js', lambda o: o['worlds'][0].__setitem__(4, 'all/equal')), 'from the exact numbers of rounds nine and thirteen'),
@@ -139,7 +142,7 @@ FAULTS = [
     ('a coefficient of the upper bound turns negative', edit('gaussian.js', lambda o: o['chart'][0].__setitem__(4, -1)), 'as many terms as the text says, all positive'),
     ('Lean is said to cover a theorem that it does not', edit('gaussian.js', lambda o: o['lean'].update({'theorem-1': dict(names=['gap_identity'], not_='', files=['Gaussian'])})), 'the note names what is not in Lean'),
     ('a bar of Figure 4 gets another value', text('plates/figure-4.svg', 'data-share="5" data-v="0.6452', 'data-share="5" data-v="0.7452'), 'Figure 4: one bar for each number of parties'),
-    ('an open claim of the deep pass is shown as proved by it', edit('papers.js', lambda o: next(c for c in o['claims'] if c['holds'] == 'open').update(holds='proved')), 'the page holds the verdicts of the notes'),
+    ('a claim whose proof is a sketch is shown as proved', edit('papers.js', lambda o: next(c for c in o['claims'] if c['holds'] == 'sketch').update(holds='proved')), 'the page holds the verdicts of the notes'),
     ('a known result is shown as new', edit('papers.js', lambda o: next(c for c in o['claims'] if c['known'] == 'superseded').update(known='new')), 'the page holds the verdicts of the notes'),
     ('the words behind a verdict are altered', edit('papers.js', lambda o: o['claims'][0]['quotes'][0].__setitem__(2, 'This is new in every respect.')), 'every verdict quotes its source word for word'),
     ('two quotes of the landscape change places', edit('islands.js', change_places), 'the height of a column is the likeness'),
@@ -182,7 +185,10 @@ def run(f):
                 os.symlink(os.path.join(ATLAS, 'stills', f), os.path.join(d, 'stills', f))
         env = {k: v for k, v in {**os.environ, 'ATLAS_DIR': d}.items() if k != 'ATLAS_LANES_GIT'}
         if damage:
-            damage(d)
+            try:
+                damage(d)
+            except Exception as e:                                  # the place where the fault was planted is gone: the list of faults needs care
+                return False, name, 'it could not be planted (%s: %s)' % (type(e).__name__, e)
             diff = changed(d)
             if diff is not None:
                 env['ATLAS_ONLY'] = ','.join(p for p, r in READS.items() if diff & set(r))
