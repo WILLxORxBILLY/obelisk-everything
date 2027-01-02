@@ -1,0 +1,32 @@
+# Find claims, evidence and research lanes
+
+From a checkout containing `canonical/`, run the commands below. The explorer needs Python 3.10 or newer and the published JSON under [registry](registry/graph.json). It reads local files and can run offline, including from a source ZIP.
+
+```sh
+python3 -I canonical/tools/explore.py
+python3 -I canonical/tools/explore.py find cross-return
+python3 -I canonical/tools/explore.py claim U04
+python3 -I canonical/tools/explore.py claim U04 --transitive
+python3 -I canonical/tools/explore.py impact F09
+python3 -I canonical/tools/explore.py lane joint-acquisition
+python3 -I canonical/tools/explore.py gaps
+```
+
+| Task | Where to start |
+|---|---|
+| Run the original language and its controls | [N04](registry/THEOREMS.md#n04), then [replay](REPLAY.md) |
+| Trace what a record keeps or loses | [F09](registry/THEOREMS.md#f09) and [G02](registry/THEOREMS.md#g02) |
+| Audit the access or cost assumptions | [K01](registry/THEOREMS.md#k01) and [the dependency atlas](ATLAS.md) |
+| Compare a source-bound event with a symbolic account | [U04](registry/THEOREMS.md#u04) and its recorded upstream links |
+| Compare versions before extending a result | [Branch directory](registry/LANES.md) and [variant lookup](AUDIT.md#reading-one-entry-across-versions) |
+| Assess coverage and unresolved work | [Evidence audit](AUDIT.md) and [incremental intake](INTAKE.md) |
+
+## Read the result
+
+1. `find` matches each case-insensitive search term literally in the curated records. It looks at identifiers, aliases, evidence paths, source locators, hypotheses and statements. Use `--status open` to filter by recorded status or `--limit 40` to expand the list.
+2. `claim` accepts an ID or exact alias and displays hypotheses, conclusion, status and a commit-pinned source link. Check the locator in that version and use the replay instructions for the evidence status. The command shows branch associations when the ledger selects the claim or pins the same reading.
+3. `impact` follows recorded links from one entry to its downstream users. It shows one shortest path per entry. Add `--direct` to see immediate users. Links can also express historical context and comparisons. Read the hypotheses before changing a linked entry.
+4. `lane` accepts an exact branch name or a substring and shows the published tip, the source cut or supplement, and any selected entries and reading. A selected reading may predate the pinned tip. Use `lane` without a filter for the full published ref list.
+5. `gaps` lists explicitly unresolved curated entries and supplement records without selected entries. Find the scope of the broader corpus and the coverage limits in [the audit](AUDIT.md), [recovery notes](ORIGINS.md#recovery-limits) and [replay ledger](REPLAY.md#evidence-ledger).
+
+Use [graph.json](registry/graph.json) directly for structured claim data and [manifest.json](registry/manifest.json) with [advances.json](registry/advances.json) for pinned refs. The bulk census and supplement use separate cutoffs. Update them through [intake](INTAKE.md) when reviewing newer work. A search hit retains the status and scope assigned by the registry.

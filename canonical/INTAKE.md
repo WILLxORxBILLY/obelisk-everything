@@ -78,3 +78,30 @@ For the published cutoff, use the replay inventory command in the preceding sect
 Versioned local caches under the Git build directory store per-blob results. A fresh isolated clone forces a cold build. Resource failures may vary. Compare each differing disposition with the previous receipt and review unexpected successes as well as failures. The exception tables are deliberately scoped to this corpus. A new unclassified rejection requires investigation and a new control. Never edit a source program to make the original outcome disappear.
 
 [Evidence formats and example lookup](AUDIT.md#evidence-formats) describe the public numerical tables. Keep private logs, member lists and source windows displayed on demand out of the public registry. The [supplement](registry/supplement.json) records only aggregate checks and package digests.
+
+## Refresh the complete branch history
+
+Use a separate candidate worktree. Keep the earlier source census fixed when adding a supplemental interval. The [newest manifest](registry/current/manifest.json) combines the unchanged census refs with every updated tip and later archival alias. Verify each consecutive ancestry interval, record its endpoints and separate the retained source from the reviewed claim. A moving head can include a later handoff without changing the underlying theorem. Pin the original evidence and record the newer head in the readback ledger.
+
+After fetching missing public Git objects, building the reviewed release evaluator and updating the claims, source pins and advances, run the following from the candidate root. The original supplemental ledger is the input to the independent replays. Keep it separate from the later intervals.
+
+```sh
+python3 -B canonical/tools/coverage.py inventory
+python3 -B canonical/tools/extend.py
+python3 -B canonical/tools/supplementary_blocks.py
+python3 -B canonical/tools/audit.py
+python3 -B canonical/tools/catalog.py
+```
+
+Rebuild the [independent fibre ledger](FIBRES.md) and [synthesis ledger](SYNTHESIS.md). Use their incremental options with the prior verified results and a separate output directory. Inspect errors and compare digest and disposition changes before promoting the new pair of tables and summaries. When the Mathlib population changes, use the [separate replay](REPLAY.md#standalone-mathlib-elaboration). Then run
+
+```sh
+python3 -B canonical/tools/coverage.py link
+python3 -B canonical/tools/coverage.py check
+python3 -B canonical/tools/check.py
+python3 -I canonical/tools/explore.py gaps
+```
+
+The compressed [membership table](registry/current/coverage.tsv.gz) gives the Git object, tip mask, history mask, observed formats, direct claim IDs, evaluator statuses, earlier Lean statuses and fresh Mathlib disposition. Bits use the sorted names from the current manifest, starting at bit zero. A dash indicates an empty field. The history mask includes the branches descending from a commit that introduced the object. It does not assert the object remains at the tip. The two masks and claim IDs support a review at any branch, even for a file deleted before publication. The raw private join, archive paths, correspondence and extracted texts stay outside the public checkout.
+
+For fragments lacking model declarations run `python3 -B canonical/tools/fragments.py` after the native checks. A contiguous source occurrence gives context for the archived result. It supplies no provenance for a particular occurrence of an act. Keep every match and leave a fragment unresolved if there is no match.

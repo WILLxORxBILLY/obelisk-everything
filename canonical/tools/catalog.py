@@ -29,10 +29,20 @@ def build(directory, check):
     require(len(commits)==snap['commits'],'Commit count mismatch')
     pins=load(directory/'sources.json')
     lanes=load(directory/'lanes.json')
+    targets={}
+    for spec in [*pins['anchors'].values(), *lanes.values(), *hist['sources'], *pins['imports'].values()]:
+        c,p=spec['commit'],spec['path']
+        require(re.fullmatch('[0-9a-f]{40}',c) and re.fullmatch('[A-Za-z0-9_./-]+',p),p)
+        targets[c+':'+p]=spec['blob']
+    names=list(targets)
+    for offset in range(0,len(names),64):
+        group=names[offset:offset+64]
+        actual=git('rev-parse',*group).decode().splitlines()
+        require(actual==[targets[name] for name in group],'Source resolution failed')
     def verify(s):
         c,p,b=s['commit'],s['path'],s['blob']
         require(re.fullmatch('[0-9a-f]{40}',c) and re.fullmatch('[A-Za-z0-9_./-]+',p),p)
-        require(git('rev-parse','--verify',c+':'+p).decode().strip()==b,p)
+        require(targets[c+':'+p]==b,p)
         return f'{ORIGIN}/blob/{c}/{p}'
     for s in [*pins['anchors'].values(),*lanes.values(),*hist['sources']]:
         verify(s)
@@ -82,11 +92,14 @@ def build(directory, check):
         routes.append(f"{name.removeprefix('heads/')} | [{c[:9]}]({ORIGIN}/tree/{c}) | {d['ahead_main']} | {item}")
     if (directory/'advances.json').is_file():
         delta=load(directory/'advances.json')
-        extra.update(advances='advances.json',supplementary_native='advance-native.json',
+        extra.update(latest='current/manifest.json',coverage='current/coverage.json',
+                     newer_native='current/native.json',supplementary_blocks='supplementary-blocks.json',
+                     independent_synthesis='synthesis.json',independent_fibres='fibres.json',
+                     mathlib_replay='batch.json',advances='advances.json',supplementary_native='advance-native.json',
                      supplement_cutoff=delta['as_of_utc'],further='further.json')
         routes[2]+=' See [subsequent changes](#subsequent-changes) for the separate readback.'
         routes.extend(['','## Subsequent changes','',
-                       f"Readback {delta['as_of_utc']}. [Deltas](advances.json) · [Native outcomes](advance-native.json). The earlier table fixes the scope of the bulk census.",'',
+                       f"Readback {delta['as_of_utc']}. [Current manifest](current/manifest.json) · [Coverage](current/coverage.json) · [Deltas](advances.json) · [Native outcomes](advance-native.json) · [Latest native checks](current/native.json). The earlier table fixes the scope of the bulk census.",'',
                        'Branch | Updated commit | Added commits | Selected entries','---|---|---:|---'])
         for name,d in delta['changes'].items():
             c=d['tip']

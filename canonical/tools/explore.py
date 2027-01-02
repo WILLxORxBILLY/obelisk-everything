@@ -1,0 +1,293 @@
+"""Browse the published Obelisk registry without Git history or network access."""
+
+import argparse
+from collections import Counter, defaultdict, deque
+import json
+from pathlib import Path
+from urllib.parse import quote
+
+
+REGISTRY = Path(__file__).resolve().parents[1] / "registry"
+UNRESOLVED = {"open", "open-equivalence", "partial"}
+
+
+def load(name, *, optional=False):
+    path = REGISTRY / f"{name}.json"
+    if optional and not path.exists():
+        return {}
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+class Registry:
+    def __init__(self):
+        self.graph = load("graph")
+        self.manifest = load("manifest")
+        self.coverage = load("current/coverage", optional=True)
+        self.current = load("current/manifest", optional=True)
+        self.readings = load("lanes")
+        self.advances = load("advances", optional=True)
+        self.records = self.advances.get("changes", {})
+        self.preserved = self.advances.get("preservation", {})
+        self.refs = sorted(set(self.manifest["refs"]) | set(self.records) | set(self.preserved))
+        self.repository = self.manifest["repository"].rstrip("/")
+
+        self.claims = {row["id"]: row for row in self.graph["claims"]}
+        self.by_name = defaultdict(set)
+        self.users = defaultdict(list)
+        self.selected_by = defaultdict(set)
+        self.reading_at = defaultdict(set)
+        for key, row in self.claims.items():
+            for name in [key, *row["aliases"]]:
+                self.by_name[name.casefold()].add(key)
+            for prerequisite in row["uses"]:
+                self.users[prerequisite].append(key)
+        for name, record in self.records.items():
+            for key in record.get("reviewed_entries", ()):
+                self.selected_by[key].add(name)
+        for name, source in self.readings.items():
+            self.reading_at[source["commit"], source["path"]].add(name)
+
+    def describe(self, key):
+        row = self.claims[key]
+        return f"{key}  {', '.join(row['aliases'])}  [{row['status']}]"
+
+    def lookup(self, term):
+        matches = sorted(self.by_name.get(term.casefold(), ()))
+        if not matches:
+            raise ValueError(f"Unknown claim ID or alias {term!r}. Try ‘find {term}’.")
+        if len(matches) > 1:
+            if term in self.claims:
+                return term
+            exact = [key for key in matches if term in self.claims[key]["aliases"]]
+            if len(exact) == 1:
+                return exact[0]
+            raise ValueError(f"Ambiguous alias {term!r}. Use one of {', '.join(matches)}.")
+        return matches[0]
+
+    def source_url(self, source):
+        path = quote(source["path"], safe="/")
+        return f"{self.repository}/blob/{source['commit']}/{path}"
+
+    def ref_tip(self, name):
+        if name in self.records:
+            return self.records[name]["tip"]
+        if name in self.preserved:
+            return self.preserved[name]
+        original = self.manifest["refs"][name]
+        return original.get("peeled") or original["oid"]
+
+    def walk(self, key, neighbors):
+        """Yield one shortest path per reached entry, in breadth-first order."""
+        pending = deque([(key,)])
+        seen = {key}
+        while pending:
+            path = pending.popleft()
+            for target in sorted(neighbors(path[-1])):
+                if target in seen:
+                    continue
+                seen.add(target)
+                route = (*path, target)
+                yield route
+                pending.append(route)
+
+
+def overview(registry):
+    statuses = Counter(row["status"] for row in registry.claims.values())
+    snapshot = registry.manifest
+    print(f"Bulk census  {snapshot['cutoff_utc']}")
+    if registry.advances:
+        print(f"Supplement   {registry.advances['as_of_utc']}")
+    print(f"{len(registry.refs)} published ref pins across both ledgers.")
+    print(f"Bulk inventory of {snapshot['commits']:,} commits and "
+          f"{snapshot['distinct_tip_blobs']:,} distinct blobs at the pinned tips.")
+    if registry.current:
+        print(f"Latest inventory of {registry.current['commits']:,} commits and "
+              f"{registry.current['distinct_tip_blobs']:,} distinct blobs at the pinned tips.")
+    if registry.coverage:
+        totals=registry.coverage["counts"]
+        print(f"{totals['anchored']:,} blobs have direct claim anchors. "
+              f"{totals['no_anchor']:,} have none. An anchor covers a claim, not a file.")
+    print(f"{len(registry.claims)} curated entries with "
+          f"{sum(len(row['uses']) for row in registry.claims.values())} recorded links.")
+    print("\nEvidence status counts")
+    for status, count in sorted(statuses.items()):
+        print(f"  {count:4}  {status}")
+    print("\nTry ‘claim U04’, ‘find cross-return’, ‘impact F09’, ‘lane joint-acquisition’ or ‘gaps’.")
+    print("See canonical/EXPLORE.md for the scope of these lookups.")
+
+
+def find(registry, terms, statuses, limit):
+    known = {row["status"] for row in registry.claims.values()}
+    unknown = set(statuses) - known
+    if unknown:
+        raise ValueError(f"Unknown status {', '.join(sorted(unknown))}. "
+                         f"Available statuses are {', '.join(sorted(known))}.")
+    query = " ".join(terms).casefold().split()
+    exact_query = " ".join(query)
+    results = []
+    for key, row in registry.claims.items():
+        if statuses and row["status"] not in statuses:
+            continue
+        names = [text.casefold() for text in [key, *row["aliases"]]]
+        location = " ".join([row["locator"], row["evidence"]["path"]]).casefold()
+        fields = [" ".join(names), location, row["hypotheses"].casefold(), row["statement"].casefold()]
+        if all(any(term in field for field in fields) for term in query):
+            rank = (exact_query in names, sum(any(term in name for name in names) for term in query))
+            results.append((rank, key))
+    results.sort(key=lambda item: (-item[0][0], -item[0][1], item[1]))
+    print(f"{len(results)} matching curated entries")
+    for _, key in results[:limit]:
+        print(registry.describe(key))
+        print(f"  canonical/registry/THEOREMS.md#{key.lower()}")
+    if len(results) > limit:
+        print(f"Showing {limit}. Increase --limit or refine the query.")
+
+
+def show_claim(registry, name, transitive):
+    key = registry.lookup(name)
+    row = registry.claims[key]
+    evidence = row["evidence"]
+    print(registry.describe(key))
+    print(f"Registry  canonical/registry/THEOREMS.md#{key.lower()}")
+    print(f"Source    {registry.source_url(evidence)}")
+    print(f"Locator   {row['locator']}")
+    print(f"Blob      {evidence['blob']}")
+    print(f"\nHypotheses\n{row['hypotheses']}")
+    print(f"\nRecorded statement\n{row['statement']}")
+    print("\nDirect upstream links")
+    for prerequisite in row["uses"]:
+        print(f"  {registry.describe(prerequisite)}")
+    if not row["uses"]:
+        print("  None recorded.")
+    matches = registry.reading_at.get((evidence["commit"], evidence["path"]), set())
+    selections = registry.selected_by.get(key, set())
+    if matches or selections:
+        print("\nExplicit branch links")
+        for branch in sorted(matches | selections):
+            reasons = []
+            if branch in matches:
+                reasons.append("same pinned reading")
+            if branch in selections:
+                reasons.append("selected in supplement")
+            print(f"  {branch}  ({', '.join(reasons)})")
+    if transitive:
+        print("\nUpstream paths beyond one link")
+        paths = [path for path in registry.walk(key, lambda entry: registry.claims[entry]["uses"])
+                 if len(path) > 2]
+        for path in paths:
+            print(f"  {' -> '.join(path)}  [{registry.claims[path[-1]]['status']}]")
+        if not paths:
+            print("  None recorded.")
+    print(f"\nDirect downstream links  {len(registry.users[key])}")
+    print("Read status and replay scope in canonical/REPLAY.md#evidence-ledger.")
+
+
+def impact(registry, name, direct):
+    key = registry.lookup(name)
+    print(registry.describe(key))
+    paths = list(registry.walk(key, registry.users.__getitem__))
+    if direct:
+        paths = [path for path in paths if len(path) == 2]
+    print(f"{len(paths)} downstream entries")
+    for path in paths:
+        print(f"  {' -> '.join(path)}  {', '.join(registry.claims[path[-1]]['aliases'])}  "
+              f"[{registry.claims[path[-1]]['status']}]")
+    print("A path shows recorded links, including context or comparisons.")
+
+
+def lane(registry, term):
+    query = term.casefold()
+    exact = [name for name in registry.refs if query in
+             (name.casefold(), name.removeprefix("heads/").casefold())]
+    matches = exact or [name for name in registry.refs if query in name.casefold()]
+    print(f"{len(matches)} matching published ref pins")
+    for name in matches:
+        tip = registry.ref_tip(name)
+        record = registry.records.get(name)
+        print(f"\n{name}")
+        print(f"  Tree at pinned commit  {registry.repository}/tree/{tip}")
+        scope=registry.coverage.get("refs",{}).get(name)
+        if scope:
+            print(f"  Historical blobs {scope['historical_blobs']:,}, at tip {scope['current_blobs']:,}, "
+                  f"with anchors anywhere in history {scope.get('anchor_blobs',0):,}.")
+        earlier = registry.manifest["refs"].get(name)
+        if record:
+            print(f"  Supplement  {record['commits']} commits since {record['base']}")
+            if record.get("disposition"):
+                print(f"  {record['disposition']}")
+            for key in record.get("reviewed_entries", ()):
+                print(f"  {registry.describe(key)}")
+        elif name in registry.preserved:
+            print("  Preservation pin in the supplement.")
+        elif earlier:
+            print(f"  Bulk census pin  {registry.manifest['cutoff_utc']}")
+        reading = registry.readings.get(name)
+        if reading:
+            print(f"  Selected reading  {registry.source_url(reading)}")
+            if reading["commit"] != tip:
+                print("  Reading and pinned tip have different commits.")
+
+
+def gaps(registry):
+    print("Curated entries explicitly marked open, open-equivalence or partial")
+    for key, row in registry.claims.items():
+        if row["status"] in UNRESOLVED:
+            print(f"  {registry.describe(key)}")
+            print(f"    canonical/registry/THEOREMS.md#{key.lower()}")
+    unselected = [name for name, record in registry.records.items()
+                  if not record.get("reviewed_entries")]
+    print(f"\n{len(unselected)} supplemental branch advances without selected entries.")
+    for name in unselected:
+        print(f"  {name}  {registry.records[name]['disposition']}")
+    print("\nCorpus coverage  canonical/AUDIT.md")
+    print("Custody and historical access  canonical/ORIGINS.md#recovery-limits")
+    print("Evidence and interpreter limits  canonical/REPLAY.md#evidence-ledger")
+    print("Counts refer to published dispositions. Additional source claims may await review.")
+
+
+def positive_int(text):
+    value = int(text)
+    if value < 1:
+        raise argparse.ArgumentTypeError("limit must be at least one")
+    return value
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command")
+    commands.add_parser("overview", help="published scope and counts by evidence status")
+    search = commands.add_parser("find", help="search curated entries by text or evidence status")
+    search.add_argument("terms", nargs="*")
+    search.add_argument("--status", action="append", default=[])
+    search.add_argument("--limit", type=positive_int, default=15)
+    claim = commands.add_parser("claim", help="show one claim by ID or exact alias")
+    claim.add_argument("name")
+    claim.add_argument("--transitive", action="store_true")
+    downstream = commands.add_parser("impact", help="follow recorded links to downstream claims")
+    downstream.add_argument("name")
+    downstream.add_argument("--direct", action="store_true")
+    refs = commands.add_parser("lane", help="show a pinned branch or filter names by substring")
+    refs.add_argument("term", nargs="?", default="")
+    commands.add_parser("gaps", help="list open entries and published review limits")
+    args = parser.parse_args()
+
+    try:
+        registry = Registry()
+        if args.command == "find":
+            find(registry, args.terms, args.status, args.limit)
+        elif args.command == "claim":
+            show_claim(registry, args.name, args.transitive)
+        elif args.command == "impact":
+            impact(registry, args.name, args.direct)
+        elif args.command == "lane":
+            lane(registry, args.term)
+        elif args.command == "gaps":
+            gaps(registry)
+        else:
+            overview(registry)
+    except (OSError, ValueError, KeyError) as error:
+        parser.error(str(error))
+
+
+if __name__ == "__main__":
+    main()

@@ -9,6 +9,8 @@ if not (PINS/'audit.json').is_file():
     raise SystemExit('Missing evidence ledger')
 build(PINS,True)
 count=0
+links=set()
+heading_cache={}
 for p in [ROOT/x for x in ('README.md','START-HERE.md','AGENTS.md')]+list((ROOT/'canonical').rglob('*.md')):
     for dest in re.findall(r'\]\(([^)]+)\)',p.read_text()):
         dest,_,frag=dest.partition('#')
@@ -16,7 +18,7 @@ for p in [ROOT/x for x in ('README.md','START-HERE.md','AGENTS.md')]+list((ROOT/
             kind,c,*rest=dest[len(ORIGIN)+1:].split('/')
             if kind not in ('blob','tree') or not re.fullmatch('[a-f0-9]{40}',c):
                 raise SystemExit('Unpinned '+dest)
-            git('rev-parse','--verify',c+':'+'/'.join(rest) if rest else c+'^{tree}')
+            links.add(c+':'+'/'.join(rest) if rest else c+'^{tree}')
         elif dest.startswith('https://'):
             raise SystemExit('Check external URL '+dest)
         else:
@@ -24,13 +26,20 @@ for p in [ROOT/x for x in ('README.md','START-HERE.md','AGENTS.md')]+list((ROOT/
             if not target.is_relative_to(ROOT):
                 raise SystemExit('Outside repository '+dest)
             if not target.exists():
-                git('rev-parse','--verify','HEAD:'+str(target.relative_to(ROOT)))
+                links.add('HEAD:'+str(target.relative_to(ROOT)))
             if frag:
-                headings=[re.sub('[^a-z0-9 -]','',x.lower()).replace(' ','-')
-                          for x in re.findall(r'^#+ (.*)$',target.read_text(),re.M)]
-                if frag not in headings:
+                if target not in heading_cache:
+                    heading_cache[target]={re.sub('[^a-z0-9 -]','',x.lower()).replace(' ','-')
+                                           for x in re.findall(r'^#+ (.*)$',target.read_text(),re.M)}
+                if frag not in heading_cache[target]:
                     raise SystemExit('Missing anchor '+frag)
         count+=1
+names=sorted(links)
+for i in range(0,len(names),64):
+    group=names[i:i+64]
+    result=git('rev-parse',*group).decode().splitlines()
+    if len(result)!=len(group) or any(not re.fullmatch('[0-9a-f]{40}',oid) for oid in result):
+        raise SystemExit('Missing Git target')
 print('PASS',count,'documentation links checked against files or Git objects')
 
 # Guard the handoff range against a missing report, companion or replaced file.
@@ -63,7 +72,13 @@ cross='9ecb622d39c07fa87676744b59cd835257408298'
 optimum='29e0909a2efec69b53640dd07e90db7480325a05'
 counts='2c85a779b9b5563e4e10d0267f31cf0d2fb16457'
 one_particle='5e137a673a1daf4447978ea94df64959ffa096ee'
-for start,end,expected in [(base,requested,40),(requested,through,5),(through,latest,8),(latest,seal,10),(seal,charge,10),(charge,acquisition,4),(acquisition,lift,4),(lift,central,2),(central,menu,3),(menu,cross,2),(cross,optimum,4),(optimum,counts,4),(counts,one_particle,2)]:
+adaptive='aebb3e2b15c51c63ddb5936bf1ff4820a05c634e'
+product='b903e5a002339b415a16a744e0f2afe70b6b6c5d'
+companion='56e8e9813de6c41ce9f584c55c7ea61e7e9faf3e'
+p='new/joint-acquisition-frontier/core-concordance-v1/core83-positive-product-force-complexity.js'
+if (p,git('rev-parse',companion+':'+p).decode().strip()) not in entries:
+    raise SystemExit('Missing Core LXXXIII companion')
+for start,end,expected in [(base,requested,40),(requested,through,5),(through,latest,8),(latest,seal,10),(seal,charge,10),(charge,acquisition,4),(acquisition,lift,4),(lift,central,2),(central,menu,3),(menu,cross,2),(cross,optimum,4),(optimum,counts,4),(counts,one_particle,2),(one_particle,adaptive,4),(adaptive,product,5)]:
     paths=git('diff','--no-renames','--name-status',start,end).decode().splitlines()
     if len(paths)!=expected:
         raise SystemExit('Unexpected concordance delta')
@@ -71,14 +86,23 @@ for start,end,expected in [(base,requested,40),(requested,through,5),(through,la
         kind,path=change.split('\t')
         if kind!='A' or (path,git('rev-parse',end+':'+path).decode().strip()) not in entries:
             raise SystemExit('Missing or changed concordance source '+path)
-print('PASS all 40 handoff files and 58 subsequent files through Core LXXVIII')
+for key,name in [('C84','core84-interface-width.js'),('C85','core85-signed-arithmetic-tensor.js'),('C86','core86-robust-signed-tensor.js')]:
+    report=pins['anchors'][key]
+    embedded=git('cat-file','blob',report['blob']).split(b'```js\n')
+    if len(embedded)!=2 or embedded[1].split(b'```')[0]!=(ROOT/'canonical/concordance'/name).read_bytes()+(b'\n' if key=='C84' else b''):
+        raise SystemExit(key+' embedded program differs')
+print('PASS all 40 handoff files and 71 subsequent research files through Core LXXXVI')
 
 if (PINS/'advances.json').is_file():
     delta=json.loads((PINS/'advance-native.json').read_bytes())
-    if sorted(delta)!=validate(PINS):
+    newer=json.loads((PINS/'current/native.json').read_bytes())
+    if set(delta)&set(newer) or sorted([*delta,*newer])!=validate(PINS):
         raise SystemExit('Incomplete supplementary native bank set')
     expected=json.loads((PINS/'advance-native.json').read_bytes())
     compare(delta)
+    compare(newer)
+    if newer!=json.loads((PINS/'current/native.json').read_bytes()):
+        raise SystemExit('Stale later native controls')
     if delta!=expected:
         raise SystemExit('Stale supplementary bank comparisons')
     print('PASS supplementary refs, ancestry and native controls')

@@ -1,19 +1,20 @@
 # Obelisk
 
-Obelisk investigates how a distinction becomes a computation, what must survive its reuse and what it costs to perform it. The starting point is a binary comparison, a set of admitted cases and a question. A collision is a pair of cases that agree on the record but need different answers.
+Obelisk studies how a distinction becomes a computation, what a record must retain for reuse, and what each additional observation costs. The first example starts with four cases and asks whether a retained bit determines the answer after an allowed turn.
 
-**[Start here](START-HERE.md)** · [Dependency atlas](canonical/ATLAS.md) · [Claims and proofs](canonical/registry/THEOREMS.md) · [Research branches](canonical/registry/LANES.md) · [Build and replay](canonical/REPLAY.md)
+**[Start here](START-HERE.md)** · [Dependency atlas](canonical/ATLAS.md) · [Claims and proofs](canonical/registry/THEOREMS.md) · [Audit coverage](canonical/AUDIT.md)
 
-Run the four-case example from a checkout with Python 3.12 and Rust 1.88.
+## Run the four-case example
+
+Install Git, Python 3.12, Rust/Cargo 1.88.0 and a system linker. For setup commands, see the [boot guide](canonical/BOOT.md).
 
 ```sh
-python3 -I canonical/tools/replay.py
+git clone --branch main --filter=blob:none --sparse https://github.com/WILLxORxBILLY/obelisk-everything.git
+cd obelisk-everything
+git sparse-checkout set canonical 20261222-repo-obelisk-obl-foundations/fundamental-9d56c052
+python3 -I canonical/tools/boot.py
 ```
 
-The archived Rust compiler derives a collision, synthesizes a formula and computes the three states needed after a permitted turn. The build uses the documented stand-in for two missing v8 core interfaces. It runs on a classical host.
+The archived Rust engine finds two cases with the same record and different answers, synthesizes a repair using one additional bit, and derives three classes for reversible reuse. The build supplies two missing v8 interfaces through a documented substitute.
 
-[Audit and counterexamples](canonical/AUDIT.md) · [Signed return words](canonical/SYNCHRONIZED.md) · [Chart repair](canonical/REMAP.md) · [Acquisition with unknown phase](canonical/MIXED.md)
-
-[Charge and transport](canonical/ATLAS.md#when-a-comparison-must-carry-charge) links the reciprocal product, the unknown-sector acquisition law and a [reversible native test](canonical/REPLAY.md#charge-and-transport). The [review ledger](canonical/AUDIT.md#subsequent-changes) identifies the proof and custody limits.
-
-The [registry](canonical/registry/manifest.json) pins 64 branches at 15:17 UTC on 2 January 2027. The [16:30 update](canonical/registry/LANES.md#subsequent-changes) tracks changes on 28 branches through Core LXXVIII. [Two native experiments](canonical/ATLAS.md#when-the-pair-promise-disappears) show why recovering a promised pair costs less than proving that the response came from a pair. The reviewed claims are a subset. Other declarations are indexed for review. Dated root directories remain historical evidence. No complete transcript, general complexity separation or physical quantum implementation is certified here.
+Find Core LXXXVI and earlier concordance results in the [claim registry](canonical/registry/THEOREMS.md). For a guided lookup by claim or research branch, see [Explore the registry](canonical/EXPLORE.md). The [audit](canonical/AUDIT.md) records the latest reviewed sources and remaining gaps.

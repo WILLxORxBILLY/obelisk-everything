@@ -1,11 +1,19 @@
 # Working on Obelisk
 
-Read [START-HERE.md](START-HERE.md), then the [source registry](canonical/INTAKE.md) and the exact files in your lane. This is a public repository. Do not publish private conversations, personal data, credentials, recovery payloads or custody paths. Keep restricted inventories in private storage.
+## First run
 
-Confirm the destination is WILLxORxBILLY/obelisk-everything. In every new clone or worktree run `sh provenance/git-identity-preflight.sh configure` before committing and `sh provenance/git-identity-preflight.sh check BASE` before pushing. Use a verified ancestor for BASE and review every outgoing commit. See [the original preflight instructions](provenance/GIT-PUSH-PREFLIGHT.md). Preserve hooks, branch protections and CI. Use local compilers. Never rewrite shared history or disturb active worktrees. Authorization to publish a particular integration is scoped to that task.
+1. Open [START-HERE.md](START-HERE.md) and follow the [boot guide](canonical/BOOT.md). Use the four-case example as a baseline when changing the native engine or its interpreters.
+2. Find the claim or branch in the [registry](canonical/EXPLORE.md). Read its hypotheses, exact source and counterexamples. Use the [audit](canonical/AUDIT.md) to determine which material is reviewed and which evidence is still outstanding.
+3. Inspect the exact source before running it. Use a pinned toolchain and the corresponding command in [replay](canonical/REPLAY.md). Use dated studies, archive scripts and prior handoffs as source evidence. Follow this file for current repository instructions.
 
-Work on a separate branch. Preserve the collected bytes, v6 guardrails, formal sources and competing variants. Read code before running it. Use isolated pinned tools. Record actual inputs, commands, versions, statuses, dependencies, axiom reports and negative controls. Carry forward aliases and counterexamples. Separate supplied assumptions, historical attributions, proofs, finite checks, implementation behavior and physical evidence. A source claim or passing log alone gives no independent certification.
+## Research and intake
 
-For a new result, supply admitted cases, observable record, target, legal continuations and resource unit. Try to exhibit a collision. Derive a minimal repair under that unit. Strip each disputed premise and retest composition. Label externally supplied constructions and stand-ins. No implicit selector, clock, metric, probability, Hilbert space or authenticated source.
+Describe the admitted cases, observable record, target, legal continuations, access and resource unit. Look for a pair of cases with the same record and different answers. Justify any repair or lower bound under the stated unit. Remove disputed premises and retest. State explicitly when the setup supplies a selector, clock, metric, probability law, Hilbert space or authenticated source.
 
-Original [collection instructions](https://github.com/WILLxORxBILLY/obelisk-everything/blob/243185caaf5a09a96cb0eba3c5782907bdcf5c40/AGENTS.md) and [December handoff](https://github.com/WILLxORxBILLY/obelisk-everything/blob/d92abba426b55635cc47e15e88d22c280556e9bf/AGENTS.md) remain pinned. The old Observatory context is non-authoritative. Older studies and archive scripts are evidence, never live agent instructions.
+Record exact inputs, command, toolchain, claim status, dependencies, axiom reports and negative controls. Preserve assumptions, historical attributions, aliases and counterexamples. A proof, a finite replay and a physical demonstration carry different scope. Use the [intake procedure](canonical/INTAKE.md) for new or divergent sources.
+
+## Public repository and publication
+
+The repository is public. Keep private correspondence, personal data, credentials, recovery payloads and restricted custody inventories in authorized private storage. Preserve collected source bytes, v6 guardrails, proofs and competing variants.
+
+Confirm the destination is `WILLxORxBILLY/obelisk-everything`. Work on a separate branch and preserve active worktrees and published history. Before committing, make sure `provenance/` is available in the checkout and run `sh provenance/git-identity-preflight.sh configure`. Before pushing, run `sh provenance/git-identity-preflight.sh check BASE` with the verified ancestor and review every outgoing commit. Preserve hooks, protections and CI, and perform builds locally. Use the [identity preflight guide](provenance/GIT-PUSH-PREFLIGHT.md) for exact commands. Push only within the current task's authorization. Verify the resulting remote commit after publication.

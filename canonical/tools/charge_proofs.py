@@ -39,6 +39,7 @@ def run(mathlib):
             require('4.15.0,' in sp.check_output(['lean','--version'],text=True),'expected Lean 4.15')
             sources('standard',root)
             check(PROOFS/'TensorCharge.lean',root)
+            check(PROOFS/'ProductClause.lean',root)
             return
         spec=root/'fusion.json'
         spec.write_text(json.dumps(PINS['fusion']))
@@ -47,7 +48,7 @@ def run(mathlib):
         # Later Flow and Chern are separate variants, never replacements for
         # the modules used to establish Assembly and NineLink.
         sources('supplement',root,[root/'fusion',*extra])
-        for name in ('Join','JoinLater','PlaceKeeps','Weave','ComesBack','NobodyGoes','AloneCosts','SameAgain','AllOrNone','GetsHeavy'):
+        for name in ('Join','JoinLater','PlaceKeeps','Weave','ComesBack','NobodyGoes','AloneCosts','SameAgain','AllOrNone','GetsHeavy','NothingLost'):
             check(PROOFS/'framework'/(name+'.lean'),root,extra,compile_module=True)
 
 if __name__=='__main__':

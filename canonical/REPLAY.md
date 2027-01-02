@@ -221,3 +221,45 @@ The Lean 4.36 charge build checks [AllOrNone](proofs/framework/AllOrNone.lean) a
 With SymPy 1.14.0 run `python3 -I canonical/concordance/core78-one-particle-count.py`. The [symbolic source](concordance/core78-one-particle-count.py) verifies the realignment and loss identities and twelve signed Pell errors. Expect 125/81 at equal populations. The field argument in [C78](registry/THEOREMS.md#c78) is a written proof.
 
 The standard Lean 4.15 invocation of charge_proofs.py now checks [Reuse.lean](registry/THEOREMS.md#n14) unchanged. Its seven printed axiom lists are empty or contain only propext. The supplemental native run in [intake](INTAKE.md) checks the four banks at [N15](registry/THEOREMS.md#n15). Expect 11 requests for Plane, two for Gate and three each for RankFour and RankEight, with as many inverted controls.
+
+### Uniform preparation and product acquisition
+
+Use Python 3.12 with SymPy 1.14, Node 24.22.3 and the archived build from the beginning of this guide. From the repository root run
+
+```sh
+python3 -I canonical/concordance/core79-adaptive-count-obstruction.py
+python3 -I canonical/concordance/core80-normalization-arity.py
+python3 -I canonical/tools/replay.py
+python3 -B canonical/tools/product.py
+python3 -B canonical/tools/clauses.py
+node canonical/concordance/core84-interface-width.js
+```
+
+* [C79](registry/THEOREMS.md#c79) samples primitive norms at five primes and checks exact branch probabilities. [C80](registry/THEOREMS.md#c80) checks ternary witnesses and uniform sizes through 256. The general arguments are in the [atlas](ATLAS.md#when-a-measurement-can-repair-the-three-way-preparation).
+* [C81](registry/THEOREMS.md#c81) and [C82](registry/THEOREMS.md#c82) use the archived JavaScript companions for the orbit and choice of panels. Fundamental evaluates 24 product columns per chart on all 256 inputs in four banks. Every fixed-panel deletion loses a class. The host reconstructs the tree from the evaluated columns and checks depths 7, 8 and 9 on 64, 64 and 128 inputs respectively. All 16 individual request inversions reject.
+* [C83](registry/THEOREMS.md#c83) checks 14 JavaScript fixtures with 186,368 grades. The two additional native cases use 80 banks of 64 rows. The host supplies basis, pairs and cases, then checks every product and the zero fibre. The standard Lean 4.15 command for charge_proofs.py checks [ProductClause](proofs/ProductClause.lean) without axioms. This verifies local Boolean statements. The scaling reduction remains a paper proof.
+* [C84](registry/THEOREMS.md#c84) runs the JavaScript block with its final empty line omitted. It compares exact counts against 185,672 grade evaluations on 700 general test instances and 108,800 on 320 charged instances. Its bit masks are small. The worst-case bound depends on the supplied decomposition.
+* The 4.36 Mathlib run of charge_proofs.py includes [NothingLost](proofs/framework/NothingLost.lean) with historical imports replaced. The skew premise belongs to [E40](registry/THEOREMS.md#e40). The two EachOnceScan runs in [E39](registry/THEOREMS.md#e39) reproduced the archived results under the prescribed weights.
+
+### Standalone Mathlib elaboration
+
+The [summary](registry/batch.json) and [receipts](registry/batch.tsv.gz) cover the original two Lean populations. Each row has Git blob, earlier disposition, body digest or exclusion, current disposition and an array of theorem records. Records contain a shortened digest of the constant name, a digest of the printed elaborated type, an axiom bit mask and shortened digests of referenced constants local to that environment. The mask uses 1 for propext, 2 for Classical.choice, 4 for Quot.sound and 8 for other dependencies. Names can repeat across environments. Generated declarations are included. Neither matching types nor matching names prove the equivalence of two arguments.
+
+On Linux with bubblewrap, Python 3.12, Lean 4.36.0 and a built Mathlib checkout at fc4f59e577feb1a4956671bc04ac18aaaf8cd842, use a private temporary directory. Supply the installation roots in LEAN436 and MATHLIB436. The full historical Git objects must be local.
+
+```sh
+job="$(mktemp -d)"
+python3 -B canonical/tools/batch.py prepare "$job"
+python3 -B canonical/tools/batch.py run "$job" "$LEAN436" "$MATHLIB436"
+python3 -B canonical/tools/batch.py collect "$job"
+```
+
+Use the optional `pending` action with the new job directory after preparation to focus on uncompleted entries. For a full refresh, collect all report directories as extra arguments to `collect`, including the original one. Collection replaces the table, so compare the resulting evidence before staging. The [driver](proofs/Batch.lean) gives each body a fresh copy of the same environment with Mathlib and Lean.Elab.Frontend. Original import lines are removed. An elaborated body succeeded in that environment only. A rejected body can depend on an earlier toolchain. A missing receipt, project dependency, excluded metaprogram or empty result carries no positive conclusion. This experiment does not import arbitrary user plugins or execute source from Drive.
+
+### Signed comparison cuts
+
+Run `node canonical/concordance/core85-signed-arithmetic-tensor.js` to compare 480 ordinary ranks and 1,920 modular valuation tests over ten parameter pairs. The extracted program has the same bytes as the source block in [C85](registry/THEOREMS.md#c85). Its tests concern signed matrices. Normalized quantum amplitudes are an additional model.
+
+For the independent phase example [V92](registry/THEOREMS.md#v92), run the adjacent audit.py function main at the pinned source. The three x,z ranks are 3, 4 and 3. The observed single-packet weights are 0, 516947968/6103515625 and 7424/15625. The calculation in [M37](registry/THEOREMS.md#m37) uses its adjacent check.py and pressure.csv. The replay checked all sixteen support orders, including the nonzero deficit 4056/78125 from projecting before pooling.
+
+Run `node canonical/concordance/core86-robust-signed-tensor.js` for the actual qubit packet. The three 4 by 8 matrices have 494 nonempty square minors apiece. Gaussian valuations at 1+i of the oriented sums are infinite, 24 and 12. The first precision at which the arithmetic rank profile separates reversal from replay is q=14. No such precision separates the phase mutation by Smith data alone.

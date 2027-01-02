@@ -1,0 +1,171 @@
+{
+  "controls": {
+    "inverted": 10,
+    "positive": 10,
+    "small_banks": {
+      "covers": 7380,
+      "force": 37296
+    }
+  },
+  "engine_source_sha256": "11328da14321db77901f39f51b3f7da8534894f73083539199b04ac9b8f251f8",
+  "inputs": {
+    "advance-native.json": "787b6cefa90fe6ca8f208364ba09ebf51f6e86014f0b850922ad2ae0f4b5e734",
+    "bank-results.tsv.gz": "2f10ad1cd743df664507b587cc9aa2cd9b4c8b3ce85a6b68430dfb73406392bd",
+    "boundaries.json": "eecccfa500c990b8e18984d0aa1bbb38592ad90aff090a4777f1833fa0f50553",
+    "current/native.json": "1f0ab8eaa0a643b32f85d84a91175779f9aa038621bb2fd398534cb442bd8796",
+    "earlier/bank-results.tsv.gz": "98b7be2b9b10012c0d39e2eab84dffd57da7ef7e0c7c613e459b44fa79ba3bef",
+    "earlier/exceptions.json": "08b4cfcb179325e00686ce0b970ba92be73bfba99ad849f5b789be93d980dd25",
+    "earlier/retry.tsv.gz": "5bbdb41611768b6ae64a3aed0f5dff272b69f95a7273153b9695346031cefec9",
+    "retry.tsv.gz": "037114772a6a926c1825480beac75c4f7b840a5a6448db8645e394f99a07fd96"
+  },
+  "instrumentation_sha256": "bc79a83067f0af79ac894df319a9d2053d90c5186d8baa697fa82a97253515d0",
+  "populations": {
+    "adapted": {
+      "archived_targets": {},
+      "candidate_markers": {
+        "covers": 138,
+        "force": 3319
+      },
+      "files": {
+        "outside-scope": 8,
+        "verified-translation": 29
+      },
+      "generated_checks": {
+        "force": 8
+      },
+      "translated_targets": {
+        "covers": 138,
+        "force": 3327
+      },
+      "verified": {
+        "covers:collision": 79,
+        "covers:determined": 59,
+        "covers:prove": 59,
+        "covers:refute": 79,
+        "force:forced": 3245,
+        "force:free": 68,
+        "force:infeasible": 14,
+        "force:prove": 3292,
+        "force:refute": 35,
+        "satisfied": 3465
+      }
+    },
+    "advances": {
+      "archived_targets": {
+        "covers": 17271,
+        "force": 45092
+      },
+      "files": {
+        "archived-rejection": 44,
+        "outside-scope": 22,
+        "verified": 1128,
+        "verified-query-slice": 1
+      },
+      "verified": {
+        "archived_joint_reversals": 62363,
+        "covers:collision": 12856,
+        "covers:determined": 4415,
+        "covers:prove": 10424,
+        "covers:refute": 6847,
+        "force:forced": 35423,
+        "force:free": 9610,
+        "force:infeasible": 59,
+        "force:prove": 32056,
+        "force:refute": 13036,
+        "satisfied": 39049,
+        "unsatisfied": 23314
+      }
+    },
+    "bulk": {
+      "archived_targets": {
+        "covers": 60838,
+        "force": 115573
+      },
+      "candidate_markers": {
+        "covers": 467,
+        "force": 4205
+      },
+      "files": {
+        "archived-rejection": 77,
+        "outside-scope": 628,
+        "verified": 7445,
+        "verified-literal": 2
+      },
+      "verified": {
+        "archived_joint_reversals": 176411,
+        "covers:collision": 28668,
+        "covers:determined": 32170,
+        "covers:prove": 32268,
+        "covers:refute": 28570,
+        "force:forced": 99827,
+        "force:free": 15389,
+        "force:infeasible": 357,
+        "force:prove": 96193,
+        "force:refute": 19380,
+        "satisfied": 153792,
+        "unsatisfied": 22619
+      }
+    },
+    "earlier": {
+      "archived_targets": {
+        "covers": 903,
+        "force": 12821
+      },
+      "candidate_markers": {
+        "covers": 4,
+        "force": 8
+      },
+      "files": {
+        "archived-rejection": 3,
+        "outside-scope": 3,
+        "verified": 241
+      },
+      "verified": {
+        "archived_joint_reversals": 13724,
+        "covers:collision": 730,
+        "covers:determined": 173,
+        "covers:prove": 173,
+        "covers:refute": 730,
+        "force:forced": 12678,
+        "force:free": 134,
+        "force:infeasible": 9,
+        "force:prove": 12805,
+        "force:refute": 16,
+        "satisfied": 13722,
+        "unsatisfied": 2
+      }
+    },
+    "earlier/retry": {
+      "archived_targets": {},
+      "files": {
+        "archived-rejection": 3
+      },
+      "verified": {}
+    },
+    "retry": {
+      "archived_targets": {
+        "covers": 399,
+        "force": 1188
+      },
+      "files": {
+        "archived-rejection": 60,
+        "verified": 36,
+        "verified-query-slice": 1
+      },
+      "verified": {
+        "covers:collision": 368,
+        "covers:determined": 31,
+        "covers:prove": 31,
+        "covers:refute": 368,
+        "force:forced": 1151,
+        "force:free": 33,
+        "force:infeasible": 4,
+        "force:prove": 1188,
+        "satisfied": 1587
+      }
+    }
+  },
+  "rule_version": 1,
+  "scope": "Finite covers and force semantics on operands observed inside the pinned evaluator.",
+  "sha256": "ae88b1987adf4eb397ec86bf895fb45728f53d0edf5a86e00728ddacbbd3adb0"
+}

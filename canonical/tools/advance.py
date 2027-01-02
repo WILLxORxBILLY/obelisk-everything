@@ -1,8 +1,9 @@
 """Recheck the separate post-census delta without publishing path inventories."""
 from collections import Counter
 from pathlib import Path
-import argparse, json, re, tempfile
+import argparse, hashlib, json, re, tempfile
 from intake import PINS, git, dump
+from evidence import stream
 from banks import evaluate, execute
 from replay import WORK, require
 
@@ -33,8 +34,8 @@ def validate(root):
                     blobs.add(oid.decode())
     return sorted(blobs)
 
-def unpaired(oid):
-    status,rows=execute(git('cat-file','blob',oid))
+def unpaired(oid,source):
+    status,rows=execute(source)
     require(status=='disagree',oid)
     witnesses={}
     for i,row in enumerate(rows):
@@ -49,6 +50,13 @@ def unpaired(oid):
             label,values='forced',[e['least_witness']]
         elif 'decoder' in e:
             label,values='decoder',[e['attained_classes']]
+        elif e=={'status':'infeasible'}:
+            label,values='infeasible',[]
+        elif row['head'] in ('build','compile','perp','derive'):
+            # Bind the exact proof object without publishing user-defined formulas.
+            raw=json.dumps(e,sort_keys=True,separators=(',',':')).encode()
+            witnesses[str(i)]=[row['head'],hashlib.sha256(raw).hexdigest()]
+            continue
         else:
             raise ValueError(oid,i,list(e))
         require(all(type(k) is int and k>=0 for k in values),oid)
@@ -57,8 +65,9 @@ def unpaired(oid):
 
 def compare(results,collect=False):
     # Require byte equality except for model name and the requested polarity.
+    sources=dict(stream(results))
     def normalize(oid):
-        data=re.sub(rb'(?m)^model [a-zA-Z0-9_]+ ',b'model _ ',git('cat-file','blob',oid),count=1)
+        data=re.sub(rb'(?m)^model [a-zA-Z0-9_]+ ',b'model _ ',sources[oid],count=1)
         return re.sub(rb'(?m)^(prove|refute)\s',b'? ',data)
     def verdicts(item):
         return [(r[0],r[2]) for r in item['judgments']]
@@ -67,12 +76,16 @@ def compare(results,collect=False):
         if item['status']=='agree':
             groups.setdefault(normalize(oid),[]).append(oid)
     for oid,item in results.items():
+        if item['status'] in ('type','multiple-models','other'):
+            require(item==dict(status=item['status'],controls=0,judgments=[]),oid)
+            require(execute(sources[oid])==(item['status'],[]),oid)
+            continue
         if item['status']=='disagree':
             item['matching_banks']=sorted(k for k in groups.get(normalize(oid),[])
                                          if verdicts(item)==verdicts(results[k]))
             if not item['matching_banks']:
                 if collect:
-                    item['witnesses']=unpaired(oid)
+                    item['witnesses']=unpaired(oid,sources[oid])
                 missing={str(i) for i,r in enumerate(item['judgments']) if not r[3]}
                 require(set(item['witnesses'])==missing and missing,oid)
         require(item['controls']==len(item['judgments']) and item['status'] in ('agree','disagree'),oid)
