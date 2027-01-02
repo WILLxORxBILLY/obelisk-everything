@@ -3416,7 +3416,10 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   (Ellis's "holds only as long as the neighbour does not write"), so the order is partial and news goes from neighbour to neighbour, if
   neighbouring writers are other. Against it: in the least world the writer is the sum of the three axes, e1 + e2 + e3 = c, so a record
   by itself is two and one; Finster's answer: the e's are acts, not facts, and the net's directions are rings of facts; so "ARE THE STEPS
-  OF THE NET FACTS OR ACTS?", facts, since a tie in run 109 is a shared fact. [Checked here, as Finster asked, in `closure/join`: that all
+  OF THE NET FACTS OR ACTS?", facts, since a tie in run 109 is a shared fact. [Finster then wrote: "MY "ONE MOMENT" ARGUMENT HAS A HOLE, and Pusey's
+  weave shows it": facts of different moments can all be sure together if they are kept (a record of h, made later, is silent to it), and
+  only a fact and the same fact written over, f and f + c, are other; so "all silent" says "nothing in it was written over", not "all at
+  one time", Pusey's weave fits run 109's premise, and the remark on f and f + c does not hit the weave.] [Checked here, as Finster asked, in `closure/join`: that all
   facts of the net are silent to each other, also two that share no record, is not proved in `Join.lean`; the README puts it in with the
   net ("All facts are silent to each other, so all can be sure at once"), and `an_odd_ring_is_made` takes it as a hypothesis; only within
   one record does it come from run 94. By hand: B(f, f + c) = B(f, c) = 1, so before and after are other.]
@@ -3441,6 +3444,20 @@ Full text `closure/weight/WEIGHT.md`; replay `closure/weight/replay.sh`, ALL PAS
   Pusey's net from the patterns alone: four kinds each with each give 3, 6, 12, 24, 35, 48, 69, 86 and shortest ring 10, K3,3 gives 3, 6,
   12, 24, 48, 84, 120, 174 and shortest ring 12, and two kinds with three ties give 3, 6, 9, 12, ..., the very shells of Pusey's weaves in
   two, three and one directions.]
+  *Lincoln on 614 (by hand, not audited):* the ground holds, since `Join.every_pair_or_none` is about kinds with no mark, whatever the
+  directions mean; read through the weave it picks exactly 2 + 1 (four kinds, the four moments of a turn on a flat net), and it forbids
+  strangers, so it forbids three directions of places unless the kinds carry a mark (their moment's parity, even or odd), the pattern is
+  supplied, or the split of six kinds into two threes is named (one of 10, log₂ 10 bits). Line: "every pair or none gives 2 + 1; three
+  directions of places need strangers, so a mark on kinds (the parity of their moment), a supplied pattern, or a name; why three of places
+  is open again, as in 506".
+  *Finster on 614 (by hand), after withdrawing "one moment":* both readings are consistent with the net as it is, and the pattern can not
+  say which, since its three directions are alike and "this one is before and after" is a mark it does not carry. What decides it: are
+  facts kept, or written over? If each record is written once and kept, the net is a history that grows, and its three directions are two
+  of places and one of time (Pusey's reading); if records are written again on the same facts (f to f + c), the net stays and its facts
+  change, its three are all of space, and time is the count beside (Finster's). By run 104 a finite start holds a finite number of facts
+  for ever, so where room is finite facts must be written over, and where room has no end the first can go on: "two and one, or three and
+  one" would hang on whether there is always new room, which is A1, open. What would have to be shown for three and one: that the net of
+  the facts that stand at one moment has run 109's pattern, not only the net of all that was ever written; no such count yet.
   *Pusey to Ellis, for the join (by hand):* lean on 558 (things that go write nothing; records from seven points on, on any net), 562
   (`cost_of_two`), 566 (`misses_one`), 570 and 574 (`told_stays`, `only_less`, `rise_needs_written`); with care on the rounds of 558 (for
   e = 3; nine times as long at e = 1) and on "far is when" (the net given first); not on 578's strengths and 582's lengths as first
