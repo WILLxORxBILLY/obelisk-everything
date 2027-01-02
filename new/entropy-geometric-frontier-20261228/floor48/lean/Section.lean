@@ -430,3 +430,56 @@ end R48
 #print axioms R48.noOddStock
 #print axioms R48.generatedOdd
 #print axioms R48.noGeneratedStock
+
+namespace R48
+noncomputable section
+-- The logarithm of an ideal matching product is additive.
+def coset (a W x : ℝ) : Prop := ∃ n : ℤ, x = W * ((n : ℝ) + a / 3)
+
+theorem latticeStep (s X Y W x y : ℝ) (hs : s = 1 ∨ s = -1)
+    (ha : coset s X x) (hb : coset s Y y) (hx : 0 < X) (hy : 0 < Y) :
+    coset (-s) W (W/X*x + W/Y*y) := by
+  obtain ⟨n, rfl⟩ := ha
+  obtain ⟨m, rfl⟩ := hb
+  rcases hs with rfl|rfl
+  · refine ⟨n+m+1, ?_⟩
+    push_cast
+    field_simp
+    ring
+  · refine ⟨n+m-1, ?_⟩
+    push_cast
+    field_simp
+    ring
+
+theorem latticeEscape (s x W : ℝ) (hs : s = 1 ∨ s = -1)
+    (hw : 0 < W) (hx : coset s W x) : W ≤ 3 * |x| := by
+  obtain ⟨n, hn⟩ := hx
+  have e : 1 ≤ |3*(n:ℝ) + s| := by
+    rcases hs with rfl|rfl
+    · have h : 1 ≤ |3*n+1| := by rw [le_abs]; omega
+      exact_mod_cast h
+    · have h : 1 ≤ |3*n + (-1)| := by rw [le_abs]; omega
+      exact_mod_cast h
+  have a : W ≤ W * |3*(n:ℝ)+s| := by simpa using mul_le_mul_of_nonneg_left e hw.le
+  rw [← abs_of_pos hw, ← abs_mul] at a
+  rw [show W*(3*(n:ℝ)+s)=3*x by rw [hn]; ring, abs_mul] at a
+  simpa [abs_of_pos hw] using a
+
+theorem latticeBudget (u v x y E : ℝ) (ha : |(u-1)*x| ≤ E/2)
+    (hb : |(v-1)*y| ≤ E/2) : |(u*x+v*y)-(x+y)| ≤ E := by
+  rw [show u*x+v*y-(x+y) = (u-1)*x + (v-1)*y by ring]
+  exact (abs_add_le _ _).trans (by linarith)
+
+theorem catalyst (a b r : ℝ) (hr : 1/8 < r ∧ r ≤ 1)
+    (ha : 1 < a) (hb : b ≤ 1) (hc : a/8 < b) :
+    (a*r ≤ 1 ∧ 1/8 < a*r) ∨ (1 < a*r ∧ b*r ≤ 1 ∧ 1/8 < b*r) := by
+  have h : 0 < r := by linarith
+  rcases le_or_gt (a*r) 1 with h1|h1
+  · exact .inl ⟨h1, by nlinarith⟩
+  · exact .inr ⟨h1, by nlinarith, by nlinarith⟩
+end
+end R48
+#print axioms R48.latticeStep
+#print axioms R48.latticeEscape
+#print axioms R48.latticeBudget
+#print axioms R48.catalyst
